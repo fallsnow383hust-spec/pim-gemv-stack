@@ -143,6 +143,68 @@ class MyPrefetcher(TranslationPrefetcher):
 & $PY -m unittest discover -s tests -v
 ```
 
+## 在 Linux/Xeon 服务器上运行
+
+核心软件栈只依赖 Python 3.10+ 和 NumPy，不依赖 Windows。克隆仓库后执行：
+
+```bash
+git clone https://github.com/fallsnow383hust-spec/pim-gemv-stack.git
+cd pim-gemv-stack
+bash scripts/setup_server.sh
+source .venv/bin/activate
+```
+
+先跑一个很小的端到端实验，确认 trace 生成、模拟和结果分析全部正常：
+
+```bash
+python scripts/run_prefetch_sweep.py --quick
+```
+
+结果位于 `artifacts/server_runs/quick/`：
+
+- `traces/*.jsonl`：可回放的 PIM 指令和虚拟地址 trace；
+- `raw_results.csv`：每个预取器和距离的原始指标；
+- `recommendations.csv`：每个场景中通过准确率/无效预取约束的推荐策略；
+- `aggregate.csv`：跨场景的几何平均 speedup 和平均预取指标；
+- `resolved_config.json`：实验使用的完整配置和 Python 版本。
+
+正式扫描使用提供的配置模板：
+
+```bash
+cp configs/server_sweep.example.json configs/xeon6.json
+# 修改 configs/xeon6.json 中的 workload 和 MMU 参数
+python scripts/run_prefetch_sweep.py --config configs/xeon6.json
+```
+
+脚本会复用已经生成的 trace。只有 lowering、schedule、页面策略发生变化时才需要重建；
+需要强制重建时添加 `--force-traces`。
+
+采集服务器的 CPU、NUMA 和页面配置：
+
+```bash
+bash scripts/collect_server_profile.sh artifacts/server_profile.txt
+```
+
+### 如何读推荐结果
+
+`cycle_speedup` 和 `stall_reduction` 都以 demand-only 为基线。选择算法时不要只看
+stall，至少同时检查：
+
+- `accuracy`：发出的预取中最终有多少被使用；
+- `coverage`：原本会 demand walk 的翻译中有多少被预取覆盖；
+- `timely_fraction`：有用预取中有多少在需求到达前完成；
+- `unused_rate`：预取后从未使用的比例；
+- `prefetches_per_demand`：预取对 walker/队列施加的额外压力。
+
+模板默认只推荐 accuracy 不低于 50%、unused rate 不高于 50% 且确实降低 cycles 的
+策略。这只是第一轮筛选条件，接入带 walker 带宽和 STLB/PTW 竞争的 ChampSim 后还要
+重新排名。
+
+这里生成的是由给定 `M/K`、layout 和 schedule 确定的**合成 PIM lowering trace**，
+不是从 Xeon 服务器上自动捕获的真实 LLM 推理 trace。要得到模型实际执行的 GEMV
+shape 序列，后续还需要在 PyTorch/推理框架的 GEMV dispatch 层记录 `M/K/batch/layer`
+并调用同一个 lowering 后端。
+
 ## 当前实验边界
 
 - 该原型模拟 translation readiness，不模拟 DDR5 command timing；

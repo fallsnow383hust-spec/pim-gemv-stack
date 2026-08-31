@@ -1,0 +1,23 @@
+{
+  "output_dir": "artifacts/server_runs/xeon6_initial",
+  "workloads": [
+    {"name": "llama_ffn_up", "m": 11008, "k": 4096},
+    {"name": "llama_ffn_down", "m": 4096, "k": 11008},
+    {"name": "llama_attention_proj", "m": 4096, "k": 4096}
+  ],
+  "schedules": ["bos"],
+  "page_policies": ["4k", "mixed"],
+  "bos_group": 4,
+  "accumulator_slots": 4,
+  "prefetchers": ["demand", "next-page", "stride", "pim-window"],
+  "distances": [1, 2, 4, 8, 16, 32],
+  "mmu": {
+    "tlb_entries": [64],
+    "walk_latency": [120],
+    "issue_gap": [8]
+  },
+  "selection": {
+    "min_accuracy": 0.5,
+    "max_unused_rate": 0.5
+  }
+}
