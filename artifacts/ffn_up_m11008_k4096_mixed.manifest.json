@@ -1,0 +1,58 @@
+{
+  "schema": "PIMPlan-v1",
+  "problem": {
+    "m": 11008,
+    "k": 4096,
+    "alpha": 1.0,
+    "beta": 0.0
+  },
+  "hardware": {
+    "tile_m": 32,
+    "tile_k": 32,
+    "native_bf16_lanes": 16,
+    "parallel_output_pus": 32,
+    "accumulator_slots": 4,
+    "layout": "AIM_PACKED_V1"
+  },
+  "schedule": "bos",
+  "bos_group": 4,
+  "m_tiles": 344,
+  "k_tiles": 128,
+  "instruction_count": 44032,
+  "static_pc": 4206592,
+  "configs": [
+    {
+      "cfg_id": 0,
+      "valid_rows": 32,
+      "valid_cols": 32,
+      "layout": "AIM_PACKED_V1"
+    }
+  ],
+  "trace": "artifacts\\ffn_up_m11008_k4096_mixed.jsonl",
+  "page_policy": "mixed",
+  "address_mode": "replay",
+  "numerically_checked": false,
+  "allocations": {
+    "weights": {
+      "va": 17592186044416,
+      "va_hex": "0x100000000000",
+      "host_va": 1623218749504,
+      "host_va_hex": "0x179ef608040",
+      "length": 90177536
+    },
+    "vector": {
+      "va": 17592278319104,
+      "va_hex": "0x100005800000",
+      "host_va": 1623128157616,
+      "host_va_hex": "0x179e9fa2db0",
+      "length": 8192
+    },
+    "result": {
+      "va": 17592278331392,
+      "va_hex": "0x100005803000",
+      "host_va": 1623128284704,
+      "host_va_hex": "0x179e9fc1e20",
+      "length": 22016
+    }
+  }
+}
