@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pim-gemv-stack"
-version = "0.1.0"
-description = "Research runtime, trace generator, and translation-prefetch simulator for VA-based AiM-style PIM GEMV"
+version = "0.3.0"
+description = "Explainable VA-footprint trace stack for AiM-style packed PIM GEMV"
 requires-python = ">=3.10"
-dependencies = ["numpy>=2.0"]
+dependencies = ["numpy>=1.24"]
 
 [tool.setuptools]
 packages = ["pimstack"]

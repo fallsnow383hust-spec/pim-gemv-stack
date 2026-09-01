@@ -1,217 +1,186 @@
-# PIM GEMV 软件栈与地址翻译预取实验原型
+# PIM GEMV Trace Stack
 
-这是一个面向论文研究的可执行原型，用于把一个 BF16 GEMV 降低为 32×32 的
-`PIM_GEMV` 事件，并评估地址翻译预取器。它刻意把以下四件事分开：
+本仓库生成面向地址翻译研究的、可解释的 PIM GEMV 指令 trace。当前版本只负责软件 lowering、packed weight、CPU/PIM 功能正确性和访存足迹；不设计或评估 translation prefetcher。
 
-1. `AIM_PACKED_V1` 决定权重怎样打包；
-2. `PIMPlan` 决定 tile 集合及 AS/OS/BOS 指令顺序；
-3. runtime 绑定实际宿主缓冲区地址，并生成可控的体系结构 VA/页表；
-4. simulator 只消费可见的 PC、operand VA、TILECFG 和页表，统计预取效果。
+## 当前架构约定
 
-当前版本适合先设计和筛选预取器。论文最终的 full-system 结果仍应把相同 trace
-schema 接入 gem5，并加入普通 CPU memory references、STLB/PTW 竞争和 shootdown。
+- 数学语义：`y[M] = W[M,K] * x[K]`。
+- Weight、vector 和 result 为 BF16，内部累加为 FP32。
+- 一条宏指令固定消费一个 `32×32` weight tile 和一个32元素 vector tile，产生32元素 result tile。
+- `valid_rows` 表示尾块中有效的 M/output 行数；`valid_cols` 表示有效的 K/reduction 列数。它们只用于尾块屏蔽，不允许任意计算粒度。
+- lowering 固定为 M-major：一个输出tile的全部K tile完成后，再处理下一个输出tile。
+- `INIT/ACC/FINAL/SINGLE` 明确FP32累加器的生命周期。
+- 指令携带 matrix、vector、result 三个虚拟地址；地址翻译后怎样映射到DDR5 Channel/Bank/Row/Column不属于当前trace栈。
 
-## 已实现的语义
+## Weight packing
 
-- BF16 权重和 activation，FP32 partial sum，BF16 最终写回；
-- 固定 32×32 tile，`valid_rows/valid_cols` 只表示 K/M 尾块；
-- 单一 `PIM_GEMV` 加 `first_k/last_k`，不需要三条独立 opcode；
-- `matrix_va` 只能指向 `AIM_PACKED_V1`，不能直接指向普通 row-major 权重；
-- activation-stationary、output-stationary、bounded output-stationary；
-- 同一个 PIMPlan 驱动 reference execution 和 trace backend；
-- trace 同时记录实际 NumPy `host_va` 和用于受控页面实验的 `va`；
-- 4KB、2MB、1GB 和 mixed 页表；
-- demand-only、next-page、stride、PIM-window 四种翻译策略；
-- stall、TLB hit、prefetch accuracy/coverage/timeliness/unused 等指标。
-
-## 目录
+布局ID为：
 
 ```text
-pimstack/model.py       ISA、shape、schedule 和硬件配置
-pimstack/packing.py     AIM_PACKED_V1 persistent weight packing
-pimstack/plan.py        GEMV -> 32×32 PIM_GEMV lowering
-pimstack/runtime.py     实际缓冲区、VA 绑定、FP32 reference backend
-pimstack/vm.py          4K/2M/1G/mixed 页表回放
-pimstack/trace.py       JSONL trace schema
-pimstack/prefetch.py    可插拔预取器接口与基线
-pimstack/simulator.py   TLB、page walk 和预取时序模型
-examples/               自定义预取器示例
-tests/                  数值、尾块、页面和预取回归测试
+PIM_TILE_M32K32_ROW_INNER_V1
 ```
 
-## 直接运行
+外层将 `W[M,K]` 保存成连续的32×32 tile：
 
-本工作区可用的 Python 为：
-
-```powershell
-$PY = 'C:\Users\feiya\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+```text
+W00, W01, W02, ..., W10, W11, W12, ...
 ```
 
-先生成一个带数值校验的小 trace：
+tile内部仍是普通row-major，不做软件Bank/PU swizzle。地址公式为：
 
-```powershell
-& $PY -m pimstack generate `
-  --m 96 --k 160 --schedule bos --bos-group 4 `
-  --page-policy 4k --address-mode replay --check `
-  --output artifacts/demo_4k.jsonl
+```text
+matrix_tile_va = packed_base + (mb*K_tiles + kb)*2048
+vector_tile_va = vector_base + kb*64
+result_tile_va = result_base + mb*64
 ```
 
-比较四种预取策略：
+CPU可以读取同一份packed weight，但必须使用理解该tile布局的CPU kernel，不能把裸指针直接当作普通row-major矩阵传给标准BLAS。本仓库的 `cpu_gemm_from_packed()` 是功能正确性后端，不是Xeon 6性能优化内核。
 
-```powershell
-& $PY -m pimstack simulate artifacts/demo_4k.jsonl `
-  --prefetchers demand,next-page,stride,pim-window `
-  --distance 8 --tlb-entries 64 --walk-latency 120 --issue-gap 8 `
-  --metrics artifacts/demo_4k.metrics.json
+## 指令阶段与真实内存足迹
+
+每条指令总是读取：
+
+```text
+matrix：2048B
+vector：64B
 ```
 
-生成 LLM FFN up/gate 常见的 `M=11008, K=4096` trace 时，不必生成随机权重：
+Result行为为：
 
-```powershell
-& $PY -m pimstack generate `
-  --m 11008 --k 4096 --schedule bos --bos-group 4 `
-  --page-policy mixed --address-mode replay `
-  --output artifacts/ffn_up_mixed.jsonl
+| 阶段 | beta=0 | beta=1 |
+|---|---|---|
+| INIT | 不访问result | 读取初始result |
+| ACC | 不访问result | 不访问result |
+| FINAL | 写回BF16 result | 写回BF16 result |
+| SINGLE | 写回BF16 result | 读改写result |
+
+中间FP32 partial sum留在逻辑累加缓冲区中，不产生虚拟内存足迹。
+
+## 单个shape生成
+
+```bash
+python -m pimstack generate \
+  --m 11008 \
+  --k 4096 \
+  --page-policy 4k \
+  --address-mode replay \
+  --mmu-profile configs/xeon6_mmu_baseline.json \
+  --output artifacts/ffn_up.jsonl
 ```
 
-这会分配真实的 packed weight/vector/result 缓冲区，但不做昂贵的数值计算。
+小shape可以增加 `--check`，生成随机BF16数据并对比CPU packed-GEMM与PIM lowering的结果：
 
-## host VA 与 replay VA 为什么同时存在
-
-`host_va` 是本次 Python 进程真实分配得到的指针，用来证明 buffer 生命周期、大小和
-tile offset 不是公式伪造的。普通用户进程无法可靠申请 1GB huge page，也无法保证
-NumPy 指针按 1GB 对齐。因此受控页面实验使用 `va`：runtime loader 保留真实的
-allocation size 和 tile offsets，只把整个 allocation 重定位到适合 4K/2M/1G 的
-虚拟区域。预取器只看到 `va`，不会看到 `host_va`。
-
-如果要直接使用实际进程地址，使用：
-
-```powershell
---page-policy 4k --address-mode host
+```bash
+python -m pimstack generate --m 37 --k 65 --check --output artifacts/tail.jsonl
 ```
 
-非 4KB policy 必须使用 `replay`，避免生成架构上不可能的未对齐 huge-page 映射。
+每次生成五个互相关联的文件：
 
-## Trace 中一条 PIM_OP
+| 文件 | 内容 |
+|---|---|
+| `*.jsonl` | 完整PIM动态指令、VM映射和逐操作数页面足迹 |
+| `*.pim.s` | 可读伪汇编；通过 `seq` 与JSONL一一对应 |
+| `*.accesses.csv` | 每行一个“指令×操作数×页面”访问，便于脚本分析 |
+| `*.explain.json` | stride、重复模式、字节数、页引用数和汇编/trace示例 |
+| `*.manifest.json` | shape、布局、文件路径、分配地址和MMU参数快照 |
 
-```json
-{
-  "event": "PIM_OP",
-  "pc": 4206592,
-  "phase": "FIRST",
-  "matrix_va": 17592186044416,
-  "vector_va": 17592192335872,
-  "result_va": 17592192344064,
-  "valid_rows": 32,
-  "valid_cols": 32,
-  "footprints": [
-    {"operand": "matrix", "access": "R", "length": 2048, "required_now": true},
-    {"operand": "vector", "access": "R", "length": 64, "required_now": true},
-    {"operand": "result", "access": "W", "length": 64, "required_now": false}
-  ]
-}
+`*.pim.s` 是研究用伪ISA汇编，不是Xeon 6能够直接执行的x86机器码。服务器实际执行的是lowering和trace generator。
+
+## 批量生成不同shape和页面大小
+
+默认suite包含：
+
+- `4096×4096`；
+- `11008×4096`；
+- `4096×11008`；
+- 带M/K尾块的 `4103×4097`；
+- 4KB主实验；
+- 2MB和1GB sensitivity。
+
+运行：
+
+```bash
+python -m pimstack suite --config configs/xeon6_trace_suite.json
 ```
 
-`mb/kb` 会被写入 trace 供离线归类，但自定义硬件预取器不应使用它们。硬件策略只能
-使用 PC、ASID、operand VA、访问权限、TILECFG 和正常的历史状态。
+输出位于：
 
-## 写自己的预取器
-
-继承 `TranslationPrefetcher`：
-
-```python
-class MyPrefetcher(TranslationPrefetcher):
-    name = "my-prefetcher"
-
-    def on_decode(self, index, operations, api):
-        # 选择一个未来已进入 decode/prepare window 的 PIM instruction
-        target = index + 4
-        if target < len(operations):
-            for fp in operations[target]["footprints"]:
-                api.prefetch_interval(fp["va"], fp["length"])
-
-    def on_demand(self, context, api):
-        # 可选：根据 PC/operand 的历史 translation stream 学习
-        pass
+```text
+artifacts/server_runs/xeon6_traces_v3/
 ```
 
-完整可运行示例见 `examples/custom_prefetcher.py`。
-
-## 运行测试
-
-```powershell
-& $PY -m unittest discover -s tests -v
-```
-
-## 在 Linux/Xeon 服务器上运行
-
-核心软件栈只依赖 Python 3.10+ 和 NumPy，不依赖 Windows。克隆仓库后执行：
+## Xeon 6服务器部署
 
 ```bash
 git clone https://github.com/fallsnow383hust-spec/pim-gemv-stack.git
 cd pim-gemv-stack
 bash scripts/setup_server.sh
 source .venv/bin/activate
+bash scripts/generate_server_traces.sh
 ```
 
-先跑一个很小的端到端实验，确认 trace 生成、模拟和结果分析全部正常：
+脚本同时保存：
 
-```bash
-python scripts/run_prefetch_sweep.py --quick
+- `lscpu`；
+- Linux kernel；
+- base page size；
+- huge-page状态；
+- NUMA拓扑。
+
+模型中的MMU参数来自 `configs/xeon6_mmu_baseline.json`。这些是论文建模参数，不宣称由服务器硬件自动探测得到。
+
+## MMU主baseline
+
+| 组件 | 参数 |
+|---|---|
+| Page table | x86-64四级radix；4KB主实验 |
+| L1 ITLB | 128 entries，8-way，1 cycle，4 MSHR |
+| L1 DTLB | 64 entries，4-way，1 cycle，4 MSHR |
+| STLB | 1536 entries，6-way，8 cycles，4 MSHR |
+| PTW | 最多4个并发miss；每周期启动1个walk |
+| PSC | 三层split，2 cycles；PML4 2-entry FA、PDP 4-entry FA、PD 32-entry 4-way |
+| Translation prefetch buffer | 64 entries，FA，2 cycles；当前只记录参数，不运行预取策略 |
+| Replacement | LRU主baseline；pseudo-LRU sensitivity |
+| Page size | 4KB主实验；2MB/1GB sensitivity |
+| PTE line | 64B，即8个8B PTE |
+
+JSONL和CSV中的每个page reference都包含：
+
+```text
+VPN、PFN、page offset、PML4/PDP/PD/PT index、
+terminal level、terminal PTE cache-line和slot
 ```
 
-结果位于 `artifacts/server_runs/quick/`：
+## 地址规律
 
-- `traces/*.jsonl`：可回放的 PIM 指令和虚拟地址 trace；
-- `raw_results.csv`：每个预取器和距离的原始指标；
-- `recommendations.csv`：每个场景中通过准确率/无效预取约束的推荐策略；
-- `aggregate.csv`：跨场景的几何平均 speedup 和平均预取指标；
-- `resolved_config.json`：实验使用的完整配置和 Python 版本。
+在M-major lowering和当前packed布局下：
 
-正式扫描使用提供的配置模板：
+- Matrix VA每条指令增加2048B，形成连续扫描。
+- Vector VA以64B为步长扫描K，进入下一个M tile时回到vector base。
+- Result VA在同一个M tile的所有K操作中不变，然后增加64B。
+- `beta=0`时，result只在FINAL/SINGLE形成真实内存写足迹。
+- 每个4KB页面通常容纳两个2048B matrix tile。
 
-```bash
-cp configs/server_sweep.example.json configs/xeon6.json
-# 修改 configs/xeon6.json 中的 workload 和 MMU 参数
-python scripts/run_prefetch_sweep.py --config configs/xeon6.json
+这种布局意味着普通next-page行为会是将来预取实验的重要强baseline。当前版本不人为使用低效row-major gather来制造更多TLB miss。
+
+## 代码结构
+
+```text
+pimstack/packing.py      32×32 tile-major packing和地址公式
+pimstack/cpu_backend.py  CPU读取同一packed权重的功能后端
+pimstack/plan.py         M-major GEMV lowering和INIT/ACC/FINAL语义
+pimstack/runtime.py      绑定VA、实际内存足迹和页面覆盖
+pimstack/assembly.py     一一对应的PIM伪汇编
+pimstack/report.py       CSV和可解释性报告
+pimstack/trace.py        JSONL schema v3
+pimstack/vm.py           4KB/2MB/1GB映射和四级页表索引
+pimstack/pipeline.py     单shape与suite生成入口
 ```
 
-脚本会复用已经生成的 trace。只有 lowering、schedule、页面策略发生变化时才需要重建；
-需要强制重建时添加 `--force-traces`。
+## 当前边界
 
-采集服务器的 CPU、NUMA 和页面配置：
-
-```bash
-bash scripts/collect_server_profile.sh artifacts/server_profile.txt
-```
-
-### 如何读推荐结果
-
-`cycle_speedup` 和 `stall_reduction` 都以 demand-only 为基线。选择算法时不要只看
-stall，至少同时检查：
-
-- `accuracy`：发出的预取中最终有多少被使用；
-- `coverage`：原本会 demand walk 的翻译中有多少被预取覆盖；
-- `timely_fraction`：有用预取中有多少在需求到达前完成；
-- `unused_rate`：预取后从未使用的比例；
-- `prefetches_per_demand`：预取对 walker/队列施加的额外压力。
-
-模板默认只推荐 accuracy 不低于 50%、unused rate 不高于 50% 且确实降低 cycles 的
-策略。这只是第一轮筛选条件，接入带 walker 带宽和 STLB/PTW 竞争的 ChampSim 后还要
-重新排名。
-
-这里生成的是由给定 `M/K`、layout 和 schedule 确定的**合成 PIM lowering trace**，
-不是从 Xeon 服务器上自动捕获的真实 LLM 推理 trace。要得到模型实际执行的 GEMV
-shape 序列，后续还需要在 PyTorch/推理框架的 GEMV dispatch 层记录 `M/K/batch/layer`
-并调用同一个 lowering 后端。
-
-## 当前实验边界
-
-- 该原型模拟 translation readiness，不模拟 DDR5 command timing；
-- page walks 当前使用固定 latency，尚未限制 walker 数量和 walk-cache；
-- PIM event 已完整，普通 CPU memory trace 的采集/合并接口留给 gem5/Pin 后端；
-- mixed policy 默认：大权重优先 1GB/2MB，vector/result 用 4KB；
-- layout 与 schedule 的选择不读取 TLB miss、page size 或 predictor 状态。
-
-这些边界是有意保留的：先验证地址翻译预取器的机制，再逐步加入 PTW 资源竞争，避免
-一开始把软件、DDR5 时序和预取器混在一起而无法定位收益来源。
+- 没有真实PIM硬件，因此不执行真实AiM命令。
+- 没有实现DDR5物理地址到Channel/Bank/Row/Column的映射。
+- 没有实现高性能Xeon 6 AMX/AVX-512 packed-GEMM kernel；现有CPU后端用于功能验证。
+- 没有建模page fault；PIM buffer被假定已驻留并具有合法页表项。
+- 没有运行或选择translation prefetcher。

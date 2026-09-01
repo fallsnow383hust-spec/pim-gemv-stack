@@ -1,0 +1,57 @@
+{
+  "schema": "pim-gemv-mmu-profile-v1",
+  "name": "xeon6_pim_translation_baseline",
+  "status": "paper modeling parameters; not auto-detected host specifications",
+  "page_table": {
+    "type": "x86-64 radix",
+    "levels": 4,
+    "base_page_bytes": 4096,
+    "pte_bytes": 8,
+    "pte_cache_line_bytes": 64,
+    "ptes_per_cache_line": 8
+  },
+  "l1_itlb": {
+    "entries": 128,
+    "ways": 8,
+    "latency_cycles": 1,
+    "mshrs": 4,
+    "role": "retained for completeness; not the primary data path"
+  },
+  "l1_dtlb": {
+    "entries": 64,
+    "ways": 4,
+    "latency_cycles": 1,
+    "mshrs": 4
+  },
+  "stlb": {
+    "entries": 1536,
+    "ways": 6,
+    "latency_cycles": 8,
+    "mshrs": 4
+  },
+  "page_table_walker": {
+    "max_concurrent_misses": 4,
+    "walks_initiated_per_cycle": 1
+  },
+  "page_structure_cache": {
+    "organization": "three-level split PSC",
+    "latency_cycles": 2,
+    "pml4": {"entries": 2, "ways": 2},
+    "pdp": {"entries": 4, "ways": 4},
+    "pd": {"entries": 32, "ways": 4}
+  },
+  "translation_prefetch_buffer": {
+    "entries": 64,
+    "ways": 64,
+    "latency_cycles": 2,
+    "note": "recorded only; no prefetch policy is implemented or evaluated in this artifact version"
+  },
+  "replacement": {
+    "baseline": "LRU",
+    "sensitivity": ["pseudo-LRU"]
+  },
+  "page_sizes": {
+    "main": [4096],
+    "sensitivity": [2097152, 1073741824]
+  }
+}

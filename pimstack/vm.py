@@ -198,3 +198,62 @@ class PageTable:
                 seen.add(pte.key)
             cursor = min(end, pte.va_end)
         return pages
+
+
+def x86_64_page_table_indices(va: int, page_size: int) -> dict[str, int | str | None]:
+    """Decode canonical four-level radix indices for one virtual address.
+
+    A 4 KiB translation terminates at PT, a 2 MiB translation at PD, and a
+    1 GiB translation at PDP.  A 64-byte page-table cache line contains eight
+    8-byte entries, so the terminal entry's line and slot are also reported.
+    """
+
+    indices = {
+        "pml4": (va >> 39) & 0x1FF,
+        "pdp": (va >> 30) & 0x1FF,
+        "pd": (va >> 21) & 0x1FF,
+        "pt": (va >> 12) & 0x1FF,
+    }
+    if page_size == PAGE_4K:
+        terminal_level = "PT"
+        terminal_index = indices["pt"]
+    elif page_size == PAGE_2M:
+        terminal_level = "PD"
+        terminal_index = indices["pd"]
+    elif page_size == PAGE_1G:
+        terminal_level = "PDP"
+        terminal_index = indices["pdp"]
+    else:
+        raise ValueError(f"unsupported x86-64 page size: {page_size}")
+    return {
+        **indices,
+        "terminal_level": terminal_level,
+        "terminal_index": terminal_index,
+        "terminal_pte_line": terminal_index // 8,
+        "terminal_pte_slot": terminal_index % 8,
+    }
+
+
+def page_interval_record(pte: PTE, va: int, length: int) -> dict:
+    """Describe the byte intersection between an interval and one PTE."""
+
+    start = max(va, pte.va_base)
+    end = min(va + length, pte.va_end)
+    if start >= end:
+        raise ValueError("interval does not intersect PTE")
+    return {
+        "allocation": pte.allocation,
+        "va_base": pte.va_base,
+        "va_base_hex": hex(pte.va_base),
+        "pa_base": pte.pa_base,
+        "pa_base_hex": hex(pte.pa_base),
+        "page_size": pte.page_size,
+        "vpn": pte.va_base // pte.page_size,
+        "vpn_4k": pte.va_base // PAGE_4K,
+        "pfn": pte.pa_base // pte.page_size,
+        "access_va": start,
+        "access_va_hex": hex(start),
+        "page_offset": start - pte.va_base,
+        "bytes": end - start,
+        "page_table": x86_64_page_table_indices(start, pte.page_size),
+    }

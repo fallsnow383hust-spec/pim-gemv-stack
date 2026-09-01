@@ -6,9 +6,10 @@ from .model import (
     HardwareContext,
     PagePolicy,
     Phase,
-    Schedule,
+    TileOrder,
 )
-from .packing import PackedWeights, pack_weights
+from .cpu_backend import cpu_gemm_from_packed
+from .packing import PackedWeights, pack_weights, unpack_weights
 from .plan import PIMPlan, compile_plan
 from .runtime import PIMRuntime, RuntimeBuffers, allocate_runtime_buffers
 
@@ -18,9 +19,11 @@ __all__ = [
     "HardwareContext",
     "PagePolicy",
     "Phase",
-    "Schedule",
+    "TileOrder",
     "PackedWeights",
     "pack_weights",
+    "unpack_weights",
+    "cpu_gemm_from_packed",
     "PIMPlan",
     "compile_plan",
     "PIMRuntime",

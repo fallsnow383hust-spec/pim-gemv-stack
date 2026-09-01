@@ -10,4 +10,6 @@ VENV_DIR="${VENV_DIR:-${ROOT_DIR}/.venv}"
 "${VENV_DIR}/bin/python" -m pip install -e "${ROOT_DIR}"
 "${VENV_DIR}/bin/python" -m unittest discover -s "${ROOT_DIR}/tests" -v
 
-printf '\nServer environment is ready. Activate it with:\n  source %s/bin/activate\n' "${VENV_DIR}"
+printf '\nServer environment is ready. Activate and generate traces with:\n'
+printf '  source %s/bin/activate\n' "${VENV_DIR}"
+printf '  bash scripts/generate_server_traces.sh\n'

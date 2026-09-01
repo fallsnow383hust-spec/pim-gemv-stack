@@ -4,8 +4,16 @@ __pycache__/
 .venv/
 artifacts/*.jsonl
 artifacts/*.metrics.json
+artifacts/*.manifest.json
+artifacts/*.explain.json
+artifacts/*.accesses.csv
+artifacts/*.pim.s
 artifacts/**/*.jsonl
 artifacts/**/*.metrics.json
+artifacts/**/*.manifest.json
+artifacts/**/*.explain.json
+artifacts/**/*.accesses.csv
+artifacts/**/*.pim.s
 artifacts/server_runs/
 tmp/
 output/

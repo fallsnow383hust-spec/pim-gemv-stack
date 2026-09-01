@@ -6,25 +6,32 @@ from dataclasses import dataclass
 from enum import Enum
 
 
-class Schedule(str, Enum):
-    ACTIVATION_STATIONARY = "as"
-    OUTPUT_STATIONARY = "os"
-    BOUNDED_OUTPUT_STATIONARY = "bos"
+class TileOrder(str, Enum):
+    """Architectural order of logical 32x32 GEMV tiles.
+
+    The artifact intentionally exposes one conservative order.  Alternative
+    stationary dataflows require explicit buffer residency and spill models;
+    a loop interchange alone is not a hardware dataflow.
+    """
+
+    M_MAJOR = "m-major"
 
 
 class Phase(str, Enum):
-    FIRST = "FIRST"
+    """Architectural accumulator stage of one 32x32 macro instruction."""
+
+    INIT = "INIT"
     ACC = "ACC"
-    LAST = "LAST"
+    FINAL = "FINAL"
     SINGLE = "SINGLE"
 
     @property
-    def first_k(self) -> bool:
-        return self in (Phase.FIRST, Phase.SINGLE)
+    def initializes_accumulator(self) -> bool:
+        return self in (Phase.INIT, Phase.SINGLE)
 
     @property
-    def last_k(self) -> bool:
-        return self in (Phase.LAST, Phase.SINGLE)
+    def writes_result(self) -> bool:
+        return self in (Phase.FINAL, Phase.SINGLE)
 
 
 class PagePolicy(str, Enum):
@@ -68,26 +75,14 @@ class GemvProblem:
 class HardwareContext:
     tile_m: int = 32
     tile_k: int = 32
-    native_bf16_lanes: int = 16
-    parallel_output_pus: int = 32
-    accumulator_slots: int = 4
-    layout: str = "AIM_PACKED_V1"
+    accumulator_slots: int = 1
+    layout: str = "PIM_TILE_M32K32_ROW_INNER_V1"
 
     def validate(self) -> None:
         if self.tile_m != 32 or self.tile_k != 32:
             raise ValueError("This artifact implements the fixed 32x32 ISA tile")
-        if self.native_bf16_lanes <= 0 or self.parallel_output_pus <= 0:
-            raise ValueError("Native lane/PU counts must be positive")
-        if self.tile_k % self.native_bf16_lanes:
-            raise ValueError("tile_k must be divisible by native_bf16_lanes")
-        if self.tile_m % self.parallel_output_pus:
-            raise ValueError("tile_m must be divisible by parallel_output_pus")
-
-    @property
-    def native_mac_waves(self) -> int:
-        return (self.tile_k // self.native_bf16_lanes) * (
-            self.tile_m // self.parallel_output_pus
-        )
+        if self.accumulator_slots < 1:
+            raise ValueError("at least one output-tile accumulator is required")
 
     @property
     def matrix_tile_bytes(self) -> int:

@@ -9,9 +9,16 @@ import numpy as np
 
 from .bf16 import bf16_to_fp32, fp32_to_bf16
 from .model import AddressMode, GemvProblem, PagePolicy
-from .packing import PackedWeights, allocate_packed_weights, pack_weights
+from .packing import PackedWeights, aligned_array, allocate_packed_weights, pack_weights
 from .plan import PIMPlan
-from .vm import Allocation, MappingSegment, PageTable, create_allocations, create_mapping_segments
+from .vm import (
+    Allocation,
+    MappingSegment,
+    PageTable,
+    create_allocations,
+    create_mapping_segments,
+    page_interval_record,
+)
 
 
 @dataclass
@@ -33,21 +40,26 @@ class RuntimeBuffers:
 class Footprint:
     operand: str
     access: str
+    allocation: str
+    allocation_offset: int
     va: int
     host_va: int
     length: int
-    required_now: bool
+    pages: tuple[dict, ...]
 
     def to_json(self) -> dict:
         return {
             "operand": self.operand,
             "access": self.access,
+            "allocation": self.allocation,
+            "allocation_offset": self.allocation_offset,
+            "allocation_offset_hex": hex(self.allocation_offset),
             "va": self.va,
             "va_hex": hex(self.va),
             "host_va": self.host_va,
             "host_va_hex": hex(self.host_va),
             "length": self.length,
-            "required_now": self.required_now,
+            "pages": list(self.pages),
         }
 
 
@@ -56,10 +68,12 @@ class BoundOperation:
     seq: int
     pc: int
     asid: int
+    asm_id: str
+    asm: str
     cfg_id: int
     phase: str
-    first_k: bool
-    last_k: bool
+    initializes_accumulator: bool
+    writes_result: bool
     mb: int
     kb: int
     valid_rows: int
@@ -70,7 +84,7 @@ class BoundOperation:
     matrix_host_va: int
     vector_host_va: int
     result_host_va: int
-    native_mac_waves: int
+    address_derivation: dict
     footprints: tuple[Footprint, ...]
 
     def to_json(self) -> dict:
@@ -80,10 +94,12 @@ class BoundOperation:
             "pc": self.pc,
             "pc_hex": hex(self.pc),
             "asid": self.asid,
+            "asm_id": self.asm_id,
+            "asm": self.asm,
             "cfg_id": self.cfg_id,
             "phase": self.phase,
-            "first_k": self.first_k,
-            "last_k": self.last_k,
+            "initializes_accumulator": self.initializes_accumulator,
+            "writes_result": self.writes_result,
             "mb": self.mb,
             "kb": self.kb,
             "valid_rows": self.valid_rows,
@@ -97,7 +113,7 @@ class BoundOperation:
             "matrix_host_va": self.matrix_host_va,
             "vector_host_va": self.vector_host_va,
             "result_host_va": self.result_host_va,
-            "native_mac_waves": self.native_mac_waves,
+            "address_derivation": self.address_derivation,
             "footprints": [fp.to_json() for fp in self.footprints],
         }
 
@@ -122,8 +138,8 @@ def allocate_runtime_buffers(
 
     padded_k = packed.k_tiles * hardware.tile_k
     padded_m = packed.m_tiles * hardware.tile_m
-    x_bits = np.zeros(padded_k, dtype=np.uint16)
-    y_bits = np.zeros(padded_m, dtype=np.uint16)
+    x_bits = aligned_array(padded_k, np.uint16, zero=True)
+    y_bits = aligned_array(padded_m, np.uint16, zero=True)
     if vector is not None:
         source = np.asarray(vector, dtype=np.float32).reshape(-1)
         if source.size != problem.k:
@@ -170,6 +186,31 @@ class PIMRuntime:
         self.mapping_segments: list[MappingSegment] = create_mapping_segments(allocations, page_policy)
         self.page_table = PageTable(self.mapping_segments)
 
+    def _footprint(
+        self,
+        operand: str,
+        access: str,
+        allocation: Allocation,
+        offset: int,
+        length: int,
+    ) -> Footprint:
+        va = allocation.va + offset
+        host_va = allocation.host_va + offset
+        pages = tuple(
+            page_interval_record(pte, va, length)
+            for pte in self.page_table.cover(va, length)
+        )
+        return Footprint(
+            operand=operand,
+            access=access,
+            allocation=allocation.name,
+            allocation_offset=offset,
+            va=va,
+            host_va=host_va,
+            length=length,
+            pages=pages,
+        )
+
     def iter_operations(self) -> Iterator[BoundOperation]:
         hw = self.plan.hardware
         weights = self.allocations["weights"]
@@ -187,36 +228,36 @@ class PIMRuntime:
             vector_host = vector.host_va + vector_offset
             result_host = result.host_va + result_offset
 
-            if template.phase.first_k and template.phase.last_k:
-                result_access = "RW" if self.plan.problem.beta == 1.0 else "W"
-                result_required = True
-            elif template.phase.first_k and self.plan.problem.beta == 1.0:
-                result_access = "R"
-                result_required = True
-            else:
-                result_access = "W"
-                result_required = template.phase.last_k
+            footprints: list[Footprint] = [
+                self._footprint("matrix", "R", weights, matrix_offset, hw.matrix_tile_bytes),
+                self._footprint("vector", "R", vector, vector_offset, hw.vector_tile_bytes),
+            ]
+            if template.phase.initializes_accumulator and self.plan.problem.beta == 1.0:
+                access = "RW" if template.phase.writes_result else "R"
+                footprints.append(
+                    self._footprint("result", access, result, result_offset, cfg.valid_rows * 2)
+                )
+            elif template.phase.writes_result:
+                footprints.append(
+                    self._footprint("result", "W", result, result_offset, cfg.valid_rows * 2)
+                )
 
-            footprints = (
-                Footprint("matrix", "R", matrix_va, matrix_host, hw.matrix_tile_bytes, True),
-                Footprint("vector", "R", vector_va, vector_host, hw.vector_tile_bytes, True),
-                Footprint(
-                    "result",
-                    result_access,
-                    result_va,
-                    result_host,
-                    cfg.valid_cols * 2,
-                    result_required,
-                ),
+            asm_id = f"pim_gemv_{template.phase.value.lower()}"
+            asm = (
+                f"pim.gemv.{template.phase.value.lower()} "
+                f"matrix={matrix_va:#x}, vector={vector_va:#x}, "
+                f"result={result_va:#x}, cfg={template.cfg_id}"
             )
             yield BoundOperation(
                 seq=template.ordinal,
-                pc=self.plan.static_pc,
+                pc=self.plan.pc_for_phase(template.phase),
                 asid=self.asid,
+                asm_id=asm_id,
+                asm=asm,
                 cfg_id=template.cfg_id,
                 phase=template.phase.value,
-                first_k=template.phase.first_k,
-                last_k=template.phase.last_k,
+                initializes_accumulator=template.phase.initializes_accumulator,
+                writes_result=template.phase.writes_result,
                 mb=template.mb,
                 kb=template.kb,
                 valid_rows=cfg.valid_rows,
@@ -227,36 +268,53 @@ class PIMRuntime:
                 matrix_host_va=matrix_host,
                 vector_host_va=vector_host,
                 result_host_va=result_host,
-                native_mac_waves=hw.native_mac_waves,
-                footprints=footprints,
+                address_derivation={
+                    "matrix": {
+                        "formula": "(mb * K_tiles + kb) * 2048",
+                        "offset": matrix_offset,
+                    },
+                    "vector": {"formula": "kb * 64", "offset": vector_offset},
+                    "result": {"formula": "mb * 64", "offset": result_offset},
+                },
+                footprints=tuple(footprints),
             )
 
     def execute_reference(self) -> np.ndarray:
         """Execute the exact PIMPlan with BF16 inputs and FP32 accumulation."""
 
         hw = self.plan.hardware
-        accum = np.zeros((self.plan.m_tiles, hw.tile_m), dtype=np.float32)
+        accum = np.zeros(hw.tile_m, dtype=np.float32)
+        active_mb: int | None = None
         for operation in self.iter_operations():
             mb, kb = operation.mb, operation.kb
-            vm, vk = operation.valid_cols, operation.valid_rows
-            if operation.first_k:
+            vm, vk = operation.valid_rows, operation.valid_cols
+            if operation.initializes_accumulator:
+                if active_mb is not None:
+                    raise RuntimeError("M-major lowering attempted to reuse the sole accumulator")
+                active_mb = mb
                 if self.plan.problem.beta == 1.0:
                     y0 = mb * hw.tile_m
-                    accum[mb, :vm] = bf16_to_fp32(self.buffers.result[y0 : y0 + vm])
+                    accum[:vm] = bf16_to_fp32(self.buffers.result[y0 : y0 + vm])
+                    accum[vm:].fill(0.0)
                 else:
-                    accum[mb].fill(0.0)
+                    accum.fill(0.0)
+            elif active_mb != mb:
+                raise RuntimeError("ACC/FINAL does not target the live output accumulator")
             tile = bf16_to_fp32(self.buffers.weights.tile(mb, kb))
             x0 = kb * hw.tile_k
             x_chunk = bf16_to_fp32(self.buffers.vector[x0 : x0 + hw.tile_k])
-            accum[mb, :vm] += tile[:vm, :vk] @ x_chunk[:vk]
-            if operation.last_k:
+            accum[:vm] += tile[:vm, :vk] @ x_chunk[:vk]
+            if operation.writes_result:
                 y0 = mb * hw.tile_m
-                self.buffers.result[y0 : y0 + vm] = fp32_to_bf16(accum[mb, :vm])
+                self.buffers.result[y0 : y0 + vm] = fp32_to_bf16(accum[:vm])
+                active_mb = None
+        if active_mb is not None:
+            raise RuntimeError("PIMPlan ended with an unfinished accumulator")
         return bf16_to_fp32(self.buffers.result[: self.plan.problem.m]).copy()
 
 
 def dense_reference_from_packed(buffers: RuntimeBuffers) -> np.ndarray:
-    """Schedule-independent golden result using the packed BF16 values."""
+    """Tile-order-independent golden result using the packed BF16 values."""
 
     packed = buffers.weights
     hw = packed.hardware

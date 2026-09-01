@@ -123,8 +123,8 @@ class TranslationSimulator:
                 "asid": operation["asid"],
                 "cfg_id": operation["cfg_id"],
                 "phase": operation["phase"],
-                "first_k": operation["first_k"],
-                "last_k": operation["last_k"],
+                "initializes_accumulator": operation["initializes_accumulator"],
+                "writes_result": operation["writes_result"],
                 "valid_rows": operation["valid_rows"],
                 "valid_cols": operation["valid_cols"],
                 "matrix_va": operation["matrix_va"],
@@ -136,7 +136,6 @@ class TranslationSimulator:
                         "access": fp["access"],
                         "va": fp["va"],
                         "length": fp["length"],
-                        "required_now": fp["required_now"],
                     }
                     for fp in operation["footprints"]
                 ],
@@ -186,8 +185,6 @@ class TranslationSimulator:
             required: list[tuple[PTE, str]] = []
             seen: set[tuple[int, int]] = set()
             for footprint in operation["footprints"]:
-                if not footprint["required_now"]:
-                    continue
                 for pte in self.page_table.cover(int(footprint["va"]), int(footprint["length"])):
                     if pte.key not in seen:
                         required.append((pte, str(footprint["operand"])))
