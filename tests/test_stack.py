@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import tempfile
 import unittest
@@ -14,7 +15,6 @@ from pimstack.model import (
     GemvProblem,
     HardwareContext,
     PagePolicy,
-    Phase,
     TileOrder,
     WeightLayout,
 )
@@ -93,10 +93,7 @@ class LoweringAndRuntimeTests(unittest.TestCase):
             [(op.mb, op.kb) for op in plan.operations],
             [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)],
         )
-        self.assertEqual(
-            [op.phase for op in plan.operations],
-            [Phase.INIT, Phase.ACC, Phase.FINAL, Phase.INIT, Phase.ACC, Phase.FINAL],
-        )
+        self.assertEqual({plan.static_pc}, {0x401000})
         for op in plan.operations:
             cfg = plan.configs[op.cfg_id]
             self.assertEqual(cfg.valid_rows, 5 if op.mb == 1 else 32)
@@ -113,7 +110,7 @@ class LoweringAndRuntimeTests(unittest.TestCase):
         actual = PIMRuntime(plan, buffers).execute_reference()
         np.testing.assert_array_equal(actual.view(np.uint32), expected.view(np.uint32))
 
-    def test_actual_memory_footprints_follow_phase_semantics(self) -> None:
+    def test_pim_ops_commit_pacc_and_result_is_a_separate_store(self) -> None:
         problem = GemvProblem(37, 65)
         plan = compile_plan(problem)
         buffers = allocate_runtime_buffers(problem, plan.hardware, trace_only=True)
@@ -129,17 +126,41 @@ class LoweringAndRuntimeTests(unittest.TestCase):
         )
         self.assertEqual(
             [[fp.operand for fp in op.footprints] for op in operations],
+            [["matrix", "vector"]] * 6,
+        )
+        self.assertEqual({op.pc for op in operations}, {0x401000})
+        self.assertEqual({op.destination_register for op in operations}, {"PACC0"})
+        self.assertTrue(all(not hasattr(op, "result_va") for op in operations))
+        events = list(runtime.iter_events())
+        self.assertEqual(
+            [getattr(event, "operation", "PIM_GEMV_ACC") for event in events],
             [
-                ["matrix", "vector"],
-                ["matrix", "vector"],
-                ["matrix", "vector", "result"],
-                ["matrix", "vector"],
-                ["matrix", "vector"],
-                ["matrix", "vector", "result"],
+                "PACC_ZERO",
+                "PIM_GEMV_ACC",
+                "PIM_GEMV_ACC",
+                "PIM_GEMV_ACC",
+                "PACC_STORE_BF16",
+                "PACC_ZERO",
+                "PIM_GEMV_ACC",
+                "PIM_GEMV_ACC",
+                "PIM_GEMV_ACC",
+                "PACC_STORE_BF16",
             ],
         )
-        self.assertEqual(operations[2].footprints[-1].length, 64)
-        self.assertEqual(operations[5].footprints[-1].length, 10)
+        stores = [event for event in events if getattr(event, "operation", "") == "PACC_STORE_BF16"]
+        self.assertEqual([event.footprints[0].length for event in stores], [64, 10])
+
+    def test_beta_one_loads_result_into_pacc_before_each_k_loop(self) -> None:
+        problem = GemvProblem(37, 65, beta=1.0)
+        plan = compile_plan(problem)
+        buffers = allocate_runtime_buffers(problem, plan.hardware, trace_only=True)
+        events = list(PIMRuntime(plan, buffers).iter_events())
+        loads = [event for event in events if getattr(event, "operation", "") == "PACC_LOAD_BF16"]
+        stores = [event for event in events if getattr(event, "operation", "") == "PACC_STORE_BF16"]
+        self.assertEqual(len(loads), 2)
+        self.assertEqual(len(stores), 2)
+        self.assertEqual([event.footprints[0].access for event in loads], ["R", "R"])
+        self.assertEqual([event.footprints[0].access for event in stores], ["W", "W"])
 
     def test_row_major_isa_base_expands_to_strided_pu_lane_footprints(self) -> None:
         problem = GemvProblem(37, 65)
@@ -192,10 +213,11 @@ class LoweringAndRuntimeTests(unittest.TestCase):
         buffers = allocate_runtime_buffers(problem, plan.hardware, trace_only=True)
         runtime = PIMRuntime(plan, buffers)
         text = assembly_text(runtime)
-        dynamic = [line for line in text.splitlines() if line.startswith("[")]
-        self.assertEqual(len(dynamic), plan.instruction_count)
-        for operation, line in zip(runtime.iter_operations(), dynamic):
-            self.assertIn(f"[{operation.seq:06d}]", line)
+        dynamic = [line for line in text.splitlines() if line.startswith("[E")]
+        self.assertEqual(len(dynamic), plan.architectural_instruction_count)
+        pim_dynamic = [line for line in dynamic if "/P" in line]
+        for operation, line in zip(runtime.iter_operations(), pim_dynamic):
+            self.assertIn(f"P{operation.seq:06d}", line)
             self.assertIn(operation.asm, line)
 
 
@@ -222,19 +244,52 @@ class TraceBundleTests(unittest.TestCase):
             for path in (
                 bundle.trace,
                 bundle.assembly,
+                bundle.pc_map_csv,
                 bundle.accesses_csv,
                 bundle.explanation,
                 bundle.manifest,
             ):
                 self.assertTrue(path.exists(), path)
             trace = read_trace(bundle.trace)
-            self.assertEqual(trace.header["schema"], "pim-gemv-trace-v4")
-            self.assertEqual(trace.plan["schema"], "PIMPlan-v4")
+            self.assertEqual(trace.header["schema"], "pim-gemv-trace-v5")
+            self.assertEqual(trace.plan["schema"], "PIMPlan-v5")
             self.assertEqual(len(trace.operations), 6)
+            self.assertEqual(len(trace.arch_operations), 4)
+            self.assertEqual(len(trace.events), 10)
             self.assertIn("asm", trace.operations[0])
+            self.assertEqual(trace.operations[0]["destination_register"], "PACC0")
+            self.assertNotIn("result_va", trace.operations[0])
             self.assertIn("pages", trace.operations[0]["footprints"][0])
+            with bundle.pc_map_csv.open(encoding="utf-8") as handle:
+                pc_rows = list(csv.DictReader(handle))
+            self.assertEqual(len(pc_rows), 10)
+            pim_rows = [row for row in pc_rows if row["event"] == "PIM_OP"]
+            self.assertEqual({row["pc"] for row in pim_rows}, {"0x401000"})
+            self.assertEqual(pim_rows[0]["active_matrix_values"], "W[0:32,0:32]")
+            self.assertEqual(pim_rows[0]["vector_32bf16_block"], "x_pad[0:32]")
+            self.assertEqual(pim_rows[0]["active_vector_values"], "x[0:32]")
+            self.assertEqual(pim_rows[-1]["active_matrix_values"], "W[32:37,64:65]")
+            self.assertEqual(
+                pim_rows[-1]["nominal_matrix_tile"], "W_tile[32:64,64:96]"
+            )
+            self.assertEqual(pim_rows[-1]["vector_32bf16_block"], "x_pad[64:96]")
+            self.assertTrue(all(not row["result_va"] for row in pim_rows))
+            store_rows = [row for row in pc_rows if row["operation"] == "PACC_STORE_BF16"]
+            self.assertEqual(len(store_rows), 2)
+            self.assertTrue(all(row["result_va"] for row in store_rows))
             explanation = json.loads(bundle.explanation.read_text(encoding="utf-8"))
-            self.assertEqual(explanation["lowering"]["instructions"], 6)
+            self.assertEqual(explanation["lowering"]["pim_instructions"], 6)
+            self.assertFalse(
+                explanation["lowering"]["pc_model"]["pc_identifies_tile"]
+            )
+            self.assertEqual(
+                explanation["pc_operand_segment_deltas"]["0x401000:matrix"],
+                {"2048": 5},
+            )
+            self.assertEqual(
+                explanation["pc_operand_segment_deltas"]["0x401000:vector"],
+                {"-128": 1, "64": 4},
+            )
 
     def test_suite_generates_different_shapes_and_page_sizes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

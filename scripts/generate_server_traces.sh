@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PYTHON_BIN="${PYTHON_BIN:-${ROOT_DIR}/.venv/bin/python}"
 CONFIG="${1:-${ROOT_DIR}/configs/xeon6_trace_suite.json}"
-PROFILE_OUT="${2:-${ROOT_DIR}/artifacts/server_runs/xeon6_traces_v4/server_profile.txt}"
+PROFILE_OUT="${2:-${ROOT_DIR}/artifacts/server_runs/xeon6_traces_v5/server_profile.txt}"
 
 cd "${ROOT_DIR}"
 mkdir -p "$(dirname "${PROFILE_OUT}")"

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pim-gemv-stack"
-version = "0.4.0"
-description = "Explainable VA-footprint traces for packed and row-major AiM-style PIM GEMV"
+version = "0.5.0"
+description = "Explainable architectural-PACC VA traces for AiM-style PIM GEMV"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
 

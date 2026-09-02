@@ -1,0 +1,17 @@
+{
+  "schema": "pim-gemv-trace-suite-config-v3",
+  "output_dir": "artifacts/disassembly_cases",
+  "address_mode": "replay",
+  "asid": 1,
+  "check": true,
+  "mmu_profile": "xeon6_mmu_baseline.json",
+  "weight_layouts": ["packed", "row-major"],
+  "page_policies": ["4k", "2m"],
+  "workloads": [
+    {"name": "one_k_tile_tail", "m": 17, "k": 29},
+    {"name": "one_k_tile_exact", "m": 32, "k": 32},
+    {"name": "two_k_tiles", "m": 64, "k": 64},
+    {"name": "m_and_k_tail", "m": 37, "k": 65},
+    {"name": "long_same_pc_loop", "m": 33, "k": 129}
+  ]
+}

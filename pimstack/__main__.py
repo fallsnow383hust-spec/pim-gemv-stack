@@ -36,10 +36,14 @@ def generate_trace(args: argparse.Namespace) -> Path:
             {
                 "trace": str(bundle.trace),
                 "assembly": str(bundle.assembly),
+                "pc_map_csv": str(bundle.pc_map_csv),
                 "accesses_csv": str(bundle.accesses_csv),
                 "explanation": str(bundle.explanation),
                 "manifest": str(bundle.manifest),
-                "instructions": bundle.metadata["instruction_count"],
+                "pim_instructions": bundle.metadata["instruction_count"],
+                "architectural_instructions": bundle.metadata[
+                    "architectural_instruction_count"
+                ],
                 "m_tiles": bundle.metadata["m_tiles"],
                 "k_tiles": bundle.metadata["k_tiles"],
                 "checked": bundle.metadata["numerically_checked"],

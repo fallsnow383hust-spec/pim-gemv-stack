@@ -122,14 +122,14 @@ class TranslationSimulator:
                 "pc": operation["pc"],
                 "asid": operation["asid"],
                 "cfg_id": operation["cfg_id"],
-                "phase": operation["phase"],
-                "initializes_accumulator": operation["initializes_accumulator"],
-                "writes_result": operation["writes_result"],
+                "destination_register": operation["destination_register"],
+                "source_accumulator_register": operation[
+                    "source_accumulator_register"
+                ],
                 "valid_rows": operation["valid_rows"],
                 "valid_cols": operation["valid_cols"],
                 "matrix_va": operation["matrix_va"],
                 "vector_va": operation["vector_va"],
-                "result_va": operation["result_va"],
                 "footprints": [
                     {
                         "operand": fp["operand"],

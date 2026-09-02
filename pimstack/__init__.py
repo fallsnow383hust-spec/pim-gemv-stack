@@ -5,7 +5,6 @@ from .model import (
     GemvProblem,
     HardwareContext,
     PagePolicy,
-    Phase,
     TileOrder,
     WeightLayout,
 )
@@ -26,7 +25,6 @@ __all__ = [
     "GemvProblem",
     "HardwareContext",
     "PagePolicy",
-    "Phase",
     "TileOrder",
     "WeightLayout",
     "PackedWeights",

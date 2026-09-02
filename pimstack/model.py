@@ -31,23 +31,6 @@ class WeightLayout(str, Enum):
         }[self]
 
 
-class Phase(str, Enum):
-    """Architectural accumulator stage of one 32x32 macro instruction."""
-
-    INIT = "INIT"
-    ACC = "ACC"
-    FINAL = "FINAL"
-    SINGLE = "SINGLE"
-
-    @property
-    def initializes_accumulator(self) -> bool:
-        return self in (Phase.INIT, Phase.SINGLE)
-
-    @property
-    def writes_result(self) -> bool:
-        return self in (Phase.FINAL, Phase.SINGLE)
-
-
 class PagePolicy(str, Enum):
     BASE_4K = "4k"
     HUGE_2M = "2m"
@@ -89,14 +72,14 @@ class GemvProblem:
 class HardwareContext:
     tile_m: int = 32
     tile_k: int = 32
-    accumulator_slots: int = 1
+    pacc_registers: int = 1
     weight_layout: WeightLayout = WeightLayout.PACKED
 
     def validate(self) -> None:
         if self.tile_m != 32 or self.tile_k != 32:
             raise ValueError("This artifact implements the fixed 32x32 ISA tile")
-        if self.accumulator_slots < 1:
-            raise ValueError("at least one output-tile accumulator is required")
+        if self.pacc_registers < 1:
+            raise ValueError("at least one architectural PACC register is required")
 
     @property
     def layout(self) -> str:
@@ -113,3 +96,11 @@ class HardwareContext:
     @property
     def result_tile_bytes(self) -> int:
         return self.tile_m * 2
+
+    @property
+    def pacc_lanes(self) -> int:
+        return self.tile_m
+
+    @property
+    def pacc_bytes(self) -> int:
+        return self.pacc_lanes * 4

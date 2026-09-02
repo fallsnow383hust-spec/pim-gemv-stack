@@ -80,11 +80,10 @@ class PIMWindowPrefetcher(TranslationPrefetcher):
 
     name = "pim-window"
 
-    def __init__(self, distance: int = 4, include_result: bool = True) -> None:
+    def __init__(self, distance: int = 4) -> None:
         if distance < 0:
             raise ValueError("distance must be non-negative")
         self.distance = distance
-        self.include_result = include_result
 
     def on_decode(self, index: int, operations: list[dict], api: PrefetchAPI) -> None:
         target = index + self.distance
@@ -92,8 +91,6 @@ class PIMWindowPrefetcher(TranslationPrefetcher):
             return
         operation = operations[target]
         for footprint in operation["footprints"]:
-            if footprint["operand"] == "result" and not self.include_result:
-                continue
             api.prefetch_interval(int(footprint["va"]), int(footprint["length"]))
 
 

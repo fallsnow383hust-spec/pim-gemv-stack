@@ -514,9 +514,9 @@ def make_stack_diagram(path: Path):
         ("真实 LLM / BLAS-like API", "算子语义与真实调用顺序"),
         ("Eligibility + Normalization", "batch/shape/layout/alpha-beta 判定"),
         ("Persistent Weight Packer", "AiM-style tile-major 权重布局"),
-        ("PIMPlan Compiler", "layout / M-major order / phase / offsets"),
+        ("PIMPlan Compiler", "layout / M-major order / register / offsets"),
         ("Runtime Executor", "绑定实际 VA，执行静态 intrinsic loop"),
-        ("VA-based PIM ISA", "MatrixVA / VectorVA / ResultVA + TILECFG"),
+        ("VA-based PIM ISA", "MatrixVA / VectorVA + PACC0 + TILECFG"),
         ("Page-size-aware Translation", "4KB / 2MB / 1GB / mixed mappings"),
     ]
     y = 115
@@ -549,13 +549,13 @@ def make_tiling_diagram(path: Path):
     d.text((x0 + 5*cw + 12, y0 + 160), "k-block\n（归约维）", font=small, fill=pil_color(MUTED))
     arrow(d, (890, 355), (1040, 355))
     rounded_box(d, (1060, 225, 1500, 485), "F4F6F9", BLUE,
-                "Pack + transpose\nWp[kb][mb]\n32×32 BF16", font)
+                "Tile-major pack\nWp[mb][kb]\n32×32 BF16", font)
     d.text((80, 690), "运行时 tile operation", font=font, fill=pil_color(DARK_BLUE))
     rounded_box(d, (120, 745, 465, 855), "FFF6D8", GOLD, "x[kb]\n1×32 BF16", font)
     d.text((495, 775), "×", font=load_font(42, bold=True), fill=pil_color(INK))
-    rounded_box(d, (565, 745, 940, 855), "E8EEF5", BLUE, "Wp[kb][mb]\n32×32 BF16", font)
+    rounded_box(d, (565, 745, 940, 855), "E8EEF5", BLUE, "Wp[mb][kb]\n32×32 BF16", font)
     d.text((970, 775), "→", font=load_font(42, bold=True), fill=pil_color(INK))
-    rounded_box(d, (1050, 745, 1480, 855), "E8F3EC", "2D7A4D", "partial y[mb]\n1×32 FP32 acc", font)
+    rounded_box(d, (1050, 745, 1480, 855), "E8F3EC", "2D7A4D", "PACC0 commit\n32×FP32 architectural", font)
     img.save(path)
 
 
@@ -676,7 +676,7 @@ def build_document():
     metadata = [
         ("目标", "为 ISCA 投稿建立可辩护的软件栈与 trace 生成方法学"),
         ("硬件基线", "SK hynix AiM-like PIM，集成于 DDR5 共享内存系统"),
-        ("ISA 基线", "PIM_GEMV 直接接收矩阵、向量和结果的虚拟基地址"),
+        ("ISA 基线", "PIM_GEMV接收矩阵/向量VA并提交32×FP32架构PACC0"),
         ("数值语义", "BF16 输入/输出，FP32 累加；最大 1×32 与 32×32 tile"),
         ("页面模型", "4KB、2MB、1GB 及混合映射；lowering 对 page size 无感知"),
         ("文档状态", "研究设计工作稿，2026-08-30"),
@@ -722,10 +722,10 @@ def build_document():
               ["维度", "当前设计决定", "对软件/trace 的直接影响"],
               [
                   ("系统", "DDR5 集成的 SK hynix AiM-like PIM", "不是 PCIe 独立设备；CPU 与 PIM 共享系统虚拟内存"),
-                  ("ISA 地址", "A/X/Y 均为虚拟基地址", "运行时不暴露 PA；真实 PIM command 生成前完成翻译"),
+                  ("ISA 地址", "W/X为虚拟基地址；结果提交PACC0", "y由独立PACC load/store访问；PIM op不携带result_va"),
                   ("计算粒度", "最大 1×32 vector 与 32×32 matrix", "一个大 GEMV 被确定性拆成二维 tile 集合"),
                   ("尾块", "valid_rows/valid_cols，仅表达不足 32 的边界", "不能把配置解释为任意可变计算粒度"),
-                  ("精度", "BF16 输入/最终输出，FP32 累加", "trace 必须说明结果何时写回，但无需设计复杂 accumulator ISA"),
+                  ("精度", "BF16 输入/最终输出，PACC0中FP32累加", "每条PIM op提交32×FP32架构状态；循环后独立写回"),
                   ("研究重点", "VA→PA 翻译准备/预取", "软件栈必须完整但不应抢走论文的主要硬件贡献"),
               ], [1500, 3000, 4860])
 
@@ -738,7 +738,7 @@ def build_document():
     for text in [
         "不宣称提出通用 BLAS 编译器；只实现 GEMV/Linear 的目标化前端与 lowering。",
         "不复制 AiMX 的 PCIe、DMA 和多卡运行时；只借鉴其算子、reshape、初始化期指令生成与调度结构。",
-        "不把 accumulator register file、adder tree 或 DDR5 command timing 作为本论文主要创新。",
+        "不把PACC寄存器实现、adder tree或DDR5 command timing作为本论文主要创新，但必须建模128B结果提交开销。",
         "不让软件按 4KB 页面切 tile；page size 由运行时页表与硬件 translation 机制决定。",
         "不把 CPU BLAS/AMX 的微观 load/store trace 伪装成 PIM trace。",
     ]:
@@ -774,7 +774,7 @@ def build_document():
     add_para(doc, "SK hynix 公布的软件栈从 PyTorch/ONNX operator进入 AiM runtime；runtime负责 memory management、matrix reshape、AiM operation kernel和 instruction generation；驱动负责 allocator 与 instruction dispatch。AiMX 还明确在模型初始化阶段切分 weight matrix并生成 instruction stream，从而不在每个 token 的推理关键路径重复编译。")
     add_bullet(doc, "我们保留：framework operator、一次性 persistent packing、初始化期 plan 生成、运行期轻量绑定。", bullet_id)
     add_bullet(doc, "我们替换：PCIe DMA/device address → DDR5 shared-VM 下的普通用户 VA 与 CPU ISA intrinsic。", bullet_id)
-    add_bullet(doc, "我们扩展：原 AiM instruction generator 输出设备 ISR；PIMPlan 输出 relative offsets 和 loop policy，运行时绑定 A/X/Y 的实际 VA。", bullet_id)
+    add_bullet(doc, "我们扩展：原AiM instruction generator输出设备ISR；PIMPlan输出relative offsets和loop policy，运行时绑定W/X实际VA并用独立指令访问y。", bullet_id)
 
     add_figure(doc, stack_img, "图 1  提议的共享虚拟内存 PIM-BLAS 软件栈。页面大小和地址翻译位于 ISA 之后，不进入 lowering 决策。")
 
@@ -811,7 +811,7 @@ def build_document():
                   ("Tile", "tile_k=32, tile_m=32, tail cfg", "确定一条 PIM_GEMV 的逻辑覆盖"),
                   ("Layout", "layout_id, tile strides, padding", "从 tile id 推导真实 matrix VA"),
                   ("Tile order", "固定M-major", "一个输出tile完成全部K归约后再处理下一个"),
-                  ("Accumulator", "FP32, INIT/ACC/FINAL", "说明内部 partial-sum 生命周期与最终 BF16 写回"),
+                  ("Architectural PACC", "PACC0, 32×FP32", "每条PIM op读写并提交PACC0；独立BF16 load/store"),
                   ("Epilogue", "beta/bias/convert policy", "避免把非核心细节混入主 ISA"),
                   ("Offsets", "W/x/y relative offsets", "运行时绑定实际 VA；支持 ASLR 和 buffer reuse"),
                   ("Trace metadata", "layer/token/tile-order IDs", "仅用于离线分析，不能提供给 predictor"),
@@ -841,24 +841,24 @@ def build_document():
     add_bullet(doc, "tail可以零填充到完整 tile，并同时保留 valid_rows/valid_cols，便于功能检查和 footprint边界验证。", bullet_id)
     add_bullet(doc, "CPU可用tile-aware GEMM kernel读取同一packed allocation；标准row-major BLAS不能直接解释该裸指针。", bullet_id)
 
-    heading(doc, "4.4 FP32 累加和 result_va", 2)
-    add_para(doc, "FP32 partial sums由 PIM backend管理，result_va在每条 PIM_GEMV中保持可见，用于标识目标 output tile和提前验证最终写权限。第一条 K tile初始化内部 accumulator，中间 tile累加，最后一条将 FP32转换为 BF16并写入 result_va。")
-    add_callout(doc, "边界控制", "这不是论文的 accumulator 创新。正文只需定义：何时建立状态、何时产生内存副作用、哪些 VA 需要读/写权限。MAC register数量、adder tree和内部 command sequence均归入 backend model。")
+    heading(doc, "4.4 架构PACC0与result访存", 2)
+    add_para(doc, "PACC0是架构可见的32×FP32（128B）寄存器。每条PIM_GEMV显式读写PACC0，并在完成时提交更新后的FP32结果。PIM_GEMV只携带matrix_va和vector_va；result_va仅由循环前可选的pacc.load.bf16和循环后的pacc.store.bf16访问。")
+    add_callout(doc, "边界控制", "这不是论文的寄存器创新，但128B PACC提交的返回链路延迟、带宽和同一M tile内的RAW依赖必须进入乱序核模型。")
 
     heading(doc, "4.5 Lowering 伪代码", 2)
     add_code(doc, "Plan CreatePlan(W, M, K, hw) {\n  plan.MT = ceil_div(M, 32);\n  plan.KT = ceil_div(K, 32);\n  plan.layout = PackWeightsOnce(W, M32K32_ROW_INNER);\n  plan.order = M_MAJOR;\n  plan.cfgs = BuildTailConfigs(M, K);\n  plan.offsets = BuildMmajorOffsets(plan.layout);\n  return plan;\n}")
 
     heading(doc, "5. 固定、可验证的M-major Lowering", 1, page_break=True)
     heading(doc, "5.1 当前唯一执行顺序", 2)
-    add_code(doc, "for mb in [0, Mtiles):\n  keep one 32-element FP32 accumulator live\n  for kb in [0, Ktiles):\n    phase = INIT / ACC / FINAL\n    PIM_GEMV(Wp[mb][kb], x[kb], y[mb], phase)\n  store BF16 y[mb]")
-    add_para(doc, "该顺序只需要一个输出tile的FP32状态。matrix tile VA连续增加2048B，vector VA以64B扫描K并在下一个mb复位，result VA在同一mb内保持不变。")
+    add_code(doc, "for mb in [0, Mtiles):\n  PACC0 = (beta == 0) ? 0 : BF16_to_FP32(y[mb])\n  for kb in [0, Ktiles):\n    PACC0 = PIM_GEMV_ACC(PACC0, Wp[mb][kb], x[kb])\n    // updated 32xFP32 PACC0 commits architecturally\n  y[mb] = FP32_to_BF16(PACC0)")
+    add_para(doc, "所有动态PIM tile共享同一个静态PC。matrix tile VA连续增加2048B，vector VA以64B扫描K并在下一个mb复位；y不在PIM循环内访问，只在PACC load/store处访问。")
 
     heading(doc, "5.2 为什么当前不提供AS/OS/BOS", 2)
     add_para(doc, "真实AiM确实讨论row-first与column-first tiling，但另一顺序要求多个MAC_REG上下文或partial-sum spill/reload。此前仅交换循环却用无限NumPy数组保存状态，不能称为完整数据流。因此当前artifact只保留M-major；未来加入其他顺序时必须同时实现状态容量与相应内存足迹。")
     add_table(doc,
               ["候选", "当前状态", "加入前必须实现"],
               [
-                  ("M-major", "主路径", "一个FP32输出tile；INIT/ACC/FINAL"),
+                  ("M-major", "主路径", "一个架构PACC0；同一PIM PC形成RAW链"),
                   ("K-major", "暂不支持", "多累加上下文或spill/reload trace"),
                   ("分组顺序", "暂不支持", "明确槽位数、绑定和溢出规则"),
               ], [2300, 2300, 4760])
@@ -869,7 +869,7 @@ def build_document():
     heading(doc, "6. 共享虚拟内存与多页面大小", 1, page_break=True)
     heading(doc, "6.1 软件输出的是 virtual byte footprint", 2)
     add_para(doc, "PIMPlan 和 ISA定义虚拟地址及其字节覆盖，不直接生成固定 4KB VPN列表。以 packed interior tile为例：matrix区域为2048 bytes，vector和result各64 bytes；若存在 stride/layout，则 footprint generator按配置生成多个虚拟区间。")
-    add_code(doc, "Footprint(PIM_GEMV) = {\n  matrix: [matrix_va, matrix_va + 2048),\n  vector: [vector_va, vector_va + 64),\n  result: only INIT(beta=1) and FINAL/SINGLE, valid_rows*2 bytes\n}\n// valid_rows=M tail; valid_cols=K tail")
+    add_code(doc, "Footprint(PIM_GEMV_ACC) = {\n  matrix: [matrix_va, matrix_va + 2048),\n  vector: [vector_va, vector_va + 64)\n}\nFootprint(PACC_LOAD/STORE) = { result: valid_rows*2 bytes }\n// valid_rows=M tail; valid_cols=K tail")
 
     heading(doc, "6.2 Page-size-aware translation", 2)
     add_para(doc, "translation engine消费虚拟区间，并根据当前地址空间实际映射将其覆盖为不同大小的 translation requests。混合页面支持意味着同一个 allocation甚至同一个 GEMV stream可同时遇到 base page和superpage。")
@@ -902,7 +902,7 @@ def build_document():
     heading(doc, "7.3 不能只记录 PIM 指令", 2)
     add_para(doc, "最终 architectural trace应合并三类事件：")
     add_bullet(doc, "普通 CPU memory references：用于研究 DTLB/STLB/PTW竞争和污染。", bullet_id)
-    add_bullet(doc, "PIM ISA events：包含PC、ASID、cfg版本和三个 operand VA。", bullet_id)
+    add_bullet(doc, "PIM ISA events：包含PC、ASID、cfg、matrix/vector VA和PACC0读写；另有PACC load/store事件。", bullet_id)
     add_bullet(doc, "VM events：mmap/munmap、权限变化、promotion/demotion、shootdown epoch或模拟器需要的映射信息。", bullet_id)
     add_para(doc, "如果采用 full-system gem5，可直接由 OS页表决定映射；如果采用 trace-driven simulator，则必须重放 VM events或依据allocation map构建受控页表，不能只把VA右移12位当作VPN。")
 
@@ -910,8 +910,9 @@ def build_document():
     add_table(doc,
               ["事件/字段", "示例", "是否供 predictor 使用"],
               [
-                  ("PIM_OP", "seq, pc, asid, cfg_id, phase", "pc/asid/cfg可见；seq仅排序"),
-                  ("Operands", "matrix_va, vector_va, result_va", "可见；为ISA架构状态"),
+                  ("PIM_OP", "seq, pc, asid, cfg_id, PACC0", "pc/asid/cfg/register可见；seq仅排序"),
+                  ("Operands", "matrix_va, vector_va", "PIM op可见；result_va不属于PIM op"),
+                  ("ARCH_REG_OP", "PACC_ZERO/LOAD/STORE, result_va", "表达PACC生命周期与真实y访存"),
                   ("Tail", "valid_rows, valid_cols", "通过TILECFG可见"),
                   ("Analysis tags", "model, layer, token, mb, kb", "不可见；只用于离线归类"),
                   ("VM_MAP", "va_base, length, permissions, page policy", "由OS/MMU使用"),
@@ -990,12 +991,12 @@ def build_document():
     modules = [
         ("libpimblas", "BLAS-like API、GemvProblem/TensorDesc、eligibility和fallback"),
         ("pim_packer", "BF16 weight持久化packing、layout metadata和tail padding"),
-        ("pimplan", "固定M-major/layout/phase policy，relative offsets与序列化manifest"),
+        ("pimplan", "固定M-major/layout/PACC policy，relative offsets与序列化manifest"),
         ("pim_intrin", "PIM_TILECFG/PIM_GEMV intrinsic或marker ABI"),
         ("backend_ref", "BF16 storage、FP32 accumulation、BF16 output reference"),
         ("backend_trace", "PIM_OP/VM event生成与shadow区过滤"),
         ("backend_gem5", "自定义ISA、footprint generator、PIM-TB/PTW模型"),
-        ("tracecheck", "allocation范围、tile覆盖、phase、映射事件和determinism检查"),
+        ("tracecheck", "allocation范围、tile覆盖、PACC依赖、映射事件和determinism检查"),
         ("framework", "PyTorch custom op或ONNX EP，真实LLM decode集成"),
     ]
     add_table(doc, ["模块", "职责"], modules, [2300, 7060])
@@ -1003,7 +1004,7 @@ def build_document():
     heading(doc, "9.2 建议实施顺序", 2)
     steps = [
         "先完成纯C++ GemvProblem、weight packer、PIMPlan和CPU reference；用随机shape验证正确性。",
-        "实现固定M-major lowering，验证每个tile恰好出现一次以及INIT/ACC/FINAL状态正确。",
+        "实现固定M-major lowering，验证每个tile恰好出现一次、共享同一PIM PC且PACC load/zero/store配对。",
         "实现TraceBackend并使用真实malloc/mmap VA；先生成单operator trace，再接framework。",
         "接入一个真实decoder，区分model initialization和decode ROI，过滤shadow execution。",
         "在模拟器中实现自定义PIM event/ISA和固定4KB translation baseline。",
@@ -1034,7 +1035,7 @@ def build_document():
                   ("为什么不是大页即可", "只跑4KB并回避superpage", "同一机制支持4KB/2MB/1GB/mixed；报告大页下剩余启动/覆盖问题"),
                   ("为何不用普通TLB prefetcher", "只比demand-only", "比较next-page/stride/近期prefetcher，突出ISA精确footprint和burst合并"),
                   ("软件栈不现实", "手写离线双循环", "BLAS-like接口、AiM初始化期packing/plan、PyTorch/ONNX真实decode、工业AiM软件栈依据"),
-                  ("累加语义不完整", "不说明result何时写", "FP32内部partial state；INIT/ACC/FINAL；FINAL产生BF16写回"),
+                  ("累加语义不完整", "把PACC写成隐藏状态", "32×FP32架构PACC0；每条PIM op提交；独立BF16 load/store"),
                   ("物理布局未解决", "声称VA连续等于bank正确", "明确PIM region allocator/PA mapping假设；translation与placement分别建模"),
                   ("trace为预取器定制", "使用低效row-major gather制造miss", "采用AiM-style persistent packing；公开连续2048B tile规律和强next-page基线"),
               ], [2250, 2750, 4360], font_size=8.8)
@@ -1072,7 +1073,7 @@ def build_document():
                   ("Primary order", "固定M-major", "不同M/K shape与tail"),
                   ("Tile layout", "M32K32 tile-major，tile内row-major", "CPU tile-aware GEMM读取同一份数据"),
                   ("alpha/beta", "fast path支持1与0/1", "其他值fallback或epilogue处理"),
-                  ("result访存时机", "beta=1的INIT读取；FINAL实际BF16写回", "trace只记录真实内存副作用"),
+                  ("result访存时机", "beta=1时PACC_LOAD读取；PACC_STORE写回", "result_va不出现在PIM_OP中"),
                   ("Page sizes", "4KB/2MB/1GB/mixed统一接口", "SEESAW式size prediction准确率与错误代价"),
                   ("Physical placement", "PIM-capable region allocator + MC mapping假设", "与translation贡献明确分离"),
                   ("并发", "PIM-TB以ASID/VMID标记", "多请求和shootdown场景"),
@@ -1086,7 +1087,7 @@ def build_document():
     weight_bytes = m*k*2
     add_equation(doc, f"Mtiles={mt}, Ktiles={kt}, PIM_GEMV count={inst:,}")
     add_para(doc, f"权重为 {weight_bytes:,} bytes（约 {weight_bytes/1024/1024:.1f} MiB），恰好由 {inst:,} 个2KB interior tiles组成。若连续packed allocation使用4KB页，权重覆盖约 {math.ceil(weight_bytes/4096):,} 个页面；若使用2MB页，覆盖约 {math.ceil(weight_bytes/(2*1024*1024))} 个页面。这里页数由allocation映射决定，不改变instruction count。")
-    add_para(doc, "M-major runtime一次保持一个32元素FP32输出tile并遍历128个K tiles。matrix VA每条增加2048B；x VA按64B扫描后在下一个M tile复位；beta=0时y只在FINAL写回。")
+    add_para(doc, "M-major runtime用架构PACC0保持32个FP32输出并遍历128个K tiles。所有PIM tile共享一个PC；matrix VA每条增加2048B，x VA按64B扫描并在下一个M tile复位，beta=0时y只由PACC_STORE写回。")
 
     heading(doc, "A.2 FFN down 类 GEMV：M=4096, K=11008", 2)
     m2, k2 = 4096, 11008
@@ -1095,7 +1096,7 @@ def build_document():
     add_para(doc, "虽然总tile数与上一例相同，但Ktiles明显更多、Mtiles更少，因此每个FP32 accumulator存活更久，vector的64B扫描周期也更长。该差异会直接体现在伪汇编与trace的地址重复规律中。")
 
     heading(doc, "附录 B：示例 Trace 记录", 1, page_break=True)
-    add_code(doc, "# pim-gemv-trace-v3 / M-major\nVM_MAP allocation=weights va=0x100000000000 page=4K\nPIM_OP seq=0 pc=0x401000 phase=INIT mb=0 kb=0\n       matrix=base+0 vector=x+0 result=y+0 cfg=(32,32)\n       footprint: matrix R 2048B; vector R 64B\nPIM_OP seq=1 pc=0x401008 phase=ACC mb=0 kb=1\n       matrix=base+2048 vector=x+64 result=y+0\nPIM_OP seq=127 pc=0x401010 phase=FINAL\n       footprint: matrix R 2048B; vector R 64B; result W 64B")
+    add_code(doc, "# pim-gemv-trace-v5 / M-major / architectural PACC\nVM_MAP allocation=weights va=0x100000000000 page=4K\nARCH_REG_OP event_seq=0 pc=0x400ff0 PACC_ZERO PACC0\nPIM_OP seq=0 event_seq=1 pc=0x401000 mb=0 kb=0\n       PACC0 <- PACC0 + GEMV(matrix=base+0, vector=x+0)\n       footprint: matrix R 2048B; vector R 64B\nPIM_OP seq=1 event_seq=2 pc=0x401000 mb=0 kb=1\n       matrix=base+2048 vector=x+64\n... same PIM PC for every K tile ...\nARCH_REG_OP pc=0x401008 PACC_STORE_BF16 result=y+0")
     add_para(doc, "model/layer/token/mb/kb等标签应放在独立analysis sidecar中，不进入architectural predictor输入。若simulator需要把事件与operator对应，可在离线结果阶段按seq关联。")
 
     heading(doc, "附录 C：主要资料来源", 1, page_break=True)

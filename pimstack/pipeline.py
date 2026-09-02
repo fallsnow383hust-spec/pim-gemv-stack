@@ -18,7 +18,7 @@ from .model import (
     WeightLayout,
 )
 from .plan import compile_plan
-from .report import write_access_csv, write_analysis
+from .report import write_access_csv, write_analysis, write_pc_map_csv
 from .runtime import PIMRuntime, allocate_runtime_buffers, dense_reference_from_storage
 from .trace import write_trace
 
@@ -27,6 +27,7 @@ from .trace import write_trace
 class TraceBundle:
     trace: Path
     assembly: Path
+    pc_map_csv: Path
     accesses_csv: Path
     explanation: Path
     manifest: Path
@@ -53,7 +54,7 @@ def generate_trace_bundle(
     weight_layout: WeightLayout = WeightLayout.PACKED,
 ) -> TraceBundle:
     problem = GemvProblem(m, k, alpha=1.0, beta=beta)
-    hardware = HardwareContext(accumulator_slots=1, weight_layout=weight_layout)
+    hardware = HardwareContext(pacc_registers=1, weight_layout=weight_layout)
     plan = compile_plan(problem, hardware, tile_order=TileOrder.M_MAJOR)
 
     if check:
@@ -88,11 +89,13 @@ def generate_trace_bundle(
 
     trace_path = Path(output)
     assembly_path = _companion_path(trace_path, ".pim.s")
+    pc_map_path = _companion_path(trace_path, ".pcmap.csv")
     access_path = _companion_path(trace_path, ".accesses.csv")
     explanation_path = _companion_path(trace_path, ".explain.json")
     manifest_path = _companion_path(trace_path, ".manifest.json")
     write_trace(runtime, trace_path)
     write_assembly(runtime, assembly_path)
+    write_pc_map_csv(runtime, pc_map_path)
     write_access_csv(runtime, access_path)
     write_analysis(runtime, explanation_path)
 
@@ -101,6 +104,7 @@ def generate_trace_bundle(
         "files": {
             "trace": str(trace_path),
             "assembly": str(assembly_path),
+            "pc_map_csv": str(pc_map_path),
             "accesses_csv": str(access_path),
             "explanation": str(explanation_path),
         },
@@ -127,6 +131,7 @@ def generate_trace_bundle(
     return TraceBundle(
         trace=trace_path,
         assembly=assembly_path,
+        pc_map_csv=pc_map_path,
         accesses_csv=access_path,
         explanation=explanation_path,
         manifest=manifest_path,
@@ -201,12 +206,15 @@ def generate_trace_suite(config_path: str | Path) -> dict:
                         "page_policy": policy.value,
                         "files": bundle.metadata["files"],
                         "manifest": str(bundle.manifest),
-                        "instructions": bundle.metadata["instruction_count"],
+                        "pim_instructions": bundle.metadata["instruction_count"],
+                        "architectural_instructions": bundle.metadata[
+                            "architectural_instruction_count"
+                        ],
                     }
                 )
 
     suite_manifest = {
-        "schema": "pim-gemv-trace-suite-v2",
+        "schema": "pim-gemv-trace-suite-v3",
         "config": str(config_file),
         "address_mode": address_mode.value,
         "weight_layouts": [WeightLayout(item).value for item in layouts],

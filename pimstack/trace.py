@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-from .runtime import BoundOperation, PIMRuntime
+from .runtime import PIMRuntime
 from .vm import MappingSegment, PageTable
 
 
@@ -17,6 +17,8 @@ class TraceData:
     plan: dict
     vm_maps: list[dict]
     operations: list[dict]
+    arch_operations: list[dict]
+    events: list[dict]
     cpu_memory: list[dict]
 
     @property
@@ -47,15 +49,15 @@ def _write_lines(path: Path, records: Iterable[dict]) -> None:
 def trace_records(runtime: PIMRuntime) -> Iterable[dict]:
     yield {
         "event": "TRACE_HEADER",
-        "schema": "pim-gemv-trace-v4",
+        "schema": "pim-gemv-trace-v5",
         "address_mode": runtime.address_mode.value,
         "page_policy": runtime.page_policy.value,
         "asid": runtime.asid,
-        "scope": "steady-state PIM GEMV macro-instruction memory footprints",
+        "scope": "architectural-PACC GEMV instruction and memory footprints",
         "note": (
-            "va drives architectural replay; host_va proves real process allocation; "
-            "row-major matrix lane VAs are derived from base+pu*lda_bytes; physical "
-            "DRAM channel/bank mapping is intentionally out of scope"
+            "PIM_OP has matrix/vector VAs only and commits 32xFP32 to PACC0; "
+            "ARCH_REG_OP initializes or stores PACC0 and owns result memory accesses; "
+            "physical DRAM channel/bank mapping is intentionally out of scope"
         ),
     }
     yield {"event": "PIM_PLAN", **runtime.plan.manifest()}
@@ -76,8 +78,8 @@ def trace_records(runtime: PIMRuntime) -> Iterable[dict]:
             "page_policy": runtime.page_policy.value,
             "segments": [segment.to_json() for segment in by_allocation[name]],
         }
-    for operation in runtime.iter_operations():
-        yield operation.to_json()
+    for event in runtime.iter_events():
+        yield event.to_json()
 
 
 def write_trace(runtime: PIMRuntime, path: str | Path) -> Path:
@@ -91,6 +93,8 @@ def read_trace(path: str | Path) -> TraceData:
     plan: dict | None = None
     vm_maps: list[dict] = []
     operations: list[dict] = []
+    arch_operations: list[dict] = []
+    events: list[dict] = []
     cpu_memory: list[dict] = []
     with Path(path).open("r", encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, start=1):
@@ -106,10 +110,24 @@ def read_trace(path: str | Path) -> TraceData:
                 vm_maps.append(record)
             elif event == "PIM_OP":
                 operations.append(record)
+                events.append(record)
+            elif event == "ARCH_REG_OP":
+                arch_operations.append(record)
+                events.append(record)
             elif event == "CPU_MEM":
                 cpu_memory.append(record)
+                events.append(record)
             else:
                 raise ValueError(f"unknown event {event!r} at line {line_number}")
     if header is None or plan is None:
         raise ValueError("trace is missing TRACE_HEADER or PIM_PLAN")
-    return TraceData(header, plan, vm_maps, operations, cpu_memory)
+    events.sort(key=lambda item: int(item.get("event_seq", 0)))
+    return TraceData(
+        header,
+        plan,
+        vm_maps,
+        operations,
+        arch_operations,
+        events,
+        cpu_memory,
+    )
