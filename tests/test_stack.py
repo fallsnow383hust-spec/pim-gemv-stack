@@ -9,12 +9,21 @@ import numpy as np
 
 from pimstack.assembly import assembly_text
 from pimstack.bf16 import bf16_to_fp32, fp32_to_bf16
-from pimstack.cpu_backend import cpu_gemm_from_packed
-from pimstack.model import GemvProblem, PagePolicy, Phase, TileOrder
-from pimstack.packing import pack_weights, unpack_weights
+from pimstack.cpu_backend import cpu_gemm_from_packed, cpu_gemm_from_row_major
+from pimstack.model import (
+    GemvProblem,
+    HardwareContext,
+    PagePolicy,
+    Phase,
+    TileOrder,
+    WeightLayout,
+)
+from pimstack.packing import pack_weights, store_row_major_weights, unpack_weights
 from pimstack.pipeline import generate_trace_bundle, generate_trace_suite
 from pimstack.plan import compile_plan
+from pimstack.prefetch import DemandOnlyPrefetcher, PIMWindowPrefetcher
 from pimstack.runtime import PIMRuntime, allocate_runtime_buffers
+from pimstack.simulator import TranslationSimulator
 from pimstack.trace import read_trace
 from pimstack.vm import PAGE_1G, PAGE_2M, PAGE_4K
 
@@ -44,6 +53,31 @@ class Bf16AndPackingTests(unittest.TestCase):
         packed = pack_weights(weights)
         actual = cpu_gemm_from_packed(activations, packed)
         dense_bf16 = bf16_to_fp32(fp32_to_bf16(weights))
+        x_bf16 = bf16_to_fp32(fp32_to_bf16(activations))
+        expected = bf16_to_fp32(fp32_to_bf16(x_bf16 @ dense_bf16.T))
+        np.testing.assert_array_equal(actual.view(np.uint32), expected.view(np.uint32))
+
+    def test_row_major_keeps_rows_and_publishes_a_padded_lda(self) -> None:
+        source = np.arange(35 * 65, dtype=np.float32).reshape(35, 65)
+        hw = HardwareContext(weight_layout=WeightLayout.ROW_MAJOR)
+        stored = store_row_major_weights(source, hw)
+        self.assertEqual(stored.data.shape, (35, 96))
+        self.assertEqual(stored.lda_elements, 96)
+        self.assertEqual(stored.lda_bytes, 192)
+        self.assertEqual(stored.element_host_va(1, 0) - stored.host_va, 192)
+        self.assertEqual(stored.tile_host_va(0, 1) - stored.host_va, 64)
+        self.assertEqual(stored.lane_host_va(0, 0, 1) - stored.host_va, 192)
+        np.testing.assert_array_equal(stored.data[:, :65], fp32_to_bf16(source))
+        self.assertTrue(np.all(stored.data[:, 65:] == 0))
+
+    def test_cpu_gemm_can_read_standard_row_major_storage(self) -> None:
+        rng = np.random.default_rng(19)
+        source = rng.normal(size=(37, 65)).astype(np.float32) * 0.1
+        activations = rng.normal(size=(2, 65)).astype(np.float32) * 0.1
+        hw = HardwareContext(weight_layout=WeightLayout.ROW_MAJOR)
+        stored = store_row_major_weights(source, hw)
+        actual = cpu_gemm_from_row_major(activations, stored)
+        dense_bf16 = bf16_to_fp32(fp32_to_bf16(source))
         x_bf16 = bf16_to_fp32(fp32_to_bf16(activations))
         expected = bf16_to_fp32(fp32_to_bf16(x_bf16 @ dense_bf16.T))
         np.testing.assert_array_equal(actual.view(np.uint32), expected.view(np.uint32))
@@ -107,6 +141,51 @@ class LoweringAndRuntimeTests(unittest.TestCase):
         self.assertEqual(operations[2].footprints[-1].length, 64)
         self.assertEqual(operations[5].footprints[-1].length, 10)
 
+    def test_row_major_isa_base_expands_to_strided_pu_lane_footprints(self) -> None:
+        problem = GemvProblem(37, 65)
+        hw = HardwareContext(weight_layout=WeightLayout.ROW_MAJOR)
+        plan = compile_plan(problem, hw)
+        buffers = allocate_runtime_buffers(problem, hw, trace_only=True)
+        operations = list(PIMRuntime(plan, buffers).iter_operations())
+        self.assertEqual(
+            [op.address_derivation["matrix"]["offset"] for op in operations],
+            [0, 64, 128, 6144, 6208, 6272],
+        )
+        self.assertEqual([op.matrix_row_stride_bytes for op in operations], [192] * 6)
+        self.assertEqual([len(op.pu_lanes) for op in operations], [32, 32, 32, 5, 5, 5])
+        self.assertEqual(
+            [sum(fp.operand == "matrix" for fp in op.footprints) for op in operations],
+            [32, 32, 32, 5, 5, 5],
+        )
+        self.assertEqual(operations[0].pu_lanes[1].matrix_va - operations[0].matrix_va, 192)
+        self.assertEqual(operations[2].pu_lanes[0].valid_bytes, 2)
+
+    def test_both_layouts_execute_the_same_lowering_result(self) -> None:
+        rng = np.random.default_rng(23)
+        problem = GemvProblem(37, 65)
+        weights = rng.normal(size=(37, 65)).astype(np.float32) * 0.1
+        vector = rng.normal(size=65).astype(np.float32) * 0.1
+        results = []
+        matrix_bytes = []
+        for layout in WeightLayout:
+            hw = HardwareContext(weight_layout=layout)
+            plan = compile_plan(problem, hw)
+            buffers = allocate_runtime_buffers(
+                problem, hw, weights=weights, vector=vector
+            )
+            runtime = PIMRuntime(plan, buffers)
+            matrix_bytes.append(
+                sum(
+                    fp.length
+                    for op in runtime.iter_operations()
+                    for fp in op.footprints
+                    if fp.operand == "matrix"
+                )
+            )
+            results.append(runtime.execute_reference())
+        np.testing.assert_array_equal(results[0].view(np.uint32), results[1].view(np.uint32))
+        self.assertEqual(matrix_bytes, [7104, 7104])
+
     def test_pseudo_assembly_maps_one_to_one_to_dynamic_trace(self) -> None:
         problem = GemvProblem(37, 65)
         plan = compile_plan(problem)
@@ -149,8 +228,8 @@ class TraceBundleTests(unittest.TestCase):
             ):
                 self.assertTrue(path.exists(), path)
             trace = read_trace(bundle.trace)
-            self.assertEqual(trace.header["schema"], "pim-gemv-trace-v3")
-            self.assertEqual(trace.plan["schema"], "PIMPlan-v3")
+            self.assertEqual(trace.header["schema"], "pim-gemv-trace-v4")
+            self.assertEqual(trace.plan["schema"], "PIMPlan-v4")
             self.assertEqual(len(trace.operations), 6)
             self.assertIn("asm", trace.operations[0])
             self.assertIn("pages", trace.operations[0]["footprints"][0])
@@ -170,6 +249,7 @@ class TraceBundleTests(unittest.TestCase):
                         "address_mode": "replay",
                         "mmu_profile": str(mmu),
                         "page_policies": ["4k", "2m"],
+                        "weight_layouts": ["packed", "row-major"],
                         "workloads": [
                             {"name": "square", "m": 64, "k": 64},
                             {"name": "tail", "m": 35, "k": 47},
@@ -179,8 +259,34 @@ class TraceBundleTests(unittest.TestCase):
                 encoding="utf-8",
             )
             result = generate_trace_suite(config)
-            self.assertEqual(len(result["bundles"]), 4)
+            self.assertEqual(len(result["bundles"]), 8)
+            self.assertEqual(
+                {item["weight_layout"] for item in result["bundles"]},
+                {"packed", "row-major"},
+            )
             self.assertTrue(Path(result["manifest"]).exists())
+
+    def test_existing_translation_replay_accepts_both_layouts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            demand_requests = {}
+            for layout in WeightLayout:
+                bundle = generate_trace_bundle(
+                    m=37,
+                    k=65,
+                    output=Path(directory) / f"{layout.value}.jsonl",
+                    weight_layout=layout,
+                )
+                trace = read_trace(bundle.trace)
+                simulator = TranslationSimulator(trace)
+                demand = simulator.run(DemandOnlyPrefetcher())
+                window = simulator.run(PIMWindowPrefetcher(distance=1))
+                self.assertEqual(demand.operations, 6)
+                self.assertEqual(window.operations, 6)
+                demand_requests[layout] = demand.demand_requests
+            self.assertGreater(
+                demand_requests[WeightLayout.ROW_MAJOR],
+                demand_requests[WeightLayout.PACKED],
+            )
 
 
 if __name__ == "__main__":

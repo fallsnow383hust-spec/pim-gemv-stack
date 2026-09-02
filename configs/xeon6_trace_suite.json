@@ -1,10 +1,11 @@
 {
-  "schema": "pim-gemv-trace-suite-config-v1",
-  "output_dir": "artifacts/server_runs/xeon6_traces_v3",
+  "schema": "pim-gemv-trace-suite-config-v2",
+  "output_dir": "artifacts/server_runs/xeon6_traces_v4",
   "address_mode": "replay",
   "asid": 1,
   "check": false,
   "mmu_profile": "xeon6_mmu_baseline.json",
+  "weight_layouts": ["packed", "row-major"],
   "page_policies": ["4k", "2m", "1g"],
   "workloads": [
     {"name": "square_4096", "m": 4096, "k": 4096},

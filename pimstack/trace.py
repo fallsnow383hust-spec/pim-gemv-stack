@@ -47,14 +47,15 @@ def _write_lines(path: Path, records: Iterable[dict]) -> None:
 def trace_records(runtime: PIMRuntime) -> Iterable[dict]:
     yield {
         "event": "TRACE_HEADER",
-        "schema": "pim-gemv-trace-v3",
+        "schema": "pim-gemv-trace-v4",
         "address_mode": runtime.address_mode.value,
         "page_policy": runtime.page_policy.value,
         "asid": runtime.asid,
         "scope": "steady-state PIM GEMV macro-instruction memory footprints",
         "note": (
             "va drives architectural replay; host_va proves real process allocation; "
-            "physical DRAM channel/bank mapping is intentionally out of scope"
+            "row-major matrix lane VAs are derived from base+pu*lda_bytes; physical "
+            "DRAM channel/bank mapping is intentionally out of scope"
         ),
     }
     yield {"event": "PIM_PLAN", **runtime.plan.manifest()}

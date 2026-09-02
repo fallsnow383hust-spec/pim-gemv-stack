@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from .model import GemvProblem, HardwareContext, Phase, TileOrder
+from .model import GemvProblem, HardwareContext, Phase, TileOrder, WeightLayout
 
 
 @dataclass(frozen=True)
@@ -13,6 +13,7 @@ class TileConfig:
     valid_rows: int  # valid M/output rows; tail mask only
     valid_cols: int  # valid K/reduction columns; tail mask only
     layout: str
+    matrix_row_stride_bytes: int
 
 
 @dataclass(frozen=True)
@@ -75,10 +76,45 @@ class PIMPlan:
                 raise ValueError("FINAL phase does not match K tile")
 
     def manifest(self) -> dict:
+        hw = self.hardware
+        if hw.weight_layout == WeightLayout.PACKED:
+            layout_formula = "matrix_tile_va = packed_base + (mb * K_tiles + kb) * 2048"
+            tile_inner_formula = (
+                "W[mb,kb,row,col] byte offset = "
+                "(((mb*K_tiles+kb)*32+row)*32+col)*2"
+            )
+            pu_mapping = (
+                "PU p reads tile_base+p*64 and computes framework output row mb*32+p; "
+                "this row is column p in the transposed ISA tile view A=W_tile^T"
+            )
+        else:
+            lda = ((self.problem.k + hw.tile_k - 1) // hw.tile_k) * hw.tile_k
+            layout_formula = (
+                "matrix_tile_va = row_major_base + "
+                "((mb*32)*lda + kb*32)*2"
+            )
+            tile_inner_formula = (
+                "PU p row segment = matrix_tile_va + p*lda*2; "
+                f"lda={lda} BF16 ({lda * 2} bytes)"
+            )
+            pu_mapping = (
+                "PU p reads framework row base+p*lda_bytes (column p of ISA view "
+                "A=W_tile^T); a stride-aware PIM-region mapper must route the 32 "
+                "derived lanes to the 32 parallel PUs"
+            )
         return {
-            "schema": "PIMPlan-v3",
+            "schema": "PIMPlan-v4",
             "problem": asdict(self.problem),
-            "hardware": asdict(self.hardware),
+            "hardware": {
+                "tile_m": hw.tile_m,
+                "tile_k": hw.tile_k,
+                "accumulator_slots": hw.accumulator_slots,
+                "weight_layout": hw.weight_layout.value,
+                "layout": hw.layout,
+                "lda_elements": self.k_tiles * hw.tile_k
+                if hw.weight_layout == WeightLayout.ROW_MAJOR
+                else None,
+            },
             "tile_order": self.tile_order.value,
             "m_tiles": self.m_tiles,
             "k_tiles": self.k_tiles,
@@ -92,14 +128,9 @@ class PIMPlan:
                 }
                 for phase in Phase
             ],
-            "layout_formula": (
-                "matrix_tile_va = packed_base + "
-                "(mb * K_tiles + kb) * 2048"
-            ),
-            "tile_inner_formula": (
-                "W[mb,kb,row,col] byte offset = "
-                "(((mb*K_tiles+kb)*32+row)*32+col)*2"
-            ),
+            "layout_formula": layout_formula,
+            "tile_inner_formula": tile_inner_formula,
+            "pu_mapping_contract": pu_mapping,
             "phase_semantics": {
                 "INIT": "initialize FP32 accumulator, then accumulate this tile",
                 "ACC": "accumulate this tile into the live FP32 accumulator",
@@ -141,6 +172,12 @@ def compile_plan(
     if tile_order != TileOrder.M_MAJOR:
         raise ValueError(f"unsupported tile order: {tile_order}")
     pairs = [(mb, kb) for mb in range(mt) for kb in range(kt)]
+    lda_elements = kt * hw.tile_k
+    matrix_row_stride_bytes = (
+        hw.tile_k * 2
+        if hw.weight_layout == WeightLayout.PACKED
+        else lda_elements * 2
+    )
 
     config_key_to_id: dict[tuple[int, int], int] = {}
     configs: dict[int, TileConfig] = {}
@@ -157,6 +194,7 @@ def compile_plan(
                 valid_rows=valid_m,
                 valid_cols=valid_k,
                 layout=hw.layout,
+                matrix_row_stride_bytes=matrix_row_stride_bytes,
             )
         operations.append(
             OpTemplate(

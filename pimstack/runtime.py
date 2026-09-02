@@ -8,8 +8,15 @@ from typing import Iterator
 import numpy as np
 
 from .bf16 import bf16_to_fp32, fp32_to_bf16
-from .model import AddressMode, GemvProblem, PagePolicy
-from .packing import PackedWeights, aligned_array, allocate_packed_weights, pack_weights
+from .model import AddressMode, GemvProblem, PagePolicy, WeightLayout
+from .packing import (
+    WeightStorage,
+    aligned_array,
+    allocate_packed_weights,
+    allocate_row_major_weights,
+    pack_weights,
+    store_row_major_weights,
+)
 from .plan import PIMPlan
 from .vm import (
     Allocation,
@@ -23,7 +30,7 @@ from .vm import (
 
 @dataclass
 class RuntimeBuffers:
-    weights: PackedWeights
+    weights: WeightStorage
     vector: np.ndarray
     result: np.ndarray
 
@@ -46,9 +53,12 @@ class Footprint:
     host_va: int
     length: int
     pages: tuple[dict, ...]
+    segment_index: int | None = None
+    pu_id: int | None = None
+    logical_row: int | None = None
 
     def to_json(self) -> dict:
-        return {
+        value = {
             "operand": self.operand,
             "access": self.access,
             "allocation": self.allocation,
@@ -60,6 +70,38 @@ class Footprint:
             "host_va_hex": hex(self.host_va),
             "length": self.length,
             "pages": list(self.pages),
+        }
+        if self.segment_index is not None:
+            value["segment_index"] = self.segment_index
+        if self.pu_id is not None:
+            value["pu_id"] = self.pu_id
+        if self.logical_row is not None:
+            value["logical_row"] = self.logical_row
+        return value
+
+
+@dataclass(frozen=True)
+class PULane:
+    """One active PU's matrix-row operand derived from the ISA base address."""
+
+    pu_id: int
+    logical_output_row: int
+    matrix_va: int
+    matrix_host_va: int
+    allocation_offset: int
+    transfer_bytes: int
+    valid_bytes: int
+
+    def to_json(self) -> dict:
+        return {
+            "pu_id": self.pu_id,
+            "logical_output_row": self.logical_output_row,
+            "matrix_va": self.matrix_va,
+            "matrix_va_hex": hex(self.matrix_va),
+            "matrix_host_va": self.matrix_host_va,
+            "allocation_offset": self.allocation_offset,
+            "transfer_bytes": self.transfer_bytes,
+            "valid_bytes": self.valid_bytes,
         }
 
 
@@ -78,6 +120,8 @@ class BoundOperation:
     kb: int
     valid_rows: int
     valid_cols: int
+    weight_layout: str
+    matrix_row_stride_bytes: int
     matrix_va: int
     vector_va: int
     result_va: int
@@ -86,6 +130,7 @@ class BoundOperation:
     result_host_va: int
     address_derivation: dict
     footprints: tuple[Footprint, ...]
+    pu_lanes: tuple[PULane, ...]
 
     def to_json(self) -> dict:
         return {
@@ -104,6 +149,8 @@ class BoundOperation:
             "kb": self.kb,
             "valid_rows": self.valid_rows,
             "valid_cols": self.valid_cols,
+            "weight_layout": self.weight_layout,
+            "matrix_row_stride_bytes": self.matrix_row_stride_bytes,
             "matrix_va": self.matrix_va,
             "matrix_va_hex": hex(self.matrix_va),
             "vector_va": self.vector_va,
@@ -115,6 +162,14 @@ class BoundOperation:
             "result_host_va": self.result_host_va,
             "address_derivation": self.address_derivation,
             "footprints": [fp.to_json() for fp in self.footprints],
+            "pu_lane_mapping": {
+                "active_lanes": len(self.pu_lanes),
+                "logical_output_row_base": self.mb * 32,
+                "lane_va_formula": "matrix_va + pu_id * matrix_row_stride_bytes",
+                "matrix_row_stride_bytes": self.matrix_row_stride_bytes,
+                "transfer_bytes_per_lane": 64,
+                "valid_bytes_per_lane": self.valid_cols * 2,
+            },
         }
 
 
@@ -127,17 +182,25 @@ def allocate_runtime_buffers(
     result: np.ndarray | None = None,
     trace_only: bool = False,
 ) -> RuntimeBuffers:
-    """Allocate persistent packed weights and padded BF16 activation/result."""
+    """Allocate the selected weight layout and padded BF16 activation/result."""
 
     if weights is None:
-        packed = allocate_packed_weights(problem, hardware, zero=not trace_only)
+        if hardware.weight_layout == WeightLayout.PACKED:
+            stored = allocate_packed_weights(problem, hardware, zero=not trace_only)
+        else:
+            stored = allocate_row_major_weights(problem, hardware, zero=not trace_only)
     else:
-        packed = pack_weights(weights, hardware, alpha=problem.alpha, beta=problem.beta)
-        if packed.problem.m != problem.m or packed.problem.k != problem.k:
+        if hardware.weight_layout == WeightLayout.PACKED:
+            stored = pack_weights(weights, hardware, alpha=problem.alpha, beta=problem.beta)
+        else:
+            stored = store_row_major_weights(
+                weights, hardware, alpha=problem.alpha, beta=problem.beta
+            )
+        if stored.problem.m != problem.m or stored.problem.k != problem.k:
             raise ValueError("weight shape does not match problem")
 
-    padded_k = packed.k_tiles * hardware.tile_k
-    padded_m = packed.m_tiles * hardware.tile_m
+    padded_k = stored.k_tiles * hardware.tile_k
+    padded_m = stored.m_tiles * hardware.tile_m
     x_bits = aligned_array(padded_k, np.uint16, zero=True)
     y_bits = aligned_array(padded_m, np.uint16, zero=True)
     if vector is not None:
@@ -150,7 +213,7 @@ def allocate_runtime_buffers(
         if source.size != problem.m:
             raise ValueError("result length must equal M")
         y_bits[: problem.m] = fp32_to_bf16(source)
-    return RuntimeBuffers(weights=packed, vector=x_bits, result=y_bits)
+    return RuntimeBuffers(weights=stored, vector=x_bits, result=y_bits)
 
 
 class PIMRuntime:
@@ -166,6 +229,8 @@ class PIMRuntime:
         plan.validate()
         if buffers.weights.problem.m != plan.problem.m or buffers.weights.problem.k != plan.problem.k:
             raise ValueError("buffers do not match PIMPlan")
+        if buffers.weights.hardware.weight_layout != plan.hardware.weight_layout:
+            raise ValueError("buffer layout does not match PIMPlan")
         if address_mode == AddressMode.HOST and page_policy != PagePolicy.BASE_4K:
             raise ValueError(
                 "host address mode only guarantees honest 4K replay; use replay mode for huge/mixed pages"
@@ -193,6 +258,10 @@ class PIMRuntime:
         allocation: Allocation,
         offset: int,
         length: int,
+        *,
+        segment_index: int | None = None,
+        pu_id: int | None = None,
+        logical_row: int | None = None,
     ) -> Footprint:
         va = allocation.va + offset
         host_va = allocation.host_va + offset
@@ -209,6 +278,9 @@ class PIMRuntime:
             host_va=host_va,
             length=length,
             pages=pages,
+            segment_index=segment_index,
+            pu_id=pu_id,
+            logical_row=logical_row,
         )
 
     def iter_operations(self) -> Iterator[BoundOperation]:
@@ -216,9 +288,20 @@ class PIMRuntime:
         weights = self.allocations["weights"]
         vector = self.allocations["vector"]
         result = self.allocations["result"]
+        storage = self.buffers.weights
         for template in self.plan.operations:
             cfg = self.plan.configs[template.cfg_id]
-            matrix_offset = (template.mb * self.plan.k_tiles + template.kb) * hw.matrix_tile_bytes
+            if hw.weight_layout == WeightLayout.PACKED:
+                matrix_offset = (
+                    template.mb * self.plan.k_tiles + template.kb
+                ) * hw.matrix_tile_bytes
+                matrix_formula = "(mb * K_tiles + kb) * 2048"
+            else:
+                matrix_offset = (
+                    template.mb * hw.tile_m * storage.lda_elements
+                    + template.kb * hw.tile_k
+                ) * 2
+                matrix_formula = "((mb * 32) * lda_elements + kb * 32) * 2"
             vector_offset = template.kb * hw.vector_tile_bytes
             result_offset = template.mb * hw.result_tile_bytes
             matrix_va = weights.va + matrix_offset
@@ -228,8 +311,44 @@ class PIMRuntime:
             vector_host = vector.host_va + vector_offset
             result_host = result.host_va + result_offset
 
+            pu_lanes = tuple(
+                PULane(
+                    pu_id=pu_id,
+                    logical_output_row=template.mb * hw.tile_m + pu_id,
+                    matrix_va=matrix_va + pu_id * cfg.matrix_row_stride_bytes,
+                    matrix_host_va=matrix_host + pu_id * cfg.matrix_row_stride_bytes,
+                    allocation_offset=matrix_offset + pu_id * cfg.matrix_row_stride_bytes,
+                    transfer_bytes=hw.vector_tile_bytes,
+                    valid_bytes=cfg.valid_cols * 2,
+                )
+                for pu_id in range(cfg.valid_rows)
+            )
+            if hw.weight_layout == WeightLayout.PACKED:
+                matrix_footprints = [
+                    self._footprint(
+                        "matrix",
+                        "R",
+                        weights,
+                        matrix_offset,
+                        cfg.valid_rows * hw.vector_tile_bytes,
+                    )
+                ]
+            else:
+                matrix_footprints = [
+                    self._footprint(
+                        "matrix",
+                        "R",
+                        weights,
+                        lane.allocation_offset,
+                        lane.transfer_bytes,
+                        segment_index=lane.pu_id,
+                        pu_id=lane.pu_id,
+                        logical_row=lane.logical_output_row,
+                    )
+                    for lane in pu_lanes
+                ]
             footprints: list[Footprint] = [
-                self._footprint("matrix", "R", weights, matrix_offset, hw.matrix_tile_bytes),
+                *matrix_footprints,
                 self._footprint("vector", "R", vector, vector_offset, hw.vector_tile_bytes),
             ]
             if template.phase.initializes_accumulator and self.plan.problem.beta == 1.0:
@@ -262,6 +381,8 @@ class PIMRuntime:
                 kb=template.kb,
                 valid_rows=cfg.valid_rows,
                 valid_cols=cfg.valid_cols,
+                weight_layout=hw.weight_layout.value,
+                matrix_row_stride_bytes=cfg.matrix_row_stride_bytes,
                 matrix_va=matrix_va,
                 vector_va=vector_va,
                 result_va=result_va,
@@ -270,13 +391,16 @@ class PIMRuntime:
                 result_host_va=result_host,
                 address_derivation={
                     "matrix": {
-                        "formula": "(mb * K_tiles + kb) * 2048",
+                        "formula": matrix_formula,
                         "offset": matrix_offset,
+                        "row_stride_bytes": cfg.matrix_row_stride_bytes,
+                        "derived_lane_formula": "matrix_va + pu_id * matrix_row_stride_bytes",
                     },
                     "vector": {"formula": "kb * 64", "offset": vector_offset},
                     "result": {"formula": "mb * 64", "offset": result_offset},
                 },
                 footprints=tuple(footprints),
+                pu_lanes=pu_lanes,
             )
 
     def execute_reference(self) -> np.ndarray:
@@ -313,24 +437,30 @@ class PIMRuntime:
         return bf16_to_fp32(self.buffers.result[: self.plan.problem.m]).copy()
 
 
-def dense_reference_from_packed(buffers: RuntimeBuffers) -> np.ndarray:
-    """Tile-order-independent golden result using the packed BF16 values."""
+def dense_reference_from_storage(buffers: RuntimeBuffers) -> np.ndarray:
+    """Tile-order-independent golden result using either BF16 layout."""
 
-    packed = buffers.weights
-    hw = packed.hardware
-    problem = packed.problem
+    stored = buffers.weights
+    hw = stored.hardware
+    problem = stored.problem
     output = np.zeros(problem.m, dtype=np.float32)
     if problem.beta == 1.0:
         output[:] = bf16_to_fp32(buffers.result[: problem.m])
-    for mb in range(packed.m_tiles):
+    for mb in range(stored.m_tiles):
         m0 = mb * hw.tile_m
         vm = min(hw.tile_m, problem.m - m0)
         partial = output[m0 : m0 + vm]
-        for kb in range(packed.k_tiles):
+        for kb in range(stored.k_tiles):
             k0 = kb * hw.tile_k
             vk = min(hw.tile_k, problem.k - k0)
-            tile = bf16_to_fp32(packed.tile(mb, kb))
+            tile = bf16_to_fp32(stored.tile(mb, kb))
             x = bf16_to_fp32(buffers.vector[k0 : k0 + vk])
             partial += tile[:vm, :vk] @ x
         output[m0 : m0 + vm] = partial
     return bf16_to_fp32(fp32_to_bf16(output))
+
+
+def dense_reference_from_packed(buffers: RuntimeBuffers) -> np.ndarray:
+    """Backward-compatible alias for the layout-independent golden model."""
+
+    return dense_reference_from_storage(buffers)
