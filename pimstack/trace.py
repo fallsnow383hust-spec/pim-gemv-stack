@@ -49,12 +49,13 @@ def _write_lines(path: Path, records: Iterable[dict]) -> None:
 def trace_records(runtime: PIMRuntime) -> Iterable[dict]:
     yield {
         "event": "TRACE_HEADER",
-        "schema": "pim-gemv-trace-v5",
+        "schema": "pim-gemv-trace-v6",
         "address_mode": runtime.address_mode.value,
         "page_policy": runtime.page_policy.value,
         "asid": runtime.asid,
         "scope": "architectural-PACC GEMV instruction and memory footprints",
         "note": (
+            "weights use row-major W[M,lda] with K-tail padding only; "
             "PIM_OP has matrix/vector VAs only and commits 32xFP32 to PACC0; "
             "ARCH_REG_OP initializes or stores PACC0 and owns result memory accesses; "
             "physical DRAM channel/bank mapping is intentionally out of scope"

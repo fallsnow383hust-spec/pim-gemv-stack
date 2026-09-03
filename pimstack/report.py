@@ -7,7 +7,6 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .model import WeightLayout
 from .runtime import BoundArchitecturalOperation, BoundOperation, PIMRuntime
 
 
@@ -60,21 +59,14 @@ def analyze_runtime(runtime: PIMRuntime, *, examples: int = 32) -> dict:
 
     plan = runtime.plan
     hw = plan.hardware
-    if hw.weight_layout == WeightLayout.PACKED:
-        layout_outer = "contiguous 32x32 tiles in (mb,kb) M-major order"
-        matrix_pattern = (
-            "one contiguous valid_rows*64B matrix region per PIM instruction; "
-            "2048B for a full tile"
-        )
-    else:
-        layout_outer = (
-            f"ordinary row-major W[M,lda], lda={runtime.buffers.weights.lda_elements} "
-            "BF16 with K-tail padding"
-        )
-        matrix_pattern = (
-            "one matrix base per PIM instruction, expanded to valid_rows 64B "
-            "segments at matrix_row_stride_bytes"
-        )
+    layout_outer = (
+        f"ordinary row-major W[M,lda], lda={runtime.buffers.weights.lda_elements} "
+        "BF16 with K-tail padding"
+    )
+    matrix_pattern = (
+        "one matrix base per PIM instruction, expanded to valid_rows 64B "
+        "segments at matrix_row_stride_bytes"
+    )
 
     event_counts = Counter(
         "PIM_OP" if isinstance(event, BoundOperation) else event.operation
@@ -82,7 +74,7 @@ def analyze_runtime(runtime: PIMRuntime, *, examples: int = 32) -> dict:
     )
     pc_counts = Counter(hex(event.pc) for event in events)
     return {
-        "schema": "pim-gemv-explain-v4",
+        "schema": "pim-gemv-explain-v5",
         "problem": {"M": plan.problem.m, "K": plan.problem.k, "beta": plan.problem.beta},
         "layout": {
             "id": hw.layout,

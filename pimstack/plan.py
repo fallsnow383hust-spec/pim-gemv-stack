@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
-from .model import GemvProblem, HardwareContext, TileOrder, WeightLayout
+from .model import GemvProblem, HardwareContext, TileOrder
 
 
 PACC_ZERO_PC = 0x400FF0
@@ -86,34 +86,23 @@ class PIMPlan:
 
     def manifest(self) -> dict:
         hw = self.hardware
-        if hw.weight_layout == WeightLayout.PACKED:
-            layout_formula = "matrix_tile_va = packed_base + (mb * K_tiles + kb) * 2048"
-            tile_inner_formula = (
-                "W[mb,kb,row,col] byte offset = "
-                "(((mb*K_tiles+kb)*32+row)*32+col)*2"
-            )
-            placement_contract = (
-                "the packed tile contains 32 contiguous 64-byte row segments; "
-                "allocator/DRAM mapping supplies the PIM-local placement"
-            )
-        else:
-            lda = ((self.problem.k + hw.tile_k - 1) // hw.tile_k) * hw.tile_k
-            layout_formula = (
-                "matrix_tile_va = row_major_base + ((mb*32)*lda + kb*32)*2"
-            )
-            tile_inner_formula = (
-                "row p segment = matrix_tile_va + p*lda*2; "
-                f"lda={lda} BF16 ({lda * 2} bytes)"
-            )
-            placement_contract = (
-                "a stride-aware PIM-region mapper routes the 32 derived row segments "
-                "to the extended AiM datapath"
-            )
+        lda = ((self.problem.k + hw.tile_k - 1) // hw.tile_k) * hw.tile_k
+        layout_formula = (
+            "matrix_tile_va = row_major_base + ((mb*32)*lda + kb*32)*2"
+        )
+        tile_inner_formula = (
+            "row p segment = matrix_tile_va + p*lda*2; "
+            f"lda={lda} BF16 ({lda * 2} bytes)"
+        )
+        placement_contract = (
+            "a stride-aware PIM-region mapper routes the 32 derived row segments "
+            "to the extended AiM datapath"
+        )
 
         init_kind = "PACC_LOAD_BF16" if self.problem.beta == 1.0 else "PACC_ZERO"
         init_pc = PACC_LOAD_PC if self.problem.beta == 1.0 else PACC_ZERO_PC
         return {
-            "schema": "PIMPlan-v5",
+            "schema": "PIMPlan-v6",
             "problem": asdict(self.problem),
             "hardware": {
                 "tile_m": hw.tile_m,
@@ -124,9 +113,7 @@ class PIMPlan:
                 "pacc_bytes": hw.pacc_bytes,
                 "weight_layout": hw.weight_layout.value,
                 "layout": hw.layout,
-                "lda_elements": self.k_tiles * hw.tile_k
-                if hw.weight_layout == WeightLayout.ROW_MAJOR
-                else None,
+                "lda_elements": self.k_tiles * hw.tile_k,
             },
             "tile_order": self.tile_order.value,
             "m_tiles": self.m_tiles,
@@ -207,11 +194,7 @@ def compile_plan(
         raise ValueError(f"unsupported tile order: {tile_order}")
 
     lda_elements = kt * hw.tile_k
-    matrix_row_stride_bytes = (
-        hw.tile_k * 2
-        if hw.weight_layout == WeightLayout.PACKED
-        else lda_elements * 2
-    )
+    matrix_row_stride_bytes = lda_elements * 2
     config_key_to_id: dict[tuple[int, int], int] = {}
     configs: dict[int, TileConfig] = {}
     operations: list[OpTemplate] = []

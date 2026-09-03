@@ -18,17 +18,19 @@ class TileOrder(str, Enum):
 
 
 class WeightLayout(str, Enum):
-    """Software-visible organization of the logical ``W[M,K]`` buffer."""
+    """Software-visible organization of the logical ``W[M,K]`` buffer.
 
-    PACKED = "packed"
+    The artifact intentionally exposes only ordinary row-major storage.  The
+    leading dimension is padded to a multiple of 32 BF16 values so every
+    fixed-width K block is safe to access, but matrix elements are not tiled
+    or reordered.
+    """
+
     ROW_MAJOR = "row-major"
 
     @property
     def layout_id(self) -> str:
-        return {
-            WeightLayout.PACKED: "PIM_TILE_M32K32_ROW_INNER_V1",
-            WeightLayout.ROW_MAJOR: "PIM_ROW_MAJOR_LDA32_V1",
-        }[self]
+        return "PIM_ROW_MAJOR_LDA32_V1"
 
 
 class PagePolicy(str, Enum):
@@ -73,7 +75,7 @@ class HardwareContext:
     tile_m: int = 32
     tile_k: int = 32
     pacc_registers: int = 1
-    weight_layout: WeightLayout = WeightLayout.PACKED
+    weight_layout: WeightLayout = WeightLayout.ROW_MAJOR
 
     def validate(self) -> None:
         if self.tile_m != 32 or self.tile_k != 32:

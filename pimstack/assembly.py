@@ -5,7 +5,6 @@ from __future__ import annotations
 from collections import defaultdict
 from pathlib import Path
 
-from .model import WeightLayout
 from .runtime import BoundArchitecturalOperation, BoundOperation, PIMRuntime
 
 
@@ -33,16 +32,12 @@ def assembly_text(runtime: PIMRuntime) -> str:
 
     plan = runtime.plan
     hw = plan.hardware
-    if hw.weight_layout == WeightLayout.PACKED:
-        matrix_rule = "# matrix = packed_base + (mb*K_tiles + kb)*2048"
-        footprint_rule = "# matrix footprint = one contiguous valid_rows*64B region"
-    else:
-        lda = runtime.buffers.weights.lda_elements
-        matrix_rule = (
-            "# matrix = row_major_base + ((mb*32)*lda + kb*32)*2; "
-            f"lda={lda} BF16"
-        )
-        footprint_rule = "# matrix footprint = valid_rows 64B segments at lda*2 stride"
+    lda = runtime.buffers.weights.lda_elements
+    matrix_rule = (
+        "# matrix = row_major_base + ((mb*32)*lda + kb*32)*2; "
+        f"lda={lda} BF16"
+    )
+    footprint_rule = "# matrix footprint = valid_rows 64B segments at lda*2 stride"
 
     init_asm = (
         "pacc.load.bf16 PACC0, y[mb]"

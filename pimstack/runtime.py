@@ -8,13 +8,11 @@ from typing import Iterator, TypeAlias
 import numpy as np
 
 from .bf16 import bf16_to_fp32, fp32_to_bf16
-from .model import AddressMode, GemvProblem, PagePolicy, WeightLayout
-from .packing import (
+from .model import AddressMode, GemvProblem, PagePolicy
+from .storage import (
     WeightStorage,
     aligned_array,
-    allocate_packed_weights,
     allocate_row_major_weights,
-    pack_weights,
     store_row_major_weights,
 )
 from .plan import (
@@ -237,17 +235,11 @@ def allocate_runtime_buffers(
     """Allocate selected weight layout and padded BF16 activation/result."""
 
     if weights is None:
-        if hardware.weight_layout == WeightLayout.PACKED:
-            stored = allocate_packed_weights(problem, hardware, zero=not trace_only)
-        else:
-            stored = allocate_row_major_weights(problem, hardware, zero=not trace_only)
+        stored = allocate_row_major_weights(problem, hardware, zero=not trace_only)
     else:
-        if hardware.weight_layout == WeightLayout.PACKED:
-            stored = pack_weights(weights, hardware, alpha=problem.alpha, beta=problem.beta)
-        else:
-            stored = store_row_major_weights(
-                weights, hardware, alpha=problem.alpha, beta=problem.beta
-            )
+        stored = store_row_major_weights(
+            weights, hardware, alpha=problem.alpha, beta=problem.beta
+        )
         if stored.problem.m != problem.m or stored.problem.k != problem.k:
             raise ValueError("weight shape does not match problem")
 
@@ -348,17 +340,11 @@ class PIMRuntime:
         storage = self.buffers.weights
         for template in self.plan.operations:
             cfg = self.plan.configs[template.cfg_id]
-            if hw.weight_layout == WeightLayout.PACKED:
-                matrix_offset = (
-                    template.mb * self.plan.k_tiles + template.kb
-                ) * hw.matrix_tile_bytes
-                matrix_formula = "(mb * K_tiles + kb) * 2048"
-            else:
-                matrix_offset = (
-                    template.mb * hw.tile_m * storage.lda_elements
-                    + template.kb * hw.tile_k
-                ) * 2
-                matrix_formula = "((mb * 32) * lda_elements + kb * 32) * 2"
+            matrix_offset = (
+                template.mb * hw.tile_m * storage.lda_elements
+                + template.kb * hw.tile_k
+            ) * 2
+            matrix_formula = "((mb * 32) * lda_elements + kb * 32) * 2"
             vector_offset = template.kb * hw.vector_tile_bytes
             matrix_va = weights.va + matrix_offset
             vector_va = vector.va + vector_offset
@@ -377,30 +363,19 @@ class PIMRuntime:
                 )
                 for pu_id in range(cfg.valid_rows)
             )
-            if hw.weight_layout == WeightLayout.PACKED:
-                matrix_footprints = [
-                    self._footprint(
-                        "matrix",
-                        "R",
-                        weights,
-                        matrix_offset,
-                        cfg.valid_rows * hw.vector_tile_bytes,
-                    )
-                ]
-            else:
-                matrix_footprints = [
-                    self._footprint(
-                        "matrix",
-                        "R",
-                        weights,
-                        lane.allocation_offset,
-                        lane.transfer_bytes,
-                        segment_index=lane.pu_id,
-                        pu_id=lane.pu_id,
-                        logical_row=lane.logical_output_row,
-                    )
-                    for lane in pu_lanes
-                ]
+            matrix_footprints = [
+                self._footprint(
+                    "matrix",
+                    "R",
+                    weights,
+                    lane.allocation_offset,
+                    lane.transfer_bytes,
+                    segment_index=lane.pu_id,
+                    pu_id=lane.pu_id,
+                    logical_row=lane.logical_output_row,
+                )
+                for lane in pu_lanes
+            ]
             footprints = (
                 *matrix_footprints,
                 self._footprint(

@@ -15,7 +15,6 @@ from .model import (
     HardwareContext,
     PagePolicy,
     TileOrder,
-    WeightLayout,
 )
 from .plan import compile_plan
 from .report import write_access_csv, write_analysis, write_pc_map_csv
@@ -51,10 +50,9 @@ def generate_trace_bundle(
     seed: int = 7,
     check: bool = False,
     mmu_profile: dict | None = None,
-    weight_layout: WeightLayout = WeightLayout.PACKED,
 ) -> TraceBundle:
     problem = GemvProblem(m, k, alpha=1.0, beta=beta)
-    hardware = HardwareContext(pacc_registers=1, weight_layout=weight_layout)
+    hardware = HardwareContext(pacc_registers=1)
     plan = compile_plan(problem, hardware, tile_order=TileOrder.M_MAJOR)
 
     if check:
@@ -110,7 +108,7 @@ def generate_trace_bundle(
         },
         "page_policy": page_policy.value,
         "address_mode": address_mode.value,
-        "weight_layout": weight_layout.value,
+        "weight_layout": hardware.weight_layout.value,
         "numerically_checked": check,
         "mmu_profile": mmu_profile,
         "allocations": {
@@ -152,13 +150,14 @@ def generate_trace_suite(config_path: str | Path) -> dict:
     config = load_json(config_file)
     workloads = config.get("workloads")
     policies = config.get("page_policies", ["4k"])
-    layouts = config.get("weight_layouts", ["packed"])
     if not isinstance(workloads, list) or not workloads:
         raise ValueError("trace suite requires a non-empty workloads list")
     if not isinstance(policies, list) or not policies:
         raise ValueError("trace suite requires a non-empty page_policies list")
-    if not isinstance(layouts, list) or not layouts:
-        raise ValueError("trace suite requires a non-empty weight_layouts list")
+    if "weight_layouts" in config:
+        raise ValueError(
+            "weight_layouts is no longer configurable; this artifact supports row-major only"
+        )
 
     output_dir = Path(config.get("output_dir", "artifacts/trace_suite"))
     mmu_profile = None
@@ -176,48 +175,42 @@ def generate_trace_suite(config_path: str | Path) -> dict:
         m = int(workload["m"])
         k = int(workload["k"])
         beta = float(workload.get("beta", 0.0))
-        for layout_name in layouts:
-            layout = WeightLayout(layout_name)
-            layout_slug = layout.value.replace("-", "_")
-            for policy_name in policies:
-                policy = PagePolicy(policy_name)
-                trace_path = output_dir / (
-                    f"{name}_m{m}_k{k}_{layout_slug}_{policy.value}.jsonl"
-                )
-                bundle = generate_trace_bundle(
-                    m=m,
-                    k=k,
-                    beta=beta,
-                    output=trace_path,
-                    page_policy=policy,
-                    address_mode=address_mode,
-                    asid=int(config.get("asid", 1)),
-                    seed=int(config.get("seed", 7)),
-                    check=bool(config.get("check", False)),
-                    mmu_profile=mmu_profile,
-                    weight_layout=layout,
-                )
-                bundles.append(
-                    {
-                        "name": name,
-                        "m": m,
-                        "k": k,
-                        "weight_layout": layout.value,
-                        "page_policy": policy.value,
-                        "files": bundle.metadata["files"],
-                        "manifest": str(bundle.manifest),
-                        "pim_instructions": bundle.metadata["instruction_count"],
-                        "architectural_instructions": bundle.metadata[
-                            "architectural_instruction_count"
-                        ],
-                    }
-                )
+        for policy_name in policies:
+            policy = PagePolicy(policy_name)
+            trace_path = output_dir / f"{name}_m{m}_k{k}_row_major_{policy.value}.jsonl"
+            bundle = generate_trace_bundle(
+                m=m,
+                k=k,
+                beta=beta,
+                output=trace_path,
+                page_policy=policy,
+                address_mode=address_mode,
+                asid=int(config.get("asid", 1)),
+                seed=int(config.get("seed", 7)),
+                check=bool(config.get("check", False)),
+                mmu_profile=mmu_profile,
+            )
+            bundles.append(
+                {
+                    "name": name,
+                    "m": m,
+                    "k": k,
+                    "weight_layout": "row-major",
+                    "page_policy": policy.value,
+                    "files": bundle.metadata["files"],
+                    "manifest": str(bundle.manifest),
+                    "pim_instructions": bundle.metadata["instruction_count"],
+                    "architectural_instructions": bundle.metadata[
+                        "architectural_instruction_count"
+                    ],
+                }
+            )
 
     suite_manifest = {
-        "schema": "pim-gemv-trace-suite-v3",
+        "schema": "pim-gemv-trace-suite-v4",
         "config": str(config_file),
         "address_mode": address_mode.value,
-        "weight_layouts": [WeightLayout(item).value for item in layouts],
+        "weight_layout": "row-major",
         "mmu_profile": mmu_profile,
         "bundles": bundles,
     }

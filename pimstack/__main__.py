@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .model import AddressMode, PagePolicy, TileOrder, WeightLayout
+from .model import AddressMode, PagePolicy, TileOrder
 from .pipeline import generate_trace_bundle, generate_trace_suite, load_json
 
 
@@ -29,7 +29,6 @@ def generate_trace(args: argparse.Namespace) -> Path:
         seed=args.seed,
         check=args.check,
         mmu_profile=mmu_profile,
-        weight_layout=WeightLayout(args.weight_layout),
     )
     print(
         json.dumps(
@@ -66,9 +65,6 @@ def _add_generate_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--m", type=int, required=True)
     parser.add_argument("--k", type=int, required=True)
     parser.add_argument("--tile-order", choices=_enum_choices(TileOrder), default="m-major")
-    parser.add_argument(
-        "--weight-layout", choices=_enum_choices(WeightLayout), default="packed"
-    )
     parser.add_argument("--beta", type=float, choices=(0.0, 1.0), default=0.0)
     parser.add_argument("--page-policy", choices=_enum_choices(PagePolicy), default="4k")
     parser.add_argument("--address-mode", choices=_enum_choices(AddressMode), default="replay")

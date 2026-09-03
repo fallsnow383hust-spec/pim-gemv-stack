@@ -1,8 +1,8 @@
-"""Functional CPU backends for both PIM weight-layout variants.
+"""Functional CPU backend for the shared row-major weight allocation.
 
 This is a correctness backend, not an AMX/AVX-512 performance kernel.  Its
-purpose is to prove that CPU GEMM and PIM GEMV can read one physical weight
-copy when both understand the public tiled layout.
+purpose is to prove that CPU GEMM and PIM GEMV can read the same physical
+weight copy through the public leading dimension.
 """
 
 from __future__ import annotations
@@ -10,16 +10,16 @@ from __future__ import annotations
 import numpy as np
 
 from .bf16 import bf16_to_fp32, fp32_to_bf16
-from .packing import PackedWeights, RowMajorWeights, WeightStorage
+from .storage import RowMajorWeights
 
 
 def cpu_gemm_from_storage(
     activations: np.ndarray,
-    weights: WeightStorage,
+    weights: RowMajorWeights,
     *,
     bf16_output: bool = True,
 ) -> np.ndarray:
-    """Compute ``X[N,K] @ W[M,K].T`` from either BF16 storage layout.
+    """Compute ``X[N,K] @ W[M,K].T`` from BF16 row-major storage.
 
     Input floats are rounded to BF16, products accumulate in FP32, and output
     is optionally rounded to BF16.  No dense weight reconstruction occurs.
@@ -48,15 +48,6 @@ def cpu_gemm_from_storage(
     if bf16_output:
         result = bf16_to_fp32(fp32_to_bf16(result))
     return result[0] if was_vector else result
-
-
-def cpu_gemm_from_packed(
-    activations: np.ndarray,
-    weights: PackedWeights,
-    *,
-    bf16_output: bool = True,
-) -> np.ndarray:
-    return cpu_gemm_from_storage(activations, weights, bf16_output=bf16_output)
 
 
 def cpu_gemm_from_row_major(

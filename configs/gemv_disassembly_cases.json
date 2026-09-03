@@ -1,11 +1,10 @@
 {
-  "schema": "pim-gemv-trace-suite-config-v3",
+  "schema": "pim-gemv-trace-suite-config-v4",
   "output_dir": "artifacts/disassembly_cases",
   "address_mode": "replay",
   "asid": 1,
   "check": true,
   "mmu_profile": "xeon6_mmu_baseline.json",
-  "weight_layouts": ["packed", "row-major"],
   "page_policies": ["4k", "2m"],
   "workloads": [
     {"name": "one_k_tile_tail", "m": 17, "k": 29},
