@@ -15,8 +15,8 @@ def _enum_choices(enum_type) -> list[str]:
 
 
 def generate_trace(args: argparse.Namespace) -> Path:
-    if args.tile_order != TileOrder.M_MAJOR.value:
-        raise ValueError("only the validated m-major lowering is supported")
+    if args.tile_order != TileOrder.K_BLOCKED_M_MAJOR.value:
+        raise ValueError("only the validated K-blocked M-major lowering is supported")
     mmu_profile = load_json(args.mmu_profile) if args.mmu_profile else None
     bundle = generate_trace_bundle(
         m=args.m,
@@ -29,6 +29,7 @@ def generate_trace(args: argparse.Namespace) -> Path:
         seed=args.seed,
         check=args.check,
         mmu_profile=mmu_profile,
+        pacc_registers=args.pacc_registers,
     )
     print(
         json.dumps(
@@ -40,13 +41,14 @@ def generate_trace(args: argparse.Namespace) -> Path:
                 "explanation": str(bundle.explanation),
                 "manifest": str(bundle.manifest),
                 "pim_instructions": bundle.metadata["instruction_count"],
-                "architectural_instructions": bundle.metadata[
+                "compute_slice_instructions": bundle.metadata[
                     "architectural_instruction_count"
                 ],
                 "m_tiles": bundle.metadata["m_tiles"],
                 "k_tiles": bundle.metadata["k_tiles"],
                 "checked": bundle.metadata["numerically_checked"],
-                "weight_layout": bundle.metadata["weight_layout"],
+                "matrix_layout": bundle.metadata["matrix_layout"],
+                "accumulator_pairs": bundle.metadata["accumulator_pairs"],
             },
             indent=2,
             ensure_ascii=False,
@@ -64,7 +66,18 @@ def generate_suite(args: argparse.Namespace) -> dict:
 def _add_generate_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--m", type=int, required=True)
     parser.add_argument("--k", type=int, required=True)
-    parser.add_argument("--tile-order", choices=_enum_choices(TileOrder), default="m-major")
+    parser.add_argument(
+        "--tile-order",
+        choices=_enum_choices(TileOrder),
+        default=TileOrder.K_BLOCKED_M_MAJOR.value,
+    )
+    parser.add_argument(
+        "--accumulator-pairs", "--pacc-registers",
+        dest="pacc_registers",
+        type=int,
+        default=4,
+        help="logical FP32 blocks, each in two ZMMs (1..15); --pacc-registers is a compatibility alias",
+    )
     parser.add_argument("--beta", type=float, choices=(0.0, 1.0), default=0.0)
     parser.add_argument("--page-policy", choices=_enum_choices(PagePolicy), default="4k")
     parser.add_argument("--address-mode", choices=_enum_choices(AddressMode), default="replay")
@@ -85,6 +98,22 @@ def main() -> None:
     suite = sub.add_parser("suite", help="generate traces for every shape/page policy in a JSON config")
     suite.add_argument("--config", required=True)
     suite.set_defaults(func=lambda args: generate_suite(args))
+
+    validate = sub.add_parser("validate", help="independently validate v8 ZMM/VA/page contracts")
+    validate.add_argument("--trace", required=True)
+    def run_validate(args):
+        from .validation import validate_trace
+        print(json.dumps(validate_trace(args.trace), indent=2))
+    validate.set_defaults(func=run_validate)
+
+    experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
+    experiment.add_argument("--stage", type=int, choices=[1], required=True)
+    experiment.add_argument("--output", default="reports/stage1")
+    experiment.add_argument("--artifacts", default="artifacts/stage1")
+    def run_experiment(args):
+        from .experiments import stage1
+        print(json.dumps(stage1(args.output, args.artifacts), indent=2))
+    experiment.set_defaults(func=run_experiment)
 
     args = parser.parse_args()
     args.func(args)

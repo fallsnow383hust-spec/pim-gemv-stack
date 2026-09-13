@@ -1,9 +1,10 @@
 {
-  "schema": "pim-gemv-trace-suite-config-v4",
-  "output_dir": "artifacts/disassembly_cases",
+  "schema": "pim-vmm-trace-suite-config-v5",
+  "output_dir": "artifacts/disassembly_cases_v8",
   "address_mode": "replay",
   "asid": 1,
   "check": true,
+  "accumulator_pairs": 4,
   "mmu_profile": "xeon6_mmu_baseline.json",
   "page_policies": ["4k", "2m"],
   "workloads": [

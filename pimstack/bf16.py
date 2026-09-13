@@ -15,7 +15,12 @@ def fp32_to_bf16(values: np.ndarray) -> np.ndarray:
     fp = np.asarray(values, dtype=np.float32)
     bits = fp.view(np.uint32)
     rounding_bias = np.uint32(0x7FFF) + ((bits >> np.uint32(16)) & np.uint32(1))
-    return ((bits + rounding_bias) >> np.uint32(16)).astype(np.uint16)
+    rounded = ((bits + rounding_bias) >> np.uint32(16)).astype(np.uint16)
+    # Integer rounding must not turn a NaN into infinity or wrap its payload.
+    nan = ((bits & np.uint32(0x7F800000)) == np.uint32(0x7F800000)) & (
+        (bits & np.uint32(0x007FFFFF)) != 0
+    )
+    return np.where(nan, (bits >> np.uint32(16)).astype(np.uint16) | np.uint16(0x0040), rounded)
 
 
 def bf16_to_fp32(bits: np.ndarray) -> np.ndarray:

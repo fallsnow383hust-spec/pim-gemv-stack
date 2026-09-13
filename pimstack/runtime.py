@@ -1,4 +1,8 @@
-"""Bind a PIMPlan to buffers, architectural registers, VAs, and footprints."""
+"""Bind logical compiler accumulator blocks to buffers, VAs and footprints.
+
+The PACC-named objects in this module are legacy compiler IR, not the public
+architectural ISA. pimstack.isa.instruction_records lowers them to ZMM pairs.
+"""
 
 from __future__ import annotations
 
@@ -9,19 +13,20 @@ import numpy as np
 
 from .bf16 import bf16_to_fp32, fp32_to_bf16
 from .model import AddressMode, GemvProblem, PagePolicy
-from .storage import (
-    WeightStorage,
-    aligned_array,
-    allocate_row_major_weights,
-    store_row_major_weights,
-)
 from .plan import (
-    PACC_LOAD_PC,
-    PACC_REGISTER,
-    PACC_STORE_PC,
-    PACC_ZERO_PC,
-    PIM_GEMV_PC,
     PIMPlan,
+    OpTemplate,
+    pacc_load_pc,
+    pacc_register,
+    pacc_store_pc,
+    pacc_zero_pc,
+    pim_vmm_pc,
+)
+from .storage import (
+    MatrixStorage,
+    aligned_array,
+    allocate_column_major_matrix,
+    store_column_major_matrix,
 )
 from .vm import (
     Allocation,
@@ -35,7 +40,7 @@ from .vm import (
 
 @dataclass
 class RuntimeBuffers:
-    weights: WeightStorage
+    matrix: MatrixStorage
     vector: np.ndarray
     result: np.ndarray
 
@@ -60,7 +65,7 @@ class Footprint:
     pages: tuple[dict, ...]
     segment_index: int | None = None
     pu_id: int | None = None
-    logical_row: int | None = None
+    logical_column: int | None = None
 
     def to_json(self) -> dict:
         value = {
@@ -80,17 +85,17 @@ class Footprint:
             value["segment_index"] = self.segment_index
         if self.pu_id is not None:
             value["pu_id"] = self.pu_id
-        if self.logical_row is not None:
-            value["logical_row"] = self.logical_row
+        if self.logical_column is not None:
+            value["logical_column"] = self.logical_column
         return value
 
 
 @dataclass(frozen=True)
-class PULane:
-    """One active matrix-row address derived from the PIM matrix base."""
+class PUColumn:
+    """One PU-owned contiguous column of the current 32x32 matrix tile."""
 
     pu_id: int
-    logical_output_row: int
+    logical_output_column: int
     matrix_va: int
     matrix_host_va: int
     allocation_offset: int
@@ -100,7 +105,7 @@ class PULane:
 
 @dataclass(frozen=True)
 class BoundOperation:
-    """One dynamic PIM_GEMV that commits an updated architectural PACC0."""
+    """One logical PIM operation, before allocation to a ZMM register pair."""
 
     seq: int
     event_seq: int
@@ -111,34 +116,41 @@ class BoundOperation:
     cfg_id: int
     destination_register: str
     source_accumulator_register: str
+    group: int
+    slot: int
     mb: int
     kb: int
-    first_k_tile: bool
-    last_k_tile: bool
-    valid_rows: int
-    valid_cols: int
-    weight_layout: str
-    matrix_row_stride_bytes: int
+    first_m_tile: bool
+    last_m_tile: bool
+    valid_m: int
+    valid_outputs: int
+    matrix_layout: str
+    matrix_column_stride_bytes: int
     matrix_va: int
     vector_va: int
     matrix_host_va: int
     vector_host_va: int
+    raw_predecessor_event_seq: int
+    active_slots_in_group: int
     address_derivation: dict
     footprints: tuple[Footprint, ...]
-    pu_lanes: tuple[PULane, ...]
+    pu_columns: tuple[PUColumn, ...]
 
     def to_json(self) -> dict:
         return {
             "event": "PIM_OP",
+            "operation": "PIM_VMM_ACC",
             "seq": self.seq,
             "event_seq": self.event_seq,
             "pc": self.pc,
             "pc_hex": hex(self.pc),
-            "static_site_id": "pim_gemv_k_loop_body",
+            "static_site_id": f"pim_vmm_acc_slot_{self.slot}",
             "dynamic_instance": {
+                "group": self.group,
+                "slot": self.slot,
                 "mb": self.mb,
                 "kb": self.kb,
-                "note": "PC identifies the loop-body instruction, not this tile",
+                "note": "PC identifies an unrolled PACC slot, not a matrix tile",
             },
             "asid": self.asid,
             "asm_id": self.asm_id,
@@ -152,49 +164,68 @@ class BoundOperation:
                 "dtype": "fp32",
                 "bytes": 128,
                 "commit": "architectural",
-                "semantics": "PACC0 <- PACC0 + W_tile(BF16) * x_tile(BF16)",
+                "semantics": (
+                    "PACC[j] <- PACC[j] + sum_i x[i] * A[i,j]"
+                ),
             },
+            "group": self.group,
+            "slot": self.slot,
             "mb": self.mb,
             "kb": self.kb,
-            "first_k_tile": self.first_k_tile,
-            "last_k_tile": self.last_k_tile,
-            "valid_rows": self.valid_rows,
-            "valid_cols": self.valid_cols,
-            "weight_layout": self.weight_layout,
-            "matrix_row_stride_bytes": self.matrix_row_stride_bytes,
+            "first_m_tile": self.first_m_tile,
+            "last_m_tile": self.last_m_tile,
+            "valid_m": self.valid_m,
+            "valid_outputs": self.valid_outputs,
+            "matrix_layout": self.matrix_layout,
+            "matrix_column_stride_bytes": self.matrix_column_stride_bytes,
             "matrix_va": self.matrix_va,
             "matrix_va_hex": hex(self.matrix_va),
             "vector_va": self.vector_va,
             "vector_va_hex": hex(self.vector_va),
             "matrix_host_va": self.matrix_host_va,
             "vector_host_va": self.vector_host_va,
+            "register_dependencies": {
+                "kind": "true-RAW",
+                "register": self.destination_register,
+                "predecessor_event_seq": self.raw_predecessor_event_seq,
+                "independent_slots_same_mb": [
+                    slot
+                    for slot in range(self.active_slots_in_group)
+                    if slot != self.slot
+                ],
+            },
             "address_derivation": self.address_derivation,
             "footprints": [fp.to_json() for fp in self.footprints],
-            "matrix_lane_mapping": {
-                "active_lanes": len(self.pu_lanes),
-                "logical_output_row_base": self.mb * 32,
-                "lane_va_formula": "matrix_va + lane_id * matrix_row_stride_bytes",
-                "matrix_row_stride_bytes": self.matrix_row_stride_bytes,
-                "transfer_bytes_per_lane": 64,
-                "valid_bytes_per_lane": self.valid_cols * 2,
+            "matrix_column_mapping": {
+                "active_pus": len(self.pu_columns),
+                "logical_output_column_base": self.kb * 32,
+                "column_va_formula": (
+                    "matrix_va + pu_id * matrix_column_stride_bytes"
+                ),
+                "matrix_column_stride_bytes": self.matrix_column_stride_bytes,
+                "transfer_bytes_per_pu": 64,
+                "valid_bytes_per_pu": self.valid_m * 2,
             },
         }
 
 
 @dataclass(frozen=True)
 class BoundArchitecturalOperation:
-    """PACC initialization or BF16 memory writeback outside the PIM op."""
+    """Legacy logical init/store; expanded into CPU events by the v8 lowerer."""
 
     event_seq: int
     pc: int
     asid: int
     operation: str
     asm: str
-    mb: int
-    valid_rows: int
+    group: int
+    slot: int
+    kb: int
+    valid_outputs: int
     register: str
     result_va: int | None
     result_host_va: int | None
+    raw_predecessor_event_seq: int | None
     footprints: tuple[Footprint, ...]
 
     def to_json(self) -> dict:
@@ -206,8 +237,10 @@ class BoundArchitecturalOperation:
             "asid": self.asid,
             "operation": self.operation,
             "asm": self.asm,
-            "mb": self.mb,
-            "valid_rows": self.valid_rows,
+            "group": self.group,
+            "slot": self.slot,
+            "kb": self.kb,
+            "valid_outputs": self.valid_outputs,
             "register": self.register,
             "register_shape": "32 x FP32",
             "footprints": [fp.to_json() for fp in self.footprints],
@@ -217,6 +250,12 @@ class BoundArchitecturalOperation:
             value["result_va_hex"] = hex(self.result_va)
         if self.result_host_va is not None:
             value["result_host_va"] = self.result_host_va
+        if self.raw_predecessor_event_seq is not None:
+            value["register_dependencies"] = {
+                "kind": "true-RAW",
+                "register": self.register,
+                "predecessor_event_seq": self.raw_predecessor_event_seq,
+            }
         return value
 
 
@@ -227,36 +266,36 @@ def allocate_runtime_buffers(
     problem: GemvProblem,
     hardware,
     *,
-    weights: np.ndarray | None = None,
+    matrix: np.ndarray | None = None,
     vector: np.ndarray | None = None,
     result: np.ndarray | None = None,
     trace_only: bool = False,
 ) -> RuntimeBuffers:
-    """Allocate selected weight layout and padded BF16 activation/result."""
+    """Allocate column-major matrix plus padded BF16 input and result vectors."""
 
-    if weights is None:
-        stored = allocate_row_major_weights(problem, hardware, zero=not trace_only)
+    if matrix is None:
+        stored = allocate_column_major_matrix(problem, hardware, zero=not trace_only)
     else:
-        stored = store_row_major_weights(
-            weights, hardware, alpha=problem.alpha, beta=problem.beta
+        stored = store_column_major_matrix(
+            matrix, hardware, alpha=problem.alpha, beta=problem.beta
         )
         if stored.problem.m != problem.m or stored.problem.k != problem.k:
-            raise ValueError("weight shape does not match problem")
+            raise ValueError("matrix shape does not match problem")
 
-    padded_k = stored.k_tiles * hardware.tile_k
     padded_m = stored.m_tiles * hardware.tile_m
-    x_bits = aligned_array(padded_k, np.uint16, zero=True)
-    y_bits = aligned_array(padded_m, np.uint16, zero=True)
+    padded_k = stored.k_tiles * hardware.tile_k
+    x_bits = aligned_array(padded_m, np.uint16, zero=True)
+    y_bits = aligned_array(padded_k, np.uint16, zero=True)
     if vector is not None:
         source = np.asarray(vector, dtype=np.float32).reshape(-1)
-        if source.size != problem.k:
-            raise ValueError("vector length must equal K")
-        x_bits[: problem.k] = fp32_to_bf16(source)
+        if source.size != problem.m:
+            raise ValueError("vector length must equal M")
+        x_bits[: problem.m] = fp32_to_bf16(source)
     if result is not None:
         source = np.asarray(result, dtype=np.float32).reshape(-1)
-        if source.size != problem.m:
-            raise ValueError("result length must equal M")
-        y_bits[: problem.m] = fp32_to_bf16(source)
+        if source.size != problem.k:
+            raise ValueError("result length must equal K")
+        y_bits[: problem.k] = fp32_to_bf16(source)
     return RuntimeBuffers(stored, x_bits, y_bits)
 
 
@@ -272,11 +311,11 @@ class PIMRuntime:
     ) -> None:
         plan.validate()
         if (
-            buffers.weights.problem.m != plan.problem.m
-            or buffers.weights.problem.k != plan.problem.k
+            buffers.matrix.problem.m != plan.problem.m
+            or buffers.matrix.problem.k != plan.problem.k
         ):
             raise ValueError("buffers do not match PIMPlan")
-        if buffers.weights.hardware.weight_layout != plan.hardware.weight_layout:
+        if buffers.matrix.hardware.matrix_layout != plan.hardware.matrix_layout:
             raise ValueError("buffer layout does not match PIMPlan")
         if address_mode == AddressMode.HOST and page_policy != PagePolicy.BASE_4K:
             raise ValueError(
@@ -290,7 +329,7 @@ class PIMRuntime:
         self.asid = asid
 
         raw = [
-            ("weights", buffers.weights.host_va, buffers.weights.nbytes),
+            ("matrix", buffers.matrix.host_va, buffers.matrix.nbytes),
             ("vector", buffers.vector_host_va, int(buffers.vector.nbytes)),
             ("result", buffers.result_host_va, int(buffers.result.nbytes)),
         ]
@@ -309,7 +348,7 @@ class PIMRuntime:
         *,
         segment_index: int | None = None,
         pu_id: int | None = None,
-        logical_row: int | None = None,
+        logical_column: int | None = None,
     ) -> Footprint:
         va = allocation.va + offset
         host_va = allocation.host_va + offset
@@ -328,135 +367,152 @@ class PIMRuntime:
             pages,
             segment_index,
             pu_id,
-            logical_row,
+            logical_column,
         )
 
-    def iter_operations(self) -> Iterator[BoundOperation]:
-        """Yield only the PIM instructions; every instruction uses one static PC."""
-
+    def _bind_operation(
+        self,
+        template: OpTemplate,
+        event_seq: int,
+        *,
+        raw_predecessor_event_seq: int,
+        active_slots_in_group: int,
+    ) -> BoundOperation:
         hw = self.plan.hardware
-        weights = self.allocations["weights"]
+        matrix = self.allocations["matrix"]
         vector = self.allocations["vector"]
-        storage = self.buffers.weights
-        for template in self.plan.operations:
-            cfg = self.plan.configs[template.cfg_id]
-            matrix_offset = (
-                template.mb * hw.tile_m * storage.lda_elements
-                + template.kb * hw.tile_k
-            ) * 2
-            matrix_formula = "((mb * 32) * lda_elements + kb * 32) * 2"
-            vector_offset = template.kb * hw.vector_tile_bytes
-            matrix_va = weights.va + matrix_offset
-            vector_va = vector.va + vector_offset
-            matrix_host = weights.host_va + matrix_offset
-            vector_host = vector.host_va + vector_offset
+        storage = self.buffers.matrix
+        cfg = self.plan.configs[template.cfg_id]
+        matrix_offset = (
+            template.kb * hw.tile_k * storage.ldm_elements
+            + template.mb * hw.tile_m
+        ) * 2
+        vector_offset = template.mb * hw.vector_tile_bytes
+        matrix_va = matrix.va + matrix_offset
+        vector_va = vector.va + vector_offset
+        matrix_host = matrix.host_va + matrix_offset
+        vector_host = vector.host_va + vector_offset
+        register = pacc_register(template.slot)
 
-            pu_lanes = tuple(
-                PULane(
-                    pu_id,
-                    template.mb * hw.tile_m + pu_id,
-                    matrix_va + pu_id * cfg.matrix_row_stride_bytes,
-                    matrix_host + pu_id * cfg.matrix_row_stride_bytes,
-                    matrix_offset + pu_id * cfg.matrix_row_stride_bytes,
-                    hw.vector_tile_bytes,
-                    cfg.valid_cols * 2,
-                )
-                for pu_id in range(cfg.valid_rows)
+        pu_columns = tuple(
+            PUColumn(
+                pu_id,
+                template.kb * hw.tile_k + pu_id,
+                matrix_va + pu_id * cfg.matrix_column_stride_bytes,
+                matrix_host + pu_id * cfg.matrix_column_stride_bytes,
+                matrix_offset + pu_id * cfg.matrix_column_stride_bytes,
+                hw.vector_tile_bytes,
+                cfg.valid_m * 2,
             )
-            matrix_footprints = [
-                self._footprint(
-                    "matrix",
-                    "R",
-                    weights,
-                    lane.allocation_offset,
-                    lane.transfer_bytes,
-                    segment_index=lane.pu_id,
-                    pu_id=lane.pu_id,
-                    logical_row=lane.logical_output_row,
-                )
-                for lane in pu_lanes
-            ]
-            footprints = (
-                *matrix_footprints,
-                self._footprint(
-                    "vector", "R", vector, vector_offset, hw.vector_tile_bytes
-                ),
+            for pu_id in range(cfg.valid_outputs)
+        )
+        matrix_footprints = [
+            self._footprint(
+                "matrix",
+                "R",
+                matrix,
+                column.allocation_offset,
+                column.transfer_bytes,
+                segment_index=column.pu_id,
+                pu_id=column.pu_id,
+                logical_column=column.logical_output_column,
             )
-            event_seq = template.mb * (self.plan.k_tiles + 2) + template.kb + 1
-            asm = (
-                f"pim.gemv.acc {PACC_REGISTER}, matrix={matrix_va:#x}, "
-                f"vector={vector_va:#x}, cfg={template.cfg_id}"
-            )
-            yield BoundOperation(
-                template.ordinal,
-                event_seq,
-                PIM_GEMV_PC,
-                self.asid,
-                "pim_gemv_acc_pacc",
-                asm,
-                template.cfg_id,
-                PACC_REGISTER,
-                PACC_REGISTER,
-                template.mb,
-                template.kb,
-                template.kb == 0,
-                template.kb == self.plan.k_tiles - 1,
-                cfg.valid_rows,
-                cfg.valid_cols,
-                hw.weight_layout.value,
-                cfg.matrix_row_stride_bytes,
-                matrix_va,
-                vector_va,
-                matrix_host,
-                vector_host,
-                {
-                    "matrix": {
-                        "formula": matrix_formula,
-                        "offset": matrix_offset,
-                        "row_stride_bytes": cfg.matrix_row_stride_bytes,
-                        "derived_lane_formula": (
-                            "matrix_va + lane_id * matrix_row_stride_bytes"
-                        ),
-                    },
-                    "vector": {"formula": "kb * 64", "offset": vector_offset},
+            for column in pu_columns
+        ]
+        footprints = (
+            *matrix_footprints,
+            self._footprint(
+                "vector", "R", vector, vector_offset, hw.vector_tile_bytes
+            ),
+        )
+        asm = (
+            f"pim.vmm.acc {register}, vector={vector_va:#x}, "
+            f"matrix={matrix_va:#x}, cfg={template.cfg_id}"
+        )
+        return BoundOperation(
+            template.ordinal,
+            event_seq,
+            pim_vmm_pc(template.slot),
+            self.asid,
+            f"pim_vmm_acc_slot_{template.slot}",
+            asm,
+            template.cfg_id,
+            register,
+            register,
+            template.group,
+            template.slot,
+            template.mb,
+            template.kb,
+            template.mb == 0,
+            template.mb == self.plan.m_tiles - 1,
+            cfg.valid_m,
+            cfg.valid_outputs,
+            hw.matrix_layout.value,
+            cfg.matrix_column_stride_bytes,
+            matrix_va,
+            vector_va,
+            matrix_host,
+            vector_host,
+            raw_predecessor_event_seq,
+            active_slots_in_group,
+            {
+                "matrix": {
+                    "formula": "((kb * 32) * ldm_elements + mb * 32) * 2",
+                    "offset": matrix_offset,
+                    "column_stride_bytes": cfg.matrix_column_stride_bytes,
+                    "derived_pu_formula": (
+                        "matrix_va + pu_id * matrix_column_stride_bytes"
+                    ),
                 },
-                tuple(footprints),
-                pu_lanes,
-            )
+                "vector": {"formula": "mb * 64", "offset": vector_offset},
+                "result": {
+                    "note": "no result VA on PIM op; updated value commits to architectural PACC"
+                },
+            },
+            tuple(footprints),
+            pu_columns,
+        )
 
-    def _arch_operation(self, mb: int, *, store: bool) -> BoundArchitecturalOperation:
+    def _arch_operation(
+        self,
+        group: int,
+        slot: int,
+        kb: int,
+        *,
+        store: bool,
+        event_seq: int,
+        raw_predecessor_event_seq: int | None = None,
+    ) -> BoundArchitecturalOperation:
         hw = self.plan.hardware
         result = self.allocations["result"]
-        result_offset = mb * hw.result_tile_bytes
-        valid_rows = min(hw.tile_m, self.plan.problem.m - mb * hw.tile_m)
+        result_offset = kb * hw.result_tile_bytes
+        valid_outputs = min(hw.tile_k, self.plan.problem.k - kb * hw.tile_k)
+        register = pacc_register(slot)
         result_va = result.va + result_offset
         result_host_va = result.host_va + result_offset
         if store:
-            event_seq = mb * (self.plan.k_tiles + 2) + self.plan.k_tiles + 1
             operation = "PACC_STORE_BF16"
-            pc = PACC_STORE_PC
+            pc = pacc_store_pc(slot)
             footprints = (
                 self._footprint(
-                    "result", "W", result, result_offset, valid_rows * 2
+                    "result", "W", result, result_offset, valid_outputs * 2
                 ),
             )
-            asm = f"pacc.store.bf16 result={result_va:#x}, {PACC_REGISTER}"
+            asm = f"pacc.store.bf16 result={result_va:#x}, {register}"
         elif self.plan.problem.beta == 1.0:
-            event_seq = mb * (self.plan.k_tiles + 2)
             operation = "PACC_LOAD_BF16"
-            pc = PACC_LOAD_PC
+            pc = pacc_load_pc(slot)
             footprints = (
                 self._footprint(
-                    "result", "R", result, result_offset, valid_rows * 2
+                    "result", "R", result, result_offset, valid_outputs * 2
                 ),
             )
-            asm = f"pacc.load.bf16 {PACC_REGISTER}, result={result_va:#x}"
+            asm = f"pacc.load.bf16 {register}, result={result_va:#x}"
         else:
-            event_seq = mb * (self.plan.k_tiles + 2)
             operation = "PACC_ZERO"
-            pc = PACC_ZERO_PC
+            pc = pacc_zero_pc(slot)
             footprints = ()
-            asm = f"pacc.zero {PACC_REGISTER}"
+            asm = f"pacc.zero {register}"
             result_va = None
             result_host_va = None
         return BoundArchitecturalOperation(
@@ -465,26 +521,66 @@ class PIMRuntime:
             self.asid,
             operation,
             asm,
-            mb,
-            valid_rows,
-            PACC_REGISTER,
+            group,
+            slot,
+            kb,
+            valid_outputs,
+            register,
             result_va,
             result_host_va,
+            raw_predecessor_event_seq,
             tuple(footprints),
         )
 
     def iter_events(self) -> Iterator[BoundEvent]:
-        """Yield PACC init, PIM ops, and PACC store in architectural order."""
+        """Yield compiler IR; use isa.instruction_records for architectural events."""
 
-        operations = iter(self.iter_operations())
-        for mb in range(self.plan.m_tiles):
-            yield self._arch_operation(mb, store=False)
-            for _ in range(self.plan.k_tiles):
-                operation = next(operations)
-                if operation.mb != mb:
-                    raise RuntimeError("operation stream is not M-major")
-                yield operation
-            yield self._arch_operation(mb, store=True)
+        templates = iter(self.plan.operations)
+        event_seq = 0
+        for group in range(self.plan.k_groups):
+            kbs = self.plan.group_kbs(group)
+            active_slots = len(kbs)
+            for slot, kb in enumerate(kbs):
+                yield self._arch_operation(
+                    group, slot, kb, store=False, event_seq=event_seq
+                )
+                event_seq += 1
+            for mb in range(self.plan.m_tiles):
+                for slot, kb in enumerate(kbs):
+                    template = next(templates)
+                    if (template.group, template.slot, template.mb, template.kb) != (
+                        group,
+                        slot,
+                        mb,
+                        kb,
+                    ):
+                        raise RuntimeError("operation stream violates blocked order")
+                    # Init events and every M row of PIM events use the same
+                    # slot order, so the prior producer of this PACC is one
+                    # active-group width earlier in the event stream.
+                    predecessor = event_seq - active_slots
+                    yield self._bind_operation(
+                        template,
+                        event_seq,
+                        raw_predecessor_event_seq=predecessor,
+                        active_slots_in_group=active_slots,
+                    )
+                    event_seq += 1
+            for slot, kb in enumerate(kbs):
+                yield self._arch_operation(
+                    group,
+                    slot,
+                    kb,
+                    store=True,
+                    event_seq=event_seq,
+                    raw_predecessor_event_seq=event_seq - active_slots,
+                )
+                event_seq += 1
+
+    def iter_operations(self) -> Iterator[BoundOperation]:
+        for event in self.iter_events():
+            if isinstance(event, BoundOperation):
+                yield event
 
     def iter_arch_operations(self) -> Iterator[BoundArchitecturalOperation]:
         for event in self.iter_events():
@@ -492,72 +588,71 @@ class PIMRuntime:
                 yield event
 
     def execute_reference(self) -> np.ndarray:
-        """Execute exact BF16-input, architectural-PACC, FP32-accumulate semantics."""
+        """Execute exact BF16-input, FP32-PACC vector-matrix semantics."""
 
         hw = self.plan.hardware
-        pacc0 = np.zeros(hw.pacc_lanes, dtype=np.float32)
-        active_mb: int | None = None
+        pacc = [np.zeros(hw.pacc_lanes, dtype=np.float32) for _ in range(hw.pacc_registers)]
+        active_kb: list[int | None] = [None] * hw.pacc_registers
         for event in self.iter_events():
             if isinstance(event, BoundArchitecturalOperation):
+                slot = event.slot
                 if event.operation == "PACC_ZERO":
-                    if active_mb is not None:
-                        raise RuntimeError("PACC0 initialized before prior writeback")
-                    pacc0.fill(0.0)
-                    active_mb = event.mb
+                    if active_kb[slot] is not None:
+                        raise RuntimeError("PACC initialized before prior writeback")
+                    pacc[slot].fill(0.0)
+                    active_kb[slot] = event.kb
                 elif event.operation == "PACC_LOAD_BF16":
-                    if active_mb is not None:
-                        raise RuntimeError("PACC0 loaded before prior writeback")
-                    pacc0.fill(0.0)
-                    y0 = event.mb * hw.tile_m
-                    pacc0[: event.valid_rows] = bf16_to_fp32(
-                        self.buffers.result[y0 : y0 + event.valid_rows]
+                    if active_kb[slot] is not None:
+                        raise RuntimeError("PACC loaded before prior writeback")
+                    pacc[slot].fill(0.0)
+                    k0 = event.kb * hw.tile_k
+                    pacc[slot][: event.valid_outputs] = bf16_to_fp32(
+                        self.buffers.result[k0 : k0 + event.valid_outputs]
                     )
-                    active_mb = event.mb
+                    active_kb[slot] = event.kb
                 elif event.operation == "PACC_STORE_BF16":
-                    if active_mb != event.mb:
-                        raise RuntimeError("PACC0 writeback does not match active M tile")
-                    y0 = event.mb * hw.tile_m
-                    self.buffers.result[y0 : y0 + event.valid_rows] = fp32_to_bf16(
-                        pacc0[: event.valid_rows]
+                    if active_kb[slot] != event.kb:
+                        raise RuntimeError("PACC writeback does not match active K tile")
+                    k0 = event.kb * hw.tile_k
+                    self.buffers.result[k0 : k0 + event.valid_outputs] = fp32_to_bf16(
+                        pacc[slot][: event.valid_outputs]
                     )
-                    active_mb = None
+                    active_kb[slot] = None
                 continue
 
-            if active_mb != event.mb:
-                raise RuntimeError("PIM op has no matching architectural PACC0 state")
-            tile = bf16_to_fp32(self.buffers.weights.tile(event.mb, event.kb))
-            x0 = event.kb * hw.tile_k
-            x_chunk = bf16_to_fp32(self.buffers.vector[x0 : x0 + hw.tile_k])
-            pacc0[: event.valid_rows] += (
-                tile[: event.valid_rows, : event.valid_cols]
-                @ x_chunk[: event.valid_cols]
+            if active_kb[event.slot] != event.kb:
+                raise RuntimeError("PIM op has no matching architectural PACC state")
+            tile = bf16_to_fp32(self.buffers.matrix.tile(event.mb, event.kb))
+            m0 = event.mb * hw.tile_m
+            x = bf16_to_fp32(self.buffers.vector[m0 : m0 + hw.tile_m])
+            pacc[event.slot][: event.valid_outputs] += (
+                x[: event.valid_m] @ tile[: event.valid_m, : event.valid_outputs]
             )
-            # This assignment is the functional model of architectural commit.
-            pacc0 = pacc0.copy()
+            pacc[event.slot] = pacc[event.slot].copy()
 
-        if active_mb is not None:
-            raise RuntimeError("PIMPlan ended before PACC0 writeback")
-        return bf16_to_fp32(self.buffers.result[: self.plan.problem.m]).copy()
+        if any(item is not None for item in active_kb):
+            raise RuntimeError("PIMPlan ended before PACC writeback")
+        return bf16_to_fp32(self.buffers.result[: self.plan.problem.k]).copy()
 
 
 def dense_reference_from_storage(buffers: RuntimeBuffers) -> np.ndarray:
-    """Tile-order-independent golden result using either BF16 layout."""
+    """K-blocked reference with the same BF16 inputs and FP32 accumulation."""
 
-    stored = buffers.weights
+    stored = buffers.matrix
     hw = stored.hardware
     problem = stored.problem
-    output = np.zeros(problem.m, dtype=np.float32)
+    output = np.zeros(problem.k, dtype=np.float32)
     if problem.beta == 1.0:
-        output[:] = bf16_to_fp32(buffers.result[: problem.m])
-    for mb in range(stored.m_tiles):
-        m0 = mb * hw.tile_m
-        vm = min(hw.tile_m, problem.m - m0)
-        partial = output[m0 : m0 + vm]
-        for kb in range(stored.k_tiles):
-            k0 = kb * hw.tile_k
-            vk = min(hw.tile_k, problem.k - k0)
+        output[:] = bf16_to_fp32(buffers.result[: problem.k])
+    for kb in range(stored.k_tiles):
+        k0 = kb * hw.tile_k
+        valid_outputs = min(hw.tile_k, problem.k - k0)
+        partial = output[k0 : k0 + valid_outputs]
+        for mb in range(stored.m_tiles):
+            m0 = mb * hw.tile_m
+            valid_m = min(hw.tile_m, problem.m - m0)
             tile = bf16_to_fp32(stored.tile(mb, kb))
-            x = bf16_to_fp32(buffers.vector[k0 : k0 + vk])
-            partial += tile[:vm, :vk] @ x
-        output[m0 : m0 + vm] = partial
+            x = bf16_to_fp32(buffers.vector[m0 : m0 + valid_m])
+            partial += x @ tile[:valid_m, :valid_outputs]
+        output[k0 : k0 + valid_outputs] = partial
     return bf16_to_fp32(fp32_to_bf16(output))

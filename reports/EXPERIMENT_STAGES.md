@@ -1,0 +1,30 @@
+# 分阶段实验与验收门槛
+
+实验按阶段递进。每阶段报告包含源码指纹、实际运行机器、测试日志、case结果和尚未建模的部分。
+只有通过当前阶段的验收，才把其输出用于下一阶段；报告不会把待实现模块写成已实现。
+
+| 阶段 | 实现内容 | 正确性验收 | 状态 |
+|---|---|---|---|
+| 1 | column-major lowering；逻辑acc映射双ZMM；v8 trace；PC、依赖、VA/page解释 | 随机数值、逐元素oracle、R不变性、尾块、FP32跨tile保留、两源转换顺序、损坏trace拒绝、闭式page fanout | 已实现；运行结果见stage1报告 |
+| 2 | 固定ChampSim版本；L1 DTLB/STLB/PTW/PSC/MSHR及prefetch buffer | 单请求解析时延、相联冲突、4/2/3层walk、并发上限、同页合并、demand/prefetch仲裁、资源泄漏检查 | 待实现 |
+| 3 | 一条PIM/双ZMM/批量翻译/固定计算黑盒 | 单ROB契约、精确RAW、地址提前准备、故障不发射、串行/流水化II、独立等待与反事实对照 | 待实现 |
+| 4 | 传统与PIM-aware translation prefetch比较 | 禁止未来trace泄漏；无预取退化一致性；coverage/accuracy/timeliness计数oracle；容量公平性 | 待实现 |
+| 5 | CPU+PIM marker trace、真实LLM干扰、硬件敏感性 | 排除marker实现内部指令；完整GPR/ZMM/mask依赖；trace顺序；CPU/PIM流量归属；固定workload比较 | 待实现 |
+
+阶段2必须补全的建模选择包括：TLB每周期查找带宽与bank组织，L1/STLB MSHR如何占用，
+PTW访问页表内存的时序与缓存路径，PB探测次序，demand/prefetch公平仲裁，4KB/2MB/1GB共存时索引与替换。
+当前JSON配置不足以自行推出这些选择。所有新增假设必须进入配置与报告。
+
+PIM的L、II、engine数与队列深度不能混为一项：translation queue、ready command queue和
+in-flight execution capacity分别限制。每条PIM已翻译的PA必须保留到发射，不能要求TLB仍保有所有条目。
+端到端收益用相同模型、相同初始状态的demand-only对照；理想计算配置仅是隔离实验，
+未经证明不能宣称它在所有硬件配置下给出严格数学上界。
+
+地址序列本身由lowering确定；TLB miss、prefetch timeliness和accuracy也可能受调度/资源竞争影响，
+不能把后者都视为与PIM并行度无关。wall-clock stall归因采用明确的互斥规则并补充counterfactual，
+不能把各指令重叠的等待相加当作整个程序停顿。
+
+源码遗留的Python simulator是单级全相联TLB+固定walk模型，无限pending walks等简化尚未消除；
+PIMWindowPrefetcher读取未来记录，只能标记oracle。它们不作为最终论文时序数据来源。
+
+阶段1报告可本地与服务器分别保留。Word旧文档不是v8规范；当前以README、v8 manifest和阶段报告为准。

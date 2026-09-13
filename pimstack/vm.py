@@ -93,7 +93,7 @@ def create_allocations(
             alignment = PAGE_1G
         elif page_policy == PagePolicy.HUGE_2M:
             alignment = PAGE_2M
-        elif page_policy == PagePolicy.MIXED and name == "weights":
+        elif page_policy == PagePolicy.MIXED and name == "matrix":
             alignment = PAGE_1G if length >= PAGE_1G else PAGE_2M
         else:
             alignment = PAGE_4K
@@ -108,7 +108,7 @@ def _uniform_segment(allocation: Allocation, page_size: int, pa_base: int) -> li
 
 
 def _mixed_segments(allocation: Allocation, pa_base: int) -> list[MappingSegment]:
-    if allocation.name != "weights":
+    if allocation.name != "matrix":
         return _uniform_segment(allocation, PAGE_4K, pa_base)
 
     cursor = allocation.va

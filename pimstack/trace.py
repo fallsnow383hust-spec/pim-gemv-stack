@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Iterable
 
 from .runtime import PIMRuntime
+from .isa import TRACE_SCHEMA, instruction_records
 from .vm import MappingSegment, PageTable
 
 
@@ -49,15 +50,18 @@ def _write_lines(path: Path, records: Iterable[dict]) -> None:
 def trace_records(runtime: PIMRuntime) -> Iterable[dict]:
     yield {
         "event": "TRACE_HEADER",
-        "schema": "pim-gemv-trace-v6",
+        "schema": TRACE_SCHEMA,
         "address_mode": runtime.address_mode.value,
         "page_policy": runtime.page_policy.value,
         "asid": runtime.asid,
-        "scope": "architectural-PACC GEMV instruction and memory footprints",
+        "scope": "ZMM-pair compute slice; not a full CPU instruction trace",
+        "omitted_cpu_work": ["loop branches", "GPR address arithmetic", "mask/config setup", "other LLM kernels"],
+        "tail_memory_contract": runtime.plan.manifest()["tail_memory_contract"],
         "note": (
-            "weights use row-major W[M,lda] with K-tail padding only; "
-            "PIM_OP has matrix/vector VAs only and commits 32xFP32 to PACC0; "
-            "ARCH_REG_OP initializes or stores PACC0 and owns result memory accesses; "
+            "A[M,K] uses ordinary column-major VA layout with padded LDM; "
+            "PU j owns tile column j; PIM_OP has matrix/vector VAs only and "
+            "updates two existing ZMM registers; CPU_OP events initialize, convert "
+            "and store the result; ground-truth footprints are for validation only; "
             "physical DRAM channel/bank mapping is intentionally out of scope"
         ),
     }
@@ -79,8 +83,7 @@ def trace_records(runtime: PIMRuntime) -> Iterable[dict]:
             "page_policy": runtime.page_policy.value,
             "segments": [segment.to_json() for segment in by_allocation[name]],
         }
-    for event in runtime.iter_events():
-        yield event.to_json()
+    yield from instruction_records(runtime)
 
 
 def write_trace(runtime: PIMRuntime, path: str | Path) -> Path:
@@ -112,7 +115,7 @@ def read_trace(path: str | Path) -> TraceData:
             elif event == "PIM_OP":
                 operations.append(record)
                 events.append(record)
-            elif event == "ARCH_REG_OP":
+            elif event in ("ARCH_REG_OP", "CPU_OP"):
                 arch_operations.append(record)
                 events.append(record)
             elif event == "CPU_MEM":
@@ -122,7 +125,9 @@ def read_trace(path: str | Path) -> TraceData:
                 raise ValueError(f"unknown event {event!r} at line {line_number}")
     if header is None or plan is None:
         raise ValueError("trace is missing TRACE_HEADER or PIM_PLAN")
-    events.sort(key=lambda item: int(item.get("event_seq", 0)))
+    # Preserve file order so validation detects reordered/dropped records.
+    if header.get("schema") != TRACE_SCHEMA:
+        events.sort(key=lambda item: int(item.get("event_seq", 0)))
     return TraceData(
         header,
         plan,

@@ -20,6 +20,7 @@ from .plan import compile_plan
 from .report import write_access_csv, write_analysis, write_pc_map_csv
 from .runtime import PIMRuntime, allocate_runtime_buffers, dense_reference_from_storage
 from .trace import write_trace
+from .isa import execute_instruction_reference
 
 
 @dataclass(frozen=True)
@@ -50,20 +51,23 @@ def generate_trace_bundle(
     seed: int = 7,
     check: bool = False,
     mmu_profile: dict | None = None,
+    pacc_registers: int = 4,
 ) -> TraceBundle:
     problem = GemvProblem(m, k, alpha=1.0, beta=beta)
-    hardware = HardwareContext(pacc_registers=1)
-    plan = compile_plan(problem, hardware, tile_order=TileOrder.M_MAJOR)
+    hardware = HardwareContext(pacc_registers=pacc_registers)
+    plan = compile_plan(
+        problem, hardware, tile_order=TileOrder.K_BLOCKED_M_MAJOR
+    )
 
     if check:
         rng = np.random.default_rng(seed)
-        weights = rng.normal(0.0, 0.25, size=(m, k)).astype(np.float32)
-        vector = rng.normal(0.0, 0.25, size=k).astype(np.float32)
-        initial = rng.normal(0.0, 0.25, size=m).astype(np.float32) if beta else None
+        matrix = rng.normal(0.0, 0.25, size=(m, k)).astype(np.float32)
+        vector = rng.normal(0.0, 0.25, size=m).astype(np.float32)
+        initial = rng.normal(0.0, 0.25, size=k).astype(np.float32) if beta else None
         buffers = allocate_runtime_buffers(
             problem,
             hardware,
-            weights=weights,
+            matrix=matrix,
             vector=vector,
             result=initial,
         )
@@ -80,7 +84,7 @@ def generate_trace_bundle(
         asid=asid,
     )
     if golden is not None:
-        actual = runtime.execute_reference()
+        actual = execute_instruction_reference(runtime)
         if not np.array_equal(actual.view(np.uint32), golden.view(np.uint32)):
             max_error = float(np.max(np.abs(actual - golden)))
             raise RuntimeError(f"PIMPlan numerical check failed (max abs error={max_error})")
@@ -92,6 +96,9 @@ def generate_trace_bundle(
     explanation_path = _companion_path(trace_path, ".explain.json")
     manifest_path = _companion_path(trace_path, ".manifest.json")
     write_trace(runtime, trace_path)
+    if check:
+        from .validation import validate_trace
+        validate_trace(trace_path)
     write_assembly(runtime, assembly_path)
     write_pc_map_csv(runtime, pc_map_path)
     write_access_csv(runtime, access_path)
@@ -108,8 +115,12 @@ def generate_trace_bundle(
         },
         "page_policy": page_policy.value,
         "address_mode": address_mode.value,
-        "weight_layout": hardware.weight_layout.value,
+        "matrix_layout": hardware.matrix_layout.value,
+        "accumulator_pairs": hardware.pacc_registers,
+        "pacc_registers": hardware.pacc_registers,
+        "pacc_registers_note": "deprecated compatibility key; counts logical ZMM pairs, not new architectural registers",
         "numerically_checked": check,
+        "structurally_checked": check,
         "mmu_profile": mmu_profile,
         "allocations": {
             name: {
@@ -154,9 +165,9 @@ def generate_trace_suite(config_path: str | Path) -> dict:
         raise ValueError("trace suite requires a non-empty workloads list")
     if not isinstance(policies, list) or not policies:
         raise ValueError("trace suite requires a non-empty page_policies list")
-    if "weight_layouts" in config:
+    if "weight_layouts" in config or "matrix_layouts" in config:
         raise ValueError(
-            "weight_layouts is no longer configurable; this artifact supports row-major only"
+            "matrix layout is fixed to column-major in this artifact"
         )
 
     output_dir = Path(config.get("output_dir", "artifacts/trace_suite"))
@@ -169,6 +180,7 @@ def generate_trace_suite(config_path: str | Path) -> dict:
         mmu_profile = load_json(candidate)
 
     address_mode = AddressMode(config.get("address_mode", "replay"))
+    pacc_registers = int(config.get("accumulator_pairs", config.get("pacc_registers", 4)))
     bundles: list[dict] = []
     for workload in workloads:
         name = str(workload["name"])
@@ -177,7 +189,9 @@ def generate_trace_suite(config_path: str | Path) -> dict:
         beta = float(workload.get("beta", 0.0))
         for policy_name in policies:
             policy = PagePolicy(policy_name)
-            trace_path = output_dir / f"{name}_m{m}_k{k}_row_major_{policy.value}.jsonl"
+            trace_path = output_dir / (
+                f"{name}_m{m}_k{k}_column_major_r{pacc_registers}_{policy.value}.jsonl"
+            )
             bundle = generate_trace_bundle(
                 m=m,
                 k=k,
@@ -189,28 +203,32 @@ def generate_trace_suite(config_path: str | Path) -> dict:
                 seed=int(config.get("seed", 7)),
                 check=bool(config.get("check", False)),
                 mmu_profile=mmu_profile,
+                pacc_registers=pacc_registers,
             )
             bundles.append(
                 {
                     "name": name,
                     "m": m,
                     "k": k,
-                    "weight_layout": "row-major",
+                    "matrix_layout": "column-major",
+                    "accumulator_pairs": pacc_registers,
                     "page_policy": policy.value,
                     "files": bundle.metadata["files"],
                     "manifest": str(bundle.manifest),
                     "pim_instructions": bundle.metadata["instruction_count"],
-                    "architectural_instructions": bundle.metadata[
+                    "compute_slice_instructions": bundle.metadata[
                         "architectural_instruction_count"
                     ],
                 }
             )
 
     suite_manifest = {
-        "schema": "pim-gemv-trace-suite-v4",
+        "schema": "pim-gemv-trace-suite-v5",
         "config": str(config_file),
         "address_mode": address_mode.value,
-        "weight_layout": "row-major",
+        "matrix_layout": "column-major",
+        "pacc_registers": pacc_registers,
+        "accumulator_pairs": pacc_registers,
         "mmu_profile": mmu_profile,
         "bundles": bundles,
     }

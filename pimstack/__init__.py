@@ -6,13 +6,17 @@ from .model import (
     HardwareContext,
     PagePolicy,
     TileOrder,
-    WeightLayout,
+    MatrixLayout,
 )
-from .cpu_backend import cpu_gemm_from_row_major, cpu_gemm_from_storage
+from .cpu_backend import (
+    cpu_gemm_from_column_major,
+    cpu_gemm_from_storage,
+    cpu_vmm_from_storage,
+)
 from .storage import (
-    RowMajorWeights,
-    logical_weight_bits,
-    store_row_major_weights,
+    ColumnMajorMatrix,
+    logical_matrix_bits,
+    store_column_major_matrix,
 )
 from .plan import PIMPlan, compile_plan
 from .runtime import PIMRuntime, RuntimeBuffers, allocate_runtime_buffers
@@ -23,11 +27,12 @@ __all__ = [
     "HardwareContext",
     "PagePolicy",
     "TileOrder",
-    "WeightLayout",
-    "RowMajorWeights",
-    "store_row_major_weights",
-    "logical_weight_bits",
-    "cpu_gemm_from_row_major",
+    "MatrixLayout",
+    "ColumnMajorMatrix",
+    "store_column_major_matrix",
+    "logical_matrix_bits",
+    "cpu_vmm_from_storage",
+    "cpu_gemm_from_column_major",
     "cpu_gemm_from_storage",
     "PIMPlan",
     "compile_plan",

@@ -1,61 +1,66 @@
-"""Functional CPU backend for the shared row-major weight allocation.
-
-This is a correctness backend, not an AMX/AVX-512 performance kernel.  Its
-purpose is to prove that CPU GEMM and PIM GEMV can read the same physical
-weight copy through the public leading dimension.
-"""
+"""Functional CPU reference for column-major ``x[1,M] @ A[M,K]``."""
 
 from __future__ import annotations
 
 import numpy as np
 
 from .bf16 import bf16_to_fp32, fp32_to_bf16
-from .storage import RowMajorWeights
+from .storage import ColumnMajorMatrix
 
 
-def cpu_gemm_from_storage(
-    activations: np.ndarray,
-    weights: RowMajorWeights,
+def cpu_vmm_from_storage(
+    vectors: np.ndarray,
+    matrix: ColumnMajorMatrix,
     *,
+    initial: np.ndarray | None = None,
     bf16_output: bool = True,
 ) -> np.ndarray:
-    """Compute ``X[N,K] @ W[M,K].T`` from BF16 row-major storage.
+    """Compute ``X[N,M] @ A[M,K]`` with BF16 inputs and FP32 accumulation."""
 
-    Input floats are rounded to BF16, products accumulate in FP32, and output
-    is optionally rounded to BF16.  No dense weight reconstruction occurs.
-    """
-
-    source = np.asarray(activations, dtype=np.float32)
+    source = np.asarray(vectors, dtype=np.float32)
     was_vector = source.ndim == 1
     if was_vector:
         source = source.reshape(1, -1)
-    if source.ndim != 2 or source.shape[1] != weights.problem.k:
-        raise ValueError("activations must have shape [K] or [N,K]")
+    if source.ndim != 2 or source.shape[1] != matrix.problem.m:
+        raise ValueError("vectors must have shape [M] or [N,M]")
 
     x = bf16_to_fp32(fp32_to_bf16(source))
-    result = np.zeros((source.shape[0], weights.problem.m), dtype=np.float32)
-    hw = weights.hardware
-    for mb in range(weights.m_tiles):
-        m0 = mb * hw.tile_m
-        valid_m = min(hw.tile_m, weights.problem.m - m0)
-        output_tile = result[:, m0 : m0 + valid_m]
-        for kb in range(weights.k_tiles):
-            k0 = kb * hw.tile_k
-            valid_k = min(hw.tile_k, weights.problem.k - k0)
-            weight_tile = bf16_to_fp32(weights.tile(mb, kb)[:valid_m, :valid_k])
-            output_tile += x[:, k0 : k0 + valid_k] @ weight_tile.T
+    result = np.zeros((source.shape[0], matrix.problem.k), dtype=np.float32)
+    if matrix.problem.beta == 1.0:
+        if initial is None:
+            raise ValueError("beta=1 requires an initial result")
+        init = np.asarray(initial, dtype=np.float32)
+        if init.shape == (matrix.problem.k,):
+            init = np.broadcast_to(init, result.shape)
+        if init.shape != result.shape:
+            raise ValueError("initial result has incompatible shape")
+        result[:] = bf16_to_fp32(fp32_to_bf16(init))
+
+    hw = matrix.hardware
+    for kb in range(matrix.k_tiles):
+        k0 = kb * hw.tile_k
+        valid_outputs = min(hw.tile_k, matrix.problem.k - k0)
+        output_tile = result[:, k0 : k0 + valid_outputs]
+        for mb in range(matrix.m_tiles):
+            m0 = mb * hw.tile_m
+            valid_m = min(hw.tile_m, matrix.problem.m - m0)
+            tile = bf16_to_fp32(matrix.tile(mb, kb)[:valid_m, :valid_outputs])
+            output_tile += x[:, m0 : m0 + valid_m] @ tile
 
     if bf16_output:
         result = bf16_to_fp32(fp32_to_bf16(result))
     return result[0] if was_vector else result
 
 
-def cpu_gemm_from_row_major(
+def cpu_gemm_from_storage(
     activations: np.ndarray,
-    weights: RowMajorWeights,
+    matrix: ColumnMajorMatrix,
     *,
     bf16_output: bool = True,
 ) -> np.ndarray:
-    """Correctness backend for standard row-major storage with explicit lda."""
+    """Compatibility wrapper for batched vector-matrix multiplication."""
 
-    return cpu_gemm_from_storage(activations, weights, bf16_output=bf16_output)
+    return cpu_vmm_from_storage(activations, matrix, bf16_output=bf16_output)
+
+
+cpu_gemm_from_column_major = cpu_gemm_from_storage
