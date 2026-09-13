@@ -6,14 +6,14 @@
 | 阶段 | 实现内容 | 正确性验收 | 状态 |
 |---|---|---|---|
 | 1 | column-major lowering；逻辑acc映射双ZMM；v8 trace；PC、依赖、VA/page解释 | 随机数值、逐元素oracle、R不变性、尾块、FP32跨tile保留、两源转换顺序、损坏trace拒绝、闭式page fanout | 已实现；运行结果见stage1报告 |
-| 2 | 固定ChampSim版本；L1 DTLB/STLB/PTW/PSC/MSHR及prefetch buffer | 单请求解析时延、相联冲突、4/2/3层walk、并发上限、同页合并、demand/prefetch仲裁、资源泄漏检查 | 待实现 |
+| 2 | 固定ChampSim版本；独立L1 DTLB/STLB/PTW/PSC/MSHR及prefetch buffer；实际clock适配器 | 单请求解析时延、相联冲突、4/3/2层walk、并发上限、同页合并、demand/prefetch仲裁、资源泄漏检查 | 已实现；实际验收结果见stage2报告；尚未接入O3_CPU |
 | 3 | 一条PIM/双ZMM/批量翻译/固定计算黑盒 | 单ROB契约、精确RAW、地址提前准备、故障不发射、串行/流水化II、独立等待与反事实对照 | 待实现 |
 | 4 | 传统与PIM-aware translation prefetch比较 | 禁止未来trace泄漏；无预取退化一致性；coverage/accuracy/timeliness计数oracle；容量公平性 | 待实现 |
 | 5 | CPU+PIM marker trace、真实LLM干扰、硬件敏感性 | 排除marker实现内部指令；完整GPR/ZMM/mask依赖；trace顺序；CPU/PIM流量归属；固定workload比较 | 待实现 |
 
-阶段2必须补全的建模选择包括：TLB每周期查找带宽与bank组织，L1/STLB MSHR如何占用，
+阶段2补全的建模选择包括：TLB每周期查找带宽与候选set组织，L1/STLB MSHR如何占用，
 PTW访问页表内存的时序与缓存路径，PB探测次序，demand/prefetch公平仲裁，4KB/2MB/1GB共存时索引与替换。
-当前JSON配置不足以自行推出这些选择。所有新增假设必须进入配置与报告。
+原JSON配置不足以自行推出这些选择。v2配置和native/mmu/README.md明确记录新增假设；它们不是Xeon实测值。
 
 PIM的L、II、engine数与队列深度不能混为一项：translation queue、ready command queue和
 in-flight execution capacity分别限制。每条PIM已翻译的PA必须保留到发射，不能要求TLB仍保有所有条目。

@@ -107,12 +107,23 @@ def main() -> None:
     validate.set_defaults(func=run_validate)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
-    experiment.add_argument("--stage", type=int, choices=[1], required=True)
-    experiment.add_argument("--output", default="reports/stage1")
-    experiment.add_argument("--artifacts", default="artifacts/stage1")
+    experiment.add_argument("--stage", type=int, choices=[1, 2], required=True)
+    experiment.add_argument("--output")
+    experiment.add_argument("--artifacts")
+    experiment.add_argument("--champsim-root", help="stage 2: pinned isolated ChampSim worktree")
+    experiment.add_argument("--mmu-profile", help="stage 2: explicit v2 MMU profile")
     def run_experiment(args):
-        from .experiments import stage1
-        print(json.dumps(stage1(args.output, args.artifacts), indent=2))
+        output = args.output or f"reports/stage{args.stage}"
+        artifacts = args.artifacts or f"artifacts/stage{args.stage}"
+        if args.stage == 1:
+            from .experiments import stage1
+            result = stage1(output, artifacts)
+        else:
+            if not args.champsim_root:
+                parser.error("stage 2 requires --champsim-root")
+            from .mmu_stage2 import stage2
+            result = stage2(output, artifacts, args.champsim_root, args.mmu_profile)
+        print(json.dumps(result, indent=2))
     experiment.set_defaults(func=run_experiment)
 
     args = parser.parse_args()

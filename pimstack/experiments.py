@@ -26,9 +26,9 @@ from .validation import validate_trace
 
 def source_identity(root: Path) -> dict:
     hashes = {}
-    for folder in ("pimstack", "tests", "configs", "scripts"):
+    for folder in ("pimstack", "tests", "configs", "scripts", "native"):
         for path in sorted((root / folder).rglob("*")):
-            if path.is_file() and path.suffix in (".py", ".json", ".sh"):
+            if path.is_file() and (path.suffix in (".py", ".json", ".sh", ".h", ".cc", ".md") or path.name == "CMakeLists.txt"):
                 hashes[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False)

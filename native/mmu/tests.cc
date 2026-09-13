@@ -1,0 +1,244 @@
+#include "mmu.h"
+#include <algorithm>
+#include <functional>
+#include <iostream>
+#include <set>
+#include <stdexcept>
+#include <vector>
+
+using namespace pim::mmu;
+namespace {
+void check(bool value, const char* message) { if (!value) throw std::runtime_error(message); }
+template<class F> void rejects(F f) {
+  bool caught = false;
+  try { f(); } catch (const std::invalid_argument&) { caught = true; }
+  check(caught, "invalid input accepted");
+}
+Response one(Model& m, Request r = {1, 0, 0x1234}) {
+  check(m.submit(r), "unexpected backpressure"); m.run();
+  auto result = m.take_completed(); check(result.size() == 1, "response count");
+  check(m.occupancy() == std::array<u64, 4>{0, 0, 0, 0}, "resource leak");
+  return result[0];
+}
+u64 latency(const Response& r) { return r.completed - r.submitted; }
+u64 cold(const Config& c, unsigned levels) { return c.l1.latency + c.pb.latency + c.stlb.latency + c.psc_latency + levels * c.memory_latency; }
+void map_pages(Model& m, unsigned count, u64 spacing = 4096) {
+  for (unsigned n = 0; n < count; ++n) m.map({0, (n + 1) * spacing, 0x100000000ULL + n * 4096ULL, 12});
+}
+std::vector<std::pair<std::string, std::function<void()>>> tests;
+void test(std::string name, std::function<void()> body) { tests.emplace_back(std::move(name), std::move(body)); }
+}
+
+int main(int argc, char** argv) {
+  Config baseline = argc == 3 && std::string(argv[1]) == "--config" ? Config::read(argv[2]) : Config{};
+  test("config_validation", [] {
+    Config c; c.l1.ways = 3; rejects([&] { c.validate(); });
+    c = {}; c.memory_latency = 0; rejects([&] { Model m(c); });
+    c = {}; c.max_waiters = 0; rejects([&] { c.validate(); });
+  });
+  for (unsigned shift : {12u, 21u, 30u}) {
+    test("cold_" + std::to_string(u64{1} << shift), [=] {
+      Model m(baseline); u64 va = u64{1} << shift, pa = 8ULL << 30;
+      m.map({0, va, pa, shift}); auto r = one(m, {1, 0, va + 77});
+      auto levels = 4 - (shift - 12) / 9;
+      check(!r.fault && r.pa == pa + 77 && r.page_shift == shift, "leaf translation");
+      check(latency(r) == cold(baseline, levels), "analytical cold latency");
+      check(m.stats().pte_references == levels && m.stats().memory_transactions == levels, "radix walk depth");
+    });
+  }
+  test("l1_hit_latency", [=] {
+    Model m(baseline); map_pages(m, 1); one(m);
+    auto r = one(m); check(latency(r) == baseline.l1.latency && r.path == "l1", "L1 hit");
+    check(m.stats().walks == 1, "L1 hit must not walk");
+  });
+  test("stlb_hit_latency", [=] {
+    Model m(baseline); map_pages(m, 1); one(m); m.clear_translation_caches(true, false, false, false);
+    auto r = one(m); check(latency(r) == baseline.l1.latency + baseline.pb.latency + baseline.stlb.latency && r.path == "stlb", "STLB hit");
+  });
+  test("prefetch_buffer_hit_promotion", [=] {
+    Model m(baseline); map_pages(m, 1); one(m, {1, 0, 0x1234, Kind::Prefetch});
+    auto p = one(m, {2, 0, 0x1234, Kind::Prefetch}); check(p.path == "pb", "prefetch filled L1 instead of PB");
+    auto r = one(m); check(latency(r) == baseline.l1.latency + baseline.pb.latency && r.path == "pb", "PB hit");
+    check(one(m).path == "l1", "PB demand promotion");
+    m.clear_translation_caches(true, false, false, false);
+    check(one(m).path == "stlb", "PB entry not consumed/promoted");
+  });
+  for (unsigned shift : {12u, 21u, 30u}) {
+    test("psc_deepest_skip_" + std::to_string(shift), [=] {
+      Model m(baseline); u64 va = 1ULL << shift;
+      m.map({0, va, 8ULL << 30, shift}); one(m, {1, 0, va});
+      auto refs = m.stats().pte_references;
+      m.clear_translation_caches(true, true, true, false);
+      auto r = one(m, {2, 0, va + 100});
+      check(latency(r) == cold(baseline, 1), "PSC should skip to correct final table");
+      check(m.stats().pte_references == refs + 1 && m.stats().psc_hits == 1, "PSC accidentally cached leaf");
+    });
+  }
+  test("same_4k_merge_offsets", [=] {
+    Model m(baseline); map_pages(m, 1);
+    for (u64 n = 0; n < 8; ++n) check(m.submit({n, 0, 4096 + n * 64}), "submit");
+    m.run(); auto rs = m.take_completed(); check(rs.size() == 8, "merged response fanout");
+    for (auto& r : rs) check(!r.fault && r.pa == 0x100000000ULL + r.tag * 64, "merged offset");
+    check(m.stats().walks == 1 && m.stats().request_merges == 7, "same-page merge");
+    check(m.occupancy() == std::array<u64, 4>{}, "merged resource leak");
+  });
+  test("late_prefetch_upgrade", [=] {
+    Model m(baseline); map_pages(m, 1); check(m.submit({0, 0, 4096, Kind::Prefetch}), "submit");
+    for (unsigned i = 0; i < 20; ++i) m.tick();
+    check(m.submit({1, 0, 4100}), "submit"); m.run(); auto rs = m.take_completed();
+    check(rs.size() == 2 && m.stats().walks == 1 && m.stats().late_prefetch_merges == 1, "demand promotion of in-flight prefetch");
+    check(one(m).path == "l1", "upgraded fill destination");
+  });
+  test("huge_page_no_oracle_merge", [=] {
+    Model m(baseline); m.map({0, 0x200000, 0x800000, 21});
+    check(m.submit({0, 0, 0x200040}), "submit"); check(m.submit({1, 0, 0x201040}), "submit");
+    m.run(); auto rs = m.take_completed();
+    check(rs.size() == 2 && m.stats().walks == 2 && m.stats().request_merges == 0, "unknown huge leaf used as early oracle");
+    check(rs[0].pa == 0x800040 && rs[1].pa == 0x801040, "huge offsets");
+    check(one(m, {2, 0, 0x210040}).path == "l1", "learned huge translation reach");
+  });
+  test("asid_isolation", [=] {
+    Model m(baseline); m.map({1, 4096, 0x100000, 12}); m.map({2, 4096, 0x200000, 12});
+    check(one(m, {0, 1, 4200}).pa == 0x100068, "asid1");
+    check(one(m, {1, 2, 4200}).pa == 0x200068 && m.stats().walks == 2, "ASID alias");
+  });
+  test("leaf_permissions_per_waiter", [=] {
+    Model m(baseline); m.map({0, 4096, 0x100000, 12, true, false});
+    check(m.submit({0, 0, 4100, Kind::Demand, false}), "submit");
+    check(m.submit({1, 0, 4100, Kind::Demand, true}), "submit");
+    m.run(); auto rs = m.take_completed();
+    check(rs.size() == 2 && !rs[0].fault && rs[1].fault && rs[1].pa == 0, "merged permission check");
+    auto r = one(m, {2, 0, 4100, Kind::Demand, true});
+    check(r.fault && r.path == "l1" && m.stats().faults == 2, "cached permission check");
+  });
+  test("missing_pte_no_negative_tlb_fill", [=] {
+    Model m(baseline); map_pages(m, 1);
+    check(one(m, {0, 0, 8192}).fault, "unmapped VA");
+    auto n = m.stats().walks; check(one(m, {1, 0, 8192}).fault && m.stats().walks == n + 1, "fault cached as valid");
+    check(m.stats().pte_references == 5, "missing PTE depth plus PSC reuse");
+  });
+  test("invalid_and_immutable_mapping", [] {
+    Model m; rejects([&] { m.map({0, 4097, 4096, 12}); });
+    rejects([&] { m.map({0, 0x0000800000000000ULL, 4096, 12}); });
+    rejects([&] { m.map({0, 0, 4096, 16}); });
+    m.map({0, 0, 0, 21}); rejects([&] { m.map({0, 4096, 4096, 12}); });
+    check(m.submit({0, 0, 0}), "submit"); rejects([&] { m.map({1, 4096, 4096, 12}); });
+    rejects([&] { m.clear_translation_caches(); }); m.run();
+  });
+  test("canonical_upper_and_noncanonical_fault", [=] {
+    Model m(baseline); m.map({0, 0xffff800000001000ULL, 0x2000, 12});
+    check(one(m, {0, 0, 0xffff8000000010ffULL}).pa == 0x20ff, "upper canonical mapping");
+    auto walks = m.stats().walks;
+    auto r = one(m, {1, 0, 0x0000800000000000ULL});
+    check(r.fault && latency(r) == baseline.l1.latency && m.stats().walks == walks, "noncanonical rejection");
+  });
+  test("set_associativity_lru", [] {
+    Cache cache({4, 2, 1});
+    cache.insert({0, 0, 0, 12}); cache.insert({0, 8192, 8192, 12});
+    check(cache.find(0, 0).has_value(), "touch LRU"); cache.insert({0, 16384, 16384, 12});
+    check(cache.find(0, 0).has_value() && !cache.find(0, 8192) && cache.find(0, 16384).has_value(), "LRU victim");
+    cache.insert({0, 4096, 4096, 12}); check(cache.size() == 3, "set independence");
+  });
+  test("mixed_page_sizes_share_capacity", [] {
+    Cache cache({2, 2, 1});
+    cache.insert({0, 0, 0, 12}); cache.insert({0, 0x200000, 0x800000, 21});
+    cache.insert({0, 0x40000000, 0x80000000, 30});
+    check(cache.size() == 2 && !cache.find(0, 0) && cache.find(0, 0x201000) && cache.find(0, 0x41000000), "hidden per-size capacity");
+  });
+  test("inflight_pte_line_merge_not_resident_cache", [=] {
+    Config c = baseline; c.merge_memory_lines = true;
+    Model m(c); map_pages(m, 2);
+    check(m.submit({0, 0, 4096}), "submit"); check(m.submit({1, 0, 8192}), "submit");
+    m.run(); m.take_completed();
+    check(m.stats().pte_references == 8 && m.stats().memory_transactions == 4 && m.stats().memory_line_merges == 4, "64B in-flight line merge");
+    auto transactions = m.stats().memory_transactions;
+    m.clear_translation_caches(); one(m);
+    check(m.stats().memory_transactions == transactions + 4, "unconfigured PTE residency");
+  });
+  test("pte_line_merge_disable", [=] {
+    Config c = baseline; c.merge_memory_lines = false;
+    Model m(c); map_pages(m, 2);
+    check(m.submit({0, 0, 4096}), "submit"); check(m.submit({1, 0, 8192}), "submit");
+    m.run(); check(m.stats().memory_transactions == 8 && m.stats().memory_line_merges == 0, "line merge off");
+  });
+  test("adjacent_pte_not_automatically_prefetched", [=] {
+    Model m(baseline); map_pages(m, 2); one(m, {0, 0, 4096, Kind::Prefetch});
+    auto r = one(m, {1, 0, 8192});
+    check(r.path == "walk" && m.stats().walks == 2, "unrequested adjacent translation inserted");
+  });
+  test("finite_ingress_backpressure", [] {
+    Config c; c.ingress = 2; Model m(c); map_pages(m, 3);
+    check(m.submit({0, 0, 4096}) && m.submit({1, 0, 8192}), "early rejection");
+    check(!m.submit({2, 0, 12288}), "queue overflow"); m.run(); m.take_completed();
+    check(!one(m, {2, 0, 12288}).fault && m.stats().completed == 3 && m.stats().rejected == 1, "retry semantics");
+  });
+  test("bounded_merge_waiters", [] {
+    Config c; c.max_waiters = 2; Model m(c); map_pages(m, 1);
+    for (u64 n = 0; n < 8; ++n) check(m.submit({n, 0, 4096}), "submit");
+    m.run(); check(m.stats().completed == 8 && m.stats().walks == 4 && m.stats().request_merges == 4, "waiter bound not enforced");
+  });
+  for (unsigned resource = 0; resource < 4; ++resource) {
+    test("resource_saturation_" + std::to_string(resource), [=] {
+      Config c; c.merge_memory_lines = false; c.memory_latency = 5;
+      if (resource == 0) c.l1_mshrs = 1;
+      if (resource == 1) c.stlb_mshrs = 1;
+      if (resource == 2) c.walkers = 1;
+      if (resource == 3) c.memory_slots = 1;
+      Model m(c); map_pages(m, 20, 1ULL << 21);
+      for (u64 n = 0; n < 20; ++n) check(m.submit({n, 0, (n + 1) << 21}), "submit");
+      m.run(); auto s = m.stats();
+      check(s.completed == 20 && !s.faults, "lost requests under saturation");
+      check(s.peak_l1 <= c.l1_mshrs && s.peak_stlb <= c.stlb_mshrs && s.peak_walkers <= c.walkers && s.peak_memory <= c.memory_slots, "capacity exceeded");
+      std::array<u64, 4> blocked{s.l1_full_cycles, s.stlb_full_cycles, s.walker_full_cycles, s.memory_full_cycles};
+      check(blocked[resource] > 0, "resource did not exert backpressure");
+      check(m.occupancy() == std::array<u64, 4>{}, "drain leak");
+      for (std::size_t n = 1; n < s.walk_start_cycles.size(); ++n)
+        check(s.walk_start_cycles[n] > s.walk_start_cycles[n - 1], "more than one walk started per cycle");
+    });
+  }
+  test("l1_lookup_bandwidth", [] {
+    Model m; map_pages(m, 1); one(m);
+    u64 start = m.cycle();
+    for (u64 n = 0; n < 8; ++n) check(m.submit({n, 0, 4096}), "submit");
+    m.run(); auto rs = m.take_completed();
+    for (u64 n = 0; n < 8; ++n) check(rs[n].completed == start + n + 1, "lookup port bypass");
+  });
+  test("bounded_demand_priority_on_warm_hits", [] {
+    Config c; c.demand_quota = 3; Model m(c); map_pages(m, 1); one(m);
+    check(m.submit({99, 0, 4096, Kind::Prefetch}), "submit");
+    for (u64 n = 0; n < 12; ++n) check(m.submit({n, 0, 4096}), "submit");
+    m.run(); auto rs = m.take_completed();
+    check(rs.size() == 13 && rs[3].tag == 99, "prefetch starved or demand quota ignored");
+  });
+  test("long_mixed_stress_conservation", [] {
+    Config c; c.memory_latency = 3; c.ingress = 11; c.l1_mshrs = 3; c.stlb_mshrs = 2;
+    c.walkers = 2; c.memory_slots = 1; c.max_waiters = 3; c.demand_quota = 2;
+    Model m(c); map_pages(m, 64); m.map({1, 0x200000, 0x800000, 21}); m.map({2, 0x40000000, 0x80000000, 30});
+    u64 sent = 0, received = 0; std::set<u64> tags;
+    for (u64 t = 0; t < 200000 && (sent < 3000 || !m.idle()); ++t) {
+      if (sent < 3000) {
+        u64 asid = sent % 3, va = asid == 0 ? (1 + (sent * 37) % 65) * 4096 : (asid == 1 ? 0x200000 + (sent * 64) % 0x200000 : 0x40000000 + (sent * 4096) % 0x40000000);
+        if (m.submit({sent, asid, va, sent % 4 == 0 ? Kind::Prefetch : Kind::Demand})) ++sent;
+      }
+      m.tick();
+      for (auto& r : m.take_completed()) {
+        check(tags.insert(r.tag).second, "duplicate completion"); ++received;
+        u64 asid = r.tag % 3;
+        bool fault = asid == 0 && r.va == 65 * 4096;
+        u64 pa = asid == 0 ? 0x100000000ULL + r.va - 4096 : (asid == 1 ? 0x800000 + r.va - 0x200000 : 0x80000000 + r.va - 0x40000000);
+        check(r.fault == fault && (fault || r.pa == pa), "stress independent mapping oracle");
+      }
+    }
+    check(sent == 3000 && received == sent && m.idle() && m.stats().accepted == m.stats().completed, "stress conservation/drain");
+    check(m.stats().faults > 0 && m.stats().rejected > 0, "stress lacks fault/backpressure coverage");
+    check(m.occupancy() == std::array<u64, 4>{}, "stress resource leak");
+  });
+  unsigned failures = 0;
+  for (auto& [name, body] : tests) {
+    try { body(); std::cout << "PASS\t" << name << '\n'; }
+    catch (const std::exception& e) { ++failures; std::cout << "FAIL\t" << name << '\t' << e.what() << '\n'; }
+  }
+  std::cout << "SUMMARY\t" << tests.size() << '\t' << failures << '\n';
+  std::cout << "ANALYTICAL_COLD_CYCLES\t4KB=" << cold(baseline, 4) << "\t2MB=" << cold(baseline, 3) << "\t1GB=" << cold(baseline, 2) << '\n';
+  return failures ? 1 : 0;
+}

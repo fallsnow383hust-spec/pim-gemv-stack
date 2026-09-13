@@ -1,11 +1,35 @@
 # PIM VMM experiments: staged validation
 
-Current implemented stage: **Stage 1 — ZMM-pair ISA and explainable address traces (v8)**.
+Implemented: **Stage 1 — ZMM-pair ISA/address traces (v8)** and **Stage 2 — independent finite-resource MMU**.
+Stage 2 is not yet connected to the ChampSim OoO pipeline; that is Stage 3.
 
 The operator is `x[1,M] @ A[M,K] = y[1,K]`. A is ordinary padded column-major;
 no tile packing. Inputs are BF16, partial sums FP32, final stored outputs BF16.
 This models a proposed AiM-style PIM extension, not an instruction executable
 on an unmodified Xeon. Running these Python tools does not require AVX-512.
+
+## Run and reproduce Stage 2
+
+The Linux server has an isolated ChampSim worktree based on
+`37b76347b30ae78d014c25e7f56d2e8077574e7e`; its original GEMM/STAR core is unchanged.
+The canonical `native/mmu/` files must match `pim_mmu/` in that worktree.
+
+```bash
+cd /home/xfy/projects/pim-gemv-stack
+source .venv/bin/activate
+bash scripts/run_stage2.sh /home/xfy/projects/ChampSim-pim-mmu-stage2
+```
+
+See `reports/stage2-server/REPORT.md` for the actual gate outcome and
+[the MMU contract](native/mmu/README.md) for timing, resource and omission details.
+The gate runs Release and ASan/UBSan tests, an actual ChampSim clock adapter,
+and compares every translation from 24 shape/page/blocking cases against a PA
+oracle. Per-request explainability is retained in `artifacts/stage2-server/`:
+`*.requests.explain.jsonl` maps tag to PC/instruction/operand/VA; `*.responses.csv`
+holds the MMU response. These files are regenerated, not committed to Git.
+
+The replay feeder is only a functional/pressure test. Its drain cycles are
+**not GEMV execution cycles or IPC**. No prefetch algorithm is evaluated yet.
 
 ## Run and reproduce Stage 1
 
