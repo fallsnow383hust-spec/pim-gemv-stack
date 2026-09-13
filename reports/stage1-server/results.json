@@ -1,0 +1,1659 @@
+{
+  "stage": 1,
+  "status": "passed",
+  "created_utc": "2026-09-13T06:00:35.607065+00:00",
+  "scope": "ZMM-pair ISA semantics, lowering, numerical validation and address ground truth",
+  "environment": {
+    "platform": "Linux-7.0.0-22-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "numpy": "2.5.2",
+    "executable": "/home/xfy/projects/pim-gemv-stack/.venv/bin/python",
+    "host": "server-MW54-HP0-000"
+  },
+  "source": {
+    "git_head": "f461757eb0d279c36b2ea9d31f71719056cabb16",
+    "source_sha256": "1111ba8437582d6b60b15dfd861eca3379f518e335c562a463ac01d41e0c34cf",
+    "files": {
+      "pimstack/__init__.py": "e48692f62ca6d1088b1b5123157bd630d17a6b944555689bc011c3cb20b37abc",
+      "pimstack/__main__.py": "f39e41fd9d26ac531ad0477c37b2b6cb95f38fcc27fc771d12d52cbb301cfad6",
+      "pimstack/assembly.py": "1430a11d4df30f0588c07f13e0adcaf5f3e5e8749359489d7bf2d26a879f3ce0",
+      "pimstack/bf16.py": "a34b98812869aeeecf2f5873e7dddb78cd011d3b8c9f18457a507385c348544b",
+      "pimstack/cpu_backend.py": "cb194375a053468a762b4ffad07d86523db9e15b7e50c9c98d004503f15c0e7c",
+      "pimstack/experiments.py": "51aa6db07ce7073b5a5700c8479559a530500d8182e467f7d1f3764f6616a83b",
+      "pimstack/isa.py": "b8a7a7f4abb1a83adbea013f2896925bb886623abc4b694c699ba9655ddea380",
+      "pimstack/model.py": "c7d96e5e9fa65f65a45684d955a8d8816ac97f6768bafe9ac24286e378df0c8a",
+      "pimstack/pipeline.py": "e8c497d663a9083f0a5ef8559d86bb97de4dfbf540a1c5b337803e3732f97918",
+      "pimstack/plan.py": "d58623508043282481906e59d808196f5a739a0a98cdc21dcbe58728b559c5b8",
+      "pimstack/prefetch.py": "4d2651c89019acdf8fa7e12c66229af2c41683d01e23fe0ec7af4efc1f295ee1",
+      "pimstack/report.py": "bad3ba2346369e69b394875f02daac1096d0d6cb52c058ef1ccd409b5b8dd517",
+      "pimstack/runtime.py": "e2e34cd946903fe81e9729800620c44e0de76b2b455b1948fecbab26a1cf15d8",
+      "pimstack/simulator.py": "7433df7e6ecde40edf1608fe9f87cd3fc0f488fffc34baf55e346fc91021da1a",
+      "pimstack/storage.py": "8703a9e967e129da93a7c74df60d36dc45a9038b01bdaf822674026bde2e8710",
+      "pimstack/trace.py": "e4834da8cdada464025ceb0be3db71edcfcaba468d525a4b72c65a5037f8e59a",
+      "pimstack/validation.py": "0afbed50a801e649dad1be88c3021c747c11613e2b678e94c88f29a5c72f7288",
+      "pimstack/vm.py": "e6ee7a1edf1016b92a106657d832ceefa6b42c67ca54af1c9c49bb2b1322cbc5",
+      "tests/test_stack.py": "de44b6b2b02047522d7852b928469847ec2aa36f3273873894d425e6e9f2fb01",
+      "tests/test_zmm_stage1.py": "7bbf4e6499291159fce0aba5aafd06a134a9f70311f25063ff87a0a0f86b29f5",
+      "configs/gemv_disassembly_cases.json": "8521c503c832de26afa76cfe2066f62cd2647c53fb5f0be2ac560c9cbd14438c",
+      "configs/xeon6_mmu_baseline.json": "7bedbf0a2bd53491e361ef7c127a24ebd569263d76f1b53c82687acba1d30d2f",
+      "configs/xeon6_trace_suite.json": "35080fcc05bf2be8ed9b687fe41062016c881e27f9afe61489bc2bf9776b55d7",
+      "scripts/collect_server_profile.sh": "2233a7b4e38f71710714340f9605b43f5984dff11777531fccefd6c3cc083691",
+      "scripts/generate_server_traces.sh": "f706b7cb2c82a6e3c10b4a9924fc6759cc380f9256d65e9ffc0b570baa08cbf1",
+      "scripts/run_stage1.sh": "09e38df0c904b81963c5634e73968b853cbc4e9a041d139c9181ec47b3ff4807",
+      "scripts/setup_server.sh": "849fb547270c478308d2ab2fcd919eaf0720e04ebaeafe5e26e0079177bee033"
+    }
+  },
+  "cases": [
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 0.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r1_b0_4k.jsonl",
+      "output_sha256": "b176c9baee1ad9fd1174193549817c50dca9391900d5bf7bedfe9b074b3b4db2"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 1.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 58,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r1_b1_4k.jsonl",
+      "output_sha256": "e608687233c70eeefe0566e39cae18381e48a5959321ba6b4862c9eb205949f4"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 0.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r2_b0_4k.jsonl",
+      "output_sha256": "b176c9baee1ad9fd1174193549817c50dca9391900d5bf7bedfe9b074b3b4db2"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 1.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 58,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r2_b1_4k.jsonl",
+      "output_sha256": "e608687233c70eeefe0566e39cae18381e48a5959321ba6b4862c9eb205949f4"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r4_b0_4k.jsonl",
+      "output_sha256": "b176c9baee1ad9fd1174193549817c50dca9391900d5bf7bedfe9b074b3b4db2"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 1.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 58,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r4_b1_4k.jsonl",
+      "output_sha256": "e608687233c70eeefe0566e39cae18381e48a5959321ba6b4862c9eb205949f4"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 0.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r8_b0_4k.jsonl",
+      "output_sha256": "b176c9baee1ad9fd1174193549817c50dca9391900d5bf7bedfe9b074b3b4db2"
+    },
+    {
+      "status": "passed",
+      "m": 17,
+      "k": 29,
+      "beta": 1.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 58,
+      "result_write_bytes": 58,
+      "address_stream_sha256": "1a895abb0c7e67265ba96f0a0bae25ca10d229a5e182e1b5156e9e0fa336d9f6",
+      "numerically_checked": true,
+      "seed": 17029,
+      "trace": "artifacts/stage1-server/m17_k29_r8_b1_4k.jsonl",
+      "output_sha256": "e608687233c70eeefe0566e39cae18381e48a5959321ba6b4862c9eb205949f4"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 0.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r1_b0_4k.jsonl",
+      "output_sha256": "3801ecfe5d9c723f7b16243f32a8717bda7536f9c09b0db1bd56b7c291012aab"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 1.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 64,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r1_b1_4k.jsonl",
+      "output_sha256": "0691109d4dc81f03dc4122f59cb254219a1f01c3a3c7a3de3bfc851706477525"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 0.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r2_b0_4k.jsonl",
+      "output_sha256": "3801ecfe5d9c723f7b16243f32a8717bda7536f9c09b0db1bd56b7c291012aab"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 1.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 64,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r2_b1_4k.jsonl",
+      "output_sha256": "0691109d4dc81f03dc4122f59cb254219a1f01c3a3c7a3de3bfc851706477525"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r4_b0_4k.jsonl",
+      "output_sha256": "3801ecfe5d9c723f7b16243f32a8717bda7536f9c09b0db1bd56b7c291012aab"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 1.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 64,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r4_b1_4k.jsonl",
+      "output_sha256": "0691109d4dc81f03dc4122f59cb254219a1f01c3a3c7a3de3bfc851706477525"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 0.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 5,
+      "operation_counts": {
+        "VXORPS": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r8_b0_4k.jsonl",
+      "output_sha256": "3801ecfe5d9c723f7b16243f32a8717bda7536f9c09b0db1bd56b7c291012aab"
+    },
+    {
+      "status": "passed",
+      "m": 32,
+      "k": 32,
+      "beta": 1.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 1,
+      "compute_slice_instructions": 7,
+      "operation_counts": {
+        "VPMOVZXWD": 2,
+        "VPSLLD": 2,
+        "PIM_VMM_ACC": 1,
+        "VCVTNE2PS2BF16": 1,
+        "VMOVDQU16": 1
+      },
+      "pim_unique_page_fanout": {
+        "2": 1
+      },
+      "result_read_bytes": 64,
+      "result_write_bytes": 64,
+      "address_stream_sha256": "9d79bbdc917dea9a01e1977a93d5e02c1ef39ec2bc4e21d136552827abd3915f",
+      "numerically_checked": true,
+      "seed": 32032,
+      "trace": "artifacts/stage1-server/m32_k32_r8_b1_4k.jsonl",
+      "output_sha256": "0691109d4dc81f03dc4122f59cb254219a1f01c3a3c7a3de3bfc851706477525"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 12,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6ba4cf7bd52816bd6dd6c78e5a7dd0de7ff2034c5c5f5a775798dec357fe0eed",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r1_b0_4k.jsonl",
+      "output_sha256": "cbfc39d1a656da6341144694ee3f6d3eb75a34eafb74f4841a5053f733a83b34"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 1.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 16,
+      "operation_counts": {
+        "VPMOVZXWD": 4,
+        "VPSLLD": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 128,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6ba4cf7bd52816bd6dd6c78e5a7dd0de7ff2034c5c5f5a775798dec357fe0eed",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r1_b1_4k.jsonl",
+      "output_sha256": "070c68af09babb04a480d24badf99c9a2244a7bfaa2efa21b1d8e9c0b920ec52"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 12,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6a3f83ec15d512b967199cb0e70732ee66755041dd63f1afcfe9f4d5111164ad",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r2_b0_4k.jsonl",
+      "output_sha256": "cbfc39d1a656da6341144694ee3f6d3eb75a34eafb74f4841a5053f733a83b34"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 1.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 16,
+      "operation_counts": {
+        "VPMOVZXWD": 4,
+        "VPSLLD": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 128,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6a3f83ec15d512b967199cb0e70732ee66755041dd63f1afcfe9f4d5111164ad",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r2_b1_4k.jsonl",
+      "output_sha256": "070c68af09babb04a480d24badf99c9a2244a7bfaa2efa21b1d8e9c0b920ec52"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 12,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6a3f83ec15d512b967199cb0e70732ee66755041dd63f1afcfe9f4d5111164ad",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r4_b0_4k.jsonl",
+      "output_sha256": "cbfc39d1a656da6341144694ee3f6d3eb75a34eafb74f4841a5053f733a83b34"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 1.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 16,
+      "operation_counts": {
+        "VPMOVZXWD": 4,
+        "VPSLLD": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 128,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6a3f83ec15d512b967199cb0e70732ee66755041dd63f1afcfe9f4d5111164ad",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r4_b1_4k.jsonl",
+      "output_sha256": "070c68af09babb04a480d24badf99c9a2244a7bfaa2efa21b1d8e9c0b920ec52"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 12,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6a3f83ec15d512b967199cb0e70732ee66755041dd63f1afcfe9f4d5111164ad",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r8_b0_4k.jsonl",
+      "output_sha256": "cbfc39d1a656da6341144694ee3f6d3eb75a34eafb74f4841a5053f733a83b34"
+    },
+    {
+      "status": "passed",
+      "m": 64,
+      "k": 64,
+      "beta": 1.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 4,
+      "compute_slice_instructions": 16,
+      "operation_counts": {
+        "VPMOVZXWD": 4,
+        "VPSLLD": 4,
+        "PIM_VMM_ACC": 4,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 4
+      },
+      "result_read_bytes": 128,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6a3f83ec15d512b967199cb0e70732ee66755041dd63f1afcfe9f4d5111164ad",
+      "numerically_checked": true,
+      "seed": 64064,
+      "trace": "artifacts/stage1-server/m64_k64_r8_b1_4k.jsonl",
+      "output_sha256": "070c68af09babb04a480d24badf99c9a2244a7bfaa2efa21b1d8e9c0b920ec52"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 0.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 18,
+      "operation_counts": {
+        "VXORPS": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "693f11e04354d6ba0a25605fb3c2e87ddf5ae5c7efeeabc4ebd1bee79c7ec542",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r1_b0_4k.jsonl",
+      "output_sha256": "105ce17a60ead1b43b2fd7f713fa6b1b68e86e60c6126f464912998de714455f"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 1.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 24,
+      "operation_counts": {
+        "VPMOVZXWD": 6,
+        "VPSLLD": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 130,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "693f11e04354d6ba0a25605fb3c2e87ddf5ae5c7efeeabc4ebd1bee79c7ec542",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r1_b1_4k.jsonl",
+      "output_sha256": "c65f7deb3b21b79af3efe1f93f040a09bc2e36f7ae6c32fcd6bbc4654b7190e5"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 0.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 18,
+      "operation_counts": {
+        "VXORPS": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "0ae8c350608219f06c014b8d19b550aab1be96fbeccd78a3b000ef3782b29ae7",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r2_b0_4k.jsonl",
+      "output_sha256": "105ce17a60ead1b43b2fd7f713fa6b1b68e86e60c6126f464912998de714455f"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 1.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 24,
+      "operation_counts": {
+        "VPMOVZXWD": 6,
+        "VPSLLD": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 130,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "0ae8c350608219f06c014b8d19b550aab1be96fbeccd78a3b000ef3782b29ae7",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r2_b1_4k.jsonl",
+      "output_sha256": "c65f7deb3b21b79af3efe1f93f040a09bc2e36f7ae6c32fcd6bbc4654b7190e5"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 18,
+      "operation_counts": {
+        "VXORPS": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "1a1d1f35a25822ba6dc97a58a885e9cce6cda355eb3b4acd6b44362027372c20",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r4_b0_4k.jsonl",
+      "output_sha256": "105ce17a60ead1b43b2fd7f713fa6b1b68e86e60c6126f464912998de714455f"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 1.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 24,
+      "operation_counts": {
+        "VPMOVZXWD": 6,
+        "VPSLLD": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 130,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "1a1d1f35a25822ba6dc97a58a885e9cce6cda355eb3b4acd6b44362027372c20",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r4_b1_4k.jsonl",
+      "output_sha256": "c65f7deb3b21b79af3efe1f93f040a09bc2e36f7ae6c32fcd6bbc4654b7190e5"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 0.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 18,
+      "operation_counts": {
+        "VXORPS": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "1a1d1f35a25822ba6dc97a58a885e9cce6cda355eb3b4acd6b44362027372c20",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r8_b0_4k.jsonl",
+      "output_sha256": "105ce17a60ead1b43b2fd7f713fa6b1b68e86e60c6126f464912998de714455f"
+    },
+    {
+      "status": "passed",
+      "m": 37,
+      "k": 65,
+      "beta": 1.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 6,
+      "compute_slice_instructions": 24,
+      "operation_counts": {
+        "VPMOVZXWD": 6,
+        "VPSLLD": 6,
+        "PIM_VMM_ACC": 6,
+        "VCVTNE2PS2BF16": 3,
+        "VMOVDQU16": 3
+      },
+      "pim_unique_page_fanout": {
+        "2": 6
+      },
+      "result_read_bytes": 130,
+      "result_write_bytes": 130,
+      "address_stream_sha256": "1a1d1f35a25822ba6dc97a58a885e9cce6cda355eb3b4acd6b44362027372c20",
+      "numerically_checked": true,
+      "seed": 37065,
+      "trace": "artifacts/stage1-server/m37_k65_r8_b1_4k.jsonl",
+      "output_sha256": "c65f7deb3b21b79af3efe1f93f040a09bc2e36f7ae6c32fcd6bbc4654b7190e5"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 0.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 30,
+      "operation_counts": {
+        "VXORPS": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "187808c2affcea06fa83d257149888bd7e3d7ae0f4ca20fdc5715eef0dac3985",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r1_b0_4k.jsonl",
+      "output_sha256": "3c0973db6e3d1ad02711849f9d9cf15b453081c626ca874d804357d30da09cf4"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 1.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 40,
+      "operation_counts": {
+        "VPMOVZXWD": 10,
+        "VPSLLD": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 258,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "187808c2affcea06fa83d257149888bd7e3d7ae0f4ca20fdc5715eef0dac3985",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r1_b1_4k.jsonl",
+      "output_sha256": "787ad18e3ed5af319e57225c380c7dbee64ef9af2402cfbcfbb56aa60bbc4069"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 0.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 30,
+      "operation_counts": {
+        "VXORPS": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "a3d921e59b979172f1fa77b57b4fdae821b003ef75dfe640e05c475eaa6ea9ab",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r2_b0_4k.jsonl",
+      "output_sha256": "3c0973db6e3d1ad02711849f9d9cf15b453081c626ca874d804357d30da09cf4"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 1.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 40,
+      "operation_counts": {
+        "VPMOVZXWD": 10,
+        "VPSLLD": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 258,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "a3d921e59b979172f1fa77b57b4fdae821b003ef75dfe640e05c475eaa6ea9ab",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r2_b1_4k.jsonl",
+      "output_sha256": "787ad18e3ed5af319e57225c380c7dbee64ef9af2402cfbcfbb56aa60bbc4069"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 30,
+      "operation_counts": {
+        "VXORPS": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "7fe3010d8833816663ad7120bca016423716964a607f4ef2b3b32fa8440f6fab",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r4_b0_4k.jsonl",
+      "output_sha256": "3c0973db6e3d1ad02711849f9d9cf15b453081c626ca874d804357d30da09cf4"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 1.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 40,
+      "operation_counts": {
+        "VPMOVZXWD": 10,
+        "VPSLLD": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 258,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "7fe3010d8833816663ad7120bca016423716964a607f4ef2b3b32fa8440f6fab",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r4_b1_4k.jsonl",
+      "output_sha256": "787ad18e3ed5af319e57225c380c7dbee64ef9af2402cfbcfbb56aa60bbc4069"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 0.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 30,
+      "operation_counts": {
+        "VXORPS": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "c0fb6aa9ecedb35b9dbc8364facc1b6f61e95240b5f5aa757145b65d168f5b65",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r8_b0_4k.jsonl",
+      "output_sha256": "3c0973db6e3d1ad02711849f9d9cf15b453081c626ca874d804357d30da09cf4"
+    },
+    {
+      "status": "passed",
+      "m": 33,
+      "k": 129,
+      "beta": 1.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 10,
+      "compute_slice_instructions": 40,
+      "operation_counts": {
+        "VPMOVZXWD": 10,
+        "VPSLLD": 10,
+        "PIM_VMM_ACC": 10,
+        "VCVTNE2PS2BF16": 5,
+        "VMOVDQU16": 5
+      },
+      "pim_unique_page_fanout": {
+        "2": 10
+      },
+      "result_read_bytes": 258,
+      "result_write_bytes": 258,
+      "address_stream_sha256": "c0fb6aa9ecedb35b9dbc8364facc1b6f61e95240b5f5aa757145b65d168f5b65",
+      "numerically_checked": true,
+      "seed": 33129,
+      "trace": "artifacts/stage1-server/m33_k129_r8_b1_4k.jsonl",
+      "output_sha256": "787ad18e3ed5af319e57225c380c7dbee64ef9af2402cfbcfbb56aa60bbc4069"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 0.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 42,
+      "operation_counts": {
+        "VXORPS": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "1561fc0fb5f2e4a8393e1761edf1cfca5de60a89427ac14bdb765fc98ea6b963",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r1_b0_4k.jsonl",
+      "output_sha256": "8e82d0425ad37973601c547d198282b4283ddda75a1dad578857a5fb665af393"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 1.0,
+      "accumulator_pairs": 1,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 54,
+      "operation_counts": {
+        "VPMOVZXWD": 12,
+        "VPSLLD": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 322,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "1561fc0fb5f2e4a8393e1761edf1cfca5de60a89427ac14bdb765fc98ea6b963",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r1_b1_4k.jsonl",
+      "output_sha256": "201ba5cccd239872e99bf7ef973fa077d049a1d2482ae42f1ee8b3fe4d6ff07f"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 0.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 42,
+      "operation_counts": {
+        "VXORPS": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "6608fa157d8b216978c9cc41e9cacfb2f16818d31bd0250dfba3bbed4e97bc1d",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r2_b0_4k.jsonl",
+      "output_sha256": "8e82d0425ad37973601c547d198282b4283ddda75a1dad578857a5fb665af393"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 1.0,
+      "accumulator_pairs": 2,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 54,
+      "operation_counts": {
+        "VPMOVZXWD": 12,
+        "VPSLLD": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 322,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "6608fa157d8b216978c9cc41e9cacfb2f16818d31bd0250dfba3bbed4e97bc1d",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r2_b1_4k.jsonl",
+      "output_sha256": "201ba5cccd239872e99bf7ef973fa077d049a1d2482ae42f1ee8b3fe4d6ff07f"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 42,
+      "operation_counts": {
+        "VXORPS": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "923b600d2001b5e98db01d1073f6e5e4c19272747ab5ccd30bb43fefb1d00f09",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r4_b0_4k.jsonl",
+      "output_sha256": "8e82d0425ad37973601c547d198282b4283ddda75a1dad578857a5fb665af393"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 1.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 54,
+      "operation_counts": {
+        "VPMOVZXWD": 12,
+        "VPSLLD": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 322,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "923b600d2001b5e98db01d1073f6e5e4c19272747ab5ccd30bb43fefb1d00f09",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r4_b1_4k.jsonl",
+      "output_sha256": "201ba5cccd239872e99bf7ef973fa077d049a1d2482ae42f1ee8b3fe4d6ff07f"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 0.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 42,
+      "operation_counts": {
+        "VXORPS": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "469d18d33735a97505bae2129db2b05c73a928333c15c94a96dd6c5801b7e331",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r8_b0_4k.jsonl",
+      "output_sha256": "8e82d0425ad37973601c547d198282b4283ddda75a1dad578857a5fb665af393"
+    },
+    {
+      "status": "passed",
+      "m": 65,
+      "k": 161,
+      "beta": 1.0,
+      "accumulator_pairs": 8,
+      "page_policy": "4k",
+      "pim_instructions": 18,
+      "compute_slice_instructions": 54,
+      "operation_counts": {
+        "VPMOVZXWD": 12,
+        "VPSLLD": 12,
+        "PIM_VMM_ACC": 18,
+        "VCVTNE2PS2BF16": 6,
+        "VMOVDQU16": 6
+      },
+      "pim_unique_page_fanout": {
+        "2": 3,
+        "3": 15
+      },
+      "result_read_bytes": 322,
+      "result_write_bytes": 322,
+      "address_stream_sha256": "469d18d33735a97505bae2129db2b05c73a928333c15c94a96dd6c5801b7e331",
+      "numerically_checked": true,
+      "seed": 65161,
+      "trace": "artifacts/stage1-server/m65_k161_r8_b1_4k.jsonl",
+      "output_sha256": "201ba5cccd239872e99bf7ef973fa077d049a1d2482ae42f1ee8b3fe4d6ff07f"
+    },
+    {
+      "status": "passed",
+      "m": 4096,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 256,
+      "compute_slice_instructions": 264,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 256,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "33": 256
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "6072e4508efb710143d83820906a37d6ff313d15bd82dd75f15e6627cb44a4dd",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4096_k64_r4_4k.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4096,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "2m",
+      "pim_instructions": 256,
+      "compute_slice_instructions": 264,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 256,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 256
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "ef39e75ee38251a1a512bc4fdd82da437a94e1d497ec21b78c0dad2c8823613c",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4096_k64_r4_2m.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4096,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "1g",
+      "pim_instructions": 256,
+      "compute_slice_instructions": 264,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 256,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 256
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "c5d31fa20a0820eebb2f1b6f5b184d52c10354247b3c975ef97d3c8f3517cb8c",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4096_k64_r4_1g.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4096,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "mixed",
+      "pim_instructions": 256,
+      "compute_slice_instructions": 264,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 256,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "33": 256
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "ef39e75ee38251a1a512bc4fdd82da437a94e1d497ec21b78c0dad2c8823613c",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4096_k64_r4_mixed.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 11008,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 688,
+      "compute_slice_instructions": 696,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 688,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "33": 688
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "bd5b4d4f0e61c6ae78cc52c7b6529d0989bb20538ab0d1089b2ba674dfbf38fe",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m11008_k64_r4_4k.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 11008,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "2m",
+      "pim_instructions": 688,
+      "compute_slice_instructions": 696,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 688,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 688
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "3f0ed1becb9aadbff901df758b16049fa3aa9f0659f187ee71ce2aa8cbbc30dc",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m11008_k64_r4_2m.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 11008,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "1g",
+      "pim_instructions": 688,
+      "compute_slice_instructions": 696,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 688,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 688
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "ec926f22fb146b27c03c4ce58ddf3045e55d5fedcc332c6ae1400aabbe1b4f9c",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m11008_k64_r4_1g.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 11008,
+      "k": 64,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "mixed",
+      "pim_instructions": 688,
+      "compute_slice_instructions": 696,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 688,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "33": 688
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 128,
+      "address_stream_sha256": "3f0ed1becb9aadbff901df758b16049fa3aa9f0659f187ee71ce2aa8cbbc30dc",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m11008_k64_r4_mixed.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4103,
+      "k": 33,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "4k",
+      "pim_instructions": 258,
+      "compute_slice_instructions": 266,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 258,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 129,
+        "33": 129
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 66,
+      "address_stream_sha256": "3c61b7b5997348186cb5b5993faf9e95838bddb8abf096329e2d94fd8bfe9ebf",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4103_k33_r4_4k.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4103,
+      "k": 33,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "2m",
+      "pim_instructions": 258,
+      "compute_slice_instructions": 266,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 258,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 258
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 66,
+      "address_stream_sha256": "ab29c2eb84aa56d0ffbe0ace13a6326446d8348516dae7c895563ea64ce05a5c",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4103_k33_r4_2m.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4103,
+      "k": 33,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "1g",
+      "pim_instructions": 258,
+      "compute_slice_instructions": 266,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 258,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 258
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 66,
+      "address_stream_sha256": "c8fd1f092920dfd550946a70452b35dd52788af09beeb403349af12bfb8cb57b",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4103_k33_r4_1g.jsonl"
+    },
+    {
+      "status": "passed",
+      "m": 4103,
+      "k": 33,
+      "beta": 0.0,
+      "accumulator_pairs": 4,
+      "page_policy": "mixed",
+      "pim_instructions": 258,
+      "compute_slice_instructions": 266,
+      "operation_counts": {
+        "VXORPS": 4,
+        "PIM_VMM_ACC": 258,
+        "VCVTNE2PS2BF16": 2,
+        "VMOVDQU16": 2
+      },
+      "pim_unique_page_fanout": {
+        "2": 129,
+        "33": 129
+      },
+      "result_read_bytes": 0,
+      "result_write_bytes": 66,
+      "address_stream_sha256": "ab29c2eb84aa56d0ffbe0ace13a6326446d8348516dae7c895563ea64ce05a5c",
+      "numerically_checked": false,
+      "validation": "address-only",
+      "trace": "artifacts/stage1-server/m4103_k33_r4_mixed.jsonl"
+    }
+  ],
+  "bundles": [
+    {
+      "trace": "artifacts/stage1-server/walkthrough_m37_k161_b0.jsonl",
+      "assembly": "artifacts/stage1-server/walkthrough_m37_k161_b0.pim.s",
+      "pcmap": "artifacts/stage1-server/walkthrough_m37_k161_b0.pcmap.csv",
+      "explanation": "artifacts/stage1-server/walkthrough_m37_k161_b0.explain.json"
+    },
+    {
+      "trace": "artifacts/stage1-server/walkthrough_m37_k161_b1.jsonl",
+      "assembly": "artifacts/stage1-server/walkthrough_m37_k161_b1.pim.s",
+      "pcmap": "artifacts/stage1-server/walkthrough_m37_k161_b1.pcmap.csv",
+      "explanation": "artifacts/stage1-server/walkthrough_m37_k161_b1.explain.json"
+    }
+  ],
+  "not_validated": [
+    "CPU OoO timing",
+    "MMU timing",
+    "PIM physical placement",
+    "PIM latency/II",
+    "native PIM execution",
+    "complete LLM trace",
+    "translation prefetch performance"
+  ],
+  "unit_tests": {
+    "run": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}
