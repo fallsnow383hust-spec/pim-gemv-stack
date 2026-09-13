@@ -1,0 +1,1071 @@
+{
+  "stage": 2,
+  "status": "passed",
+  "created_utc": "2026-09-13T06:37:02.273753+00:00",
+  "environment": {
+    "host": "server-MW54-HP0-000",
+    "platform": "Linux-7.0.0-22-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": "/home/xfy/projects/pim-gemv-stack/.venv/bin/python",
+    "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "cpu": "架构：                                   x86_64\nCPU 运行模式：                           32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\n字节序：                                 Little Endian\nCPU:                                     56\n在线 CPU 列表：                          0-55\n厂商 ID：                                GenuineIntel\n型号名称：                               Intel(R) Xeon(R) 674X\nCPU 系列：                               6\n型号：                                   173\n每个核的线程数：                         2\n每个座的核数：                           28\n座：                                     1\n步进：                                   1\nCPU(s) scaling MHz:                      90%\nCPU 最大 MHz：                           4900.0000\nCPU 最小 MHz：                           800.0000\nBogoMIPS：                               6000.00\n标记：                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\n虚拟化：                                 VT-x\nL1d 缓存：                               1.3 MiB (28 instances)\nL1i 缓存：                               1.8 MiB (28 instances)\nL2 缓存：                                56 MiB (28 instances)\nL3 缓存：                                144 MiB (1 instance)\nNUMA 节点：                              1\nNUMA 节点0 CPU：                         0-55\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n"
+  },
+  "source": {
+    "git_head": "40c43dc17d0072c137f481c3851c7a24a28108f0",
+    "source_sha256": "82bfb2207a37cd92bb9d686d845c772bc0eebd24beddcf3a8560498968ae18cd",
+    "files": {
+      "pimstack/__init__.py": "e48692f62ca6d1088b1b5123157bd630d17a6b944555689bc011c3cb20b37abc",
+      "pimstack/__main__.py": "7a8f54b75ea281dba4709288ddc000ba802679542c8002ca1346011c51c1b032",
+      "pimstack/assembly.py": "1430a11d4df30f0588c07f13e0adcaf5f3e5e8749359489d7bf2d26a879f3ce0",
+      "pimstack/bf16.py": "a34b98812869aeeecf2f5873e7dddb78cd011d3b8c9f18457a507385c348544b",
+      "pimstack/cpu_backend.py": "cb194375a053468a762b4ffad07d86523db9e15b7e50c9c98d004503f15c0e7c",
+      "pimstack/experiments.py": "70d24870035e67d4fba3406a5813666a8939c39fda72425215f6e68bc730f998",
+      "pimstack/isa.py": "b8a7a7f4abb1a83adbea013f2896925bb886623abc4b694c699ba9655ddea380",
+      "pimstack/mmu_stage2.py": "79679714d7912842bd0d202b3c77c99dec9c20cc5257432faebc2a9ac90e8618",
+      "pimstack/model.py": "c7d96e5e9fa65f65a45684d955a8d8816ac97f6768bafe9ac24286e378df0c8a",
+      "pimstack/pipeline.py": "e8c497d663a9083f0a5ef8559d86bb97de4dfbf540a1c5b337803e3732f97918",
+      "pimstack/plan.py": "d58623508043282481906e59d808196f5a739a0a98cdc21dcbe58728b559c5b8",
+      "pimstack/prefetch.py": "4d2651c89019acdf8fa7e12c66229af2c41683d01e23fe0ec7af4efc1f295ee1",
+      "pimstack/report.py": "bad3ba2346369e69b394875f02daac1096d0d6cb52c058ef1ccd409b5b8dd517",
+      "pimstack/runtime.py": "e2e34cd946903fe81e9729800620c44e0de76b2b455b1948fecbab26a1cf15d8",
+      "pimstack/simulator.py": "7433df7e6ecde40edf1608fe9f87cd3fc0f488fffc34baf55e346fc91021da1a",
+      "pimstack/storage.py": "8703a9e967e129da93a7c74df60d36dc45a9038b01bdaf822674026bde2e8710",
+      "pimstack/trace.py": "e4834da8cdada464025ceb0be3db71edcfcaba468d525a4b72c65a5037f8e59a",
+      "pimstack/validation.py": "0afbed50a801e649dad1be88c3021c747c11613e2b678e94c88f29a5c72f7288",
+      "pimstack/vm.py": "e6ee7a1edf1016b92a106657d832ceefa6b42c67ca54af1c9c49bb2b1322cbc5",
+      "tests/test_mmu_stage2.py": "00272e6d32b560b61c32e11e971ac42427285d25ec112af88730538169f32c79",
+      "tests/test_stack.py": "de44b6b2b02047522d7852b928469847ec2aa36f3273873894d425e6e9f2fb01",
+      "tests/test_zmm_stage1.py": "7bbf4e6499291159fce0aba5aafd06a134a9f70311f25063ff87a0a0f86b29f5",
+      "configs/gemv_disassembly_cases.json": "8521c503c832de26afa76cfe2066f62cd2647c53fb5f0be2ac560c9cbd14438c",
+      "configs/xeon6_mmu_baseline.json": "ce84b744d33004582b977a5c4e14e06b19835ba95629717449ac157d57f3fa03",
+      "configs/xeon6_trace_suite.json": "35080fcc05bf2be8ed9b687fe41062016c881e27f9afe61489bc2bf9776b55d7",
+      "scripts/collect_server_profile.sh": "2233a7b4e38f71710714340f9605b43f5984dff11777531fccefd6c3cc083691",
+      "scripts/generate_server_traces.sh": "f706b7cb2c82a6e3c10b4a9924fc6759cc380f9256d65e9ffc0b570baa08cbf1",
+      "scripts/run_stage1.sh": "09e38df0c904b81963c5634e73968b853cbc4e9a041d139c9181ec47b3ff4807",
+      "scripts/run_stage2.sh": "f079c67311a53e6a3912a725adf9bbdd795dd1e503176d1aa081f83482018845",
+      "scripts/setup_server.sh": "849fb547270c478308d2ab2fcd919eaf0720e04ebaeafe5e26e0079177bee033",
+      "native/mmu/CMakeLists.txt": "8e4c4b4ad37535b7735e0a31bb7aaad0ef1081155312d35e4eddaab609b4441a",
+      "native/mmu/README.md": "69bef0cde7ecd4a2876a04840464dcfd72ed2a95d7c0fbf0d62d4a3c2b62442d",
+      "native/mmu/adapter_test.cc": "46e30b5e8373a0422b225373cf83ee0f3d566909d7209ead343401280b0180c9",
+      "native/mmu/champsim_adapter.h": "789a6a10a1a68681cc9d6fc9c524dd9e21cd141eb1b70057cdd756f2eb76d2c2",
+      "native/mmu/mmu.cc": "e62eb1483d7617cc3753dcceca0efbbd8268361b29872f7f20d6b036452b4b92",
+      "native/mmu/mmu.h": "03c2bf88d69e493b2483667b63b0e8f0a94e421f2b871974967ab87344a0356f",
+      "native/mmu/replay.cc": "19a40f4667fa7c5606e0f987f22a448fafd3cb63c5d0311f663eb11090020f7d",
+      "native/mmu/tests.cc": "6f4c8928d30db29e918712faaa4022df0b26629c83f813359ad9daaec371d40d"
+    }
+  },
+  "profile": {
+    "schema": "pim-gemv-mmu-profile-v2",
+    "name": "xeon6_pim_translation_baseline",
+    "status": "paper modeling parameters; not auto-detected host specifications",
+    "page_table": {
+      "type": "x86-64 radix",
+      "levels": 4,
+      "base_page_bytes": 4096,
+      "pte_bytes": 8,
+      "pte_cache_line_bytes": 64,
+      "ptes_per_cache_line": 8
+    },
+    "l1_itlb": {
+      "entries": 128,
+      "ways": 8,
+      "latency_cycles": 1,
+      "mshrs": 4,
+      "role": "retained for completeness; not the primary data path"
+    },
+    "l1_dtlb": {
+      "entries": 64,
+      "ways": 4,
+      "latency_cycles": 1,
+      "mshrs": 4
+    },
+    "stlb": {
+      "entries": 1536,
+      "ways": 6,
+      "latency_cycles": 8,
+      "mshrs": 4
+    },
+    "page_table_walker": {
+      "max_concurrent_misses": 4,
+      "walks_initiated_per_cycle": 1
+    },
+    "page_structure_cache": {
+      "organization": "three-level split PSC",
+      "latency_cycles": 2,
+      "pml4": {
+        "entries": 2,
+        "ways": 2
+      },
+      "pdp": {
+        "entries": 4,
+        "ways": 4
+      },
+      "pd": {
+        "entries": 32,
+        "ways": 4
+      }
+    },
+    "translation_prefetch_buffer": {
+      "entries": 64,
+      "ways": 64,
+      "latency_cycles": 2,
+      "note": "Stage 2 implements finite buffering and demand promotion; no predictor is implemented"
+    },
+    "replacement": {
+      "baseline": "LRU",
+      "sensitivity": [
+        "pseudo-LRU"
+      ]
+    },
+    "page_sizes": {
+      "main": [
+        4096
+      ],
+      "sensitivity": [
+        2097152,
+        1073741824
+      ]
+    },
+    "stage2_timing": {
+      "scope": "translation-isolation data-side model, not measured Xeon timings",
+      "probe_order": [
+        "L1 DTLB",
+        "prefetch buffer",
+        "STLB",
+        "PSC",
+        "PTE memory"
+      ],
+      "lookup_ports_per_cycle": {
+        "l1_dtlb": 1,
+        "prefetch_buffer": 1,
+        "stlb": 1
+      },
+      "ingress_requests": 32,
+      "max_waiters_per_mshr": 32,
+      "miss_allocations_per_level_per_cycle": 1,
+      "walk_result_fills_per_cycle": 1,
+      "demand_priority_quota": 8,
+      "arbitration": "FIFO within demand/prefetch class; when both eligible, at most quota consecutive demands before a prefetch",
+      "mixed_page_index": "shared capacity; (VA >> candidate_page_shift) % sets; parallel candidate-set probes; ASID tagged",
+      "request_merge_key": "ASID + 4KB VPN; no early huge-page-size oracle",
+      "memory": {
+        "backend": "fixed-latency finite-concurrency 64B PTE reads; no resident PTE-line/data cache",
+        "read_latency_cycles": 50,
+        "max_outstanding_lines": 4,
+        "requests_issued_per_cycle": 1,
+        "merge_inflight_same_line": true
+      },
+      "not_modeled": [
+        "ITLB instruction stream",
+        "CPU caches and DRAM queues",
+        "dynamic page remapping and shootdowns",
+        "x86 privilege/A-D/global/PCID details",
+        "full OoO or PIM execution",
+        "return/fill data bandwidth"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "m37_k65_r1_4k",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 1,
+      "policy": "4k",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "344d7533a2f58587669d9e3a3cc8e33e86bbccce55ad6e717e2448457e7ad9b2",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "693f11e04354d6ba0a25605fb3c2e87ddf5ae5c7efeeabc4ebd1bee79c7ec542",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=5 pte_references=11 memory_transactions=6 memory_bytes=384 cycles=385"
+    },
+    {
+      "name": "m37_k65_r4_4k",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 4,
+      "policy": "4k",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "981db65b3005c782f9086fe6e27787e92ddf29613c93a287cf281ca7bd173360",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "1a1d1f35a25822ba6dc97a58a885e9cce6cda355eb3b4acd6b44362027372c20",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=5 pte_references=11 memory_transactions=6 memory_bytes=384 cycles=359"
+    },
+    {
+      "name": "m37_k65_r1_2m",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 1,
+      "policy": "2m",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "a24ff2498310a777b4125739848a09fb27b2deb1b792335e0b00e6802d364e9b",
+      "page_shifts_seen": [
+        21
+      ],
+      "address_signature": "f92b9d2dba52e22c576a46032ce842c20a7e012904fe7d0b2b49f4245ce2a642",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=3 pte_references=7 memory_transactions=4 memory_bytes=256 cycles=277"
+    },
+    {
+      "name": "m37_k65_r4_2m",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 4,
+      "policy": "2m",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "b9e302d78920309129744c3b0c6c895857d5a76ac3df3cd2176dc86dd8ed50ae",
+      "page_shifts_seen": [
+        21
+      ],
+      "address_signature": "ee14d22baddd77a56c7a15bd1309a54cdd90583b6c4844ea95e8e2cab92281f4",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=3 pte_references=7 memory_transactions=4 memory_bytes=256 cycles=277"
+    },
+    {
+      "name": "m37_k65_r1_1g",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 1,
+      "policy": "1g",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "6ec3fc612e85899f5abd9ea0266e7e3718fcbc290d38b76d128912593e9b7011",
+      "page_shifts_seen": [
+        30
+      ],
+      "address_signature": "13541c5681d5687053226c791a95ce6e597f8e9a6311f25e53297c4acc58bfd2",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=3 pte_references=5 memory_transactions=3 memory_bytes=192 cycles=227"
+    },
+    {
+      "name": "m37_k65_r4_1g",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 4,
+      "policy": "1g",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "0d2fbbfbbcf21afba9b96e0c5eb1b84d53c0765b74a2574fa29b77b06be2621c",
+      "page_shifts_seen": [
+        30
+      ],
+      "address_signature": "40b6506c2909ac9ccceac60f70f37b70df761dd15070916b1faa7dff4131ac18",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=3 pte_references=5 memory_transactions=3 memory_bytes=192 cycles=227"
+    },
+    {
+      "name": "m37_k65_r1_mixed",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 1,
+      "policy": "mixed",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "344d7533a2f58587669d9e3a3cc8e33e86bbccce55ad6e717e2448457e7ad9b2",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "f92b9d2dba52e22c576a46032ce842c20a7e012904fe7d0b2b49f4245ce2a642",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=5 pte_references=11 memory_transactions=8 memory_bytes=512 cycles=417"
+    },
+    {
+      "name": "m37_k65_r4_mixed",
+      "m": 37,
+      "k": 65,
+      "accumulator_pairs": 4,
+      "policy": "mixed",
+      "requests": 144,
+      "status": "passed",
+      "pa_signature": "981db65b3005c782f9086fe6e27787e92ddf29613c93a287cf281ca7bd173360",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "ee14d22baddd77a56c7a15bd1309a54cdd90583b6c4844ea95e8e2cab92281f4",
+      "counter_log": "accepted=144 completed=144 faults=0 walks=5 pte_references=11 memory_transactions=8 memory_bytes=512 cycles=359"
+    },
+    {
+      "name": "m4096_k64_r1_4k",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 1,
+      "policy": "4k",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "aa65054e03655940a1a624121aeb3067119b313db503ddfc46f1928bf977e355",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "7795c1715c3ce8e5f814c6fff1ae54c15a2c1ae65156d39483ed0b008264fb60",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=131 pte_references=143 memory_transactions=46 memory_bytes=2944 cycles=9876"
+    },
+    {
+      "name": "m4096_k64_r4_4k",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 4,
+      "policy": "4k",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "d9220ea53cd07c5ad90bb9609a57c65c62e82320229ba90571b8fd2e81537633",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "6072e4508efb710143d83820906a37d6ff313d15bd82dd75f15e6627cb44a4dd",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=131 pte_references=143 memory_transactions=62 memory_bytes=3968 cycles=11372"
+    },
+    {
+      "name": "m4096_k64_r1_2m",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 1,
+      "policy": "2m",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "0a706f3ec5a6fb0e4bd4fa5a526c9e04836f68b507a333e4bd33466f4cfd4d70",
+      "page_shifts_seen": [
+        21
+      ],
+      "address_signature": "1a00e2a1d2bd4c1e7a2f5fb9afbf350437f346deb1bff84d3abe9d1ebd3d8345",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=5 pte_references=13 memory_transactions=4 memory_bytes=256 cycles=8587"
+    },
+    {
+      "name": "m4096_k64_r4_2m",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 4,
+      "policy": "2m",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "88ffa49c7ba525fb784a8362b1291486c42ca9ffbd164ea692b9ab6902381f40",
+      "page_shifts_seen": [
+        21
+      ],
+      "address_signature": "ef39e75ee38251a1a512bc4fdd82da437a94e1d497ec21b78c0dad2c8823613c",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=5 pte_references=13 memory_transactions=4 memory_bytes=256 cycles=8587"
+    },
+    {
+      "name": "m4096_k64_r1_1g",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 1,
+      "policy": "1g",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "e0b48bd097dc4a817b51055edf206f90bad694487d0ec8cc63d62f1c94838559",
+      "page_shifts_seen": [
+        30
+      ],
+      "address_signature": "46ce202017e043b9640a64de45c0daecfb11e0caa08198ff2ad420887495ea6e",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=5 pte_references=9 memory_transactions=3 memory_bytes=192 cycles=8537"
+    },
+    {
+      "name": "m4096_k64_r4_1g",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 4,
+      "policy": "1g",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "316a85c562bfae42147956e437ac3f177d15261e75053ec528d38cb9cd76ac7e",
+      "page_shifts_seen": [
+        30
+      ],
+      "address_signature": "c5d31fa20a0820eebb2f1b6f5b184d52c10354247b3c975ef97d3c8f3517cb8c",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=5 pte_references=9 memory_transactions=3 memory_bytes=192 cycles=8537"
+    },
+    {
+      "name": "m4096_k64_r1_mixed",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 1,
+      "policy": "mixed",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "aa65054e03655940a1a624121aeb3067119b313db503ddfc46f1928bf977e355",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "1a00e2a1d2bd4c1e7a2f5fb9afbf350437f346deb1bff84d3abe9d1ebd3d8345",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=131 pte_references=143 memory_transactions=46 memory_bytes=2944 cycles=9870"
+    },
+    {
+      "name": "m4096_k64_r4_mixed",
+      "m": 4096,
+      "k": 64,
+      "accumulator_pairs": 4,
+      "policy": "mixed",
+      "requests": 8454,
+      "status": "passed",
+      "pa_signature": "d9220ea53cd07c5ad90bb9609a57c65c62e82320229ba90571b8fd2e81537633",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "ef39e75ee38251a1a512bc4fdd82da437a94e1d497ec21b78c0dad2c8823613c",
+      "counter_log": "accepted=8454 completed=8454 faults=0 walks=131 pte_references=143 memory_transactions=62 memory_bytes=3968 cycles=11203"
+    },
+    {
+      "name": "m8193_k129_r1_4k",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 1,
+      "policy": "4k",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "bfa747969677897eda214cd4c26ab50c84af194382dfb4505e7bf16e89788915",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "173f4304508873471a70f7f8007cf737c0d0716bd9056bb92028422ba525d11c",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=525 pte_references=537 memory_transactions=296 memory_bytes=18944 cycles=36314"
+    },
+    {
+      "name": "m8193_k129_r4_4k",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 4,
+      "policy": "4k",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "3ea789361e7c5446b0d91c971c5f270818075a76e192cbb5ba4971d6c1832716",
+      "page_shifts_seen": [
+        12
+      ],
+      "address_signature": "cf7380073f6c282c9cd395af419377c752e35d7f13219e1f8158926fd1e88e0f",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=525 pte_references=537 memory_transactions=472 memory_bytes=30208 cycles=78096"
+    },
+    {
+      "name": "m8193_k129_r1_2m",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 1,
+      "policy": "2m",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "d3a40ff68ade53e033c79f6fd7b5f738bd8862b42156432fcd4ac37c30d599f7",
+      "page_shifts_seen": [
+        21
+      ],
+      "address_signature": "ace90b57de583fd52e703e620d1efdcae2f21cdb0a65d7780d0cc1a8aa5fefd1",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=6 pte_references=14 memory_transactions=5 memory_bytes=320 cycles=34585"
+    },
+    {
+      "name": "m8193_k129_r4_2m",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 4,
+      "policy": "2m",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "624d7023630c08591871cf84b522fc4b0a0d1ad14c3e713d4183349a88ec96b7",
+      "page_shifts_seen": [
+        21
+      ],
+      "address_signature": "22f5ca5bc6bd23fe32bf47c084d73b23cd6514eae9ac156fc5fd3f0ec28ebfc5",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=6 pte_references=14 memory_transactions=5 memory_bytes=320 cycles=34585"
+    },
+    {
+      "name": "m8193_k129_r1_1g",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 1,
+      "policy": "1g",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "37e6a1207ca9195db57643c5b07269a82ccb2817a6ebd29a7d433e41adce0634",
+      "page_shifts_seen": [
+        30
+      ],
+      "address_signature": "ef0d6b375055cbe9d1e7018622a01476c5c9d64940e86fd0de60e5eef8d6b6cd",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=5 pte_references=9 memory_transactions=3 memory_bytes=192 cycles=34535"
+    },
+    {
+      "name": "m8193_k129_r4_1g",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 4,
+      "policy": "1g",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "9edcde166abc44ea55783a348e06fa0b37e2c61df0eaa42264d25446768d5cfb",
+      "page_shifts_seen": [
+        30
+      ],
+      "address_signature": "97727a17057b1bb7504fec3f748987380cbc4306bf357cd28aec849266d0ea8b",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=5 pte_references=9 memory_transactions=3 memory_bytes=192 cycles=34535"
+    },
+    {
+      "name": "m8193_k129_r1_mixed",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 1,
+      "policy": "mixed",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "2062aade57c4f22e919b51a49c4ec711d8fcb47bee1b64ac91e49dc02d27d9ba",
+      "page_shifts_seen": [
+        12,
+        21
+      ],
+      "address_signature": "ace90b57de583fd52e703e620d1efdcae2f21cdb0a65d7780d0cc1a8aa5fefd1",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=16 pte_references=26 memory_transactions=17 memory_bytes=1088 cycles=34649"
+    },
+    {
+      "name": "m8193_k129_r4_mixed",
+      "m": 8193,
+      "k": 129,
+      "accumulator_pairs": 4,
+      "policy": "mixed",
+      "requests": 34452,
+      "status": "passed",
+      "pa_signature": "ff5f209258a4ab9611ddb45e0aec8a6d896573c8d2046cb64ffe3a7d0e950f14",
+      "page_shifts_seen": [
+        12,
+        21
+      ],
+      "address_signature": "22f5ca5bc6bd23fe32bf47c084d73b23cd6514eae9ac156fc5fd3f0ec28ebfc5",
+      "counter_log": "accepted=34452 completed=34452 faults=0 walks=16 pte_references=26 memory_transactions=17 memory_bytes=1088 cycles=34649"
+    }
+  ],
+  "commands": [
+    {
+      "name": "champsim_head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "champsim_origin",
+      "command": [
+        "git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "champsim_base_ancestor",
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "37b76347b30ae78d014c25e7f56d2e8077574e7e",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "champsim_core_unchanged",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "37b76347b30ae78d014c25e7f56d2e8077574e7e",
+        "--",
+        "inc",
+        "src"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "compiler",
+      "command": [
+        "c++",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu",
+      "command": [
+        "lscpu"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "configure_release",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/xfy/projects/pim-gemv-stack/native/mmu",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release",
+        "-DCHAMPSIM_ROOT=/home/xfy/projects/ChampSim-pim-mmu-stage2",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DPIM_MMU_SANITIZE=OFF"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build_release",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest_release",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "native_tests_release",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_tests",
+        "--config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "configure_sanitizers",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/xfy/projects/pim-gemv-stack/native/mmu",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-sanitizers",
+        "-DCHAMPSIM_ROOT=/home/xfy/projects/ChampSim-pim-mmu-stage2",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DPIM_MMU_SANITIZE=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build_sanitizers",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-sanitizers",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest_sanitizers",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-sanitizers",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "native_tests_sanitizers",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-sanitizers/mmu_tests",
+        "--config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r1_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_sanitizers_m37_k65_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-sanitizers/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r1_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r4_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r4_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r1_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r1_2m.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r4_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r4_2m.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r1_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r1_1g.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r4_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r4_1g.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r1_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r1_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m37_k65_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r4_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r1_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r4_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r4_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r1_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r1_2m.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r4_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r4_2m.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r1_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r1_1g.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r4_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r4_1g.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r1_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r1_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m4096_k64_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m4096_k64_r4_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r1_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r4_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r4_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r1_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r1_2m.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r4_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r4_2m.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r1_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r1_1g.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r4_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r4_1g.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r1_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r1_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_m8193_k129_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r4_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "replay_sanitizers_m8193_k129_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-sanitizers/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m8193_k129_r4_mixed.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "deterministic_replay",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/build-release/mmu_replay",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage2-server/m37_k65_r1_4k.requests.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "python_regression",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "standalone finite-resource data MMU and real ChampSim clock adapter",
+  "not_validated": [
+    "O3_CPU integration",
+    "one-ROB PIM and ZMM rename timing",
+    "full CPU/LLM trace",
+    "native PIM execution",
+    "DRAM timing",
+    "prefetch algorithm performance",
+    "GEMV execution cycles/IPC"
+  ],
+  "native_config": {
+    "l1_entries": 64,
+    "l1_ways": 4,
+    "l1_latency": 1,
+    "stlb_entries": 1536,
+    "stlb_ways": 6,
+    "stlb_latency": 8,
+    "pb_entries": 64,
+    "pb_ways": 64,
+    "pb_latency": 2,
+    "pml4_entries": 2,
+    "pml4_ways": 2,
+    "pdp_entries": 4,
+    "pdp_ways": 4,
+    "pd_entries": 32,
+    "pd_ways": 4,
+    "l1_mshrs": 4,
+    "stlb_mshrs": 4,
+    "walkers": 4,
+    "walk_ports": 1,
+    "ingress": 32,
+    "max_waiters": 32,
+    "demand_quota": 8,
+    "psc_latency": 2,
+    "memory_latency": 50,
+    "memory_slots": 4,
+    "memory_ports": 1,
+    "merge_memory_lines": 1,
+    "fill_ports": 1,
+    "l1_ports": 1,
+    "stlb_ports": 1,
+    "pb_ports": 1
+  },
+  "champsim": {
+    "path": "/home/xfy/projects/ChampSim-pim-mmu-stage2",
+    "base_commit": "37b76347b30ae78d014c25e7f56d2e8077574e7e",
+    "head": "c1295e2c87e58397f5ac341fe90f289b279021b0",
+    "origin": "https://github.com/fallsnow383hust-spec/ChampSim.git",
+    "module_hashes": {
+      "CMakeLists.txt": "8e4c4b4ad37535b7735e0a31bb7aaad0ef1081155312d35e4eddaab609b4441a",
+      "README.md": "69bef0cde7ecd4a2876a04840464dcfd72ed2a95d7c0fbf0d62d4a3c2b62442d",
+      "adapter_test.cc": "46e30b5e8373a0422b225373cf83ee0f3d566909d7209ead343401280b0180c9",
+      "champsim_adapter.h": "789a6a10a1a68681cc9d6fc9c524dd9e21cd141eb1b70057cdd756f2eb76d2c2",
+      "mmu.cc": "e62eb1483d7617cc3753dcceca0efbbd8268361b29872f7f20d6b036452b4b92",
+      "mmu.h": "03c2bf88d69e493b2483667b63b0e8f0a94e421f2b871974967ab87344a0356f",
+      "replay.cc": "19a40f4667fa7c5606e0f987f22a448fafd3cb63c5d0311f663eb11090020f7d",
+      "tests.cc": "6f4c8928d30db29e918712faaa4022df0b26629c83f813359ad9daaec371d40d"
+    }
+  },
+  "native_tests_release": [
+    "config_validation",
+    "cold_4096",
+    "cold_2097152",
+    "cold_1073741824",
+    "l1_hit_latency",
+    "stlb_hit_latency",
+    "prefetch_buffer_hit_promotion",
+    "psc_deepest_skip_12",
+    "psc_deepest_skip_21",
+    "psc_deepest_skip_30",
+    "same_4k_merge_offsets",
+    "late_prefetch_upgrade",
+    "huge_page_no_oracle_merge",
+    "asid_isolation",
+    "leaf_permissions_per_waiter",
+    "missing_pte_no_negative_tlb_fill",
+    "invalid_and_immutable_mapping",
+    "canonical_upper_and_noncanonical_fault",
+    "set_associativity_lru",
+    "mixed_page_sizes_share_capacity",
+    "inflight_pte_line_merge_not_resident_cache",
+    "pte_line_merge_disable",
+    "adjacent_pte_not_automatically_prefetched",
+    "finite_ingress_backpressure",
+    "bounded_merge_waiters",
+    "resource_saturation_0",
+    "resource_saturation_1",
+    "resource_saturation_2",
+    "resource_saturation_3",
+    "l1_lookup_bandwidth",
+    "bounded_demand_priority_on_warm_hits",
+    "long_mixed_stress_conservation"
+  ],
+  "native_tests_sanitizers": [
+    "config_validation",
+    "cold_4096",
+    "cold_2097152",
+    "cold_1073741824",
+    "l1_hit_latency",
+    "stlb_hit_latency",
+    "prefetch_buffer_hit_promotion",
+    "psc_deepest_skip_12",
+    "psc_deepest_skip_21",
+    "psc_deepest_skip_30",
+    "same_4k_merge_offsets",
+    "late_prefetch_upgrade",
+    "huge_page_no_oracle_merge",
+    "asid_isolation",
+    "leaf_permissions_per_waiter",
+    "missing_pte_no_negative_tlb_fill",
+    "invalid_and_immutable_mapping",
+    "canonical_upper_and_noncanonical_fault",
+    "set_associativity_lru",
+    "mixed_page_sizes_share_capacity",
+    "inflight_pte_line_merge_not_resident_cache",
+    "pte_line_merge_disable",
+    "adjacent_pte_not_automatically_prefetched",
+    "finite_ingress_backpressure",
+    "bounded_merge_waiters",
+    "resource_saturation_0",
+    "resource_saturation_1",
+    "resource_saturation_2",
+    "resource_saturation_3",
+    "l1_lookup_bandwidth",
+    "bounded_demand_priority_on_warm_hits",
+    "long_mixed_stress_conservation"
+  ],
+  "summary": {
+    "native_tests_per_build": 32,
+    "build_modes": 2,
+    "champsim_adapter_ctest_per_build": 1,
+    "trace_cases": 24,
+    "translations_checked": 344400,
+    "deterministic_replay": true
+  }
+}

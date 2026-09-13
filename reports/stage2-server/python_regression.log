@@ -1,0 +1,32 @@
+$ /home/xfy/projects/pim-gemv-stack/.venv/bin/python -m unittest discover -s tests -v
+
+STDERR:
+test_config_values_are_exported_not_silently_defaulted (test_mmu_stage2.Stage2TransportTests.test_config_values_are_exported_not_silently_defaulted) ... ok
+test_huge_policy_changes_maps_not_demand_shape (test_mmu_stage2.Stage2TransportTests.test_huge_policy_changes_maps_not_demand_shape) ... ok
+test_tail_requests_have_independent_pc_mapping (test_mmu_stage2.Stage2TransportTests.test_tail_requests_have_independent_pc_mapping) ... ok
+test_unsupported_semantics_rejected (test_mmu_stage2.Stage2TransportTests.test_unsupported_semantics_rejected) ... ok
+test_column_major_pads_m_and_makes_each_pu_column_contiguous (test_stack.Bf16AndStorageTests.test_column_major_pads_m_and_makes_each_pu_column_contiguous) ... ok
+test_cpu_backend_computes_x_by_a_without_transpose (test_stack.Bf16AndStorageTests.test_cpu_backend_computes_x_by_a_without_transpose) ... ok
+test_round_trip_has_bf16_precision (test_stack.Bf16AndStorageTests.test_round_trip_has_bf16_precision) ... ok
+test_beta_one_loads_each_output_once_and_stores_once (test_stack.LoweringAndRuntimeTests.test_beta_one_loads_each_output_once_and_stores_once) ... ok
+test_column_addresses_registers_and_result_stores_are_explicit (test_stack.LoweringAndRuntimeTests.test_column_addresses_registers_and_result_stores_are_explicit) ... ok
+test_pim_vmm_matches_column_major_cpu_backend (test_stack.LoweringAndRuntimeTests.test_pim_vmm_matches_column_major_cpu_backend) ... ok
+test_plan_uses_finite_k_register_blocks_and_m_major_inside (test_stack.LoweringAndRuntimeTests.test_plan_uses_finite_k_register_blocks_and_m_major_inside) ... ok
+test_pseudo_assembly_maps_one_to_one_to_dynamic_trace (test_stack.LoweringAndRuntimeTests.test_pseudo_assembly_maps_one_to_one_to_dynamic_trace) ... ok
+test_bundle_contains_trace_assembly_csv_explanation_and_manifest (test_stack.TraceBundleTests.test_bundle_contains_trace_assembly_csv_explanation_and_manifest) ... ok
+test_page_policies_use_requested_terminal_page_table_levels (test_stack.TraceBundleTests.test_page_policies_use_requested_terminal_page_table_levels) ... ok
+test_suite_generates_shapes_pages_and_register_blocking (test_stack.TraceBundleTests.test_suite_generates_shapes_pages_and_register_blocking) ... ok
+test_translation_replay_accepts_column_major_trace (test_stack.TraceBundleTests.test_translation_replay_accepts_column_major_trace) ... ok
+test_each_pim_has_two_source_versions_one_retirement (test_zmm_stage1.ZmmStage1Tests.test_each_pim_has_two_source_versions_one_retirement) ... ok
+test_fp32_partial_is_not_rounded_to_bf16_after_each_tile (test_zmm_stage1.ZmmStage1Tests.test_fp32_partial_is_not_rounded_to_bf16_after_each_tile) ... ok
+test_independent_element_oracle_and_lane_order (test_zmm_stage1.ZmmStage1Tests.test_independent_element_oracle_and_lane_order) ... ok
+test_nan_inf_and_intel_conversion_denormals (test_zmm_stage1.ZmmStage1Tests.test_nan_inf_and_intel_conversion_denormals) ... ok
+test_tail_suppresses_inactive_columns_but_reads_padded_m (test_zmm_stage1.ZmmStage1Tests.test_tail_suppresses_inactive_columns_but_reads_padded_m) ... ok
+test_validator_rejects_corrupt_address_dependency_lane_order_and_order (test_zmm_stage1.ZmmStage1Tests.test_validator_rejects_corrupt_address_dependency_lane_order_and_order) ... ok
+test_zmm_pair_capacity_and_reserved_scratch (test_zmm_stage1.ZmmStage1Tests.test_zmm_pair_capacity_and_reserved_scratch) ... ok
+test_zmm_pair_emulator_matches_logical_model_beta_tail_and_groups (test_zmm_stage1.ZmmStage1Tests.test_zmm_pair_emulator_matches_logical_model_beta_tail_and_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.131s
+
+OK
