@@ -18,13 +18,15 @@ add_compile_definitions(CHAMPSIM_PIM_STAGE3)
 # Empty legacy declaration file is the generated form for zero legacy modules.
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/module_decl.inc "// No legacy modules in the isolation harness.\n")
 include_directories(${CHAMPSIM_ROOT}/inc ${CHAMPSIM_ROOT}/pim_mmu
+  ${CHAMPSIM_ROOT}/prefetcher/no ${CHAMPSIM_ROOT}/replacement/lru
   ${CHAMPSIM_DEPS}/include ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
 set(CORE_SOURCES ooo_cpu register_allocator operable chrono bandwidth address
-  extent channel cache cache_stats core_stats modules)
+  extent channel cache cache_stats core_stats modules dram_controller dram_stats)
 list(TRANSFORM CORE_SOURCES PREPEND "${CHAMPSIM_ROOT}/src/")
 list(TRANSFORM CORE_SOURCES APPEND ".cc")
+list(APPEND CORE_SOURCES ${CHAMPSIM_ROOT}/prefetcher/no/no.cc ${CHAMPSIM_ROOT}/replacement/lru/lru.cc)
 add_library(actual_champsim_core STATIC ${CORE_SOURCES})
-add_executable(pim_ooo runner.cc tests.cc pim_pipeline.cc ${CHAMPSIM_ROOT}/pim_mmu/mmu.cc)
+add_executable(pim_ooo runner.cc tests.cc pim_pipeline.cc shared_hierarchy.cc ${CHAMPSIM_ROOT}/pim_mmu/mmu.cc)
 target_compile_options(pim_ooo PRIVATE -Werror)
 target_link_libraries(pim_ooo PRIVATE actual_champsim_core ${CHAMPSIM_DEPS}/lib/libfmt.a)
 enable_testing()

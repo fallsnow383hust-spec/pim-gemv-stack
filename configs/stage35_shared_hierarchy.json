@@ -1,0 +1,83 @@
+{
+  "schema": "pim-ooo-shared-memory-v1",
+  "scope": "controlled compute-slice model with explicit shared PTE and CPU-data cache/DRAM resources",
+  "core": {
+    "rob": 192,
+    "registers": 512,
+    "width": 4,
+    "scheduler": 64,
+    "buffer": 64
+  },
+  "pim": {
+    "translation_queue": 32,
+    "ready_queue": 32,
+    "translation_ports": 1,
+    "data_ports": 1,
+    "latency": 32,
+    "initiation_interval": 1,
+    "engines": 1,
+    "inflight": 64,
+    "cpu_memory_latency": 1,
+    "early_translation": true,
+    "ideal_translation": false
+  },
+  "memory_hierarchy": {
+    "enabled": true,
+    "clock_ps": 500,
+    "l1d": {
+      "sets": 64,
+      "ways": 12,
+      "mshrs": 16,
+      "hit_latency": 4,
+      "fill_latency": 1,
+      "tag_ports": 2,
+      "fill_ports": 2
+    },
+    "l2": {
+      "sets": 2048,
+      "ways": 16,
+      "mshrs": 32,
+      "hit_latency": 14,
+      "fill_latency": 1,
+      "tag_ports": 2,
+      "fill_ports": 2
+    },
+    "llc": {
+      "sets": 16384,
+      "ways": 16,
+      "mshrs": 64,
+      "hit_latency": 40,
+      "fill_latency": 1,
+      "tag_ports": 2,
+      "fill_ports": 2
+    },
+    "upper_rq": 64,
+    "upper_wq": 64,
+    "interconnect_rq": 64,
+    "interconnect_wq": 64,
+    "dram_rq": 64,
+    "dram_wq": 64,
+    "channels": 2,
+    "channel_width": 8,
+    "rows": 32768,
+    "columns": 1024,
+    "ranks": 2,
+    "bankgroups": 8,
+    "banks": 4,
+    "trp": 30,
+    "trcd": 30,
+    "tcas": 30,
+    "tras": 64,
+    "data_bus_ps": 500,
+    "refresh_us": 64000,
+    "refreshes": 8192
+  },
+  "assumptions": {
+    "pte_path": "each PTW memory reference issues its 64B physical PTE line through the shared L1D, L2, LLC and DRAM hierarchy",
+    "pte_fill": "a returned 64B line remains cache-resident, while only the demanded descriptor may produce a TLB entry",
+    "ordinary_data": "CPU result loads and stores share cache ports, MSHRs, queues and DRAM with PTE traffic",
+    "pim_data": "matrix/vector data service remains outside the CPU cache path; this stage isolates address-translation interference",
+    "prefetch": "disabled; no translation-prefetch policy is evaluated in this stage",
+    "parameters": "explicit research-model parameters; all latency, capacity and bandwidth fields are sensitivity inputs"
+  }
+}

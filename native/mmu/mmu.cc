@@ -128,8 +128,8 @@ void PageTable::map(const Entry& e) {
 u64 PageTable::root(u64 asid) const { auto it = roots_.find(asid); return it == roots_.end() ? 0 : it->second; }
 Descriptor PageTable::read(u64 pa) const { auto it = entries_.find(pa); return it == entries_.end() ? Descriptor{} : it->second; }
 
-Model::Model(Config c) : config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
-    psc_{Cache(c.psc[0]), Cache(c.psc[1]), Cache(c.psc[2])} { config_.validate(); }
+Model::Model(Config c, MemoryPort* memory_port) : config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
+    psc_{Cache(c.psc[0]), Cache(c.psc[1]), Cache(c.psc[2])}, memory_port_(memory_port) { config_.validate(); }
 bool Model::Operation::demand() const {
   return std::any_of(waiters.begin(), waiters.end(), [](auto& w) { return w.request.kind == Kind::Demand; });
 }
@@ -189,6 +189,15 @@ void Model::consume_pte(Operation& op, u64 address) {
   psc_[4 - op.level].insert({op.asid, base(op.va, shift), descriptor.address, shift, true, true});
   op.table = descriptor.address; --op.level; op.state = State::MemoryWait;
 }
+void Model::complete_memory_line(u64 line) {
+  auto it = std::find_if(memory_.begin(), memory_.end(), [&](const auto& read) { return read.line == line; });
+  if (it == memory_.end()) throw std::logic_error("unowned or duplicate page-table memory response");
+  const u64 latency = cycle_ - it->issued;
+  stats_.memory_latency_sum += latency;
+  stats_.memory_latency_max = std::max(stats_.memory_latency_max, latency);
+  for (auto [id, pte] : it->consumers) consume_pte(operations_.at(id), pte);
+  memory_.erase(it);
+}
 void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency, unsigned arbiter) {
   for (unsigned n = 0; n < ports; ++n) {
     auto* op = select(waiting, arbiter); if (!op) break;
@@ -238,10 +247,12 @@ void Model::tick() {
       else op.state = State::MemoryWait;
     }
   }
-  for (auto it = memory_.begin(); it != memory_.end();) {
-    if (it->ready > cycle_) { ++it; continue; }
-    for (auto [id, pte] : it->consumers) consume_pte(operations_.at(id), pte);
-    it = memory_.erase(it);
+  if (memory_port_ != nullptr) {
+    for (u64 line : memory_port_->take_completed()) complete_memory_line(line);
+  } else {
+    std::vector<u64> completed_lines;
+    for (const auto& read : memory_) if (read.ready <= cycle_) completed_lines.push_back(read.line);
+    for (u64 line : completed_lines) complete_memory_line(line);
   }
   for (unsigned n = 0; n < config_.fill_ports; ++n) {
     auto* op = select(State::FillWait, 7); if (!op) break;
@@ -290,14 +301,27 @@ void Model::tick() {
   for (unsigned n = 0; n < config_.memory_ports; ++n) {
     auto* op = select(State::MemoryWait, 6, [&](const Operation& candidate) {
       u64 pte = candidate.table + ((candidate.va >> level_shift(candidate.level)) & 511) * 8;
-      return memory_.size() < config_.memory_slots || (config_.merge_memory_lines &&
+      // An external cache hierarchy returns a physical line identity, so the
+      // MMU owns one outstanding transaction per line. The isolated model
+      // retains the configurable merge switch used by Stage 2 experiments.
+      const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
+      return memory_.size() < config_.memory_slots || (merge &&
         std::any_of(memory_.begin(), memory_.end(), [&](auto& m) { return m.line == base(pte, 6); }));
     });
     if (!op) break;
     u64 pte = op->table + ((op->va >> level_shift(op->level)) & 511) * 8;
-    auto it = std::find_if(memory_.begin(), memory_.end(), [&](auto& m) { return config_.merge_memory_lines && m.line == base(pte, 6); });
+    const u64 line = base(pte, 6);
+    const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
+    auto it = std::find_if(memory_.begin(), memory_.end(), [&](auto& m) { return merge && m.line == line; });
     if (it != memory_.end()) { it->consumers.emplace_back(op->id, pte); ++stats_.memory_line_merges; }
-    else { memory_.push_back({base(pte, 6), cycle_ + config_.memory_latency, {{op->id, pte}}}); ++stats_.memory_transactions; }
+    else {
+      if (memory_port_ != nullptr && !memory_port_->issue(line)) {
+        ++stats_.memory_port_rejections;
+        break;
+      }
+      const u64 ready = memory_port_ == nullptr ? cycle_ + config_.memory_latency : std::numeric_limits<u64>::max();
+      memory_.push_back({line, cycle_, ready, {{op->id, pte}}}); ++stats_.memory_transactions;
+    }
     ++stats_.pte_references; op->state = State::MemoryPending;
   }
   probe(State::STWait, State::STProbe, stlb_, config_.stlb_ports, config_.stlb.latency, 2);

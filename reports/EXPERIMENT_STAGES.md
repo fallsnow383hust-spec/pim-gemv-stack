@@ -8,6 +8,7 @@
 | 1 | column-major lowering；逻辑acc映射双ZMM；v8 trace；PC、依赖、VA/page解释 | 随机数值、逐元素oracle、R不变性、尾块、FP32跨tile保留、两源转换顺序、损坏trace拒绝、闭式page fanout | 已实现；运行结果见stage1报告 |
 | 2 | 固定ChampSim版本；独立L1 DTLB/STLB/PTW/PSC/MSHR及prefetch buffer；实际clock适配器 | 单请求解析时延、相联冲突、4/3/2层walk、并发上限、同页合并、demand/prefetch仲裁、资源泄漏检查 | 服务器验收通过；32项C++测试×2构建、24组trace/344,400次翻译；尚未接入O3_CPU |
 | 3 | 实际O3_CPU接入；一条PIM/双ZMM/批量翻译/固定计算黑盒 | 单ROB契约、精确RAW、地址提前准备、故障不发射、串行/流水化II、独立等待与反事实对照 | 服务器验收通过；16项核心测试×2构建、96次运行、51,424条指令/1,377,600次翻译；不是完整LLM/cache/DRAM模型 |
+| 3.5 | PTE物理请求进入ChampSim L1D/L2/LLC/DRAM；CPU结果数据共享相同资源 | PTE/响应守恒、64B PTE行驻留但不旁路TLB、固定延迟旋钮隔离、数据执行门控、PA oracle、双构建与确定性 | 服务器验收通过；19项原生测试×2构建、24条trace、344,400次翻译、1,424条PTE cache-line请求 |
 | 4 | 传统与PIM-aware translation prefetch比较 | 禁止未来trace泄漏；无预取退化一致性；coverage/accuracy/timeliness计数oracle；容量公平性 | 待实现 |
 | 5 | CPU+PIM marker trace、真实LLM干扰、硬件敏感性 | 排除marker实现内部指令；完整GPR/ZMM/mask依赖；trace顺序；CPU/PIM流量归属；固定workload比较 | 待实现 |
 

@@ -7,7 +7,7 @@ namespace {
 void require(bool value, const char* message) { if (!value) throw std::invalid_argument(message); }
 }
 void Config::validate() const {
-  for (auto value : {translation_queue, ready_queue, translation_ports, latency,
+  for (auto value : {translation_queue, ready_queue, translation_ports, data_ports, latency,
                     initiation_interval, engines, inflight, cpu_memory_latency})
     require(value > 0, "PIM resource sizes and latencies must be positive");
 }
@@ -32,8 +32,8 @@ void Record::expand() {
     append(cpu_va, cpu_bytes, kind == Kind::Store);
   }
 }
-Pipeline::Pipeline(Config config, mmu::Config mmu_config)
-    : config_(config), mmu_(mmu_config), next_engine_issue_(config.engines, 0) { config_.validate(); }
+Pipeline::Pipeline(Config config, mmu::Config mmu_config, mmu::MemoryPort* pte_memory, DataPort* data_memory)
+    : config_(config), mmu_(mmu_config, pte_memory), data_memory_(data_memory), next_engine_issue_(config.engines, 0) { config_.validate(); }
 void Pipeline::map(const mmu::Entry& entry) {
   require(now_ == 0, "mapping changes/shootdowns are not supported after simulation starts");
   mmu_.map(entry);
@@ -52,7 +52,25 @@ void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
   a.returned = true; a.pa = reply.pa; a.fault = reply.fault;
   a.completed = now_; a.page_shift = reply.page_shift; a.path = reply.path;
   ++r.returned; ++stats_.translation_responses; r.fault = r.fault || reply.fault;
-  if (r.returned == r.addresses.size()) r.translations_done = now_;
+  if (r.returned == r.addresses.size()) {
+    r.translations_done = now_;
+    prepare_data(r);
+  }
+}
+void Pipeline::prepare_data(Record& r) {
+  if (data_memory_ == nullptr || r.kind == Kind::Pim || r.kind == Kind::Alu || r.fault || !r.data_accesses.empty()) return;
+  for (const auto& access : r.addresses) {
+    u64 pa = access.pa; unsigned bytes = access.bytes;
+    while (bytes) {
+      const unsigned part = std::min(bytes, 64u - static_cast<unsigned>(pa & 63));
+      r.data_accesses.push_back({next_data_tag_++, pa, part, access.write, NEVER, NEVER});
+      pa += part; bytes -= part;
+    }
+  }
+}
+bool Pipeline::data_done(const Record& r) const {
+  return data_memory_ == nullptr || r.kind == Kind::Pim || r.kind == Kind::Alu ||
+    (!r.data_accesses.empty() && r.data_returned == r.data_accesses.size());
 }
 mmu::Response Pipeline::ideal_response(const Record& r, const Access& a) const {
   mmu::Response result{0, a.va, 0, now_, now_, 0, mmu::Kind::Demand, true, "ideal-translation-oracle"};
@@ -84,6 +102,13 @@ void Pipeline::begin_cycle(u64 now) {
     response(*records_.at(it->second.first), it->second.second, reply);
     pending_.erase(it);
   }
+  if (data_memory_ != nullptr) for (u64 token : data_memory_->take_data_completed()) {
+    auto it = pending_data_.find(token);
+    require(it != pending_data_.end(), "unowned data-cache response");
+    auto& r = *records_.at(it->second.first); auto& access = r.data_accesses.at(it->second.second);
+    require(access.completed == NEVER, "duplicate data-cache response");
+    access.completed = now_; ++r.data_returned; ++stats_.data_responses; pending_data_.erase(it);
+  }
 }
 void Pipeline::observe(Record& r, bool address_ready, bool all_sources_ready) {
   if (address_ready && r.address_ready == NEVER) r.address_ready = now_;
@@ -96,7 +121,7 @@ void Pipeline::observe(Record& r, bool address_ready, bool all_sources_ready) {
   r.joint_wait += trans && raw;
   // Never fill the ready queue with RAW-blocked younger operations: that can
   // deadlock an older producer waiting for a ready slot. Keep them in TQ.
-  if (!trans && all_sources_ready && r.tq && !r.fault && store_order_ready(r)) {
+  if (!trans && all_sources_ready && data_done(r) && r.tq && !r.fault && store_order_ready(r)) {
     if (rq_ < config_.ready_queue) {
       r.rq = true; r.tq = false; --tq_; ++rq_; r.ready_queued = now_;
     } else rq_blocked_ = true;
@@ -130,6 +155,28 @@ void Pipeline::finish_cycle() {
       pending_.emplace(next_tag_++, std::make_pair(r.id, r.next_address));
     }
     cursor_ = r.id; ++r.next_address; ++stats_.translation_requests;
+  }
+  // Ordinary CPU data enters the same finite cache/DRAM hierarchy as PTE
+  // traffic after translation. PIM matrix/vector bytes remain at the PIM side;
+  // only their address translations use this hierarchy.
+  if (data_memory_ != nullptr) for (unsigned port = 0; port < config_.data_ports; ++port) {
+    auto eligible = [&](const auto& p) {
+      const auto& r = *p.second;
+      return (r.kind == Kind::Load || r.kind == Kind::Store) && r.translations_done != NEVER &&
+        !r.fault && r.data_ready != NEVER && store_order_ready(r) && r.next_data < r.data_accesses.size();
+    };
+    auto it = records_.upper_bound(data_cursor_);
+    while (it != records_.end() && !eligible(*it)) ++it;
+    if (it == records_.end()) {
+      it = records_.begin(); while (it != records_.end() && !eligible(*it)) ++it;
+    }
+    if (it == records_.end()) break;
+    auto& r = *it->second; auto& access = r.data_accesses.at(r.next_data);
+    if (!data_memory_->issue_data({access.token, access.pa, r.pc, r.id, access.bytes, access.write})) {
+      ++stats_.data_port_rejections; break;
+    }
+    access.submitted = now_; pending_data_.emplace(access.token, std::make_pair(r.id, r.next_data));
+    data_cursor_ = r.id; ++r.next_data; ++stats_.data_requests;
   }
   stats_.peak_tq = std::max(stats_.peak_tq, tq_); stats_.peak_rq = std::max(stats_.peak_rq, rq_);
   stats_.peak_inflight = std::max(stats_.peak_inflight, running_);
@@ -173,13 +220,14 @@ void Pipeline::retire(Record& r) {
   require(r.completed != NEVER && !r.fault, "retiring fault/incomplete instruction");
   r.retired = now_; records_.erase(r.id);
 }
-bool Pipeline::drained() const { return records_.empty() && pending_.empty() && mmu_.idle() && !tq_ && !rq_ && !running_; }
+bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && mmu_.idle() && !tq_ && !rq_ && !running_; }
 std::string Pipeline::head_reason(const Record& r) const {
   if (r.fault) return "fault";
   if (r.renamed == NEVER) return "rename_or_schedule";
   if (r.memory() && r.address_ready == NEVER) return "address_RAW";
   if (r.memory() && r.translations_done == NEVER) return "translation";
   if (r.data_ready == NEVER) return "data_RAW";
+  if (!data_done(r)) return "data_memory";
   if (r.issued == NEVER) return "queue_or_issue";
   if (r.completed == NEVER) return "execution_or_completion";
   return "retire_ready";

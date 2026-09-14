@@ -9,8 +9,30 @@ canonical module copies, and builds the real core and RegisterAllocator sources.
 
 The executable has a dedicated v8 reader and isolation harness, **not the stock
 ChampSim main/legacy binary trace reader**. It supports the v8 compute slice,
-not arbitrary x86/branch/wrong-path traces. No claim of full LLM execution,
-physical AiM implementation, or calibrated Xeon timings is made.
+not arbitrary x86/branch/wrong-path traces. No claim of full LLM execution or
+physical AiM implementation is made.
+
+## Optional Stage 3.5 shared memory mode
+
+When the pipeline profile contains `memory_hierarchy.enabled=true`, the same
+runner attaches the finite MMU to `SharedHierarchy`. Every dependent PTW step
+issues its 64B physical PTE cache line through actual ChampSim CACHE objects
+for L1D, L2 and LLC and then the ChampSim MEMORY_CONTROLLER. Ordinary CPU
+result loads/stores enter through a second finite L1D input channel, so the two
+traffic classes share tag/fill bandwidth, MSHRs, downstream queues and DRAM.
+
+The MMU continues to interpret only the requested descriptor. Cache fill of a
+64B PTE line does not create eight TLB entries; it only permits later walks to
+hit the resident line. The fixed `memory_latency` field remains active in the
+Stage 2/3 isolation mode and is deliberately ignored when this asynchronous
+hierarchy is attached. Tests vary that field by 1000x and require identical
+Stage 3.5 timing.
+
+The shared hierarchy records translation/data hits and misses per level, PTE
+and CPU-data request latency, same-line merges, DRAM row hits/misses and bus
+congestion. No cache or translation prefetcher is active. PIM matrix/vector
+data service remains the configured PIM compute black box rather than being
+incorrectly injected as CPU cache loads.
 
 ## Architecture-to-microarchitecture contract
 

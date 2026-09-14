@@ -16,6 +16,16 @@ ooo_model_instr pim(u64 id, unsigned pair = 0, unsigned cols = 32) {
   return instr;
 }
 Config ideal(unsigned latency = 32) { Config c; c.ideal_translation = true; c.latency = latency; c.translation_ports = 64; return c; }
+MemoryConfig small_hierarchy() {
+  MemoryConfig c; c.enabled = true;
+  c.l1d = {16, 4, 8, 2, 1, 2, 2}; c.l2 = {32, 4, 16, 4, 1, 2, 2}; c.llc = {64, 8, 32, 8, 1, 2, 2};
+  c.rows = 1024; c.columns = 1024; c.ranks = 1; c.bankgroups = 4; c.banks = 4; c.refreshes = 1024;
+  c.trp = c.trcd = c.tcas = 4; c.tras = 8; return c;
+}
+void drive(mmu::Model& mmu, SharedHierarchy& hierarchy) {
+  for (unsigned cycle = 0; cycle < 100000 && !mmu.idle(); ++cycle) { hierarchy.tick(); mmu.tick(); }
+  check(mmu.idle(), "shared hierarchy MMU did not drain");
+}
 }
 int self_test() {
   std::vector<std::pair<std::string, std::function<void()>>> tests;
@@ -134,6 +144,39 @@ int self_test() {
     check(gated.records[1]->addresses[0].submitted >= gated.records[0]->completed, "late-address ablation bypassed");
     u64 sum = 0; for (const auto& value : measured.summary["cycle_partition"].items()) sum += value.value().get<u64>();
     check(sum == measured.summary["cycles"].get<u64>(), "CPU stall buckets overlap or omit cycles");
+  });
+  test("stage35_PTE_line_resident_but_adjacent_translation_not_filled", [] {
+    auto hc = small_hierarchy(); SharedHierarchy hierarchy(hc); mmu::Config mc; mc.memory_slots = 4;
+    mmu::Model mmu(mc, &hierarchy);
+    for (u64 page = 1; page <= 2; ++page) mmu.map({0, page * 4096, 0x10000000 + (page - 1) * 4096, 12});
+    check(mmu.submit({1, 0, 4096}), "first translation submit"); drive(mmu, hierarchy);
+    check(mmu.take_completed().size() == 1 && mmu.stats().walks == 1, "first page walk");
+    const auto hits_before = hierarchy.l1d_stats().translation_hits;
+    mmu.clear_translation_caches(true, true, true, true);
+    check(mmu.submit({2, 0, 8192}), "adjacent translation submit"); drive(mmu, hierarchy);
+    auto reply = mmu.take_completed();
+    check(reply.size() == 1 && !reply[0].fault && reply[0].pa == 0x10001000, "adjacent translation result");
+    check(mmu.stats().walks == 2, "PTE line incorrectly created an adjacent TLB translation");
+    check(hierarchy.l1d_stats().translation_hits > hits_before, "resident PTE cache line was not reused");
+  });
+  test("stage35_external_hierarchy_ignores_fixed_PTE_latency_knob", [] {
+    auto make = [] { auto w = base_workload(); w.instructions.push_back(pim(1, 0, 1)); return w; };
+    auto hc = small_hierarchy(); mmu::Config fast, slow; fast.memory_latency = 1; slow.memory_latency = 1000;
+    auto a = simulate(make(), {}, fast, {}, hc); auto b = simulate(make(), {}, slow, {}, hc);
+    check(a.summary["cycles"] == b.summary["cycles"], "fixed PTE latency leaked into external hierarchy mode");
+    check(a.summary.contains("memory_hierarchy") && a.summary["memory_hierarchy"]["pte_issued"].get<u64>() > 0, "hierarchy stats missing");
+  });
+  test("stage35_CPU_data_and_PTE_share_L1D_to_DRAM_path", [] {
+    auto w = base_workload();
+    auto load = instruction(1, Kind::Load, {131}, {64}); load.pim_record->address_sources = 1;
+    load.pim_record->cpu_va = 0x200000; load.pim_record->cpu_bytes = 32;
+    w.instructions = {load, pim(2, 1, 1)};
+    auto r = simulate(std::move(w), {}, {}, {}, small_hierarchy());
+    const auto& h = r.summary["memory_hierarchy"]; const auto& l1 = h["l1d"];
+    check(h["data_issued"] == 1 && h["data_completed"] == 1, "CPU data did not traverse hierarchy");
+    check(l1["translation_hits"].get<u64>() + l1["translation_misses"].get<u64>() > 0, "PTE traffic absent from shared L1D");
+    check(l1["data_hits"].get<u64>() + l1["data_misses"].get<u64>() > 0, "CPU data traffic absent from shared L1D");
+    check(r.records[0]->data_accesses.size() == 1 && r.records[0]->data_accesses[0].completed != NEVER, "data timing audit missing");
   });
   unsigned failed = 0;
   for (auto& [name, body] : tests) {

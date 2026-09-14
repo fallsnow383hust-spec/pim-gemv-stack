@@ -1,13 +1,36 @@
 # PIM VMM experiments: staged validation
 
 Implemented: **Stage 1 — ZMM-pair ISA/address traces (v8)**, **Stage 2 — finite-resource MMU**,
-and **Stage 3 — actual ChampSim O3_CPU compute-slice integration**.
+**Stage 3 — actual ChampSim O3_CPU compute-slice integration**, and
+**Stage 3.5 — PTE/CPU-data shared ChampSim cache and DRAM hierarchy**.
 Actual stage-gate outcomes are recorded in the corresponding server reports.
 
 The operator is `x[1,M] @ A[M,K] = y[1,K]`. A is ordinary padded column-major;
 no tile packing. Inputs are BF16, partial sums FP32, final stored outputs BF16.
 This models a proposed AiM-style PIM extension, not an instruction executable
 on an unmodified Xeon. Running these Python tools does not require AVX-512.
+
+## Run and reproduce Stage 3.5
+
+```bash
+cd /home/xfy/projects/pim-gemv-stack
+source .venv/bin/activate
+bash scripts/run_stage35.sh /home/xfy/projects/ChampSim-pim-stage3 \
+  /home/xfy/projects/ChampSim/vcpkg_installed/x64-linux
+```
+
+Stage 3.5 replaces the fixed PTE-memory delay with actual ChampSim
+L1D→L2→LLC→DRAM requests. PTE and CPU result load/store traffic enter through
+separate finite channels and then share cache ports, MSHRs, downstream queues
+and DRAM. A returned 64B PTE line remains cache-resident, but only the demanded
+descriptor can fill a TLB translation. The gate runs two native build modes,
+24 trace replays, PA/data-access auditing, determinism checks and all prior
+regressions. No translation prefetcher is enabled. See
+`reports/stage35-server/REPORT.md` and `configs/stage35_shared_hierarchy.json`.
+
+PIM matrix/vector data service remains outside the CPU cache path in this
+translation-isolation stage; the input is still a compute slice rather than a
+complete LLM instruction stream.
 
 ## Run and reproduce Stage 3
 
@@ -26,8 +49,9 @@ See [the Stage 3 contract](native/champsim_stage3/README.md) and
 `reports/stage3-server/REPORT.md` for assumptions, verification and results.
 The 24 traces each run with baseline, late-address, serial-capacity and
 ideal-translation controls. **These are compute-slice model cycles/IPC, not
-full GEMV/LLM timings or prefetch speedups.** Realistic CPU caches/DRAM, full
-address/branch tracing, and translation prefetch algorithms remain later work.
+full GEMV/LLM timings or prefetch speedups.** Stage 3.5 adds the shared
+cache/DRAM path; full address/branch tracing and translation-prefetch algorithms
+remain later work.
 
 ## Run and reproduce Stage 2
 
@@ -210,8 +234,8 @@ does not automatically solve any future new TILECFG context-switch state.
 Cross-tile accumulation location and old-accumulator transport must also be
 specified before end-to-end PIM timing can be claimed.
 
-`configs/xeon6_mmu_baseline.json` records paper parameters; they are not
-auto-detected Xeon specifications and are **not yet an implemented MMU**.
+`configs/xeon6_mmu_baseline.json` records the explicit paper parameters used by
+the implemented MMU model.
 `pimstack/simulator.py` is the older single-LRU-TLB/fixed-walk toy model.
 Its cycle/prefetch output is not a validated ChampSim result.
 PIMWindowPrefetcher looks into future records and is only an oracle unless
@@ -225,14 +249,15 @@ the older contract. Use the generated stage report as the v8 design record.
 | Stage | Implementation and acceptance requirement | State |
 |---|---|---|
 | 1 | ZMM ISA, independent numerical/address checks, report | Implemented |
-| 2 | Pin ChampSim revision; MMU latency, associativity, PTW/PSC/MSHR resource tests | Planned |
-| 3 | PIM macroinstruction, two ZMM dependencies, translation/compute decoupling, fixed PIM timing | Planned |
+| 2 | Pin ChampSim revision; MMU latency, associativity, PTW/PSC/MSHR resource tests | Implemented |
+| 3 | PIM macroinstruction, two ZMM dependencies, translation/compute decoupling, fixed PIM timing | Implemented |
+| 3.5 | PTE and CPU data share ChampSim L1D/L2/LLC/DRAM; PTE line residency and contention accounting | Implemented |
 | 4 | demand/next-page/stride/adjacent-PTE and PIM-aware comparison, resource costs | Planned |
 | 5 | native marker/Pin CPU+PIM trace, PIM latency/II sensitivity | Planned |
 
 Each implemented stage must pass its own gate and produce a report before
-its performance results can be used. The current CLI deliberately accepts
-only stage 1; unimplemented stages are not silently simulated.
+its performance results can be used. The CLI accepts stages 1, 2, 3 and `35`
+(Stage 3.5); unimplemented stages are not silently simulated.
 
 References: [Intel BF16 instructions](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-deep-learning-boost-new-instruction-bfloat16.html),
 [Intel instruction semantics](https://cdrdv2-public.intel.com/671110/325383-sdm-vol-2abcd.pdf).

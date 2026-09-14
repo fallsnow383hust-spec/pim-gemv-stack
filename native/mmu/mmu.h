@@ -75,6 +75,17 @@ class PageTable {
 };
 
 enum class Kind { Demand, Prefetch };
+
+// Optional asynchronous physical-memory path for page-table cache lines.
+// The MMU owns descriptor consumption and same-line coalescing. With no port
+// attached, the Stage 2 fixed-latency memory model remains unchanged.
+class MemoryPort {
+ public:
+  virtual ~MemoryPort() = default;
+  virtual bool issue(u64 line) = 0;
+  virtual std::vector<u64> take_completed() = 0;
+};
+
 struct Request { u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false; };
 struct Response {
   u64 tag, va, pa, submitted, completed;
@@ -88,6 +99,7 @@ struct Stats {
   u64 l1_hits = 0, pb_hits = 0, stlb_hits = 0, walks = 0;
   u64 psc_hits = 0, pte_references = 0, memory_transactions = 0;
   u64 memory_line_merges = 0, request_merges = 0, late_prefetch_merges = 0;
+  u64 memory_port_rejections = 0, memory_latency_sum = 0, memory_latency_max = 0;
   u64 l1_full_cycles = 0, stlb_full_cycles = 0, walker_full_cycles = 0;
   u64 memory_full_cycles = 0, ingress_full_cycles = 0;
   u64 l1_occupancy_sum = 0, stlb_occupancy_sum = 0, walker_occupancy_sum = 0;
@@ -97,7 +109,7 @@ struct Stats {
 
 class Model {
  public:
-  explicit Model(Config config = {});
+  explicit Model(Config config = {}, MemoryPort* memory_port = nullptr);
   void map(const Entry& entry) { table_.map(entry); }
   bool submit(const Request& request);
   void tick();
@@ -124,13 +136,14 @@ class Model {
     std::string path;
     bool demand() const;
   };
-  struct MemoryRead { u64 line, ready; std::vector<std::pair<u64, u64>> consumers; };
+  struct MemoryRead { u64 line, issued, ready; std::vector<std::pair<u64, u64>> consumers; };
   Config config_;
   PageTable table_;
   Cache l1_, stlb_, pb_;
   std::array<Cache, 3> psc_;
   std::map<u64, Operation> operations_;
   std::vector<MemoryRead> memory_;
+  MemoryPort* memory_port_ = nullptr;
   std::vector<Response> responses_;
   std::array<unsigned, 8> demand_streak_{};
   u64 cycle_ = 0, next_id_ = 0, outstanding_ = 0;
@@ -138,6 +151,7 @@ class Model {
   Operation* select(State state, unsigned arbiter, const std::function<bool(const Operation&)>& eligible = {});
   void finish(Operation& op);
   void consume_pte(Operation& op, u64 address);
+  void complete_memory_line(u64 line);
   void probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency, unsigned arbiter);
   void record_occupancy();
 };

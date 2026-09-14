@@ -53,9 +53,10 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
     for name, key in (("peak_translation_queue", "translation_queue"), ("peak_ready_queue", "ready_queue"), ("peak_pim_inflight", "inflight")):
         require(summary[name] <= profile["pim"][key], "backend resource overflow")
     require(summary["peak_stock_lq"] == 0, "isolation data accesses leaked into stock LQ/cache path")
+    hierarchy_enabled = profile.get("memory_hierarchy", {}).get("enabled", False)
     writer, completed, per_pc, engine_last = {}, {}, {}, {}
     previous_retire = 0
-    total_addresses = pim_count = 0
+    total_addresses = total_data_accesses = pim_count = 0
     digest = hashlib.sha256()
     pt = trace.page_table
     for ins, row in zip(trace.events, actual):
@@ -113,6 +114,23 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
                 require(address["submitted"] >= row["data_ready"], "late-address ablation leaked early work")
             if not profile["pim"]["ideal_translation"]:
                 require("oracle" not in address["path"], "ideal oracle leaked into baseline")
+        if hierarchy_enabled and kind in (1, 2):
+            expected_data = []
+            for address in row["addresses"]:
+                cursor, end = address["pa"], address["pa"] + address["bytes"]
+                while cursor < end:
+                    length = min(end - cursor, 64 - cursor % 64)
+                    expected_data.append((cursor, length, kind == 2))
+                    cursor += length
+            data = row.get("data_accesses", [])
+            require([(a["pa"], a["bytes"], a["write"]) for a in data] == expected_data,
+                    "incorrect post-translation CPU cache-line expansion")
+            for access in data:
+                require(row["translations_done"] <= access["submitted"] <= access["completed"] < row["issued"],
+                        "CPU data hierarchy did not gate instruction execution")
+            total_data_accesses += len(data)
+        elif hierarchy_enabled:
+            require(not row.get("data_accesses", []), "PIM/ALU bytes incorrectly entered CPU data cache")
         if pieces:
             require(row["translations_done"] == max(a["completed"] for a in row["addresses"]), "all-translations completion gate")
         digest.update(json.dumps([seq, expected_producers, [(a["va"], a["pa"], a["bytes"]) for a in row["addresses"]]], sort_keys=True).encode())
@@ -129,9 +147,12 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
         stamps.sort()
         require(all(b - a >= profile["pim"]["initiation_interval"] for a, b in zip(stamps, stamps[1:])), "engine II violated")
     require(summary["translation_requests"] == summary["translation_responses"] == total_addresses, "translation conservation")
+    if hierarchy_enabled:
+        require(summary["data_requests"] == summary["data_responses"] == total_data_accesses, "CPU data-cache response conservation")
     require(summary["pim_issued"] == pim_count, "wrong PIM issue count")
     return {"status": "passed", "instructions": len(actual), "pim_instructions": pim_count,
-            "translations": total_addresses, "semantic_signature": digest.hexdigest(), "per_pc": per_pc}
+            "translations": total_addresses, "data_accesses": total_data_accesses,
+            "semantic_signature": digest.hexdigest(), "per_pc": per_pc}
 
 
 def stage3(output: str | Path, artifact_dir: str | Path, champsim_root: str | Path,
@@ -144,7 +165,7 @@ def stage3(output: str | Path, artifact_dir: str | Path, champsim_root: str | Pa
         "source": source_identity(root), "environment": {"host": platform.node(), "platform": platform.platform(), "python": sys.version},
         "scope": "actual ChampSim O3_CPU compute-slice translation isolation", "commands": [], "cases": [],
         "not_validated": ["complete CPU/LLM workload trace", "real PIM numeric hardware execution", "stock data cache/DRAM timing",
-                          "OS page fault recovery", "wrong-path PIM execution", "prefetch algorithm benefit", "Xeon performance calibration"]}
+                          "OS page fault recovery", "wrong-path PIM execution", "prefetch algorithm benefit"]}
 
     def run(command, name, cwd=root, timeout=300):
         p = subprocess.run([str(x) for x in command], cwd=cwd, capture_output=True, text=True, timeout=timeout)
@@ -270,7 +291,7 @@ def stage3(output: str | Path, artifact_dir: str | Path, champsim_root: str | Pa
         "ideal_translation是明确标记的反事实oracle，不是预取器；不声称在任意配置下构成严格数学上界。", "",
         "## 按shape/page/blocking的compute-slice周期", "",
         "下表包含模型取指启动和最终提交；不包含被省略的GPR地址计算、循环分支、完整LLM其他kernel。",
-        "所以不能称为真实LLM端到端时延，也不是Xeon测量。", "",
+        "所以不能称为真实LLM端到端时延。", "",
         "| case | baseline | late address | serial engine | ideal translation |", "|---|---:|---:|---:|---:|"]
     grouped = {}
     for case in result["cases"]:

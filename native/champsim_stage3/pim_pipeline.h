@@ -9,11 +9,18 @@ using mmu::u64;
 constexpr u64 NEVER = ~u64{0};
 enum class Kind { Alu, Load, Store, Pim };
 struct Config {
-  unsigned translation_queue = 32, ready_queue = 32, translation_ports = 1;
+  unsigned translation_queue = 32, ready_queue = 32, translation_ports = 1, data_ports = 1;
   unsigned latency = 32, initiation_interval = 1, engines = 1, inflight = 64;
   unsigned cpu_memory_latency = 1;
   bool early_translation = true, ideal_translation = false;
   void validate() const;
+};
+struct DataRequest { u64 token, pa, pc, instruction; unsigned bytes; bool write; };
+class DataPort {
+ public:
+  virtual ~DataPort() = default;
+  virtual bool issue_data(const DataRequest& request) = 0;
+  virtual std::vector<u64> take_data_completed() = 0;
 };
 struct Access {
   u64 va, pa = 0;
@@ -23,6 +30,12 @@ struct Access {
   unsigned page_shift = 0;
   std::string path;
 };
+struct DataAccess {
+  u64 token = 0, pa = 0;
+  unsigned bytes = 0;
+  bool write = false;
+  u64 submitted = NEVER, completed = NEVER;
+};
 struct Record {
   u64 id = 0, pc = 0, asid = 0;
   Kind kind = Kind::Alu;
@@ -30,24 +43,26 @@ struct Record {
   unsigned valid_m = 32, valid_k = 32, cpu_bytes = 0, address_sources = 0;
   unsigned alu_latency = 1; // only overridden by explicitly synthetic unit tests
   std::vector<Access> addresses;
+  std::vector<DataAccess> data_accesses;
   std::vector<int> physical_sources, physical_destinations;
   std::vector<u64> producers;
   u64 dispatched = NEVER, renamed = NEVER, address_ready = NEVER, data_ready = NEVER;
   u64 translations_done = NEVER, ready_queued = NEVER, issued = NEVER, completed = NEVER, retired = NEVER;
   u64 translation_only_wait = 0, raw_only_wait = 0, joint_wait = 0;
-  unsigned next_address = 0, returned = 0, engine = 0;
+  unsigned next_address = 0, returned = 0, next_data = 0, data_returned = 0, engine = 0;
   bool tq = false, rq = false, running = false, fault = false;
   bool memory() const { return kind != Kind::Alu; }
   void expand();
 };
 struct Stats {
   u64 admitted = 0, issued_pim = 0, translation_requests = 0, translation_responses = 0;
+  u64 data_requests = 0, data_responses = 0, data_port_rejections = 0;
   u64 peak_tq = 0, peak_rq = 0, peak_inflight = 0;
   u64 tq_full_cycles = 0, rq_full_cycles = 0, engine_blocked_cycles = 0;
 };
 class Pipeline {
  public:
-  Pipeline(Config config = {}, mmu::Config mmu_config = {});
+  Pipeline(Config config = {}, mmu::Config mmu_config = {}, mmu::MemoryPort* pte_memory = nullptr, DataPort* data_memory = nullptr);
   void map(const mmu::Entry& entry);
   void begin_cycle(u64 now);
   void finish_cycle();
@@ -67,14 +82,18 @@ class Pipeline {
  private:
   Config config_;
   mmu::Model mmu_;
+  DataPort* data_memory_ = nullptr;
   mmu::PageTable ideal_table_;
   std::map<u64, std::shared_ptr<Record>> records_;
   std::unordered_map<u64, std::pair<u64, unsigned>> pending_;
+  std::unordered_map<u64, std::pair<u64, unsigned>> pending_data_;
   std::vector<u64> next_engine_issue_;
-  u64 now_ = 0, next_tag_ = 0, tq_ = 0, rq_ = 0, running_ = 0, cursor_ = 0;
+  u64 now_ = 0, next_tag_ = 0, next_data_tag_ = 1, tq_ = 0, rq_ = 0, running_ = 0, cursor_ = 0, data_cursor_ = 0;
   bool dispatch_blocked_ = false, rq_blocked_ = false, engine_blocked_ = false;
   Stats stats_;
   void response(Record& record, unsigned index, const mmu::Response& response);
+  void prepare_data(Record& record);
+  bool data_done(const Record& record) const;
   mmu::Response ideal_response(const Record& record, const Access& address) const;
   bool store_order_ready(const Record& record) const;
 };

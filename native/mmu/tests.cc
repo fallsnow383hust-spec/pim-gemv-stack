@@ -9,6 +9,17 @@
 using namespace pim::mmu;
 namespace {
 void check(bool value, const char* message) { if (!value) throw std::runtime_error(message); }
+struct ManualMemory final : MemoryPort {
+  bool accepting = true;
+  std::vector<u64> issued, completed;
+  bool issue(u64 line) final {
+    if (!accepting) return false;
+    issued.push_back(line); return true;
+  }
+  std::vector<u64> take_completed() final {
+    auto result = std::move(completed); completed.clear(); return result;
+  }
+};
 template<class F> void rejects(F f) {
   bool caught = false;
   try { f(); } catch (const std::invalid_argument&) { caught = true; }
@@ -232,6 +243,40 @@ int main(int argc, char** argv) {
     check(sent == 3000 && received == sent && m.idle() && m.stats().accepted == m.stats().completed, "stress conservation/drain");
     check(m.stats().faults > 0 && m.stats().rejected > 0, "stress lacks fault/backpressure coverage");
     check(m.occupancy() == std::array<u64, 4>{}, "stress resource leak");
+  });
+  test("external_memory_port_backpressure_and_completion", [] {
+    Config c; c.memory_slots = 1; c.memory_ports = 1;
+    ManualMemory port; port.accepting = false;
+    Model m(c, &port); map_pages(m, 1);
+    check(m.submit({1, 0, 4096}), "submit");
+    for (unsigned i = 0; i < 20; ++i) m.tick();
+    check(port.issued.empty() && m.stats().memory_port_rejections > 0, "external backpressure bypassed");
+    port.accepting = true;
+    std::size_t acknowledged = 0;
+    for (unsigned i = 0; i < 1000 && !m.idle(); ++i) {
+      m.tick();
+      while (acknowledged < port.issued.size()) port.completed.push_back(port.issued[acknowledged++]);
+    }
+    check(m.idle() && port.issued.size() == 4, "dependent external walk did not drain");
+    for (u64 line : port.issued) check(!(line & 63), "PTE request was not a 64B physical line");
+    auto replies = m.take_completed();
+    check(replies.size() == 1 && !replies[0].fault && replies[0].pa == 0x100000000ULL, "external walk result");
+    check(m.stats().memory_transactions == 4 && m.stats().memory_latency_sum >= 4, "external memory accounting");
+  });
+  test("external_memory_coalesces_same_PTE_line", [] {
+    Config c; c.memory_slots = 4; c.memory_ports = 4; c.merge_memory_lines = false;
+    ManualMemory port; Model m(c, &port); map_pages(m, 8);
+    for (u64 page = 1; page <= 8; ++page) check(m.submit({page, 0, page * 4096}), "submit");
+    for (unsigned i = 0; i < 40 && port.issued.empty(); ++i) m.tick();
+    for (unsigned i = 0; i < 20; ++i) m.tick();
+    check(port.issued.size() == 1, "same physical PTE line escaped MMU coalescing");
+    check(m.stats().memory_line_merges > 0, "same-line consumers were not recorded");
+    std::size_t acknowledged = 0;
+    for (unsigned i = 0; i < 1000 && !m.idle(); ++i) {
+      while (acknowledged < port.issued.size()) port.completed.push_back(port.issued[acknowledged++]);
+      m.tick();
+    }
+    check(m.idle() && m.take_completed().size() == 8, "coalesced external walks did not drain");
   });
   unsigned failures = 0;
   for (auto& [name, body] : tests) {

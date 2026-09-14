@@ -84,7 +84,7 @@ Workload load_trace(const std::string& path) {
   require(header && !w.instructions.empty(), "empty trace");
   return w;
 }
-Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_config) {
+Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_config, MemoryConfig memory_config) {
   require(core_config.rob && core_config.registers >= 8 && core_config.registers <= 32767 && core_config.width && core_config.scheduler && core_config.buffer, "invalid core config");
   champsim::channel fetch, data;
   O3_CPU cpu{champsim::core_builder{}
@@ -102,7 +102,9 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     .retire_width(champsim::bandwidth::maximum_type{core_config.width})
     .decode_latency(1).dispatch_latency(1).schedule_latency(1).execute_latency(1)};
   cpu.warmup = false; cpu.show_heartbeat = false;
-  cpu.pim_backend = std::make_shared<Pipeline>(config, mmu_config);
+  std::unique_ptr<SharedHierarchy> hierarchy;
+  if (memory_config.enabled) hierarchy = std::make_unique<SharedHierarchy>(memory_config);
+  cpu.pim_backend = std::make_shared<Pipeline>(config, mmu_config, hierarchy.get(), hierarchy.get());
   for (const auto& map : w.mappings) cpu.pim_backend->map(map);
   cpu.initialize(); cpu.begin_phase();
   Run run;
@@ -113,6 +115,7 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
   for (; ticks < 10000000; ++ticks) {
     while (next < w.instructions.size() && cpu.input_queue.size() < static_cast<std::size_t>(cpu.IN_QUEUE_SIZE))
       cpu.input_queue.push_back(std::move(w.instructions[next++]));
+    if (hierarchy) hierarchy->tick();
     const auto before = cpu.num_retired;
     const auto reason = cpu.ROB.empty() ? "front_end_or_empty" :
       cpu.ROB.front().completed ? "retire_ready" : cpu.pim_backend->head_reason(*cpu.ROB.front().pim_record);
@@ -145,13 +148,37 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     {"peak_rob", peak_rob}, {"peak_stock_lq", peak_lq}, {"minimum_free_physical_registers", free_min},
     {"peak_translation_queue", s.peak_tq}, {"peak_ready_queue", s.peak_rq}, {"peak_pim_inflight", s.peak_inflight},
     {"translation_requests", s.translation_requests}, {"translation_responses", s.translation_responses},
+    {"data_requests", s.data_requests}, {"data_responses", s.data_responses}, {"data_port_rejections", s.data_port_rejections},
     {"pim_issued", s.issued_pim}, {"tq_full_cycles", s.tq_full_cycles}, {"rq_full_cycles", s.rq_full_cycles},
     {"engine_blocked_cycles", s.engine_blocked_cycles}, {"cycle_partition", partition},
     {"mmu", {{"walks", m.walks}, {"l1_hits", m.l1_hits}, {"pb_hits", m.pb_hits}, {"stlb_hits", m.stlb_hits},
       {"pte_references", m.pte_references}, {"memory_transactions", m.memory_transactions}, {"request_merges", m.request_merges},
+      {"memory_line_merges", m.memory_line_merges}, {"memory_port_rejections", m.memory_port_rejections},
+      {"memory_latency_sum", m.memory_latency_sum}, {"memory_latency_max", m.memory_latency_max},
       {"peak_l1_mshrs", m.peak_l1}, {"peak_stlb_mshrs", m.peak_stlb}, {"peak_walkers", m.peak_walkers}, {"peak_memory", m.peak_memory}}},
-    {"model", "actual ChampSim O3_CPU / compute-slice translation isolation; not full LLM runtime"},
+    {"model", memory_config.enabled ? "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy" :
+                                      "actual ChampSim O3_CPU / compute-slice translation isolation"},
     {"ideal_translation_oracle", config.ideal_translation}, {"early_translation", config.early_translation}};
+  if (hierarchy) {
+    const auto hs = hierarchy->stats();
+    const auto cache_json = [](const CacheTrafficStats& value) {
+      return json{{"translation_hits", value.translation_hits}, {"translation_misses", value.translation_misses},
+                  {"data_hits", value.data_hits}, {"data_misses", value.data_misses}, {"miss_merges", value.miss_merges},
+                  {"total_miss_latency", value.total_miss_latency}};
+    };
+    const auto ds = hierarchy->dram_stats();
+    run.summary["memory_hierarchy"] = {
+      {"pte_issued", hs.pte_issued}, {"pte_completed", hs.pte_completed}, {"pte_rejected", hs.pte_rejected},
+      {"pte_latency_sum", hs.pte_latency_sum}, {"pte_latency_max", hs.pte_latency_max},
+      {"data_issued", hs.data_issued}, {"data_completed", hs.data_completed}, {"data_rejected", hs.data_rejected},
+      {"data_merges", hs.data_merges}, {"data_latency_sum", hs.data_latency_sum}, {"data_latency_max", hs.data_latency_max},
+      {"l1d", cache_json(hierarchy->l1d_stats())}, {"l2", cache_json(hierarchy->l2_stats())}, {"llc", cache_json(hierarchy->llc_stats())},
+      {"dram", {{"read_row_hits", ds.read_row_hits}, {"read_row_misses", ds.read_row_misses},
+                  {"write_row_hits", ds.write_row_hits}, {"write_row_misses", ds.write_row_misses},
+                  {"congested_cycles", ds.congested_cycles}, {"congested_events", ds.congested_events},
+                  {"write_queue_full", ds.write_queue_full}}}
+    };
+  }
   return run;
 }
 json serialize(const Run& run) {
@@ -164,10 +191,12 @@ json serialize(const Run& run) {
       {"issued", stamp(r.issued)}, {"completed", stamp(r.completed)}, {"retired", stamp(r.retired)},
       {"physical_sources", r.physical_sources}, {"physical_destinations", r.physical_destinations}, {"source_producers", r.producers},
       {"translation_only_wait", r.translation_only_wait}, {"raw_only_wait", r.raw_only_wait}, {"joint_wait", r.joint_wait},
-      {"engine", r.engine}, {"fault", r.fault}, {"addresses", json::array()}};
+      {"engine", r.engine}, {"fault", r.fault}, {"addresses", json::array()}, {"data_accesses", json::array()}};
     for (const auto& a : r.addresses) j["addresses"].push_back({{"va", a.va}, {"pa", a.pa}, {"bytes", a.bytes},
       {"write", a.write}, {"submitted", stamp(a.submitted)}, {"completed", stamp(a.completed)},
       {"returned", a.returned}, {"fault", a.fault}, {"page_shift", a.page_shift}, {"path", a.path}});
+    for (const auto& a : r.data_accesses) j["data_accesses"].push_back({{"token", a.token}, {"pa", a.pa}, {"bytes", a.bytes},
+      {"write", a.write}, {"submitted", stamp(a.submitted)}, {"completed", stamp(a.completed)}});
     out["instructions"].push_back(std::move(j));
   }
   return out;
@@ -183,11 +212,31 @@ int main(int argc, char** argv) {
     Config c; CoreConfig core;
     const auto& p = j.at("pim");
     c.translation_queue = p.at("translation_queue"); c.ready_queue = p.at("ready_queue"); c.translation_ports = p.at("translation_ports");
+    c.data_ports = p.value("data_ports", 1u);
     c.latency = p.at("latency"); c.initiation_interval = p.at("initiation_interval"); c.engines = p.at("engines"); c.inflight = p.at("inflight");
     c.cpu_memory_latency = p.at("cpu_memory_latency"); c.early_translation = p.at("early_translation"); c.ideal_translation = p.at("ideal_translation");
     const auto& q = j.at("core"); core.rob = q.at("rob"); core.registers = q.at("registers"); core.width = q.at("width");
     core.scheduler = q.at("scheduler"); core.buffer = q.at("buffer");
-    auto result = simulate(load_trace(argv[3]), c, pim::mmu::Config::read(argv[2]), core);
+    MemoryConfig memory;
+    if (j.contains("memory_hierarchy")) {
+      const auto& h = j.at("memory_hierarchy"); memory.enabled = h.at("enabled");
+      const auto load_cache = [](const json& value, CacheLevelConfig& out) {
+        out.sets = value.at("sets"); out.ways = value.at("ways"); out.mshrs = value.at("mshrs");
+        out.hit_latency = value.at("hit_latency"); out.fill_latency = value.at("fill_latency");
+        out.tag_ports = value.at("tag_ports"); out.fill_ports = value.at("fill_ports");
+      };
+      load_cache(h.at("l1d"), memory.l1d); load_cache(h.at("l2"), memory.l2); load_cache(h.at("llc"), memory.llc);
+      for (const auto& [key, target] : std::vector<std::pair<std::string, unsigned*>>{
+             {"upper_rq", &memory.upper_rq}, {"upper_wq", &memory.upper_wq}, {"interconnect_rq", &memory.interconnect_rq},
+             {"interconnect_wq", &memory.interconnect_wq}, {"dram_rq", &memory.dram_rq}, {"dram_wq", &memory.dram_wq},
+             {"channels", &memory.channels}, {"channel_width", &memory.channel_width}, {"rows", &memory.rows}, {"columns", &memory.columns},
+             {"ranks", &memory.ranks}, {"bankgroups", &memory.bankgroups}, {"banks", &memory.banks}, {"trp", &memory.trp},
+             {"trcd", &memory.trcd}, {"tcas", &memory.tcas}, {"tras", &memory.tras}, {"refreshes", &memory.refreshes}})
+        *target = h.at(key);
+      memory.clock_ps = h.at("clock_ps"); memory.data_bus_ps = h.at("data_bus_ps"); memory.refresh_us = h.at("refresh_us");
+      memory.validate();
+    }
+    auto result = simulate(load_trace(argv[3]), c, pim::mmu::Config::read(argv[2]), core, memory);
     std::ofstream out(argv[4]); if (!out) throw std::runtime_error("cannot open output");
     out << serialize(result).dump(2) << '\n';
     std::cout << result.summary.dump() << '\n';

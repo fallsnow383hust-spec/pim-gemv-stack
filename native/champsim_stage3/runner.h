@@ -1,6 +1,7 @@
 #pragma once
 #include "ooo_cpu.h"
 #include "pim_pipeline.h"
+#include "shared_hierarchy.h"
 #include <nlohmann/json.hpp>
 
 namespace pim::ooo {
@@ -17,7 +18,7 @@ struct Run {
   std::vector<std::shared_ptr<Record>> records;
 };
 ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src = {}, std::vector<int> dst = {});
-Run simulate(Workload workload, Config config = {}, mmu::Config mmu_config = {}, CoreConfig core_config = {});
+Run simulate(Workload workload, Config config = {}, mmu::Config mmu_config = {}, CoreConfig core_config = {}, MemoryConfig memory_config = {});
 Workload load_trace(const std::string& path);
 json serialize(const Run& run);
 int self_test();

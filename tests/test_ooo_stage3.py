@@ -63,6 +63,31 @@ class Stage3AuditTests(unittest.TestCase):
                 "translation_requests": naddresses, "translation_responses": naddresses, "pim_issued": 1}
             audit = {"instructions": rows, "summary": summary}
             self.assertEqual(validate_audit(trace_path, audit, self.profile)["status"], "passed")
+            hierarchy_profile = deepcopy(self.profile)
+            hierarchy_profile["memory_hierarchy"] = {"enabled": True}
+            hierarchy_audit = deepcopy(audit)
+            data_count = 0
+            for row in hierarchy_audit["instructions"]:
+                row["data_accesses"] = []
+                if row["kind"] not in (1, 2):
+                    continue
+                for translated in row["addresses"]:
+                    cursor, end = translated["pa"], translated["pa"] + translated["bytes"]
+                    while cursor < end:
+                        length = min(end - cursor, 64 - cursor % 64)
+                        row["data_accesses"].append({"token": data_count + 1, "pa": cursor, "bytes": length,
+                            "write": row["kind"] == 2, "submitted": row["translations_done"],
+                            "completed": row["translations_done"]})
+                        cursor += length
+                        data_count += 1
+            hierarchy_audit["summary"]["data_requests"] = data_count
+            hierarchy_audit["summary"]["data_responses"] = data_count
+            self.assertEqual(validate_audit(trace_path, hierarchy_audit, hierarchy_profile)["data_accesses"], data_count)
+            corrupt_data = deepcopy(hierarchy_audit)
+            target = next(row for row in corrupt_data["instructions"] if row["data_accesses"])
+            target["data_accesses"][0]["pa"] += 64
+            with self.assertRaises(ValueError):
+                validate_audit(trace_path, corrupt_data, hierarchy_profile)
             pim_index = next(i for i, row in enumerate(rows) if row["kind"] == 3)
             for corruption in ("producer", "pa", "issue", "retirement", "count", "cycle_partition", "oracle"):
                 bad = deepcopy(audit)

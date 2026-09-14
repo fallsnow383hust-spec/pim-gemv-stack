@@ -107,7 +107,8 @@ def main() -> None:
     validate.set_defaults(func=run_validate)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
-    experiment.add_argument("--stage", type=int, choices=[1, 2, 3], required=True)
+    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35], required=True,
+                            help="implemented gate; use 35 for Stage 3.5 shared cache/DRAM")
     experiment.add_argument("--output")
     experiment.add_argument("--artifacts")
     experiment.add_argument("--champsim-root", help="stage 2: pinned isolated ChampSim worktree")
@@ -115,22 +116,28 @@ def main() -> None:
     experiment.add_argument("--champsim-deps", help="stage 3: vcpkg_installed/x64-linux prefix")
     experiment.add_argument("--pipeline-profile", help="stage 3: core/PIM isolation JSON")
     def run_experiment(args):
-        output = args.output or f"reports/stage{args.stage}"
-        artifacts = args.artifacts or f"artifacts/stage{args.stage}"
+        stage_label = "3.5" if args.stage == 35 else str(args.stage)
+        output = args.output or f"reports/stage{stage_label}"
+        artifacts = args.artifacts or f"artifacts/stage{stage_label}"
         if args.stage == 1:
             from .experiments import stage1
             result = stage1(output, artifacts)
         else:
             if not args.champsim_root:
-                parser.error("stages 2/3 require --champsim-root")
+                parser.error("stages 2/3/3.5 require --champsim-root")
             if args.stage == 2:
                 from .mmu_stage2 import stage2
                 result = stage2(output, artifacts, args.champsim_root, args.mmu_profile)
-            else:
+            elif args.stage == 3:
                 if not args.champsim_deps:
                     parser.error("stage 3 requires --champsim-deps")
                 from .ooo_stage3 import stage3
                 result = stage3(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
+            else:
+                if not args.champsim_deps:
+                    parser.error("stage 3.5 requires --champsim-deps")
+                from .memory_stage35 import stage35
+                result = stage35(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
         print(json.dumps(result, indent=2))
     experiment.set_defaults(func=run_experiment)
 
