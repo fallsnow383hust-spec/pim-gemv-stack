@@ -1,0 +1,6 @@
+$ cmake -S /home/xfy/projects/pim-gemv-stack/native/champsim_stage3 -B /home/xfy/projects/pim-gemv-stack/artifacts/stage3-server/build-release -DCHAMPSIM_ROOT=/home/xfy/projects/ChampSim-pim-stage3 -DCHAMPSIM_DEPS=/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux -DCMAKE_BUILD_TYPE=Release -DPIM_STAGE3_SANITIZE=OFF
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/xfy/projects/pim-gemv-stack/artifacts/stage3-server/build-release
+
+STDERR:

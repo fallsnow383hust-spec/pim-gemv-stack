@@ -1,3 +1,4 @@
 # Unified patches contain a literal space on blank context lines.
 *.patch text eol=lf -whitespace
 *.sh text eol=lf
+reports/stage3-server/core_patch.log text eol=lf -whitespace

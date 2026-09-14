@@ -1,0 +1,13 @@
+$ cmake --build /home/xfy/projects/pim-gemv-stack/artifacts/stage3-server/build-release -j 4
+[  5%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/modules.cc.o
+[ 11%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/ooo_cpu.cc.o
+[ 16%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/channel.cc.o
+[ 22%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/cache.cc.o
+[ 27%] Linking CXX static library libactual_champsim_core.a
+[ 72%] Built target actual_champsim_core
+[ 77%] Building CXX object CMakeFiles/pim_ooo.dir/runner.cc.o
+[ 83%] Building CXX object CMakeFiles/pim_ooo.dir/tests.cc.o
+[ 88%] Linking CXX executable pim_ooo
+[100%] Built target pim_ooo
+
+STDERR:

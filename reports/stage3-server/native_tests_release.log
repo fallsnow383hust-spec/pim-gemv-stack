@@ -1,0 +1,20 @@
+$ /home/xfy/projects/pim-gemv-stack/artifacts/stage3-server/build-release/pim_ooo --self-test
+PASS	one_macro_33_translations_two_atomic_zmm
+PASS	same_pair_true_RAW_both_halves
+PASS	independent_pairs_overlap
+PASS	address_GPR_dependency_not_ignored
+PASS	two_zmm_source_versions_may_have_different_producers
+PASS	WAW_WAR_rename_and_in_order_retirement
+PASS	II_and_execution_capacity_are_separate
+PASS	multiple_engines_independent_II
+PASS	finite_translation_ready_queues_no_dependency_deadlock
+PASS	PAs_survive_TLB_eviction_before_issue
+PASS	faulting_PIM_never_issues_or_commits
+PASS	tail_and_cross_page_expansion
+PASS	store_order_and_shared_CPU_PIM_MMU
+PASS	long_trace_physical_ID_above_255_and_recycling
+PASS	bounded_ROB_and_register_backpressure
+PASS	counterfactuals_and_mutually_exclusive_cycle_partition
+SUMMARY	16	0
+
+STDERR:

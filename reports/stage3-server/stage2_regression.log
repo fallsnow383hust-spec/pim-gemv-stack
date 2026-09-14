@@ -1,0 +1,12 @@
+$ ctest --test-dir /home/xfy/projects/pim-gemv-stack/artifacts/stage3-server/stage2-regression --output-on-failure
+Test project /home/xfy/projects/pim-gemv-stack/artifacts/stage3-server/stage2-regression
+    Start 1: isolated_mmu
+1/2 Test #1: isolated_mmu .....................   Passed    0.02 sec
+    Start 2: champsim_clock_adapter
+2/2 Test #2: champsim_clock_adapter ...........   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.03 sec
+
+STDERR:
