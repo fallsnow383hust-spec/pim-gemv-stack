@@ -1,0 +1,6 @@
+$ cmake -S /home/xfy/projects/pim-gemv-stack/native/mmu -B /home/xfy/projects/pim-gemv-stack/artifacts/stage4-server/mmu-sanitizers -DCMAKE_BUILD_TYPE=Debug -DPIM_MMU_SANITIZE=ON
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/xfy/projects/pim-gemv-stack/artifacts/stage4-server/mmu-sanitizers
+
+STDERR:

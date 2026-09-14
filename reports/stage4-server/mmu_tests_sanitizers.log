@@ -1,0 +1,45 @@
+$ /home/xfy/projects/pim-gemv-stack/artifacts/stage4-server/mmu-sanitizers/mmu_tests
+PASS	config_validation
+PASS	cold_4096
+PASS	cold_2097152
+PASS	cold_1073741824
+PASS	l1_hit_latency
+PASS	stlb_hit_latency
+PASS	prefetch_buffer_hit_promotion
+PASS	psc_deepest_skip_12
+PASS	psc_deepest_skip_21
+PASS	psc_deepest_skip_30
+PASS	same_4k_merge_offsets
+PASS	late_prefetch_upgrade
+PASS	huge_page_no_oracle_merge
+PASS	asid_isolation
+PASS	leaf_permissions_per_waiter
+PASS	missing_pte_no_negative_tlb_fill
+PASS	invalid_and_immutable_mapping
+PASS	canonical_upper_and_noncanonical_fault
+PASS	set_associativity_lru
+PASS	mixed_page_sizes_share_capacity
+PASS	inflight_pte_line_merge_not_resident_cache
+PASS	pte_line_merge_disable
+PASS	adjacent_pte_not_automatically_prefetched
+PASS	finite_ingress_backpressure
+PASS	bounded_merge_waiters
+PASS	resource_saturation_0
+PASS	resource_saturation_1
+PASS	resource_saturation_2
+PASS	resource_saturation_3
+PASS	l1_lookup_bandwidth
+PASS	bounded_demand_priority_on_warm_hits
+PASS	long_mixed_stress_conservation
+PASS	external_memory_port_backpressure_and_completion
+PASS	external_memory_coalesces_same_PTE_line
+PASS	stage4_adjacent_leaf_line_and_timely_counter_oracle
+PASS	stage4_adjacent_mixed_leaf_nonleaf_and_permissions
+PASS	stage4_next_page_timely_and_fault_are_separate
+PASS	stage4_late_prefetch_merge_oracle
+PASS	stage4_PC_stride_prefix_and_bounded_queue
+PASS	stage4_prefetch_ASID_and_eviction
+SUMMARY	40	0
+ANALYTICAL_COLD_CYCLES	4KB=213	2MB=163	1GB=113
+
+STDERR:

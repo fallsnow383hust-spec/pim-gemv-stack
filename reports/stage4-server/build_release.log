@@ -1,0 +1,69 @@
+$ cmake --build /home/xfy/projects/pim-gemv-stack/artifacts/stage4-server/build-release -j 4
+[  4%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/ooo_cpu.cc.o
+[  8%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/cache.cc.o
+[ 16%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/register_allocator.cc.o
+[ 16%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/channel.cc.o
+[ 20%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/core_stats.cc.o
+[ 25%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/modules.cc.o
+[ 29%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/src/dram_controller.cc.o
+[ 33%] Building CXX object CMakeFiles/actual_champsim_core.dir/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc.o
+[ 37%] Linking CXX static library libactual_champsim_core.a
+[ 70%] Built target actual_champsim_core
+[ 75%] Building CXX object CMakeFiles/pim_ooo.dir/home/xfy/projects/ChampSim-pim-stage3/pim_mmu/translation_prefetch.cc.o
+[ 79%] Building CXX object CMakeFiles/pim_ooo.dir/pim_pipeline.cc.o
+[ 83%] Building CXX object CMakeFiles/pim_ooo.dir/home/xfy/projects/ChampSim-pim-stage3/pim_mmu/mmu.cc.o
+[ 87%] Building CXX object CMakeFiles/pim_ooo.dir/runner.cc.o
+[ 91%] Building CXX object CMakeFiles/pim_ooo.dir/shared_hierarchy.cc.o
+[ 95%] Building CXX object CMakeFiles/pim_ooo.dir/tests.cc.o
+[100%] Linking CXX executable pim_ooo
+[100%] Built target pim_ooo
+
+STDERR:
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc: In member function ‘long int lru::find_victim(uint32_t, uint64_t, long int, const champsim::cache_block*, champsim::address, champsim::address, access_type)’:
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:10:32: warning: unused parameter ‘triggering_cpu’ [-Wunused-parameter]
+   10 | long lru::find_victim(uint32_t triggering_cpu, uint64_t instr_id, long set, const champsim::cache_block* current_set, champsim::address ip,
+      |                       ~~~~~~~~~^~~~~~~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:10:57: warning: unused parameter ‘instr_id’ [-Wunused-parameter]
+   10 | long lru::find_victim(uint32_t triggering_cpu, uint64_t instr_id, long set, const champsim::cache_block* current_set, champsim::address ip,
+      |                                                ~~~~~~~~~^~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:10:106: warning: unused parameter ‘current_set’ [-Wunused-parameter]
+   10 | long lru::find_victim(uint32_t triggering_cpu, uint64_t instr_id, long set, const champsim::cache_block* current_set, champsim::address ip,
+      |                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:10:137: warning: unused parameter ‘ip’ [-Wunused-parameter]
+   10 | long lru::find_victim(uint32_t triggering_cpu, uint64_t instr_id, long set, const champsim::cache_block* current_set, champsim::address ip,
+      |                                                                                                                       ~~~~~~~~~~~~~~~~~~^~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:11:41: warning: unused parameter ‘full_addr’ [-Wunused-parameter]
+   11 |                       champsim::address full_addr, access_type type)
+      |                       ~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:11:64: warning: unused parameter ‘type’ [-Wunused-parameter]
+   11 |                       champsim::address full_addr, access_type type)
+      |                                                    ~~~~~~~~~~~~^~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc: In member function ‘void lru::replacement_cache_fill(uint32_t, long int, long int, champsim::address, champsim::address, champsim::address, access_type)’:
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:23:43: warning: unused parameter ‘triggering_cpu’ [-Wunused-parameter]
+   23 | void lru::replacement_cache_fill(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip, champsim::address victim_addr,
+      |                                  ~~~~~~~~~^~~~~~~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:23:97: warning: unused parameter ‘full_addr’ [-Wunused-parameter]
+   23 | void lru::replacement_cache_fill(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip, champsim::address victim_addr,
+      |                                                                               ~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:23:126: warning: unused parameter ‘ip’ [-Wunused-parameter]
+   23 | void lru::replacement_cache_fill(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip, champsim::address victim_addr,
+      |                                                                                                            ~~~~~~~~~~~~~~~~~~^~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:23:148: warning: unused parameter ‘victim_addr’ [-Wunused-parameter]
+   23 | void lru::replacement_cache_fill(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip, champsim::address victim_addr,
+      |                                                                                                                                  ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:24:46: warning: unused parameter ‘type’ [-Wunused-parameter]
+   24 |                                  access_type type)
+      |                                  ~~~~~~~~~~~~^~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc: In member function ‘void lru::update_replacement_state(uint32_t, long int, long int, champsim::address, champsim::address, champsim::address, access_type, uint8_t)’:
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:30:45: warning: unused parameter ‘triggering_cpu’ [-Wunused-parameter]
+   30 | void lru::update_replacement_state(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip,
+      |                                    ~~~~~~~~~^~~~~~~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:30:99: warning: unused parameter ‘full_addr’ [-Wunused-parameter]
+   30 | void lru::update_replacement_state(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip,
+      |                                                                                 ~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:30:128: warning: unused parameter ‘ip’ [-Wunused-parameter]
+   30 | void lru::update_replacement_state(uint32_t triggering_cpu, long set, long way, champsim::address full_addr, champsim::address ip,
+      |                                                                                                              ~~~~~~~~~~~~~~~~~~^~
+/home/xfy/projects/ChampSim-pim-stage3/replacement/lru/lru.cc:31:54: warning: unused parameter ‘victim_addr’ [-Wunused-parameter]
+   31 |                                    champsim::address victim_addr, access_type type, uint8_t hit)
+      |                                    ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
