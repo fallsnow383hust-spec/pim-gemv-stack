@@ -1,0 +1,5479 @@
+{
+  "stage": "3.5",
+  "status": "passed",
+  "created_utc": "2026-09-14T05:31:03.020103+00:00",
+  "source": {
+    "git_head": "4fb26bdd4303208109538fc96375ccfbbfc3b788",
+    "source_sha256": "e9caca990de37cac426cd4e0e9e50c42b8d64d56e320f1353907d41e14b2b0c2",
+    "files": {
+      "pimstack/__init__.py": "e48692f62ca6d1088b1b5123157bd630d17a6b944555689bc011c3cb20b37abc",
+      "pimstack/__main__.py": "78a29dc6499820c2d2f41225637140d29299020555b6fbd7a24ff9b518341a19",
+      "pimstack/assembly.py": "1430a11d4df30f0588c07f13e0adcaf5f3e5e8749359489d7bf2d26a879f3ce0",
+      "pimstack/bf16.py": "a34b98812869aeeecf2f5873e7dddb78cd011d3b8c9f18457a507385c348544b",
+      "pimstack/cpu_backend.py": "cb194375a053468a762b4ffad07d86523db9e15b7e50c9c98d004503f15c0e7c",
+      "pimstack/experiments.py": "089f600686af56807aeab80b446f87d21f444c02c1b8cb41cf99037e9d88b1b9",
+      "pimstack/isa.py": "b8a7a7f4abb1a83adbea013f2896925bb886623abc4b694c699ba9655ddea380",
+      "pimstack/memory_stage35.py": "0c33281c999228c829d7feea7f35b631a1a68c0f1df4e4cf4efc5c9429e073d0",
+      "pimstack/mmu_stage2.py": "79679714d7912842bd0d202b3c77c99dec9c20cc5257432faebc2a9ac90e8618",
+      "pimstack/model.py": "c7d96e5e9fa65f65a45684d955a8d8816ac97f6768bafe9ac24286e378df0c8a",
+      "pimstack/ooo_stage3.py": "5bf782094a27ccff0661cffb617afe60ab1230a6182b662320f10a5fbc59884e",
+      "pimstack/pipeline.py": "e8c497d663a9083f0a5ef8559d86bb97de4dfbf540a1c5b337803e3732f97918",
+      "pimstack/plan.py": "d58623508043282481906e59d808196f5a739a0a98cdc21dcbe58728b559c5b8",
+      "pimstack/prefetch.py": "4d2651c89019acdf8fa7e12c66229af2c41683d01e23fe0ec7af4efc1f295ee1",
+      "pimstack/report.py": "bad3ba2346369e69b394875f02daac1096d0d6cb52c058ef1ccd409b5b8dd517",
+      "pimstack/runtime.py": "e2e34cd946903fe81e9729800620c44e0de76b2b455b1948fecbab26a1cf15d8",
+      "pimstack/simulator.py": "7433df7e6ecde40edf1608fe9f87cd3fc0f488fffc34baf55e346fc91021da1a",
+      "pimstack/storage.py": "8703a9e967e129da93a7c74df60d36dc45a9038b01bdaf822674026bde2e8710",
+      "pimstack/trace.py": "e4834da8cdada464025ceb0be3db71edcfcaba468d525a4b72c65a5037f8e59a",
+      "pimstack/validation.py": "0afbed50a801e649dad1be88c3021c747c11613e2b678e94c88f29a5c72f7288",
+      "pimstack/vm.py": "e6ee7a1edf1016b92a106657d832ceefa6b42c67ca54af1c9c49bb2b1322cbc5",
+      "tests/test_mmu_stage2.py": "00272e6d32b560b61c32e11e971ac42427285d25ec112af88730538169f32c79",
+      "tests/test_ooo_stage3.py": "8df35c7cfe5deb2b3aa5e7e28d203f972829120e3cfb3ede4835517660591206",
+      "tests/test_stack.py": "de44b6b2b02047522d7852b928469847ec2aa36f3273873894d425e6e9f2fb01",
+      "tests/test_zmm_stage1.py": "7bbf4e6499291159fce0aba5aafd06a134a9f70311f25063ff87a0a0f86b29f5",
+      "configs/gemv_disassembly_cases.json": "8521c503c832de26afa76cfe2066f62cd2647c53fb5f0be2ac560c9cbd14438c",
+      "configs/stage35_shared_hierarchy.json": "0f29256d30bc1b1fdd2a40691a28ec0628a7c577aebe3e0c1aa724e9c6411aa8",
+      "configs/stage3_translation_isolation.json": "1ae6c8df0a9f386f8508e15bb6ede61b4efba72fde9873271b557345199c4a07",
+      "configs/xeon6_mmu_baseline.json": "ce84b744d33004582b977a5c4e14e06b19835ba95629717449ac157d57f3fa03",
+      "configs/xeon6_trace_suite.json": "35080fcc05bf2be8ed9b687fe41062016c881e27f9afe61489bc2bf9776b55d7",
+      "scripts/collect_server_profile.sh": "2233a7b4e38f71710714340f9605b43f5984dff11777531fccefd6c3cc083691",
+      "scripts/generate_server_traces.sh": "f706b7cb2c82a6e3c10b4a9924fc6759cc380f9256d65e9ffc0b570baa08cbf1",
+      "scripts/run_stage1.sh": "09e38df0c904b81963c5634e73968b853cbc4e9a041d139c9181ec47b3ff4807",
+      "scripts/run_stage2.sh": "f079c67311a53e6a3912a725adf9bbdd795dd1e503176d1aa081f83482018845",
+      "scripts/run_stage3.sh": "f16a617546fccd0454b7f59e1537d3fe1c43078fab0a0606349a12c4237cff74",
+      "scripts/run_stage35.sh": "0afcec34aa3540adbdcf4e06fb51b95b53cef846f568df0841335d5ae597fd1b",
+      "scripts/setup_server.sh": "849fb547270c478308d2ab2fcd919eaf0720e04ebaeafe5e26e0079177bee033",
+      "native/champsim_stage3/CMakeLists.txt": "7b27504ee41e5621a2282e3d0e764e889dd644488146bc86928ea79c9e7cc110",
+      "native/champsim_stage3/README.md": "4e95ad8db66d1e605c9540c659d7a66c3bb4516885f6b2681c5f1b3432ec3af5",
+      "native/champsim_stage3/core.patch": "2dac03178d7fc824d031818924b30f845d88abdd96598d22113c39496e50d4bc",
+      "native/champsim_stage3/pim_pipeline.cc": "a57748401d3068887537f666978499462740170f5382b794420dd9a84cb7c16a",
+      "native/champsim_stage3/pim_pipeline.h": "150de54f8655f29f0fb544473d841f70dd596e1d01e3b84a59d8e708266685b3",
+      "native/champsim_stage3/runner.cc": "8c134a561b0b87b4924790fd9f444d85c238b0b665cd899856923a8b197efe14",
+      "native/champsim_stage3/runner.h": "897030d66761f17a27fb64b0b7fa8f002ace0822f0b1a85e442aa39ddbc5075e",
+      "native/champsim_stage3/shared_hierarchy.cc": "1eae57c77794b753cc36150ed055b9db0e2cd7062e2814eab1d3ea033b7dee11",
+      "native/champsim_stage3/shared_hierarchy.h": "5d79c952d17aacaf2340e9dbac160c3d66dba2e9a8efa8f89b95ec77027e9189",
+      "native/champsim_stage3/tests.cc": "bfd145dff0fa9519478178ebd91eb1c378e04feb4eccb4125aa079088dc857c3",
+      "native/mmu/CMakeLists.txt": "8e4c4b4ad37535b7735e0a31bb7aaad0ef1081155312d35e4eddaab609b4441a",
+      "native/mmu/README.md": "69bef0cde7ecd4a2876a04840464dcfd72ed2a95d7c0fbf0d62d4a3c2b62442d",
+      "native/mmu/adapter_test.cc": "46e30b5e8373a0422b225373cf83ee0f3d566909d7209ead343401280b0180c9",
+      "native/mmu/champsim_adapter.h": "789a6a10a1a68681cc9d6fc9c524dd9e21cd141eb1b70057cdd756f2eb76d2c2",
+      "native/mmu/mmu.cc": "b36a99482408b34b6caffc3ed0279332c86ec1a9c1879820194ab957b9359138",
+      "native/mmu/mmu.h": "a7b9f0e5bd5747560ec5a454bf7df4c2cd53b07bce211399001ea04eaaac6f6e",
+      "native/mmu/replay.cc": "19a40f4667fa7c5606e0f987f22a448fafd3cb63c5d0311f663eb11090020f7d",
+      "native/mmu/tests.cc": "ceb465be0b31976bd704d3cfa7ef48fcc9509499772854ef420ccd1177883eaa"
+    }
+  },
+  "environment": {
+    "host": "server-MW54-HP0-000",
+    "platform": "Linux-7.0.0-22-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+  },
+  "scope": "controlled compute slice with shared ChampSim PTE/CPU-data cache and DRAM resources",
+  "commands": [
+    {
+      "name": "champsim_head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "champsim_base",
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "c1295e2c87e58397f5ac341fe90f289b279021b0",
+        "HEAD"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "core_patch",
+      "command": [
+        "git",
+        "diff",
+        "c1295e2c87e58397f5ac341fe90f289b279021b0",
+        "--",
+        "inc",
+        "src"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "compiler",
+      "command": [
+        "c++",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cpu",
+      "command": [
+        "lscpu"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "configure_release",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/xfy/projects/pim-gemv-stack/native/champsim_stage3",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release",
+        "-DCHAMPSIM_ROOT=/home/xfy/projects/ChampSim-pim-stage3",
+        "-DCHAMPSIM_DEPS=/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DPIM_STAGE3_SANITIZE=OFF"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build_release",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "native_tests_release",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "--self-test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest_release",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "configure_sanitizers",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/xfy/projects/pim-gemv-stack/native/champsim_stage3",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-sanitizers",
+        "-DCHAMPSIM_ROOT=/home/xfy/projects/ChampSim-pim-stage3",
+        "-DCHAMPSIM_DEPS=/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DPIM_STAGE3_SANITIZE=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build_sanitizers",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-sanitizers",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "native_tests_sanitizers",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-sanitizers/pim_ooo",
+        "--self-test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "ctest_sanitizers",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-sanitizers",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_4k.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r4_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_4k.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r1_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_2m.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_2m.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r4_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_2m.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_2m.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r1_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_1g.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_1g.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r4_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_1g.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_1g.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r1_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_mixed.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r1_mixed.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m37_k65_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_mixed.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_mixed.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_4k.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r4_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_4k.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r1_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_2m.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_2m.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r4_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_2m.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_2m.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r1_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_1g.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_1g.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r4_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_1g.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_1g.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r1_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_mixed.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r1_mixed.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m4096_k64_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_mixed.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m4096_k64_r4_mixed.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r1_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_4k.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r4_4k",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_4k.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r1_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_2m.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_2m.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r4_2m",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_2m.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_2m.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r1_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_1g.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_1g.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r4_1g",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_1g.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_1g.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r1_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_mixed.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r1_mixed.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "run_m8193_k129_r4_mixed",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_mixed.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m8193_k129_r4_mixed.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "deterministic_a",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/deterministic_a.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "deterministic_b",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/deterministic_b.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "sanitizer_replay",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/build-sanitizers/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/shared_hierarchy.json",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu.config",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/m37_k65_r4_4k.jsonl",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/sanitizer.audit.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "mmu_configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/xfy/projects/pim-gemv-stack/native/mmu",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu-regression",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "mmu_build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu-regression",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "mmu_regression",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack/artifacts/stage35-server/mmu-regression",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "python_regression",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cases": [
+    {
+      "name": "m37_k65_r1_4k",
+      "m": 37,
+      "k": 65,
+      "pairs": 1,
+      "page_policy": "4k",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "3a508f0ab3158247915aa31b06f4170b3bbf186d8df5a0b60c2a7740482a2242",
+        "per_pc": {
+          "4259856": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 66,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 3,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 6,
+            "translation_requests": 136,
+            "read_bytes": 8704,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 0,
+            "write_bytes": 130
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 411,
+          "execution_or_completion": 198,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 6,
+          "rename_or_schedule": 1,
+          "retirement_progress": 18,
+          "translation": 486
+        },
+        "cycles": 1126,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.021314387211367674,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 133,
+          "data_latency_sum": 414,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 2,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 829,
+            "translation_hits": 1,
+            "translation_misses": 4
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 717,
+            "translation_hits": 0,
+            "translation_misses": 4
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 423,
+            "translation_hits": 0,
+            "translation_misses": 4
+          },
+          "pte_completed": 5,
+          "pte_issued": 5,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 477,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 112,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 477,
+          "memory_line_merges": 12,
+          "memory_port_rejections": 0,
+          "memory_transactions": 5,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 17,
+          "request_merges": 27,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r4_4k",
+      "m": 37,
+      "k": 65,
+      "pairs": 4,
+      "page_policy": "4k",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "29f429fece5a6ad8e01a5c93e92bf6b986383d93a3cdaedf9ac12f8257018a01",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 2,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 2,
+            "translation_requests": 4,
+            "read_bytes": 256,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 2
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 149,
+          "execution_or_completion": 65,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 5,
+          "rename_or_schedule": 1,
+          "retirement_progress": 15,
+          "translation": 486
+        },
+        "cycles": 727,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.033012379642365884,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 137,
+          "data_latency_sum": 418,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 10,
+            "congested_events": 4,
+            "read_row_hits": 2,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 833,
+            "translation_hits": 1,
+            "translation_misses": 4
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 721,
+            "translation_hits": 0,
+            "translation_misses": 4
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 427,
+            "translation_hits": 0,
+            "translation_misses": 4
+          },
+          "pte_completed": 5,
+          "pte_issued": 5,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 477,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 112,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 477,
+          "memory_line_merges": 12,
+          "memory_port_rejections": 0,
+          "memory_transactions": 5,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 17,
+          "request_merges": 27,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 3,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r1_2m",
+      "m": 37,
+      "k": 65,
+      "pairs": 1,
+      "page_policy": "2m",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "7ab41b019782280f12ce5f842e1e5761a3f04911fa975a5716ac07588afb1916",
+        "per_pc": {
+          "4259856": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 66,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 3,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 6,
+            "translation_requests": 136,
+            "read_bytes": 8704,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 0,
+            "write_bytes": 130
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 411,
+          "execution_or_completion": 198,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 6,
+          "rename_or_schedule": 1,
+          "retirement_progress": 18,
+          "translation": 383
+        },
+        "cycles": 1023,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.02346041055718475,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 133,
+          "data_latency_sum": 414,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 1,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 732,
+            "translation_hits": 1,
+            "translation_misses": 3
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 636,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 384,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "pte_completed": 4,
+          "pte_issued": 4,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 374,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 112,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 374,
+          "memory_line_merges": 9,
+          "memory_port_rejections": 0,
+          "memory_transactions": 4,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 13,
+          "request_merges": 27,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r4_2m",
+      "m": 37,
+      "k": 65,
+      "pairs": 4,
+      "page_policy": "2m",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "cf72fc1ad0c599ece6b0e4db94a5711e3c393ccc0098405ad562d7ae75fde9c0",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 2,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 2,
+            "translation_requests": 4,
+            "read_bytes": 256,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 2
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 149,
+          "execution_or_completion": 65,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 5,
+          "rename_or_schedule": 1,
+          "retirement_progress": 15,
+          "translation": 383
+        },
+        "cycles": 624,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.038461538461538464,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 137,
+          "data_latency_sum": 418,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 10,
+            "congested_events": 4,
+            "read_row_hits": 1,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 736,
+            "translation_hits": 1,
+            "translation_misses": 3
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 640,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 388,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "pte_completed": 4,
+          "pte_issued": 4,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 374,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 112,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 374,
+          "memory_line_merges": 9,
+          "memory_port_rejections": 0,
+          "memory_transactions": 4,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 13,
+          "request_merges": 27,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 3,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r1_1g",
+      "m": 37,
+      "k": 65,
+      "pairs": 1,
+      "page_policy": "1g",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "e6647bf20b9faff8ebe01b9a25870923ef6cbba869a9d26dd04d9c425954a02c",
+        "per_pc": {
+          "4259856": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 66,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 3,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 6,
+            "translation_requests": 136,
+            "read_bytes": 8704,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 0,
+            "write_bytes": 130
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 411,
+          "execution_or_completion": 198,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 6,
+          "rename_or_schedule": 1,
+          "retirement_progress": 18,
+          "translation": 280
+        },
+        "cycles": 920,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.02608695652173913,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 133,
+          "data_latency_sum": 414,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 0,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 635,
+            "translation_hits": 1,
+            "translation_misses": 2
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 555,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 345,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "pte_completed": 3,
+          "pte_issued": 3,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 271,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 112,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 271,
+          "memory_line_merges": 6,
+          "memory_port_rejections": 0,
+          "memory_transactions": 3,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 9,
+          "request_merges": 27,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r4_1g",
+      "m": 37,
+      "k": 65,
+      "pairs": 4,
+      "page_policy": "1g",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "acb76a1de2e23b582b8845636aa7ebb78127bbe37ef48eb35166deb0f7900dd5",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 2,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 2,
+            "translation_requests": 4,
+            "read_bytes": 256,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 2
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 149,
+          "execution_or_completion": 65,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 5,
+          "rename_or_schedule": 1,
+          "retirement_progress": 15,
+          "translation": 280
+        },
+        "cycles": 521,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.046065259117082535,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 137,
+          "data_latency_sum": 418,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 10,
+            "congested_events": 4,
+            "read_row_hits": 0,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 639,
+            "translation_hits": 1,
+            "translation_misses": 2
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 559,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 349,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "pte_completed": 3,
+          "pte_issued": 3,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 271,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 112,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 271,
+          "memory_line_merges": 6,
+          "memory_port_rejections": 0,
+          "memory_transactions": 3,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 9,
+          "request_merges": 27,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 3,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r1_mixed",
+      "m": 37,
+      "k": 65,
+      "pairs": 1,
+      "page_policy": "mixed",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "4c7fbd56e9da239dfce2059627ac3225bcd195f6806311864e0bc71a8dcfb5b2",
+        "per_pc": {
+          "4259856": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 66,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 3,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 6,
+            "translation_requests": 136,
+            "read_bytes": 8704,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 3,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 3,
+            "translation_requests": 3,
+            "read_bytes": 0,
+            "write_bytes": 130
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 411,
+          "execution_or_completion": 198,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 7,
+          "rename_or_schedule": 1,
+          "retirement_progress": 18,
+          "translation": 487
+        },
+        "cycles": 1128,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.02127659574468085,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 133,
+          "data_latency_sum": 414,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 3,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 963,
+            "translation_hits": 1,
+            "translation_misses": 5
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 835,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 499,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "pte_completed": 6,
+          "pte_issued": 6,
+          "pte_latency_max": 140,
+          "pte_latency_sum": 617,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 102,
+          "memory_latency_max": 140,
+          "memory_latency_sum": 617,
+          "memory_line_merges": 11,
+          "memory_port_rejections": 0,
+          "memory_transactions": 6,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 2,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 17,
+          "request_merges": 37,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m37_k65_r4_mixed",
+      "m": 37,
+      "k": 65,
+      "pairs": 4,
+      "page_policy": "mixed",
+      "validation": {
+        "status": "passed",
+        "instructions": 24,
+        "pim_instructions": 6,
+        "translations": 144,
+        "data_accesses": 8,
+        "semantic_signature": "34d6cd44618958764c37d2fa16d6b88ec81436a07d47d49ab8ed53d3f55c7da5",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 2,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 2,
+            "translation_requests": 66,
+            "read_bytes": 4224,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 2,
+            "translation_requests": 4,
+            "read_bytes": 256,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 2
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 149,
+          "execution_or_completion": 65,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 5,
+          "rename_or_schedule": 1,
+          "retirement_progress": 15,
+          "translation": 486
+        },
+        "cycles": 727,
+        "data_port_rejections": 0,
+        "data_requests": 8,
+        "data_responses": 8,
+        "early_translation": true,
+        "engine_blocked_cycles": 2,
+        "ideal_translation_oracle": false,
+        "instructions": 24,
+        "ipc": 0.033012379642365884,
+        "memory_hierarchy": {
+          "data_completed": 8,
+          "data_issued": 6,
+          "data_latency_max": 137,
+          "data_latency_sum": 418,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 10,
+            "congested_events": 4,
+            "read_row_hits": 3,
+            "read_row_misses": 5,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 3,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 967,
+            "translation_hits": 1,
+            "translation_misses": 5
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 839,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 3,
+            "miss_merges": 0,
+            "total_miss_latency": 503,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "pte_completed": 6,
+          "pte_issued": 6,
+          "pte_latency_max": 140,
+          "pte_latency_sum": 617,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 481,
+        "mmu": {
+          "l1_hits": 102,
+          "memory_latency_max": 140,
+          "memory_latency_sum": 617,
+          "memory_line_merges": 11,
+          "memory_port_rejections": 0,
+          "memory_transactions": 6,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 2,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 17,
+          "request_merges": 37,
+          "stlb_hits": 0,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 3,
+        "peak_ready_queue": 2,
+        "peak_rob": 24,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 14,
+        "pim_issued": 6,
+        "retired": 24,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 0,
+        "translation_requests": 144,
+        "translation_responses": 144
+      }
+    },
+    {
+      "name": "m4096_k64_r1_4k",
+      "m": 4096,
+      "k": 64,
+      "pairs": 1,
+      "page_policy": "4k",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "c629d9540b2b44ef0bbcd96e8d7f5a2b3d5974be5d6bea2fc0cfe2985f201135",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 256,
+            "translation_requests": 8448,
+            "read_bytes": 540672,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 128
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 274,
+          "execution_or_completion": 8196,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 6,
+          "rename_or_schedule": 1,
+          "retirement_progress": 264,
+          "translation": 2186
+        },
+        "cycles": 10933,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.024512942467758165,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 3,
+            "read_row_misses": 19,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2704,
+            "translation_hits": 69,
+            "translation_misses": 20
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2352,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 1428,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "pte_completed": 89,
+          "pte_issued": 89,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 2915,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 7637,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 2915,
+          "memory_line_merges": 48,
+          "memory_port_rejections": 0,
+          "memory_transactions": 89,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 2,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 137,
+          "request_merges": 650,
+          "stlb_hits": 36,
+          "walks": 131
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 37,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 9854,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r4_4k",
+      "m": 4096,
+      "k": 64,
+      "pairs": 4,
+      "page_policy": "4k",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "6726ee93f05fc7ed976a73331599cee69e33fc88bc34124dc206ae5c65e8e429",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 142,
+          "execution_or_completion": 4361,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 77,
+          "rename_or_schedule": 1,
+          "retirement_progress": 237,
+          "translation": 5023
+        },
+        "cycles": 9847,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 72,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.02721641108967198,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 189,
+            "congested_events": 48,
+            "read_row_hits": 3,
+            "read_row_misses": 19,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2752,
+            "translation_hits": 99,
+            "translation_misses": 20
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2400,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 1476,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "pte_completed": 119,
+          "pte_issued": 119,
+          "pte_latency_max": 140,
+          "pte_latency_sum": 3113,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 434,
+        "mmu": {
+          "l1_hits": 4290,
+          "memory_latency_max": 140,
+          "memory_latency_sum": 3113,
+          "memory_line_merges": 21,
+          "memory_port_rejections": 0,
+          "memory_transactions": 119,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 3,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 140,
+          "request_merges": 1333,
+          "stlb_hits": 2700,
+          "walks": 131
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 2,
+        "peak_ready_queue": 2,
+        "peak_rob": 40,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 9110,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r1_2m",
+      "m": 4096,
+      "k": 64,
+      "pairs": 1,
+      "page_policy": "2m",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "336d280910e019d29e8920e733334f3038f773b214bb1461463488126c23618f",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 256,
+            "translation_requests": 8448,
+            "read_bytes": 540672,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 128
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 274,
+          "execution_or_completion": 8196,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 5,
+          "rename_or_schedule": 1,
+          "retirement_progress": 264,
+          "translation": 1249
+        },
+        "cycles": 9995,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.026813406703351677,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 1,
+            "read_row_misses": 4,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 605,
+            "translation_hits": 1,
+            "translation_misses": 3
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 525,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 315,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "pte_completed": 4,
+          "pte_issued": 4,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 374,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 8404,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 374,
+          "memory_line_merges": 3,
+          "memory_port_rejections": 0,
+          "memory_transactions": 4,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 2,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 2,
+          "peak_walkers": 2,
+          "pte_references": 7,
+          "request_merges": 46,
+          "stlb_hits": 1,
+          "walks": 3
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 37,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 8916,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r4_2m",
+      "m": 4096,
+      "k": 64,
+      "pairs": 4,
+      "page_policy": "2m",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "d6dc2d67c09184746965926daedbb26c2c3fdd1d5cc4ef8150a070c976419686",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 142,
+          "execution_or_completion": 4073,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 69,
+          "rename_or_schedule": 1,
+          "retirement_progress": 262,
+          "translation": 4434
+        },
+        "cycles": 8987,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 128,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.02982085234227217,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 1,
+            "read_row_misses": 4,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 605,
+            "translation_hits": 1,
+            "translation_misses": 3
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 525,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 315,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "pte_completed": 4,
+          "pte_issued": 4,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 374,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 435,
+        "mmu": {
+          "l1_hits": 8404,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 374,
+          "memory_line_merges": 6,
+          "memory_port_rejections": 0,
+          "memory_transactions": 4,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 3,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 3,
+          "peak_walkers": 3,
+          "pte_references": 10,
+          "request_merges": 45,
+          "stlb_hits": 1,
+          "walks": 4
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 2,
+        "peak_ready_queue": 2,
+        "peak_rob": 40,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 8222,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r1_1g",
+      "m": 4096,
+      "k": 64,
+      "pairs": 1,
+      "page_policy": "1g",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "7c2d32359bd83b899d6fe3a15f206348c70aa61da49cce6d39c58a1f37fbf930",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 256,
+            "translation_requests": 8448,
+            "read_bytes": 540672,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 128
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 274,
+          "execution_or_completion": 8196,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 5,
+          "rename_or_schedule": 1,
+          "retirement_progress": 264,
+          "translation": 1146
+        },
+        "cycles": 9892,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.027092600080873434,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 0,
+            "read_row_misses": 4,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 508,
+            "translation_hits": 1,
+            "translation_misses": 2
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 444,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 276,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "pte_completed": 3,
+          "pte_issued": 3,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 271,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 8404,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 271,
+          "memory_line_merges": 2,
+          "memory_port_rejections": 0,
+          "memory_transactions": 3,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 2,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 2,
+          "peak_walkers": 2,
+          "pte_references": 5,
+          "request_merges": 46,
+          "stlb_hits": 1,
+          "walks": 3
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 37,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 8813,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r4_1g",
+      "m": 4096,
+      "k": 64,
+      "pairs": 4,
+      "page_policy": "1g",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "f2df9412a2587e2b281495467124f61d0dce6729b612a65623f416d6ca60d6ad",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 142,
+          "execution_or_completion": 4073,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 69,
+          "rename_or_schedule": 1,
+          "retirement_progress": 262,
+          "translation": 4331
+        },
+        "cycles": 8884,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 128,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.030166591625393965,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 0,
+            "read_row_misses": 4,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 508,
+            "translation_hits": 1,
+            "translation_misses": 2
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 444,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 276,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "pte_completed": 3,
+          "pte_issued": 3,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 271,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 435,
+        "mmu": {
+          "l1_hits": 8404,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 271,
+          "memory_line_merges": 4,
+          "memory_port_rejections": 0,
+          "memory_transactions": 3,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 3,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 3,
+          "peak_walkers": 3,
+          "pte_references": 7,
+          "request_merges": 45,
+          "stlb_hits": 1,
+          "walks": 4
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 2,
+        "peak_ready_queue": 2,
+        "peak_rob": 40,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 8119,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r1_mixed",
+      "m": 4096,
+      "k": 64,
+      "pairs": 1,
+      "page_policy": "mixed",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "dc70c6e081c19d5ecf7a1c17a03bdd6f528c7a5b091787246c43f5f21b0e1152",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 64,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 256,
+            "translation_requests": 8448,
+            "read_bytes": 540672,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 128
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 274,
+          "execution_or_completion": 8196,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 6,
+          "rename_or_schedule": 1,
+          "retirement_progress": 264,
+          "translation": 2214
+        },
+        "cycles": 10961,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.0244503238755588,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 4,
+            "read_row_misses": 18,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2711,
+            "translation_hits": 66,
+            "translation_misses": 20
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2359,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 1435,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "pte_completed": 86,
+          "pte_issued": 86,
+          "pte_latency_max": 140,
+          "pte_latency_sum": 2907,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 7363,
+          "memory_latency_max": 140,
+          "memory_latency_sum": 2907,
+          "memory_line_merges": 51,
+          "memory_port_rejections": 0,
+          "memory_transactions": 86,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 2,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 137,
+          "request_merges": 654,
+          "stlb_hits": 306,
+          "walks": 131
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 37,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 9882,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m4096_k64_r4_mixed",
+      "m": 4096,
+      "k": 64,
+      "pairs": 4,
+      "page_policy": "mixed",
+      "validation": {
+        "status": "passed",
+        "instructions": 268,
+        "pim_instructions": 256,
+        "translations": 8454,
+        "data_accesses": 6,
+        "semantic_signature": "51bfbc7388b9c3e24d37380baa4c02e3016eeb23a2c7b7cabbd395ff629bf75a",
+        "per_pc": {
+          "4259856": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 128,
+            "translation_requests": 4224,
+            "read_bytes": 270336,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 142,
+          "execution_or_completion": 4022,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 46,
+          "rename_or_schedule": 1,
+          "retirement_progress": 262,
+          "translation": 5417
+        },
+        "cycles": 9896,
+        "data_port_rejections": 0,
+        "data_requests": 6,
+        "data_responses": 6,
+        "early_translation": true,
+        "engine_blocked_cycles": 122,
+        "ideal_translation_oracle": false,
+        "instructions": 268,
+        "ipc": 0.027081649151172192,
+        "memory_hierarchy": {
+          "data_completed": 6,
+          "data_issued": 4,
+          "data_latency_max": 133,
+          "data_latency_sum": 276,
+          "data_merges": 2,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 171,
+            "congested_events": 44,
+            "read_row_hits": 4,
+            "read_row_misses": 18,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 2,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2755,
+            "translation_hits": 98,
+            "translation_misses": 20
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 2403,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 2,
+            "miss_merges": 0,
+            "total_miss_latency": 1479,
+            "translation_hits": 0,
+            "translation_misses": 20
+          },
+          "pte_completed": 118,
+          "pte_issued": 118,
+          "pte_latency_max": 142,
+          "pte_latency_sum": 3111,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 435,
+        "mmu": {
+          "l1_hits": 4190,
+          "memory_latency_max": 142,
+          "memory_latency_sum": 3111,
+          "memory_line_merges": 22,
+          "memory_port_rejections": 0,
+          "memory_transactions": 118,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 3,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 140,
+          "request_merges": 1489,
+          "stlb_hits": 2644,
+          "walks": 131
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 2,
+        "peak_ready_queue": 2,
+        "peak_rob": 40,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 256,
+        "retired": 268,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 9093,
+        "translation_requests": 8454,
+        "translation_responses": 8454
+      }
+    },
+    {
+      "name": "m8193_k129_r1_4k",
+      "m": 8193,
+      "k": 129,
+      "pairs": 1,
+      "page_policy": "4k",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "56785d896430f47a355fd2b1afa9b888098472c147e8a22245ec87d63a311d3e",
+        "per_pc": {
+          "4259856": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 130,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 5,
+            "translation_requests": 4,
+            "read_bytes": 128,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 1285,
+            "translation_requests": 34438,
+            "read_bytes": 2204032,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 0,
+            "write_bytes": 258
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 692,
+          "execution_or_completion": 41130,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 35,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1305,
+          "translation": 4035
+        },
+        "cycles": 47204,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.027857808660283027,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 140,
+          "data_latency_sum": 697,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 28,
+            "congested_events": 7,
+            "read_row_hits": 5,
+            "read_row_misses": 70,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 9382,
+            "translation_hits": 325,
+            "translation_misses": 70
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 8182,
+            "translation_hits": 0,
+            "translation_misses": 70
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 5032,
+            "translation_hits": 0,
+            "translation_misses": 70
+          },
+          "pte_completed": 395,
+          "pte_issued": 395,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 10785,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 15987,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 10785,
+          "memory_line_merges": 136,
+          "memory_port_rejections": 0,
+          "memory_transactions": 395,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 3,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 531,
+          "request_merges": 6378,
+          "stlb_hits": 11562,
+          "walks": 525
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 38,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 46124,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r4_4k",
+      "m": 8193,
+      "k": 129,
+      "pairs": 4,
+      "page_policy": "4k",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "07b0154e2f0953315a295b710e50e39a4cf4c4e998ca0860b1b5a73ba3416741",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 34,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260240": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260248": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260256": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260264": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 514,
+            "translation_requests": 8995,
+            "read_bytes": 575680,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198424": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 66
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260288": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260296": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 291,
+          "execution_or_completion": 16840,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 106,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1268,
+          "translation": 26774
+        },
+        "cycles": 45286,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 681,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.029037671686613965,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 137,
+          "data_latency_sum": 698,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 1458,
+            "congested_events": 340,
+            "read_row_hits": 5,
+            "read_row_misses": 70,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 10020,
+            "translation_hits": 447,
+            "translation_misses": 70
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 8820,
+            "translation_hits": 0,
+            "translation_misses": 70
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 5670,
+            "translation_hits": 0,
+            "translation_misses": 70
+          },
+          "pte_completed": 517,
+          "pte_issued": 517,
+          "pte_latency_max": 157,
+          "pte_latency_sum": 12032,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 416,
+        "mmu": {
+          "l1_hits": 19912,
+          "memory_latency_max": 157,
+          "memory_latency_sum": 12032,
+          "memory_line_merges": 20,
+          "memory_port_rejections": 0,
+          "memory_transactions": 517,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 4,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 537,
+          "request_merges": 2115,
+          "stlb_hits": 11900,
+          "walks": 525
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 4,
+        "peak_ready_queue": 4,
+        "peak_rob": 44,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 44151,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r1_2m",
+      "m": 8193,
+      "k": 129,
+      "pairs": 1,
+      "page_policy": "2m",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "c4efce1f66fc9b8d9c50038fb9ca6c8773b70e93aac2f6ddad65c1601442c195",
+        "per_pc": {
+          "4259856": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 130,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 5,
+            "translation_requests": 4,
+            "read_bytes": 128,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 1285,
+            "translation_requests": 34438,
+            "read_bytes": 2204032,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 0,
+            "write_bytes": 258
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 685,
+          "execution_or_completion": 41130,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 11,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1305,
+          "translation": 1249
+        },
+        "cycles": 44387,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.029625791335300876,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 133,
+          "data_latency_sum": 690,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 1,
+            "read_row_misses": 7,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 986,
+            "translation_hits": 2,
+            "translation_misses": 3
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 858,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 522,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "pte_completed": 5,
+          "pte_issued": 5,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 379,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 34401,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 379,
+          "memory_line_merges": 3,
+          "memory_port_rejections": 0,
+          "memory_transactions": 5,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 2,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 2,
+          "peak_walkers": 2,
+          "pte_references": 8,
+          "request_merges": 46,
+          "stlb_hits": 1,
+          "walks": 4
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 38,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 43307,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r4_2m",
+      "m": 8193,
+      "k": 129,
+      "pairs": 4,
+      "page_policy": "2m",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "f196693da8dcaa985c50a405f04e771700bf43593e9193e48925f7056a102f1d",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 34,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260240": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260248": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260256": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260264": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 514,
+            "translation_requests": 8995,
+            "read_bytes": 575680,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198424": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 66
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260288": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260296": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 291,
+          "execution_or_completion": 16423,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 164,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1301,
+          "translation": 24847
+        },
+        "cycles": 43033,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 771,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.030557943903515905,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 137,
+          "data_latency_sum": 698,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 20,
+            "congested_events": 8,
+            "read_row_hits": 1,
+            "read_row_misses": 7,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 994,
+            "translation_hits": 2,
+            "translation_misses": 3
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 866,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 530,
+            "translation_hits": 0,
+            "translation_misses": 3
+          },
+          "pte_completed": 5,
+          "pte_issued": 5,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 379,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 427,
+        "mmu": {
+          "l1_hits": 34401,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 379,
+          "memory_line_merges": 9,
+          "memory_port_rejections": 0,
+          "memory_transactions": 5,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 14,
+          "request_merges": 43,
+          "stlb_hits": 2,
+          "walks": 6
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 4,
+        "peak_ready_queue": 4,
+        "peak_rob": 44,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 41950,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r1_1g",
+      "m": 8193,
+      "k": 129,
+      "pairs": 1,
+      "page_policy": "1g",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "abb595394ab9f5ef019191b403dcbfb5a120161dfa9df152b0321265c26c2c3c",
+        "per_pc": {
+          "4259856": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 130,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 5,
+            "translation_requests": 4,
+            "read_bytes": 128,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 1285,
+            "translation_requests": 34438,
+            "read_bytes": 2204032,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 0,
+            "write_bytes": 258
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 685,
+          "execution_or_completion": 41130,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 11,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1305,
+          "translation": 1146
+        },
+        "cycles": 44284,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.029694697859271972,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 133,
+          "data_latency_sum": 690,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 0,
+            "read_row_misses": 7,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 889,
+            "translation_hits": 1,
+            "translation_misses": 2
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 777,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 483,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "pte_completed": 3,
+          "pte_issued": 3,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 271,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 34402,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 271,
+          "memory_line_merges": 2,
+          "memory_port_rejections": 0,
+          "memory_transactions": 3,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 2,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 2,
+          "peak_walkers": 2,
+          "pte_references": 5,
+          "request_merges": 46,
+          "stlb_hits": 1,
+          "walks": 3
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 38,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 43204,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r4_1g",
+      "m": 8193,
+      "k": 129,
+      "pairs": 4,
+      "page_policy": "1g",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "d223397243f11c625a306d3a952df21011d5d06bcb7a8267f7ae8a36a5df95f2",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 34,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260240": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260248": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260256": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260264": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 514,
+            "translation_requests": 8995,
+            "read_bytes": 575680,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198424": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 66
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260288": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260296": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 291,
+          "execution_or_completion": 16423,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 164,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1301,
+          "translation": 24744
+        },
+        "cycles": 42930,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 771,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.03063126019100862,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 137,
+          "data_latency_sum": 698,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 20,
+            "congested_events": 8,
+            "read_row_hits": 0,
+            "read_row_misses": 7,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 897,
+            "translation_hits": 1,
+            "translation_misses": 2
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 785,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 491,
+            "translation_hits": 0,
+            "translation_misses": 2
+          },
+          "pte_completed": 3,
+          "pte_issued": 3,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 271,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 427,
+        "mmu": {
+          "l1_hits": 34402,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 271,
+          "memory_line_merges": 6,
+          "memory_port_rejections": 0,
+          "memory_transactions": 3,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 9,
+          "request_merges": 43,
+          "stlb_hits": 2,
+          "walks": 5
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 4,
+        "peak_ready_queue": 4,
+        "peak_rob": 44,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 41847,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r1_mixed",
+      "m": 8193,
+      "k": 129,
+      "pairs": 1,
+      "page_policy": "mixed",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "8b727ada335f06f373ab9e82851d7c6e6978e06dc501570365ba92051e299a20",
+        "per_pc": {
+          "4259856": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 130,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 5,
+            "translation_requests": 4,
+            "read_bytes": 128,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 1285,
+            "translation_requests": 34438,
+            "read_bytes": 2204032,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 5,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 5,
+            "translation_requests": 5,
+            "read_bytes": 0,
+            "write_bytes": 258
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 685,
+          "execution_or_completion": 41130,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 11,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1305,
+          "translation": 1243
+        },
+        "cycles": 44381,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 0,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.029629796534553075,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 133,
+          "data_latency_sum": 690,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 0,
+            "congested_events": 0,
+            "read_row_hits": 2,
+            "read_row_misses": 8,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 1210,
+            "translation_hits": 12,
+            "translation_misses": 5
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 1050,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 630,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "pte_completed": 17,
+          "pte_issued": 17,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 665,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 437,
+        "mmu": {
+          "l1_hits": 34387,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 665,
+          "memory_line_merges": 3,
+          "memory_port_rejections": 0,
+          "memory_transactions": 17,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 2,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 2,
+          "peak_walkers": 2,
+          "pte_references": 20,
+          "request_merges": 50,
+          "stlb_hits": 1,
+          "walks": 14
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 1,
+        "peak_ready_queue": 2,
+        "peak_rob": 38,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 43301,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    },
+    {
+      "name": "m8193_k129_r4_mixed",
+      "m": 8193,
+      "k": 129,
+      "pairs": 4,
+      "page_policy": "mixed",
+      "validation": {
+        "status": "passed",
+        "instructions": 1315,
+        "pim_instructions": 1285,
+        "translations": 34452,
+        "data_accesses": 14,
+        "semantic_signature": "41213af9c74d3c6cee44dd29db1fb2c1e4d094e36f26efaf37331a20fe4521ab",
+        "per_pc": {
+          "4259856": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 34,
+            "write_bytes": 0
+          },
+          "4259864": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259872": {
+            "instructions": 2,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259880": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259984": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4259992": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260000": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260008": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260112": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260120": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260128": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260136": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260240": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260248": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260256": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 32,
+            "write_bytes": 0
+          },
+          "4260264": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4198400": {
+            "instructions": 514,
+            "translation_requests": 8995,
+            "read_bytes": 575680,
+            "write_bytes": 0
+          },
+          "4198408": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198416": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4198424": {
+            "instructions": 257,
+            "translation_requests": 8481,
+            "read_bytes": 542784,
+            "write_bytes": 0
+          },
+          "4259904": {
+            "instructions": 2,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4259912": {
+            "instructions": 2,
+            "translation_requests": 2,
+            "read_bytes": 0,
+            "write_bytes": 66
+          },
+          "4260032": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260040": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260160": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260168": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          },
+          "4260288": {
+            "instructions": 1,
+            "translation_requests": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          "4260296": {
+            "instructions": 1,
+            "translation_requests": 1,
+            "read_bytes": 0,
+            "write_bytes": 64
+          }
+        }
+      },
+      "summary": {
+        "cycle_partition": {
+          "data_memory": 291,
+          "execution_or_completion": 17401,
+          "front_end_or_empty": 6,
+          "queue_or_issue": 134,
+          "rename_or_schedule": 1,
+          "retirement_progress": 1289,
+          "translation": 23928
+        },
+        "cycles": 43050,
+        "data_port_rejections": 0,
+        "data_requests": 14,
+        "data_responses": 14,
+        "early_translation": true,
+        "engine_blocked_cycles": 728,
+        "ideal_translation_oracle": false,
+        "instructions": 1315,
+        "ipc": 0.0305458768873403,
+        "memory_hierarchy": {
+          "data_completed": 14,
+          "data_issued": 10,
+          "data_latency_max": 137,
+          "data_latency_sum": 698,
+          "data_merges": 4,
+          "data_rejected": 0,
+          "dram": {
+            "congested_cycles": 20,
+            "congested_events": 8,
+            "read_row_hits": 2,
+            "read_row_misses": 8,
+            "write_queue_full": 0,
+            "write_row_hits": 0,
+            "write_row_misses": 0
+          },
+          "l1d": {
+            "data_hits": 5,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 1218,
+            "translation_hits": 12,
+            "translation_misses": 5
+          },
+          "l2": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 1058,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "llc": {
+            "data_hits": 0,
+            "data_misses": 5,
+            "miss_merges": 0,
+            "total_miss_latency": 638,
+            "translation_hits": 0,
+            "translation_misses": 5
+          },
+          "pte_completed": 17,
+          "pte_issued": 17,
+          "pte_latency_max": 133,
+          "pte_latency_sum": 665,
+          "pte_rejected": 0
+        },
+        "minimum_free_physical_registers": 422,
+        "mmu": {
+          "l1_hits": 34377,
+          "memory_latency_max": 133,
+          "memory_latency_sum": 665,
+          "memory_line_merges": 9,
+          "memory_port_rejections": 0,
+          "memory_transactions": 17,
+          "pb_hits": 0,
+          "peak_l1_mshrs": 4,
+          "peak_memory": 1,
+          "peak_stlb_mshrs": 4,
+          "peak_walkers": 4,
+          "pte_references": 26,
+          "request_merges": 57,
+          "stlb_hits": 2,
+          "walks": 16
+        },
+        "model": "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy",
+        "peak_pim_inflight": 4,
+        "peak_ready_queue": 4,
+        "peak_rob": 44,
+        "peak_stock_lq": 0,
+        "peak_translation_queue": 32,
+        "pim_issued": 1285,
+        "retired": 1315,
+        "rq_full_cycles": 0,
+        "status": "passed",
+        "tq_full_cycles": 41963,
+        "translation_requests": 34452,
+        "translation_responses": 34452
+      }
+    }
+  ],
+  "not_validated": [
+    "complete CPU/LLM workload trace",
+    "PIM matrix/vector data service time",
+    "OS page-fault recovery",
+    "wrong-path PIM execution",
+    "translation-prefetch benefit"
+  ],
+  "profile": {
+    "schema": "pim-ooo-shared-memory-v1",
+    "scope": "controlled compute-slice model with explicit shared PTE and CPU-data cache/DRAM resources",
+    "core": {
+      "rob": 192,
+      "registers": 512,
+      "width": 4,
+      "scheduler": 64,
+      "buffer": 64
+    },
+    "pim": {
+      "translation_queue": 32,
+      "ready_queue": 32,
+      "translation_ports": 1,
+      "data_ports": 1,
+      "latency": 32,
+      "initiation_interval": 1,
+      "engines": 1,
+      "inflight": 64,
+      "cpu_memory_latency": 1,
+      "early_translation": true,
+      "ideal_translation": false
+    },
+    "memory_hierarchy": {
+      "enabled": true,
+      "clock_ps": 500,
+      "l1d": {
+        "sets": 64,
+        "ways": 12,
+        "mshrs": 16,
+        "hit_latency": 4,
+        "fill_latency": 1,
+        "tag_ports": 2,
+        "fill_ports": 2
+      },
+      "l2": {
+        "sets": 2048,
+        "ways": 16,
+        "mshrs": 32,
+        "hit_latency": 14,
+        "fill_latency": 1,
+        "tag_ports": 2,
+        "fill_ports": 2
+      },
+      "llc": {
+        "sets": 16384,
+        "ways": 16,
+        "mshrs": 64,
+        "hit_latency": 40,
+        "fill_latency": 1,
+        "tag_ports": 2,
+        "fill_ports": 2
+      },
+      "upper_rq": 64,
+      "upper_wq": 64,
+      "interconnect_rq": 64,
+      "interconnect_wq": 64,
+      "dram_rq": 64,
+      "dram_wq": 64,
+      "channels": 2,
+      "channel_width": 8,
+      "rows": 32768,
+      "columns": 1024,
+      "ranks": 2,
+      "bankgroups": 8,
+      "banks": 4,
+      "trp": 30,
+      "trcd": 30,
+      "tcas": 30,
+      "tras": 64,
+      "data_bus_ps": 500,
+      "refresh_us": 64000,
+      "refreshes": 8192
+    },
+    "assumptions": {
+      "pte_path": "each PTW memory reference issues its 64B physical PTE line through the shared L1D, L2, LLC and DRAM hierarchy",
+      "pte_fill": "a returned 64B line remains cache-resident, while only the demanded descriptor may produce a TLB entry",
+      "ordinary_data": "CPU result loads and stores share cache ports, MSHRs, queues and DRAM with PTE traffic",
+      "pim_data": "matrix/vector data service remains outside the CPU cache path; this stage isolates address-translation interference",
+      "prefetch": "disabled; no translation-prefetch policy is evaluated in this stage",
+      "parameters": "explicit research-model parameters; all latency, capacity and bandwidth fields are sensitivity inputs"
+    }
+  },
+  "champsim": {
+    "base_commit": "c1295e2c87e58397f5ac341fe90f289b279021b0",
+    "path": "/home/xfy/projects/ChampSim-pim-stage3",
+    "head": "08a829b81f60bcdcb8f8464f1d85c39fc66de6b4",
+    "module_hashes": {
+      "pim_mmu/tests.cc": "ceb465be0b31976bd704d3cfa7ef48fcc9509499772854ef420ccd1177883eaa",
+      "pim_mmu/champsim_adapter.h": "789a6a10a1a68681cc9d6fc9c524dd9e21cd141eb1b70057cdd756f2eb76d2c2",
+      "pim_mmu/replay.cc": "19a40f4667fa7c5606e0f987f22a448fafd3cb63c5d0311f663eb11090020f7d",
+      "pim_mmu/CMakeLists.txt": "8e4c4b4ad37535b7735e0a31bb7aaad0ef1081155312d35e4eddaab609b4441a",
+      "pim_mmu/mmu.h": "a7b9f0e5bd5747560ec5a454bf7df4c2cd53b07bce211399001ea04eaaac6f6e",
+      "pim_mmu/README.md": "69bef0cde7ecd4a2876a04840464dcfd72ed2a95d7c0fbf0d62d4a3c2b62442d",
+      "pim_mmu/adapter_test.cc": "46e30b5e8373a0422b225373cf83ee0f3d566909d7209ead343401280b0180c9",
+      "pim_mmu/mmu.cc": "b36a99482408b34b6caffc3ed0279332c86ec1a9c1879820194ab957b9359138",
+      "pim_stage3/tests.cc": "bfd145dff0fa9519478178ebd91eb1c378e04feb4eccb4125aa079088dc857c3",
+      "pim_stage3/shared_hierarchy.cc": "1eae57c77794b753cc36150ed055b9db0e2cd7062e2814eab1d3ea033b7dee11",
+      "pim_stage3/pim_pipeline.cc": "a57748401d3068887537f666978499462740170f5382b794420dd9a84cb7c16a",
+      "pim_stage3/runner.h": "897030d66761f17a27fb64b0b7fa8f002ace0822f0b1a85e442aa39ddbc5075e",
+      "pim_stage3/CMakeLists.txt": "7b27504ee41e5621a2282e3d0e764e889dd644488146bc86928ea79c9e7cc110",
+      "pim_stage3/shared_hierarchy.h": "5d79c952d17aacaf2340e9dbac160c3d66dba2e9a8efa8f89b95ec77027e9189",
+      "pim_stage3/README.md": "4e95ad8db66d1e605c9540c659d7a66c3bb4516885f6b2681c5f1b3432ec3af5",
+      "pim_stage3/core.patch": "2dac03178d7fc824d031818924b30f845d88abdd96598d22113c39496e50d4bc",
+      "pim_stage3/runner.cc": "8c134a561b0b87b4924790fd9f444d85c238b0b665cd899856923a8b197efe14",
+      "pim_stage3/pim_pipeline.h": "150de54f8655f29f0fb544473d841f70dd596e1d01e3b84a59d8e708266685b3"
+    }
+  },
+  "native_tests_release": [
+    "one_macro_33_translations_two_atomic_zmm",
+    "same_pair_true_RAW_both_halves",
+    "independent_pairs_overlap",
+    "address_GPR_dependency_not_ignored",
+    "two_zmm_source_versions_may_have_different_producers",
+    "WAW_WAR_rename_and_in_order_retirement",
+    "II_and_execution_capacity_are_separate",
+    "multiple_engines_independent_II",
+    "finite_translation_ready_queues_no_dependency_deadlock",
+    "PAs_survive_TLB_eviction_before_issue",
+    "faulting_PIM_never_issues_or_commits",
+    "tail_and_cross_page_expansion",
+    "store_order_and_shared_CPU_PIM_MMU",
+    "long_trace_physical_ID_above_255_and_recycling",
+    "bounded_ROB_and_register_backpressure",
+    "counterfactuals_and_mutually_exclusive_cycle_partition",
+    "stage35_PTE_line_resident_but_adjacent_translation_not_filled",
+    "stage35_external_hierarchy_ignores_fixed_PTE_latency_knob",
+    "stage35_CPU_data_and_PTE_share_L1D_to_DRAM_path"
+  ],
+  "native_tests_sanitizers": [
+    "one_macro_33_translations_two_atomic_zmm",
+    "same_pair_true_RAW_both_halves",
+    "independent_pairs_overlap",
+    "address_GPR_dependency_not_ignored",
+    "two_zmm_source_versions_may_have_different_producers",
+    "WAW_WAR_rename_and_in_order_retirement",
+    "II_and_execution_capacity_are_separate",
+    "multiple_engines_independent_II",
+    "finite_translation_ready_queues_no_dependency_deadlock",
+    "PAs_survive_TLB_eviction_before_issue",
+    "faulting_PIM_never_issues_or_commits",
+    "tail_and_cross_page_expansion",
+    "store_order_and_shared_CPU_PIM_MMU",
+    "long_trace_physical_ID_above_255_and_recycling",
+    "bounded_ROB_and_register_backpressure",
+    "counterfactuals_and_mutually_exclusive_cycle_partition",
+    "stage35_PTE_line_resident_but_adjacent_translation_not_filled",
+    "stage35_external_hierarchy_ignores_fixed_PTE_latency_knob",
+    "stage35_CPU_data_and_PTE_share_L1D_to_DRAM_path"
+  ],
+  "summary": {
+    "native_tests_per_build": 19,
+    "build_modes": 2,
+    "traces": 24,
+    "deterministic_replay": true,
+    "release_sanitizer_match": true,
+    "instructions": 12856,
+    "translations": 344400,
+    "data_accesses": 224,
+    "pte_lines": 1424,
+    "l1d_pte_hits": 1146,
+    "l1d_pte_misses": 278,
+    "llc_pte_misses": 278,
+    "dram_reads": 358
+  }
+}
