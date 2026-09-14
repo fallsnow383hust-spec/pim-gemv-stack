@@ -107,11 +107,13 @@ def main() -> None:
     validate.set_defaults(func=run_validate)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
-    experiment.add_argument("--stage", type=int, choices=[1, 2], required=True)
+    experiment.add_argument("--stage", type=int, choices=[1, 2, 3], required=True)
     experiment.add_argument("--output")
     experiment.add_argument("--artifacts")
     experiment.add_argument("--champsim-root", help="stage 2: pinned isolated ChampSim worktree")
     experiment.add_argument("--mmu-profile", help="stage 2: explicit v2 MMU profile")
+    experiment.add_argument("--champsim-deps", help="stage 3: vcpkg_installed/x64-linux prefix")
+    experiment.add_argument("--pipeline-profile", help="stage 3: core/PIM isolation JSON")
     def run_experiment(args):
         output = args.output or f"reports/stage{args.stage}"
         artifacts = args.artifacts or f"artifacts/stage{args.stage}"
@@ -120,9 +122,15 @@ def main() -> None:
             result = stage1(output, artifacts)
         else:
             if not args.champsim_root:
-                parser.error("stage 2 requires --champsim-root")
-            from .mmu_stage2 import stage2
-            result = stage2(output, artifacts, args.champsim_root, args.mmu_profile)
+                parser.error("stages 2/3 require --champsim-root")
+            if args.stage == 2:
+                from .mmu_stage2 import stage2
+                result = stage2(output, artifacts, args.champsim_root, args.mmu_profile)
+            else:
+                if not args.champsim_deps:
+                    parser.error("stage 3 requires --champsim-deps")
+                from .ooo_stage3 import stage3
+                result = stage3(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
         print(json.dumps(result, indent=2))
     experiment.set_defaults(func=run_experiment)
 

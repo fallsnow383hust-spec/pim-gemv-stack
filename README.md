@@ -1,12 +1,33 @@
 # PIM VMM experiments: staged validation
 
-Implemented: **Stage 1 — ZMM-pair ISA/address traces (v8)** and **Stage 2 — independent finite-resource MMU**.
-Stage 2 is not yet connected to the ChampSim OoO pipeline; that is Stage 3.
+Implemented: **Stage 1 — ZMM-pair ISA/address traces (v8)**, **Stage 2 — finite-resource MMU**,
+and **Stage 3 — actual ChampSim O3_CPU compute-slice integration**.
+Actual stage-gate outcomes are recorded in the corresponding server reports.
 
 The operator is `x[1,M] @ A[M,K] = y[1,K]`. A is ordinary padded column-major;
 no tile packing. Inputs are BF16, partial sums FP32, final stored outputs BF16.
 This models a proposed AiM-style PIM extension, not an instruction executable
 on an unmodified Xeon. Running these Python tools does not require AVX-512.
+
+## Run and reproduce Stage 3
+
+```bash
+cd /home/xfy/projects/pim-gemv-stack
+source .venv/bin/activate
+bash scripts/run_stage3.sh /home/xfy/projects/ChampSim-pim-stage3 \
+  /home/xfy/projects/ChampSim/vcpkg_installed/x64-linux
+```
+
+This uses a separate patched worktree and the actual O3_CPU/rename/ROB path.
+One PIM stays one architectural instruction with two ZMM destinations; all
+internal translations must finish before execution. L, II, engine count,
+translation/ready queues and in-flight capacity are modeled separately.
+See [the Stage 3 contract](native/champsim_stage3/README.md) and
+`reports/stage3-server/REPORT.md` for assumptions, verification and results.
+The 24 traces each run with baseline, late-address, serial-capacity and
+ideal-translation controls. **These are compute-slice model cycles/IPC, not
+full GEMV/LLM timings or prefetch speedups.** Realistic CPU caches/DRAM, full
+address/branch tracing, and translation prefetch algorithms remain later work.
 
 ## Run and reproduce Stage 2
 

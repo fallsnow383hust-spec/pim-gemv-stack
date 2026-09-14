@@ -1,0 +1,187 @@
+#include "pim_pipeline.h"
+#include <algorithm>
+#include <stdexcept>
+
+namespace pim::ooo {
+namespace {
+void require(bool value, const char* message) { if (!value) throw std::invalid_argument(message); }
+}
+void Config::validate() const {
+  for (auto value : {translation_queue, ready_queue, translation_ports, latency,
+                    initiation_interval, engines, inflight, cpu_memory_latency})
+    require(value > 0, "PIM resource sizes and latencies must be positive");
+}
+void Record::expand() {
+  require(addresses.empty(), "addresses expanded twice");
+  auto append = [&](u64 va, unsigned bytes, bool write) {
+    require(bytes && va <= NEVER - bytes, "invalid byte range");
+    while (bytes) {
+      unsigned count = std::min(bytes, 4096u - static_cast<unsigned>(va % 4096));
+      addresses.push_back({va, 0, count, write, false, false, NEVER, NEVER, 0, {}});
+      va += count; bytes -= count;
+    }
+  };
+  if (kind == Kind::Pim) {
+    require(valid_m && valid_m <= 32 && valid_k && valid_k <= 32 && stride >= 64 && stride % 64 == 0, "invalid fixed PIM tile");
+    require(!(matrix & 1) && !(vector & 1), "BF16 operands must be 2B aligned");
+    require(valid_k == 1 || stride <= (NEVER - matrix - 64) / (valid_k - 1), "tile address overflow");
+    for (unsigned j = 0; j < valid_k; ++j) append(matrix + j * stride, 64, false);
+    append(vector, 64, false);
+  } else if (memory()) {
+    require(cpu_bytes && cpu_bytes <= 64, "invalid CPU memory operand length");
+    append(cpu_va, cpu_bytes, kind == Kind::Store);
+  }
+}
+Pipeline::Pipeline(Config config, mmu::Config mmu_config)
+    : config_(config), mmu_(mmu_config), next_engine_issue_(config.engines, 0) { config_.validate(); }
+void Pipeline::map(const mmu::Entry& entry) {
+  require(now_ == 0, "mapping changes/shootdowns are not supported after simulation starts");
+  mmu_.map(entry);
+  if (config_.ideal_translation) ideal_table_.map(entry);
+}
+bool Pipeline::can_admit(const Record& r) const { return !r.memory() || tq_ < config_.translation_queue; }
+void Pipeline::admit(const std::shared_ptr<Record>& r) {
+  require(can_admit(*r) && !records_.count(r->id), "invalid admission");
+  r->dispatched = now_; r->expand();
+  if (r->memory()) { r->tq = true; ++tq_; }
+  records_.emplace(r->id, r); ++stats_.admitted;
+}
+void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
+  auto& a = r.addresses.at(index);
+  require(!a.returned, "duplicate translation completion");
+  a.returned = true; a.pa = reply.pa; a.fault = reply.fault;
+  a.completed = now_; a.page_shift = reply.page_shift; a.path = reply.path;
+  ++r.returned; ++stats_.translation_responses; r.fault = r.fault || reply.fault;
+  if (r.returned == r.addresses.size()) r.translations_done = now_;
+}
+mmu::Response Pipeline::ideal_response(const Record& r, const Access& a) const {
+  mmu::Response result{0, a.va, 0, now_, now_, 0, mmu::Kind::Demand, true, "ideal-translation-oracle"};
+  if (!mmu::PageTable::canonical(a.va)) return result;
+  u64 table = ideal_table_.root(r.asid);
+  if (!table) return result;
+  for (unsigned level = 4; level; --level) {
+    auto d = ideal_table_.read(table + ((a.va >> (12 + 9 * (level - 1))) & 511) * 8);
+    if (!d.present) return result;
+    if (d.leaf) {
+      result.fault = a.write ? !d.writable : !d.readable;
+      result.pa = result.fault ? 0 : d.address + (a.va & ((u64{1} << d.shift) - 1));
+      result.page_shift = d.shift;
+      return result;
+    }
+    table = d.address;
+  }
+  return result;
+}
+void Pipeline::begin_cycle(u64 now) {
+  require(now == now_ + 1, "PIM backend must advance exactly once per O3_CPU cycle, beginning at 1");
+  now_ = now; dispatch_blocked_ = rq_blocked_ = engine_blocked_ = false;
+  // Responses arise from last cycle's issues. This is the explicit one-cycle
+  // core-to-MMU request handoff, not an implicit zero-latency cache lookup.
+  mmu_.tick();
+  for (auto& reply : mmu_.take_completed()) {
+    auto it = pending_.find(reply.tag);
+    require(it != pending_.end(), "unowned MMU response");
+    response(*records_.at(it->second.first), it->second.second, reply);
+    pending_.erase(it);
+  }
+}
+void Pipeline::observe(Record& r, bool address_ready, bool all_sources_ready) {
+  if (address_ready && r.address_ready == NEVER) r.address_ready = now_;
+  if (all_sources_ready && r.data_ready == NEVER) r.data_ready = now_;
+  if (!r.memory() || r.issued != NEVER) return;
+  const bool trans = r.translations_done == NEVER;
+  const bool raw = !all_sources_ready;
+  r.translation_only_wait += trans && !raw;
+  r.raw_only_wait += !trans && raw;
+  r.joint_wait += trans && raw;
+  // Never fill the ready queue with RAW-blocked younger operations: that can
+  // deadlock an older producer waiting for a ready slot. Keep them in TQ.
+  if (!trans && all_sources_ready && r.tq && !r.fault && store_order_ready(r)) {
+    if (rq_ < config_.ready_queue) {
+      r.rq = true; r.tq = false; --tq_; ++rq_; r.ready_queued = now_;
+    } else rq_blocked_ = true;
+  }
+  if (r.rq && !can_issue(r)) engine_blocked_ = true;
+}
+void Pipeline::finish_cycle() {
+  // Round-robin between admitted instructions, in-address order within each.
+  // Only already observed register-ready addresses may enter the MMU.
+  for (unsigned port = 0; port < config_.translation_ports; ++port) {
+    auto eligible = [&](const auto& p) {
+      const auto& r = *p.second;
+      return r.memory() && r.address_ready != NEVER &&
+        (config_.early_translation || r.data_ready != NEVER) && r.next_address < r.addresses.size();
+    };
+    auto it = records_.upper_bound(cursor_);
+    while (it != records_.end() && !eligible(*it)) ++it;
+    if (it == records_.end()) {
+      it = records_.begin();
+      while (it != records_.end() && !eligible(*it)) ++it;
+    }
+    if (it == records_.end()) break;
+    auto& r = *it->second;
+    auto& a = r.addresses.at(r.next_address);
+    if (config_.ideal_translation) {
+      a.submitted = now_;
+      response(r, r.next_address, ideal_response(r, a));
+    } else {
+      if (!mmu_.submit({next_tag_, r.asid, a.va, mmu::Kind::Demand, a.write})) break;
+      a.submitted = now_;
+      pending_.emplace(next_tag_++, std::make_pair(r.id, r.next_address));
+    }
+    cursor_ = r.id; ++r.next_address; ++stats_.translation_requests;
+  }
+  stats_.peak_tq = std::max(stats_.peak_tq, tq_); stats_.peak_rq = std::max(stats_.peak_rq, rq_);
+  stats_.peak_inflight = std::max(stats_.peak_inflight, running_);
+  stats_.tq_full_cycles += dispatch_blocked_; stats_.rq_full_cycles += rq_blocked_;
+  stats_.engine_blocked_cycles += engine_blocked_;
+  require(tq_ <= config_.translation_queue && rq_ <= config_.ready_queue && running_ <= config_.inflight, "PIM resource overflow");
+}
+bool Pipeline::store_order_ready(const Record& r) const {
+  for (auto& [id, earlier] : records_) {
+    if (id >= r.id) break;
+    // Conservative memory ordering, not a speculative store disambiguator.
+    if (earlier->kind == Kind::Store && earlier->retired == NEVER) return false;
+    if (r.kind == Kind::Store && earlier->memory() && earlier->completed == NEVER) return false;
+  }
+  return true;
+}
+bool Pipeline::can_issue(const Record& r) const {
+  if (!r.memory()) return true;
+  if (!r.rq || r.fault || !store_order_ready(r)) return false;
+  if (r.kind != Kind::Pim) return true;
+  return running_ < config_.inflight && std::any_of(next_engine_issue_.begin(), next_engine_issue_.end(), [&](u64 next) { return next <= now_; });
+}
+unsigned Pipeline::issue(Record& r) {
+  require(r.issued == NEVER && can_issue(r), "premature or duplicate execution");
+  r.issued = now_;
+  if (r.memory()) { r.rq = false; --rq_; }
+  if (r.kind == Kind::Pim) {
+    auto it = std::find_if(next_engine_issue_.begin(), next_engine_issue_.end(), [&](u64 next) { return next <= now_; });
+    r.engine = static_cast<unsigned>(std::distance(next_engine_issue_.begin(), it));
+    *it = now_ + config_.initiation_interval; r.running = true; ++running_; ++stats_.issued_pim;
+    return config_.latency;
+  }
+  return r.memory() ? config_.cpu_memory_latency : r.alu_latency;
+}
+void Pipeline::complete(Record& r) {
+  require(r.issued != NEVER && !r.fault, "completion without legal issue");
+  r.completed = now_;
+  if (r.running) { r.running = false; --running_; }
+}
+void Pipeline::retire(Record& r) {
+  require(r.completed != NEVER && !r.fault, "retiring fault/incomplete instruction");
+  r.retired = now_; records_.erase(r.id);
+}
+bool Pipeline::drained() const { return records_.empty() && pending_.empty() && mmu_.idle() && !tq_ && !rq_ && !running_; }
+std::string Pipeline::head_reason(const Record& r) const {
+  if (r.fault) return "fault";
+  if (r.renamed == NEVER) return "rename_or_schedule";
+  if (r.memory() && r.address_ready == NEVER) return "address_RAW";
+  if (r.memory() && r.translations_done == NEVER) return "translation";
+  if (r.data_ready == NEVER) return "data_RAW";
+  if (r.issued == NEVER) return "queue_or_issue";
+  if (r.completed == NEVER) return "execution_or_completion";
+  return "retire_ready";
+}
+} // namespace pim::ooo

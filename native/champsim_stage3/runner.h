@@ -1,0 +1,24 @@
+#pragma once
+#include "ooo_cpu.h"
+#include "pim_pipeline.h"
+#include <nlohmann/json.hpp>
+
+namespace pim::ooo {
+using json = nlohmann::json;
+struct CoreConfig {
+  unsigned rob = 192, registers = 512, width = 4, scheduler = 64, buffer = 64;
+};
+struct Workload {
+  std::vector<mmu::Entry> mappings;
+  std::vector<ooo_model_instr> instructions;
+};
+struct Run {
+  json summary;
+  std::vector<std::shared_ptr<Record>> records;
+};
+ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src = {}, std::vector<int> dst = {});
+Run simulate(Workload workload, Config config = {}, mmu::Config mmu_config = {}, CoreConfig core_config = {});
+Workload load_trace(const std::string& path);
+json serialize(const Run& run);
+int self_test();
+} // namespace pim::ooo

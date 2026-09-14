@@ -1,0 +1,81 @@
+#pragma once
+#include "mmu.h"
+#include <memory>
+#include <string>
+#include <unordered_map>
+
+namespace pim::ooo {
+using mmu::u64;
+constexpr u64 NEVER = ~u64{0};
+enum class Kind { Alu, Load, Store, Pim };
+struct Config {
+  unsigned translation_queue = 32, ready_queue = 32, translation_ports = 1;
+  unsigned latency = 32, initiation_interval = 1, engines = 1, inflight = 64;
+  unsigned cpu_memory_latency = 1;
+  bool early_translation = true, ideal_translation = false;
+  void validate() const;
+};
+struct Access {
+  u64 va, pa = 0;
+  unsigned bytes;
+  bool write = false, returned = false, fault = false;
+  u64 submitted = NEVER, completed = NEVER;
+  unsigned page_shift = 0;
+  std::string path;
+};
+struct Record {
+  u64 id = 0, pc = 0, asid = 0;
+  Kind kind = Kind::Alu;
+  u64 matrix = 0, vector = 0, stride = 0, cpu_va = 0;
+  unsigned valid_m = 32, valid_k = 32, cpu_bytes = 0, address_sources = 0;
+  unsigned alu_latency = 1; // only overridden by explicitly synthetic unit tests
+  std::vector<Access> addresses;
+  std::vector<int> physical_sources, physical_destinations;
+  std::vector<u64> producers;
+  u64 dispatched = NEVER, renamed = NEVER, address_ready = NEVER, data_ready = NEVER;
+  u64 translations_done = NEVER, ready_queued = NEVER, issued = NEVER, completed = NEVER, retired = NEVER;
+  u64 translation_only_wait = 0, raw_only_wait = 0, joint_wait = 0;
+  unsigned next_address = 0, returned = 0, engine = 0;
+  bool tq = false, rq = false, running = false, fault = false;
+  bool memory() const { return kind != Kind::Alu; }
+  void expand();
+};
+struct Stats {
+  u64 admitted = 0, issued_pim = 0, translation_requests = 0, translation_responses = 0;
+  u64 peak_tq = 0, peak_rq = 0, peak_inflight = 0;
+  u64 tq_full_cycles = 0, rq_full_cycles = 0, engine_blocked_cycles = 0;
+};
+class Pipeline {
+ public:
+  Pipeline(Config config = {}, mmu::Config mmu_config = {});
+  void map(const mmu::Entry& entry);
+  void begin_cycle(u64 now);
+  void finish_cycle();
+  bool can_admit(const Record& record) const;
+  void admit(const std::shared_ptr<Record>& record);
+  void observe(Record& record, bool address_ready, bool all_sources_ready);
+  bool can_issue(const Record& record) const;
+  unsigned issue(Record& record);
+  void complete(Record& record);
+  void retire(Record& record);
+  void dispatch_blocked() { dispatch_blocked_ = true; }
+  std::string head_reason(const Record& record) const;
+  const Stats& stats() const { return stats_; }
+  const mmu::Stats& mmu_stats() const { return mmu_.stats(); }
+  bool drained() const;
+  bool ideal() const { return config_.ideal_translation; }
+ private:
+  Config config_;
+  mmu::Model mmu_;
+  mmu::PageTable ideal_table_;
+  std::map<u64, std::shared_ptr<Record>> records_;
+  std::unordered_map<u64, std::pair<u64, unsigned>> pending_;
+  std::vector<u64> next_engine_issue_;
+  u64 now_ = 0, next_tag_ = 0, tq_ = 0, rq_ = 0, running_ = 0, cursor_ = 0;
+  bool dispatch_blocked_ = false, rq_blocked_ = false, engine_blocked_ = false;
+  Stats stats_;
+  void response(Record& record, unsigned index, const mmu::Response& response);
+  mmu::Response ideal_response(const Record& record, const Access& address) const;
+  bool store_order_ready(const Record& record) const;
+};
+} // namespace pim::ooo
