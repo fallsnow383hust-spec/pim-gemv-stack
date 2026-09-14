@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstdint>
+#include <deque>
 #include <functional>
 #include <map>
 #include <optional>
@@ -29,6 +30,7 @@ struct Entry {
   u64 asid = 0, va = 0, pa = 0;
   unsigned shift = 12;
   bool readable = true, writable = true;
+  u64 prefetch_ticket = 0; // audit provenance; not part of the translation tag
 };
 
 // Shared capacity across page sizes. Probe the candidate set for each supported
@@ -37,7 +39,7 @@ class Cache {
  public:
   explicit Cache(CacheConfig config);
   std::optional<Entry> find(u64 asid, u64 va);
-  void insert(const Entry& entry);
+  std::optional<Entry> insert(const Entry& entry);
   void erase(const Entry& entry);
   void clear();
   std::size_t size() const;
@@ -86,7 +88,28 @@ class MemoryPort {
   virtual std::vector<u64> take_completed() = 0;
 };
 
-struct Request { u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false; };
+struct Request {
+  u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false;
+  u64 pc = 0, instruction = 0, lookahead_va = 0;
+  bool has_lookahead = false;
+  u64 prefetch_ticket = 0;
+};
+struct PrefetchConfig {
+  std::string policy = "none";
+  unsigned distance = 4, queue = 32, outstanding = 4, issue_ports = 1;
+  unsigned history = 64, adjacent_latency = 2;
+  void validate() const;
+};
+struct PrefetchAudit {
+  u64 ticket = 0, asid = 0, pc = 0, instruction = 0, trigger_va = 0, va = 0;
+  u64 generated = 0, issued = ~u64{0}, filled = ~u64{0}, first_use = ~u64{0};
+  unsigned shift = 12;
+  std::string source, outcome = "queued";
+};
+struct PrefetchStats {
+  u64 candidates = 0, duplicate = 0, queue_dropped = 0, invalid = 0;
+  u64 issued = 0, walk_requests = 0, adjacent_installs = 0, peak_queue = 0, peak_outstanding = 0;
+};
 struct Response {
   u64 tag, va, pa, submitted, completed;
   unsigned page_shift;
@@ -104,20 +127,25 @@ struct Stats {
   u64 memory_full_cycles = 0, ingress_full_cycles = 0;
   u64 l1_occupancy_sum = 0, stlb_occupancy_sum = 0, walker_occupancy_sum = 0;
   u64 peak_l1 = 0, peak_stlb = 0, peak_walkers = 0, peak_memory = 0, peak_ingress = 0;
+  u64 demand_completed = 0, prefetch_completed = 0, demand_l1_misses = 0;
+  u64 demand_walks = 0, prefetch_walks = 0, demand_pte_references = 0, prefetch_pte_references = 0;
   std::vector<u64> walk_start_cycles;
 };
 
 class Model {
  public:
-  explicit Model(Config config = {}, MemoryPort* memory_port = nullptr);
+  explicit Model(Config config = {}, MemoryPort* memory_port = nullptr, PrefetchConfig prefetch = {});
   void map(const Entry& entry) { table_.map(entry); }
   bool submit(const Request& request);
   void tick();
   void run(u64 maximum_ticks = 1000000);
-  bool idle() const { return operations_.empty(); }
+  bool idle() const { return operations_.empty() && prefetch_queue_.empty(); }
   u64 cycle() const { return cycle_; }
   std::vector<Response> take_completed();
   const Stats& stats() const { return stats_; }
+  const PrefetchStats& prefetch_stats() const { return prefetch_stats_; }
+  const std::vector<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
+  void stop_prefetch();
   void clear_translation_caches(bool l1 = true, bool stlb = true, bool pb = true, bool psc = true);
   std::array<u64, 4> occupancy() const;
  private:
@@ -126,6 +154,7 @@ class Model {
   struct Waiter { Request request; u64 submitted; };
   struct Operation {
     u64 id, asid, va;
+    u64 prefetch_leader = 0;
     std::vector<Waiter> waiters;
     State state = State::L1Wait;
     u64 ready = 0, table = 0;
@@ -148,6 +177,23 @@ class Model {
   std::array<unsigned, 8> demand_streak_{};
   u64 cycle_ = 0, next_id_ = 0, outstanding_ = 0;
   Stats stats_;
+  PrefetchConfig prefetch_;
+  PrefetchStats prefetch_stats_;
+  struct Candidate { u64 ticket, ready; std::optional<Entry> entry; };
+  struct History { u64 asid = 0, pc = 0, vpn = 0; std::int64_t delta = 0; unsigned confidence = 0; };
+  std::deque<Candidate> prefetch_queue_;
+  std::deque<std::pair<u64, u64>> recent_prefetch_;
+  std::deque<History> history_;
+  // Unbounded logs are output-only instrumentation, never predictor input.
+  std::vector<PrefetchAudit> prefetch_audit_;
+  u64 prefetch_inflight_ = 0;
+  bool prefetch_stopped_ = false;
+  void observe_demand(const Request& request);
+  void candidate(const Request& trigger, u64 va, std::optional<Entry> entry = {});
+  void service_prefetch(unsigned& fill_used);
+  void adjacent(const Operation& op, u64 pte, const Descriptor& descriptor);
+  void insert_pb(const Entry& entry);
+  void use_prefetch(u64 ticket, u64 use_cycle);
   Operation* select(State state, unsigned arbiter, const std::function<bool(const Operation&)>& eligible = {});
   void finish(Operation& op);
   void consume_pte(Operation& op, u64 address);

@@ -15,6 +15,7 @@ struct Workload {
 };
 struct Run {
   json summary;
+  json prefetch_events = json::array();
   std::vector<std::shared_ptr<Record>> records;
 };
 ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src = {}, std::vector<int> dst = {});

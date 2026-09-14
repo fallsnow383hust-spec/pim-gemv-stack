@@ -178,6 +178,47 @@ int self_test() {
     check(l1["data_hits"].get<u64>() + l1["data_misses"].get<u64>() > 0, "CPU data traffic absent from shared L1D");
     check(r.records[0]->data_accesses.size() == 1 && r.records[0]->data_accesses[0].completed != NEVER, "data timing audit missing");
   });
+  test("stage4_current_descriptor_prefetch_address_readiness_and_tail", [] {
+    auto w = base_workload(); auto producer = instruction(1, Kind::Alu, {}, {128}); producer.pim_record->alu_latency = 100;
+    w.instructions = {producer, pim(2, 0, 7)};
+    Config c; c.prefetch.policy = "pim_column"; c.prefetch.distance = 2;
+    auto r = simulate(std::move(w), c);
+    check(!r.prefetch_events.empty(), "no PIM descriptor candidates");
+    for (const auto& e : r.prefetch_events) {
+      check(e["instruction"] == 2 && e["generated"].get<u64>() >= r.records[1]->address_ready, "future/unready metadata leaked");
+      check(e["va"].get<u64>() >= 0x202000 && e["va"].get<u64>() < 0x207000, "candidate escaped current tail tile");
+    }
+    check(r.summary["translation_requests"] == 8 && r.summary["retired"] == 2, "prefetch changed architecture");
+  });
+  test("stage4_perfect_L1_keeps_one_cycle_and_submission_width", [] {
+    auto w = base_workload(); w.instructions = {pim(1)};
+    Config c; c.perfect_l1 = true; auto r = simulate(std::move(w), c);
+    const auto& a = r.records[0]->addresses;
+    check(a.back().submitted - a.front().submitted == 32, "perfect L1 bypassed submission port");
+    for (const auto& x : a) check(x.completed == x.submitted + 1, "perfect L1 latency");
+    check(r.summary["mmu"]["walks"] == 0, "perfect L1 walked");
+  });
+  test("stage4_TQ_translated_RAW_is_not_translation_wait", [] {
+    auto w = base_workload(); w.instructions = {pim(1), pim(2)};
+    auto c = ideal(100); auto r = simulate(std::move(w), c);
+    check(r.summary["tq_entry_cycles"]["translated_waiting_RAW"].get<u64>() > 0, "TQ RAW attribution missing");
+  });
+  test("stage4_unadmitted_suffix_cannot_change_predictions", [] {
+    const auto make = [](u64 matrix) {
+      auto w = base_workload(); w.instructions = {pim(1, 0, 8), pim(2, 1, 8)};
+      w.instructions[1].pim_record->matrix = matrix; return w;
+    };
+    Config c; c.prefetch.policy = "pim_column"; c.prefetch.distance = 2;
+    CoreConfig core; core.rob = 1; core.buffer = 1;
+    auto a = simulate(make(0x220000), c, {}, core); auto b = simulate(make(0x240000), c, {}, core);
+    const auto prefix = [](const Run& r) {
+      json events = json::array();
+      for (const auto& e : r.prefetch_events) if (e["instruction"] == 1)
+        events.push_back({e["pc"], e["trigger_va"], e["va"], e["generated"]});
+      return events;
+    };
+    check(!prefix(a).empty() && prefix(a) == prefix(b), "future instruction affected current prediction");
+  });
   unsigned failed = 0;
   for (auto& [name, body] : tests) {
     try { body(); std::cout << "PASS\t" << name << '\n'; }

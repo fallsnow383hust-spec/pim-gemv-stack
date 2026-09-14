@@ -13,6 +13,8 @@ struct Config {
   unsigned latency = 32, initiation_interval = 1, engines = 1, inflight = 64;
   unsigned cpu_memory_latency = 1;
   bool early_translation = true, ideal_translation = false;
+  bool perfect_l1 = false;
+  mmu::PrefetchConfig prefetch;
   void validate() const;
 };
 struct DataRequest { u64 token, pa, pc, instruction; unsigned bytes; bool write; };
@@ -29,6 +31,7 @@ struct Access {
   u64 submitted = NEVER, completed = NEVER;
   unsigned page_shift = 0;
   std::string path;
+  int column = -1;
 };
 struct DataAccess {
   u64 token = 0, pa = 0;
@@ -59,6 +62,8 @@ struct Stats {
   u64 data_requests = 0, data_responses = 0, data_port_rejections = 0;
   u64 peak_tq = 0, peak_rq = 0, peak_inflight = 0;
   u64 tq_full_cycles = 0, rq_full_cycles = 0, engine_blocked_cycles = 0;
+  u64 translation_port_slots = 0, translation_ingress_block_cycles = 0;
+  std::map<std::string, u64> tq_entry_cycles, tq_blocked_entry_cycles;
 };
 class Pipeline {
  public:
@@ -77,6 +82,9 @@ class Pipeline {
   std::string head_reason(const Record& record) const;
   const Stats& stats() const { return stats_; }
   const mmu::Stats& mmu_stats() const { return mmu_.stats(); }
+  const mmu::PrefetchStats& prefetch_stats() const { return mmu_.prefetch_stats(); }
+  const std::vector<mmu::PrefetchAudit>& prefetch_audit() const { return mmu_.prefetch_audit(); }
+  void stop_prefetch() { mmu_.stop_prefetch(); }
   bool drained() const;
   bool ideal() const { return config_.ideal_translation; }
  private:
@@ -87,6 +95,7 @@ class Pipeline {
   std::map<u64, std::shared_ptr<Record>> records_;
   std::unordered_map<u64, std::pair<u64, unsigned>> pending_;
   std::unordered_map<u64, std::pair<u64, unsigned>> pending_data_;
+  std::vector<std::pair<u64, unsigned>> perfect_pending_;
   std::vector<u64> next_engine_issue_;
   u64 now_ = 0, next_tag_ = 0, next_data_tag_ = 1, tq_ = 0, rq_ = 0, running_ = 0, cursor_ = 0, data_cursor_ = 0;
   bool dispatch_blocked_ = false, rq_blocked_ = false, engine_blocked_ = false;

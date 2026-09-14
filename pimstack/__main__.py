@@ -107,7 +107,7 @@ def main() -> None:
     validate.set_defaults(func=run_validate)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
-    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35], required=True,
+    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35, 4], required=True,
                             help="implemented gate; use 35 for Stage 3.5 shared cache/DRAM")
     experiment.add_argument("--output")
     experiment.add_argument("--artifacts")
@@ -133,11 +133,16 @@ def main() -> None:
                     parser.error("stage 3 requires --champsim-deps")
                 from .ooo_stage3 import stage3
                 result = stage3(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
-            else:
+            elif args.stage == 35:
                 if not args.champsim_deps:
                     parser.error("stage 3.5 requires --champsim-deps")
                 from .memory_stage35 import stage35
                 result = stage35(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
+            else:
+                if not args.champsim_deps:
+                    parser.error("stage 4 requires --champsim-deps")
+                from .prefetch_stage4 import stage4
+                result = stage4(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
         print(json.dumps(result, indent=2))
     experiment.set_defaults(func=run_experiment)
 

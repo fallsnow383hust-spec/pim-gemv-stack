@@ -278,6 +278,71 @@ int main(int argc, char** argv) {
     }
     check(m.idle() && m.take_completed().size() == 8, "coalesced external walks did not drain");
   });
+  test("stage4_adjacent_leaf_line_and_timely_counter_oracle", [] {
+    PrefetchConfig p; p.policy = "adjacent_pte";
+    Model m({}, nullptr, p); map_pages(m, 8);
+    check(m.submit({1, 0, 4096}), "submit"); m.run(); m.take_completed();
+    check(m.stats().walks == 1 && m.stats().pte_references == 4, "adjacent extraction added a walk/read");
+    check(m.prefetch_stats().adjacent_installs == 6, "64B leaf line must yield exactly six other mapped leaves");
+    m.stop_prefetch(); auto r = one(m, {2, 0, 8192});
+    check(r.path == "pb" && r.pa == 0x100001000ULL, "adjacent PA/PB oracle");
+    unsigned timely = 0;
+    for (const auto& a : m.prefetch_audit()) {
+      timely += a.outcome == "timely";
+      check(a.filled >= a.generated + p.adjacent_latency, "zero-latency adjacent fill");
+    }
+    check(timely == 1, "unique useful-ticket oracle");
+  });
+  test("stage4_adjacent_mixed_leaf_nonleaf_and_permissions", [] {
+    PrefetchConfig p; p.policy = "adjacent_pte"; Model m({}, nullptr, p);
+    m.map({0, 0x200000, 0x800000, 21});
+    m.map({0, 0x400000, 0x1000000, 12}); // neighboring PD descriptor is nonleaf
+    m.map({0, 0x600000, 0x1200000, 21, true, false});
+    check(m.submit({1, 0, 0x200000}), "submit"); m.run(); m.take_completed();
+    check(m.prefetch_stats().adjacent_installs == 1 && m.prefetch_audit()[0].va == 0x600000, "nonleaf treated as huge leaf");
+    m.stop_prefetch(); auto r = one(m, {2, 0, 0x600000, Kind::Demand, true});
+    check(r.fault && m.prefetch_audit()[0].outcome != "timely", "permission fault counted useful");
+  });
+  test("stage4_next_page_timely_and_fault_are_separate", [] {
+    PrefetchConfig p; p.policy = "next_page"; p.distance = 1;
+    Model m({}, nullptr, p); map_pages(m, 2);
+    check(m.submit({1, 0, 4096}), "submit"); m.run(); auto first = m.take_completed();
+    check(first.size() == 2 && m.prefetch_audit()[0].outcome == "resident", "prefetch completion/fill");
+    m.stop_prefetch(); auto r = one(m, {2, 0, 8192});
+    check(!r.fault && r.path == "pb" && m.prefetch_audit()[0].outcome == "timely", "timely oracle");
+    Model missing({}, nullptr, p); map_pages(missing, 1);
+    check(missing.submit({1, 0, 4096}), "submit"); missing.run();
+    for (const auto& reply : missing.take_completed()) if (reply.kind == Kind::Demand) check(!reply.fault, "speculative fault became architectural");
+    check(missing.prefetch_audit()[0].outcome == "fault", "prefetch fault not classified");
+  });
+  test("stage4_late_prefetch_merge_oracle", [] {
+    PrefetchConfig p; p.policy = "next_page"; p.distance = 1;
+    Model m({}, nullptr, p); map_pages(m, 2); check(m.submit({1, 0, 4096}), "submit");
+    for (unsigned i = 0; i < 40; ++i) m.tick();
+    m.stop_prefetch(); check(m.submit({2, 0, 8192}), "demand submit"); m.run();
+    check(m.prefetch_audit()[0].outcome == "late", "late prefetch was counted timely/redundant");
+    check(m.stats().late_prefetch_merges == 1, "late merge count");
+  });
+  test("stage4_PC_stride_prefix_and_bounded_queue", [] {
+    PrefetchConfig p; p.policy = "pc_stride"; p.distance = 1; p.queue = 1;
+    Model m({}, nullptr, p);
+    for (u64 vpn : {1, 3, 5, 7, 9}) {
+      Request r{vpn, 0, vpn * 4096}; r.pc = 0x4000; check(m.submit(r), "submit");
+    }
+    check(m.prefetch_audit().size() == 1 && m.prefetch_audit()[0].va == 7 * 4096, "stride requires two equal observed deltas");
+    check(m.prefetch_stats().queue_dropped == 2 && m.prefetch_stats().peak_queue == 1, "finite candidate queue");
+    m.stop_prefetch(); check(m.prefetch_audit()[0].outcome == "cancelled", "ROI cancellation");
+  });
+  test("stage4_prefetch_ASID_and_eviction", [] {
+    PrefetchConfig p; p.policy = "next_page"; p.distance = 1;
+    Config c; c.pb = {1, 1, 2}; Model m(c, nullptr, p);
+    for (u64 asid : {0, 1}) for (u64 vpn : {1, 2}) m.map({asid, vpn * 4096, (asid * 16 + vpn) * 4096, 12});
+    check(m.submit({1, 0, 4096}), "submit"); m.run(); m.take_completed();
+    check(m.submit({2, 1, 4096}), "submit"); m.run(); m.take_completed();
+    check(m.prefetch_audit().size() == 2 && m.prefetch_audit()[0].outcome == "evicted", "ASID dedup or PB eviction");
+    m.stop_prefetch(); auto r = one(m, {3, 1, 8192});
+    check(r.pa == 18 * 4096 && m.prefetch_audit()[1].outcome == "timely", "ASID mapping contamination");
+  });
   unsigned failures = 0;
   for (auto& [name, body] : tests) {
     try { body(); std::cout << "PASS\t" << name << '\n'; }

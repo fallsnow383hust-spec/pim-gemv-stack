@@ -252,12 +252,40 @@ the older contract. Use the generated stage report as the v8 design record.
 | 2 | Pin ChampSim revision; MMU latency, associativity, PTW/PSC/MSHR resource tests | Implemented |
 | 3 | PIM macroinstruction, two ZMM dependencies, translation/compute decoupling, fixed PIM timing | Implemented |
 | 3.5 | PTE and CPU data share ChampSim L1D/L2/LLC/DRAM; PTE line residency and contention accounting | Implemented |
-| 4 | demand/next-page/stride/adjacent-PTE and PIM-aware comparison, resource costs | Planned |
+| 4 | causal translation prefetch, per-ticket explanation, shared-resource costs and counterfactuals | Implemented; see server acceptance report |
 | 5 | native marker/Pin CPU+PIM trace, PIM latency/II sensitivity | Planned |
 
 Each implemented stage must pass its own gate and produce a report before
-its performance results can be used. The CLI accepts stages 1, 2, 3 and `35`
+its performance results can be used. The CLI accepts stages 1, 2, 3, 4 and `35`
 (Stage 3.5); unimplemented stages are not silently simulated.
+
+## Stage 4: translation prefetch on the server
+
+```bash
+bash scripts/run_stage4.sh /home/xfy/projects/ChampSim-pim-stage3 \
+  /home/xfy/projects/ChampSim/vcpkg_installed/x64-linux
+```
+
+Read `reports/stage4-server/REPORT.md` and `results.json`; individual instruction,
+VA/PA and prediction audits are in `artifacts/stage4-server/*.audit.json`.
+The runner also accepts a generated profile, MMU config and a v8 trace directly:
+
+```bash
+artifacts/stage4-server/build-release/pim_ooo PROFILE_JSON MMU_CONFIG TRACE_JSONL OUTPUT_JSON
+```
+
+Policies are `none`, `next_page`, `pc_stride`, `adjacent_pte`, and `pim_column`.
+`pim_column` only looks ahead within the current address-ready PIM instruction.
+It does not read future trace records. These are mechanism baselines, not full
+reproductions of ATP, SBFP, or Pythia. The older Python prefetch simulator is not
+used for these results. See [the precise contract](native/mmu/STAGE4.md).
+
+The suite tests four page policies and two register-blocking choices, adds a
+working set larger than the STLB, and reports prefetch-distance, PB-capacity,
+submission/L1-port, TQ-depth and perfect-L1 counterfactuals. It requires the prior
+Stage 3.5 audit files for 24 exact demand-only regressions; run Stage 3.5 first
+when reproducing on a fresh server checkout. Module copies in the ChampSim
+checkout must match this repository's `native/mmu` and `native/champsim_stage3`.
 
 References: [Intel BF16 instructions](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-deep-learning-boost-new-instruction-bfloat16.html),
 [Intel instruction semantics](https://cdrdv2-public.intel.com/671110/325383-sdm-vol-2abcd.pdf).

@@ -10,14 +10,17 @@ void Config::validate() const {
   for (auto value : {translation_queue, ready_queue, translation_ports, data_ports, latency,
                     initiation_interval, engines, inflight, cpu_memory_latency})
     require(value > 0, "PIM resource sizes and latencies must be positive");
+  prefetch.validate();
+  require(!(ideal_translation && perfect_l1), "choose one translation counterfactual");
+  require((!ideal_translation && !perfect_l1) || prefetch.policy == "none", "counterfactual must disable prefetch");
 }
 void Record::expand() {
   require(addresses.empty(), "addresses expanded twice");
-  auto append = [&](u64 va, unsigned bytes, bool write) {
+  auto append = [&](u64 va, unsigned bytes, bool write, int column = -1) {
     require(bytes && va <= NEVER - bytes, "invalid byte range");
     while (bytes) {
       unsigned count = std::min(bytes, 4096u - static_cast<unsigned>(va % 4096));
-      addresses.push_back({va, 0, count, write, false, false, NEVER, NEVER, 0, {}});
+      addresses.push_back({va, 0, count, write, false, false, NEVER, NEVER, 0, {}, column});
       va += count; bytes -= count;
     }
   };
@@ -25,7 +28,7 @@ void Record::expand() {
     require(valid_m && valid_m <= 32 && valid_k && valid_k <= 32 && stride >= 64 && stride % 64 == 0, "invalid fixed PIM tile");
     require(!(matrix & 1) && !(vector & 1), "BF16 operands must be 2B aligned");
     require(valid_k == 1 || stride <= (NEVER - matrix - 64) / (valid_k - 1), "tile address overflow");
-    for (unsigned j = 0; j < valid_k; ++j) append(matrix + j * stride, 64, false);
+    for (unsigned j = 0; j < valid_k; ++j) append(matrix + j * stride, 64, false, static_cast<int>(j));
     append(vector, 64, false);
   } else if (memory()) {
     require(cpu_bytes && cpu_bytes <= 64, "invalid CPU memory operand length");
@@ -33,11 +36,11 @@ void Record::expand() {
   }
 }
 Pipeline::Pipeline(Config config, mmu::Config mmu_config, mmu::MemoryPort* pte_memory, DataPort* data_memory)
-    : config_(config), mmu_(mmu_config, pte_memory), data_memory_(data_memory), next_engine_issue_(config.engines, 0) { config_.validate(); }
+    : config_(config), mmu_(mmu_config, pte_memory, config.prefetch), data_memory_(data_memory), next_engine_issue_(config.engines, 0) { config_.validate(); }
 void Pipeline::map(const mmu::Entry& entry) {
   require(now_ == 0, "mapping changes/shootdowns are not supported after simulation starts");
   mmu_.map(entry);
-  if (config_.ideal_translation) ideal_table_.map(entry);
+  if (config_.ideal_translation || config_.perfect_l1) ideal_table_.map(entry);
 }
 bool Pipeline::can_admit(const Record& r) const { return !r.memory() || tq_ < config_.translation_queue; }
 void Pipeline::admit(const std::shared_ptr<Record>& r) {
@@ -97,11 +100,17 @@ void Pipeline::begin_cycle(u64 now) {
   // core-to-MMU request handoff, not an implicit zero-latency cache lookup.
   mmu_.tick();
   for (auto& reply : mmu_.take_completed()) {
+    if (reply.kind == mmu::Kind::Prefetch) continue;
     auto it = pending_.find(reply.tag);
     require(it != pending_.end(), "unowned MMU response");
     response(*records_.at(it->second.first), it->second.second, reply);
     pending_.erase(it);
   }
+  for (auto [id, index] : perfect_pending_) {
+    auto& r = *records_.at(id); auto reply = ideal_response(r, r.addresses.at(index));
+    reply.path = "perfect-l1-counterfactual"; response(r, index, reply);
+  }
+  perfect_pending_.clear();
   if (data_memory_ != nullptr) for (u64 token : data_memory_->take_data_completed()) {
     auto it = pending_data_.find(token);
     require(it != pending_data_.end(), "unowned data-cache response");
@@ -146,15 +155,27 @@ void Pipeline::finish_cycle() {
     if (it == records_.end()) break;
     auto& r = *it->second;
     auto& a = r.addresses.at(r.next_address);
-    if (config_.ideal_translation) {
+    if (config_.perfect_l1) {
+      a.submitted = now_; perfect_pending_.emplace_back(r.id, r.next_address);
+    } else if (config_.ideal_translation) {
       a.submitted = now_;
       response(r, r.next_address, ideal_response(r, a));
     } else {
-      if (!mmu_.submit({next_tag_, r.asid, a.va, mmu::Kind::Demand, a.write})) break;
+      mmu::Request request{next_tag_, r.asid, a.va, mmu::Kind::Demand, a.write};
+      request.pc = r.pc; request.instruction = r.id;
+      if (r.kind == Kind::Pim && a.column >= 0) {
+        const auto column = static_cast<unsigned>(a.column);
+        if (column < r.valid_k && a.va - (r.matrix + column * r.stride) < 64 &&
+            column + config_.prefetch.distance < r.valid_k) {
+          request.lookahead_va = a.va + config_.prefetch.distance * r.stride;
+          request.has_lookahead = true;
+        }
+      }
+      if (!mmu_.submit(request)) { ++stats_.translation_ingress_block_cycles; break; }
       a.submitted = now_;
       pending_.emplace(next_tag_++, std::make_pair(r.id, r.next_address));
     }
-    cursor_ = r.id; ++r.next_address; ++stats_.translation_requests;
+    cursor_ = r.id; ++r.next_address; ++stats_.translation_requests; ++stats_.translation_port_slots;
   }
   // Ordinary CPU data enters the same finite cache/DRAM hierarchy as PTE
   // traffic after translation. PIM matrix/vector bytes remain at the PIM side;
@@ -182,6 +203,19 @@ void Pipeline::finish_cycle() {
   stats_.peak_inflight = std::max(stats_.peak_inflight, running_);
   stats_.tq_full_cycles += dispatch_blocked_; stats_.rq_full_cycles += rq_blocked_;
   stats_.engine_blocked_cycles += engine_blocked_;
+  for (const auto& [id, ptr] : records_) {
+    (void)id; const auto& r = *ptr; if (!r.tq) continue;
+    std::string reason;
+    if (r.fault) reason = "fault";
+    else if (r.address_ready == NEVER) reason = "address_not_ready";
+    else if (r.translations_done == NEVER) reason = r.data_ready == NEVER ? "translation_and_RAW" : "translation_only";
+    else if (r.data_ready == NEVER) reason = "translated_waiting_RAW";
+    else if (!data_done(r)) reason = "translated_waiting_data";
+    else if (!store_order_ready(r)) reason = "translated_waiting_order";
+    else reason = "translated_waiting_ready_queue";
+    ++stats_.tq_entry_cycles[reason];
+    if (dispatch_blocked_) ++stats_.tq_blocked_entry_cycles[reason];
+  }
   require(tq_ <= config_.translation_queue && rq_ <= config_.ready_queue && running_ <= config_.inflight, "PIM resource overflow");
 }
 bool Pipeline::store_order_ready(const Record& r) const {
@@ -220,7 +254,7 @@ void Pipeline::retire(Record& r) {
   require(r.completed != NEVER && !r.fault, "retiring fault/incomplete instruction");
   r.retired = now_; records_.erase(r.id);
 }
-bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && mmu_.idle() && !tq_ && !rq_ && !running_; }
+bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && perfect_pending_.empty() && mmu_.idle() && !tq_ && !rq_ && !running_; }
 std::string Pipeline::head_reason(const Record& r) const {
   if (r.fault) return "fault";
   if (r.renamed == NEVER) return "rename_or_schedule";

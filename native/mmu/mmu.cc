@@ -78,16 +78,18 @@ std::optional<Entry> Cache::find(u64 asid, u64 va) {
   }
   return std::nullopt;
 }
-void Cache::insert(const Entry& entry) {
+std::optional<Entry> Cache::insert(const Entry& entry) {
   auto& set = sets_[(entry.va >> entry.shift) % sets_.size()];
   for (auto& slot : set)
     if (slot.entry.asid == entry.asid && slot.entry.va == entry.va && slot.entry.shift == entry.shift) {
-      slot = {entry, ++age_};
-      return;
+      auto old = slot.entry; slot = {entry, ++age_};
+      return old;
     }
-  if (set.size() == config_.ways)
-    *std::min_element(set.begin(), set.end(), [](auto& a, auto& b) { return a.age < b.age; }) = {entry, ++age_};
-  else set.push_back({entry, ++age_});
+  if (set.size() == config_.ways) {
+    auto it = std::min_element(set.begin(), set.end(), [](auto& a, auto& b) { return a.age < b.age; });
+    auto old = it->entry; *it = {entry, ++age_}; return old;
+  }
+  set.push_back({entry, ++age_}); return {};
 }
 void Cache::erase(const Entry& entry) {
   auto& set = sets_[(entry.va >> entry.shift) % sets_.size()];
@@ -128,8 +130,10 @@ void PageTable::map(const Entry& e) {
 u64 PageTable::root(u64 asid) const { auto it = roots_.find(asid); return it == roots_.end() ? 0 : it->second; }
 Descriptor PageTable::read(u64 pa) const { auto it = entries_.find(pa); return it == entries_.end() ? Descriptor{} : it->second; }
 
-Model::Model(Config c, MemoryPort* memory_port) : config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
-    psc_{Cache(c.psc[0]), Cache(c.psc[1]), Cache(c.psc[2])}, memory_port_(memory_port) { config_.validate(); }
+Model::Model(Config c, MemoryPort* memory_port, PrefetchConfig prefetch) : config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
+    psc_{Cache(c.psc[0]), Cache(c.psc[1]), Cache(c.psc[2])}, memory_port_(memory_port), prefetch_(prefetch) {
+  config_.validate(); prefetch_.validate();
+}
 bool Model::Operation::demand() const {
   return std::any_of(waiters.begin(), waiters.end(), [](auto& w) { return w.request.kind == Kind::Demand; });
 }
@@ -138,10 +142,12 @@ bool Model::submit(const Request& r) {
   table_.freeze();
   Operation op{};
   op.id = next_id_++; op.asid = r.asid; op.va = r.va;
+  op.prefetch_leader = r.prefetch_ticket;
   op.waiters.push_back({r, cycle_});
   operations_.emplace(op.id, std::move(op));
   ++outstanding_; ++stats_.accepted;
   stats_.peak_ingress = std::max(stats_.peak_ingress, outstanding_);
+  if (r.kind == Kind::Demand) observe_demand(r);
   return true;
 }
 std::array<u64, 4> Model::occupancy() const {
@@ -173,6 +179,19 @@ void Model::finish(Operation& op) {
     u64 pa = fault ? 0 : op.result->pa + (r.va - op.result->va);
     responses_.push_back({r.tag, r.va, pa, w.submitted, cycle_, op.result ? op.result->shift : 0, r.kind, fault, op.path});
     ++stats_.completed; stats_.faults += fault; --outstanding_;
+    if (r.kind == Kind::Demand) ++stats_.demand_completed;
+    else {
+      ++stats_.prefetch_completed;
+      if (r.prefetch_ticket) {
+        --prefetch_inflight_;
+        auto& audit = prefetch_audit_.at(r.prefetch_ticket - 1);
+        if (fault) audit.outcome = "fault";
+        else if (audit.outcome == "inflight") {
+          audit.outcome = op.demand() && op.path == "walk" && op.prefetch_leader == r.prefetch_ticket ? "late" : "redundant";
+          if (audit.outcome == "late") audit.first_use = cycle_;
+        }
+      }
+    }
   }
   op.l1_reserved = op.stlb_reserved = op.walker_reserved = false;
   op.state = State::Done;
@@ -181,6 +200,7 @@ void Model::consume_pte(Operation& op, u64 address) {
   auto descriptor = table_.read(address);
   if (!descriptor.present) { op.fault = true; op.path = "page-fault"; op.state = State::FillWait; return; }
   if (descriptor.leaf) {
+    adjacent(op, address, descriptor);
     op.result = Entry{op.asid, base(op.va, descriptor.shift), descriptor.address, descriptor.shift, descriptor.readable, descriptor.writable};
     op.state = State::FillWait; return;
   }
@@ -202,6 +222,7 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
   for (unsigned n = 0; n < ports; ++n) {
     auto* op = select(waiting, arbiter); if (!op) break;
     op->result = cache.find(op->asid, op->va);
+    if (waiting == State::L1Wait && !op->result && op->demand()) ++stats_.demand_l1_misses;
     op->state = probing; op->ready = cycle_ + latency;
   }
 }
@@ -232,7 +253,17 @@ void Model::tick() {
     } else if (op.state == State::PBProbe) {
       if (op.result) {
         ++stats_.pb_hits; op.path = "pb";
-        if (op.demand()) { l1_.insert(*op.result); stlb_.insert(*op.result); pb_.erase(*op.result); }
+        if (op.demand()) {
+          const bool usable = std::any_of(op.waiters.begin(), op.waiters.end(), [&](const auto& w) {
+            return w.request.kind == Kind::Demand && (w.request.write ? op.result->writable : op.result->readable);
+          });
+          if (usable) use_prefetch(op.result->prefetch_ticket, cycle_);
+          l1_.insert(*op.result); stlb_.insert(*op.result); pb_.erase(*op.result);
+          if (op.result->prefetch_ticket) {
+            auto& a = prefetch_audit_.at(op.result->prefetch_ticket - 1);
+            if (a.outcome == "resident") a.outcome = "evicted"; // permission fault consumed the entry
+          }
+        }
         finish(op);
       } else op.state = State::STWait;
     } else if (op.state == State::STProbe) {
@@ -254,11 +285,18 @@ void Model::tick() {
     for (const auto& read : memory_) if (read.ready <= cycle_) completed_lines.push_back(read.line);
     for (u64 line : completed_lines) complete_memory_line(line);
   }
-  for (unsigned n = 0; n < config_.fill_ports; ++n) {
+  unsigned fill_used = 0;
+  for (; fill_used < config_.fill_ports; ++fill_used) {
     auto* op = select(State::FillWait, 7); if (!op) break;
     if (!op->fault && op->result) {
       if (op->demand()) { l1_.insert(*op->result); stlb_.insert(*op->result); }
-      else pb_.insert(*op->result);
+      else {
+        for (const auto& w : op->waiters) if (w.request.prefetch_ticket) {
+          op->result->prefetch_ticket = w.request.prefetch_ticket;
+          break;
+        }
+        insert_pb(*op->result);
+      }
     }
     finish(*op);
   }
@@ -297,6 +335,7 @@ void Model::tick() {
     stats_.psc_hits += op->result.has_value();
     op->state = State::PSCProbe; op->ready = cycle_ + config_.psc_latency; op->path = "walk";
     ++stats_.walks; stats_.walk_start_cycles.push_back(cycle_);
+    if (op->demand()) ++stats_.demand_walks; else ++stats_.prefetch_walks;
   }
   for (unsigned n = 0; n < config_.memory_ports; ++n) {
     auto* op = select(State::MemoryWait, 6, [&](const Operation& candidate) {
@@ -323,10 +362,12 @@ void Model::tick() {
       memory_.push_back({line, cycle_, ready, {{op->id, pte}}}); ++stats_.memory_transactions;
     }
     ++stats_.pte_references; op->state = State::MemoryPending;
+    if (op->demand()) ++stats_.demand_pte_references; else ++stats_.prefetch_pte_references;
   }
   probe(State::STWait, State::STProbe, stlb_, config_.stlb_ports, config_.stlb.latency, 2);
   probe(State::PBWait, State::PBProbe, pb_, config_.pb_ports, config_.pb.latency, 1);
   probe(State::L1Wait, State::L1Probe, l1_, config_.l1_ports, config_.l1.latency, 0);
+  service_prefetch(fill_used);
   record_occupancy();
   for (auto it = operations_.begin(); it != operations_.end();)
     if (it->second.state == State::Done) it = operations_.erase(it); else ++it;
@@ -341,7 +382,10 @@ void Model::clear_translation_caches(bool l1, bool stlb, bool pb, bool psc) {
   require(idle(), "cache reset only allowed between quiescent test phases");
   if (l1) l1_.clear();
   if (stlb) stlb_.clear();
-  if (pb) pb_.clear();
+  if (pb) {
+    pb_.clear();
+    for (auto& a : prefetch_audit_) if (a.outcome == "resident") a.outcome = "evicted";
+  }
   if (psc) for (auto& cache : psc_) cache.clear();
 }
 } // namespace pim::mmu

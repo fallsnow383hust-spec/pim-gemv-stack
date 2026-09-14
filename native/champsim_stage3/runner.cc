@@ -140,6 +140,15 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     if (static_cast<std::size_t>(cpu.num_retired) == run.records.size()) { ++ticks; break; }
   }
   require(ticks < 10000000, "O3_CPU failed to drain (deadlock)");
+  // Architectural ROI ends at last retirement. Drain already issued
+  // speculative work separately; never add this tail to application cycles.
+  cpu.pim_backend->stop_prefetch();
+  u64 drain_ticks = 0;
+  while (!fault && !cpu.pim_backend->drained() && drain_ticks < 100000) {
+    if (hierarchy) hierarchy->tick();
+    cpu.pim_backend->begin_cycle(ticks + ++drain_ticks);
+    cpu.pim_backend->finish_cycle();
+  }
   require(fault || cpu.pim_backend->drained(), "leaked translation/ready/execution resources");
   cpu.end_phase(0);
   const auto& s = cpu.pim_backend->stats(); const auto& m = cpu.pim_backend->mmu_stats();
@@ -151,14 +160,35 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     {"data_requests", s.data_requests}, {"data_responses", s.data_responses}, {"data_port_rejections", s.data_port_rejections},
     {"pim_issued", s.issued_pim}, {"tq_full_cycles", s.tq_full_cycles}, {"rq_full_cycles", s.rq_full_cycles},
     {"engine_blocked_cycles", s.engine_blocked_cycles}, {"cycle_partition", partition},
+    {"tq_entry_cycles", s.tq_entry_cycles}, {"tq_blocked_entry_cycles", s.tq_blocked_entry_cycles},
+    {"translation_port_slots", s.translation_port_slots}, {"translation_ingress_block_cycles", s.translation_ingress_block_cycles},
+    {"prefetch_drain_cycles", drain_ticks}, {"perfect_l1_counterfactual", config.perfect_l1},
     {"mmu", {{"walks", m.walks}, {"l1_hits", m.l1_hits}, {"pb_hits", m.pb_hits}, {"stlb_hits", m.stlb_hits},
       {"pte_references", m.pte_references}, {"memory_transactions", m.memory_transactions}, {"request_merges", m.request_merges},
       {"memory_line_merges", m.memory_line_merges}, {"memory_port_rejections", m.memory_port_rejections},
       {"memory_latency_sum", m.memory_latency_sum}, {"memory_latency_max", m.memory_latency_max},
+      {"demand_completed", m.demand_completed}, {"prefetch_completed", m.prefetch_completed}, {"demand_l1_misses", m.demand_l1_misses},
+      {"demand_walks", m.demand_walks}, {"prefetch_walks", m.prefetch_walks},
+      {"demand_pte_references", m.demand_pte_references}, {"prefetch_pte_references", m.prefetch_pte_references},
       {"peak_l1_mshrs", m.peak_l1}, {"peak_stlb_mshrs", m.peak_stlb}, {"peak_walkers", m.peak_walkers}, {"peak_memory", m.peak_memory}}},
     {"model", memory_config.enabled ? "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy" :
                                       "actual ChampSim O3_CPU / compute-slice translation isolation"},
     {"ideal_translation_oracle", config.ideal_translation}, {"early_translation", config.early_translation}};
+  const auto& ps = cpu.pim_backend->prefetch_stats();
+  json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0}, {"resident", 0}, {"cancelled", 0}};
+  for (const auto& a : cpu.pim_backend->prefetch_audit()) {
+    require(outcomes.contains(a.outcome), "prefetch ticket was not drained/classified");
+    outcomes[a.outcome] = outcomes[a.outcome].get<u64>() + 1;
+    // MMU tick C executes in core begin_cycle(C+1). Demand observation occurs
+    // afterwards at core finish_cycle, when the MMU counter already advanced.
+    const auto core_stamp = [](u64 cycle) { return stamp(cycle == NEVER ? NEVER : cycle + 1); };
+    run.prefetch_events.push_back({{"ticket", a.ticket}, {"asid", a.asid}, {"pc", a.pc}, {"instruction", a.instruction},
+      {"trigger_va", a.trigger_va}, {"va", a.va}, {"generated", a.generated + (a.source == "adjacent_pte" ? 1 : 0)}, {"issued", core_stamp(a.issued)},
+      {"filled", core_stamp(a.filled)}, {"first_use", core_stamp(a.first_use)}, {"page_shift", a.shift}, {"source", a.source}, {"outcome", a.outcome}});
+  }
+  run.summary["prefetch"] = {{"policy", config.prefetch.policy}, {"candidates", ps.candidates}, {"duplicate", ps.duplicate},
+    {"queue_dropped", ps.queue_dropped}, {"invalid", ps.invalid}, {"issued", ps.issued}, {"walk_requests", ps.walk_requests},
+    {"adjacent_installs", ps.adjacent_installs}, {"peak_queue", ps.peak_queue}, {"peak_outstanding", ps.peak_outstanding}, {"outcomes", outcomes}};
   if (hierarchy) {
     const auto hs = hierarchy->stats();
     const auto cache_json = [](const CacheTrafficStats& value) {
@@ -182,7 +212,7 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
   return run;
 }
 json serialize(const Run& run) {
-  json out = {{"summary", run.summary}, {"instructions", json::array()}};
+  json out = {{"summary", run.summary}, {"instructions", json::array()}, {"prefetch_events", run.prefetch_events}};
   for (const auto& record : run.records) {
     const auto& r = *record;
     json j = {{"id", r.id}, {"pc", r.pc}, {"kind", static_cast<unsigned>(r.kind)},
@@ -215,6 +245,13 @@ int main(int argc, char** argv) {
     c.data_ports = p.value("data_ports", 1u);
     c.latency = p.at("latency"); c.initiation_interval = p.at("initiation_interval"); c.engines = p.at("engines"); c.inflight = p.at("inflight");
     c.cpu_memory_latency = p.at("cpu_memory_latency"); c.early_translation = p.at("early_translation"); c.ideal_translation = p.at("ideal_translation");
+    c.perfect_l1 = p.value("perfect_l1", false);
+    if (j.contains("translation_prefetch")) {
+      const auto& f = j.at("translation_prefetch");
+      c.prefetch.policy = f.at("policy"); c.prefetch.distance = f.at("distance"); c.prefetch.queue = f.at("queue");
+      c.prefetch.outstanding = f.at("outstanding"); c.prefetch.issue_ports = f.at("issue_ports");
+      c.prefetch.history = f.at("history"); c.prefetch.adjacent_latency = f.at("adjacent_latency");
+    }
     const auto& q = j.at("core"); core.rob = q.at("rob"); core.registers = q.at("registers"); core.width = q.at("width");
     core.scheduler = q.at("scheduler"); core.buffer = q.at("buffer");
     MemoryConfig memory;
