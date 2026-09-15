@@ -48,6 +48,7 @@ def native_config(profile: dict) -> dict[str, int]:
             result[f"{name}_{field}"] = profile["page_structure_cache"][name][field]
     result.update(
         l1_mshrs=profile["l1_dtlb"]["mshrs"], stlb_mshrs=profile["stlb"]["mshrs"],
+        ptw_queue_entries=profile["page_table_walker"]["pending_queue_entries"],
         walkers=profile["page_table_walker"]["max_concurrent_misses"],
         walk_ports=profile["page_table_walker"]["walks_initiated_per_cycle"],
         ingress=t["ingress_requests"], max_waiters=t["max_waiters_per_mshr"],

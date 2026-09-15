@@ -17,7 +17,8 @@ class Stage2TransportTests(unittest.TestCase):
 
     def test_config_values_are_exported_not_silently_defaulted(self):
         c = native_config(self.profile)
-        self.assertEqual((c["l1_entries"], c["stlb_entries"], c["walkers"], c["memory_latency"]), (64, 1536, 4, 50))
+        self.assertEqual((c["l1_entries"], c["stlb_entries"], c["ptw_queue_entries"],
+                          c["walkers"], c["memory_latency"]), (64, 1536, 4, 4, 50))
         self.profile["stage2_timing"]["memory"]["read_latency_cycles"] = 73
         self.profile["l1_dtlb"]["mshrs"] = 2
         c = native_config(self.profile)

@@ -39,6 +39,12 @@ int main(int argc, char** argv) {
     const auto& s = model.stats();
     std::cerr << "accepted=" << s.accepted << " completed=" << s.completed << " faults=" << s.faults
       << " walks=" << s.walks << " pte_references=" << s.pte_references << " memory_transactions=" << s.memory_transactions
-      << " memory_bytes=" << s.memory_transactions * 64 << " cycles=" << model.cycle() << '\n';
+      << " memory_bytes=" << s.memory_transactions * 64
+      << " peak_ptw_queue=" << s.peak_ptw_queue << " ptw_queue_full_cycles=" << s.ptw_queue_full_cycles
+      << " ptw_admission_wait_sum=" << s.ptw_admission_wait_sum << " ptw_admission_wait_max=" << s.ptw_admission_wait_max
+      << " ptw_queue_wait_sum=" << s.ptw_queue_wait_sum << " ptw_queue_wait_max=" << s.ptw_queue_wait_max
+      << " peak_walkers=" << s.peak_walkers << " walker_saturated_cycles=" << s.walker_saturated_cycles
+      << " walk_service_sum=" << s.walk_service_sum << " walk_service_max=" << s.walk_service_max
+      << " cycles=" << model.cycle() << '\n';
   } catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }
 }

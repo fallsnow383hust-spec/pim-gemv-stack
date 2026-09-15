@@ -60,7 +60,8 @@ address predictor; the request pipeline never consults the leaf map directly.
 | L1 DTLB | 64 entries / 4 ways / 1 cycle / 4 MSHRs | 1 lookup and 1 miss allocation per cycle |
 | PB | 64 entries / fully associative / 2 cycles | sequential after L1, 1 lookup/cycle |
 | STLB | 1536 entries / 6 ways / 8 cycles / 4 MSHRs | sequential after PB, 1 lookup and 1 miss allocation/cycle |
-| PTW | 4 slots, 1 start/cycle | slot includes PSC probe, PTE waits and result-fill wait |
+| PTW pending queue | 4 entries | holds STLB misses accepted for a walk but not yet assigned an active walker |
+| Active walkers | 4 slots, 1 start/cycle | distinct from the pending queue; a slot includes PSC probe, PTE waits and result-fill wait |
 | PSC | PML4 2 FA / PDP 4 FA / PD 32, 4-way | 3 parallel probes, common 2-cycle latency, deepest hit selected |
 | PTE backend | 64B reads, 50 cycles | 4 in-flight lines, 1 logical PTE request/cycle, no resident line cache |
 | Front-end queue | 32 accepted but unfinished requests | includes merged waiters, excludes completed responses |
@@ -82,6 +83,15 @@ deliberately avoids an early huge-page oracle. A queued miss may observe an
 intervening fill through its next actual cache probe; there is no zero-cycle
 retry cache lookup, and a captured probe miss is not retroactively turned into
 a hit. Duplicate walks from such races are legal in this baseline.
+
+After STLB-miss allocation, an operation first waits for capacity in the
+finite PTW pending queue. Queue occupancy ends when `walk_ports` assigns the
+operation to an active walker. One admission per cycle is permitted, including
+same-cycle reuse of an entry freed by a walk launch. The model reports
+pre-enqueue admission wait, queue-full cycles, and enqueue-to-launch latency
+separately from active-walker occupancy and launch-to-fill service latency.
+The queue is a logical timing resource, not an
+ISA-visible structure and not a claim about a particular commercial core.
 
 Each issuing resource has its own demand/prefetch arbiter: oldest operation
 within each class, demand first, but after 8 consecutive selections while

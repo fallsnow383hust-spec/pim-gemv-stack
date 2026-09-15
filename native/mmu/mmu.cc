@@ -16,7 +16,7 @@ void Config::validate() const {
   for (auto cache : {l1, stlb, pb, psc[0], psc[1], psc[2]})
     require(cache.entries && cache.ways && cache.entries % cache.ways == 0 && cache.latency,
             "cache capacity/ways/latency must be positive and divisible");
-  for (auto n : {l1_mshrs, stlb_mshrs, walkers, ingress, max_waiters, demand_quota,
+  for (auto n : {l1_mshrs, stlb_mshrs, ptw_queue_entries, walkers, ingress, max_waiters, demand_quota,
                  psc_latency, memory_latency, memory_slots, l1_ports, pb_ports,
                  stlb_ports, walk_ports, memory_ports, fill_ports})
     require(n > 0, "resource sizes and latencies must be positive");
@@ -31,7 +31,8 @@ Config Config::read(const std::string& path) {
     {"pml4_entries", &c.psc[0].entries}, {"pml4_ways", &c.psc[0].ways},
     {"pdp_entries", &c.psc[1].entries}, {"pdp_ways", &c.psc[1].ways},
     {"pd_entries", &c.psc[2].entries}, {"pd_ways", &c.psc[2].ways},
-    {"l1_mshrs", &c.l1_mshrs}, {"stlb_mshrs", &c.stlb_mshrs}, {"walkers", &c.walkers},
+    {"l1_mshrs", &c.l1_mshrs}, {"stlb_mshrs", &c.stlb_mshrs},
+    {"ptw_queue_entries", &c.ptw_queue_entries}, {"walkers", &c.walkers},
     {"ingress", &c.ingress}, {"max_waiters", &c.max_waiters}, {"demand_quota", &c.demand_quota},
     {"psc_latency", &c.psc_latency}, {"memory_latency", &c.memory_latency},
     {"memory_slots", &c.memory_slots}, {"l1_ports", &c.l1_ports}, {"pb_ports", &c.pb_ports},
@@ -150,11 +151,14 @@ bool Model::submit(const Request& r) {
   if (r.kind == Kind::Demand) observe_demand(r);
   return true;
 }
-std::array<u64, 4> Model::occupancy() const {
-  std::array<u64, 4> n{0, 0, 0, memory_.size()};
+std::array<u64, 5> Model::occupancy() const {
+  std::array<u64, 5> n{0, 0, 0, 0, memory_.size()};
   for (auto& [id, op] : operations_) {
     (void)id;
-    n[0] += op.l1_reserved; n[1] += op.stlb_reserved; n[2] += op.walker_reserved;
+    n[0] += op.l1_reserved;
+    n[1] += op.stlb_reserved;
+    n[2] += op.state == State::WalkWait;
+    n[3] += op.walker_reserved;
   }
   return n;
 }
@@ -173,6 +177,13 @@ Model::Operation* Model::select(State state, unsigned arbiter, const std::functi
   return d ? d : p;
 }
 void Model::finish(Operation& op) {
+  if (op.walker_reserved) {
+    const u64 service = cycle_ - op.walk_started;
+    ++stats_.walk_service_count;
+    stats_.walk_service_sum += service;
+    stats_.walk_service_max = std::max(stats_.walk_service_max, service);
+    stats_.walk_service_samples.push_back(service);
+  }
   for (auto& w : op.waiters) {
     const auto& r = w.request;
     bool fault = op.fault || !op.result || (r.write ? !op.result->writable : !op.result->readable);
@@ -229,15 +240,21 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
 void Model::record_occupancy() {
   auto n = occupancy();
   stats_.peak_l1 = std::max(stats_.peak_l1, n[0]); stats_.peak_stlb = std::max(stats_.peak_stlb, n[1]);
-  stats_.peak_walkers = std::max(stats_.peak_walkers, n[2]); stats_.peak_memory = std::max(stats_.peak_memory, n[3]);
-  stats_.l1_occupancy_sum += n[0]; stats_.stlb_occupancy_sum += n[1]; stats_.walker_occupancy_sum += n[2];
+  stats_.peak_ptw_queue = std::max(stats_.peak_ptw_queue, n[2]);
+  stats_.peak_walkers = std::max(stats_.peak_walkers, n[3]); stats_.peak_memory = std::max(stats_.peak_memory, n[4]);
+  stats_.l1_occupancy_sum += n[0]; stats_.stlb_occupancy_sum += n[1];
+  stats_.ptw_queue_occupancy_sum += n[2]; stats_.walker_occupancy_sum += n[3];
   auto has = [&](State s) { return std::any_of(operations_.begin(), operations_.end(), [&](auto& p) { return p.second.state == s; }); };
   stats_.l1_full_cycles += n[0] == config_.l1_mshrs && has(State::L1Miss);
   stats_.stlb_full_cycles += n[1] == config_.stlb_mshrs && has(State::STMiss);
-  stats_.walker_full_cycles += n[2] == config_.walkers && has(State::WalkWait);
-  stats_.memory_full_cycles += n[3] == config_.memory_slots && has(State::MemoryWait);
+  stats_.ptw_queue_full_cycles += n[2] == config_.ptw_queue_entries && has(State::PTWQueueWait);
+  stats_.walker_full_cycles += n[3] == config_.walkers && has(State::WalkWait);
+  stats_.walker_busy_cycles += n[3] != 0;
+  stats_.walker_saturated_cycles += n[3] == config_.walkers;
+  stats_.memory_full_cycles += n[4] == config_.memory_slots && has(State::MemoryWait);
   stats_.ingress_full_cycles += outstanding_ == config_.ingress;
-  if (n[0] > config_.l1_mshrs || n[1] > config_.stlb_mshrs || n[2] > config_.walkers || n[3] > config_.memory_slots)
+  if (n[0] > config_.l1_mshrs || n[1] > config_.stlb_mshrs || n[2] > config_.ptw_queue_entries ||
+      n[3] > config_.walkers || n[4] > config_.memory_slots)
     throw std::logic_error("resource capacity exceeded");
 }
 void Model::tick() {
@@ -287,7 +304,7 @@ void Model::tick() {
   }
   unsigned fill_used = 0;
   for (; fill_used < config_.fill_ports; ++fill_used) {
-    auto* op = select(State::FillWait, 7); if (!op) break;
+    auto* op = select(State::FillWait, 8); if (!op) break;
     if (!op->fault && op->result) {
       if (op->demand()) { l1_.insert(*op->result); stlb_.insert(*op->result); }
       else {
@@ -325,11 +342,37 @@ void Model::tick() {
   }
   if (occupancy()[1] < config_.stlb_mshrs) {
     auto* op = select(State::STMiss, 4);
-    if (op) { op->stlb_reserved = true; op->state = State::WalkWait; }
+    if (op) {
+      op->stlb_reserved = true;
+      op->state = State::PTWQueueWait;
+      op->ptw_wait_started = cycle_;
+    }
   }
-  for (unsigned n = 0; n < config_.walk_ports && occupancy()[2] < config_.walkers; ++n) {
-    auto* op = select(State::WalkWait, 5); if (!op) break;
+  bool queued_this_cycle = false;
+  const auto enqueue_ptw = [&]() {
+    if (queued_this_cycle || occupancy()[2] >= config_.ptw_queue_entries) return;
+    auto* op = select(State::PTWQueueWait, 5);
+    if (!op) return;
+    const u64 admission_wait = cycle_ - op->ptw_wait_started;
+    ++stats_.ptw_admission_wait_count;
+    stats_.ptw_admission_wait_sum += admission_wait;
+    stats_.ptw_admission_wait_max = std::max(stats_.ptw_admission_wait_max, admission_wait);
+    stats_.ptw_admission_wait_samples.push_back(admission_wait);
+    op->state = State::WalkWait;
+    op->ptw_enqueued = cycle_;
+    ++stats_.ptw_queue_enqueues;
+    queued_this_cycle = true;
+  };
+  enqueue_ptw();
+  for (unsigned n = 0; n < config_.walk_ports && occupancy()[3] < config_.walkers; ++n) {
+    auto* op = select(State::WalkWait, 6); if (!op) break;
+    const u64 queue_wait = cycle_ - op->ptw_enqueued;
+    ++stats_.ptw_queue_wait_count;
+    stats_.ptw_queue_wait_sum += queue_wait;
+    stats_.ptw_queue_wait_max = std::max(stats_.ptw_queue_wait_max, queue_wait);
+    stats_.ptw_queue_wait_samples.push_back(queue_wait);
     op->walker_reserved = true; op->table = table_.root(op->asid); op->level = 4;
+    op->walk_started = cycle_;
     op->result.reset();
     for (auto& cache : psc_) if (auto entry = cache.find(op->asid, op->va)) op->result = entry;
     stats_.psc_hits += op->result.has_value();
@@ -337,8 +380,11 @@ void Model::tick() {
     ++stats_.walks; stats_.walk_start_cycles.push_back(cycle_);
     if (op->demand()) ++stats_.demand_walks; else ++stats_.prefetch_walks;
   }
+  // A launch can free a full pending queue. Reuse that entry for one admission
+  // in this cycle, without inserting a spurious one-cycle full-queue bubble.
+  enqueue_ptw();
   for (unsigned n = 0; n < config_.memory_ports; ++n) {
-    auto* op = select(State::MemoryWait, 6, [&](const Operation& candidate) {
+    auto* op = select(State::MemoryWait, 7, [&](const Operation& candidate) {
       u64 pte = candidate.table + ((candidate.va >> level_shift(candidate.level)) & 511) * 8;
       // An external cache hierarchy returns a physical line identity, so the
       // MMU owns one outstanding transaction per line. The isolated model

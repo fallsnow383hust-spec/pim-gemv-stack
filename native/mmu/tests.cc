@@ -28,7 +28,7 @@ template<class F> void rejects(F f) {
 Response one(Model& m, Request r = {1, 0, 0x1234}) {
   check(m.submit(r), "unexpected backpressure"); m.run();
   auto result = m.take_completed(); check(result.size() == 1, "response count");
-  check(m.occupancy() == std::array<u64, 4>{0, 0, 0, 0}, "resource leak");
+  check(m.occupancy() == std::array<u64, 5>{0, 0, 0, 0, 0}, "resource leak");
   return result[0];
 }
 u64 latency(const Response& r) { return r.completed - r.submitted; }
@@ -46,6 +46,7 @@ int main(int argc, char** argv) {
     Config c; c.l1.ways = 3; rejects([&] { c.validate(); });
     c = {}; c.memory_latency = 0; rejects([&] { Model m(c); });
     c = {}; c.max_waiters = 0; rejects([&] { c.validate(); });
+    c = {}; c.ptw_queue_entries = 0; rejects([&] { c.validate(); });
   });
   for (unsigned shift : {12u, 21u, 30u}) {
     test("cold_" + std::to_string(u64{1} << shift), [=] {
@@ -91,7 +92,7 @@ int main(int argc, char** argv) {
     m.run(); auto rs = m.take_completed(); check(rs.size() == 8, "merged response fanout");
     for (auto& r : rs) check(!r.fault && r.pa == 0x100000000ULL + r.tag * 64, "merged offset");
     check(m.stats().walks == 1 && m.stats().request_merges == 7, "same-page merge");
-    check(m.occupancy() == std::array<u64, 4>{}, "merged resource leak");
+    check(m.occupancy() == std::array<u64, 5>{}, "merged resource leak");
   });
   test("late_prefetch_upgrade", [=] {
     Model m(baseline); map_pages(m, 1); check(m.submit({0, 0, 4096, Kind::Prefetch}), "submit");
@@ -188,25 +189,51 @@ int main(int argc, char** argv) {
     for (u64 n = 0; n < 8; ++n) check(m.submit({n, 0, 4096}), "submit");
     m.run(); check(m.stats().completed == 8 && m.stats().walks == 4 && m.stats().request_merges == 4, "waiter bound not enforced");
   });
-  for (unsigned resource = 0; resource < 4; ++resource) {
+  for (unsigned resource = 0; resource < 5; ++resource) {
     test("resource_saturation_" + std::to_string(resource), [=] {
       Config c; c.merge_memory_lines = false; c.memory_latency = 5;
+      c.l1_mshrs = 12; c.stlb_mshrs = 12; c.ptw_queue_entries = 8;
+      c.walkers = 4; c.memory_slots = 8;
       if (resource == 0) c.l1_mshrs = 1;
       if (resource == 1) c.stlb_mshrs = 1;
-      if (resource == 2) c.walkers = 1;
-      if (resource == 3) c.memory_slots = 1;
+      if (resource == 2) { c.ptw_queue_entries = 1; c.walkers = 1; }
+      if (resource == 3) c.walkers = 1;
+      if (resource == 4) c.memory_slots = 1;
       Model m(c); map_pages(m, 20, 1ULL << 21);
       for (u64 n = 0; n < 20; ++n) check(m.submit({n, 0, (n + 1) << 21}), "submit");
       m.run(); auto s = m.stats();
       check(s.completed == 20 && !s.faults, "lost requests under saturation");
-      check(s.peak_l1 <= c.l1_mshrs && s.peak_stlb <= c.stlb_mshrs && s.peak_walkers <= c.walkers && s.peak_memory <= c.memory_slots, "capacity exceeded");
-      std::array<u64, 4> blocked{s.l1_full_cycles, s.stlb_full_cycles, s.walker_full_cycles, s.memory_full_cycles};
+      check(s.peak_l1 <= c.l1_mshrs && s.peak_stlb <= c.stlb_mshrs &&
+            s.peak_ptw_queue <= c.ptw_queue_entries && s.peak_walkers <= c.walkers &&
+            s.peak_memory <= c.memory_slots, "capacity exceeded");
+      std::array<u64, 5> blocked{s.l1_full_cycles, s.stlb_full_cycles, s.ptw_queue_full_cycles,
+                                 s.walker_full_cycles, s.memory_full_cycles};
       check(blocked[resource] > 0, "resource did not exert backpressure");
-      check(m.occupancy() == std::array<u64, 4>{}, "drain leak");
+      check(m.occupancy() == std::array<u64, 5>{}, "drain leak");
       for (std::size_t n = 1; n < s.walk_start_cycles.size(); ++n)
         check(s.walk_start_cycles[n] > s.walk_start_cycles[n - 1], "more than one walk started per cycle");
     });
   }
+  test("ptw_queue_wait_and_walker_service_are_separate", [] {
+    Config c; c.ingress = 16; c.l1_mshrs = 8; c.stlb_mshrs = 8;
+    c.ptw_queue_entries = 2; c.walkers = 1; c.walk_ports = 1;
+    c.memory_latency = 7; c.memory_slots = 1; c.merge_memory_lines = false;
+    Model m(c); map_pages(m, 8, 1ULL << 21);
+    for (u64 n = 0; n < 8; ++n) check(m.submit({n, 0, (n + 1) << 21}), "submit");
+    m.run(); const auto& s = m.stats();
+    check(s.completed == 8 && s.walks == 8, "PTW test did not complete one walk per page");
+    check(s.peak_ptw_queue == 2 && s.ptw_queue_full_cycles > 0, "PTW pending queue did not backpressure");
+    check(s.ptw_queue_enqueues == s.walks && s.ptw_queue_wait_count == s.walks,
+          "PTW queue accounting lost a walk");
+    check(s.ptw_admission_wait_count == s.walks && s.ptw_admission_wait_sum > 0,
+          "PTW queue admission backpressure was not measured");
+    check(s.ptw_queue_wait_max > 0 && s.ptw_queue_wait_sum > 0, "PTW queue wait was not measured");
+    check(s.walk_service_count == s.walks && s.walk_service_max > 0 && s.walk_service_sum > 0,
+          "walker service latency was not measured separately");
+    check(s.walker_busy_cycles >= s.walk_service_sum && s.walker_saturated_cycles > 0,
+          "walker occupancy accounting is inconsistent");
+    check(m.occupancy() == std::array<u64, 5>{}, "PTW queue test leaked resources");
+  });
   test("l1_lookup_bandwidth", [] {
     Model m; map_pages(m, 1); one(m);
     u64 start = m.cycle();
@@ -242,7 +269,7 @@ int main(int argc, char** argv) {
     }
     check(sent == 3000 && received == sent && m.idle() && m.stats().accepted == m.stats().completed, "stress conservation/drain");
     check(m.stats().faults > 0 && m.stats().rejected > 0, "stress lacks fault/backpressure coverage");
-    check(m.occupancy() == std::array<u64, 4>{}, "stress resource leak");
+    check(m.occupancy() == std::array<u64, 5>{}, "stress resource leak");
   });
   test("external_memory_port_backpressure_and_completion", [] {
     Config c; c.memory_slots = 1; c.memory_ports = 1;

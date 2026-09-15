@@ -16,7 +16,7 @@ struct CacheConfig { unsigned entries, ways, latency; };
 struct Config {
   CacheConfig l1{64, 4, 1}, stlb{1536, 6, 8}, pb{64, 64, 2};
   std::array<CacheConfig, 3> psc{{{2, 2, 2}, {4, 4, 2}, {32, 4, 2}}};
-  unsigned l1_mshrs = 4, stlb_mshrs = 4, walkers = 4;
+  unsigned l1_mshrs = 4, stlb_mshrs = 4, ptw_queue_entries = 4, walkers = 4;
   unsigned ingress = 32, max_waiters = 32, demand_quota = 8;
   unsigned psc_latency = 2, memory_latency = 50, memory_slots = 4;
   unsigned l1_ports = 1, pb_ports = 1, stlb_ports = 1;
@@ -124,12 +124,17 @@ struct Stats {
   u64 memory_line_merges = 0, request_merges = 0, late_prefetch_merges = 0;
   u64 memory_port_rejections = 0, memory_latency_sum = 0, memory_latency_max = 0;
   u64 l1_full_cycles = 0, stlb_full_cycles = 0, walker_full_cycles = 0;
+  u64 ptw_queue_full_cycles = 0, walker_busy_cycles = 0, walker_saturated_cycles = 0;
   u64 memory_full_cycles = 0, ingress_full_cycles = 0;
-  u64 l1_occupancy_sum = 0, stlb_occupancy_sum = 0, walker_occupancy_sum = 0;
-  u64 peak_l1 = 0, peak_stlb = 0, peak_walkers = 0, peak_memory = 0, peak_ingress = 0;
+  u64 l1_occupancy_sum = 0, stlb_occupancy_sum = 0, ptw_queue_occupancy_sum = 0, walker_occupancy_sum = 0;
+  u64 peak_l1 = 0, peak_stlb = 0, peak_ptw_queue = 0, peak_walkers = 0, peak_memory = 0, peak_ingress = 0;
+  u64 ptw_queue_enqueues = 0, ptw_queue_wait_count = 0, ptw_queue_wait_sum = 0, ptw_queue_wait_max = 0;
+  u64 ptw_admission_wait_count = 0, ptw_admission_wait_sum = 0, ptw_admission_wait_max = 0;
+  u64 walk_service_count = 0, walk_service_sum = 0, walk_service_max = 0;
   u64 demand_completed = 0, prefetch_completed = 0, demand_l1_misses = 0;
   u64 demand_walks = 0, prefetch_walks = 0, demand_pte_references = 0, prefetch_pte_references = 0;
   std::vector<u64> walk_start_cycles;
+  std::vector<u64> ptw_admission_wait_samples, ptw_queue_wait_samples, walk_service_samples;
 };
 
 class Model {
@@ -147,17 +152,18 @@ class Model {
   const std::vector<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
   void stop_prefetch();
   void clear_translation_caches(bool l1 = true, bool stlb = true, bool pb = true, bool psc = true);
-  std::array<u64, 4> occupancy() const;
+  // L1 MSHR, STLB MSHR, pending PTW queue, active walkers, PTE memory lines.
+  std::array<u64, 5> occupancy() const;
  private:
   enum class State { L1Wait, L1Probe, L1Miss, PBWait, PBProbe, STWait,
-    STProbe, STMiss, WalkWait, PSCProbe, MemoryWait, MemoryPending, FillWait, Done };
+    STProbe, STMiss, PTWQueueWait, WalkWait, PSCProbe, MemoryWait, MemoryPending, FillWait, Done };
   struct Waiter { Request request; u64 submitted; };
   struct Operation {
     u64 id, asid, va;
     u64 prefetch_leader = 0;
     std::vector<Waiter> waiters;
     State state = State::L1Wait;
-    u64 ready = 0, table = 0;
+    u64 ready = 0, table = 0, ptw_wait_started = 0, ptw_enqueued = 0, walk_started = 0;
     unsigned level = 4;
     bool l1_reserved = false, stlb_reserved = false, walker_reserved = false;
     bool fault = false;
@@ -174,7 +180,7 @@ class Model {
   std::vector<MemoryRead> memory_;
   MemoryPort* memory_port_ = nullptr;
   std::vector<Response> responses_;
-  std::array<unsigned, 8> demand_streak_{};
+  std::array<unsigned, 9> demand_streak_{};
   u64 cycle_ = 0, next_id_ = 0, outstanding_ = 0;
   Stats stats_;
   PrefetchConfig prefetch_;

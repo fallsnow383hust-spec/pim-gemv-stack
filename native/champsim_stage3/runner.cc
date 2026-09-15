@@ -1,4 +1,5 @@
 #include "runner.h"
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <numeric>
@@ -23,6 +24,13 @@ int register_id(const std::string& name) {
   const int n = std::stoi(name.substr(3)); require(n >= 0 && n < 32, "invalid ZMM"); return 64 + n;
 }
 json stamp(u64 value) { return value == NEVER ? json(nullptr) : json(value); }
+u64 percentile(std::vector<u64> samples, unsigned percent) {
+  if (samples.empty()) return 0;
+  std::sort(samples.begin(), samples.end());
+  const std::size_t rank = (static_cast<std::size_t>(percent) * samples.size() + 99) / 100;
+  return samples[std::max<std::size_t>(1, rank) - 1];
+}
+double average(u64 sum, u64 count) { return count ? static_cast<double>(sum) / count : 0.0; }
 }
 ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src, std::vector<int> dst) {
   input_instr raw{}; raw.ip = 0x401000;
@@ -170,7 +178,30 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
       {"demand_completed", m.demand_completed}, {"prefetch_completed", m.prefetch_completed}, {"demand_l1_misses", m.demand_l1_misses},
       {"demand_walks", m.demand_walks}, {"prefetch_walks", m.prefetch_walks},
       {"demand_pte_references", m.demand_pte_references}, {"prefetch_pte_references", m.prefetch_pte_references},
-      {"peak_l1_mshrs", m.peak_l1}, {"peak_stlb_mshrs", m.peak_stlb}, {"peak_walkers", m.peak_walkers}, {"peak_memory", m.peak_memory}}},
+      {"peak_l1_mshrs", m.peak_l1}, {"peak_stlb_mshrs", m.peak_stlb},
+      {"l1_mshr_full_cycles", m.l1_full_cycles}, {"stlb_mshr_full_cycles", m.stlb_full_cycles},
+      {"ptw_queue_enqueues", m.ptw_queue_enqueues}, {"peak_ptw_queue", m.peak_ptw_queue},
+      {"ptw_queue_full_cycles", m.ptw_queue_full_cycles},
+      {"ptw_admission_wait_count", m.ptw_admission_wait_count},
+      {"ptw_admission_wait_cycles_sum", m.ptw_admission_wait_sum},
+      {"ptw_admission_wait_cycles_avg", average(m.ptw_admission_wait_sum, m.ptw_admission_wait_count)},
+      {"ptw_admission_wait_cycles_p50", percentile(m.ptw_admission_wait_samples, 50)},
+      {"ptw_admission_wait_cycles_p95", percentile(m.ptw_admission_wait_samples, 95)},
+      {"ptw_admission_wait_cycles_max", m.ptw_admission_wait_max},
+      {"ptw_queue_wait_count", m.ptw_queue_wait_count},
+      {"ptw_queue_wait_cycles_sum", m.ptw_queue_wait_sum},
+      {"ptw_queue_wait_cycles_avg", average(m.ptw_queue_wait_sum, m.ptw_queue_wait_count)},
+      {"ptw_queue_wait_cycles_p50", percentile(m.ptw_queue_wait_samples, 50)},
+      {"ptw_queue_wait_cycles_p95", percentile(m.ptw_queue_wait_samples, 95)},
+      {"ptw_queue_wait_cycles_max", m.ptw_queue_wait_max},
+      {"peak_walkers", m.peak_walkers}, {"walker_busy_cycles", m.walker_busy_cycles},
+      {"walker_saturated_cycles", m.walker_saturated_cycles}, {"walker_blocked_cycles", m.walker_full_cycles},
+      {"walk_service_count", m.walk_service_count}, {"walk_service_cycles_sum", m.walk_service_sum},
+      {"walk_service_cycles_avg", average(m.walk_service_sum, m.walk_service_count)},
+      {"walk_service_cycles_p50", percentile(m.walk_service_samples, 50)},
+      {"walk_service_cycles_p95", percentile(m.walk_service_samples, 95)},
+      {"walk_service_cycles_max", m.walk_service_max},
+      {"peak_memory", m.peak_memory}, {"pte_memory_full_cycles", m.memory_full_cycles}}},
     {"model", memory_config.enabled ? "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy" :
                                       "actual ChampSim O3_CPU / compute-slice translation isolation"},
     {"ideal_translation_oracle", config.ideal_translation}, {"early_translation", config.early_translation}};

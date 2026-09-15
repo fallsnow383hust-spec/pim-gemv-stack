@@ -30,8 +30,10 @@
     "mshrs": 4
   },
   "page_table_walker": {
+    "pending_queue_entries": 4,
     "max_concurrent_misses": 4,
-    "walks_initiated_per_cycle": 1
+    "walks_initiated_per_cycle": 1,
+    "note": "paper-model parameter: pending requests are distinct from active walkers; not an auto-detected host property"
   },
   "page_structure_cache": {
     "organization": "three-level split PSC",
