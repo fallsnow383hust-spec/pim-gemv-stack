@@ -93,7 +93,10 @@ def stage35(output: str | Path, artifact_dir: str | Path, champsim_root: str | P
             run(["cmake", "--build", build, "-j", "4"], f"build_{mode}")
             tests = run([build / "pim_ooo", "--self-test"], f"native_tests_{mode}").stdout
             passed = [line.split("\t")[1] for line in tests.splitlines() if line.startswith("PASS\t")]
-            if len(passed) < 19 or "FAIL\t" in tests:
+            required = {"multi_address_group_has_no_cross_instruction_round_robin",
+                        "group_owner_survives_DTLB_ingress_backpressure",
+                        "stage4_perfect_L1_keeps_one_cycle_and_submission_width"}
+            if not required.issubset(passed) or "FAIL\t" in tests:
                 raise AssertionError("Stage 3.5 native self-tests incomplete or failed")
             result[f"native_tests_{mode}"] = passed
             run(["ctest", "--test-dir", build, "--output-on-failure"], f"ctest_{mode}")
@@ -119,6 +122,8 @@ def stage35(output: str | Path, artifact_dir: str | Path, champsim_root: str | P
                     audit = json.loads(audit_path.read_text(encoding="utf-8"))
                     checked = validate_audit(trace_path, audit, profile)
                     summary, hierarchy = audit["summary"], audit["summary"]["memory_hierarchy"]
+                    if summary["dtlb_ingress_block_cycles"] != 0:
+                        raise AssertionError("MMU transport-retention bound became an undocumented timing bottleneck")
                     if hierarchy["pte_issued"] != hierarchy["pte_completed"] or hierarchy["pte_issued"] != summary["mmu"]["memory_transactions"]:
                         raise AssertionError("PTE request/response/hierarchy conservation failed")
                     if hierarchy["l1d"]["translation_hits"] + hierarchy["l1d"]["translation_misses"] != hierarchy["pte_issued"]:
@@ -182,13 +187,14 @@ def stage35(output: str | Path, artifact_dir: str | Path, champsim_root: str | P
         "- MMU的固定PTE延迟参数在共享层次模式下不参与时序；PTE完成时间完全来自cache/DRAM返回。",
         "- 64B PTE行驻留cache，但不会自动生成相邻TLB翻译；清空TLB/PSC后，相邻页仍必须walk，同时可命中已有PTE行。",
         "- PTE请求、cache入口、MMU响应逐项守恒；Release与sanitizer结果一致，重复回放bit-identical。", "",
+        "- 1088项MMU传输保留容量只承载PIM TQ已派生的请求；所有case均要求其阻塞周期为0，避免它取代显式DTLB/MSHR/PTW资源成为假瓶颈。", "",
         "## 聚合流量（验收trace，不是最终benchmark结论）", "",
         "```json", json.dumps(summary, indent=2, ensure_ascii=False), "```", "",
         "每个case的L1D/L2/LLC translation/data hit/miss、PTE延迟、DRAM row hit/miss与拥塞计数见results.json。", "",
         "## 本阶段边界", "",
         "没有启用任何翻译预取器。PIM矩阵/向量的数据服务仍是固定计算黑盒，不进入CPU cache；",
         "共享层次只回答页表访问与普通CPU数据之间的资源干扰。输入仍是GEMV compute slice，不代表完整LLM执行。", "",
-        "下一阶段才能在完全相同的指令、地址、cache/DRAM资源上加入demand-only、next-page、stride、adjacent-PTE及PIM-aware翻译预取策略。", "",
+        "下一阶段才能在完全相同的指令、地址、cache/DRAM资源上加入demand-only、next-page、stride及adjacent-PTE翻译预取策略。", "",
         "复现命令见`scripts/run_stage35.sh`；详细日志与源码指纹见同目录results.json。", "",
     ]
     if error:

@@ -47,6 +47,7 @@ int main(int argc, char** argv) {
     c = {}; c.memory_latency = 0; rejects([&] { Model m(c); });
     c = {}; c.max_waiters = 0; rejects([&] { c.validate(); });
     c = {}; c.ptw_queue_entries = 0; rejects([&] { c.validate(); });
+    PrefetchConfig p; p.policy = "pim_column"; rejects([&] { p.validate(); });
   });
   for (unsigned shift : {12u, 21u, 30u}) {
     test("cold_" + std::to_string(u64{1} << shift), [=] {
@@ -341,6 +342,18 @@ int main(int argc, char** argv) {
     check(missing.submit({1, 0, 4096}), "submit"); missing.run();
     for (const auto& reply : missing.take_completed()) if (reply.kind == Kind::Demand) check(!reply.fault, "speculative fault became architectural");
     check(missing.prefetch_audit()[0].outcome == "fault", "prefetch fault not classified");
+  });
+  test("stage4_known_sibling_VPN_is_not_a_prefetch", [] {
+    PrefetchConfig p; p.policy = "next_page"; p.distance = 1;
+    Model m({}, nullptr, p); map_pages(m, 2);
+    Request r{1, 0, 4096}; r.pc = 0x4000; r.instruction = 7;
+    r.known_instruction_vpns = {1, 2};
+    check(m.submit(r), "submit"); m.run();
+    auto replies = m.take_completed();
+    check(replies.size() == 1 && replies[0].kind == Kind::Demand, "known sibling spawned a prefetch");
+    check(m.prefetch_audit().empty(), "known sibling appeared as a prefetch event");
+    check(m.prefetch_stats().candidates == 1 && m.prefetch_stats().duplicate == 1 &&
+          m.prefetch_stats().known_demand_duplicate == 1, "known-sibling suppression accounting");
   });
   test("stage4_late_prefetch_merge_oracle", [] {
     PrefetchConfig p; p.policy = "next_page"; p.distance = 1;

@@ -64,7 +64,7 @@ ZMM0..31; 128..131 identify supplied GPR address inputs, not new ISA registers.
 ```text
 actual fetch/decode -> dispatch (one ROB entry + one bounded memory queue slot)
                    -> actual register rename (GPR sources and ZMM versions)
-                   -> address GPRs ready -> batch address dispatch -> stage2 MMU
+                   -> address GPRs ready -> shared DTLB request interface -> stage2 MMU
                                                     |
                                       retain each returned PA on instruction
                                                     |
@@ -98,12 +98,20 @@ Defaults in `configs/stage3_translation_isolation.json`:
 | Resource | Default | Release condition |
 |---|---:|---|
 | Translation queue | 32 instructions | translated + sources ready + ordered + ready-queue slot |
-| Translation send width | 1 address/cycle | round-robin among eligible instructions |
+| Shared DTLB request/lookup width | 4 addresses/cycle | one multi-address instruction keeps ownership until its sub-address group is injected |
 | Ready queue | 32 instructions | instruction issues |
 | PIM in-flight capacity | 64 instructions | actual core completes the instruction |
 | PIM engines | 1 | each has an independent initiation calendar |
 | PIM latency L | 32 cycles | lower bound from issue to completion |
 | Initiation interval II | 1 cycle per engine | minimum gap between that engine's issues |
+
+The research profile sets the MMU transport-retention bound to 1088 requests:
+32 translation-queue instructions × (33 aligned PIM demand segments plus one
+reserved prefetch request). This is not claimed as a Xeon queue. It prevents an
+otherwise undocumented 32-request cap from blocking the 33rd address of every
+full PIM instruction, leaving the explicitly configured DTLB lookup width,
+MSHRs, pending PTW queue and walkers as the translation bottlenecks. Directed
+tests still lower this bound to exercise retry and group-ownership behavior.
 
 L, II, engine count and in-flight capacity are independent. Setting capacity=1
 makes execution non-overlapping even when II=1. Setting II=L gives a different
@@ -127,10 +135,16 @@ The core keeps its DIB machinery (one set, one way, one-instruction window).
 At core-cycle start, the MMU advances and returns prior requests. Register
 completion and execution use the core's existing stage order. After scheduling,
 the backend observes address/data source readiness; at cycle end it submits
-addresses. They can begin a DTLB lookup next cycle, giving an explicit one-cycle
-core-to-MMU handoff. Newly translated ready commands issue no earlier than the
-next core execution stage. The ideal-translation ablation retains address-send
-bandwidth and ready-queue handoff but returns the correct translation immediately.
+addresses. Submission and L1 DTLB lookup use one width parameter (`l1_ports`).
+The oldest eligible multi-address instruction retains this interface until every
+derived address has been submitted, including across ingress backpressure; there
+is no A/B/A per-address round-robin. Once a group ends, remaining same-cycle slots
+may begin the next group. Already-submitted requests from different instructions
+may be outstanding together. Requests begin lookup next cycle, giving an explicit
+one-cycle core-to-MMU handoff. Newly translated ready commands issue no earlier
+than the next core execution stage. The ideal-translation ablation retains this
+same request width and ready-queue handoff but returns the correct translation
+immediately.
 
 Memory ordering is intentionally conservative: PIM/loads wait for older stores
 to retire, and stores wait for older memory instructions to complete. No
@@ -164,7 +178,10 @@ The native tests exercise one-ROB/dual-ZMM atomicity, separate half producers,
 GPR gates, same-pair RAW, independent-pair overlap, renamed WAR/WAW, in-order
 retirement, II/engine/capacity, queue backpressure, PA retention after eviction,
 fault stops, tail/cross-page expansion, CPU/PIM shared translation, store
-ordering and register recycling. The Python auditor independently checks each
+ordering and register recycling. Directed tests additionally prove contiguous
+per-instruction address submission, ownership across DTLB ingress backpressure,
+the shared request/lookup width, and the 9-cycle issue span of 33 addresses at
+width 4. The Python auditor independently checks each
 v8 instruction's expected RAW producer and every VA-to-PA result, and rejects
 corrupt timing/PA/producer/retirement records. Altering explanatory footprints,
 mb/kb/group/assembly/derived dependencies must not change the native output.
@@ -178,8 +195,6 @@ Four replay modes change exactly one configuration field:
 
 All modes must have identical architectural address and source-producer
 signatures. No general strict-upper-bound theorem is claimed for the oracle.
-Hardware-resource unit tests that isolate engine behavior may intentionally use
-a wider address port; those are not the four controlled trace replay modes.
 
 An audit has `id = original event_seq + 1`, PC, physical sources/destinations,
 actual producer IDs, address/data readiness, each VA/PA and translation time,

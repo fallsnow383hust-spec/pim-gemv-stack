@@ -1,4 +1,5 @@
 #include "runner.h"
+#include <algorithm>
 #include <functional>
 #include <iostream>
 #include <stdexcept>
@@ -15,7 +16,7 @@ ooo_model_instr pim(u64 id, unsigned pair = 0, unsigned cols = 32) {
   auto& r = *instr.pim_record; r.address_sources = 3; r.matrix = 0x200000; r.vector = 0x210000; r.stride = 4096; r.valid_k = cols;
   return instr;
 }
-Config ideal(unsigned latency = 32) { Config c; c.ideal_translation = true; c.latency = latency; c.translation_ports = 64; return c; }
+Config ideal(unsigned latency = 32) { Config c; c.ideal_translation = true; c.latency = latency; return c; }
 MemoryConfig small_hierarchy() {
   MemoryConfig c; c.enabled = true;
   c.l1d = {16, 4, 8, 2, 1, 2, 2}; c.l2 = {32, 4, 16, 4, 1, 2, 2}; c.llc = {64, 8, 32, 8, 1, 2, 2};
@@ -178,23 +179,53 @@ int self_test() {
     check(l1["data_hits"].get<u64>() + l1["data_misses"].get<u64>() > 0, "CPU data traffic absent from shared L1D");
     check(r.records[0]->data_accesses.size() == 1 && r.records[0]->data_accesses[0].completed != NEVER, "data timing audit missing");
   });
-  test("stage4_current_descriptor_prefetch_address_readiness_and_tail", [] {
+  test("multi_address_group_has_no_cross_instruction_round_robin", [] {
+    auto w = base_workload(); w.instructions = {pim(1, 0, 5), pim(2, 1, 3)};
+    Config c; c.perfect_l1 = true; mmu::Config m; m.l1_ports = 4;
+    auto r = simulate(std::move(w), c, m);
+    const auto& a = r.records[0]->addresses; const auto& b = r.records[1]->addresses;
+    check(a.size() == 6 && b.size() == 4, "test address fanout");
+    for (std::size_t i = 1; i < a.size(); ++i)
+      check(a[i].submission_order == a[i - 1].submission_order + 1, "first instruction was interleaved");
+    for (std::size_t i = 1; i < b.size(); ++i)
+      check(b[i].submission_order == b[i - 1].submission_order + 1, "second instruction was interleaved");
+    check(a.back().submission_order + 1 == b.front().submission_order, "cross-instruction round-robin remains");
+    check(a.back().submitted == b.front().submitted, "unused same-cycle DTLB slots were discarded between groups");
+    check(r.records[0]->translation_issue_done < r.records[1]->translation_issue_done,
+          "instruction-group injection timestamps missing");
+    std::map<u64, unsigned> per_cycle;
+    for (const auto& record : r.records) for (const auto& address : record->addresses) ++per_cycle[address.submitted];
+    for (const auto& [cycle, count] : per_cycle) { (void)cycle; check(count <= 4, "shared DTLB width exceeded"); }
+  });
+  test("group_owner_survives_DTLB_ingress_backpressure", [] {
+    auto w = base_workload(); w.instructions = {pim(1, 0, 4), pim(2, 1, 4)};
+    mmu::Config m; m.ingress = 1; m.l1_ports = 4; m.memory_latency = 1;
+    auto r = simulate(std::move(w), {}, m);
+    const auto& a = r.records[0]->addresses; const auto& b = r.records[1]->addresses;
+    check(r.summary["dtlb_ingress_block_cycles"].get<u64>() > 0, "test did not create DTLB ingress backpressure");
+    check(a.back().submission_order + 1 == b.front().submission_order, "backpressure switched instruction owner");
+  });
+  test("known_current_instruction_VPNs_are_not_prefetch_targets", [] {
     auto w = base_workload(); auto producer = instruction(1, Kind::Alu, {}, {128}); producer.pim_record->alu_latency = 100;
     w.instructions = {producer, pim(2, 0, 7)};
-    Config c; c.prefetch.policy = "pim_column"; c.prefetch.distance = 2;
+    Config c; c.prefetch.policy = "next_page"; c.prefetch.distance = 1;
     auto r = simulate(std::move(w), c);
-    check(!r.prefetch_events.empty(), "no PIM descriptor candidates");
+    check(r.summary["prefetch"]["known_demand_duplicate"].get<u64>() > 0, "known sibling demand was not suppressed");
     for (const auto& e : r.prefetch_events) {
       check(e["instruction"] == 2 && e["generated"].get<u64>() >= r.records[1]->address_ready, "future/unready metadata leaked");
-      check(e["va"].get<u64>() >= 0x202000 && e["va"].get<u64>() < 0x207000, "candidate escaped current tail tile");
+      const u64 vpn = e["va"].get<u64>() >> 12;
+      check(std::find(r.records[1]->known_vpns.begin(), r.records[1]->known_vpns.end(), vpn) ==
+            r.records[1]->known_vpns.end(), "prefetch claimed a known current-instruction demand");
     }
     check(r.summary["translation_requests"] == 8 && r.summary["retired"] == 2, "prefetch changed architecture");
   });
   test("stage4_perfect_L1_keeps_one_cycle_and_submission_width", [] {
     auto w = base_workload(); w.instructions = {pim(1)};
-    Config c; c.perfect_l1 = true; auto r = simulate(std::move(w), c);
+    Config c; c.perfect_l1 = true; mmu::Config m; m.l1_ports = 4; auto r = simulate(std::move(w), c, m);
     const auto& a = r.records[0]->addresses;
-    check(a.back().submitted - a.front().submitted == 32, "perfect L1 bypassed submission port");
+    check(a.back().submitted - a.front().submitted == 8, "perfect L1 bypassed shared four-wide DTLB interface");
+    check(r.records[0]->translation_issue_done - r.records[0]->translation_issue_start + 1 == 9,
+          "33-address/four-wide issue span is not nine cycles");
     for (const auto& x : a) check(x.completed == x.submitted + 1, "perfect L1 latency");
     check(r.summary["mmu"]["walks"] == 0, "perfect L1 walked");
   });
@@ -208,7 +239,7 @@ int self_test() {
       auto w = base_workload(); w.instructions = {pim(1, 0, 8), pim(2, 1, 8)};
       w.instructions[1].pim_record->matrix = matrix; return w;
     };
-    Config c; c.prefetch.policy = "pim_column"; c.prefetch.distance = 2;
+    Config c; c.prefetch.policy = "next_page"; c.prefetch.distance = 1;
     CoreConfig core; core.rob = 1; core.buffer = 1;
     auto a = simulate(make(0x220000), c, {}, core); auto b = simulate(make(0x240000), c, {}, core);
     const auto prefix = [](const Run& r) {

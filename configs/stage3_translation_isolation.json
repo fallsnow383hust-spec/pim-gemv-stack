@@ -5,7 +5,6 @@
   "pim": {
     "translation_queue": 32,
     "ready_queue": 32,
-    "translation_ports": 1,
     "latency": 32,
     "initiation_interval": 1,
     "engines": 1,
@@ -22,7 +21,7 @@
     "address_registers": "GPR address inputs are supplied live-ins in generated v8 slices; synthetic tests include real GPR producers",
     "data_path": "CPU loads/stores and PIM use the same stage2 MMU; CPU data latency fixed after translation; no stock data cache or DRAM timing",
     "ordering": "PIM/loads wait for older stores to retire; stores wait for older memory instructions to complete; no speculative disambiguation",
-    "translation_handoff": "address requests submitted at cycle end begin MMU lookup next cycle",
+    "translation_handoff": "each multi-address instruction continuously submits its derived addresses through the shared L1 DTLB request interface; submission bandwidth equals the MMU l1_dtlb lookup width, and requests submitted at cycle end begin MMU lookup next cycle",
     "pim_execution": "fixed L and per-engine II; separate bounded translation, ready and in-flight resources",
     "writeback": "ideal 128B return bandwidth; two ZMM versions completed atomically within one normal core completion slot",
     "faults": "stop at faulting ROB head; no faulting issue/commit; no OS handler or restart",

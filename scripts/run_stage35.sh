@@ -8,4 +8,4 @@ CHAMPSIM_DIR="${1:?Usage: bash scripts/run_stage35.sh /absolute/ChampSim-stage35
 DEPS_DIR="${2:?Pass the existing vcpkg dependency prefix}"
 "${PYTHON_BIN}" -m pimstack experiment --stage 35 --champsim-root "${CHAMPSIM_DIR}" --champsim-deps "${DEPS_DIR}" \
   --pipeline-profile "${ROOT_DIR}/configs/stage35_shared_hierarchy.json" \
-  --output "${3:-reports/stage35-server}" --artifacts "${4:-artifacts/stage35-server}"
+  --output "${3:-reports/stage35-multi-address-server}" --artifacts "${4:-artifacts/stage35-multi-address-server}"

@@ -169,7 +169,10 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     {"pim_issued", s.issued_pim}, {"tq_full_cycles", s.tq_full_cycles}, {"rq_full_cycles", s.rq_full_cycles},
     {"engine_blocked_cycles", s.engine_blocked_cycles}, {"cycle_partition", partition},
     {"tq_entry_cycles", s.tq_entry_cycles}, {"tq_blocked_entry_cycles", s.tq_blocked_entry_cycles},
-    {"translation_port_slots", s.translation_port_slots}, {"translation_ingress_block_cycles", s.translation_ingress_block_cycles},
+    {"shared_dtlb_request_width", mmu_config.l1_ports},
+    {"dtlb_request_slots", s.dtlb_request_slots}, {"dtlb_ingress_block_cycles", s.dtlb_ingress_block_cycles},
+    {"translation_groups_started", s.translation_groups_started},
+    {"mmu_config", {{"l1_ports", mmu_config.l1_ports}}},
     {"prefetch_drain_cycles", drain_ticks}, {"perfect_l1_counterfactual", config.perfect_l1},
     {"mmu", {{"walks", m.walks}, {"l1_hits", m.l1_hits}, {"pb_hits", m.pb_hits}, {"stlb_hits", m.stlb_hits},
       {"pte_references", m.pte_references}, {"memory_transactions", m.memory_transactions}, {"request_merges", m.request_merges},
@@ -218,6 +221,7 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
       {"filled", core_stamp(a.filled)}, {"first_use", core_stamp(a.first_use)}, {"page_shift", a.shift}, {"source", a.source}, {"outcome", a.outcome}});
   }
   run.summary["prefetch"] = {{"policy", config.prefetch.policy}, {"candidates", ps.candidates}, {"duplicate", ps.duplicate},
+    {"known_demand_duplicate", ps.known_demand_duplicate},
     {"queue_dropped", ps.queue_dropped}, {"invalid", ps.invalid}, {"issued", ps.issued}, {"walk_requests", ps.walk_requests},
     {"adjacent_installs", ps.adjacent_installs}, {"peak_queue", ps.peak_queue}, {"peak_outstanding", ps.peak_outstanding}, {"outcomes", outcomes}};
   if (hierarchy) {
@@ -248,13 +252,16 @@ json serialize(const Run& run) {
     const auto& r = *record;
     json j = {{"id", r.id}, {"pc", r.pc}, {"kind", static_cast<unsigned>(r.kind)},
       {"dispatched", stamp(r.dispatched)}, {"renamed", stamp(r.renamed)}, {"address_ready", stamp(r.address_ready)},
-      {"data_ready", stamp(r.data_ready)}, {"translations_done", stamp(r.translations_done)}, {"ready_queued", stamp(r.ready_queued)},
+      {"data_ready", stamp(r.data_ready)}, {"translation_issue_start", stamp(r.translation_issue_start)},
+      {"translation_issue_done", stamp(r.translation_issue_done)},
+      {"translation_issue_span_cycles", r.translation_issue_done == NEVER ? json(nullptr) : json(r.translation_issue_done - r.translation_issue_start + 1)},
+      {"translations_done", stamp(r.translations_done)}, {"ready_queued", stamp(r.ready_queued)},
       {"issued", stamp(r.issued)}, {"completed", stamp(r.completed)}, {"retired", stamp(r.retired)},
       {"physical_sources", r.physical_sources}, {"physical_destinations", r.physical_destinations}, {"source_producers", r.producers},
       {"translation_only_wait", r.translation_only_wait}, {"raw_only_wait", r.raw_only_wait}, {"joint_wait", r.joint_wait},
       {"engine", r.engine}, {"fault", r.fault}, {"addresses", json::array()}, {"data_accesses", json::array()}};
     for (const auto& a : r.addresses) j["addresses"].push_back({{"va", a.va}, {"pa", a.pa}, {"bytes", a.bytes},
-      {"write", a.write}, {"submitted", stamp(a.submitted)}, {"completed", stamp(a.completed)},
+      {"write", a.write}, {"submitted", stamp(a.submitted)}, {"submission_order", stamp(a.submission_order)}, {"completed", stamp(a.completed)},
       {"returned", a.returned}, {"fault", a.fault}, {"page_shift", a.page_shift}, {"path", a.path}});
     for (const auto& a : r.data_accesses) j["data_accesses"].push_back({{"token", a.token}, {"pa", a.pa}, {"bytes", a.bytes},
       {"write", a.write}, {"submitted", stamp(a.submitted)}, {"completed", stamp(a.completed)}});
@@ -272,7 +279,7 @@ int main(int argc, char** argv) {
     std::ifstream cfgfile(argv[1]); const auto j = json::parse(cfgfile);
     Config c; CoreConfig core;
     const auto& p = j.at("pim");
-    c.translation_queue = p.at("translation_queue"); c.ready_queue = p.at("ready_queue"); c.translation_ports = p.at("translation_ports");
+    c.translation_queue = p.at("translation_queue"); c.ready_queue = p.at("ready_queue");
     c.data_ports = p.value("data_ports", 1u);
     c.latency = p.at("latency"); c.initiation_interval = p.at("initiation_interval"); c.engines = p.at("engines"); c.inflight = p.at("inflight");
     c.cpu_memory_latency = p.at("cpu_memory_latency"); c.early_translation = p.at("early_translation"); c.ideal_translation = p.at("ideal_translation");

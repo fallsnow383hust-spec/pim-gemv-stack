@@ -59,13 +59,14 @@
   "stage2_timing": {
     "scope": "translation-isolation data-side model, not measured Xeon timings",
     "probe_order": ["L1 DTLB", "prefetch buffer", "STLB", "PSC", "PTE memory"],
-    "lookup_ports_per_cycle": {"l1_dtlb": 1, "prefetch_buffer": 1, "stlb": 1},
-    "ingress_requests": 32,
+    "lookup_ports_per_cycle": {"l1_dtlb": 4, "prefetch_buffer": 1, "stlb": 1},
+    "ingress_requests": 1088,
+    "ingress_requests_note": "transport retention bound, not a claimed Xeon structure: 32 PIM-TQ entries × (33 aligned demand segments + 1 reserved prefetch request), so this undocumented queue cannot prevent a full instruction from reaching the explicitly modeled DTLB/MSHR/PTW resources",
     "max_waiters_per_mshr": 32,
     "miss_allocations_per_level_per_cycle": 1,
     "walk_result_fills_per_cycle": 1,
     "demand_priority_quota": 8,
-    "arbitration": "FIFO within demand/prefetch class; when both eligible, at most quota consecutive demands before a prefetch",
+    "arbitration": "PIM sub-address demand requests use this same L1 DTLB request/lookup width; one multi-address instruction retains demand-injection ownership until its known sub-addresses are submitted. FIFO within MMU demand/prefetch class; when both eligible, at most quota consecutive demands before a prefetch",
     "mixed_page_index": "shared capacity; (VA >> candidate_page_shift) % sets; parallel candidate-set probes; ASID tagged",
     "request_merge_key": "ASID + 4KB VPN; no early huge-page-size oracle",
     "memory": {

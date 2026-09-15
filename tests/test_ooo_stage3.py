@@ -31,6 +31,7 @@ class Stage3AuditTests(unittest.TestCase):
             trace = read_trace(trace_path)
             rows, writer = [], {}
             naddresses = 0
+            submission_order = 0
             for ins in trace.events:
                 seq = ins["event_seq"] + 1
                 start = seq * 100
@@ -42,24 +43,32 @@ class Stage3AuditTests(unittest.TestCase):
                 else:
                     kind, naddr, accesses = 0, 0, []
                 addresses = []
-                for a in accesses:
+                for address_index, a in enumerate(accesses):
                     pte = trace.page_table.translate(a["va"])
                     addresses.append({"va": a["va"], "bytes": a["length"], "write": a["access"] == "W",
                         "pa": pte.pa_base + a["va"] - pte.va_base, "page_shift": pte.page_size.bit_length() - 1,
-                        "submitted": start + 2, "completed": start + 3, "path": "walk", "returned": True, "fault": False})
+                        "submitted": start + 2 + address_index // 4, "submission_order": submission_order,
+                        "completed": start + 3 + address_index // 4, "path": "walk", "returned": True, "fault": False})
+                    submission_order += 1
                 naddresses += len(addresses)
                 rows.append({"id": seq, "pc": ins["pc"], "kind": kind, "fault": False,
                     "dispatched": start, "renamed": start + 1, "address_ready": start + 1, "data_ready": start + 1,
-                    "translations_done": start + 3 if addresses else None, "issued": start + 4,
-                    "completed": start + 36, "retired": start + 37, "physical_sources": list(range(naddr + len(ins["source_registers"]))),
+                    "translation_issue_start": start + 2 if addresses else None,
+                    "translation_issue_done": max(a["submitted"] for a in addresses) if addresses else None,
+                    "translation_issue_span_cycles": max(a["submitted"] for a in addresses) - start - 1 if addresses else None,
+                    "translations_done": max(a["completed"] for a in addresses) if addresses else None, "issued": start + 20,
+                    "completed": start + 60, "retired": start + 61, "physical_sources": list(range(naddr + len(ins["source_registers"]))),
                     "physical_destinations": list(range(100, 100 + len(ins["destination_registers"]))),
                     "source_producers": [0] * naddr + [writer[reg] for reg in ins["source_registers"]], "engine": 0, "addresses": addresses})
                 for reg in ins["destination_registers"]:
                     writer[reg] = seq
             count = len(rows)
-            summary = {"status": "passed", "retired": count, "cycles": count * 100 + 37,
-                "cycle_partition": {"test": count * 100 + 37}, "peak_rob": 1, "peak_translation_queue": 1,
+            summary = {"status": "passed", "retired": count, "cycles": count * 100 + 61,
+                "cycle_partition": {"test": count * 100 + 61}, "peak_rob": 1, "peak_translation_queue": 1,
                 "peak_ready_queue": 1, "peak_pim_inflight": 1, "peak_stock_lq": 0,
+                "shared_dtlb_request_width": 4, "dtlb_request_slots": naddresses,
+                "translation_groups_started": sum(bool(row["addresses"]) for row in rows),
+                "mmu_config": {"l1_ports": 4},
                 "translation_requests": naddresses, "translation_responses": naddresses, "pim_issued": 1}
             audit = {"instructions": rows, "summary": summary}
             self.assertEqual(validate_audit(trace_path, audit, self.profile)["status"], "passed")

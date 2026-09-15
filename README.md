@@ -4,6 +4,9 @@ Implemented: **Stage 1 — ZMM-pair ISA/address traces (v8)**, **Stage 2 — fin
 **Stage 3 — actual ChampSim O3_CPU compute-slice integration**, and
 **Stage 3.5 — PTE/CPU-data shared ChampSim cache and DRAM hierarchy**.
 Actual stage-gate outcomes are recorded in the corresponding server reports.
+The prior Stage 3.5/4 round-robin timing results are superseded; see
+[the multi-address dispatch acceptance report](reports/MULTI_ADDRESS_DISPATCH_ACCEPTANCE.md)
+for the corrected instruction-level DTLB contract, tests and scope.
 
 The operator is `x[1,M] @ A[M,K] = y[1,K]`. A is ordinary padded column-major;
 no tile packing. Inputs are BF16, partial sums FP32, final stored outputs BF16.
@@ -26,7 +29,7 @@ and DRAM. A returned 64B PTE line remains cache-resident, but only the demanded
 descriptor can fill a TLB translation. The gate runs two native build modes,
 24 trace replays, PA/data-access auditing, determinism checks and all prior
 regressions. No translation prefetcher is enabled. See
-`reports/stage35-server/REPORT.md` and `configs/stage35_shared_hierarchy.json`.
+`reports/stage35-multi-address-server/REPORT.md` and `configs/stage35_shared_hierarchy.json`.
 
 PIM matrix/vector data service remains outside the CPU cache path in this
 translation-isolation stage; the input is still a compute slice rather than a
@@ -266,23 +269,23 @@ bash scripts/run_stage4.sh /home/xfy/projects/ChampSim-pim-stage3 \
   /home/xfy/projects/ChampSim/vcpkg_installed/x64-linux
 ```
 
-Read `reports/stage4-server/REPORT.md` and `results.json`; individual instruction,
-VA/PA and prediction audits are in `artifacts/stage4-server/*.audit.json`.
+Read `reports/stage4-multi-address-server/REPORT.md` and `results.json`; individual instruction,
+VA/PA and prediction audits are in `artifacts/stage4-multi-address-server/*.audit.json`.
 The runner also accepts a generated profile, MMU config and a v8 trace directly:
 
 ```bash
-artifacts/stage4-server/build-release/pim_ooo PROFILE_JSON MMU_CONFIG TRACE_JSONL OUTPUT_JSON
+artifacts/stage4-multi-address-server/build-release/pim_ooo PROFILE_JSON MMU_CONFIG TRACE_JSONL OUTPUT_JSON
 ```
 
-Policies are `none`, `next_page`, `pc_stride`, `adjacent_pte`, and `pim_column`.
-`pim_column` only looks ahead within the current address-ready PIM instruction.
-It does not read future trace records. These are mechanism baselines, not full
+Policies are `none`, `next_page`, `pc_stride`, and `adjacent_pte`. The former
+`pim_column` policy was removed because the target addresses are already known
+sub-addresses of the current instruction, not predictions. These are mechanism baselines, not full
 reproductions of ATP, SBFP, or Pythia. The older Python prefetch simulator is not
 used for these results. See [the precise contract](native/mmu/STAGE4.md).
 
 The suite tests four page policies and two register-blocking choices, adds a
 working set larger than the STLB, and reports prefetch-distance, PB-capacity,
-submission/L1-port, TQ-depth and perfect-L1 counterfactuals. It requires the prior
+unified DTLB request/lookup-width, TQ-depth and perfect-L1 counterfactuals. It requires the corrected
 Stage 3.5 audit files for 24 exact demand-only regressions; run Stage 3.5 first
 when reproducing on a fresh server checkout. Module copies in the ChampSim
 checkout must match this repository's `native/mmu` and `native/champsim_stage3`.

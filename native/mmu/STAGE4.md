@@ -11,15 +11,15 @@ Python `pimstack.prefetch` is an older, separate model and is not used here.
 | none | none | none |
 | next_page | an accepted demand VA and ASID | 4KB VPN + distance; main distance 1 |
 | pc_stride | accepted demand PC/ASID/VPN history | after two matching nonzero VPN deltas, VPN + delta × distance |
-| pim_column | accepted demand plus the current address-ready PIM descriptor | the same 64B segment offset in column `j + distance`, only within this instruction's valid columns |
 | adjacent_pte | a returned physical PTE cache line from a demand-led leaf lookup | other present leaf descriptors in that same 64B line, at the discovered page size |
 
 The stride table is keyed by PC and ASID, not by an oracle operand/loop label.
 Repeated equal VPNs do not train a zero stride. Table replacement is FIFO.
-`pim_column` is intra-instruction translation lookahead, not a predictor of future
-PIM instructions. It cannot read mb/kb, future records, page mappings, PA, or
-ground-truth footprint annotations. Matrix/vector identity comes from address
-expansion, not from assuming their VA ranges cannot overlap.
+Every accepted demand carries the set of 4KB VPNs already known from its owning
+multi-address instruction. A candidate matching one of these sibling demands is
+suppressed and counted as `known_demand_duplicate`; it is not credited as a
+prediction. The former `pim_column` policy was removed for exactly this reason:
+it renamed deterministic current-instruction address generation as prefetching.
 
 Ordinary predictive candidates use a 4KB VPN key without knowing leaf size.
 They traverse real L1/PB/STLB/PTW resources. A huge-page result is learned only
@@ -37,7 +37,15 @@ not total predictor logic area.
 Ordinary prefetch requests leave at least one ingress slot available to demand.
 All policies share the existing finite L1/STLB MSHRs, walkers, memory slots and
 demand-quota arbiters. MSHRs/walkers are not separately reserved for prefetch.
-The PIM demand-submission width and the MMU L1 tag-probe width are separate knobs.
+PIM demand submission and MMU L1 DTLB lookup share one width knob. The baseline
+is four requests/cycle; sensitivity points are 1, 2, 4, 8, and 33.
+The profile's 1088-request transport-retention bound is deliberately sized not
+to block the 33rd request of a full instruction; it is bookkeeping capacity for
+the 32-entry PIM translation queue, not an asserted Xeon microarchitectural
+queue. Finite L1/STLB MSHRs, PTW queue and walkers remain fully enforced.
+When the explicit PIM translation-queue depth is varied, this bookkeeping
+capacity scales as `34 × TQ depth`; otherwise a larger TQ would accidentally
+hit the smaller main-profile retention cap, confounding the sensitivity.
 
 Adjacent extraction does not generate an additional PTE memory read. A candidate
 waits at least two cycles after line return, then competes for the existing
@@ -92,10 +100,10 @@ to mutually exclusive reasons at cycle end; they are not wall-clock stall sums.
 `tq_full_cycles` retains its original dispatch-backpressure definition.
 
 `perfect_l1` retains address readiness, dependency scheduling, and configured
-VA-submission width, with one-cycle translation responses and no walks. It uses
+shared DTLB request width, with one-cycle translation responses and no walks. It uses
 the mapping oracle only as a labelled counterfactual. Main demand and prefetch
-experiments do not use it. Paired submission/L1-port sweeps, submission-only
-widening, TQ depth, PB capacity and prefetch distance are reported separately.
+experiments do not use it. Unified request/lookup-width sweeps, TQ depth, PB
+capacity and prefetch distance are reported separately.
 
 These are controlled GEMV compute slices with ideal instruction-cache service.
 PIM data service is still a fixed compute black box. No complete LLM interference

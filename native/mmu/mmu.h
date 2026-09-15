@@ -90,9 +90,14 @@ class MemoryPort {
 
 struct Request {
   u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false;
-  u64 pc = 0, instruction = 0, lookahead_va = 0;
-  bool has_lookahead = false;
+  u64 pc = 0, instruction = 0;
+  // All 4KB VPNs already known from this multi-address instruction. Predictors
+  // may not claim one of these sibling demands as a useful prefetch target.
+  std::vector<u64> known_instruction_vpns;
   u64 prefetch_ticket = 0;
+  Request(u64 tag_ = 0, u64 asid_ = 0, u64 va_ = 0,
+          Kind kind_ = Kind::Demand, bool write_ = false)
+      : tag(tag_), asid(asid_), va(va_), kind(kind_), write(write_) {}
 };
 struct PrefetchConfig {
   std::string policy = "none";
@@ -107,7 +112,7 @@ struct PrefetchAudit {
   std::string source, outcome = "queued";
 };
 struct PrefetchStats {
-  u64 candidates = 0, duplicate = 0, queue_dropped = 0, invalid = 0;
+  u64 candidates = 0, duplicate = 0, known_demand_duplicate = 0, queue_dropped = 0, invalid = 0;
   u64 issued = 0, walk_requests = 0, adjacent_installs = 0, peak_queue = 0, peak_outstanding = 0;
 };
 struct Response {

@@ -5,8 +5,7 @@
 
 namespace pim::mmu {
 void PrefetchConfig::validate() const {
-  if (policy != "none" && policy != "next_page" && policy != "pc_stride" &&
-      policy != "pim_column" && policy != "adjacent_pte")
+  if (policy != "none" && policy != "next_page" && policy != "pc_stride" && policy != "adjacent_pte")
     throw std::invalid_argument("unknown translation prefetch policy");
   if (!distance || distance > 32 || !queue || !outstanding || !issue_ports || !history || !adjacent_latency)
     throw std::invalid_argument("invalid prefetch resources/distance");
@@ -16,7 +15,14 @@ void Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
   ++prefetch_stats_.candidates;
   va &= ~u64{4095};
   if (!PageTable::canonical(va)) { ++prefetch_stats_.invalid; return; }
-  const auto key = std::make_pair(trigger.asid, va >> 12);
+  const u64 target_vpn = va >> 12;
+  if (std::find(trigger.known_instruction_vpns.begin(), trigger.known_instruction_vpns.end(), target_vpn) !=
+      trigger.known_instruction_vpns.end()) {
+    ++prefetch_stats_.duplicate;
+    ++prefetch_stats_.known_demand_duplicate;
+    return;
+  }
+  const auto key = std::make_pair(trigger.asid, target_vpn);
   if (std::find(recent_prefetch_.begin(), recent_prefetch_.end(), key) != recent_prefetch_.end()) {
     ++prefetch_stats_.duplicate; return;
   }
@@ -38,8 +44,6 @@ void Model::observe_demand(const Request& r) {
   if (prefetch_.policy == "next_page") {
     if (vpn <= (std::numeric_limits<u64>::max() >> 12) - prefetch_.distance)
       candidate(r, (vpn + prefetch_.distance) << 12);
-  } else if (prefetch_.policy == "pim_column") {
-    if (r.has_lookahead && (r.lookahead_va >> 12) != vpn) candidate(r, r.lookahead_va);
   } else {
     // FIFO PC table, observing actual accepted demand order. No PC splitting
     // by hidden operand labels and no access to future records or mappings.

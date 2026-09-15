@@ -55,6 +55,7 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
     require(summary["peak_stock_lq"] == 0, "isolation data accesses leaked into stock LQ/cache path")
     hierarchy_enabled = profile.get("memory_hierarchy", {}).get("enabled", False)
     writer, completed, per_pc, engine_last = {}, {}, {}, {}
+    global_submission_orders, per_cycle_submissions, instruction_intervals = [], {}, []
     previous_retire = 0
     total_addresses = total_data_accesses = pim_count = 0
     digest = hashlib.sha256()
@@ -105,6 +106,22 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
                 cursor += length
         require([(a["va"], a["bytes"], a["write"]) for a in row["addresses"]] == pieces, "incorrect internal address expansion")
         total_addresses += len(pieces)
+        if pieces:
+            for key in ("translation_issue_start", "translation_issue_done", "translation_issue_span_cycles"):
+                require(isinstance(row.get(key), int), f"missing multi-address injection timing {key}")
+            orders = [a.get("submission_order") for a in row["addresses"]]
+            require(all(isinstance(order, int) for order in orders), "missing global DTLB submission order")
+            require(orders == list(range(orders[0], orders[0] + len(orders))),
+                    "one instruction's translations were interleaved or reordered")
+            require(row["translation_issue_start"] == row["addresses"][0]["submitted"],
+                    "translation issue start is not the first submitted address")
+            require(row["translation_issue_done"] == row["addresses"][-1]["submitted"],
+                    "translation issue end is not the last submitted address")
+            require(row["translation_issue_span_cycles"] ==
+                    row["translation_issue_done"] - row["translation_issue_start"] + 1,
+                    "translation issue span is inconsistent")
+            instruction_intervals.append((orders[0], orders[-1], row["id"]))
+            global_submission_orders.extend(orders)
         for address in row["addresses"]:
             pte = pt.translate(address["va"])
             require(address["returned"] and not address["fault"], "missing/faulting translation")
@@ -114,6 +131,7 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
                 require(address["submitted"] >= row["data_ready"], "late-address ablation leaked early work")
             if not profile["pim"]["ideal_translation"]:
                 require("oracle" not in address["path"], "ideal oracle leaked into baseline")
+            per_cycle_submissions[address["submitted"]] = per_cycle_submissions.get(address["submitted"], 0) + 1
         if hierarchy_enabled and kind in (1, 2):
             expected_data = []
             for address in row["addresses"]:
@@ -146,7 +164,17 @@ def validate_audit(trace_path: str | Path, audit: dict, profile: dict) -> dict:
     for stamps in engine_last.values():
         stamps.sort()
         require(all(b - a >= profile["pim"]["initiation_interval"] for a, b in zip(stamps, stamps[1:])), "engine II violated")
+    dtlb_width = summary.get("shared_dtlb_request_width")
+    require(isinstance(dtlb_width, int) and dtlb_width > 0, "missing shared DTLB request width")
+    require(dtlb_width == summary["mmu_config"]["l1_ports"], "PIM submission width differs from DTLB lookup width")
+    require(all(count <= dtlb_width for count in per_cycle_submissions.values()), "shared DTLB request width exceeded")
+    require(sorted(global_submission_orders) == list(range(total_addresses)), "global DTLB submission order has gaps/duplicates")
+    instruction_intervals.sort()
+    require(all(left[1] < right[0] for left, right in zip(instruction_intervals, instruction_intervals[1:])),
+            "cross-instruction VA round-robin detected")
     require(summary["translation_requests"] == summary["translation_responses"] == total_addresses, "translation conservation")
+    require(summary["dtlb_request_slots"] == total_addresses, "DTLB request-slot accounting mismatch")
+    require(summary["translation_groups_started"] == len(instruction_intervals), "multi-address group accounting mismatch")
     if hierarchy_enabled:
         require(summary["data_requests"] == summary["data_responses"] == total_data_accesses, "CPU data-cache response conservation")
     require(summary["pim_issued"] == pim_count, "wrong PIM issue count")

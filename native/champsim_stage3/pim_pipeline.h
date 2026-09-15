@@ -9,7 +9,7 @@ using mmu::u64;
 constexpr u64 NEVER = ~u64{0};
 enum class Kind { Alu, Load, Store, Pim };
 struct Config {
-  unsigned translation_queue = 32, ready_queue = 32, translation_ports = 1, data_ports = 1;
+  unsigned translation_queue = 32, ready_queue = 32, data_ports = 1;
   unsigned latency = 32, initiation_interval = 1, engines = 1, inflight = 64;
   unsigned cpu_memory_latency = 1;
   bool early_translation = true, ideal_translation = false;
@@ -28,7 +28,7 @@ struct Access {
   u64 va, pa = 0;
   unsigned bytes;
   bool write = false, returned = false, fault = false;
-  u64 submitted = NEVER, completed = NEVER;
+  u64 submitted = NEVER, completed = NEVER, submission_order = NEVER;
   unsigned page_shift = 0;
   std::string path;
   int column = -1;
@@ -46,10 +46,12 @@ struct Record {
   unsigned valid_m = 32, valid_k = 32, cpu_bytes = 0, address_sources = 0;
   unsigned alu_latency = 1; // only overridden by explicitly synthetic unit tests
   std::vector<Access> addresses;
+  std::vector<u64> known_vpns;
   std::vector<DataAccess> data_accesses;
   std::vector<int> physical_sources, physical_destinations;
   std::vector<u64> producers;
   u64 dispatched = NEVER, renamed = NEVER, address_ready = NEVER, data_ready = NEVER;
+  u64 translation_issue_start = NEVER, translation_issue_done = NEVER;
   u64 translations_done = NEVER, ready_queued = NEVER, issued = NEVER, completed = NEVER, retired = NEVER;
   u64 translation_only_wait = 0, raw_only_wait = 0, joint_wait = 0;
   unsigned next_address = 0, returned = 0, next_data = 0, data_returned = 0, engine = 0;
@@ -62,7 +64,7 @@ struct Stats {
   u64 data_requests = 0, data_responses = 0, data_port_rejections = 0;
   u64 peak_tq = 0, peak_rq = 0, peak_inflight = 0;
   u64 tq_full_cycles = 0, rq_full_cycles = 0, engine_blocked_cycles = 0;
-  u64 translation_port_slots = 0, translation_ingress_block_cycles = 0;
+  u64 dtlb_request_slots = 0, dtlb_ingress_block_cycles = 0, translation_groups_started = 0;
   std::map<std::string, u64> tq_entry_cycles, tq_blocked_entry_cycles;
 };
 class Pipeline {
@@ -89,6 +91,7 @@ class Pipeline {
   bool ideal() const { return config_.ideal_translation; }
  private:
   Config config_;
+  unsigned dtlb_request_width_ = 1;
   mmu::Model mmu_;
   DataPort* data_memory_ = nullptr;
   mmu::PageTable ideal_table_;
@@ -97,7 +100,8 @@ class Pipeline {
   std::unordered_map<u64, std::pair<u64, unsigned>> pending_data_;
   std::vector<std::pair<u64, unsigned>> perfect_pending_;
   std::vector<u64> next_engine_issue_;
-  u64 now_ = 0, next_tag_ = 0, next_data_tag_ = 1, tq_ = 0, rq_ = 0, running_ = 0, cursor_ = 0, data_cursor_ = 0;
+  u64 now_ = 0, next_tag_ = 0, next_data_tag_ = 1, next_submission_order_ = 0;
+  u64 tq_ = 0, rq_ = 0, running_ = 0, translation_owner_ = 0, last_data_record_ = 0;
   bool dispatch_blocked_ = false, rq_blocked_ = false, engine_blocked_ = false;
   Stats stats_;
   void response(Record& record, unsigned index, const mmu::Response& response);

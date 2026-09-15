@@ -11,7 +11,6 @@
   "pim": {
     "translation_queue": 32,
     "ready_queue": 32,
-    "translation_ports": 1,
     "data_ports": 1,
     "latency": 32,
     "initiation_interval": 1,
@@ -78,6 +77,7 @@
     "ordinary_data": "CPU result loads and stores share cache ports, MSHRs, queues and DRAM with PTE traffic",
     "pim_data": "matrix/vector data service remains outside the CPU cache path; this stage isolates address-translation interference",
     "prefetch": "disabled; no translation-prefetch policy is evaluated in this stage",
-    "parameters": "explicit research-model parameters; all latency, capacity and bandwidth fields are sensitivity inputs"
+    "parameters": "explicit research-model parameters; all latency, capacity and bandwidth fields are sensitivity inputs",
+    "multi_address_dispatch": "one address-ready PIM instruction retains the shared DTLB request interface until every derived sub-address is submitted; already-submitted translations from multiple instructions may remain outstanding concurrently"
   }
 }

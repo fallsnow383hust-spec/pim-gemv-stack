@@ -1,4 +1,8 @@
-# Stage 4 结果解读：为什么预取有时有效、有时反而变慢
+# Stage 4 旧轮转模型分析（已废止）
+
+> 本报告使用了已确认错误的“PIM子地址跨指令逐VA round-robin”注入模型，不能作为论文数据。
+> 修正模型删除独立提交宽度和 `pim_column`，改为每条多地址指令连续占用共享DTLB请求接口；
+> 新结果见 `stage4-multi-address-server/REPORT.md`。下文仅保留为历史调试记录。
 
 本报告对应软件栈提交 `53b5777a5484aa7c9b7c1a859ad27bb757991c29`，
 ChampSim 提交 `68b05cc032de4cafbb372df64e850295a4ed12f6`。

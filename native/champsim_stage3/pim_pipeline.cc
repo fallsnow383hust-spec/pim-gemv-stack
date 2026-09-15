@@ -7,7 +7,7 @@ namespace {
 void require(bool value, const char* message) { if (!value) throw std::invalid_argument(message); }
 }
 void Config::validate() const {
-  for (auto value : {translation_queue, ready_queue, translation_ports, data_ports, latency,
+  for (auto value : {translation_queue, ready_queue, data_ports, latency,
                     initiation_interval, engines, inflight, cpu_memory_latency})
     require(value > 0, "PIM resource sizes and latencies must be positive");
   prefetch.validate();
@@ -20,7 +20,7 @@ void Record::expand() {
     require(bytes && va <= NEVER - bytes, "invalid byte range");
     while (bytes) {
       unsigned count = std::min(bytes, 4096u - static_cast<unsigned>(va % 4096));
-      addresses.push_back({va, 0, count, write, false, false, NEVER, NEVER, 0, {}, column});
+      addresses.push_back({va, 0, count, write, false, false, NEVER, NEVER, NEVER, 0, {}, column});
       va += count; bytes -= count;
     }
   };
@@ -34,9 +34,17 @@ void Record::expand() {
     require(cpu_bytes && cpu_bytes <= 64, "invalid CPU memory operand length");
     append(cpu_va, cpu_bytes, kind == Kind::Store);
   }
+  for (const auto& address : addresses) {
+    const u64 vpn = address.va >> 12;
+    if (std::find(known_vpns.begin(), known_vpns.end(), vpn) == known_vpns.end()) known_vpns.push_back(vpn);
+  }
 }
 Pipeline::Pipeline(Config config, mmu::Config mmu_config, mmu::MemoryPort* pte_memory, DataPort* data_memory)
-    : config_(config), mmu_(mmu_config, pte_memory, config.prefetch), data_memory_(data_memory), next_engine_issue_(config.engines, 0) { config_.validate(); }
+    : config_(config), dtlb_request_width_(mmu_config.l1_ports), mmu_(mmu_config, pte_memory, config.prefetch),
+      data_memory_(data_memory), next_engine_issue_(config.engines, 0) {
+  config_.validate();
+  require(dtlb_request_width_ > 0, "shared DTLB request width must be positive");
+}
 void Pipeline::map(const mmu::Entry& entry) {
   require(now_ == 0, "mapping changes/shootdowns are not supported after simulation starts");
   mmu_.map(entry);
@@ -138,22 +146,23 @@ void Pipeline::observe(Record& r, bool address_ready, bool all_sources_ready) {
   if (r.rq && !can_issue(r)) engine_blocked_ = true;
 }
 void Pipeline::finish_cycle() {
-  // Round-robin between admitted instructions, in-address order within each.
-  // Only already observed register-ready addresses may enter the MMU.
-  for (unsigned port = 0; port < config_.translation_ports; ++port) {
-    auto eligible = [&](const auto& p) {
-      const auto& r = *p.second;
-      return r.memory() && r.address_ready != NEVER &&
-        (config_.early_translation || r.data_ready != NEVER) && r.next_address < r.addresses.size();
-    };
-    auto it = records_.upper_bound(cursor_);
-    while (it != records_.end() && !eligible(*it)) ++it;
-    if (it == records_.end()) {
-      it = records_.begin();
-      while (it != records_.end() && !eligible(*it)) ++it;
+  // A multi-address memory instruction owns the shared DTLB request interface
+  // until all of its subrequests have been injected. Multiple instructions may
+  // have translations outstanding, but demand injection never follows A/B/A
+  // round-robin order. Only already observed register-ready addresses may enter.
+  const auto eligible = [&](const Record& r) {
+    return r.memory() && r.address_ready != NEVER &&
+      (config_.early_translation || r.data_ready != NEVER) && r.next_address < r.addresses.size();
+  };
+  for (unsigned port = 0; port < dtlb_request_width_; ++port) {
+    auto owner = translation_owner_ ? records_.find(translation_owner_) : records_.end();
+    if (owner == records_.end() || !eligible(*owner->second)) {
+      translation_owner_ = 0;
+      owner = std::find_if(records_.begin(), records_.end(), [&](const auto& item) { return eligible(*item.second); });
+      if (owner == records_.end()) break;
+      translation_owner_ = owner->first;
     }
-    if (it == records_.end()) break;
-    auto& r = *it->second;
+    auto& r = *owner->second;
     auto& a = r.addresses.at(r.next_address);
     if (config_.perfect_l1) {
       a.submitted = now_; perfect_pending_.emplace_back(r.id, r.next_address);
@@ -163,19 +172,21 @@ void Pipeline::finish_cycle() {
     } else {
       mmu::Request request{next_tag_, r.asid, a.va, mmu::Kind::Demand, a.write};
       request.pc = r.pc; request.instruction = r.id;
-      if (r.kind == Kind::Pim && a.column >= 0) {
-        const auto column = static_cast<unsigned>(a.column);
-        if (column < r.valid_k && a.va - (r.matrix + column * r.stride) < 64 &&
-            column + config_.prefetch.distance < r.valid_k) {
-          request.lookahead_va = a.va + config_.prefetch.distance * r.stride;
-          request.has_lookahead = true;
-        }
-      }
-      if (!mmu_.submit(request)) { ++stats_.translation_ingress_block_cycles; break; }
+      request.known_instruction_vpns = r.known_vpns;
+      if (!mmu_.submit(request)) { ++stats_.dtlb_ingress_block_cycles; break; }
       a.submitted = now_;
       pending_.emplace(next_tag_++, std::make_pair(r.id, r.next_address));
     }
-    cursor_ = r.id; ++r.next_address; ++stats_.translation_requests; ++stats_.translation_port_slots;
+    if (r.translation_issue_start == NEVER) {
+      r.translation_issue_start = now_;
+      ++stats_.translation_groups_started;
+    }
+    a.submission_order = next_submission_order_++;
+    ++r.next_address; ++stats_.translation_requests; ++stats_.dtlb_request_slots;
+    if (r.next_address == r.addresses.size()) {
+      r.translation_issue_done = now_;
+      translation_owner_ = 0;
+    }
   }
   // Ordinary CPU data enters the same finite cache/DRAM hierarchy as PTE
   // traffic after translation. PIM matrix/vector bytes remain at the PIM side;
@@ -186,7 +197,7 @@ void Pipeline::finish_cycle() {
       return (r.kind == Kind::Load || r.kind == Kind::Store) && r.translations_done != NEVER &&
         !r.fault && r.data_ready != NEVER && store_order_ready(r) && r.next_data < r.data_accesses.size();
     };
-    auto it = records_.upper_bound(data_cursor_);
+    auto it = records_.upper_bound(last_data_record_);
     while (it != records_.end() && !eligible(*it)) ++it;
     if (it == records_.end()) {
       it = records_.begin(); while (it != records_.end() && !eligible(*it)) ++it;
@@ -197,7 +208,7 @@ void Pipeline::finish_cycle() {
       ++stats_.data_port_rejections; break;
     }
     access.submitted = now_; pending_data_.emplace(access.token, std::make_pair(r.id, r.next_data));
-    data_cursor_ = r.id; ++r.next_data; ++stats_.data_requests;
+    last_data_record_ = r.id; ++r.next_data; ++stats_.data_requests;
   }
   stats_.peak_tq = std::max(stats_.peak_tq, tq_); stats_.peak_rq = std::max(stats_.peak_rq, rq_);
   stats_.peak_inflight = std::max(stats_.peak_inflight, running_);
@@ -254,7 +265,8 @@ void Pipeline::retire(Record& r) {
   require(r.completed != NEVER && !r.fault, "retiring fault/incomplete instruction");
   r.retired = now_; records_.erase(r.id);
 }
-bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && perfect_pending_.empty() && mmu_.idle() && !tq_ && !rq_ && !running_; }
+bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && perfect_pending_.empty() &&
+  mmu_.idle() && !tq_ && !rq_ && !running_ && !translation_owner_; }
 std::string Pipeline::head_reason(const Record& r) const {
   if (r.fault) return "fault";
   if (r.renamed == NEVER) return "rename_or_schedule";
