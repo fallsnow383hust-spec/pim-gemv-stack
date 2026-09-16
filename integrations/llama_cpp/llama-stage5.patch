@@ -1,0 +1,130 @@
+diff --git a/examples/simple/simple.cpp b/examples/simple/simple.cpp
+index 9f0a25d..d713906 100644
+--- a/examples/simple/simple.cpp
++++ b/examples/simple/simple.cpp
+@@ -109,6 +109,10 @@ int main(int argc, char ** argv) {
+     // initialize the context
+ 
+     llama_context_params ctx_params = llama_context_default_params();
++    // Stage 5 translation-isolation baseline: one application compute thread
++    // for both prompt processing and token generation.
++    ctx_params.n_threads = 1;
++    ctx_params.n_threads_batch = 1;
+     // n_ctx is the context size
+     ctx_params.n_ctx = n_prompt + n_predict - 1;
+     // n_batch is the maximum number of tokens that can be processed in a single call to llama_decode
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index 87a329f..1f8fa21 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -16,6 +16,11 @@
+ #include "ggml.h"
+ #include "common.h"
+ 
++#ifdef PIM_TRACE_STAGE5
++#include "pim_trace_marker.h"
++#include <stdatomic.h>
++#endif
++
+ #if defined(_MSC_VER) || defined(__MINGW32__)
+ #include <malloc.h> // using malloc.h with MSC/MINGW
+ #elif !defined(__FreeBSD__) && !defined(__NetBSD__) && !defined(__OpenBSD__)
+@@ -1431,6 +1436,36 @@ UseGgmlGemm2:;
+     // The first chunk comes from our thread_id, the rest will get auto-assigned.
+     int current_chunk = ith;
+ 
++#ifdef PIM_TRACE_STAGE5
++    static _Atomic uint64_t stage5_invocation = 1;
++    const bool stage5_pim_gemv =
++        ith == 0 && nth == 1 && src0->type == GGML_TYPE_BF16 &&
++        vec_dot_type == GGML_TYPE_BF16 && ne11 == 1 &&
++        ne02 == 1 && ne03 == 1 && ne12 == 1 && ne13 == 1 &&
++        ne00 > 0 && ne01 > 0 && ne00 <= UINT32_MAX && ne01 <= UINT32_MAX &&
++        nb01 % sizeof(ggml_bf16_t) == 0 &&
++        nb01 / sizeof(ggml_bf16_t) >= (size_t) ne00 &&
++        (nb01 / sizeof(ggml_bf16_t)) % 32 == 0;
++    pim_trace_gemv_descriptor stage5_descriptor = {0};
++    if (stage5_pim_gemv) {
++        const void * stage5_vector = src1->type == vec_dot_type ? src1->data : params->wdata;
++        stage5_descriptor.abi_version = PIM_TRACE_ABI_VERSION;
++        stage5_descriptor.struct_bytes = sizeof(stage5_descriptor);
++        stage5_descriptor.invocation_id = atomic_fetch_add_explicit(
++            &stage5_invocation, 1, memory_order_relaxed);
++        stage5_descriptor.matrix_va = (uint64_t) (uintptr_t) src0->data;
++        stage5_descriptor.vector_va = (uint64_t) (uintptr_t) stage5_vector;
++        stage5_descriptor.result_va = (uint64_t) (uintptr_t) dst->data;
++        stage5_descriptor.m = (uint32_t) ne00;
++        stage5_descriptor.k = (uint32_t) ne01;
++        stage5_descriptor.ldm_elements = (uint32_t) (nb01 / sizeof(ggml_bf16_t));
++        stage5_descriptor.accumulator_pairs = 4;
++        stage5_descriptor.beta = 0;
++        stage5_descriptor.result_storage = PIM_TRACE_RESULT_FP32;
++        pim_trace_gemv_begin(&stage5_descriptor);
++    }
++#endif
++
+     while (current_chunk < nchunk0 * nchunk1) {
+         const int64_t ith0 = current_chunk % nchunk0;
+         const int64_t ith1 = current_chunk / nchunk0;
+@@ -1457,6 +1492,12 @@ UseGgmlGemm2:;
+ 
+         current_chunk = atomic_fetch_add_explicit(&params->threadpool->current_chunk, 1, memory_order_relaxed);
+     }
++
++#ifdef PIM_TRACE_STAGE5
++    if (stage5_pim_gemv) {
++        pim_trace_gemv_end(stage5_descriptor.invocation_id);
++    }
++#endif
+ }
+ 
+ // ggml_compute_forward_mul_mat_id
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 6334f3c..97f2100 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -16,10 +16,16 @@
+ #include <cinttypes>
+ #include <cmath>
+ #include <cstring>
++#include <atomic>
++#include <cstdlib>
+ #include <limits>
+ #include <stdexcept>
+ #include <string>
+ 
++#ifdef PIM_TRACE_STAGE5
++#include "pim_trace_marker.h"
++#endif
++
+ //
+ // llama_context
+ //
+@@ -4249,7 +4255,27 @@ int32_t llama_encode(
+ int32_t llama_decode(
+         llama_context * ctx,
+           llama_batch   batch) {
++#ifdef PIM_TRACE_STAGE5
++    static std::atomic<uint64_t> single_token_decode_index{0};
++    bool stage5_trace = false;
++    if (batch.n_tokens == 1) {
++        const uint64_t index = single_token_decode_index.fetch_add(1, std::memory_order_relaxed);
++        if (const char * value = std::getenv("PIM_TRACE_DECODE_INDEX")) {
++            char * end = nullptr;
++            const uint64_t requested = std::strtoull(value, &end, 10);
++            stage5_trace = end != value && *end == '\0' && index == requested;
++        }
++    }
++    if (stage5_trace) {
++        pim_trace_roi_begin();
++    }
++#endif
+     const int ret = ctx->decode(batch);
++#ifdef PIM_TRACE_STAGE5
++    if (stage5_trace) {
++        pim_trace_roi_end();
++    }
++#endif
+     if (ret != 0 && ret != 1) {
+         LLAMA_LOG_ERROR("%s: failed to decode, ret = %d\n", __func__, ret);
+     }

@@ -6,7 +6,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pimstack.mixed_trace import CPU_TRACE_RECORD, MIXED_SCHEMA, build_mixed_trace
+from pimstack.mixed_trace import (
+    CPU_TRACE_RECORD,
+    MIXED_SCHEMA,
+    build_mixed_trace,
+    scan_mixed_trace,
+    write_mixed_trace,
+)
 
 
 def cpu_record(pc: int, src: tuple[int, ...] = (), dst: tuple[int, ...] = (), load: int = 0) -> bytes:
@@ -16,7 +22,8 @@ def cpu_record(pc: int, src: tuple[int, ...] = (), dst: tuple[int, ...] = (), lo
 
 
 class MixedTraceTests(unittest.TestCase):
-    def sidecar(self, path: Path, *, end_index: int = 1, violations: int = 0) -> None:
+    def sidecar(self, path: Path, *, end_index: int = 1, violations: int = 0,
+                result_dtype: str = "bf16") -> None:
         register_map = {f"zmm{i}": 64 + i for i in range(31)}
         register_map.update({f"r{i}": 100 + i for i in range(8, 12)})
         records = [
@@ -46,6 +53,7 @@ class MixedTraceTests(unittest.TestCase):
                 "ldm_elements": 64,
                 "accumulator_pairs": 2,
                 "beta": 0,
+                "result_dtype": result_dtype,
             },
             {
                 "event": "PIM_GEMV_END",
@@ -106,6 +114,22 @@ class MixedTraceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "reference instructions leaked"):
                 build_mixed_trace(cpu, sidecar)
 
+    def test_fp32_result_policy_stores_zmm_pairs_without_bf16_conversion(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cpu = root / "cpu.trace"
+            cpu.write_bytes(cpu_record(1) + cpu_record(2) + cpu_record(3))
+            sidecar = root / "markers.jsonl"
+            self.sidecar(sidecar, result_dtype="fp32")
+            records = build_mixed_trace(cpu, sidecar)
+            support = [x for x in records[2:] if x["event"] == "CPU_OP"]
+            self.assertFalse(any(x["operation"] == "VCVTNE2PS2BF16" for x in support))
+            stores = [x for x in support if x["operation"] == "VMOVUPS"]
+            self.assertEqual(len(stores), 5)
+            self.assertEqual([x["memory_bytes"] for x in stores], [64, 64, 64, 64, 4])
+            self.assertEqual(stores[0]["result_va"], 0x400000)
+            self.assertEqual(stores[-1]["result_va"], 0x400100)
+
     def test_rejects_multithread_activity(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -116,7 +140,25 @@ class MixedTraceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "non-owner"):
                 build_mixed_trace(cpu, sidecar)
 
+    def test_scan_and_streaming_writer_match_in_memory_counts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cpu = root / "cpu.trace"
+            cpu.write_bytes(cpu_record(1) + cpu_record(2) + cpu_record(3))
+            sidecar = root / "markers.jsonl"
+            self.sidecar(sidecar, result_dtype="fp32")
+            records = build_mixed_trace(cpu, sidecar)
+            scan = scan_mixed_trace(cpu, sidecar)
+            events = records[2:]
+            self.assertEqual(scan["total_instructions"], len(events))
+            self.assertEqual(scan["cpu_instructions"], 3)
+            self.assertEqual(scan["pim_invocations"], 1)
+            output = root / "mixed.jsonl"
+            written = write_mixed_trace(cpu, sidecar, output)
+            streamed = [json.loads(line) for line in output.read_text().splitlines()]
+            self.assertEqual(written["total_instructions"], len(events))
+            self.assertEqual(streamed, records)
+
 
 if __name__ == "__main__":
     unittest.main()
-

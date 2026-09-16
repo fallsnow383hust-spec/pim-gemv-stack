@@ -1,0 +1,56 @@
+{
+  "stage": "5.2-real-llm-1c1t",
+  "status": "accepted",
+  "date": "2026-09-16",
+  "llama_cpp_commit": "930e2fa5995789efbf249a8bf61325bb626e417b",
+  "model": {
+    "name": "SmolLM2-135M-BF16.gguf",
+    "sha256": "9d00c56fe60a70659db0d905dfec6b95ea52b8d5f3f8c9b1229448b04402e6bf"
+  },
+  "roi": {
+    "kind": "first single-token decode after prompt processing",
+    "core_id": 0,
+    "thread_id": 0,
+    "single_thread_violations": 0,
+    "core_migrations": 0,
+    "pim_invocations": 211,
+    "suppressed_reference_instructions": 29874864
+  },
+  "normalized_trace": {
+    "schema": "pim-mixed-trace-v9",
+    "cpu_instructions": 6500551,
+    "pim_instructions": 131328,
+    "pim_support_instructions": 25584,
+    "total_instructions": 6657463,
+    "mapped_4k_pages": 66661,
+    "lines_including_header_and_vm_map": 6657465,
+    "normalization_elapsed_seconds": 135.44,
+    "normalization_max_rss_kib": 188404
+  },
+  "gemv_shapes": [
+    {"m": 576, "k": 192, "ldm": 576, "result_dtype": "fp32", "count": 60},
+    {"m": 576, "k": 576, "ldm": 576, "result_dtype": "fp32", "count": 60},
+    {"m": 576, "k": 1536, "ldm": 576, "result_dtype": "fp32", "count": 60},
+    {"m": 1536, "k": 576, "ldm": 1536, "result_dtype": "fp32", "count": 30},
+    {"m": 576, "k": 49152, "ldm": 576, "result_dtype": "fp32", "count": 1}
+  ],
+  "artifacts": {
+    "cpu_trace": {
+      "bytes": 416035264,
+      "sha256": "74288eeb1923ebd31a9d32b7eed1160de991299aa7dccaf68ef5cf1f0e770c6f"
+    },
+    "markers": {
+      "bytes": 81109,
+      "sha256": "0ce99c9956154f29ddaa8c0c8f2b52db9c3b0511111b7cd62fea585aeedc14e7"
+    },
+    "mixed_jsonl": {
+      "bytes": 3990211226,
+      "sha256": "553db5719e54831d76c16ab247f1ddca4c287f202f4af953ac144418b1b14de5"
+    }
+  },
+  "limits": [
+    "controlled single-core single-application-thread baseline only",
+    "deterministic 4 KiB replay mapping is not measured Xeon physical placement",
+    "no ChampSim timing result is claimed in this stage"
+  ]
+}

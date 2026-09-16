@@ -57,7 +57,7 @@ int main(void) {
       .ldm_elements = LDM,
       .accumulator_pairs = 4,
       .beta = 0,
-      .reserved = 0,
+      .result_storage = PIM_TRACE_RESULT_BF16,
   };
 
   uint64_t checksum = 7;
@@ -79,4 +79,3 @@ int main(void) {
   free(matrix);
   return 0;
 }
-

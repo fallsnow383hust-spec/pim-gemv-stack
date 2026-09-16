@@ -112,10 +112,21 @@ def main() -> None:
     )
     mixed.add_argument("--cpu-trace", required=True, help="uncompressed 64-byte ChampSim input_instr stream")
     mixed.add_argument("--markers", required=True, help="pim_mix_tracer JSONL sidecar")
-    mixed.add_argument("--output", required=True, help="pim-mixed-trace-v9 JSONL output")
+    mixed.add_argument("--output", help="pim-mixed-trace-v9 JSONL output")
+    mixed.add_argument(
+        "--scan-only",
+        action="store_true",
+        help="validate/count the trace without writing multi-GB JSONL",
+    )
     def run_mix_trace(args):
-        from .mixed_trace import write_mixed_trace
-        print(json.dumps(write_mixed_trace(args.cpu_trace, args.markers, args.output), indent=2))
+        from .mixed_trace import scan_mixed_trace, write_mixed_trace
+        if args.scan_only:
+            result = scan_mixed_trace(args.cpu_trace, args.markers)
+        else:
+            if not args.output:
+                parser.error("mix-trace requires --output unless --scan-only is used")
+            result = write_mixed_trace(args.cpu_trace, args.markers, args.output)
+        print(json.dumps(result, indent=2))
     mixed.set_defaults(func=run_mix_trace)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")

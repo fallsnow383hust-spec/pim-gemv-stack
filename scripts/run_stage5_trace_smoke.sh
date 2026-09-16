@@ -9,6 +9,7 @@ fi
 pin_root=$(realpath "$1")
 champsim_root=$(realpath "$2")
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+python_bin=${PYTHON:-"$repo_root/.venv/bin/python"}
 out="$repo_root/artifacts/stage5-1c1t-smoke"
 report="$repo_root/reports/stage5-1c1t-smoke"
 mkdir -p "$out"
@@ -28,12 +29,12 @@ taskset -c "$core" "$pin_root/pin" \
   -o "$out/cpu.trace" -marker_output "$out/markers.jsonl" \
   -t 1000000 -- "$out/reference_workload" | tee "$out/workload.log"
 
-python -m pimstack mix-trace \
+"$python_bin" -m pimstack mix-trace \
   --cpu-trace "$out/cpu.trace" \
   --markers "$out/markers.jsonl" \
   --output "$out/mixed.jsonl" | tee "$out/normalize.log"
 
-python - "$out/markers.jsonl" "$out/mixed.jsonl" "$report/results.json" <<'PY' | tee "$report/smoke.log"
+"$python_bin" - "$out/markers.jsonl" "$out/mixed.jsonl" "$report/results.json" <<'PY' | tee "$report/smoke.log"
 import json, sys
 from pathlib import Path
 markers = [json.loads(x) for x in Path(sys.argv[1]).read_text().splitlines()]

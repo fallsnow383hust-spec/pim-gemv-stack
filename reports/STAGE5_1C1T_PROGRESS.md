@@ -13,9 +13,9 @@ Stage 5 首先固定为一个进程、一个应用线程、一个固定物理核
 | 子阶段 | 内容 | 状态 | 验收证据 |
 |---|---|---|---|
 | 5.1a | marker ABI、Pin 过滤、上游 64B CPU trace + JSONL sidecar | 服务器验收通过 | Pin 4.4 编译通过；begin/end 均位于 CPU index 1300，参考实现无泄漏 |
-| 5.1b | sidecar + CPU trace 归一化为 `pim-mixed-trace-v9` | 结构与过滤验收通过；尚非最终 timing trace | 3 项新增测试与 29 项全量 Python 回归通过；单调 `event_seq` 与 CPU/PIM 插入顺序通过 |
+| 5.1b | sidecar + CPU trace 归一化为 `pim-mixed-trace-v9` | 服务器验收通过 | 流式双遍正规化；650 万事件仅使用 188,404 KiB 峰值内存；单调 `event_seq` 与 CPU/PIM 插入顺序通过 |
 | 5.1c | reference workload 端到端 smoke | 服务器验收通过 | 固定 core 0；数值检查通过；CPU、PIM 与 support 指令同时存在 |
-| 5.2 | 真实 LLM 前端（batch=1、单 token decode） | 未开始 | 服务器尚无 PyTorch/Transformers/llama.cpp 和模型；不能写成已完成 |
+| 5.2 | 真实 LLM 前端（单 token decode） | **第一阶段服务器验收通过** | llama.cpp + SmolLM2-135M BF16；211 个真实 GEMV；严格 1C1T；完整 3.99 GB v9 trace 已生成 |
 | 5.3 | ChampSim 读取 v9 混合 trace 并重做翻译瓶颈分析 | 未开始 | 不能使用 Stage 4 纯 compute-slice 结果冒充混合 workload 结果 |
 
 ## 关键契约
@@ -30,7 +30,9 @@ Stage 5 首先固定为一个进程、一个应用线程、一个固定物理核
 
 - 服务器：Intel Xeon 6 主机，SSH `xfy@100.101.227.27`。
 - 现有：`perf`、`taskset`、`numactl`、GCC 15、Python 3.14。
-- 缺失：系统中未发现 Intel Pin、DynamoRIO、PyTorch、Transformers、llama.cpp。
+- 已安装外部依赖：Intel Pin 4.4 与 llama.cpp；工具和模型均不提交 Git。
+- 真实前端：llama.cpp 固定到 commit `930e2fa5995789efbf249a8bf61325bb626e417b`。
+- 真实模型：`SmolLM2-135M-BF16.gguf`，259 MB，SHA-256 为 `9d00c56fe60a70659db0d905dfec6b95ea52b8d5f3f8c9b1229448b04402e6bf`。
 - 选择：使用 Intel 官方 Pin 4.4 工具包；它是 x86-64 用户态动态二进制插桩工具。工具包作为外部依赖放在服务器项目依赖目录，不提交 Git。
 
 ## 2026-09-16 服务器验收结果
@@ -49,17 +51,69 @@ Stage 5 首先固定为一个进程、一个应用线程、一个固定物理核
 
 小型结构化结果写入 `reports/stage5-1c1t-smoke/results.json`；大体积 `cpu.trace` 与 `mixed.jsonl` 只保存在忽略的 `artifacts/stage5-1c1t-smoke/`。
 
+## 2026-09-16 真实 LLM 第一阶段验收
+
+### 为什么换掉 `llama-cli`
+
+首轮 `llama-cli -t 1 -tb 1` 虽然只有一个计算 worker，却在 ROI 内留下
+337,231 条非 owner 应用线程指令。它们来自 CLI 控制/UI 与计算线程并存，
+因此该 trace 被严格验收器拒绝，不能通过“悄悄过滤”冒充单线程结果。
+
+正式 baseline 改用 llama.cpp 官方同步 `llama-simple`：在 context 中显式设置
+`n_threads=1` 和 `n_threads_batch=1`，并用 `taskset -c 0` 固定进程。第二轮结果
+只有 Pin thread 0，`single_thread_violations=0`，`core_migrations=0`。这说明
+当前 5.2 是严格的 1 core / 1 application compute thread，而不是笼统地把
+`-t 1` 当作证明。
+
+### 工作负载与 lowering
+
+- prompt：`The capital of France is`；生成 2 token；ROI 选择第一条单 token decode。
+- 权重与向量输入：BF16；FP32 累加；llama.cpp 目的 tensor 为 FP32，因此本轮
+  使用 FP32 结果存储策略。没有把真实 FP32 结果伪装成 BF16。
+- 标记到 211 个满足契约的 dense GEMV。CPU reference kernel 仍真实执行以保证
+  模型输出正确，但其 29,874,864 条动态指令由 Pin 过滤并在相同程序位置替换为
+  PIM lowering。
+- 真实 shape 分布：`(M,K,LDM)=(576,192,576)` 60 次、`(576,576,576)`
+  60 次、`(576,1536,576)` 60 次、`(1536,576,1536)` 30 次、
+  `(576,49152,576)` 1 次。
+
+### 正式产物
+
+服务器目录：`artifacts/stage5-llm-smollm2-simple-1c1t/`。
+
+| 产物 | 大小 | SHA-256 / 含义 |
+|---|---:|---|
+| `cpu.trace` | 416,035,264 B | `74288eeb1923ebd31a9d32b7eed1160de991299aa7dccaf68ef5cf1f0e770c6f`；6,500,551 条 64B CPU 记录 |
+| `markers.jsonl` | 81,109 B | `0ce99c9956154f29ddaa8c0c8f2b52db9c3b0511111b7cd62fea585aeedc14e7`；211 对 GEMV marker |
+| `mixed.jsonl` | 3,990,211,226 B | `553db5719e54831d76c16ab247f1ddca4c287f202f4af953ac144418b1b14de5`；完整 v9 混合 trace |
+
+正规化结果共有 6,657,463 条架构事件：6,500,551 条普通 CPU 指令、
+131,328 条 PIM 宏指令和 25,584 条 ZMM 初始化/FP32 写回 support 指令；加上
+header 与 VM map 共 6,657,465 行。4 KiB replay 映射覆盖 66,661 页。流式双遍
+正规化耗时 2:15.44，峰值 RSS 188,404 KiB；`--scan-only` 完整扫描耗时
+48.42 秒，峰值 RSS 165,300 KiB。
+
+可复现集成位于 `integrations/llama_cpp/`，运行入口为
+`scripts/run_stage5_llama_trace.sh`。补丁固定到上述 llama.cpp commit，避免依赖
+服务器上未记录的手工源码状态。
+
 ## 当前不能声称的结论
 
-- 还没有真实 LLM CPU/PIM 混合 trace。
 - 还没有 v9 trace 的 ChampSim 时序结果。
-- 当前 whole-GEMV marker 会一次性插入 PIM/ZMM compute slice；每条 PIM 之间的动态 GPR 地址更新以及 mask/config setup 尚未成为真实 CPU 指令。因此当前 v9 smoke 用于验证过滤、交错和 schema，不能直接作为最终 timing trace。
+- 当前 whole-GEMV marker 会在该动态程序点展开 PIM/ZMM compute slice；每条 PIM
+  之间的动态 GPR 地址更新以及 mask/config setup 尚未成为真实 CPU 指令。报告中
+  已在 header 的 `omitted_pim_support` 明示，不能在 ChampSim 阶段忘记这项边界。
 - 还没有比较混合 workload 下 demand-only 与翻译预取器。
 - 还不能判断真实 LLM 干扰使 TLB miss、PTW queue 或共享 cache/DRAM 中哪一项成为主导。
+- 当前只有受控 1C1T baseline；它不能代表生产环境多线程、多核或多请求 serving。
 
 ## 下一验收动作
 
-1. 将已通过的 5.1 代码、报告和小型结果提交 Stage 5 分支并推送 GitHub。
-2. 选择并固定真实 LLM 前端、模型、上下文长度和 token 数，再进入 5.2。
-3. 在 LLM 前端中只标记满足 BF16 column-major 契约的 GEMV；不把其他 GEMM/量化 kernel 偷换成 PIM。
-4. 完成 v9 ChampSim reader 后，才重做混合 workload 的翻译关键路径与预取比较。
+1. 提交并推送 5.2 的 FP32 结果策略、线程诊断、llama.cpp 可复现补丁、流式
+   normalizer 和本报告。
+2. Stage 5.3 让 ChampSim 直接读取紧凑 CPU trace + marker sidecar，或逐条读取 v9，
+   不把 3.99 GB JSONL 一次性载入内存。
+3. 在真实混合 workload 上先重做 demand-only 地址翻译关键路径分解，再加入
+   translation prefetch；旧 Stage 4 纯 PIM compute-slice 数字不得继续冒充真实结果。
+4. 1C1T baseline 稳定后，再分别扩展 SMT、同核多软件线程、多核和多请求，
+   每次只改变一个并发维度。

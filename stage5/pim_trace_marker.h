@@ -8,12 +8,14 @@
 #error "Stage 5 marker ABI currently supports x86-64 only"
 #endif
 
-#define PIM_TRACE_ABI_VERSION 1u
+#define PIM_TRACE_ABI_VERSION 2u
 #define PIM_TRACE_MAGIC_BASE UINT64_C(0x50494d5400000000)
 #define PIM_TRACE_ROI_BEGIN (PIM_TRACE_MAGIC_BASE | UINT64_C(0x01))
 #define PIM_TRACE_ROI_END (PIM_TRACE_MAGIC_BASE | UINT64_C(0x02))
 #define PIM_TRACE_GEMV_BEGIN (PIM_TRACE_MAGIC_BASE | UINT64_C(0x10))
 #define PIM_TRACE_GEMV_END (PIM_TRACE_MAGIC_BASE | UINT64_C(0x11))
+#define PIM_TRACE_RESULT_BF16 0u
+#define PIM_TRACE_RESULT_FP32 1u
 
 typedef struct pim_trace_gemv_descriptor {
   uint32_t abi_version;
@@ -27,7 +29,7 @@ typedef struct pim_trace_gemv_descriptor {
   uint32_t ldm_elements;
   uint32_t accumulator_pairs;
   uint32_t beta;
-  uint32_t reserved;
+  uint32_t result_storage;
 } pim_trace_gemv_descriptor;
 
 static inline __attribute__((always_inline)) void
@@ -70,4 +72,3 @@ static inline void pim_trace_gemv_end(uint64_t invocation_id) {
 }
 
 #endif
-

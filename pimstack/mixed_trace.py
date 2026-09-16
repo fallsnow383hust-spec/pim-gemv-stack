@@ -48,6 +48,7 @@ class GemvMarker:
     ldm_elements: int
     accumulator_pairs: int
     beta: int
+    result_dtype: str
 
     @classmethod
     def from_json(cls, value: dict) -> "GemvMarker":
@@ -68,7 +69,12 @@ class GemvMarker:
         missing = fields - value.keys()
         if missing:
             raise ValueError(f"PIM_GEMV_BEGIN missing fields: {sorted(missing)}")
-        result = cls(**{name: int(value[name]) for name in fields})
+        if "result_dtype" not in value:
+            raise ValueError("PIM_GEMV_BEGIN missing result_dtype")
+        result = cls(
+            **{name: int(value[name]) for name in fields},
+            result_dtype=str(value["result_dtype"]),
+        )
         if result.m <= 0 or result.k <= 0:
             raise ValueError("GEMV M and K must be positive")
         if result.ldm_elements < result.m or result.ldm_elements % 32:
@@ -77,6 +83,8 @@ class GemvMarker:
             raise ValueError("accumulator_pairs must be in [1, 15]")
         if result.beta not in (0, 1):
             raise ValueError("beta must be 0 or 1")
+        if result.result_dtype not in ("bf16", "fp32"):
+            raise ValueError("result_dtype must be bf16 or fp32")
         for name in ("matrix_va", "vector_va", "result_va"):
             if getattr(result, name) & 1:
                 raise ValueError(f"{name} must be BF16 aligned")
@@ -249,40 +257,86 @@ def _retarget_pim_records(marker: GemvMarker, register_map: dict[str, int]) -> l
                 record.pop(key, None)
         else:
             record["address_source_registers"] = []
-            if record.get("result_va") is not None:
+            if marker.result_dtype == "fp32" and record["operation"] in (
+                "VCVTNE2PS2BF16",
+                "VMOVDQU16",
+            ):
+                pass
+            elif record.get("result_va") is not None:
                 offset = int(record["result_va"]) - old_result_base
                 record["result_va"] = marker.result_va + offset
                 record["address_source_registers"] = [
                     _register_id("r11", register_map)
                 ]
         records.append(record)
+
+    if marker.result_dtype == "fp32":
+        fp32_records: list[dict] = []
+        for record in records:
+            if record["event"] != "CPU_OP" or record["operation"] not in (
+                "VCVTNE2PS2BF16",
+                "VMOVDQU16",
+            ):
+                fp32_records.append(record)
+                continue
+            if record["operation"] == "VCVTNE2PS2BF16":
+                continue
+            slot = int(record["slot"])
+            kb = int(record["kb"])
+            valid_outputs = int(record["valid_outputs"])
+            for half in range(2):
+                valid_lanes = min(16, max(0, valid_outputs - 16 * half))
+                if not valid_lanes:
+                    continue
+                store = copy.deepcopy(record)
+                register = _register_id(f"zmm{2 * slot + half}", register_map)
+                result_va = marker.result_va + kb * 32 * 4 + half * 16 * 4
+                store.update(
+                    operation="VMOVUPS",
+                    source_registers=[register],
+                    destination_registers=[],
+                    address_source_registers=[_register_id("r11", register_map)],
+                    result_va=result_va,
+                    valid_lanes=valid_lanes,
+                    memory_bytes=valid_lanes * 4,
+                    asm=f"vmovups [{result_va:#x}], zmm{2 * slot + half}",
+                    result_storage="fp32",
+                )
+                fp32_records.append(store)
+        records = fp32_records
     return records
+
+
+def _raw_dependency(
+    event: dict, last_writer: dict[int, int], event_seq: int
+) -> None:
+    sources = list(event.get("source_registers", [])) + list(
+        event.get("address_source_registers", [])
+    )
+    seen: set[int] = set()
+    dependencies: list[dict] = []
+    for register in sources:
+        register = int(register)
+        if register in seen:
+            continue
+        seen.add(register)
+        if register in last_writer:
+            dependencies.append(
+                {
+                    "register": register,
+                    "predecessor_event_seq": last_writer[register],
+                    "kind": "true-RAW",
+                }
+            )
+    event["register_dependencies"] = dependencies
+    for register in event.get("destination_registers", []):
+        last_writer[int(register)] = event_seq
 
 
 def _raw_dependencies(events: list[dict]) -> None:
     last_writer: dict[int, int] = {}
     for event in events:
-        sources = list(event.get("source_registers", [])) + list(
-            event.get("address_source_registers", [])
-        )
-        seen: set[int] = set()
-        dependencies: list[dict] = []
-        for register in sources:
-            register = int(register)
-            if register in seen:
-                continue
-            seen.add(register)
-            if register in last_writer:
-                dependencies.append(
-                    {
-                        "register": register,
-                        "predecessor_event_seq": last_writer[register],
-                        "kind": "true-RAW",
-                    }
-                )
-        event["register_dependencies"] = dependencies
-        for register in event.get("destination_registers", []):
-            last_writer[int(register)] = int(event["event_seq"])
+        _raw_dependency(event, last_writer, int(event["event_seq"]))
 
 
 def _memory_intervals(event: dict) -> Iterable[tuple[int, int]]:
@@ -300,6 +354,8 @@ def _memory_intervals(event: dict) -> Iterable[tuple[int, int]]:
             yield int(event["result_va"]), 2 * int(event["valid_lanes"])
         elif event["operation"] == "VMOVDQU16":
             yield int(event["result_va"]), 2 * int(event["valid_outputs"])
+        elif event["operation"] == "VMOVUPS":
+            yield int(event["result_va"]), 4 * int(event["valid_lanes"])
 
 
 def _mapped_vpns(events: list[dict]) -> list[int]:
@@ -341,39 +397,47 @@ def _vm_map(vpns: list[int], asid: int = 1) -> dict:
     }
 
 
-def build_mixed_trace(cpu_trace: str | Path, marker_sidecar: str | Path) -> list[dict]:
+def _source(
+    cpu_trace: str | Path, marker_sidecar: str | Path
+) -> tuple[dict, list[GemvMarker], dict]:
     meta, markers, summary = read_marker_sidecar(marker_sidecar)
-    cpu = list(read_cpu_trace(cpu_trace))
-    if len(cpu) != int(summary["cpu_instructions"]):
+    trace_bytes = Path(cpu_trace).stat().st_size
+    if trace_bytes % CPU_TRACE_RECORD.size:
+        raise ValueError("truncated 64-byte CPU trace record")
+    if trace_bytes // CPU_TRACE_RECORD.size != int(summary["cpu_instructions"]):
         raise ValueError("binary CPU trace count does not match marker summary")
+    return meta, markers, summary
+
+
+def _interleaved_events(
+    cpu_trace: str | Path, meta: dict, markers: list[GemvMarker]
+) -> Iterator[dict]:
     register_map = {str(k): int(v) for k, v in meta.get("register_map", {}).items()}
     by_position: dict[int, list[GemvMarker]] = {}
     for marker in markers:
-        if not 0 <= marker.cpu_instruction_index <= len(cpu):
-            raise ValueError("PIM marker position is outside CPU trace")
         by_position.setdefault(marker.cpu_instruction_index, []).append(marker)
 
-    events: list[dict] = []
-    for position in range(len(cpu) + 1):
+    position = 0
+    for record in read_cpu_trace(cpu_trace):
         for marker in by_position.get(position, []):
-            events.extend(_retarget_pim_records(marker, register_map))
-        if position < len(cpu):
-            record = cpu[position]
-            record.update(
-                core_id=int(meta["core_id"]),
-                thread_id=int(meta["thread_id"]),
-                asid=1,
-                origin="Pin CPU instruction outside PIM reference region",
-                address_source_registers=[],
-            )
-            events.append(record)
+            yield from _retarget_pim_records(marker, register_map)
+        record.update(
+            core_id=int(meta["core_id"]),
+            thread_id=int(meta["thread_id"]),
+            asid=1,
+            origin="Pin CPU instruction outside PIM reference region",
+            address_source_registers=[],
+        )
+        yield record
+        position += 1
+    for marker in by_position.get(position, []):
+        yield from _retarget_pim_records(marker, register_map)
+    if any(marker.cpu_instruction_index > position for marker in markers):
+        raise ValueError("PIM marker position is outside CPU trace")
 
-    for event_seq, event in enumerate(events):
-        event["event_seq"] = event_seq
-        event["rob_entries"] = 1
-    _raw_dependencies(events)
-    vpns = _mapped_vpns(events)
-    header = {
+
+def _header(meta: dict, markers: list[GemvMarker], summary: dict) -> dict:
+    return {
         "event": "TRACE_HEADER",
         "schema": MIXED_SCHEMA,
         "cores": 1,
@@ -394,31 +458,91 @@ def build_mixed_trace(cpu_trace: str | Path, marker_sidecar: str | Path) -> list
             summary["suppressed_reference_instructions"]
         ),
         "pim_invocations": len(markers),
+        "result_storage_modes": sorted({marker.result_dtype for marker in markers}),
         "note": "Replay PA mapping is an explicit experiment model, not measured Xeon physical placement.",
     }
-    return [header, _vm_map(vpns), *events]
+
+
+def _scan(
+    cpu_trace: str | Path, meta: dict, markers: list[GemvMarker]
+) -> tuple[list[int], dict[str, int]]:
+    vpns: set[int] = set()
+    counts = {"cpu_instructions": 0, "pim_instructions": 0,
+              "pim_support_instructions": 0, "total_instructions": 0}
+    for event in _interleaved_events(cpu_trace, meta, markers):
+        counts["total_instructions"] += 1
+        if event["event"] == "CPU_INSTR":
+            counts["cpu_instructions"] += 1
+        elif event["event"] == "PIM_OP":
+            counts["pim_instructions"] += 1
+        elif event["event"] == "CPU_OP":
+            counts["pim_support_instructions"] += 1
+        for va, length in _memory_intervals(event):
+            if length <= 0:
+                continue
+            first = va // PAGE_SIZE
+            last = (va + length - 1) // PAGE_SIZE
+            vpns.update(range(first, last + 1))
+    return sorted(vpns), counts
+
+
+def scan_mixed_trace(cpu_trace: str | Path, marker_sidecar: str | Path) -> dict:
+    """Validate and count a real trace without materializing multi-GB JSONL."""
+
+    meta, markers, summary = _source(cpu_trace, marker_sidecar)
+    vpns, counts = _scan(cpu_trace, meta, markers)
+    return {
+        "schema": MIXED_SCHEMA,
+        **counts,
+        "pim_invocations": len(markers),
+        "suppressed_reference_instructions": int(
+            summary["suppressed_reference_instructions"]
+        ),
+        "mapped_4k_pages": len(vpns),
+        "single_thread_violations": int(summary["single_thread_violations"]),
+        "core_migrations": int(summary["core_migrations"]),
+        "core_id": int(meta["core_id"]),
+        "thread_id": int(meta["thread_id"]),
+    }
+
+
+def build_mixed_trace(cpu_trace: str | Path, marker_sidecar: str | Path) -> list[dict]:
+    """Build an in-memory trace for tests and small workloads."""
+
+    meta, markers, summary = _source(cpu_trace, marker_sidecar)
+    events = list(_interleaved_events(cpu_trace, meta, markers))
+
+    for event_seq, event in enumerate(events):
+        event["event_seq"] = event_seq
+        event["rob_entries"] = 1
+    _raw_dependencies(events)
+    vpns = _mapped_vpns(events)
+    return [_header(meta, markers, summary), _vm_map(vpns), *events]
 
 
 def write_mixed_trace(
     cpu_trace: str | Path, marker_sidecar: str | Path, output: str | Path
 ) -> dict:
-    records = build_mixed_trace(cpu_trace, marker_sidecar)
+    meta, markers, summary = _source(cpu_trace, marker_sidecar)
+    vpns, counts = _scan(cpu_trace, meta, markers)
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as handle:
-        for record in records:
+        for record in (_header(meta, markers, summary), _vm_map(vpns)):
             handle.write(json.dumps(record, sort_keys=True, ensure_ascii=False))
             handle.write("\n")
-    events = records[2:]
+        last_writer: dict[int, int] = {}
+        for event_seq, event in enumerate(
+            _interleaved_events(cpu_trace, meta, markers)
+        ):
+            event["event_seq"] = event_seq
+            event["rob_entries"] = 1
+            _raw_dependency(event, last_writer, event_seq)
+            handle.write(json.dumps(event, sort_keys=True, ensure_ascii=False))
+            handle.write("\n")
     return {
         "trace": str(path),
-        "schema": records[0]["schema"],
-        "cpu_instructions": sum(x["event"] == "CPU_INSTR" for x in events),
-        "pim_instructions": sum(x["event"] == "PIM_OP" for x in events),
-        "pim_support_instructions": sum(x["event"] == "CPU_OP" for x in events),
-        "total_instructions": len(events),
-        "mapped_4k_pages": sum(
-            int(segment["length"]) // PAGE_SIZE
-            for segment in records[1]["segments"]
-        ),
+        "schema": MIXED_SCHEMA,
+        **counts,
+        "mapped_4k_pages": len(vpns),
     }
