@@ -106,6 +106,18 @@ def main() -> None:
         print(json.dumps(validate_trace(args.trace), indent=2))
     validate.set_defaults(func=run_validate)
 
+    mixed = sub.add_parser(
+        "mix-trace",
+        help="replace marker-filtered CPU reference GEMV regions with PIM instructions",
+    )
+    mixed.add_argument("--cpu-trace", required=True, help="uncompressed 64-byte ChampSim input_instr stream")
+    mixed.add_argument("--markers", required=True, help="pim_mix_tracer JSONL sidecar")
+    mixed.add_argument("--output", required=True, help="pim-mixed-trace-v9 JSONL output")
+    def run_mix_trace(args):
+        from .mixed_trace import write_mixed_trace
+        print(json.dumps(write_mixed_trace(args.cpu_trace, args.markers, args.output), indent=2))
+    mixed.set_defaults(func=run_mix_trace)
+
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
     experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35, 4], required=True,
                             help="implemented gate; use 35 for Stage 3.5 shared cache/DRAM")
