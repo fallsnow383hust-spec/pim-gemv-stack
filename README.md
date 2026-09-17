@@ -256,11 +256,31 @@ the older contract. Use the generated stage report as the v8 design record.
 | 3 | PIM macroinstruction, two ZMM dependencies, translation/compute decoupling, fixed PIM timing | Implemented |
 | 3.5 | PTE and CPU data share ChampSim L1D/L2/LLC/DRAM; PTE line residency and contention accounting | Implemented |
 | 4 | causal translation prefetch, per-ticket explanation, shared-resource costs and counterfactuals | Implemented; see server acceptance report |
-| 5 | native marker/Pin CPU+PIM trace, PIM latency/II sensitivity | Planned |
+| 5 | native marker/Pin CPU+PIM trace and real SmolLM2 translation-bottleneck attribution | Stage 5.1–5.3 implemented for the strict 1C1T baseline |
 
 Each implemented stage must pass its own gate and produce a report before
-its performance results can be used. The CLI accepts stages 1, 2, 3, 4 and `35`
-(Stage 3.5); unimplemented stages are not silently simulated.
+its performance results can be used. The CLI accepts stages 1, 2, 3, 4, `35`
+(Stage 3.5), and `53` (Stage 5.3); unimplemented stages are not silently simulated.
+
+## Stage 5.3: real SmolLM2 translation bottleneck
+
+```bash
+bash scripts/run_stage53_translation_bottleneck.sh \
+  /home/xfy/projects/ChampSim-pim-stage3 \
+  /home/xfy/projects/ChampSim/vcpkg_installed/x64-linux \
+  /home/xfy/projects/pim-gemv-stack/artifacts/stage5-llm-smollm2-simple-1c1t/mixed.jsonl
+```
+
+The runner streams the 3.99 GB `pim-mixed-trace-v9`, retains no per-instruction
+audit in summary mode, and separates CPU and PIM DTLB/STLB outcomes, PTW queue
+wait, walker saturation, PTE cache/DRAM latency, and the slowest PIM sub-address.
+It also runs matched perfect-L1, wide-DTLB, large-STLB, wide-PTW, and ideal-PTE
+counterfactuals. Their cycle reductions overlap and must not be added. See
+`reports/STAGE5_3_TRANSLATION_BOTTLENECK.md` and
+`reports/stage5-translation-bottleneck/results.json`.
+After an interrupted run, set `STAGE53_RESUME=1`; only audit files from a passed
+run whose trace hash, ChampSim baseline, synchronized native-module hashes, core,
+PIM, MMU, hierarchy, and simulation inputs still match are revalidated and reused.
 
 ## Stage 4: translation prefetch on the server
 

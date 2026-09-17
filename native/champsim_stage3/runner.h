@@ -20,6 +20,9 @@ struct Run {
 };
 ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src = {}, std::vector<int> dst = {});
 Run simulate(Workload workload, Config config = {}, mmu::Config mmu_config = {}, CoreConfig core_config = {}, MemoryConfig memory_config = {});
+Run simulate_trace(const std::string& path, Config config = {}, mmu::Config mmu_config = {},
+                   CoreConfig core_config = {}, MemoryConfig memory_config = {},
+                   bool summary_only = true, u64 max_cycles = 1000000000ULL);
 Workload load_trace(const std::string& path);
 json serialize(const Run& run);
 int self_test();

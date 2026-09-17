@@ -1,8 +1,10 @@
 #pragma once
 #include "mmu.h"
+#include <map>
 #include <memory>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace pim::ooo {
 using mmu::u64;
@@ -39,12 +41,18 @@ struct DataAccess {
   bool write = false;
   u64 submitted = NEVER, completed = NEVER;
 };
+struct CpuOperand {
+  u64 va = 0;
+  unsigned bytes = 1;
+  bool write = false;
+};
 struct Record {
   u64 id = 0, pc = 0, asid = 0;
   Kind kind = Kind::Alu;
   u64 matrix = 0, vector = 0, stride = 0, cpu_va = 0;
   unsigned valid_m = 32, valid_k = 32, cpu_bytes = 0, address_sources = 0;
   unsigned alu_latency = 1; // only overridden by explicitly synthetic unit tests
+  std::vector<CpuOperand> cpu_operands;
   std::vector<Access> addresses;
   std::vector<u64> known_vpns;
   std::vector<DataAccess> data_accesses;
@@ -59,6 +67,21 @@ struct Record {
   bool memory() const { return kind != Kind::Alu; }
   void expand();
 };
+struct TranslationSourceStats {
+  u64 requests = 0, completed = 0;
+  u64 l1_hits = 0, pb_hits = 0, stlb_hits = 0, stlb_misses = 0;
+  u64 service_cycles_sum = 0, service_cycles_max = 0;
+};
+struct PimCriticalStats {
+  u64 instructions = 0, matrix = 0, vector = 0;
+  u64 submission_wait_sum = 0, submission_wait_max = 0;
+  u64 service_sum = 0, service_max = 0;
+  u64 all_translation_sum = 0, all_translation_max = 0;
+  u64 slowest_gap_sum = 0, slowest_gap_max = 0;
+  std::vector<u64> submission_wait_samples, service_samples;
+  std::vector<u64> all_translation_samples, slowest_gap_samples;
+  std::map<std::string, u64> paths;
+};
 struct Stats {
   u64 admitted = 0, issued_pim = 0, translation_requests = 0, translation_responses = 0;
   u64 data_requests = 0, data_responses = 0, data_port_rejections = 0;
@@ -66,6 +89,10 @@ struct Stats {
   u64 tq_full_cycles = 0, rq_full_cycles = 0, engine_blocked_cycles = 0;
   u64 dtlb_request_slots = 0, dtlb_ingress_block_cycles = 0, translation_groups_started = 0;
   std::map<std::string, u64> tq_entry_cycles, tq_blocked_entry_cycles;
+  std::map<std::string, u64> cpu_tq_entry_cycles, pim_tq_entry_cycles;
+  u64 cpu_instructions = 0, cpu_memory_instructions = 0, pim_instructions = 0;
+  TranslationSourceStats cpu_translation, pim_translation;
+  PimCriticalStats pim_critical;
 };
 class Pipeline {
  public:

@@ -7,10 +7,21 @@ Stage 2 clock adapter. `core.patch` is based on Stage 2 commit
 `inc/` and `src/` diff against that patch, hashes the changed core files, checks
 canonical module copies, and builds the real core and RegisterAllocator sources.
 
-The executable has a dedicated v8 reader and isolation harness, **not the stock
-ChampSim main/legacy binary trace reader**. It supports the v8 compute slice,
-not arbitrary x86/branch/wrong-path traces. No claim of full LLM execution or
-physical AiM implementation is made.
+The executable has dedicated v8 and streaming v9 readers in an isolation
+harness, **not the stock ChampSim main/legacy binary trace reader**. V8 supports
+controlled compute slices. V9 consumes the Stage 5 marker-normalized dynamic
+CPU/PIM stream, preserves the captured branch direction/target and all nonzero
+memory operands, but is not a wrong-path trace. No claim of physical AiM
+implementation is made.
+
+In v9 summary mode the runner keeps only the bounded core/MMU/cache state and
+aggregate distributions; it never materializes the multi-GB JSONL as a C++
+instruction vector. The ordinary `input_instr` format has no memory-operand
+sizes or address-source-register identity, so each captured nonzero CPU address
+is modeled as a one-byte access. The harness has ideal one-cycle instruction
+fetch, no ITLB, and no branch-predictor/BTB modules; branch timing therefore
+uses the core's empty-module default. Every matched Stage 5.3 counterfactual
+uses this same front-end configuration.
 
 ## Optional Stage 3.5 shared memory mode
 
@@ -170,7 +181,10 @@ bounds, and even smaller physical IDs query the wrong namespace. The patch
 performs that check only for unscheduled architectural operands and preserves
 in-order rename when an older unscheduled instruction is not ready. A 3,000-
 instruction test exercises physical IDs above 255 and repeated recycling under
-ASan/UBSan. The old experimental workspace and Stage 2 branch are unchanged.
+ASan/UBSan. Because the isolation harness has no L1I object, the core patch also
+guards the code-prefetcher branch callback before dereferencing `l1i`; a taken
+v9 branch test covers this path under ASan/UBSan. The old experimental workspace
+and Stage 2 branch are unchanged.
 
 ## Validation and attribution
 

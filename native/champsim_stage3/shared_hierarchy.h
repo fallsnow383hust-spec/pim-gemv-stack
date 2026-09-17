@@ -15,6 +15,7 @@ struct CacheLevelConfig {
 
 struct MemoryConfig {
   bool enabled = false;
+  bool pte_shared = true;
   CacheLevelConfig l1d{64, 12, 16, 4, 1, 2, 2};
   CacheLevelConfig l2{2048, 16, 32, 14, 1, 2, 2};
   CacheLevelConfig llc{16384, 16, 64, 40, 1, 2, 2};
@@ -30,6 +31,7 @@ struct HierarchyStats {
   u64 cycles = 0, pte_issued = 0, pte_completed = 0, pte_rejected = 0;
   u64 data_issued = 0, data_completed = 0, data_rejected = 0, data_merges = 0;
   u64 pte_latency_sum = 0, pte_latency_max = 0, data_latency_sum = 0, data_latency_max = 0;
+  std::vector<u64> pte_latency_samples, data_latency_samples;
 };
 
 struct CacheTrafficStats {

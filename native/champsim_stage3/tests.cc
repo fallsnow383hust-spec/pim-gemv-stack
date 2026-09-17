@@ -1,5 +1,7 @@
 #include "runner.h"
 #include <algorithm>
+#include <filesystem>
+#include <fstream>
 #include <functional>
 #include <iostream>
 #include <stdexcept>
@@ -179,6 +181,23 @@ int self_test() {
     check(l1["data_hits"].get<u64>() + l1["data_misses"].get<u64>() > 0, "CPU data traffic absent from shared L1D");
     check(r.records[0]->data_accesses.size() == 1 && r.records[0]->data_accesses[0].completed != NEVER, "data timing audit missing");
   });
+  test("stage53_opposite_data_types_on_one_line_apply_backpressure", [] {
+    SharedHierarchy hierarchy(small_hierarchy());
+    check(hierarchy.issue_data({1, 0x800000, 0x1000, 1, 1, false}), "initial load rejected");
+    check(!hierarchy.issue_data({2, 0x800020, 0x1004, 2, 1, true}),
+          "write incorrectly merged into an in-flight load");
+    std::vector<u64> completed;
+    for (unsigned cycle = 0; cycle < 100000 && completed.empty(); ++cycle) {
+      hierarchy.tick(); completed = hierarchy.take_data_completed();
+    }
+    check(completed == std::vector<u64>{1}, "load did not complete before retry");
+    check(hierarchy.issue_data({2, 0x800020, 0x1004, 2, 1, true}), "write retry rejected after load completion");
+    completed.clear();
+    for (unsigned cycle = 0; cycle < 100000 && completed.empty(); ++cycle) {
+      hierarchy.tick(); completed = hierarchy.take_data_completed();
+    }
+    check(completed == std::vector<u64>{2}, "serialized write did not complete");
+  });
   test("multi_address_group_has_no_cross_instruction_round_robin", [] {
     auto w = base_workload(); w.instructions = {pim(1, 0, 5), pim(2, 1, 3)};
     Config c; c.perfect_l1 = true; mmu::Config m; m.l1_ports = 4;
@@ -249,6 +268,48 @@ int self_test() {
       return events;
     };
     check(!prefix(a).empty() && prefix(a) == prefix(b), "future instruction affected current prediction");
+  });
+  test("stage53_CPU_instruction_keeps_all_memory_operands", [] {
+    auto w = base_workload();
+    auto cpu = instruction(1, Kind::Store, {64}, {65});
+    cpu.pim_record->cpu_operands = {{0x200000, 1, false}, {0x200040, 1, false}, {0x200080, 1, true}};
+    w.instructions = {cpu};
+    auto r = simulate(std::move(w), ideal());
+    check(r.records[0]->addresses.size() == 3, "CPU multi-operand addresses were collapsed");
+    check(r.records[0]->addresses[0].write == false && r.records[0]->addresses[2].write,
+          "CPU read/write attribution changed");
+    check(r.summary["translation_bottleneck"]["cpu"]["requests"] == 3,
+          "CPU translation source accounting missing");
+  });
+  test("stage53_PIM_slowest_subaddress_is_accounted_once", [] {
+    auto w = base_workload(); w.instructions = {pim(1, 0, 4)};
+    Config c; c.perfect_l1 = true; mmu::Config m; m.l1_ports = 2;
+    auto r = simulate(std::move(w), c, m);
+    const auto& critical = r.summary["translation_bottleneck"]["pim_critical_subaddress"];
+    check(critical["instructions"] == 1 && critical["vector"] == 1,
+          "PIM critical subaddress role/count missing");
+    check(critical["all_translation_cycles_max"].get<u64>() >= critical["service_cycles_max"].get<u64>(),
+          "critical-path decomposition is inconsistent");
+  });
+  test("stage53_v9_reader_streams_without_instruction_audit", [] {
+    // The validation server intentionally has a quota-constrained /tmp. Keep
+    // this tiny disposable trace in the caller's project/build directory.
+    const auto path = std::filesystem::current_path() / ".pim_stage53_stream_test.jsonl";
+    {
+      std::ofstream out(path);
+      out << R"({"event":"TRACE_HEADER","schema":"pim-mixed-trace-v9"})" << '\n';
+      out << R"({"event":"VM_MAP","asid":1,"segments":[{"va_base":2097152,"pa_base":8388608,"length":2097152,"page_size":2097152}]})" << '\n';
+      // A taken branch also exercises the ideal-I-cache harness: branch
+      // prediction must not dereference an absent L1I prefetcher.
+      out << R"({"event":"CPU_INSTR","event_seq":0,"pc":4096,"asid":1,"is_branch":true,"branch_taken":true,"source_registers":[],"destination_registers":[64],"source_memory":[],"destination_memory":[]})" << '\n';
+      out << R"({"event":"CPU_INSTR","event_seq":1,"pc":4100,"asid":1,"is_branch":false,"branch_taken":false,"source_registers":[64],"destination_registers":[],"source_memory":[2097152],"destination_memory":[]})" << '\n';
+    }
+    auto r = simulate_trace(path.string(), ideal(), {}, {}, {}, true, 100000);
+    std::filesystem::remove(path);
+    check(r.records.empty() && r.summary["retired"] == 2 && r.summary["instructions"] == 2,
+          "v9 streaming summary retained per-instruction audit or lost retirement");
+    check(r.summary["translation_bottleneck"]["cpu"]["requests"] == 1,
+          "v9 CPU memory operand was not translated");
   });
   unsigned failed = 0;
   for (auto& [name, body] : tests) {

@@ -1,8 +1,10 @@
 #include "runner.h"
 #include <algorithm>
+#include <functional>
 #include <fstream>
 #include <iostream>
 #include <numeric>
+#include <optional>
 #include <set>
 #include <stdexcept>
 
@@ -41,6 +43,93 @@ ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src, std::vector
   result.pim_record->id = id; result.pim_record->pc = raw.ip; result.pim_record->kind = kind;
   return result;
 }
+namespace {
+std::vector<int> trace_registers(const json& values) {
+  std::vector<int> result;
+  for (const auto& value : values)
+    result.push_back(value.is_string() ? register_id(value.get<std::string>()) : value.get<int>());
+  return result;
+}
+
+ooo_model_instr trace_instruction(const json& j, u64 expected_seq, bool mixed) {
+  require(j.at("event_seq").get<u64>() == expected_seq, "trace instruction ordering/schema");
+  const auto event = j.at("event").get<std::string>();
+  Kind kind = Kind::Alu;
+  std::vector<int> address_sources, src, dst;
+  input_instr raw{};
+  raw.ip = j.at("pc").get<u64>();
+  if (event == "CPU_INSTR") {
+    require(mixed, "CPU_INSTR requires v9 mixed trace");
+    raw.is_branch = j.value("is_branch", false);
+    raw.branch_taken = j.value("branch_taken", false);
+    src = trace_registers(j.at("source_registers"));
+    dst = trace_registers(j.at("destination_registers"));
+    require(src.size() <= std::size(raw.source_registers) && dst.size() <= std::size(raw.destination_registers),
+            "CPU register operand count exceeds input_instr");
+    require(std::all_of(src.begin(), src.end(), [](int reg) { return reg >= 0 && reg <= 255; }) &&
+            std::all_of(dst.begin(), dst.end(), [](int reg) { return reg >= 0 && reg <= 255; }),
+            "CPU register ID exceeds input_instr encoding");
+    for (std::size_t i = 0; i < std::size(raw.source_registers); ++i)
+      if (i < src.size()) raw.source_registers[i] = static_cast<unsigned char>(src[i]);
+    for (std::size_t i = 0; i < std::size(raw.destination_registers); ++i)
+      if (i < dst.size()) raw.destination_registers[i] = static_cast<unsigned char>(dst[i]);
+    const bool reads = !j.at("source_memory").empty();
+    const bool writes = !j.at("destination_memory").empty();
+    kind = writes ? Kind::Store : reads ? Kind::Load : Kind::Alu;
+  } else {
+    require(event == "PIM_OP" || event == "CPU_OP", "unknown trace instruction event");
+    const std::string op = j.at("operation");
+    if (event == "PIM_OP") kind = Kind::Pim;
+    else if (op == "VPMOVZXWD" && j.at("valid_lanes").get<unsigned>() > 0) kind = Kind::Load;
+    else if (op == "VMOVDQU16" || op == "VMOVUPS") kind = Kind::Store;
+    else require(op == "VXORPS" || op == "VPSLLD" || op == "VCVTNE2PS2BF16" || op == "VPMOVZXWD",
+                 "unsupported compute-slice opcode");
+    if (j.contains("address_source_registers")) address_sources = trace_registers(j.at("address_source_registers"));
+    else if (kind == Kind::Pim) address_sources = {128, 129, 130};
+    else if (kind == Kind::Load || kind == Kind::Store) address_sources = {131};
+    src = trace_registers(j.at("source_registers"));
+    dst = trace_registers(j.at("destination_registers"));
+  }
+  std::vector<int> all_sources = address_sources;
+  all_sources.insert(all_sources.end(), src.begin(), src.end());
+  ooo_model_instr result(0, raw);
+  result.instr_id = expected_seq + 1;
+  result.source_registers.assign(all_sources.begin(), all_sources.end());
+  result.destination_registers.assign(dst.begin(), dst.end());
+  result.pim_record = std::make_shared<Record>();
+  auto& r = *result.pim_record;
+  r.id = result.instr_id; r.pc = raw.ip; r.kind = kind; r.asid = j.value("asid", 1ULL);
+  r.address_sources = static_cast<unsigned>(address_sources.size());
+  if (event == "CPU_INSTR") {
+    for (const auto& address : j.at("source_memory")) r.cpu_operands.push_back({address.get<u64>(), 1, false});
+    for (const auto& address : j.at("destination_memory")) r.cpu_operands.push_back({address.get<u64>(), 1, true});
+  } else if (kind == Kind::Pim) {
+    require(dst.size() == 2 && src.size() == 2 && src[0] == dst[0] && src[1] == dst[1],
+            "PIM requires read/write of the same two ZMMs");
+    require(!j.contains("result_va"), "PIM must not have a result memory operand");
+    r.matrix = j.at("matrix_va"); r.vector = j.at("vector_va"); r.stride = j.at("matrix_column_stride_bytes");
+    r.valid_m = j.at("valid_m"); r.valid_k = j.at("valid_outputs");
+  } else if (r.memory()) {
+    r.cpu_va = j.at("result_va");
+    if (j.contains("memory_bytes")) r.cpu_bytes = j.at("memory_bytes");
+    else if (kind == Kind::Load) r.cpu_bytes = 2 * j.at("valid_lanes").get<unsigned>();
+    else r.cpu_bytes = 2 * j.at("valid_outputs").get<unsigned>();
+  }
+  return result;
+}
+
+void append_mappings(std::vector<mmu::Entry>& mappings, const json& j) {
+  for (const auto& s : j.at("segments")) {
+    u64 size = s.at("page_size"), length = s.at("length");
+    require(size == 4096 || size == 2097152 || size == 1073741824, "invalid page size");
+    require(length % size == 0, "mapping length");
+    unsigned shift = size == 4096 ? 12 : size == 2097152 ? 21 : 30;
+    for (u64 offset = 0; offset < length; offset += size)
+      mappings.push_back({j.at("asid"), s.at("va_base").get<u64>() + offset,
+                          s.at("pa_base").get<u64>() + offset, shift});
+  }
+}
+}
 Workload load_trace(const std::string& path) {
   std::ifstream input(path); require(input.good(), "cannot read trace");
   Workload w; std::string line; bool header = false;
@@ -51,48 +140,22 @@ Workload load_trace(const std::string& path) {
       require(!header && j.at("schema") == "pim-vmm-trace-v8", "expected one v8 trace header"); header = true;
     } else if (event == "VM_MAP") {
       require(w.instructions.empty(), "late VM map");
-      for (const auto& s : j.at("segments")) {
-        u64 size = s.at("page_size"), length = s.at("length");
-        require(size == 4096 || size == 2097152 || size == 1073741824, "invalid page size");
-        require(length % size == 0, "mapping length");
-        unsigned shift = size == 4096 ? 12 : size == 2097152 ? 21 : 30;
-        for (u64 offset = 0; offset < length; offset += size)
-          w.mappings.push_back({j.at("asid"), s.at("va_base").get<u64>() + offset, s.at("pa_base").get<u64>() + offset, shift});
-      }
+      append_mappings(w.mappings, j);
     } else if (event == "PIM_OP" || event == "CPU_OP") {
-      require(header && j.at("event_seq").get<u64>() == w.instructions.size(), "trace instruction ordering/schema");
-      Kind kind = Kind::Alu;
-      const std::string op = j.at("operation");
-      if (event == "PIM_OP") kind = Kind::Pim;
-      else if (op == "VPMOVZXWD" && j.at("valid_lanes").get<unsigned>() > 0) kind = Kind::Load;
-      else if (op == "VMOVDQU16") kind = Kind::Store;
-      else require(op == "VXORPS" || op == "VPSLLD" || op == "VCVTNE2PS2BF16" || op == "VPMOVZXWD", "unsupported compute-slice opcode");
-      std::vector<int> src, dst;
-      if (kind == Kind::Pim) src = {128, 129, 130}; // supplied r8/r9/r10 live-ins
-      else if (kind == Kind::Load || kind == Kind::Store) src = {131}; // supplied result-address live-in
-      const unsigned address_count = static_cast<unsigned>(src.size());
-      for (const auto& reg : j.at("source_registers")) src.push_back(register_id(reg));
-      for (const auto& reg : j.at("destination_registers")) dst.push_back(register_id(reg));
-      auto instr = instruction(w.instructions.size() + 1, kind, src, dst);
-      instr.ip = champsim::address{j.at("pc").get<u64>()};
-      auto& r = *instr.pim_record; r.pc = j.at("pc"); r.asid = j.at("asid"); r.address_sources = address_count;
-      if (kind == Kind::Pim) {
-        require(dst.size() == 2 && src.size() == 5 && src[3] == dst[0] && src[4] == dst[1], "PIM requires read/write of the same two ZMMs");
-        require(!j.contains("result_va"), "PIM must not have a result memory operand");
-        r.matrix = j.at("matrix_va"); r.vector = j.at("vector_va"); r.stride = j.at("matrix_column_stride_bytes");
-        r.valid_m = j.at("valid_m"); r.valid_k = j.at("valid_outputs");
-      } else if (r.memory()) {
-        r.cpu_va = j.at("result_va"); r.cpu_bytes = 2 * j.at(kind == Kind::Load ? "valid_lanes" : "valid_outputs").get<unsigned>();
-      }
+      require(header, "trace instruction before header");
       // Footprints, derived pages/PAs, mb/kb/group, assembly and dependencies
       // from the trace are deliberately not consumed by this timing model.
-      w.instructions.push_back(std::move(instr));
+      w.instructions.push_back(trace_instruction(j, w.instructions.size(), false));
     } else require(event == "PIM_PLAN", "unknown trace event");
   }
   require(header && !w.instructions.empty(), "empty trace");
   return w;
 }
-Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_config, MemoryConfig memory_config) {
+namespace {
+Run simulate_source(std::vector<mmu::Entry> mappings,
+                    std::function<std::optional<ooo_model_instr>()> source,
+                    Config config, mmu::Config mmu_config, CoreConfig core_config,
+                    MemoryConfig memory_config, bool summary_only, u64 max_cycles) {
   require(core_config.rob && core_config.registers >= 8 && core_config.registers <= 32767 && core_config.width && core_config.scheduler && core_config.buffer, "invalid core config");
   champsim::channel fetch, data;
   O3_CPU cpu{champsim::core_builder{}
@@ -112,17 +175,21 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
   cpu.warmup = false; cpu.show_heartbeat = false;
   std::unique_ptr<SharedHierarchy> hierarchy;
   if (memory_config.enabled) hierarchy = std::make_unique<SharedHierarchy>(memory_config);
-  cpu.pim_backend = std::make_shared<Pipeline>(config, mmu_config, hierarchy.get(), hierarchy.get());
-  for (const auto& map : w.mappings) cpu.pim_backend->map(map);
+  cpu.pim_backend = std::make_shared<Pipeline>(config, mmu_config,
+    memory_config.pte_shared ? hierarchy.get() : nullptr, hierarchy.get());
+  for (const auto& map : mappings) cpu.pim_backend->map(map);
   cpu.initialize(); cpu.begin_phase();
   Run run;
-  for (auto& instr : w.instructions) run.records.push_back(instr.pim_record);
-  u64 next = 0, ticks = 0, peak_rob = 0, peak_lq = 0, free_min = core_config.registers;
-  bool fault = false;
+  u64 fed = 0, ticks = 0, peak_rob = 0, peak_lq = 0, free_min = core_config.registers;
+  bool fault = false, source_done = false;
   std::map<std::string, u64> partition;
-  for (; ticks < 10000000; ++ticks) {
-    while (next < w.instructions.size() && cpu.input_queue.size() < static_cast<std::size_t>(cpu.IN_QUEUE_SIZE))
-      cpu.input_queue.push_back(std::move(w.instructions[next++]));
+  for (; ticks < max_cycles; ++ticks) {
+    while (!source_done && cpu.input_queue.size() < static_cast<std::size_t>(cpu.IN_QUEUE_SIZE)) {
+      auto next = source();
+      if (!next) { source_done = true; break; }
+      if (!summary_only) run.records.push_back(next->pim_record);
+      cpu.input_queue.push_back(std::move(*next)); ++fed;
+    }
     if (hierarchy) hierarchy->tick();
     const auto before = cpu.num_retired;
     const auto reason = cpu.ROB.empty() ? "front_end_or_empty" :
@@ -145,14 +212,15 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
       require(lo == hi && lo == instr.completed, "non-atomic dual-ZMM completion");
     }
     if (!cpu.ROB.empty() && cpu.ROB.front().pim_record->fault) { fault = true; ++ticks; break; }
-    if (static_cast<std::size_t>(cpu.num_retired) == run.records.size()) { ++ticks; break; }
+    if (source_done && static_cast<u64>(cpu.num_retired) == fed) { ++ticks; break; }
   }
-  require(ticks < 10000000, "O3_CPU failed to drain (deadlock)");
+  require(fed > 0, "empty trace");
+  require(ticks < max_cycles, "O3_CPU failed to drain before max_cycles");
   // Architectural ROI ends at last retirement. Drain already issued
   // speculative work separately; never add this tail to application cycles.
   cpu.pim_backend->stop_prefetch();
   u64 drain_ticks = 0;
-  while (!fault && !cpu.pim_backend->drained() && drain_ticks < 100000) {
+  while (!fault && !cpu.pim_backend->drained() && drain_ticks < 1000000) {
     if (hierarchy) hierarchy->tick();
     cpu.pim_backend->begin_cycle(ticks + ++drain_ticks);
     cpu.pim_backend->finish_cycle();
@@ -161,7 +229,7 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
   cpu.end_phase(0);
   const auto& s = cpu.pim_backend->stats(); const auto& m = cpu.pim_backend->mmu_stats();
   run.summary = {{"status", fault ? "precise_fault_stop" : "passed"}, {"cycles", ticks},
-    {"retired", cpu.num_retired}, {"instructions", run.records.size()}, {"ipc", static_cast<double>(cpu.num_retired) / ticks},
+    {"retired", cpu.num_retired}, {"instructions", fed}, {"ipc", static_cast<double>(cpu.num_retired) / ticks},
     {"peak_rob", peak_rob}, {"peak_stock_lq", peak_lq}, {"minimum_free_physical_registers", free_min},
     {"peak_translation_queue", s.peak_tq}, {"peak_ready_queue", s.peak_rq}, {"peak_pim_inflight", s.peak_inflight},
     {"translation_requests", s.translation_requests}, {"translation_responses", s.translation_responses},
@@ -205,9 +273,52 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
       {"walk_service_cycles_p95", percentile(m.walk_service_samples, 95)},
       {"walk_service_cycles_max", m.walk_service_max},
       {"peak_memory", m.peak_memory}, {"pte_memory_full_cycles", m.memory_full_cycles}}},
-    {"model", memory_config.enabled ? "actual ChampSim O3_CPU with shared PTE/data cache-DRAM hierarchy" :
+    {"model", memory_config.enabled ? "actual ChampSim O3_CPU with CPU-data cache/DRAM hierarchy" :
                                       "actual ChampSim O3_CPU / compute-slice translation isolation"},
+    {"pte_path", !memory_config.enabled || !memory_config.pte_shared ? "finite fixed-latency MMU backing" :
+                                                                       "shared L1D/L2/LLC/DRAM hierarchy"},
+    {"summary_only", summary_only},
     {"ideal_translation_oracle", config.ideal_translation}, {"early_translation", config.early_translation}};
+  const auto source_json = [&](const TranslationSourceStats& value) {
+    const u64 dtlb_misses = value.completed - value.l1_hits;
+    const u64 stlb_accesses = value.stlb_hits + value.stlb_misses;
+    return json{{"requests", value.requests}, {"completed", value.completed},
+      {"l1_dtlb_hits", value.l1_hits}, {"l1_dtlb_misses", dtlb_misses},
+      {"l1_dtlb_miss_rate", value.completed ? static_cast<double>(dtlb_misses) / value.completed : 0.0},
+      {"prefetch_buffer_hits", value.pb_hits}, {"stlb_hits", value.stlb_hits},
+      {"stlb_misses", value.stlb_misses},
+      {"stlb_miss_rate", stlb_accesses ? static_cast<double>(value.stlb_misses) / stlb_accesses : 0.0},
+      {"service_cycles_sum", value.service_cycles_sum},
+      {"service_cycles_avg", average(value.service_cycles_sum, value.completed)},
+      {"service_cycles_max", value.service_cycles_max}};
+  };
+  const auto& critical = s.pim_critical;
+  run.summary["translation_bottleneck"] = {
+    {"cpu", source_json(s.cpu_translation)}, {"pim", source_json(s.pim_translation)},
+    {"cpu_instructions", s.cpu_instructions}, {"cpu_memory_instructions", s.cpu_memory_instructions},
+    {"pim_instructions", s.pim_instructions},
+    {"cpu_tq_entry_cycles", s.cpu_tq_entry_cycles}, {"pim_tq_entry_cycles", s.pim_tq_entry_cycles},
+    {"pim_critical_subaddress", {
+      {"instructions", critical.instructions}, {"matrix", critical.matrix}, {"vector", critical.vector},
+      {"path_counts", critical.paths},
+      {"submission_wait_cycles_avg", average(critical.submission_wait_sum, critical.instructions)},
+      {"submission_wait_cycles_p50", percentile(critical.submission_wait_samples, 50)},
+      {"submission_wait_cycles_p95", percentile(critical.submission_wait_samples, 95)},
+      {"submission_wait_cycles_max", critical.submission_wait_max},
+      {"service_cycles_avg", average(critical.service_sum, critical.instructions)},
+      {"service_cycles_p50", percentile(critical.service_samples, 50)},
+      {"service_cycles_p95", percentile(critical.service_samples, 95)},
+      {"service_cycles_max", critical.service_max},
+      {"all_translation_cycles_avg", average(critical.all_translation_sum, critical.instructions)},
+      {"all_translation_cycles_p50", percentile(critical.all_translation_samples, 50)},
+      {"all_translation_cycles_p95", percentile(critical.all_translation_samples, 95)},
+      {"all_translation_cycles_max", critical.all_translation_max},
+      {"slowest_only_tail_cycles_avg", average(critical.slowest_gap_sum, critical.instructions)},
+      {"slowest_only_tail_cycles_p50", percentile(critical.slowest_gap_samples, 50)},
+      {"slowest_only_tail_cycles_p95", percentile(critical.slowest_gap_samples, 95)},
+      {"slowest_only_tail_cycles_max", critical.slowest_gap_max}
+    }}
+  };
   const auto& ps = cpu.pim_backend->prefetch_stats();
   json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0}, {"resident", 0}, {"cancelled", 0}};
   for (const auto& a : cpu.pim_backend->prefetch_audit()) {
@@ -234,9 +345,14 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     const auto ds = hierarchy->dram_stats();
     run.summary["memory_hierarchy"] = {
       {"pte_issued", hs.pte_issued}, {"pte_completed", hs.pte_completed}, {"pte_rejected", hs.pte_rejected},
-      {"pte_latency_sum", hs.pte_latency_sum}, {"pte_latency_max", hs.pte_latency_max},
+      {"pte_latency_sum", hs.pte_latency_sum}, {"pte_latency_avg", average(hs.pte_latency_sum, hs.pte_completed)},
+      {"pte_latency_p50", percentile(hs.pte_latency_samples, 50)},
+      {"pte_latency_p95", percentile(hs.pte_latency_samples, 95)}, {"pte_latency_max", hs.pte_latency_max},
       {"data_issued", hs.data_issued}, {"data_completed", hs.data_completed}, {"data_rejected", hs.data_rejected},
-      {"data_merges", hs.data_merges}, {"data_latency_sum", hs.data_latency_sum}, {"data_latency_max", hs.data_latency_max},
+      {"data_merges", hs.data_merges}, {"data_latency_sum", hs.data_latency_sum},
+      {"data_latency_avg", average(hs.data_latency_sum, hs.data_completed)},
+      {"data_latency_p50", percentile(hs.data_latency_samples, 50)},
+      {"data_latency_p95", percentile(hs.data_latency_samples, 95)}, {"data_latency_max", hs.data_latency_max},
       {"l1d", cache_json(hierarchy->l1d_stats())}, {"l2", cache_json(hierarchy->l2_stats())}, {"llc", cache_json(hierarchy->llc_stats())},
       {"dram", {{"read_row_hits", ds.read_row_hits}, {"read_row_misses", ds.read_row_misses},
                   {"write_row_hits", ds.write_row_hits}, {"write_row_misses", ds.write_row_misses},
@@ -245,6 +361,54 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
     };
   }
   return run;
+}
+} // namespace
+
+Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_config, MemoryConfig memory_config) {
+  auto instructions = std::make_shared<std::vector<ooo_model_instr>>(std::move(w.instructions));
+  auto cursor = std::make_shared<std::size_t>(0);
+  auto source = [instructions, cursor]() mutable -> std::optional<ooo_model_instr> {
+    if (*cursor == instructions->size()) return std::nullopt;
+    return std::move(instructions->at((*cursor)++));
+  };
+  return simulate_source(std::move(w.mappings), source, config, mmu_config, core_config, memory_config,
+                         false, 10000000);
+}
+
+Run simulate_trace(const std::string& path, Config config, mmu::Config mmu_config,
+                   CoreConfig core_config, MemoryConfig memory_config,
+                   bool summary_only, u64 max_cycles) {
+  auto input = std::make_shared<std::ifstream>(path);
+  require(input->good(), "cannot read trace");
+  std::string line;
+  require(static_cast<bool>(std::getline(*input, line)), "empty trace");
+  const auto header = json::parse(line);
+  require(header.at("event") == "TRACE_HEADER" && header.at("schema") == "pim-mixed-trace-v9",
+          "expected v9 mixed trace header");
+  require(static_cast<bool>(std::getline(*input, line)), "mixed trace lacks VM map");
+  const auto map = json::parse(line);
+  require(map.at("event") == "VM_MAP", "mixed trace second record must be VM_MAP");
+  std::vector<mmu::Entry> mappings; append_mappings(mappings, map);
+  auto event_seq = std::make_shared<u64>(0);
+  auto pending = std::make_shared<std::optional<json>>();
+  auto read_json = [input]() -> std::optional<json> {
+    std::string record;
+    while (std::getline(*input, record)) if (!record.empty()) return json::parse(record);
+    return std::nullopt;
+  };
+  *pending = read_json();
+  auto source = [event_seq, pending, read_json]() mutable -> std::optional<ooo_model_instr> {
+    if (!*pending) return std::nullopt;
+    json current = std::move(**pending);
+    *pending = read_json();
+    auto result = trace_instruction(current, *event_seq, true);
+    if (result.is_branch && result.branch_taken && *pending)
+      result.branch_target = champsim::address{(**pending).at("pc").get<u64>()};
+    ++*event_seq;
+    return result;
+  };
+  return simulate_source(std::move(mappings), source, config, mmu_config, core_config,
+                         memory_config, summary_only, max_cycles);
 }
 json serialize(const Run& run) {
   json out = {{"summary", run.summary}, {"instructions", json::array()}, {"prefetch_events", run.prefetch_events}};
@@ -295,6 +459,7 @@ int main(int argc, char** argv) {
     MemoryConfig memory;
     if (j.contains("memory_hierarchy")) {
       const auto& h = j.at("memory_hierarchy"); memory.enabled = h.at("enabled");
+      memory.pte_shared = h.value("pte_shared", true);
       const auto load_cache = [](const json& value, CacheLevelConfig& out) {
         out.sets = value.at("sets"); out.ways = value.at("ways"); out.mshrs = value.at("mshrs");
         out.hit_latency = value.at("hit_latency"); out.fill_latency = value.at("fill_latency");
@@ -311,7 +476,17 @@ int main(int argc, char** argv) {
       memory.clock_ps = h.at("clock_ps"); memory.data_bus_ps = h.at("data_bus_ps"); memory.refresh_us = h.at("refresh_us");
       memory.validate();
     }
-    auto result = simulate(load_trace(argv[3]), c, pim::mmu::Config::read(argv[2]), core, memory);
+    bool summary_only = true; u64 max_cycles = 1000000000ULL;
+    if (j.contains("simulation")) {
+      summary_only = j.at("simulation").value("summary_only", true);
+      max_cycles = j.at("simulation").value("max_cycles", max_cycles);
+    }
+    std::ifstream trace_header(argv[3]); std::string first_line;
+    if (!std::getline(trace_header, first_line)) throw std::runtime_error("empty trace");
+    const auto schema = json::parse(first_line).at("schema").get<std::string>();
+    auto result = schema == "pim-mixed-trace-v9"
+      ? simulate_trace(argv[3], c, pim::mmu::Config::read(argv[2]), core, memory, summary_only, max_cycles)
+      : simulate(load_trace(argv[3]), c, pim::mmu::Config::read(argv[2]), core, memory);
     std::ofstream out(argv[4]); if (!out) throw std::runtime_error("cannot open output");
     out << serialize(result).dump(2) << '\n';
     std::cout << result.summary.dump() << '\n';

@@ -99,6 +99,7 @@ std::vector<u64> SharedHierarchy::take_completed() {
     auto it = pte_issue_cycle_.find(line); require(it != pte_issue_cycle_.end(), "unowned PTE hierarchy response");
     const u64 latency = cycle_ - it->second;
     stats_.pte_latency_sum += latency; stats_.pte_latency_max = std::max(stats_.pte_latency_max, latency);
+    stats_.pte_latency_samples.push_back(latency);
     ++stats_.pte_completed; result.push_back(line); pte_issue_cycle_.erase(it); pte_upper_.returned.pop_front();
   }
   return result;
@@ -109,7 +110,10 @@ bool SharedHierarchy::issue_data(const DataRequest& request) {
   const u64 line = line_base(request.pa);
   auto found = data_transactions_.find(line);
   if (found != data_transactions_.end()) {
-    require(found->second.write == request.write, "simultaneous read/write data-line merge is unsupported");
+    // ChampSim's upper queues cannot merge a load and a write transaction in
+    // this standalone harness. Preserve their program-order submission by
+    // applying ordinary backpressure until the older transaction returns.
+    if (found->second.write != request.write) { ++stats_.data_rejected; return false; }
     found->second.tokens.push_back(request.token); ++stats_.data_merges; return true;
   }
   champsim::channel::request_type packet;
@@ -129,6 +133,7 @@ std::vector<u64> SharedHierarchy::take_data_completed() {
     auto it = data_transactions_.find(line); require(it != data_transactions_.end(), "unowned data hierarchy response");
     const u64 latency = cycle_ - it->second.issued;
     stats_.data_latency_sum += latency; stats_.data_latency_max = std::max(stats_.data_latency_max, latency);
+    stats_.data_latency_samples.push_back(latency);
     stats_.data_completed += it->second.tokens.size();
     result.insert(result.end(), it->second.tokens.begin(), it->second.tokens.end());
     data_transactions_.erase(it); data_upper_.returned.pop_front();

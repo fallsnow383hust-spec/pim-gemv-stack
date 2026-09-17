@@ -53,7 +53,7 @@ index f9f5cf55..2267b58e 100644
    unsigned long count_free_registers() const;
    int count_reg_dependencies(const ooo_model_instr& instr) const;
 diff --git a/src/ooo_cpu.cc b/src/ooo_cpu.cc
-index e30eef7a..a8cf4845 100644
+index e30eef7a..4364c742 100644
 --- a/src/ooo_cpu.cc
 +++ b/src/ooo_cpu.cc
 @@ -35,11 +35,20 @@
@@ -88,7 +88,17 @@ index e30eef7a..a8cf4845 100644
    return progress;
  }
  
-@@ -429,9 +442,18 @@ long O3_CPU::dispatch_instruction()
+@@ -148,7 +161,8 @@ bool O3_CPU::do_predict_branch(ooo_model_instr& arch_instr)
+     }
+ 
+     // call code prefetcher every time the branch predictor is used
+-    l1i->impl_prefetcher_branch_operate(arch_instr.ip, arch_instr.branch, predicted_branch_target);
++    if (l1i != nullptr)
++      l1i->impl_prefetcher_branch_operate(arch_instr.ip, arch_instr.branch, predicted_branch_target);
+ 
+     // Calls and returns are not loop boundaries even when their target happens
+     // to have a lower address. Conditional/other branches and direct jumps are
+@@ -429,9 +443,18 @@ long O3_CPU::dispatch_instruction()
           && ((std::size_t)std::count_if(std::begin(LQ), std::end(LQ), [](const auto& lq_entry) { return !lq_entry.has_value(); })
               >= std::size(DISPATCH_BUFFER.front().source_memory))
           && ((std::size(DISPATCH_BUFFER.front().destination_memory) + std::size(SQ)) <= SQ_SIZE)) {
@@ -107,7 +117,7 @@ index e30eef7a..a8cf4845 100644
  
      available_dispatch_bandwidth.consume();
      ROB.back().ready_time = current_time + (warmup ? champsim::chrono::clock::duration{} : SCHEDULING_LATENCY);
-@@ -445,13 +467,13 @@ long O3_CPU::schedule_instruction()
+@@ -445,13 +468,13 @@ long O3_CPU::schedule_instruction()
    champsim::bandwidth search_bw{SCHEDULER_SIZE};
    int progress{0};
    for (auto rob_it = std::begin(ROB); rob_it != std::end(ROB) && search_bw.has_remaining(); ++rob_it) {
@@ -128,7 +138,7 @@ index e30eef7a..a8cf4845 100644
        do_scheduling(*rob_it);
        ++progress;
      }
-@@ -478,7 +500,31 @@ void O3_CPU::do_scheduling(ooo_model_instr& instr)
+@@ -478,7 +501,31 @@ void O3_CPU::do_scheduling(ooo_model_instr& instr)
    }
  
    instr.scheduled = true;
@@ -160,7 +170,7 @@ index e30eef7a..a8cf4845 100644
  
  long O3_CPU::execute_instruction()
  {
-@@ -487,6 +533,9 @@ long O3_CPU::execute_instruction()
+@@ -487,6 +534,9 @@ long O3_CPU::execute_instruction()
      if (rob_it->scheduled && !rob_it->executed && rob_it->ready_time <= current_time) {
        bool ready = std::all_of(std::begin(rob_it->source_registers), std::end(rob_it->source_registers),
                                 [&alloc = std::as_const(reg_allocator)](auto srcreg) { return alloc.isValid(srcreg); });
@@ -170,7 +180,7 @@ index e30eef7a..a8cf4845 100644
        if (ready) {
          do_execution(*rob_it);
          exec_bw.consume();
-@@ -499,6 +548,14 @@ long O3_CPU::execute_instruction()
+@@ -499,6 +549,14 @@ long O3_CPU::execute_instruction()
  
  void O3_CPU::do_execution(ooo_model_instr& instr)
  {
@@ -185,7 +195,7 @@ index e30eef7a..a8cf4845 100644
    instr.executed = true;
    instr.ready_time = current_time + (warmup ? champsim::chrono::clock::duration{} : EXEC_LATENCY);
  
-@@ -647,6 +704,9 @@ bool O3_CPU::execute_load(const LSQ_ENTRY& lq_entry)
+@@ -647,6 +705,9 @@ bool O3_CPU::execute_load(const LSQ_ENTRY& lq_entry)
  
  void O3_CPU::do_complete_execution(ooo_model_instr& instr)
  {
@@ -195,7 +205,7 @@ index e30eef7a..a8cf4845 100644
    for (auto dreg : instr.destination_registers) {
      // mark physical register's data as valid
      reg_allocator.complete_dest_register(dreg);
-@@ -742,6 +802,9 @@ long O3_CPU::retire_rob()
+@@ -742,6 +803,9 @@ long O3_CPU::retire_rob()
    // commit register writes to backend RAT
    // and recycle the old physical registers
    for (auto rob_it = retire_begin; rob_it != retire_end; ++rob_it) {

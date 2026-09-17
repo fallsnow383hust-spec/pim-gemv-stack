@@ -130,16 +130,21 @@ def main() -> None:
     mixed.set_defaults(func=run_mix_trace)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
-    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35, 4], required=True,
-                            help="implemented gate; use 35 for Stage 3.5 shared cache/DRAM")
+    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35, 4, 53], required=True,
+                            help="implemented gate; use 35 for Stage 3.5 and 53 for Stage 5.3")
     experiment.add_argument("--output")
     experiment.add_argument("--artifacts")
     experiment.add_argument("--champsim-root", help="stage 2: pinned isolated ChampSim worktree")
     experiment.add_argument("--mmu-profile", help="stage 2: explicit v2 MMU profile")
     experiment.add_argument("--champsim-deps", help="stage 3: vcpkg_installed/x64-linux prefix")
     experiment.add_argument("--pipeline-profile", help="stage 3: core/PIM isolation JSON")
+    experiment.add_argument("--mixed-trace", help="stage 5.3: real pim-mixed-trace-v9 JSONL")
+    experiment.add_argument("--workers", type=int, default=1,
+                            help="stage 5.3: independent full-trace cases to run concurrently")
+    experiment.add_argument("--resume", action="store_true",
+                            help="stage 5.3: reuse validated audit files whose timing inputs match")
     def run_experiment(args):
-        stage_label = "3.5" if args.stage == 35 else str(args.stage)
+        stage_label = {35: "3.5", 53: "5.3"}.get(args.stage, str(args.stage))
         output = args.output or f"reports/stage{stage_label}"
         artifacts = args.artifacts or f"artifacts/stage{stage_label}"
         if args.stage == 1:
@@ -147,7 +152,7 @@ def main() -> None:
             result = stage1(output, artifacts)
         else:
             if not args.champsim_root:
-                parser.error("stages 2/3/3.5 require --champsim-root")
+                parser.error("stages 2/3/3.5/4/5.3 require --champsim-root")
             if args.stage == 2:
                 from .mmu_stage2 import stage2
                 result = stage2(output, artifacts, args.champsim_root, args.mmu_profile)
@@ -161,11 +166,17 @@ def main() -> None:
                     parser.error("stage 3.5 requires --champsim-deps")
                 from .memory_stage35 import stage35
                 result = stage35(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
-            else:
+            elif args.stage == 4:
                 if not args.champsim_deps:
                     parser.error("stage 4 requires --champsim-deps")
                 from .prefetch_stage4 import stage4
                 result = stage4(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
+            else:
+                if not args.champsim_deps or not args.mixed_trace:
+                    parser.error("stage 5.3 requires --champsim-deps and --mixed-trace")
+                from .stage5_bottleneck import stage53
+                result = stage53(output, artifacts, args.champsim_root, args.champsim_deps,
+                                 args.mixed_trace, args.pipeline_profile, args.workers, args.resume)
         print(json.dumps(result, indent=2))
     experiment.set_defaults(func=run_experiment)
 

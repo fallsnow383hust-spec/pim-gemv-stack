@@ -1,6 +1,6 @@
 # Stage 5：单核单线程 CPU+PIM 混合 Trace 进展
 
-最后更新：2026-09-16（Asia/Shanghai）
+最后更新：2026-09-17（Asia/Shanghai）
 
 ## 本阶段边界
 
@@ -16,7 +16,7 @@ Stage 5 首先固定为一个进程、一个应用线程、一个固定物理核
 | 5.1b | sidecar + CPU trace 归一化为 `pim-mixed-trace-v9` | 服务器验收通过 | 流式双遍正规化；650 万事件仅使用 188,404 KiB 峰值内存；单调 `event_seq` 与 CPU/PIM 插入顺序通过 |
 | 5.1c | reference workload 端到端 smoke | 服务器验收通过 | 固定 core 0；数值检查通过；CPU、PIM 与 support 指令同时存在 |
 | 5.2 | 真实 LLM 前端（单 token decode） | **第一阶段服务器验收通过** | llama.cpp + SmolLM2-135M BF16；211 个真实 GEMV；严格 1C1T；完整 3.99 GB v9 trace 已生成 |
-| 5.3 | ChampSim 读取 v9 混合 trace 并重做翻译瓶颈分析 | 未开始 | 不能使用 Stage 4 纯 compute-slice 结果冒充混合 workload 结果 |
+| 5.3 | ChampSim 流式读取 v9 混合 trace 并重做翻译瓶颈分析 | **服务器验收通过** | 6 个同 trace case；CPU/PIM 分源 DTLB/STLB、PTW queue/walker、PTE cache/DRAM 与 PIM 最慢子地址均有独立计数 |
 
 ## 关键契约
 
@@ -97,23 +97,43 @@ header 与 VM map 共 6,657,465 行。4 KiB replay 映射覆盖 66,661 页。流
 `scripts/run_stage5_llama_trace.sh`。补丁固定到上述 llama.cpp commit，避免依赖
 服务器上未记录的手工源码状态。
 
+## 2026-09-17 Stage 5.3 翻译瓶颈验收
+
+ChampSim runner 现在逐行读取完整 v9 trace；summary 模式不保留 665 万条逐指令
+audit。真实 demand-only 基线退休 6,657,463 个事件，耗时 24,806,885 cycles、
+IPC 0.26837；7,937,889 次翻译请求与响应逐项守恒。一次完整回放峰值 RSS
+158,428 KiB，没有按 3.99 GB JSONL 大小增长。
+
+- CPU 共 3,604,065 个子地址翻译，DTLB miss rate 0.562%；PIM 共 4,333,824 个，
+  DTLB miss rate 37.401%。进入 STLB 的 CPU/PIM 请求中，miss rate 分别为
+  31.539% 与 82.177%。
+- 69,014 个 demand walk 的 PTW admission/queue wait 均为 0；4 个 walker 的
+  `walker_saturated_cycles=1,081,587`，但 `walker_blocked_cycles=0`。因此本基线
+  不能把 PTW queue 等待写成瓶颈，walker 全忙与真正阻塞也必须分开。
+- 20,916 个物理 PTE cache-line 请求的延迟 avg/p50/p95/max 为
+  59.49/5/133/314 cycles；MMU 的 PTE 延迟和与共享层次逐项相等。
+- 每条 PIM 指令恰有一个最后返回的关键子地址：matrix 68,241 次、vector
+  63,087 次；其 path 为 L1 62,518、STLB 21,414、walk 47,396。最慢地址单独
+  晚于次慢地址的尾部 p50/p95/max 为 0/7/1,583 cycles。
+
+正式结果还包括 perfect-L1、33-wide DTLB、64K-entry STLB、扩展 PTW/walker
+及 1-cycle PTE 后端五个反事实。它们会改变乱序重叠、合并和 cache 状态，
+`cycles_removed` 不能相加。完整数字与配置见
+`reports/STAGE5_3_TRANSLATION_BOTTLENECK.md` 和
+`reports/stage5-translation-bottleneck/results.json`；复现入口为
+`scripts/run_stage53_translation_bottleneck.sh`。
+
 ## 当前不能声称的结论
 
-- 还没有 v9 trace 的 ChampSim 时序结果。
 - 当前 whole-GEMV marker 会在该动态程序点展开 PIM/ZMM compute slice；每条 PIM
   之间的动态 GPR 地址更新以及 mask/config setup 尚未成为真实 CPU 指令。报告中
   已在 header 的 `omitted_pim_support` 明示，不能在 ChampSim 阶段忘记这项边界。
 - 还没有比较混合 workload 下 demand-only 与翻译预取器。
-- 还不能判断真实 LLM 干扰使 TLB miss、PTW queue 或共享 cache/DRAM 中哪一项成为主导。
 - 当前只有受控 1C1T baseline；它不能代表生产环境多线程、多核或多请求 serving。
 
 ## 下一验收动作
 
-1. 提交并推送 5.2 的 FP32 结果策略、线程诊断、llama.cpp 可复现补丁、流式
-   normalizer 和本报告。
-2. Stage 5.3 让 ChampSim 直接读取紧凑 CPU trace + marker sidecar，或逐条读取 v9，
-   不把 3.99 GB JSONL 一次性载入内存。
-3. 在真实混合 workload 上先重做 demand-only 地址翻译关键路径分解，再加入
-   translation prefetch；旧 Stage 4 纯 PIM compute-slice 数字不得继续冒充真实结果。
-4. 1C1T baseline 稳定后，再分别扩展 SMT、同核多软件线程、多核和多请求，
+1. 在相同真实混合 workload 上加入 translation prefetch；旧 Stage 4 纯 PIM
+   compute-slice 数字不得冒充 Stage 5 结果。
+2. 1C1T baseline 稳定后，再分别扩展 SMT、同核多软件线程、多核和多请求，
    每次只改变一个并发维度。

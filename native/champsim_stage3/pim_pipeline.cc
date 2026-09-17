@@ -1,6 +1,7 @@
 #include "pim_pipeline.h"
 #include <algorithm>
 #include <stdexcept>
+#include <tuple>
 
 namespace pim::ooo {
 namespace {
@@ -31,8 +32,15 @@ void Record::expand() {
     for (unsigned j = 0; j < valid_k; ++j) append(matrix + j * stride, 64, false, static_cast<int>(j));
     append(vector, 64, false);
   } else if (memory()) {
-    require(cpu_bytes && cpu_bytes <= 64, "invalid CPU memory operand length");
-    append(cpu_va, cpu_bytes, kind == Kind::Store);
+    if (!cpu_operands.empty()) {
+      for (const auto& operand : cpu_operands) {
+        require(operand.bytes && operand.bytes <= 64, "invalid CPU memory operand length");
+        append(operand.va, operand.bytes, operand.write);
+      }
+    } else {
+      require(cpu_bytes && cpu_bytes <= 64, "invalid CPU memory operand length");
+      append(cpu_va, cpu_bytes, kind == Kind::Store);
+    }
   }
   for (const auto& address : addresses) {
     const u64 vpn = address.va >> 12;
@@ -55,6 +63,11 @@ void Pipeline::admit(const std::shared_ptr<Record>& r) {
   require(can_admit(*r) && !records_.count(r->id), "invalid admission");
   r->dispatched = now_; r->expand();
   if (r->memory()) { r->tq = true; ++tq_; }
+  if (r->kind == Kind::Pim) ++stats_.pim_instructions;
+  else {
+    ++stats_.cpu_instructions;
+    if (r->memory()) ++stats_.cpu_memory_instructions;
+  }
   records_.emplace(r->id, r); ++stats_.admitted;
 }
 void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
@@ -62,9 +75,38 @@ void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
   require(!a.returned, "duplicate translation completion");
   a.returned = true; a.pa = reply.pa; a.fault = reply.fault;
   a.completed = now_; a.page_shift = reply.page_shift; a.path = reply.path;
+  auto& source = r.kind == Kind::Pim ? stats_.pim_translation : stats_.cpu_translation;
+  const u64 service = now_ - a.submitted;
+  ++source.completed; source.service_cycles_sum += service;
+  source.service_cycles_max = std::max(source.service_cycles_max, service);
+  if (reply.path == "l1" || reply.path == "perfect-l1-counterfactual") ++source.l1_hits;
+  else if (reply.path == "pb") ++source.pb_hits;
+  else if (reply.path == "stlb") ++source.stlb_hits;
+  else if (reply.path == "walk") ++source.stlb_misses;
   ++r.returned; ++stats_.translation_responses; r.fault = r.fault || reply.fault;
   if (r.returned == r.addresses.size()) {
     r.translations_done = now_;
+    if (r.kind == Kind::Pim && !r.addresses.empty()) {
+      auto critical = std::max_element(r.addresses.begin(), r.addresses.end(), [](const Access& left, const Access& right) {
+        return std::tie(left.completed, left.submission_order) < std::tie(right.completed, right.submission_order);
+      });
+      u64 second = 0;
+      for (auto it = r.addresses.begin(); it != r.addresses.end(); ++it)
+        if (it != critical) second = std::max(second, it->completed);
+      auto& c = stats_.pim_critical;
+      const u64 submission_wait = critical->submitted - r.address_ready;
+      const u64 critical_service = critical->completed - critical->submitted;
+      const u64 all_translation = r.translations_done - r.address_ready;
+      const u64 slowest_gap = critical->completed - second;
+      ++c.instructions; critical->column < 0 ? ++c.vector : ++c.matrix;
+      c.submission_wait_sum += submission_wait; c.submission_wait_max = std::max(c.submission_wait_max, submission_wait);
+      c.service_sum += critical_service; c.service_max = std::max(c.service_max, critical_service);
+      c.all_translation_sum += all_translation; c.all_translation_max = std::max(c.all_translation_max, all_translation);
+      c.slowest_gap_sum += slowest_gap; c.slowest_gap_max = std::max(c.slowest_gap_max, slowest_gap);
+      c.submission_wait_samples.push_back(submission_wait); c.service_samples.push_back(critical_service);
+      c.all_translation_samples.push_back(all_translation); c.slowest_gap_samples.push_back(slowest_gap);
+      ++c.paths[critical->path];
+    }
     prepare_data(r);
   }
 }
@@ -183,6 +225,8 @@ void Pipeline::finish_cycle() {
     }
     a.submission_order = next_submission_order_++;
     ++r.next_address; ++stats_.translation_requests; ++stats_.dtlb_request_slots;
+    auto& source = r.kind == Kind::Pim ? stats_.pim_translation : stats_.cpu_translation;
+    ++source.requests;
     if (r.next_address == r.addresses.size()) {
       r.translation_issue_done = now_;
       translation_owner_ = 0;
@@ -225,6 +269,7 @@ void Pipeline::finish_cycle() {
     else if (!store_order_ready(r)) reason = "translated_waiting_order";
     else reason = "translated_waiting_ready_queue";
     ++stats_.tq_entry_cycles[reason];
+    ++(r.kind == Kind::Pim ? stats_.pim_tq_entry_cycles : stats_.cpu_tq_entry_cycles)[reason];
     if (dispatch_blocked_) ++stats_.tq_blocked_entry_cycles[reason];
   }
   require(tq_ <= config_.translation_queue && rq_ <= config_.ready_queue && running_ <= config_.inflight, "PIM resource overflow");
