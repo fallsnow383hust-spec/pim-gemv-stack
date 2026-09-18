@@ -1,6 +1,6 @@
 # Stage 5：单核单线程 CPU+PIM 混合 Trace 进展
 
-最后更新：2026-09-17（Asia/Shanghai）
+最后更新：2026-09-18（Asia/Shanghai）
 
 ## 本阶段边界
 
@@ -122,6 +122,11 @@ IPC 0.26837；7,937,889 次翻译请求与响应逐项守恒。一次完整回�
 `reports/STAGE5_3_TRANSLATION_BOTTLENECK.md` 和
 `reports/stage5-translation-bottleneck/results.json`；复现入口为
 `scripts/run_stage53_translation_bottleneck.sh`。
+
+2026-09-18 已将两个经验证仓库同步到 GitHub 的
+`codex/stage5-translation-bottleneck` 分支：软件栈仓库为 `15484ae`，
+ChampSim 仓库为 `f8971f7d`。大体积 trace、build 目录和运行日志仍仅保留在
+服务器，未提交 Git。
 
 ## 当前不能声称的结论
 
