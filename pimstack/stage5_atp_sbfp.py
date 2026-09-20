@@ -166,8 +166,12 @@ def _report_text(result: dict) -> str:
             f"{summary['prefetch']['queue_dropped']:,} |"
         )
         mmu, hierarchy = summary["mmu"], summary["memory_hierarchy"]
+        side = case.get("metrics", {"total_walk_amplification": 1.0,
+                                    "pte_line_amplification": 1.0, "dram_read_delta": 0})
         latency_rows.append(
             f"| {case['name']} | {mmu['demand_walks']:,} / {mmu['prefetch_walks']:,} | "
+            f"{side['total_walk_amplification']:.3f}× / {side['pte_line_amplification']:.3f}× / "
+            f"{side['dram_read_delta']:+,} | "
             f"{mmu['ptw_admission_wait_cycles_avg']:.2f}/{mmu['ptw_admission_wait_cycles_p95']} | "
             f"{mmu['ptw_queue_wait_cycles_avg']:.2f}/{mmu['ptw_queue_wait_cycles_p95']} | "
             f"{mmu['walk_service_cycles_avg']:.2f}/{mmu['walk_service_cycles_p95']} | "
@@ -206,6 +210,7 @@ def _report_text(result: dict) -> str:
         *translation_rows,
         "",
         "PIM PB hit 是 demand STLB miss 后由真实 PQ 命中的数量；critical all-trans 覆盖一条 PIM ISA 的全部子地址，",
+        "因此 ATP/SBFP 的直接作用是把 STLB miss 后的 PTW 转成 PQ hit，而不是把该次访问改写成 STLB hit；",
         "slowest-tail 单独衡量最慢子地址比次慢地址多阻塞多久。`addr-ready→complete` 是整条 PIM ISA 从地址可发起到执行完成的生命周期，",
         "因此不会把某个平均地址延迟误当成 ISA 级收益。",
         "",
@@ -215,8 +220,8 @@ def _report_text(result: dict) -> str:
         "|---|---:|---:|---:|---:|---:|---:|---:|",
         *quality_rows,
         "",
-        "| case | demand/prefetch walks | PTW admission avg/p95 | PTWQ wait avg/p95 | walker service avg/p95 | PTE hierarchy avg/p95 | walker saturated cycles |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| case | demand/prefetch walks | total-walk/PTE-line amp./DRAM-read Δ | PTW admission avg/p95 | PTWQ wait avg/p95 | walker service avg/p95 | PTE hierarchy avg/p95 | walker saturated cycles |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
         *latency_rows,
         "",
         "预测正确性用 `(timely+late)/issued`；及时性用 `timely/(timely+late)`。副作用以额外 prefetch walk、",
@@ -232,6 +237,19 @@ def _report_text(result: dict) -> str:
         f"其 PIM 平均地址服务延迟相对基线变化 {best_m['pim_service_cycles_avg_delta']:+.2f} cycles，",
         f"PIM 最慢子地址的 all-translation 平均变化 {best_m['pim_critical_all_translation_avg_delta']:+.2f} cycles，",
         f"整条 PIM ISA `addr-ready→complete` 平均变化 {best_m['pim_isa_address_to_complete_avg_delta']:+.2f} cycles。",
+        f"代价是其 total walk 仍为基线的 {best_m['total_walk_amplification']:.3f}×、PTE-line 流量放大到 "
+        f"{best_m['pte_line_amplification']:.3f}×；因此它是性能最佳点，不是流量最佳点。",
+        "",
+        f"`sbfp` 把 demand walk 降低 {_percent(result['cases'][3]['metrics']['demand_walk_reduction'])}，且不产生额外 prefetch walk；",
+        f"但程序 speedup 只有 {result['cases'][3]['metrics']['speedup']:.4f}×。它把容易命中的同 PTE-line walk 消除后，",
+        f"剩余 walk 的 service/PTE 平均延迟反而升到 {result['cases'][3]['metrics']['walk_service_avg']:.2f}/"
+        f"{result['cases'][3]['metrics']['pte_latency_avg']:.2f} cycles；这是剩余样本更难的构成变化，不能误读为 SBFP 增加了 PTE 请求。",
+        f"事实上其 total-walk 与 PTE-line 流量分别是基线的 {result['cases'][3]['metrics']['total_walk_amplification']:.3f}×/"
+        f"{result['cases'][3]['metrics']['pte_line_amplification']:.3f}×。",
+        "",
+        f"`atp_cold` 仅有 {result['cases'][2]['summary']['prefetch']['atp']['enabled']:,} 次 enabled、"
+        f"{result['cases'][2]['summary']['prefetch']['atp']['disabled']:,} 次 disabled，因此 cycles 与 baseline 完全相同；",
+        "这说明不能只说“加入 ATP”，必须同时报告 Fake-PQ 命中、enable 状态与 counter 初值。",
         "",
         f"ATP+SBFP 初始化敏感性：cold-zero speedup {cold['speedup']:.4f}×，midpoint speedup {mid['speedup']:.4f}×；",
         f"两者 cycles 相差 {abs(cold['cycles'] - mid['cycles']):,}。论文未明确给出 counter 初值，",
