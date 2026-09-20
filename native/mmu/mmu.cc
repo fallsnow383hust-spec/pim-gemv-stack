@@ -134,6 +134,9 @@ Descriptor PageTable::read(u64 pa) const { auto it = entries_.find(pa); return i
 Model::Model(Config c, MemoryPort* memory_port, PrefetchConfig prefetch) : config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
     psc_{Cache(c.psc[0]), Cache(c.psc[1]), Cache(c.psc[2])}, memory_port_(memory_port), prefetch_(prefetch) {
   config_.validate(); prefetch_.validate();
+  prefetch_stats_.atp_enable_counter = prefetch_.atp_enable_init;
+  prefetch_stats_.atp_select1_counter = prefetch_.atp_select1_init;
+  prefetch_stats_.atp_select2_counter = prefetch_.atp_select2_init;
 }
 bool Model::Operation::demand() const {
   return std::any_of(waiters.begin(), waiters.end(), [](auto& w) { return w.request.kind == Kind::Demand; });
@@ -212,6 +215,7 @@ void Model::consume_pte(Operation& op, u64 address) {
   if (!descriptor.present) { op.fault = true; op.path = "page-fault"; op.state = State::FillWait; return; }
   if (descriptor.leaf) {
     adjacent(op, address, descriptor);
+    sbfp_line(op, address, descriptor);
     op.result = Entry{op.asid, base(op.va, descriptor.shift), descriptor.address, descriptor.shift, descriptor.readable, descriptor.writable};
     op.state = State::FillWait; return;
   }
@@ -282,13 +286,19 @@ void Model::tick() {
           }
         }
         finish(op);
-      } else op.state = State::STWait;
+      } else {
+        sbfp_sampler_probe(op);
+        op.state = State::STMiss;
+      }
     } else if (op.state == State::STProbe) {
       if (op.result) {
         ++stats_.stlb_hits; op.path = "stlb";
         if (op.demand()) l1_.insert(*op.result);
         finish(op);
-      } else op.state = State::STMiss;
+      } else {
+        observe_tlb_miss(op);
+        op.state = State::PBWait;
+      }
     } else if (op.state == State::PSCProbe) {
       if (op.result) { op.table = op.result->pa; op.level = (op.result->shift - 12) / 9; op.result.reset(); }
       if (!op.table) { op.fault = true; op.path = "no-asid-root"; op.state = State::FillWait; }
@@ -341,7 +351,7 @@ void Model::tick() {
     if (op) {
       // Queued L1 misses follow the lower path, which observes intervening fills
       // through its real PB/STLB probes. There is no zero-cycle retry lookup.
-      op->l1_reserved = true; op->state = State::PBWait;
+      op->l1_reserved = true; op->state = State::STWait;
     }
   }
   if (occupancy()[1] < config_.stlb_mshrs) {

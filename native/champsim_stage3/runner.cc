@@ -326,12 +326,15 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
   const auto& ps = cpu.pim_backend->prefetch_stats();
   json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0}, {"resident", 0}, {"cancelled", 0}};
   json outcomes_by_trigger = {{"cpu", outcomes}, {"pim", outcomes}};
+  json outcomes_by_source = json::object();
   std::vector<u64> candidate_queue_wait, timely_lead, late_remaining;
   for (const auto& a : cpu.pim_backend->prefetch_audit()) {
     require(outcomes.contains(a.outcome), "prefetch ticket was not drained/classified");
     outcomes[a.outcome] = outcomes[a.outcome].get<u64>() + 1;
     auto& source_outcomes = outcomes_by_trigger[a.trigger_pim ? "pim" : "cpu"];
     source_outcomes[a.outcome] = source_outcomes[a.outcome].get<u64>() + 1;
+    if (!outcomes_by_source.contains(a.source)) outcomes_by_source[a.source] = outcomes;
+    outcomes_by_source[a.source][a.outcome] = outcomes_by_source[a.source][a.outcome].get<u64>() + 1;
     if (a.issued != NEVER) candidate_queue_wait.push_back(a.issued - a.generated);
     if (a.outcome == "timely" && a.filled != NEVER && a.first_use != NEVER)
       timely_lead.push_back(a.first_use - a.filled);
@@ -340,10 +343,12 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     // MMU tick C executes in core begin_cycle(C+1). Demand observation occurs
     // afterwards at core finish_cycle, when the MMU counter already advanced.
     const auto core_stamp = [](u64 cycle) { return stamp(cycle == NEVER ? NEVER : cycle + 1); };
+    const bool generated_in_mmu_tick = a.source == "adjacent_pte" || a.source == "sbfp" || a.source.rfind("atp_", 0) == 0;
     if (!summary_only) run.prefetch_events.push_back({{"ticket", a.ticket}, {"asid", a.asid}, {"pc", a.pc}, {"instruction", a.instruction},
-      {"trigger_va", a.trigger_va}, {"va", a.va}, {"generated", a.generated + (a.source == "adjacent_pte" ? 1 : 0)}, {"issued", core_stamp(a.issued)},
+      {"trigger_va", a.trigger_va}, {"va", a.va}, {"generated", a.generated + (generated_in_mmu_tick ? 1 : 0)}, {"issued", core_stamp(a.issued)},
       {"filled", core_stamp(a.filled)}, {"demand_arrived", core_stamp(a.demand_arrived)}, {"first_use", core_stamp(a.first_use)},
-      {"page_shift", a.shift}, {"trigger_source", a.trigger_pim ? "pim" : "cpu"}, {"source", a.source}, {"outcome", a.outcome}});
+      {"page_shift", a.shift}, {"trigger_source", a.trigger_pim ? "pim" : "cpu"}, {"source", a.source},
+      {"free_distance", a.free_distance}, {"outcome", a.outcome}});
   }
   const auto timely = outcomes["timely"].get<u64>(), late = outcomes["late"].get<u64>();
   const auto issued = ps.issued;
@@ -354,7 +359,14 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     {"known_demand_duplicate", ps.known_demand_duplicate},
     {"queue_dropped", ps.queue_dropped}, {"invalid", ps.invalid}, {"issued", ps.issued}, {"walk_requests", ps.walk_requests},
     {"adjacent_installs", ps.adjacent_installs}, {"peak_queue", ps.peak_queue}, {"peak_outstanding", ps.peak_outstanding},
-    {"outcomes", outcomes}, {"outcomes_by_trigger", outcomes_by_trigger},
+    {"outcomes", outcomes}, {"outcomes_by_trigger", outcomes_by_trigger}, {"outcomes_by_source", outcomes_by_source},
+    {"atp", {{"tlb_misses", ps.atp_tlb_misses}, {"enabled", ps.atp_enabled}, {"disabled", ps.atp_disabled},
+      {"selected", ps.atp_selected}, {"fpq_hits", ps.atp_fpq_hits}, {"component_candidates", ps.atp_component_candidates},
+      {"final_enable_counter", ps.atp_enable_counter}, {"final_select1_counter", ps.atp_select1_counter},
+      {"final_select2_counter", ps.atp_select2_counter}}},
+    {"sbfp", {{"lines", ps.sbfp_lines}, {"free_considered", ps.sbfp_free_considered}, {"to_pq", ps.sbfp_to_pq},
+      {"to_sampler", ps.sbfp_to_sampler}, {"installs", ps.sbfp_installs}, {"sampler_hits", ps.sbfp_sampler_hits},
+      {"pq_hits", ps.sbfp_pq_hits}, {"decays", ps.sbfp_decays}, {"final_fdt", ps.sbfp_fdt}}},
     {"strict_accuracy", ratio(timely, issued)}, {"useful_accuracy", ratio(timely + late, issued)},
     {"timeliness", ratio(timely, timely + late)},
     {"candidate_queue_wait_cycles_avg", average(candidate_queue_wait)},
@@ -485,6 +497,12 @@ int main(int argc, char** argv) {
       c.prefetch.policy = f.at("policy"); c.prefetch.distance = f.at("distance"); c.prefetch.queue = f.at("queue");
       c.prefetch.outstanding = f.at("outstanding"); c.prefetch.issue_ports = f.at("issue_ports");
       c.prefetch.history = f.at("history"); c.prefetch.adjacent_latency = f.at("adjacent_latency");
+      c.prefetch.fpq_entries = f.value("fpq_entries", c.prefetch.fpq_entries);
+      c.prefetch.sampler_entries = f.value("sampler_entries", c.prefetch.sampler_entries);
+      c.prefetch.fdt_threshold = f.value("fdt_threshold", c.prefetch.fdt_threshold);
+      c.prefetch.atp_enable_init = f.value("atp_enable_init", c.prefetch.atp_enable_init);
+      c.prefetch.atp_select1_init = f.value("atp_select1_init", c.prefetch.atp_select1_init);
+      c.prefetch.atp_select2_init = f.value("atp_select2_init", c.prefetch.atp_select2_init);
     }
     const auto& q = j.at("core"); core.rob = q.at("rob"); core.registers = q.at("registers"); core.width = q.at("width");
     core.scheduler = q.at("scheduler"); core.buffer = q.at("buffer");

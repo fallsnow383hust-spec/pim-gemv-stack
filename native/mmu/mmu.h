@@ -104,6 +104,8 @@ struct PrefetchConfig {
   std::string policy = "none";
   unsigned distance = 4, queue = 32, outstanding = 4, issue_ports = 1;
   unsigned history = 64, adjacent_latency = 2;
+  unsigned fpq_entries = 16, sampler_entries = 64, fdt_threshold = 100;
+  unsigned atp_enable_init = 0, atp_select1_init = 0, atp_select2_init = 0;
   void validate() const;
 };
 struct PrefetchAudit {
@@ -111,11 +113,19 @@ struct PrefetchAudit {
   u64 generated = 0, issued = ~u64{0}, filled = ~u64{0}, demand_arrived = ~u64{0}, first_use = ~u64{0};
   unsigned shift = 12;
   bool trigger_pim = false;
+  int free_distance = 0;
   std::string source, outcome = "queued";
+  std::vector<u64> known_instruction_vpns;
 };
 struct PrefetchStats {
   u64 candidates = 0, duplicate = 0, known_demand_duplicate = 0, queue_dropped = 0, invalid = 0;
   u64 issued = 0, walk_requests = 0, adjacent_installs = 0, peak_queue = 0, peak_outstanding = 0;
+  u64 atp_tlb_misses = 0, atp_enabled = 0, atp_disabled = 0;
+  std::array<u64, 3> atp_selected{}, atp_fpq_hits{}, atp_component_candidates{};
+  unsigned atp_enable_counter = 0, atp_select1_counter = 0, atp_select2_counter = 0;
+  u64 sbfp_lines = 0, sbfp_free_considered = 0, sbfp_to_pq = 0, sbfp_to_sampler = 0, sbfp_installs = 0;
+  u64 sbfp_sampler_hits = 0, sbfp_pq_hits = 0, sbfp_decays = 0;
+  std::array<unsigned, 14> sbfp_fdt{};
 };
 struct Response {
   u64 tag, va, pa, submitted, completed;
@@ -194,17 +204,33 @@ class Model {
   PrefetchStats prefetch_stats_;
   struct Candidate { u64 ticket, ready; std::optional<Entry> entry; };
   struct History { u64 asid = 0, pc = 0, vpn = 0; std::int64_t delta = 0; unsigned confidence = 0; };
+  struct FakeEntry { u64 asid = 0, vpn = 0; };
+  struct SamplerEntry { u64 asid = 0, vpn = 0; int distance = 0; };
+  struct MaspEntry { u64 pc = 0, previous_vpn = 0, age = 0; std::int64_t stride = 0; };
   std::deque<Candidate> prefetch_queue_;
   std::deque<std::pair<u64, u64>> recent_prefetch_;
   std::deque<History> history_;
+  std::array<std::deque<FakeEntry>, 3> fpq_;
+  std::deque<SamplerEntry> sampler_;
+  std::map<u64, std::deque<u64>> h2_history_;
+  std::array<std::vector<MaspEntry>, 16> masp_;
+  u64 masp_age_ = 0;
   // Unbounded logs are output-only instrumentation, never predictor input.
   std::vector<PrefetchAudit> prefetch_audit_;
   u64 prefetch_inflight_ = 0;
   bool prefetch_stopped_ = false;
   void observe_demand(const Request& request);
-  void candidate(const Request& trigger, u64 va, std::optional<Entry> entry = {});
+  void observe_tlb_miss(const Operation& op);
+  bool candidate(const Request& trigger, u64 va, std::optional<Entry> entry = {},
+                 const std::string& source = "", int free_distance = 0);
   void service_prefetch(unsigned& fill_used);
   void adjacent(const Operation& op, u64 pte, const Descriptor& descriptor);
+  void sbfp_line(const Operation& op, u64 pte, const Descriptor& descriptor);
+  void sbfp_sampler_probe(const Operation& op);
+  void sbfp_increment(int distance);
+  Request prefetch_trigger(const Operation& op) const;
+  void fpq_insert(unsigned predictor, const Request& trigger, u64 vpn);
+  std::array<std::vector<u64>, 3> atp_predictions(const Request& trigger);
   void insert_pb(const Entry& entry);
   void use_prefetch(u64 ticket, u64 use_cycle);
   Operation* select(State state, unsigned arbiter, const std::function<bool(const Operation&)>& eligible = {});

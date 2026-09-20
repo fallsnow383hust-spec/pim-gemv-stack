@@ -66,12 +66,12 @@ int main(int argc, char** argv) {
   });
   test("stlb_hit_latency", [=] {
     Model m(baseline); map_pages(m, 1); one(m); m.clear_translation_caches(true, false, false, false);
-    auto r = one(m); check(latency(r) == baseline.l1.latency + baseline.pb.latency + baseline.stlb.latency && r.path == "stlb", "STLB hit");
+    auto r = one(m); check(latency(r) == baseline.l1.latency + baseline.stlb.latency && r.path == "stlb", "STLB hit");
   });
   test("prefetch_buffer_hit_promotion", [=] {
     Model m(baseline); map_pages(m, 1); one(m, {1, 0, 0x1234, Kind::Prefetch});
     auto p = one(m, {2, 0, 0x1234, Kind::Prefetch}); check(p.path == "pb", "prefetch filled L1 instead of PB");
-    auto r = one(m); check(latency(r) == baseline.l1.latency + baseline.pb.latency && r.path == "pb", "PB hit");
+    auto r = one(m); check(latency(r) == baseline.l1.latency + baseline.stlb.latency + baseline.pb.latency && r.path == "pb", "PB hit");
     check(one(m).path == "l1", "PB demand promotion");
     m.clear_translation_caches(true, false, false, false);
     check(one(m).path == "stlb", "PB entry not consumed/promoted");
@@ -385,6 +385,57 @@ int main(int argc, char** argv) {
     check(m.prefetch_audit().size() == 2 && m.prefetch_audit()[0].outcome == "evicted", "ASID dedup or PB eviction");
     m.stop_prefetch(); auto r = one(m, {3, 1, 8192});
     check(r.pa == 18 * 4096 && m.prefetch_audit()[1].outcome == "timely", "ASID mapping contamination");
+  });
+  test("stage55_SBFP_is_learned_not_eager", [] {
+    PrefetchConfig p; p.policy = "sbfp";
+    Model m({}, nullptr, p); map_pages(m, 8);
+    one(m, {1, 0, 4096});
+    check(m.prefetch_audit().empty() && m.prefetch_stats().sbfp_installs == 0,
+          "cold SBFP unconditionally installed a leaf-line neighbor");
+    check(m.prefetch_stats().sbfp_to_sampler > 0 && m.prefetch_stats().sbfp_to_pq == 0,
+          "cold SBFP bypassed its sampler/FDT decision");
+  });
+  test("stage55_SBFP_sampler_trains_free_distance", [] {
+    PrefetchConfig p; p.policy = "sbfp"; p.fdt_threshold = 0;
+    Model m({}, nullptr, p); map_pages(m, 8);
+    one(m, {1, 0, 4096});
+    one(m, {2, 0, 8192});
+    check(m.prefetch_stats().sbfp_sampler_hits == 1 && m.prefetch_stats().sbfp_fdt[7] == 1,
+          "sampler hit did not train +1 free distance");
+    check(m.prefetch_stats().sbfp_to_pq > 0 && m.prefetch_stats().sbfp_installs > 0,
+          "trained free distance did not populate PQ");
+    m.stop_prefetch();
+    auto r = one(m, {3, 0, 12288});
+    check(r.path == "pb" && m.prefetch_stats().sbfp_pq_hits == 1,
+          "SBFP PQ hit did not serve/train the useful free translation");
+  });
+  test("stage55_SBFP_PIM_sibling_is_not_training_or_success", [] {
+    PrefetchConfig p; p.policy = "sbfp";
+    Model m({}, nullptr, p); map_pages(m, 8);
+    Request request{1, 0, 4096}; request.pim = true; request.pc = 0x9000; request.instruction = 77;
+    request.known_instruction_vpns = {1, 2};
+    one(m, request);
+    check(m.prefetch_audit().empty() && m.prefetch_stats().known_demand_duplicate == 1,
+          "PIM sibling address was admitted as an SBFP candidate");
+    one(m, {2, 0, 8192});
+    check(m.prefetch_stats().sbfp_sampler_hits == 0,
+          "suppressed PIM sibling incorrectly trained the FDT sampler");
+  });
+  test("stage55_ATP_trains_only_on_real_STLB_misses", [] {
+    PrefetchConfig p; p.policy = "atp"; p.atp_enable_init = 255; p.atp_select1_init = 63;
+    Model m({}, nullptr, p); map_pages(m, 8);
+    for (u64 vpn : {1, 3, 5}) {
+      Request request{vpn, 0, vpn * 4096}; request.pc = 0x4000;
+      one(m, request);
+    }
+    check(m.prefetch_stats().atp_tlb_misses == 3 && !m.prefetch_audit().empty(),
+          "ATP did not observe the demand STLB-miss stream");
+    check(m.prefetch_audit()[0].source == "atp_h2p" && m.prefetch_audit()[0].va == 7 * 4096,
+          "ATP H2P selection/prediction mismatch");
+    const auto misses = m.prefetch_stats().atp_tlb_misses;
+    one(m, {99, 0, 5 * 4096});
+    check(m.prefetch_stats().atp_tlb_misses == misses,
+          "ATP trained on an L1/STLB hit rather than a real STLB miss");
   });
   unsigned failures = 0;
   for (auto& [name, body] : tests) {
