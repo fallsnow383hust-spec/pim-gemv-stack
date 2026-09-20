@@ -326,6 +326,10 @@ void Model::tick() {
           leader.asid != op.asid || (leader.va >> 12) != (op.va >> 12) ||
           leader.waiters.size() + op.waiters.size() > config_.max_waiters) continue;
       bool upgrade = !leader.demand() && op.demand();
+      if (upgrade && leader.prefetch_leader) {
+        auto& audit = prefetch_audit_.at(leader.prefetch_leader - 1);
+        if (audit.demand_arrived == ~u64{0}) audit.demand_arrived = cycle_;
+      }
       leader.waiters.insert(leader.waiters.end(), op.waiters.begin(), op.waiters.end());
       ++stats_.request_merges; stats_.late_prefetch_merges += upgrade;
       op.state = State::Done; break;

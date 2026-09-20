@@ -31,6 +31,7 @@ void Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
   PrefetchAudit a;
   a.ticket = ticket; a.asid = trigger.asid; a.pc = trigger.pc; a.instruction = trigger.instruction;
   a.trigger_va = trigger.va; a.va = va; a.generated = cycle_; a.source = prefetch_.policy;
+  a.trigger_pim = trigger.pim;
   if (entry) { a.shift = entry->shift; entry->prefetch_ticket = ticket; }
   prefetch_audit_.push_back(a);
   prefetch_queue_.push_back({ticket, cycle_ + (entry ? prefetch_.adjacent_latency : 1), entry});

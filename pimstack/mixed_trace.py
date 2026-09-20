@@ -253,7 +253,11 @@ def _retarget_pim_records(marker: GemvMarker, register_map: dict[str, int]) -> l
             record["address_source_registers"] = [
                 _register_id(name, register_map) for name in ("r8", "r9", "r10")
             ]
-            for key in ("pu_columns", "address_derivation", "dynamic_instance"):
+            # These host pointers belong to the temporary lowering buffers, not
+            # to the captured application.  Keeping them makes two equivalent
+            # streaming passes differ with allocator placement.
+            for key in ("pu_columns", "address_derivation", "dynamic_instance",
+                        "matrix_host_va", "vector_host_va"):
                 record.pop(key, None)
         else:
             record["address_source_registers"] = []

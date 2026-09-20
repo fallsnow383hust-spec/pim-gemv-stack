@@ -214,6 +214,7 @@ void Pipeline::finish_cycle() {
     } else {
       mmu::Request request{next_tag_, r.asid, a.va, mmu::Kind::Demand, a.write};
       request.pc = r.pc; request.instruction = r.id;
+      request.pim = r.kind == Kind::Pim;
       request.known_instruction_vpns = r.known_vpns;
       if (!mmu_.submit(request)) { ++stats_.dtlb_ingress_block_cycles; break; }
       a.submitted = now_;

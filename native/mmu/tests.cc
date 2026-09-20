@@ -361,6 +361,9 @@ int main(int argc, char** argv) {
     for (unsigned i = 0; i < 40; ++i) m.tick();
     m.stop_prefetch(); check(m.submit({2, 0, 8192}), "demand submit"); m.run();
     check(m.prefetch_audit()[0].outcome == "late", "late prefetch was counted timely/redundant");
+    check(m.prefetch_audit()[0].demand_arrived != ~u64{0} &&
+          m.prefetch_audit()[0].first_use >= m.prefetch_audit()[0].demand_arrived,
+          "late prefetch did not retain demand-arrival/remaining-latency timestamps");
     check(m.stats().late_prefetch_merges == 1, "late merge count");
   });
   test("stage4_PC_stride_prefix_and_bounded_queue", [] {

@@ -91,6 +91,7 @@ class MemoryPort {
 struct Request {
   u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false;
   u64 pc = 0, instruction = 0;
+  bool pim = false;
   // All 4KB VPNs already known from this multi-address instruction. Predictors
   // may not claim one of these sibling demands as a useful prefetch target.
   std::vector<u64> known_instruction_vpns;
@@ -107,8 +108,9 @@ struct PrefetchConfig {
 };
 struct PrefetchAudit {
   u64 ticket = 0, asid = 0, pc = 0, instruction = 0, trigger_va = 0, va = 0;
-  u64 generated = 0, issued = ~u64{0}, filled = ~u64{0}, first_use = ~u64{0};
+  u64 generated = 0, issued = ~u64{0}, filled = ~u64{0}, demand_arrived = ~u64{0}, first_use = ~u64{0};
   unsigned shift = 12;
+  bool trigger_pim = false;
   std::string source, outcome = "queued";
 };
 struct PrefetchStats {

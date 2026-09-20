@@ -33,6 +33,10 @@ u64 percentile(std::vector<u64> samples, unsigned percent) {
   return samples[std::max<std::size_t>(1, rank) - 1];
 }
 double average(u64 sum, u64 count) { return count ? static_cast<double>(sum) / count : 0.0; }
+double average(const std::vector<u64>& samples) {
+  return samples.empty() ? 0.0
+                         : static_cast<double>(std::accumulate(samples.begin(), samples.end(), u64{0})) / samples.size();
+}
 }
 ooo_model_instr instruction(u64 id, Kind kind, std::vector<int> src, std::vector<int> dst) {
   input_instr raw{}; raw.ip = 0x401000;
@@ -321,20 +325,48 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
   };
   const auto& ps = cpu.pim_backend->prefetch_stats();
   json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0}, {"resident", 0}, {"cancelled", 0}};
+  json outcomes_by_trigger = {{"cpu", outcomes}, {"pim", outcomes}};
+  std::vector<u64> candidate_queue_wait, timely_lead, late_remaining;
   for (const auto& a : cpu.pim_backend->prefetch_audit()) {
     require(outcomes.contains(a.outcome), "prefetch ticket was not drained/classified");
     outcomes[a.outcome] = outcomes[a.outcome].get<u64>() + 1;
+    auto& source_outcomes = outcomes_by_trigger[a.trigger_pim ? "pim" : "cpu"];
+    source_outcomes[a.outcome] = source_outcomes[a.outcome].get<u64>() + 1;
+    if (a.issued != NEVER) candidate_queue_wait.push_back(a.issued - a.generated);
+    if (a.outcome == "timely" && a.filled != NEVER && a.first_use != NEVER)
+      timely_lead.push_back(a.first_use - a.filled);
+    if (a.outcome == "late" && a.demand_arrived != NEVER && a.first_use != NEVER)
+      late_remaining.push_back(a.first_use - a.demand_arrived);
     // MMU tick C executes in core begin_cycle(C+1). Demand observation occurs
     // afterwards at core finish_cycle, when the MMU counter already advanced.
     const auto core_stamp = [](u64 cycle) { return stamp(cycle == NEVER ? NEVER : cycle + 1); };
-    run.prefetch_events.push_back({{"ticket", a.ticket}, {"asid", a.asid}, {"pc", a.pc}, {"instruction", a.instruction},
+    if (!summary_only) run.prefetch_events.push_back({{"ticket", a.ticket}, {"asid", a.asid}, {"pc", a.pc}, {"instruction", a.instruction},
       {"trigger_va", a.trigger_va}, {"va", a.va}, {"generated", a.generated + (a.source == "adjacent_pte" ? 1 : 0)}, {"issued", core_stamp(a.issued)},
-      {"filled", core_stamp(a.filled)}, {"first_use", core_stamp(a.first_use)}, {"page_shift", a.shift}, {"source", a.source}, {"outcome", a.outcome}});
+      {"filled", core_stamp(a.filled)}, {"demand_arrived", core_stamp(a.demand_arrived)}, {"first_use", core_stamp(a.first_use)},
+      {"page_shift", a.shift}, {"trigger_source", a.trigger_pim ? "pim" : "cpu"}, {"source", a.source}, {"outcome", a.outcome}});
   }
+  const auto timely = outcomes["timely"].get<u64>(), late = outcomes["late"].get<u64>();
+  const auto issued = ps.issued;
+  const auto ratio = [](u64 numerator, u64 denominator) -> json {
+    return denominator ? json(static_cast<double>(numerator) / denominator) : json(nullptr);
+  };
   run.summary["prefetch"] = {{"policy", config.prefetch.policy}, {"candidates", ps.candidates}, {"duplicate", ps.duplicate},
     {"known_demand_duplicate", ps.known_demand_duplicate},
     {"queue_dropped", ps.queue_dropped}, {"invalid", ps.invalid}, {"issued", ps.issued}, {"walk_requests", ps.walk_requests},
-    {"adjacent_installs", ps.adjacent_installs}, {"peak_queue", ps.peak_queue}, {"peak_outstanding", ps.peak_outstanding}, {"outcomes", outcomes}};
+    {"adjacent_installs", ps.adjacent_installs}, {"peak_queue", ps.peak_queue}, {"peak_outstanding", ps.peak_outstanding},
+    {"outcomes", outcomes}, {"outcomes_by_trigger", outcomes_by_trigger},
+    {"strict_accuracy", ratio(timely, issued)}, {"useful_accuracy", ratio(timely + late, issued)},
+    {"timeliness", ratio(timely, timely + late)},
+    {"candidate_queue_wait_cycles_avg", average(candidate_queue_wait)},
+    {"candidate_queue_wait_cycles_p50", percentile(candidate_queue_wait, 50)},
+    {"candidate_queue_wait_cycles_p95", percentile(candidate_queue_wait, 95)},
+    {"candidate_queue_wait_cycles_max", candidate_queue_wait.empty() ? 0 : *std::max_element(candidate_queue_wait.begin(), candidate_queue_wait.end())},
+    {"timely_lead_cycles_avg", average(timely_lead)}, {"timely_lead_cycles_p50", percentile(timely_lead, 50)},
+    {"timely_lead_cycles_p95", percentile(timely_lead, 95)},
+    {"timely_lead_cycles_max", timely_lead.empty() ? 0 : *std::max_element(timely_lead.begin(), timely_lead.end())},
+    {"late_remaining_cycles_avg", average(late_remaining)}, {"late_remaining_cycles_p50", percentile(late_remaining, 50)},
+    {"late_remaining_cycles_p95", percentile(late_remaining, 95)},
+    {"late_remaining_cycles_max", late_remaining.empty() ? 0 : *std::max_element(late_remaining.begin(), late_remaining.end())}};
   if (hierarchy) {
     const auto hs = hierarchy->stats();
     const auto cache_json = [](const CacheTrafficStats& value) {

@@ -130,8 +130,8 @@ def main() -> None:
     mixed.set_defaults(func=run_mix_trace)
 
     experiment = sub.add_parser("experiment", help="run one implemented stage and generate its acceptance report")
-    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35, 4, 53], required=True,
-                            help="implemented gate; use 35 for Stage 3.5 and 53 for Stage 5.3")
+    experiment.add_argument("--stage", type=int, choices=[1, 2, 3, 35, 4, 53, 54], required=True,
+                            help="implemented gate; use 35 for Stage 3.5, 53 for Stage 5.3, and 54 for Stage 5.4")
     experiment.add_argument("--output")
     experiment.add_argument("--artifacts")
     experiment.add_argument("--champsim-root", help="stage 2: pinned isolated ChampSim worktree")
@@ -144,7 +144,7 @@ def main() -> None:
     experiment.add_argument("--resume", action="store_true",
                             help="stage 5.3: reuse validated audit files whose timing inputs match")
     def run_experiment(args):
-        stage_label = {35: "3.5", 53: "5.3"}.get(args.stage, str(args.stage))
+        stage_label = {35: "3.5", 53: "5.3", 54: "5.4"}.get(args.stage, str(args.stage))
         output = args.output or f"reports/stage{stage_label}"
         artifacts = args.artifacts or f"artifacts/stage{stage_label}"
         if args.stage == 1:
@@ -171,11 +171,17 @@ def main() -> None:
                     parser.error("stage 4 requires --champsim-deps")
                 from .prefetch_stage4 import stage4
                 result = stage4(output, artifacts, args.champsim_root, args.champsim_deps, args.pipeline_profile)
-            else:
+            elif args.stage == 53:
                 if not args.champsim_deps or not args.mixed_trace:
                     parser.error("stage 5.3 requires --champsim-deps and --mixed-trace")
                 from .stage5_bottleneck import stage53
                 result = stage53(output, artifacts, args.champsim_root, args.champsim_deps,
+                                 args.mixed_trace, args.pipeline_profile, args.workers, args.resume)
+            else:
+                if not args.champsim_deps or not args.mixed_trace:
+                    parser.error("stage 5.4 requires --champsim-deps and --mixed-trace")
+                from .stage5_stride_prefetch import stage54
+                result = stage54(output, artifacts, args.champsim_root, args.champsim_deps,
                                  args.mixed_trace, args.pipeline_profile, args.workers, args.resume)
         print(json.dumps(result, indent=2))
     experiment.set_defaults(func=run_experiment)

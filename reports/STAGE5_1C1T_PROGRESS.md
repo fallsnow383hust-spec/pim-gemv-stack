@@ -128,17 +128,44 @@ IPC 0.26837；7,937,889 次翻译请求与响应逐项守恒。一次完整回�
 ChampSim 仓库为 `f8971f7d`。大体积 trace、build 目录和运行日志仍仅保留在
 服务器，未提交 Git。
 
+## 2026-09-20 Stage 5.4 PC-stride 翻译预取验收
+
+在同一条 3.99 GB SmolLM2 trace 和完全相同的 1C1T/OoO/PIM/MMU/cache/DRAM
+配置上，只扫描 PC+ASID stride lookahead distance `1/2/4/8`。当前 PIM 指令
+已经显式给出的 sibling VPN 会被抑制，不能冒充预测命中。逐 ticket 审计把地址
+有用率 `(timely+late)/issued` 与及时率 `timely/(timely+late)` 分开，并记录
+candidate 排队、timely lead、late remaining、PTE/cache/DRAM 和共享资源副作用。
+
+- `d1/d2/d4/d8` 的地址有用率分别为 58.34%/47.33%/28.62%/28.38%，及时率
+  分别为 35.83%/47.33%/80.42%/82.32%。更远 lookahead 主要把 late 转为
+  timely，但冗余率在 d8 达 71.08%。
+- d8 cycles 最低（24,681,716，speedup 1.0051×），demand walk 减少 18.99%，
+  但总 walk 为 baseline 的 1.002×、PTE 64B line 为 1.134×，DRAM read 只增加
+  17。PTW queue/walker blocked 均未增加，CPU data miss 仅 L1 增加 30。
+- d4 比 d8 只多 415 cycles，却只发射约 54% 的预取且 DRAM 增量更小，因此它是
+  更合适的性能/成本 Pareto 点。d8 的 32-entry candidate queue 已满，p50/p95
+  排队 317/813 cycles，继续扩大 distance 不合理。
+- eager adjacent-PTE 对照只获得 1.0003×，虽然 PTE line 降至 0.831×，但
+  unused/evicted 达 67.52%。这为实现论文 SBFP 的 distance 学习和节流提供了
+  直接动机，不能把 eager adjacent 当作 SBFP。
+
+完整结果见 `reports/STAGE5_4_STRIDE_PREFETCH.md` 和
+`reports/stage5-stride-prefetch/results.json`；复现入口为
+`scripts/run_stage54_stride_prefetch.sh`。
+
 ## 当前不能声称的结论
 
 - 当前 whole-GEMV marker 会在该动态程序点展开 PIM/ZMM compute slice；每条 PIM
   之间的动态 GPR 地址更新以及 mask/config setup 尚未成为真实 CPU 指令。报告中
   已在 header 的 `omitted_pim_support` 明示，不能在 ChampSim 阶段忘记这项边界。
-- 还没有比较混合 workload 下 demand-only 与翻译预取器。
+- 目前只完成简单 PC-stride 与 demand-only eager adjacent 对照；还没有实现或
+  声称复现 ATP/SBFP，也没有把 ISCA'21 在筛选 workload 上的 speedup 搬到这里。
 - 当前只有受控 1C1T baseline；它不能代表生产环境多线程、多核或多请求 serving。
 
 ## 下一验收动作
 
-1. 在相同真实混合 workload 上加入 translation prefetch；旧 Stage 4 纯 PIM
-   compute-slice 数字不得冒充 Stage 5 结果。
-2. 1C1T baseline 稳定后，再分别扩展 SMT、同核多软件线程、多核和多请求，
+1. 按 `NoFP → eager adjacent → full NaiveFP → SBFP` 隔离 free-PTE locality，
+   再实现 STP/H2P/MASP、Fake PQ 与 enable/select counter 组成 ATP；比较
+   PC-stride、ATP、PC-stride+SBFP、ATP+SBFP。
+2. 简单预取与 ATP/SBFP 在 1C1T 稳定后，再分别扩展 SMT、同核多软件线程、多核和多请求，
    每次只改变一个并发维度。
