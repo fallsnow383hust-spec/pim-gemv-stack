@@ -305,6 +305,24 @@ unsigned Pipeline::issue(Record& r) {
 void Pipeline::complete(Record& r) {
   require(r.issued != NEVER && !r.fault, "completion without legal issue");
   r.completed = now_;
+  if (r.kind == Kind::Pim) {
+    require(r.address_ready != NEVER && r.translations_done != NEVER && r.issued >= r.translations_done,
+            "PIM completion lacks translation lifecycle timestamps");
+    const u64 address_to_complete = now_ - r.address_ready;
+    const u64 translation_to_issue = r.issued - r.translations_done;
+    const u64 translation_to_complete = now_ - r.translations_done;
+    auto& p = stats_.pim_isa;
+    ++p.completed;
+    p.address_to_complete_sum += address_to_complete;
+    p.address_to_complete_max = std::max(p.address_to_complete_max, address_to_complete);
+    p.translation_to_issue_sum += translation_to_issue;
+    p.translation_to_issue_max = std::max(p.translation_to_issue_max, translation_to_issue);
+    p.translation_to_complete_sum += translation_to_complete;
+    p.translation_to_complete_max = std::max(p.translation_to_complete_max, translation_to_complete);
+    p.address_to_complete_samples.push_back(address_to_complete);
+    p.translation_to_issue_samples.push_back(translation_to_issue);
+    p.translation_to_complete_samples.push_back(translation_to_complete);
+  }
   if (r.running) { r.running = false; --running_; }
 }
 void Pipeline::retire(Record& r) {

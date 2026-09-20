@@ -1,0 +1,81 @@
+{
+  "schema": "pim-stage5-atp-sbfp-v1",
+  "scope": "single-core single-thread real SmolLM2 CPU/PIM mixed-trace ATP and SBFP evaluation",
+  "core": {
+    "rob": 192,
+    "registers": 512,
+    "width": 4,
+    "scheduler": 64,
+    "buffer": 64
+  },
+  "pim": {
+    "translation_queue": 32,
+    "ready_queue": 32,
+    "data_ports": 1,
+    "latency": 32,
+    "initiation_interval": 1,
+    "engines": 1,
+    "inflight": 64,
+    "cpu_memory_latency": 1,
+    "early_translation": true,
+    "ideal_translation": false,
+    "perfect_l1": false
+  },
+  "translation_prefetch": {
+    "policy": "none",
+    "distance": 4,
+    "queue": 64,
+    "outstanding": 4,
+    "issue_ports": 1,
+    "history": 64,
+    "adjacent_latency": 2,
+    "fpq_entries": 16,
+    "sampler_entries": 64,
+    "fdt_threshold": 100,
+    "atp_enable_init": 0,
+    "atp_select1_init": 0,
+    "atp_select2_init": 0
+  },
+  "memory_hierarchy": {
+    "enabled": true,
+    "pte_shared": true,
+    "clock_ps": 500,
+    "l1d": {"sets": 64, "ways": 12, "mshrs": 16, "hit_latency": 4, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "l2": {"sets": 2048, "ways": 16, "mshrs": 32, "hit_latency": 14, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "llc": {"sets": 16384, "ways": 16, "mshrs": 64, "hit_latency": 40, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "upper_rq": 64,
+    "upper_wq": 64,
+    "interconnect_rq": 64,
+    "interconnect_wq": 64,
+    "dram_rq": 64,
+    "dram_wq": 64,
+    "channels": 2,
+    "channel_width": 8,
+    "rows": 32768,
+    "columns": 1024,
+    "ranks": 2,
+    "bankgroups": 8,
+    "banks": 4,
+    "trp": 30,
+    "trcd": 30,
+    "tcas": 30,
+    "tras": 64,
+    "data_bus_ps": 500,
+    "refresh_us": 64000,
+    "refreshes": 8192
+  },
+  "simulation": {
+    "summary_only": true,
+    "max_cycles": 1000000000
+  },
+  "assumptions": {
+    "formal_baseline": "No translation prefetching. adjacent_pte_eager is excluded from every Stage 5.5 case.",
+    "lookup_order": "L1 DTLB, STLB, shared prefetch queue, then PTW; ATP observes only actual demand STLB misses.",
+    "atp": "ISCA 2021 H2P, MASP and STP decision tree; 16-entry fully associative FIFO fake PQ per component; explicit cold and midpoint counter initialization sensitivity.",
+    "sbfp": "14 ten-bit free-distance counters, threshold 100, 64-entry fully associative FIFO sampler, global right-shift on saturation; demand and prefetch-led leaf walks contribute free translations.",
+    "pim_siblings": "All VPNs already named by one multi-address PIM ISA are suppressed in real and fake predictor queues.",
+    "ordinary_cpu_memory": "Captured ordinary CPU data and PTE traffic share the modeled L1D/L2/LLC/DRAM hierarchy.",
+    "pim_data": "PIM matrix/vector data service stays outside the CPU cache hierarchy; all PIM address translations use the shared MMU.",
+    "parameters": "Research-model parameters, not auto-detected Xeon 6 structures or measured PIM latency values."
+  }
+}

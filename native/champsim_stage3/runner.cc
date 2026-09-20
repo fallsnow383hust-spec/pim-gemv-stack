@@ -297,11 +297,27 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
       {"service_cycles_max", value.service_cycles_max}};
   };
   const auto& critical = s.pim_critical;
+  const auto& pim_isa = s.pim_isa;
   run.summary["translation_bottleneck"] = {
     {"cpu", source_json(s.cpu_translation)}, {"pim", source_json(s.pim_translation)},
     {"cpu_instructions", s.cpu_instructions}, {"cpu_memory_instructions", s.cpu_memory_instructions},
     {"pim_instructions", s.pim_instructions},
     {"cpu_tq_entry_cycles", s.cpu_tq_entry_cycles}, {"pim_tq_entry_cycles", s.pim_tq_entry_cycles},
+    {"pim_isa", {
+      {"completed", pim_isa.completed},
+      {"address_ready_to_complete_cycles_avg", average(pim_isa.address_to_complete_sum, pim_isa.completed)},
+      {"address_ready_to_complete_cycles_p50", percentile(pim_isa.address_to_complete_samples, 50)},
+      {"address_ready_to_complete_cycles_p95", percentile(pim_isa.address_to_complete_samples, 95)},
+      {"address_ready_to_complete_cycles_max", pim_isa.address_to_complete_max},
+      {"translations_done_to_issue_cycles_avg", average(pim_isa.translation_to_issue_sum, pim_isa.completed)},
+      {"translations_done_to_issue_cycles_p50", percentile(pim_isa.translation_to_issue_samples, 50)},
+      {"translations_done_to_issue_cycles_p95", percentile(pim_isa.translation_to_issue_samples, 95)},
+      {"translations_done_to_issue_cycles_max", pim_isa.translation_to_issue_max},
+      {"translations_done_to_complete_cycles_avg", average(pim_isa.translation_to_complete_sum, pim_isa.completed)},
+      {"translations_done_to_complete_cycles_p50", percentile(pim_isa.translation_to_complete_samples, 50)},
+      {"translations_done_to_complete_cycles_p95", percentile(pim_isa.translation_to_complete_samples, 95)},
+      {"translations_done_to_complete_cycles_max", pim_isa.translation_to_complete_max}
+    }},
     {"pim_critical_subaddress", {
       {"instructions", critical.instructions}, {"matrix", critical.matrix}, {"vector", critical.vector},
       {"path_counts", critical.paths},

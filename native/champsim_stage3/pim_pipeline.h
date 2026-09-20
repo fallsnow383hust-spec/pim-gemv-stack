@@ -82,6 +82,13 @@ struct PimCriticalStats {
   std::vector<u64> all_translation_samples, slowest_gap_samples;
   std::map<std::string, u64> paths;
 };
+struct PimInstructionStats {
+  u64 completed = 0;
+  u64 address_to_complete_sum = 0, address_to_complete_max = 0;
+  u64 translation_to_issue_sum = 0, translation_to_issue_max = 0;
+  u64 translation_to_complete_sum = 0, translation_to_complete_max = 0;
+  std::vector<u64> address_to_complete_samples, translation_to_issue_samples, translation_to_complete_samples;
+};
 struct Stats {
   u64 admitted = 0, issued_pim = 0, translation_requests = 0, translation_responses = 0;
   u64 data_requests = 0, data_responses = 0, data_port_rejections = 0;
@@ -93,6 +100,7 @@ struct Stats {
   u64 cpu_instructions = 0, cpu_memory_instructions = 0, pim_instructions = 0;
   TranslationSourceStats cpu_translation, pim_translation;
   PimCriticalStats pim_critical;
+  PimInstructionStats pim_isa;
 };
 class Pipeline {
  public:

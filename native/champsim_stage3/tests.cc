@@ -38,6 +38,8 @@ int self_test() {
     check(r.summary["retired"] == 1 && r.summary["peak_rob"] == 1 && r.summary["peak_stock_lq"] == 0, "PIM expanded into architectural loads");
     auto& p = *r.records[0]; check(p.addresses.size() == 33 && p.physical_destinations.size() == 2, "macro/fanout");
     check(p.issued > p.translations_done && p.completed == p.issued + 32 && p.retired > p.completed, "translation/execute/retire ordering");
+    check(r.summary["translation_bottleneck"]["pim_isa"]["completed"] == 1,
+          "PIM ISA lifecycle summary missing completion");
     for (auto& a : p.addresses) check(a.returned && !a.fault && a.pa == a.va + 0x600000, "retained PA");
   });
   test("same_pair_true_RAW_both_halves", [] {
@@ -310,6 +312,21 @@ int self_test() {
           "v9 streaming summary retained per-instruction audit or lost retirement");
     check(r.summary["translation_bottleneck"]["cpu"]["requests"] == 1,
           "v9 CPU memory operand was not translated");
+  });
+  test("stage55_SBFP_is_sampled_not_adjacent_eager", [] {
+    Workload w;
+    for (u64 page = 1; page <= 8; ++page)
+      w.mappings.push_back({0, page * 4096, 0x100000000ULL + (page - 1) * 4096, 12});
+    auto load = instruction(1, Kind::Load, {}, {64});
+    load.pim_record->cpu_operands = {{4096, 1, false}};
+    w.instructions = {load};
+    Config c; c.prefetch.policy = "sbfp";
+    auto r = simulate(std::move(w), c);
+    const auto& prefetch = r.summary["prefetch"];
+    check(prefetch["adjacent_installs"] == 0 && prefetch["sbfp"]["installs"] == 0,
+          "cold SBFP behaved as adjacent_pte_eager");
+    check(prefetch["sbfp"]["to_sampler"].get<u64>() > 0 && prefetch["sbfp"]["to_pq"] == 0,
+          "cold SBFP bypassed sampler/FDT gating");
   });
   unsigned failed = 0;
   for (auto& [name, body] : tests) {
