@@ -426,7 +426,11 @@ int main(int argc, char** argv) {
     Model m({}, nullptr, p); map_pages(m, 8);
     for (u64 vpn : {1, 3, 5}) {
       Request request{vpn, 0, vpn * 4096}; request.pc = 0x4000;
-      one(m, request);
+      check(m.submit(request), "submit"); m.run();
+      auto replies = m.take_completed();
+      check(std::count_if(replies.begin(), replies.end(), [](const auto& reply) {
+        return reply.kind == Kind::Demand;
+      }) == 1, "ATP lost/duplicated demand completion");
     }
     check(m.prefetch_stats().atp_tlb_misses == 3 && !m.prefetch_audit().empty(),
           "ATP did not observe the demand STLB-miss stream");
