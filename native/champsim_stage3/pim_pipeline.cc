@@ -80,7 +80,12 @@ void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
   ++source.completed; source.service_cycles_sum += service;
   source.service_cycles_max = std::max(source.service_cycles_max, service);
   if (reply.path == "l1" || reply.path == "perfect-l1-counterfactual") ++source.l1_hits;
-  else if (reply.path == "pb") ++source.pb_hits;
+  else if (reply.path == "pb") {
+    // Stage 5.5 places the shared prefetch queue after the STLB, matching ATP.
+    // A PB hit therefore also records the STLB miss that led to that lookup.
+    ++source.pb_hits;
+    ++source.stlb_misses;
+  }
   else if (reply.path == "stlb") ++source.stlb_hits;
   else if (reply.path == "walk") ++source.stlb_misses;
   ++r.returned; ++stats_.translation_responses; r.fault = r.fault || reply.fault;

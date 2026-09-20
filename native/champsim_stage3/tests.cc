@@ -328,6 +328,21 @@ int self_test() {
     check(prefetch["sbfp"]["to_sampler"].get<u64>() > 0 && prefetch["sbfp"]["to_pq"] == 0,
           "cold SBFP bypassed sampler/FDT gating");
   });
+  test("stage55_PB_hit_is_also_an_STLB_miss", [] {
+    Workload w;
+    w.mappings = {{0, 4096, 0x100000000ULL, 12}, {0, 8192, 0x100001000ULL, 12}};
+    auto first = instruction(1, Kind::Load, {}, {64});
+    first.pim_record->cpu_operands = {{4096, 1, false}};
+    auto second = instruction(2, Kind::Load, {}, {65});
+    second.pim_record->cpu_operands = {{8192, 1, false}};
+    w.instructions = {first, second};
+    Config c; c.prefetch.policy = "next_page"; c.prefetch.distance = 1;
+    CoreConfig core; core.rob = 1; core.buffer = 1;
+    auto r = simulate(std::move(w), c, {}, core);
+    const auto& cpu = r.summary["translation_bottleneck"]["cpu"];
+    check(cpu["prefetch_buffer_hits"] == 1 && cpu["stlb_misses"] == 2,
+          "post-STLB PB hit was not included in STLB-miss attribution");
+  });
   unsigned failed = 0;
   for (auto& [name, body] : tests) {
     try { body(); std::cout << "PASS\t" << name << '\n'; }
