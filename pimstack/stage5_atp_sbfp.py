@@ -56,6 +56,21 @@ def _quality(outcomes: dict) -> dict:
     }
 
 
+def _normalize_post_stlb_pb(summary: dict) -> None:
+    """Make PB hits count as STLB misses for audits made during the lookup-order transition."""
+    for name in ("cpu", "pim"):
+        source = summary["translation_bottleneck"][name]
+        old_conservation = (source["l1_dtlb_hits"] + source["prefetch_buffer_hits"] +
+                            source["stlb_hits"] + source["stlb_misses"])
+        new_conservation = source["l1_dtlb_hits"] + source["stlb_hits"] + source["stlb_misses"]
+        if old_conservation == source["completed"]:
+            source["stlb_misses"] += source["prefetch_buffer_hits"]
+        elif new_conservation != source["completed"]:
+            raise ValueError(f"{name}: translation path counters do not conserve completed requests")
+        accesses = source["stlb_hits"] + source["stlb_misses"]
+        source["stlb_miss_rate"] = source["stlb_misses"] / accesses if accesses else 0.0
+
+
 def _pim_metrics(reference: dict, case: dict) -> dict:
     base = reference["summary"]
     current = case["summary"]
@@ -374,9 +389,11 @@ def stage55(output: str | Path, artifact_dir: str | Path, champsim_root: str | P
             else:
                 run([binary, profile_file, mmu_file, trace, audit_file], f"run_{name}", timeout=10800)
             audit = json.loads(audit_file.read_text(encoding="utf-8"))
+            summary = deepcopy(audit["summary"])
+            _normalize_post_stlb_pb(summary)
             case = {"name": name, "profile": case_profile, "mmu_config": mmu_values,
                     "profile_path": str(profile_file), "mmu_config_path": str(mmu_file),
-                    "audit_path": str(audit_file), "summary": audit["summary"]}
+                    "audit_path": str(audit_file), "summary": summary}
             case["validation"] = _validate_case(case)
             summary_prefetch = case["summary"]["prefetch"]
             outcomes = summary_prefetch["outcomes"]
