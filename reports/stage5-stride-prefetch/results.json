@@ -1,10 +1,10 @@
 {
   "stage": "5.4",
   "status": "passed",
-  "created_utc": "2026-09-20T05:30:03.045998+00:00",
+  "created_utc": "2026-09-20T05:36:19.548664+00:00",
   "source": {
-    "git_head": "0161ae5def31f9e887a70bec8a08da1fe80dd7ed",
-    "source_sha256": "0ec07efb10dc6fdd5058aeeefec414c015d5cc3737538ffa4874849dd2714ee0",
+    "git_head": "7349610ed47d34d45b3b28ca060f1370e4bb59b1",
+    "source_sha256": "da3ed903c263c121803e102d27d0a9986de626063fd0aab56c6d14eeb47a55f9",
     "files": {
       "pimstack/__init__.py": "e48692f62ca6d1088b1b5123157bd630d17a6b944555689bc011c3cb20b37abc",
       "pimstack/__main__.py": "722f78f41f0bd1d07534ada1391688a19e9525a46d45d4aeb180113e9cf3020b",
@@ -51,7 +51,7 @@
       "scripts/run_stage35.sh": "9fa47db6c010d94b7ebcd049b94b98d7e1b22ec47cf1a9f56026f4931d39dcb5",
       "scripts/run_stage4.sh": "d020be652f2835cae20651122def9e6e7195112c2b7b3cf1a90c809d7ef32b74",
       "scripts/run_stage53_translation_bottleneck.sh": "2d2ce985432870538deb34ccb22731bbe5e8ccb0e11f40bc14658a6c7b42f765",
-      "scripts/run_stage54_stride_prefetch.sh": "9dc2afe41bf3144b6d605aefa4df8dabc78ca07c4ac0c1ea6a1c6795de195f89",
+      "scripts/run_stage54_stride_prefetch.sh": "7136fc2747d7a559c0923aea49fcd25d71120771c9bb0b071af0c1b5e957ec0b",
       "scripts/run_stage5_llama_trace.sh": "05f69deadf18c4e8f5b7f262a3e65685c21dae0b63d22bb86c5a2c228fc258d8",
       "scripts/run_stage5_trace_smoke.sh": "f623dc05a16f451eaa7daf2d319465a39669c1da876845655a05f50161a457ec",
       "scripts/setup_server.sh": "849fb547270c478308d2ab2fcd919eaf0720e04ebaeafe5e26e0079177bee033",
@@ -275,14 +275,6 @@
       "reused": true
     },
     {
-      "name": "reuse_pc_stride_d2",
-      "command": [
-        "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/pc_stride_d2.audit.json"
-      ],
-      "exit_code": 0,
-      "reused": true
-    },
-    {
       "name": "reuse_pc_stride_d1",
       "command": [
         "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/pc_stride_d1.audit.json"
@@ -299,17 +291,25 @@
       "reused": true
     },
     {
-      "name": "reuse_pc_stride_d8",
+      "name": "reuse_adjacent_pte_eager",
       "command": [
-        "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/pc_stride_d8.audit.json"
+        "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/adjacent_pte_eager.audit.json"
       ],
       "exit_code": 0,
       "reused": true
     },
     {
-      "name": "reuse_adjacent_pte_eager",
+      "name": "reuse_pc_stride_d2",
       "command": [
-        "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/adjacent_pte_eager.audit.json"
+        "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/pc_stride_d2.audit.json"
+      ],
+      "exit_code": 0,
+      "reused": true
+    },
+    {
+      "name": "reuse_pc_stride_d8",
+      "command": [
+        "/home/xfy/projects/pim-gemv-stack-stage54/artifacts/stage5-stride-prefetch/pc_stride_d8.audit.json"
       ],
       "exit_code": 0,
       "reused": true
