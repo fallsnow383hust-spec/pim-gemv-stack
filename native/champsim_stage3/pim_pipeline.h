@@ -1,5 +1,6 @@
 #pragma once
 #include "mmu.h"
+#include <array>
 #include <map>
 #include <memory>
 #include <string>
@@ -79,7 +80,9 @@ struct TranslationRoleStats {
   std::vector<u64> service_samples;
 };
 struct PimCriticalStats {
-  u64 instructions = 0, matrix = 0, vector = 0;
+  u64 instructions = 0, matrix = 0, vector = 0, matrix_base = 0, matrix_base_unique = 0;
+  u64 matrix_base_slowest_gap_sum = 0, matrix_base_slowest_gap_max = 0;
+  std::array<u64, 32> matrix_columns{};
   u64 submission_wait_sum = 0, submission_wait_max = 0;
   u64 service_sum = 0, service_max = 0;
   u64 all_translation_sum = 0, all_translation_max = 0;

@@ -116,6 +116,13 @@ void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
       const u64 all_translation = r.translations_done - r.address_ready;
       const u64 slowest_gap = critical->completed - second;
       ++c.instructions; critical->column < 0 ? ++c.vector : ++c.matrix;
+      if (critical->column >= 0) ++c.matrix_columns.at(static_cast<unsigned>(critical->column));
+      if (critical->column == 0 && critical->va == r.matrix) {
+        ++c.matrix_base;
+        c.matrix_base_slowest_gap_sum += slowest_gap;
+        c.matrix_base_slowest_gap_max = std::max(c.matrix_base_slowest_gap_max, slowest_gap);
+        c.matrix_base_unique += slowest_gap > 0;
+      }
       c.submission_wait_sum += submission_wait; c.submission_wait_max = std::max(c.submission_wait_max, submission_wait);
       c.service_sum += critical_service; c.service_max = std::max(c.service_max, critical_service);
       c.all_translation_sum += all_translation; c.all_translation_max = std::max(c.all_translation_max, all_translation);

@@ -40,6 +40,12 @@ int self_test() {
     check(p.issued > p.translations_done && p.completed == p.issued + 32 && p.retired > p.completed, "translation/execute/retire ordering");
     check(r.summary["translation_bottleneck"]["pim_isa"]["completed"] == 1,
           "PIM ISA lifecycle summary missing completion");
+    const auto& critical = r.summary["translation_bottleneck"]["pim_critical_subaddress"];
+    u64 matrix_columns = 0;
+    for (const auto& count : critical["matrix_column_counts"]) matrix_columns += count.get<u64>();
+    check(matrix_columns == critical["matrix"].get<u64>() &&
+          critical["matrix_base"].get<u64>() <= critical["matrix"].get<u64>(),
+          "PIM critical matrix-column/base attribution does not conserve");
     for (auto& a : p.addresses) check(a.returned && !a.fault && a.pa == a.va + 0x600000, "retained PA");
   });
   test("same_pair_true_RAW_both_halves", [] {

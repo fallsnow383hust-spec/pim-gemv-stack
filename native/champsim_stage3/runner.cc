@@ -341,6 +341,15 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     }},
     {"pim_critical_subaddress", {
       {"instructions", critical.instructions}, {"matrix", critical.matrix}, {"vector", critical.vector},
+      {"matrix_base", critical.matrix_base}, {"matrix_base_unique", critical.matrix_base_unique},
+      {"matrix_base_fraction", critical.instructions ?
+        static_cast<double>(critical.matrix_base) / critical.instructions : 0.0},
+      {"matrix_base_unique_fraction", critical.instructions ?
+        static_cast<double>(critical.matrix_base_unique) / critical.instructions : 0.0},
+      {"matrix_base_slowest_gap_cycles_avg", average(critical.matrix_base_slowest_gap_sum,
+                                                     critical.matrix_base)},
+      {"matrix_base_slowest_gap_cycles_max", critical.matrix_base_slowest_gap_max},
+      {"matrix_column_counts", critical.matrix_columns},
       {"path_counts", critical.paths},
       {"submission_wait_cycles_avg", average(critical.submission_wait_sum, critical.instructions)},
       {"submission_wait_cycles_p50", percentile(critical.submission_wait_samples, 50)},
