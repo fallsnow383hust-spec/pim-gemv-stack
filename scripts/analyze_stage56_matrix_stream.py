@@ -150,11 +150,22 @@ def analyze_policy(events: list[Event], distance: int, value: Callable[[Event], 
             continue
         target = events[target_index]
         stats["evaluated"] += 1
-        stats["base_page_correct"] += predicted_vpn == target.vpn
-        stats["base_byte_correct"] += predicted_matrix == target.matrix
+        page_correct = predicted_vpn == target.vpn
+        byte_correct = predicted_matrix == target.matrix
+        same_invocation = event.invocation == target.invocation
+        same_kb = event.kb == target.kb
+        same_mb = event.mb == target.mb
+        stats["base_page_correct"] += page_correct
+        stats["base_byte_correct"] += byte_correct
         stats["offset_correct"] += event.offset == target.offset
         stats["config_correct"] += ((event.stride, event.outputs) ==
                                     (target.stride, target.outputs))
+        for label, condition in (("same_invocation", same_invocation),
+                                 ("same_kb", same_kb), ("same_mb", same_mb)):
+            bucket = label if condition else label.replace("same_", "cross_")
+            stats[f"{bucket}_evaluated"] += 1
+            stats[f"{bucket}_page_correct"] += page_correct
+            stats[f"{bucket}_byte_correct"] += byte_correct
 
         predicted_pages = operand_pages(predicted_matrix, event.stride, event.outputs)
         actual_pages = operand_pages(target.matrix, target.stride, target.outputs)
@@ -174,6 +185,13 @@ def analyze_policy(events: list[Event], distance: int, value: Callable[[Event], 
         stats["events_with_novel_prediction"] += bool(novel_predicted)
         stats["events_with_novel_true_positive"] += bool(novel_intersection)
         stats["future_pages_already_current"] += len(actual_pages & current_known)
+        if byte_correct:
+            stats["byte_correct_predicted_pages"] += len(predicted_pages)
+            stats["byte_correct_actual_pages"] += len(actual_pages)
+            stats["byte_correct_tile_true_positive_pages"] += len(intersection)
+            stats["byte_correct_novel_predicted_pages"] += len(novel_predicted)
+            stats["byte_correct_novel_actual_pages"] += len(novel_actual)
+            stats["byte_correct_novel_true_positive_pages"] += len(novel_intersection)
 
     result = dict(stats)
     result.update({
@@ -189,6 +207,22 @@ def analyze_policy(events: list[Event], distance: int, value: Callable[[Event], 
         "novel_page_recall": ratio(stats["novel_true_positive_pages"], stats["novel_actual_pages"]),
         "novel_prediction_event_coverage": ratio(stats["events_with_novel_prediction"], stats["evaluated"]),
         "novel_true_positive_event_coverage": ratio(stats["events_with_novel_true_positive"], stats["evaluated"]),
+        "same_invocation_page_accuracy": ratio(stats["same_invocation_page_correct"],
+                                                stats["same_invocation_evaluated"]),
+        "same_invocation_byte_accuracy": ratio(stats["same_invocation_byte_correct"],
+                                                stats["same_invocation_evaluated"]),
+        "cross_invocation_page_accuracy": ratio(stats["cross_invocation_page_correct"],
+                                                 stats["cross_invocation_evaluated"]),
+        "cross_invocation_byte_accuracy": ratio(stats["cross_invocation_byte_correct"],
+                                                 stats["cross_invocation_evaluated"]),
+        "byte_correct_tile_precision": ratio(stats["byte_correct_tile_true_positive_pages"],
+                                             stats["byte_correct_predicted_pages"]),
+        "byte_correct_tile_recall": ratio(stats["byte_correct_tile_true_positive_pages"],
+                                          stats["byte_correct_actual_pages"]),
+        "byte_correct_novel_precision": ratio(stats["byte_correct_novel_true_positive_pages"],
+                                              stats["byte_correct_novel_predicted_pages"]),
+        "byte_correct_novel_recall": ratio(stats["byte_correct_novel_true_positive_pages"],
+                                           stats["byte_correct_novel_actual_pages"]),
         "top_training_deltas": [{"delta": key, "predictions": count}
                                 for key, count in deltas.most_common(16)],
     })
@@ -218,6 +252,22 @@ def merge(parts: list[dict]) -> dict:
         "novel_page_recall": ratio(additive["novel_true_positive_pages"], additive["novel_actual_pages"]),
         "novel_prediction_event_coverage": ratio(additive["events_with_novel_prediction"], additive["evaluated"]),
         "novel_true_positive_event_coverage": ratio(additive["events_with_novel_true_positive"], additive["evaluated"]),
+        "same_invocation_page_accuracy": ratio(additive["same_invocation_page_correct"],
+                                                additive["same_invocation_evaluated"]),
+        "same_invocation_byte_accuracy": ratio(additive["same_invocation_byte_correct"],
+                                                additive["same_invocation_evaluated"]),
+        "cross_invocation_page_accuracy": ratio(additive["cross_invocation_page_correct"],
+                                                 additive["cross_invocation_evaluated"]),
+        "cross_invocation_byte_accuracy": ratio(additive["cross_invocation_byte_correct"],
+                                                 additive["cross_invocation_evaluated"]),
+        "byte_correct_tile_precision": ratio(additive["byte_correct_tile_true_positive_pages"],
+                                             additive["byte_correct_predicted_pages"]),
+        "byte_correct_tile_recall": ratio(additive["byte_correct_tile_true_positive_pages"],
+                                          additive["byte_correct_actual_pages"]),
+        "byte_correct_novel_precision": ratio(additive["byte_correct_novel_true_positive_pages"],
+                                              additive["byte_correct_novel_predicted_pages"]),
+        "byte_correct_novel_recall": ratio(additive["byte_correct_novel_true_positive_pages"],
+                                           additive["byte_correct_novel_actual_pages"]),
         "top_training_deltas": [{"delta": key, "predictions": count}
                                 for key, count in delta_counts.most_common(16)],
     })
