@@ -217,6 +217,7 @@ def _report_text(result: dict) -> str:
         "PIM latency=32、II=1、engine=1 仍是研究模型假设，本阶段只改变地址翻译预测，不把该执行时间当成实测硬件参数。",
         "",
         "机器可读结果：`reports/stage5-pim-base-prefetch/results.json`。",
+        "基址字节流、假想 tile 展开和关键子地址后续分析：`reports/STAGE5_6B_MATRIX_STREAM_ANALYSIS.md`。",
         "复现：`bash scripts/run_stage56_pim_base_prefetch.sh <ChampSim> <vcpkg-prefix> <mixed.jsonl>`。",
         "",
     ])

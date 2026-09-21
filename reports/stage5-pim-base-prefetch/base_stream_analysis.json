@@ -1,0 +1,932 @@
+{
+  "schema": "pim-stage56-matrix-stream-analysis-v1",
+  "trace": {
+    "path": "/home/xfy/projects/pim-gemv-stack/artifacts/stage5-llm-smollm2-simple-1c1t/mixed.jsonl",
+    "bytes": 3990211226,
+    "sha256": "553db5719e54831d76c16ab247f1ddca4c287f202f4af953ac144418b1b14de5"
+  },
+  "pim_events": 131328,
+  "pc_role_streams": 4,
+  "header": {
+    "asid": 1,
+    "core_id": 0,
+    "cores": 1,
+    "cpu_reference_instructions_suppressed": 29874864,
+    "event": "TRACE_HEADER",
+    "note": "Replay PA mapping is an explicit experiment model, not measured Xeon physical placement.",
+    "omitted_pim_support": [
+      "per-PIM dynamic GPR address-update instructions",
+      "mask/config setup instructions"
+    ],
+    "page_policy": "4k",
+    "physical_mapping_policy": "deterministic-first-touch-contiguous-4k-replay",
+    "pim_invocations": 211,
+    "pim_lowering_scope": "PIM/ZMM compute slice inserted at whole-GEMV marker",
+    "result_storage_modes": [
+      "fp32"
+    ],
+    "schema": "pim-mixed-trace-v9",
+    "scope": "full CPU ROI with CPU reference GEMV regions replaced by architectural PIM lowering",
+    "source_cpu_format": "ChampSim input_instr, 64 bytes",
+    "thread_id": 0,
+    "threads": 1
+  },
+  "mapped_segments": 254,
+  "configurations": [
+    {
+      "stride": 1152,
+      "outputs": 32,
+      "events": 105408
+    },
+    {
+      "stride": 3072,
+      "outputs": 32,
+      "events": 25920
+    }
+  ],
+  "page_offsets": [
+    {
+      "offset": 64,
+      "events": 3456
+    },
+    {
+      "offset": 128,
+      "events": 3456
+    },
+    {
+      "offset": 3648,
+      "events": 3390
+    },
+    {
+      "offset": 3712,
+      "events": 3390
+    },
+    {
+      "offset": 320,
+      "events": 3264
+    },
+    {
+      "offset": 384,
+      "events": 3264
+    },
+    {
+      "offset": 3904,
+      "events": 3198
+    },
+    {
+      "offset": 3968,
+      "events": 3198
+    },
+    {
+      "offset": 3392,
+      "events": 3180
+    },
+    {
+      "offset": 3456,
+      "events": 3180
+    },
+    {
+      "offset": 192,
+      "events": 3072
+    },
+    {
+      "offset": 256,
+      "events": 3072
+    },
+    {
+      "offset": 4032,
+      "events": 3054
+    },
+    {
+      "offset": 0,
+      "events": 3054
+    },
+    {
+      "offset": 3776,
+      "events": 3006
+    },
+    {
+      "offset": 3840,
+      "events": 3006
+    },
+    {
+      "offset": 3520,
+      "events": 2988
+    },
+    {
+      "offset": 3584,
+      "events": 2988
+    },
+    {
+      "offset": 2624,
+      "events": 1932
+    },
+    {
+      "offset": 2688,
+      "events": 1932
+    },
+    {
+      "offset": 3136,
+      "events": 1884
+    },
+    {
+      "offset": 3200,
+      "events": 1884
+    },
+    {
+      "offset": 576,
+      "events": 1854
+    },
+    {
+      "offset": 640,
+      "events": 1854
+    },
+    {
+      "offset": 2112,
+      "events": 1836
+    },
+    {
+      "offset": 2176,
+      "events": 1836
+    },
+    {
+      "offset": 1600,
+      "events": 1740
+    },
+    {
+      "offset": 1664,
+      "events": 1740
+    },
+    {
+      "offset": 2368,
+      "events": 1740
+    },
+    {
+      "offset": 2432,
+      "events": 1740
+    },
+    {
+      "offset": 1088,
+      "events": 1740
+    },
+    {
+      "offset": 1152,
+      "events": 1740
+    },
+    {
+      "offset": 2880,
+      "events": 1692
+    },
+    {
+      "offset": 2944,
+      "events": 1692
+    },
+    {
+      "offset": 832,
+      "events": 1662
+    },
+    {
+      "offset": 896,
+      "events": 1662
+    },
+    {
+      "offset": 1856,
+      "events": 1644
+    },
+    {
+      "offset": 1920,
+      "events": 1644
+    },
+    {
+      "offset": 448,
+      "events": 1584
+    },
+    {
+      "offset": 512,
+      "events": 1584
+    },
+    {
+      "offset": 2240,
+      "events": 1548
+    },
+    {
+      "offset": 2304,
+      "events": 1548
+    },
+    {
+      "offset": 2496,
+      "events": 1548
+    },
+    {
+      "offset": 2560,
+      "events": 1548
+    },
+    {
+      "offset": 2752,
+      "events": 1548
+    },
+    {
+      "offset": 2816,
+      "events": 1548
+    },
+    {
+      "offset": 1344,
+      "events": 1548
+    },
+    {
+      "offset": 1408,
+      "events": 1548
+    },
+    {
+      "offset": 3008,
+      "events": 1500
+    },
+    {
+      "offset": 3072,
+      "events": 1500
+    },
+    {
+      "offset": 3264,
+      "events": 1500
+    },
+    {
+      "offset": 3328,
+      "events": 1500
+    },
+    {
+      "offset": 704,
+      "events": 1470
+    },
+    {
+      "offset": 768,
+      "events": 1470
+    },
+    {
+      "offset": 960,
+      "events": 1470
+    },
+    {
+      "offset": 1024,
+      "events": 1470
+    },
+    {
+      "offset": 1728,
+      "events": 1452
+    },
+    {
+      "offset": 1792,
+      "events": 1452
+    },
+    {
+      "offset": 1984,
+      "events": 1452
+    },
+    {
+      "offset": 2048,
+      "events": 1452
+    },
+    {
+      "offset": 1216,
+      "events": 1356
+    },
+    {
+      "offset": 1280,
+      "events": 1356
+    },
+    {
+      "offset": 1472,
+      "events": 1356
+    },
+    {
+      "offset": 1536,
+      "events": 1356
+    }
+  ],
+  "layouts": {
+    "column-major": 131328
+  },
+  "distances": {
+    "1": {
+      "vpn_stride": {
+        "observations": 131328,
+        "raw_predictions": 112482,
+        "base_page_in_current_known": 112482,
+        "base_page_in_current_matrix": 112482,
+        "base_page_is_current_base": 112482,
+        "evaluated": 112478,
+        "base_page_correct": 103086,
+        "base_byte_correct": 0,
+        "offset_correct": 0,
+        "config_correct": 112250,
+        "same_invocation_evaluated": 111650,
+        "same_invocation_page_correct": 103086,
+        "same_invocation_byte_correct": 0,
+        "same_kb_evaluated": 106260,
+        "same_kb_page_correct": 103086,
+        "same_kb_byte_correct": 0,
+        "cross_mb_evaluated": 112478,
+        "cross_mb_page_correct": 103086,
+        "cross_mb_byte_correct": 0,
+        "predicted_tile_pages": 1442682,
+        "actual_tile_pages": 1442558,
+        "tile_true_positive_pages": 1371954,
+        "tile_false_positive_pages": 70728,
+        "novel_predicted_pages": 0,
+        "novel_actual_pages": 70604,
+        "novel_true_positive_pages": 0,
+        "novel_false_positive_pages": 0,
+        "events_with_novel_prediction": 0,
+        "events_with_novel_true_positive": 0,
+        "future_pages_already_current": 1371954,
+        "cross_kb_evaluated": 6218,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 828,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 4,
+        "raw_coverage": 0.8564967105263158,
+        "base_page_accuracy": 0.9164992265154075,
+        "base_byte_accuracy": 0.0,
+        "offset_stability": 0.0,
+        "configuration_stability": 0.9979729369298885,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.950974643060633,
+        "tile_page_recall": 0.9510563873341661,
+        "novel_page_precision": null,
+        "novel_page_recall": 0.0,
+        "novel_prediction_event_coverage": 0.0,
+        "novel_true_positive_event_coverage": 0.0,
+        "same_invocation_page_accuracy": 0.9232960143304971,
+        "same_invocation_byte_accuracy": 0.0,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": null,
+        "byte_correct_tile_recall": null,
+        "byte_correct_novel_precision": null,
+        "byte_correct_novel_recall": null,
+        "top_training_deltas": [
+          {
+            "delta": 0,
+            "predictions": 112482
+          }
+        ]
+      },
+      "byte_stride": {
+        "observations": 131328,
+        "raw_predictions": 118536,
+        "base_page_in_current_known": 118536,
+        "base_page_in_current_matrix": 118536,
+        "evaluated": 118532,
+        "base_page_correct": 112140,
+        "base_byte_correct": 112140,
+        "offset_correct": 0,
+        "config_correct": 118292,
+        "same_invocation_evaluated": 117692,
+        "same_invocation_page_correct": 112140,
+        "same_invocation_byte_correct": 112140,
+        "same_kb_evaluated": 112260,
+        "same_kb_page_correct": 112140,
+        "same_kb_byte_correct": 112140,
+        "cross_mb_evaluated": 118532,
+        "cross_mb_page_correct": 112140,
+        "cross_mb_byte_correct": 112140,
+        "predicted_tile_pages": 1507176,
+        "actual_tile_pages": 1508486,
+        "tile_true_positive_pages": 1438206,
+        "tile_false_positive_pages": 68970,
+        "novel_predicted_pages": 1452,
+        "novel_actual_pages": 71732,
+        "novel_true_positive_pages": 1452,
+        "novel_false_positive_pages": 0,
+        "events_with_novel_prediction": 1452,
+        "events_with_novel_true_positive": 1452,
+        "future_pages_already_current": 1436754,
+        "byte_correct_predicted_pages": 1438206,
+        "byte_correct_actual_pages": 1438206,
+        "byte_correct_tile_true_positive_pages": 1438206,
+        "byte_correct_novel_predicted_pages": 1452,
+        "byte_correct_novel_actual_pages": 1452,
+        "byte_correct_novel_true_positive_pages": 1452,
+        "base_page_is_current_base": 115482,
+        "cross_kb_evaluated": 6272,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 840,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 4,
+        "raw_coverage": 0.9025950292397661,
+        "base_page_accuracy": 0.9460736341241184,
+        "base_byte_accuracy": 0.9460736341241184,
+        "offset_stability": 0.0,
+        "configuration_stability": 0.9979752303175514,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.9542389210019268,
+        "tile_page_recall": 0.9534102404662689,
+        "novel_page_precision": 1.0,
+        "novel_page_recall": 0.02024201193330731,
+        "novel_prediction_event_coverage": 0.01224985657881416,
+        "novel_true_positive_event_coverage": 0.01224985657881416,
+        "same_invocation_page_accuracy": 0.9528260204601842,
+        "same_invocation_byte_accuracy": 0.9528260204601842,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": 1.0,
+        "byte_correct_tile_recall": 1.0,
+        "byte_correct_novel_precision": 1.0,
+        "byte_correct_novel_recall": 1.0,
+        "top_training_deltas": [
+          {
+            "delta": 64,
+            "predictions": 118536
+          }
+        ]
+      }
+    },
+    "2": {
+      "vpn_stride": {
+        "observations": 131328,
+        "raw_predictions": 112482,
+        "base_page_in_current_known": 112482,
+        "base_page_in_current_matrix": 112482,
+        "base_page_is_current_base": 112482,
+        "evaluated": 112474,
+        "base_page_correct": 94266,
+        "base_byte_correct": 0,
+        "offset_correct": 0,
+        "config_correct": 112022,
+        "same_invocation_evaluated": 110838,
+        "same_invocation_page_correct": 94266,
+        "same_invocation_byte_correct": 0,
+        "same_kb_evaluated": 100368,
+        "same_kb_page_correct": 94266,
+        "same_kb_byte_correct": 0,
+        "cross_mb_evaluated": 112474,
+        "cross_mb_page_correct": 94266,
+        "cross_mb_byte_correct": 0,
+        "predicted_tile_pages": 1442646,
+        "actual_tile_pages": 1442086,
+        "tile_true_positive_pages": 1303998,
+        "tile_false_positive_pages": 138648,
+        "novel_predicted_pages": 0,
+        "novel_actual_pages": 138088,
+        "novel_true_positive_pages": 0,
+        "novel_false_positive_pages": 0,
+        "events_with_novel_prediction": 0,
+        "events_with_novel_true_positive": 0,
+        "future_pages_already_current": 1303998,
+        "cross_kb_evaluated": 12106,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 1636,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 8,
+        "raw_coverage": 0.8564967105263158,
+        "base_page_accuracy": 0.8381136973878407,
+        "base_byte_accuracy": 0.0,
+        "offset_stability": 0.0,
+        "configuration_stability": 0.9959812934544873,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.9038932627962785,
+        "tile_page_recall": 0.904244268372344,
+        "novel_page_precision": null,
+        "novel_page_recall": 0.0,
+        "novel_prediction_event_coverage": 0.0,
+        "novel_true_positive_event_coverage": 0.0,
+        "same_invocation_page_accuracy": 0.8504844908785796,
+        "same_invocation_byte_accuracy": 0.0,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": null,
+        "byte_correct_tile_recall": null,
+        "byte_correct_novel_precision": null,
+        "byte_correct_novel_recall": null,
+        "top_training_deltas": [
+          {
+            "delta": 0,
+            "predictions": 112482
+          }
+        ]
+      },
+      "byte_stride": {
+        "observations": 131328,
+        "raw_predictions": 118536,
+        "base_page_in_current_known": 118536,
+        "base_page_in_current_matrix": 118536,
+        "evaluated": 118528,
+        "base_page_correct": 105744,
+        "base_byte_correct": 105744,
+        "offset_correct": 0,
+        "config_correct": 118048,
+        "same_invocation_evaluated": 116848,
+        "same_invocation_page_correct": 105744,
+        "same_invocation_byte_correct": 105744,
+        "same_kb_evaluated": 105984,
+        "same_kb_page_correct": 105744,
+        "same_kb_byte_correct": 105744,
+        "cross_mb_evaluated": 118528,
+        "cross_mb_page_correct": 105744,
+        "cross_mb_byte_correct": 105744,
+        "predicted_tile_pages": 1505586,
+        "actual_tile_pages": 1508638,
+        "tile_true_positive_pages": 1367790,
+        "tile_false_positive_pages": 137796,
+        "novel_predicted_pages": 2904,
+        "novel_actual_pages": 143296,
+        "novel_true_positive_pages": 2448,
+        "novel_false_positive_pages": 456,
+        "events_with_novel_prediction": 2904,
+        "events_with_novel_true_positive": 2448,
+        "future_pages_already_current": 1365342,
+        "byte_correct_predicted_pages": 1367790,
+        "byte_correct_actual_pages": 1367790,
+        "byte_correct_tile_true_positive_pages": 1367790,
+        "byte_correct_novel_predicted_pages": 2448,
+        "byte_correct_novel_actual_pages": 2448,
+        "byte_correct_novel_true_positive_pages": 2448,
+        "base_page_is_current_base": 112476,
+        "cross_kb_evaluated": 12544,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 1680,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 8,
+        "raw_coverage": 0.9025950292397661,
+        "base_page_accuracy": 0.8921436285097192,
+        "base_byte_accuracy": 0.8921436285097192,
+        "offset_stability": 0.0,
+        "configuration_stability": 0.9959503239740821,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.9084768322766019,
+        "tile_page_recall": 0.9066389683940084,
+        "novel_page_precision": 0.8429752066115702,
+        "novel_page_recall": 0.017083519428316214,
+        "novel_prediction_event_coverage": 0.024500539956803454,
+        "novel_true_positive_event_coverage": 0.020653347732181426,
+        "same_invocation_page_accuracy": 0.9049705600438176,
+        "same_invocation_byte_accuracy": 0.9049705600438176,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": 1.0,
+        "byte_correct_tile_recall": 1.0,
+        "byte_correct_novel_precision": 1.0,
+        "byte_correct_novel_recall": 1.0,
+        "top_training_deltas": [
+          {
+            "delta": 64,
+            "predictions": 118536
+          }
+        ]
+      }
+    },
+    "4": {
+      "vpn_stride": {
+        "observations": 131328,
+        "raw_predictions": 112482,
+        "base_page_in_current_known": 112482,
+        "base_page_in_current_matrix": 112482,
+        "base_page_is_current_base": 112482,
+        "evaluated": 112466,
+        "base_page_correct": 76626,
+        "base_byte_correct": 0,
+        "offset_correct": 404,
+        "config_correct": 111550,
+        "same_invocation_evaluated": 109182,
+        "same_invocation_page_correct": 76626,
+        "same_invocation_byte_correct": 0,
+        "same_kb_evaluated": 88200,
+        "same_kb_page_correct": 76626,
+        "same_kb_byte_correct": 0,
+        "cross_mb_evaluated": 112466,
+        "cross_mb_page_correct": 76626,
+        "cross_mb_byte_correct": 0,
+        "predicted_tile_pages": 1442574,
+        "actual_tile_pages": 1441398,
+        "tile_true_positive_pages": 1164630,
+        "tile_false_positive_pages": 277944,
+        "novel_predicted_pages": 0,
+        "novel_actual_pages": 276768,
+        "novel_true_positive_pages": 0,
+        "novel_false_positive_pages": 0,
+        "events_with_novel_prediction": 0,
+        "events_with_novel_true_positive": 0,
+        "future_pages_already_current": 1164630,
+        "cross_kb_evaluated": 24266,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 3284,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 16,
+        "raw_coverage": 0.8564967105263158,
+        "base_page_accuracy": 0.6813259118311312,
+        "base_byte_accuracy": 0.0,
+        "offset_stability": 0.0035921967527964005,
+        "configuration_stability": 0.9918553162733627,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.8073277350070083,
+        "tile_page_recall": 0.8079864131905276,
+        "novel_page_precision": null,
+        "novel_page_recall": 0.0,
+        "novel_prediction_event_coverage": 0.0,
+        "novel_true_positive_event_coverage": 0.0,
+        "same_invocation_page_accuracy": 0.7018189811507392,
+        "same_invocation_byte_accuracy": 0.0,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": null,
+        "byte_correct_tile_recall": null,
+        "byte_correct_novel_precision": null,
+        "byte_correct_novel_recall": null,
+        "top_training_deltas": [
+          {
+            "delta": 0,
+            "predictions": 112482
+          }
+        ]
+      },
+      "byte_stride": {
+        "observations": 131328,
+        "raw_predictions": 118536,
+        "base_page_in_current_known": 118536,
+        "base_page_in_current_matrix": 118536,
+        "evaluated": 118520,
+        "base_page_correct": 92952,
+        "base_byte_correct": 92952,
+        "offset_correct": 416,
+        "config_correct": 117560,
+        "same_invocation_evaluated": 115160,
+        "same_invocation_page_correct": 92952,
+        "same_invocation_byte_correct": 92952,
+        "same_kb_evaluated": 93432,
+        "same_kb_page_correct": 92952,
+        "same_kb_byte_correct": 92952,
+        "cross_mb_evaluated": 118520,
+        "cross_mb_page_correct": 92952,
+        "cross_mb_byte_correct": 92952,
+        "predicted_tile_pages": 1502406,
+        "actual_tile_pages": 1508562,
+        "tile_true_positive_pages": 1226766,
+        "tile_false_positive_pages": 275640,
+        "novel_predicted_pages": 5808,
+        "novel_actual_pages": 286044,
+        "novel_true_positive_pages": 4248,
+        "novel_false_positive_pages": 1560,
+        "events_with_novel_prediction": 5808,
+        "events_with_novel_true_positive": 4248,
+        "future_pages_already_current": 1222518,
+        "byte_correct_predicted_pages": 1226766,
+        "byte_correct_actual_pages": 1226766,
+        "byte_correct_tile_true_positive_pages": 1226766,
+        "byte_correct_novel_predicted_pages": 4248,
+        "byte_correct_novel_actual_pages": 4248,
+        "byte_correct_novel_true_positive_pages": 4248,
+        "base_page_is_current_base": 106464,
+        "cross_kb_evaluated": 25088,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 3360,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 16,
+        "raw_coverage": 0.9025950292397661,
+        "base_page_accuracy": 0.7842726965912926,
+        "base_byte_accuracy": 0.7842726965912926,
+        "offset_stability": 0.0035099561255484304,
+        "configuration_stability": 0.9919001012487344,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.8165342790164576,
+        "tile_page_recall": 0.8132022416049192,
+        "novel_page_precision": 0.731404958677686,
+        "novel_page_recall": 0.01485086210513068,
+        "novel_prediction_event_coverage": 0.049004387445156936,
+        "novel_true_positive_event_coverage": 0.03584205197435032,
+        "same_invocation_page_accuracy": 0.8071552622438347,
+        "same_invocation_byte_accuracy": 0.8071552622438347,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": 1.0,
+        "byte_correct_tile_recall": 1.0,
+        "byte_correct_novel_precision": 1.0,
+        "byte_correct_novel_recall": 1.0,
+        "top_training_deltas": [
+          {
+            "delta": 64,
+            "predictions": 118536
+          }
+        ]
+      }
+    },
+    "8": {
+      "vpn_stride": {
+        "observations": 131328,
+        "raw_predictions": 112482,
+        "base_page_in_current_known": 112482,
+        "base_page_in_current_matrix": 112482,
+        "base_page_is_current_base": 112482,
+        "evaluated": 112458,
+        "base_page_correct": 47826,
+        "base_byte_correct": 0,
+        "offset_correct": 0,
+        "config_correct": 110598,
+        "same_invocation_evaluated": 105926,
+        "same_invocation_page_correct": 47826,
+        "same_invocation_byte_correct": 0,
+        "same_kb_evaluated": 66504,
+        "same_kb_page_correct": 47826,
+        "same_kb_byte_correct": 0,
+        "cross_mb_evaluated": 112458,
+        "cross_mb_page_correct": 47826,
+        "cross_mb_byte_correct": 0,
+        "predicted_tile_pages": 1442498,
+        "actual_tile_pages": 1438502,
+        "tile_true_positive_pages": 912894,
+        "tile_false_positive_pages": 529604,
+        "novel_predicted_pages": 0,
+        "novel_actual_pages": 525608,
+        "novel_true_positive_pages": 0,
+        "novel_false_positive_pages": 0,
+        "events_with_novel_prediction": 0,
+        "events_with_novel_true_positive": 0,
+        "future_pages_already_current": 912894,
+        "cross_kb_evaluated": 45954,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 6532,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 24,
+        "raw_coverage": 0.8564967105263158,
+        "base_page_accuracy": 0.4252787707410767,
+        "base_byte_accuracy": 0.0,
+        "offset_stability": 0.0,
+        "configuration_stability": 0.9834604919169824,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.6328563367158915,
+        "tile_page_recall": 0.6346143418639668,
+        "novel_page_precision": null,
+        "novel_page_recall": 0.0,
+        "novel_prediction_event_coverage": 0.0,
+        "novel_true_positive_event_coverage": 0.0,
+        "same_invocation_page_accuracy": 0.45150388006721676,
+        "same_invocation_byte_accuracy": 0.0,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": null,
+        "byte_correct_tile_recall": null,
+        "byte_correct_novel_precision": null,
+        "byte_correct_novel_recall": null,
+        "top_training_deltas": [
+          {
+            "delta": 0,
+            "predictions": 112482
+          }
+        ]
+      },
+      "byte_stride": {
+        "observations": 131328,
+        "raw_predictions": 118536,
+        "base_page_in_current_known": 118536,
+        "base_page_in_current_matrix": 118536,
+        "evaluated": 118504,
+        "base_page_correct": 67368,
+        "base_byte_correct": 67368,
+        "offset_correct": 0,
+        "config_correct": 116584,
+        "same_invocation_evaluated": 111784,
+        "same_invocation_page_correct": 67368,
+        "same_invocation_byte_correct": 67368,
+        "same_kb_evaluated": 68328,
+        "same_kb_page_correct": 67368,
+        "same_kb_byte_correct": 67368,
+        "cross_mb_evaluated": 118504,
+        "cross_mb_page_correct": 67368,
+        "cross_mb_byte_correct": 67368,
+        "predicted_tile_pages": 1496160,
+        "actual_tile_pages": 1508706,
+        "tile_true_positive_pages": 945198,
+        "tile_false_positive_pages": 550962,
+        "novel_predicted_pages": 11568,
+        "novel_actual_pages": 569892,
+        "novel_true_positive_pages": 6384,
+        "novel_false_positive_pages": 5184,
+        "events_with_novel_prediction": 11568,
+        "events_with_novel_true_positive": 6384,
+        "future_pages_already_current": 938814,
+        "byte_correct_predicted_pages": 945198,
+        "byte_correct_actual_pages": 945198,
+        "byte_correct_tile_true_positive_pages": 945198,
+        "byte_correct_novel_predicted_pages": 6384,
+        "byte_correct_novel_actual_pages": 6384,
+        "byte_correct_novel_true_positive_pages": 6384,
+        "base_page_is_current_base": 94602,
+        "cross_kb_evaluated": 50176,
+        "cross_kb_page_correct": 0,
+        "cross_kb_byte_correct": 0,
+        "cross_invocation_evaluated": 6720,
+        "cross_invocation_page_correct": 0,
+        "cross_invocation_byte_correct": 0,
+        "unresolved": 32,
+        "raw_coverage": 0.9025950292397661,
+        "base_page_accuracy": 0.5684871396746102,
+        "base_byte_accuracy": 0.5684871396746102,
+        "offset_stability": 0.0,
+        "configuration_stability": 0.9837980152568689,
+        "base_sibling_rate": 1.0,
+        "tile_page_precision": 0.6317492781520693,
+        "tile_page_recall": 0.6264958182707565,
+        "novel_page_precision": 0.5518672199170125,
+        "novel_page_recall": 0.011202122507422458,
+        "novel_prediction_event_coverage": 0.09761695807736448,
+        "novel_true_positive_event_coverage": 0.05387159927091069,
+        "same_invocation_page_accuracy": 0.6026622772489801,
+        "same_invocation_byte_accuracy": 0.6026622772489801,
+        "cross_invocation_page_accuracy": 0.0,
+        "cross_invocation_byte_accuracy": 0.0,
+        "byte_correct_tile_precision": 1.0,
+        "byte_correct_tile_recall": 1.0,
+        "byte_correct_novel_precision": 1.0,
+        "byte_correct_novel_recall": 1.0,
+        "top_training_deltas": [
+          {
+            "delta": 64,
+            "predictions": 118536
+          }
+        ]
+      }
+    }
+  },
+  "per_pc": [
+    {
+      "asid": 1,
+      "pc": 4198400,
+      "pc_hex": "0x401000",
+      "events": 34632,
+      "distinct_base_pages": 2463,
+      "distinct_page_offsets": 64,
+      "vpn_d1_raw": 29721,
+      "vpn_d1_accuracy": 0.917664872139973,
+      "vpn_d1_sibling_rate": 1.0,
+      "vpn_d1_top_deltas": [
+        {
+          "delta": 0,
+          "predictions": 29721
+        }
+      ]
+    },
+    {
+      "asid": 1,
+      "pc": 4198408,
+      "pc_hex": "0x401008",
+      "events": 34632,
+      "distinct_base_pages": 2463,
+      "distinct_page_offsets": 64,
+      "vpn_d1_raw": 29721,
+      "vpn_d1_accuracy": 0.917664872139973,
+      "vpn_d1_sibling_rate": 1.0,
+      "vpn_d1_top_deltas": [
+        {
+          "delta": 0,
+          "predictions": 29721
+        }
+      ]
+    },
+    {
+      "asid": 1,
+      "pc": 4198416,
+      "pc_hex": "0x401010",
+      "events": 31032,
+      "distinct_base_pages": 2262,
+      "distinct_page_offsets": 64,
+      "vpn_d1_raw": 26520,
+      "vpn_d1_accuracy": 0.9151928805761906,
+      "vpn_d1_sibling_rate": 1.0,
+      "vpn_d1_top_deltas": [
+        {
+          "delta": 0,
+          "predictions": 26520
+        }
+      ]
+    },
+    {
+      "asid": 1,
+      "pc": 4198424,
+      "pc_hex": "0x401018",
+      "events": 31032,
+      "distinct_base_pages": 2262,
+      "distinct_page_offsets": 64,
+      "vpn_d1_raw": 26520,
+      "vpn_d1_accuracy": 0.9151928805761906,
+      "vpn_d1_sibling_rate": 1.0,
+      "vpn_d1_top_deltas": [
+        {
+          "delta": 0,
+          "predictions": 26520
+        }
+      ]
+    }
+  ]
+}
