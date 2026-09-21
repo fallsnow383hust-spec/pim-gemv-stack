@@ -7,6 +7,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <tuple>
 #include <vector>
 
 namespace pim::mmu {
@@ -229,6 +230,7 @@ class Model {
   // Unbounded logs are output-only instrumentation, never predictor input.
   std::vector<PrefetchAudit> prefetch_audit_;
   std::map<std::pair<u64, u64>, u64> base_occurrences_;
+  std::map<std::tuple<u64, u64, u64>, std::vector<u64>> base_pending_;
   u64 prefetch_inflight_ = 0;
   bool prefetch_stopped_ = false;
   void observe_demand(const Request& request);

@@ -77,6 +77,8 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
     audit.outcome = outcome;
     if (entry) { audit.shift = entry->shift; entry->prefetch_ticket = audit.ticket; }
     prefetch_audit_.push_back(std::move(audit));
+    if (target_occurrence != kNoCycle)
+      base_pending_[{trigger.asid, trigger.pc, target_occurrence}].push_back(prefetch_audit_.back().ticket);
     return prefetch_audit_.back().ticket;
   };
   // Base-prediction accuracy is audited before finite-queue and duplicate
@@ -151,9 +153,9 @@ void Model::observe_matrix_base(const Request& r) {
 
   // Evaluate address correctness against the intended future dynamic matrix
   // base, not against an arbitrary earlier access that happens to use the page.
-  for (auto& audit : prefetch_audit_) {
-    if (audit.source != "pim_matrix_base_stride" || audit.semantic_outcome != "pending" ||
-        audit.asid != r.asid || audit.pc != r.pc || audit.target_occurrence != occurrence) continue;
+  auto pending = base_pending_.find({r.asid, r.pc, occurrence});
+  if (pending != base_pending_.end()) for (const u64 ticket : pending->second) {
+    auto& audit = prefetch_audit_.at(ticket - 1);
     ++prefetch_stats_.base_evaluated;
     if ((audit.va >> 12) != vpn) {
       audit.semantic_outcome = "wrong_address";
@@ -169,6 +171,7 @@ void Model::observe_matrix_base(const Request& r) {
       }
     }
   }
+  if (pending != base_pending_.end()) base_pending_.erase(pending);
 
   if (it == history_.end()) {
     if (history_.size() == prefetch_.history) history_.pop_front();
@@ -494,5 +497,6 @@ void Model::stop_prefetch() {
       ++prefetch_stats_.base_unresolved;
     }
   }
+  base_pending_.clear();
 }
 } // namespace pim::mmu
