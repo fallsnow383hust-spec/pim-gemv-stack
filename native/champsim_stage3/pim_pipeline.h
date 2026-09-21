@@ -72,6 +72,12 @@ struct TranslationSourceStats {
   u64 l1_hits = 0, pb_hits = 0, stlb_hits = 0, stlb_misses = 0;
   u64 service_cycles_sum = 0, service_cycles_max = 0;
 };
+struct TranslationRoleStats {
+  u64 requests = 0, completed = 0;
+  u64 l1_hits = 0, pb_hits = 0, stlb_hits = 0, stlb_misses = 0;
+  u64 service_cycles_sum = 0, service_cycles_max = 0;
+  std::vector<u64> service_samples;
+};
 struct PimCriticalStats {
   u64 instructions = 0, matrix = 0, vector = 0;
   u64 submission_wait_sum = 0, submission_wait_max = 0;
@@ -99,6 +105,7 @@ struct Stats {
   std::map<std::string, u64> cpu_tq_entry_cycles, pim_tq_entry_cycles;
   u64 cpu_instructions = 0, cpu_memory_instructions = 0, pim_instructions = 0;
   TranslationSourceStats cpu_translation, pim_translation;
+  TranslationRoleStats pim_matrix_base_translation;
   PimCriticalStats pim_critical;
   PimInstructionStats pim_isa;
 };

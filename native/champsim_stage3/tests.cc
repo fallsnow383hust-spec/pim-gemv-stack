@@ -343,6 +343,31 @@ int self_test() {
     check(cpu["prefetch_buffer_hits"] == 1 && cpu["stlb_misses"] == 2,
           "post-STLB PB hit was not included in STLB-miss attribution");
   });
+  test("stage56_matrix_base_role_is_tagged_and_reported", [] {
+    Workload w;
+    for (u64 vpn : {1, 3, 5, 7, 20})
+      w.mappings.push_back({0, vpn * 4096, 0x100000000ULL + vpn * 4096, 12});
+    u64 id = 1;
+    for (u64 vpn : {1, 3, 5, 7}) {
+      auto op = pim(id++, 0, 1);
+      op.pim_record->matrix = vpn * 4096;
+      op.pim_record->vector = 20 * 4096;
+      w.instructions.push_back(std::move(op));
+    }
+    Config c; c.prefetch.policy = "pim_matrix_base_stride"; c.prefetch.distance = 1;
+    mmu::Config m; m.memory_latency = 1;
+    auto r = simulate(std::move(w), c, m);
+    const auto& base = r.summary["translation_bottleneck"]["pim_matrix_base"];
+    const auto& prediction = r.summary["prefetch"]["matrix_base"];
+    check(base["requests"] == 4 && base["completed"] == 4,
+          "one matrix base per dynamic PIM instruction was not isolated");
+    check(prediction["observations"] == 4 && prediction["raw_predictions"].get<u64>() >= 1 &&
+          prediction["evaluated"].get<u64>() >= 1,
+          "matrix-base predictor/reporting did not observe the PC+role stream");
+    check(r.summary["prefetch"]["outcomes_by_trigger"]["cpu"]["timely"] == 0 &&
+          r.summary["prefetch"]["outcomes_by_trigger"]["cpu"]["late"] == 0,
+          "matrix-base policy was attributed to a CPU trigger");
+  });
   unsigned failed = 0;
   for (auto& [name, body] : tests) {
     try { body(); std::cout << "PASS\t" << name << '\n'; }

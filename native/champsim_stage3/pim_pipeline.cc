@@ -88,6 +88,18 @@ void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
   }
   else if (reply.path == "stlb") ++source.stlb_hits;
   else if (reply.path == "walk") ++source.stlb_misses;
+  const bool matrix_base = r.kind == Kind::Pim && a.column == 0 && a.va == r.matrix;
+  if (matrix_base) {
+    auto& base = stats_.pim_matrix_base_translation;
+    ++base.completed;
+    base.service_cycles_sum += service;
+    base.service_cycles_max = std::max(base.service_cycles_max, service);
+    base.service_samples.push_back(service);
+    if (reply.path == "l1" || reply.path == "perfect-l1-counterfactual") ++base.l1_hits;
+    else if (reply.path == "pb") { ++base.pb_hits; ++base.stlb_misses; }
+    else if (reply.path == "stlb") ++base.stlb_hits;
+    else if (reply.path == "walk") ++base.stlb_misses;
+  }
   ++r.returned; ++stats_.translation_responses; r.fault = r.fault || reply.fault;
   if (r.returned == r.addresses.size()) {
     r.translations_done = now_;
@@ -220,6 +232,7 @@ void Pipeline::finish_cycle() {
       mmu::Request request{next_tag_, r.asid, a.va, mmu::Kind::Demand, a.write};
       request.pc = r.pc; request.instruction = r.id;
       request.pim = r.kind == Kind::Pim;
+      request.pim_matrix_base = request.pim && a.column == 0 && a.va == r.matrix;
       request.known_instruction_vpns = r.known_vpns;
       if (!mmu_.submit(request)) { ++stats_.dtlb_ingress_block_cycles; break; }
       a.submitted = now_;
@@ -233,6 +246,8 @@ void Pipeline::finish_cycle() {
     ++r.next_address; ++stats_.translation_requests; ++stats_.dtlb_request_slots;
     auto& source = r.kind == Kind::Pim ? stats_.pim_translation : stats_.cpu_translation;
     ++source.requests;
+    if (r.kind == Kind::Pim && a.column == 0 && a.va == r.matrix)
+      ++stats_.pim_matrix_base_translation.requests;
     if (r.next_address == r.addresses.size()) {
       r.translation_issue_done = now_;
       translation_owner_ = 0;

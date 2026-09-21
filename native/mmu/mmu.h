@@ -92,6 +92,9 @@ struct Request {
   u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false;
   u64 pc = 0, instruction = 0;
   bool pim = false;
+  // True only for the first address generated from a PIM matrix operand.  It
+  // is architectural address-generator metadata, not an inferred oracle.
+  bool pim_matrix_base = false;
   // All 4KB VPNs already known from this multi-address instruction. Predictors
   // may not claim one of these sibling demands as a useful prefetch target.
   std::vector<u64> known_instruction_vpns;
@@ -110,11 +113,12 @@ struct PrefetchConfig {
 };
 struct PrefetchAudit {
   u64 ticket = 0, asid = 0, pc = 0, instruction = 0, trigger_va = 0, va = 0;
-  u64 generated = 0, issued = ~u64{0}, filled = ~u64{0}, demand_arrived = ~u64{0}, first_use = ~u64{0};
+  u64 generated = 0, issued = ~u64{0}, filled = ~u64{0}, ready = ~u64{0};
+  u64 demand_arrived = ~u64{0}, first_use = ~u64{0}, target_occurrence = ~u64{0};
   unsigned shift = 12;
   bool trigger_pim = false;
   int free_distance = 0;
-  std::string source, outcome = "queued";
+  std::string source, outcome = "queued", semantic_outcome = "not_applicable";
   std::vector<u64> known_instruction_vpns;
 };
 struct PrefetchStats {
@@ -126,6 +130,9 @@ struct PrefetchStats {
   u64 sbfp_lines = 0, sbfp_free_considered = 0, sbfp_to_pq = 0, sbfp_to_sampler = 0, sbfp_installs = 0;
   u64 sbfp_sampler_hits = 0, sbfp_pq_hits = 0, sbfp_decays = 0;
   std::array<unsigned, 14> sbfp_fdt{};
+  u64 base_observations = 0, base_raw_predictions = 0, base_queued_predictions = 0;
+  u64 base_evaluated = 0, base_correct = 0, base_wrong = 0;
+  u64 base_timely = 0, base_late = 0, base_unresolved = 0;
 };
 struct Response {
   u64 tag, va, pa, submitted, completed;
@@ -203,7 +210,11 @@ class Model {
   PrefetchConfig prefetch_;
   PrefetchStats prefetch_stats_;
   struct Candidate { u64 ticket, ready; std::optional<Entry> entry; };
-  struct History { u64 asid = 0, pc = 0, vpn = 0; std::int64_t delta = 0; unsigned confidence = 0; };
+  struct History {
+    u64 asid = 0, pc = 0, vpn = 0;
+    std::int64_t delta = 0;
+    unsigned confidence = 0;
+  };
   struct FakeEntry { u64 asid = 0, vpn = 0; };
   struct SamplerEntry { u64 asid = 0, vpn = 0; int distance = 0; };
   struct MaspEntry { u64 pc = 0, previous_vpn = 0, age = 0; std::int64_t stride = 0; };
@@ -217,12 +228,15 @@ class Model {
   u64 masp_age_ = 0;
   // Unbounded logs are output-only instrumentation, never predictor input.
   std::vector<PrefetchAudit> prefetch_audit_;
+  std::map<std::pair<u64, u64>, u64> base_occurrences_;
   u64 prefetch_inflight_ = 0;
   bool prefetch_stopped_ = false;
   void observe_demand(const Request& request);
+  void observe_matrix_base(const Request& request);
   void observe_tlb_miss(const Operation& op);
   bool candidate(const Request& trigger, u64 va, std::optional<Entry> entry = {},
-                 const std::string& source = "", int free_distance = 0);
+                 const std::string& source = "", int free_distance = 0,
+                 u64 target_occurrence = ~u64{0});
   void service_prefetch(unsigned& fill_used);
   void adjacent(const Operation& op, u64 pte, const Descriptor& descriptor);
   void sbfp_line(const Operation& op, u64 pte, const Descriptor& descriptor);

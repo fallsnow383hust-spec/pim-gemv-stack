@@ -31,6 +31,17 @@ Response one(Model& m, Request r = {1, 0, 0x1234}) {
   check(m.occupancy() == std::array<u64, 5>{0, 0, 0, 0, 0}, "resource leak");
   return result[0];
 }
+Response demand(Model& m, Request r) {
+  check(m.submit(r), "unexpected backpressure"); m.run();
+  auto result = m.take_completed();
+  auto it = std::find_if(result.begin(), result.end(), [](const auto& response) {
+    return response.kind == Kind::Demand;
+  });
+  check(it != result.end() && std::count_if(result.begin(), result.end(), [](const auto& response) {
+    return response.kind == Kind::Demand;
+  }) == 1, "demand response count");
+  return *it;
+}
 u64 latency(const Response& r) { return r.completed - r.submitted; }
 u64 cold(const Config& c, unsigned levels) { return c.l1.latency + c.pb.latency + c.stlb.latency + c.psc_latency + levels * c.memory_latency; }
 void map_pages(Model& m, unsigned count, u64 spacing = 4096) {
@@ -440,6 +451,74 @@ int main(int argc, char** argv) {
     one(m, {99, 0, 5 * 4096});
     check(m.prefetch_stats().atp_tlb_misses == misses,
           "ATP trained on an L1/STLB hit rather than a real STLB miss");
+  });
+  test("stage56_matrix_base_stride_uses_only_PIM_matrix_bases", [] {
+    PrefetchConfig p; p.policy = "pim_matrix_base_stride"; p.distance = 1;
+    Model m({}, nullptr, p); map_pages(m, 12);
+    const auto base = [](u64 tag, u64 vpn, bool matrix_base) {
+      Request request{tag, 0, vpn * 4096};
+      request.pc = 0x9000; request.instruction = tag; request.pim = true;
+      request.pim_matrix_base = matrix_base;
+      request.known_instruction_vpns = {vpn};
+      return request;
+    };
+    demand(m, base(1, 1, true));
+    demand(m, base(2, 10, false)); // same PC, but a matrix subaddress
+    demand(m, base(3, 3, true));
+    Request cpu{4, 0, 11 * 4096}; cpu.pc = 0x9000;
+    demand(m, cpu);                // same PC, but a CPU demand
+    demand(m, base(5, 5, true));
+    check(m.prefetch_stats().base_observations == 3,
+          "non-base or non-PIM demand contaminated matrix-base training");
+    check(m.prefetch_stats().base_raw_predictions == 1 && m.prefetch_audit().size() == 1 &&
+          m.prefetch_audit()[0].va == 7 * 4096 && m.prefetch_audit()[0].target_occurrence == 3,
+          "matrix-base stride/target occurrence mismatch");
+    demand(m, base(6, 7, true));
+    const auto& stats = m.prefetch_stats();
+    check(stats.base_evaluated == 1 && stats.base_correct == 1 && stats.base_timely == 1 &&
+          stats.base_wrong == 0 && stats.base_late == 0,
+          "correct prefetched base was not semantically timely");
+    check(m.prefetch_audit()[0].semantic_outcome == "correct_timely",
+          "semantic audit did not preserve correct/timely classification");
+  });
+  test("stage56_matrix_base_accuracy_is_bound_to_intended_occurrence", [] {
+    PrefetchConfig p; p.policy = "pim_matrix_base_stride"; p.distance = 1;
+    Model m({}, nullptr, p); map_pages(m, 12);
+    const auto base = [](u64 tag, u64 vpn) {
+      Request request{tag, 0, vpn * 4096};
+      request.pc = 0xa000; request.instruction = tag; request.pim = true;
+      request.pim_matrix_base = true; request.known_instruction_vpns = {vpn};
+      return request;
+    };
+    demand(m, base(1, 1)); demand(m, base(2, 3)); demand(m, base(3, 5));
+    // Page 7 was translated by the prefetch, but occurrence 3 actually uses
+    // page 8. It must remain a wrong address rather than becoming "useful"
+    // because some unrelated demand happens to touch page 7 later.
+    demand(m, base(4, 8));
+    demand(m, base(5, 7));
+    const auto& stats = m.prefetch_stats();
+    check(stats.base_evaluated >= 1 && stats.base_wrong >= 1 && stats.base_correct == 0,
+          "base address accuracy was not evaluated at the intended occurrence");
+    check(m.prefetch_audit()[0].semantic_outcome == "wrong_address",
+          "wrong base prediction was reclassified by a later page use");
+  });
+  test("stage56_matrix_base_semantic_late_is_prediction_time_based", [] {
+    PrefetchConfig p; p.policy = "pim_matrix_base_stride"; p.distance = 1;
+    Model m({}, nullptr, p); map_pages(m, 8);
+    const auto base = [](u64 tag, u64 vpn) {
+      Request request{tag, 0, vpn * 4096};
+      request.pc = 0xb000; request.instruction = tag; request.pim = true;
+      request.pim_matrix_base = true; request.known_instruction_vpns = {vpn};
+      return request;
+    };
+    demand(m, base(1, 1)); demand(m, base(2, 3));
+    check(m.submit(base(3, 5)), "third base submit");
+    check(m.submit(base(4, 7)), "fourth base submit");
+    m.run(); m.take_completed();
+    const auto& stats = m.prefetch_stats();
+    check(stats.base_evaluated == 1 && stats.base_correct == 1 && stats.base_timely == 0 &&
+          stats.base_late == 1 && m.prefetch_audit()[0].semantic_outcome == "correct_late",
+          "base prediction was called timely before its translation became ready");
   });
   unsigned failures = 0;
   for (auto& [name, body] : tests) {

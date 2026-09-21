@@ -201,6 +201,7 @@ void Model::finish(Operation& op) {
         auto& audit = prefetch_audit_.at(r.prefetch_ticket - 1);
         if (fault) audit.outcome = "fault";
         else if (audit.outcome == "inflight") {
+          audit.ready = cycle_;
           audit.outcome = op.demand() && op.path == "walk" && op.prefetch_leader == r.prefetch_ticket ? "late" : "redundant";
           if (audit.outcome == "late") audit.first_use = cycle_;
         }

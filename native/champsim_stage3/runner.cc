@@ -300,6 +300,27 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
   const auto& pim_isa = s.pim_isa;
   run.summary["translation_bottleneck"] = {
     {"cpu", source_json(s.cpu_translation)}, {"pim", source_json(s.pim_translation)},
+    {"pim_matrix_base", {
+      {"requests", s.pim_matrix_base_translation.requests},
+      {"completed", s.pim_matrix_base_translation.completed},
+      {"l1_dtlb_hits", s.pim_matrix_base_translation.l1_hits},
+      {"l1_dtlb_misses", s.pim_matrix_base_translation.completed - s.pim_matrix_base_translation.l1_hits},
+      {"l1_dtlb_miss_rate", s.pim_matrix_base_translation.completed ?
+        static_cast<double>(s.pim_matrix_base_translation.completed - s.pim_matrix_base_translation.l1_hits) /
+          s.pim_matrix_base_translation.completed : 0.0},
+      {"prefetch_buffer_hits", s.pim_matrix_base_translation.pb_hits},
+      {"stlb_hits", s.pim_matrix_base_translation.stlb_hits},
+      {"stlb_misses", s.pim_matrix_base_translation.stlb_misses},
+      {"stlb_miss_rate", s.pim_matrix_base_translation.stlb_hits + s.pim_matrix_base_translation.stlb_misses ?
+        static_cast<double>(s.pim_matrix_base_translation.stlb_misses) /
+          (s.pim_matrix_base_translation.stlb_hits + s.pim_matrix_base_translation.stlb_misses) : 0.0},
+      {"service_cycles_sum", s.pim_matrix_base_translation.service_cycles_sum},
+      {"service_cycles_avg", average(s.pim_matrix_base_translation.service_cycles_sum,
+                                     s.pim_matrix_base_translation.completed)},
+      {"service_cycles_p50", percentile(s.pim_matrix_base_translation.service_samples, 50)},
+      {"service_cycles_p95", percentile(s.pim_matrix_base_translation.service_samples, 95)},
+      {"service_cycles_max", s.pim_matrix_base_translation.service_cycles_max}
+    }},
     {"cpu_instructions", s.cpu_instructions}, {"cpu_memory_instructions", s.cpu_memory_instructions},
     {"pim_instructions", s.pim_instructions},
     {"cpu_tq_entry_cycles", s.cpu_tq_entry_cycles}, {"pim_tq_entry_cycles", s.pim_tq_entry_cycles},
@@ -340,7 +361,8 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     }}
   };
   const auto& ps = cpu.pim_backend->prefetch_stats();
-  json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0}, {"resident", 0}, {"cancelled", 0}};
+  json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0},
+                   {"resident", 0}, {"cancelled", 0}, {"not_admitted", 0}};
   json outcomes_by_trigger = {{"cpu", outcomes}, {"pim", outcomes}};
   json outcomes_by_source = json::object();
   std::vector<u64> candidate_queue_wait, timely_lead, late_remaining;
@@ -362,9 +384,11 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     const bool generated_in_mmu_tick = a.source == "adjacent_pte" || a.source == "sbfp" || a.source.rfind("atp_", 0) == 0;
     if (!summary_only) run.prefetch_events.push_back({{"ticket", a.ticket}, {"asid", a.asid}, {"pc", a.pc}, {"instruction", a.instruction},
       {"trigger_va", a.trigger_va}, {"va", a.va}, {"generated", a.generated + (generated_in_mmu_tick ? 1 : 0)}, {"issued", core_stamp(a.issued)},
-      {"filled", core_stamp(a.filled)}, {"demand_arrived", core_stamp(a.demand_arrived)}, {"first_use", core_stamp(a.first_use)},
+      {"filled", core_stamp(a.filled)}, {"ready", core_stamp(a.ready)},
+      {"demand_arrived", core_stamp(a.demand_arrived)}, {"first_use", core_stamp(a.first_use)},
       {"page_shift", a.shift}, {"trigger_source", a.trigger_pim ? "pim" : "cpu"}, {"source", a.source},
-      {"free_distance", a.free_distance}, {"outcome", a.outcome}});
+      {"free_distance", a.free_distance}, {"target_occurrence", stamp(a.target_occurrence)},
+      {"semantic_outcome", a.semantic_outcome}, {"outcome", a.outcome}});
   }
   const auto timely = outcomes["timely"].get<u64>(), late = outcomes["late"].get<u64>();
   const auto issued = ps.issued;
@@ -383,6 +407,13 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     {"sbfp", {{"lines", ps.sbfp_lines}, {"free_considered", ps.sbfp_free_considered}, {"to_pq", ps.sbfp_to_pq},
       {"to_sampler", ps.sbfp_to_sampler}, {"installs", ps.sbfp_installs}, {"sampler_hits", ps.sbfp_sampler_hits},
       {"pq_hits", ps.sbfp_pq_hits}, {"decays", ps.sbfp_decays}, {"final_fdt", ps.sbfp_fdt}}},
+    {"matrix_base", {{"observations", ps.base_observations}, {"raw_predictions", ps.base_raw_predictions},
+      {"queued_predictions", ps.base_queued_predictions}, {"evaluated", ps.base_evaluated},
+      {"correct", ps.base_correct}, {"wrong", ps.base_wrong}, {"timely", ps.base_timely},
+      {"late", ps.base_late}, {"unresolved", ps.base_unresolved},
+      {"address_accuracy", ratio(ps.base_correct, ps.base_evaluated)},
+      {"semantic_timeliness", ratio(ps.base_timely, ps.base_correct)},
+      {"admission_coverage", ratio(ps.base_queued_predictions, ps.base_raw_predictions)}}},
     {"strict_accuracy", ratio(timely, issued)}, {"useful_accuracy", ratio(timely + late, issued)},
     {"timeliness", ratio(timely, timely + late)},
     {"candidate_queue_wait_cycles_avg", average(candidate_queue_wait)},

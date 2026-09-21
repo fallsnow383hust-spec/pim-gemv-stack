@@ -43,7 +43,8 @@ void sat_dec(unsigned& value) { if (value) --value; }
 
 void PrefetchConfig::validate() const {
   if (policy != "none" && policy != "next_page" && policy != "pc_stride" &&
-      policy != "adjacent_pte" && policy != "atp" && policy != "sbfp" && policy != "atp_sbfp")
+      policy != "pim_matrix_base_stride" && policy != "adjacent_pte" && policy != "atp" &&
+      policy != "sbfp" && policy != "atp_sbfp")
     throw std::invalid_argument("unknown translation prefetch policy");
   if (!distance || distance > 32 || !queue || !outstanding || !issue_ports || !history ||
       !adjacent_latency || !fpq_entries || !sampler_entries || fdt_threshold > 1023 ||
@@ -52,11 +53,36 @@ void PrefetchConfig::validate() const {
 }
 
 bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry,
-                      const std::string& source, int free_distance) {
+                      const std::string& source, int free_distance, u64 target_occurrence) {
   if (prefetch_stopped_) return false;
   ++prefetch_stats_.candidates;
   va &= ~u64{4095};
   if (!PageTable::canonical(va)) { ++prefetch_stats_.invalid; return false; }
+  u64 ticket = 0;
+  const auto append_audit = [&](const std::string& outcome) {
+    PrefetchAudit audit;
+    audit.ticket = prefetch_audit_.size() + 1;
+    audit.asid = trigger.asid;
+    audit.pc = trigger.pc;
+    audit.instruction = trigger.instruction;
+    audit.trigger_va = trigger.va;
+    audit.va = va;
+    audit.generated = cycle_;
+    audit.source = source.empty() ? prefetch_.policy : source;
+    audit.trigger_pim = trigger.pim;
+    audit.free_distance = free_distance;
+    audit.known_instruction_vpns = trigger.known_instruction_vpns;
+    audit.target_occurrence = target_occurrence;
+    audit.semantic_outcome = target_occurrence == kNoCycle ? "not_applicable" : "pending";
+    audit.outcome = outcome;
+    if (entry) { audit.shift = entry->shift; entry->prefetch_ticket = audit.ticket; }
+    prefetch_audit_.push_back(std::move(audit));
+    return prefetch_audit_.back().ticket;
+  };
+  // Base-prediction accuracy is audited before finite-queue and duplicate
+  // admission. Otherwise a correct prediction dropped by the mechanism would
+  // silently disappear from the accuracy denominator.
+  if (target_occurrence != kNoCycle) ticket = append_audit("not_admitted");
   const u64 target_vpn = va >> 12;
   if (known_sibling(trigger, target_vpn)) {
     ++prefetch_stats_.duplicate;
@@ -70,21 +96,8 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
   }
   if (prefetch_queue_.size() == prefetch_.queue) { ++prefetch_stats_.queue_dropped; return false; }
 
-  const u64 ticket = prefetch_audit_.size() + 1;
-  PrefetchAudit audit;
-  audit.ticket = ticket;
-  audit.asid = trigger.asid;
-  audit.pc = trigger.pc;
-  audit.instruction = trigger.instruction;
-  audit.trigger_va = trigger.va;
-  audit.va = va;
-  audit.generated = cycle_;
-  audit.source = source.empty() ? prefetch_.policy : source;
-  audit.trigger_pim = trigger.pim;
-  audit.free_distance = free_distance;
-  audit.known_instruction_vpns = trigger.known_instruction_vpns;
-  if (entry) { audit.shift = entry->shift; entry->prefetch_ticket = ticket; }
-  prefetch_audit_.push_back(std::move(audit));
+  if (!ticket) ticket = append_audit("queued");
+  else prefetch_audit_.at(ticket - 1).outcome = "queued";
   prefetch_queue_.push_back({ticket, cycle_ + (entry ? prefetch_.adjacent_latency : 1), entry});
   recent_prefetch_.push_back(key);
   if (recent_prefetch_.size() > prefetch_.history) recent_prefetch_.pop_front();
@@ -95,6 +108,10 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
 void Model::observe_demand(const Request& r) {
   if (prefetch_stopped_ || prefetch_.policy == "none" || prefetch_.policy == "adjacent_pte" ||
       atp_policy(prefetch_.policy) || sbfp_policy(prefetch_.policy)) return;
+  if (prefetch_.policy == "pim_matrix_base_stride") {
+    if (r.pim && r.pim_matrix_base) observe_matrix_base(r);
+    return;
+  }
   const u64 vpn = r.va >> 12;
   if (prefetch_.policy == "next_page") {
     if (vpn <= kMaxVpn - prefetch_.distance) candidate(r, (vpn + prefetch_.distance) << 12);
@@ -119,6 +136,64 @@ void Model::observe_demand(const Request& r) {
   if (it->confidence >= 2) {
     const auto target = static_cast<std::int64_t>(vpn) + delta * prefetch_.distance;
     if (valid_vpn(target)) candidate(r, static_cast<u64>(target) << 12);
+  }
+}
+
+void Model::observe_matrix_base(const Request& r) {
+  const u64 vpn = r.va >> 12;
+  ++prefetch_stats_.base_observations;
+  // This monotonically increasing occurrence number is audit metadata only;
+  // it never participates in address prediction or finite-history lookup.
+  const u64 occurrence = base_occurrences_[{r.asid, r.pc}]++;
+  auto it = std::find_if(history_.begin(), history_.end(), [&](const auto& history) {
+    return history.asid == r.asid && history.pc == r.pc;
+  });
+
+  // Evaluate address correctness against the intended future dynamic matrix
+  // base, not against an arbitrary earlier access that happens to use the page.
+  for (auto& audit : prefetch_audit_) {
+    if (audit.source != "pim_matrix_base_stride" || audit.semantic_outcome != "pending" ||
+        audit.asid != r.asid || audit.pc != r.pc || audit.target_occurrence != occurrence) continue;
+    ++prefetch_stats_.base_evaluated;
+    if ((audit.va >> 12) != vpn) {
+      audit.semantic_outcome = "wrong_address";
+      ++prefetch_stats_.base_wrong;
+    } else {
+      ++prefetch_stats_.base_correct;
+      if (audit.ready != kNoCycle && audit.ready <= cycle_) {
+        audit.semantic_outcome = "correct_timely";
+        ++prefetch_stats_.base_timely;
+      } else {
+        audit.semantic_outcome = "correct_late";
+        ++prefetch_stats_.base_late;
+      }
+    }
+  }
+
+  if (it == history_.end()) {
+    if (history_.size() == prefetch_.history) history_.pop_front();
+    history_.push_back({r.asid, r.pc, vpn, 0, 0});
+    return;
+  }
+
+  const auto delta = static_cast<std::int64_t>(vpn) - static_cast<std::int64_t>(it->vpn);
+  it->confidence = delta == it->delta ? std::min(3u, it->confidence + 1) : 1;
+  it->delta = delta;
+  it->vpn = vpn;
+  if (it->confidence < 2) return;
+
+  const auto target = static_cast<std::int64_t>(vpn) + delta * prefetch_.distance;
+  if (!valid_vpn(target)) {
+    ++prefetch_stats_.base_raw_predictions;
+    ++prefetch_stats_.invalid;
+    ++prefetch_stats_.base_evaluated;
+    ++prefetch_stats_.base_wrong;
+    return;
+  }
+  ++prefetch_stats_.base_raw_predictions;
+  if (candidate(r, static_cast<u64>(target) << 12, {}, "pim_matrix_base_stride", 0,
+                occurrence + prefetch_.distance)) {
+    ++prefetch_stats_.base_queued_predictions;
   }
 }
 
@@ -331,6 +406,7 @@ void Model::insert_pb(const Entry& entry) {
     auto& audit = prefetch_audit_.at(entry.prefetch_ticket - 1);
     audit.outcome = "resident";
     audit.filled = cycle_;
+    audit.ready = cycle_;
     audit.shift = entry.shift;
   }
 }
@@ -392,6 +468,7 @@ void Model::service_prefetch(unsigned& fill_used) {
       request.pc = audit.pc;
       request.instruction = audit.instruction;
       request.pim = audit.trigger_pim;
+      request.pim_matrix_base = false;
       request.known_instruction_vpns = audit.known_instruction_vpns;
       request.prefetch_ticket = audit.ticket;
       if (!submit(request)) break;
@@ -411,5 +488,11 @@ void Model::stop_prefetch() {
   for (const auto& candidate : prefetch_queue_)
     prefetch_audit_.at(candidate.ticket - 1).outcome = "cancelled";
   prefetch_queue_.clear();
+  for (auto& audit : prefetch_audit_) {
+    if (audit.source == "pim_matrix_base_stride" && audit.semantic_outcome == "pending") {
+      audit.semantic_outcome = "unresolved";
+      ++prefetch_stats_.base_unresolved;
+    }
+  }
 }
 } // namespace pim::mmu
