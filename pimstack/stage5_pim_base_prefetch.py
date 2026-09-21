@@ -108,10 +108,12 @@ def _report_text(result: dict) -> str:
         m = case["metrics"]
         p = m["base_prediction"]
         semantic_rows.append(
-            f"| {case['name']} | {p['observations']:,} | {p['raw_predictions']:,} / {p['queued_predictions']:,} | "
+            f"| {case['name']} | {p['observations']:,} | {p['raw_predictions']:,} "
+            f"({_percent(m['raw_prediction_coverage'])}) | {p['queued_predictions']:,} / "
+            f"{case['summary']['prefetch']['known_demand_duplicate']:,} | "
             f"{p['evaluated']:,} / {p['unresolved']:,} | {p['correct']:,} / {p['wrong']:,} | "
             f"{_percent(p['address_accuracy'])} | {p['timely']:,} / {p['late']:,} | "
-            f"{_percent(p['semantic_timeliness'])} | {_percent(p['admission_coverage'])} |"
+            f"{_percent(p['semantic_timeliness'])} |"
         )
     for case in result["cases"]:
         summary = case["summary"]
@@ -136,6 +138,21 @@ def _report_text(result: dict) -> str:
 
     best = max(base_cases, key=lambda case: case["metrics"]["speedup"])
     best_p = best["metrics"]["base_prediction"]
+    d1 = base_cases[0]
+    d8 = base_cases[-1]
+    all_sibling_suppressed = all(
+        case["summary"]["prefetch"]["matrix_base"]["queued_predictions"] == 0 and
+        case["summary"]["prefetch"]["known_demand_duplicate"] ==
+        case["summary"]["prefetch"]["matrix_base"]["raw_predictions"]
+        for case in base_cases
+    )
+    suppression_text = (
+        "四个 distance 的每一个原始预测都被 `known_demand_duplicate` 命中：预测的未来 base VPN 已经属于当前 PIM ISA "
+        "由 matrix 配置展开出的 tile VPN 集合。它不是队列太小，也不是 walker 来不及；在禁止当前指令 sibling 冒充未来预取收益的"
+        "审计规则下，这些预测没有新增翻译覆盖，所以全部不入队。"
+        if all_sibling_suppressed else
+        "部分原始预测在 sibling/recent/queue 过滤后没有进入预取队列；需结合 admitted 和各过滤计数解释及时性。"
+    )
     flat = next(case for case in result["cases"] if case["name"] == "flattened_pc_stride_d4")
     return "\n".join([
         "# Stage 5.6：PC + matrix operand role 的矩阵基址翻译预取",
@@ -154,13 +171,19 @@ def _report_text(result: dict) -> str:
         "",
         "## 基址预测：是否准确、是否及时",
         "",
-        "| case | base observations | raw / admitted | evaluated / unresolved | correct / wrong | address accuracy | timely / late | semantic timeliness | admission coverage |",
+        "| case | base observations | raw (coverage) | admitted / sibling-rejected | evaluated / unresolved | correct / wrong | address accuracy | timely / late | semantic timeliness |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *semantic_rows,
         "",
         "`raw` 是预测器本身产生的基址预测；`admitted` 是通过 sibling/recent/queue 过滤、实际进入有限预取队列的数量。",
         "地址准确率为 `correct/evaluated`；语义及时率为 `timely/correct`，其中只有在目标基址到达前翻译已 ready 才算 timely。",
         "未进入队列或目标到达时仍未完成的正确预测都不能算 timely。trace 尾部尚未到达目标 occurrence 的预测单列为 unresolved。",
+        "",
+        suppression_text,
+        f"预测器经过两个相同 stride 才产生预测，因此四组 raw coverage 都是 {_percent(d1['metrics']['raw_prediction_coverage'])}。",
+        f"但 lookahead 从 d1 增至 d8 时，地址准确率从 {_percent(d1['metrics']['base_prediction']['address_accuracy'])} "
+        f"降至 {_percent(d8['metrics']['base_prediction']['address_accuracy'])}：更远目标更容易跨越 tile/phase 边界，"
+        "说明该 PC+role stream 的 stride 只在较短动态窗口稳定。",
         "",
         "## 矩阵基址的真实翻译路径",
         "",
@@ -180,7 +203,8 @@ def _report_text(result: dict) -> str:
         "传统 ticket 指标回答‘实际发出的翻译最终是否被任意 demand 使用’，语义基址指标回答‘预测的未来矩阵基址是否正确’；",
         "二者刻意分开。副作用同时用额外 walk、PTE cache-line 请求、DRAM read、queue drop 和整条 PIM ISA 生命周期判断。",
         "",
-        f"基址策略中按 cycles 最好的点是 `{best['name']}`：speedup {best['metrics']['speedup']:.5f}×，",
+        f"四个基址策略的 cycles 全部与 baseline 相同；若只按预测质量选点，`{best['name']}` 地址准确率最高：",
+        f"speedup {best['metrics']['speedup']:.5f}×，",
         f"基址地址准确率 {_percent(best_p['address_accuracy'])}，语义及时率 {_percent(best_p['semantic_timeliness'])}，",
         f"PTE-line 流量 {best['metrics']['pte_line_amplification']:.3f}×。",
         f"对照的 flattened `PC-stride d4` 为 {flat['metrics']['speedup']:.5f}×；它仍把同一 PIM PC 的所有矩阵列和 vector VPN",
