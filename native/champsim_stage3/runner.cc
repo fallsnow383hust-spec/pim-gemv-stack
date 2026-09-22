@@ -370,18 +370,39 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     }}
   };
   const auto& ps = cpu.pim_backend->prefetch_stats();
-  json outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0},
-                   {"resident", 0}, {"cancelled", 0}, {"not_admitted", 0}};
+  const json empty_outcomes = {{"timely", 0}, {"late", 0}, {"redundant", 0}, {"fault", 0}, {"evicted", 0},
+                              {"resident", 0}, {"cancelled", 0}, {"not_admitted", 0}};
+  json outcomes = empty_outcomes;
   json outcomes_by_trigger = {{"cpu", outcomes}, {"pim", outcomes}};
   json outcomes_by_source = json::object();
+  json outcomes_by_target_footprint = {{"cpu_trigger", empty_outcomes},
+    {"pim_known_instruction_page", empty_outcomes}, {"pim_outside_instruction_page", empty_outcomes}};
+  json issued_by_target_footprint = {{"cpu_trigger", 0}, {"pim_known_instruction_page", 0},
+                                    {"pim_outside_instruction_page", 0}};
+  const json empty_useful = {{"timely", 0}, {"late", 0}};
+  json useful_by_consumer = {{"same_pim_instruction", empty_useful},
+                            {"other_pim_instruction", empty_useful}, {"cpu", empty_useful}};
   std::vector<u64> candidate_queue_wait, timely_lead, late_remaining;
   for (const auto& a : cpu.pim_backend->prefetch_audit()) {
     require(outcomes.contains(a.outcome), "prefetch ticket was not drained/classified");
     outcomes[a.outcome] = outcomes[a.outcome].get<u64>() + 1;
     auto& source_outcomes = outcomes_by_trigger[a.trigger_pim ? "pim" : "cpu"];
     source_outcomes[a.outcome] = source_outcomes[a.outcome].get<u64>() + 1;
-    if (!outcomes_by_source.contains(a.source)) outcomes_by_source[a.source] = outcomes;
+    if (!outcomes_by_source.contains(a.source)) outcomes_by_source[a.source] = empty_outcomes;
     outcomes_by_source[a.source][a.outcome] = outcomes_by_source[a.source][a.outcome].get<u64>() + 1;
+    const std::string footprint = !a.trigger_pim ? "cpu_trigger" :
+      (a.target_known_pim_page ? "pim_known_instruction_page" : "pim_outside_instruction_page");
+    auto& footprint_outcomes = outcomes_by_target_footprint[footprint];
+    footprint_outcomes[a.outcome] = footprint_outcomes[a.outcome].get<u64>() + 1;
+    if (a.issued != NEVER) issued_by_target_footprint[footprint] = issued_by_target_footprint[footprint].get<u64>() + 1;
+    if (a.outcome == "timely" || a.outcome == "late") {
+      const auto count_consumer = [&](const std::string& key, bool consumed) {
+        if (consumed) useful_by_consumer[key][a.outcome] = useful_by_consumer[key][a.outcome].get<u64>() + 1;
+      };
+      count_consumer("same_pim_instruction", a.first_use_same_pim_instruction);
+      count_consumer("other_pim_instruction", a.first_use_other_pim_instruction);
+      count_consumer("cpu", a.first_use_cpu);
+    }
     if (a.issued != NEVER) candidate_queue_wait.push_back(a.issued - a.generated);
     if (a.outcome == "timely" && a.filled != NEVER && a.first_use != NEVER)
       timely_lead.push_back(a.first_use - a.filled);
@@ -396,6 +417,9 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
       {"filled", core_stamp(a.filled)}, {"ready", core_stamp(a.ready)},
       {"demand_arrived", core_stamp(a.demand_arrived)}, {"first_use", core_stamp(a.first_use)},
       {"page_shift", a.shift}, {"trigger_source", a.trigger_pim ? "pim" : "cpu"}, {"source", a.source},
+      {"target_known_pim_page", a.target_known_pim_page},
+      {"first_use_same_pim_instruction", a.first_use_same_pim_instruction},
+      {"first_use_other_pim_instruction", a.first_use_other_pim_instruction}, {"first_use_cpu", a.first_use_cpu},
       {"free_distance", a.free_distance}, {"target_occurrence", stamp(a.target_occurrence)},
       {"semantic_outcome", a.semantic_outcome}, {"outcome", a.outcome}});
   }
@@ -405,10 +429,13 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     return denominator ? json(static_cast<double>(numerator) / denominator) : json(nullptr);
   };
   run.summary["prefetch"] = {{"policy", config.prefetch.policy}, {"candidates", ps.candidates}, {"duplicate", ps.duplicate},
+    {"suppress_known_pim_pages", config.prefetch.suppress_known_pim_pages},
     {"known_demand_duplicate", ps.known_demand_duplicate},
     {"queue_dropped", ps.queue_dropped}, {"invalid", ps.invalid}, {"issued", ps.issued}, {"walk_requests", ps.walk_requests},
     {"adjacent_installs", ps.adjacent_installs}, {"peak_queue", ps.peak_queue}, {"peak_outstanding", ps.peak_outstanding},
     {"outcomes", outcomes}, {"outcomes_by_trigger", outcomes_by_trigger}, {"outcomes_by_source", outcomes_by_source},
+    {"outcomes_by_target_footprint", outcomes_by_target_footprint},
+    {"issued_by_target_footprint", issued_by_target_footprint}, {"useful_by_consumer", useful_by_consumer},
     {"atp", {{"tlb_misses", ps.atp_tlb_misses}, {"enabled", ps.atp_enabled}, {"disabled", ps.atp_disabled},
       {"selected", ps.atp_selected}, {"fpq_hits", ps.atp_fpq_hits}, {"component_candidates", ps.atp_component_candidates},
       {"final_enable_counter", ps.atp_enable_counter}, {"final_select1_counter", ps.atp_select1_counter},
@@ -559,6 +586,7 @@ int main(int argc, char** argv) {
       c.prefetch.atp_enable_init = f.value("atp_enable_init", c.prefetch.atp_enable_init);
       c.prefetch.atp_select1_init = f.value("atp_select1_init", c.prefetch.atp_select1_init);
       c.prefetch.atp_select2_init = f.value("atp_select2_init", c.prefetch.atp_select2_init);
+      c.prefetch.suppress_known_pim_pages = f.value("suppress_known_pim_pages", c.prefetch.suppress_known_pim_pages);
     }
     const auto& q = j.at("core"); core.rob = q.at("rob"); core.registers = q.at("registers"); core.width = q.at("width");
     core.scheduler = q.at("scheduler"); core.buffer = q.at("buffer");

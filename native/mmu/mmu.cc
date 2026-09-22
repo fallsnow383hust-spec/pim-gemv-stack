@@ -203,7 +203,10 @@ void Model::finish(Operation& op) {
         else if (audit.outcome == "inflight") {
           audit.ready = cycle_;
           audit.outcome = op.demand() && op.path == "walk" && op.prefetch_leader == r.prefetch_ticket ? "late" : "redundant";
-          if (audit.outcome == "late") audit.first_use = cycle_;
+          if (audit.outcome == "late") {
+            audit.first_use = cycle_;
+            record_prefetch_consumers(audit, op);
+          }
         }
       }
     }
@@ -279,7 +282,7 @@ void Model::tick() {
           const bool usable = std::any_of(op.waiters.begin(), op.waiters.end(), [&](const auto& w) {
             return w.request.kind == Kind::Demand && (w.request.write ? op.result->writable : op.result->readable);
           });
-          if (usable) use_prefetch(op.result->prefetch_ticket, cycle_);
+          if (usable) use_prefetch(op.result->prefetch_ticket, cycle_, op);
           l1_.insert(*op.result); stlb_.insert(*op.result); pb_.erase(*op.result);
           if (op.result->prefetch_ticket) {
             auto& a = prefetch_audit_.at(op.result->prefetch_ticket - 1);

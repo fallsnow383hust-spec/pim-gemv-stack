@@ -16,10 +16,30 @@ Python `pimstack.prefetch` is an older, separate model and is not used here.
 The stride table is keyed by PC and ASID, not by an oracle operand/loop label.
 Repeated equal VPNs do not train a zero stride. Table replacement is FIFO.
 Every accepted demand carries the set of 4KB VPNs already known from its owning
-multi-address instruction. A candidate matching one of these sibling demands is
-suppressed and counted as `known_demand_duplicate`; it is not credited as a
-prediction. The former `pim_column` policy was removed for exactly this reason:
-it renamed deterministic current-instruction address generation as prefetching.
+multi-address instruction. Historically, a candidate matching this set was
+suppressed and counted as `known_demand_duplicate`. This describes address
+membership, not translation readiness: the corresponding demand may not yet
+have been submitted or completed.
+
+Stage 5.7 makes this additional restriction explicit through
+`translation_prefetch.suppress_known_pim_pages` (default `true` for historical
+reproduction). Setting it to `false` admits known PIM-page candidates to the
+normal prefetch path and also permits them in ATP fake queues and the SBFP
+sampler. CPU known-page filtering, recent-candidate deduplication, queue limits,
+and normal MMU lookup/merge behavior remain unchanged. This is an on/off
+ablation of the added PIM restriction, not an oracle of translation readiness.
+The removed `pim_column` policy generated current-instruction addresses
+deterministically; that distinction from predicting future addresses does not
+by itself make early translation of those addresses useless.
+
+`outcomes_by_target_footprint` partitions tickets by whether the target belongs
+to the triggering PIM instruction's known pages. `useful_by_consumer` instead
+records valid demand consumers at the first useful PB completion or late-walk
+completion. Its same-instruction, other-PIM, and CPU groups can overlap when
+demands merge; later L1/STLB reuse does not rewrite the first-use attribution.
+The old `known_demand_duplicate` counter includes SBFP pre-sampler rejections
+but excludes ATP fake-queue rejections, so it is not a count of all suppressed
+raw predictions across all predictor structures.
 
 Ordinary predictive candidates use a 4KB VPN key without knowing leaf size.
 They traverse real L1/PB/STLB/PTW resources. A huge-page result is learned only

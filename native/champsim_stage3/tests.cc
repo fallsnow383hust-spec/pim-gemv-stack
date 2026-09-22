@@ -246,6 +246,32 @@ int self_test() {
     }
     check(r.summary["translation_requests"] == 8 && r.summary["retired"] == 2, "prefetch changed architecture");
   });
+  test("stage57_known_PIM_page_filter_and_audit_cohorts", [] {
+    for (bool suppress : {true, false}) {
+      auto w = base_workload(); w.instructions = {pim(1, 0, 7)};
+      Config c; c.prefetch.policy = "next_page"; c.prefetch.distance = 1;
+      c.prefetch.suppress_known_pim_pages = suppress;
+      auto r = simulate(std::move(w), c);
+      const auto& ps = r.summary["prefetch"];
+      check(ps["suppress_known_pim_pages"] == suppress, "filter configuration not reported");
+      check(r.summary["translation_requests"] == 8 && r.summary["retired"] == 1,
+            "filter switch changed architectural demand count");
+      u64 known_events = 0;
+      for (const auto& event : r.prefetch_events) known_events += event["target_known_pim_page"].get<bool>();
+      check(suppress ? known_events == 0 : known_events > 0, "filter switch did not control known PIM targets");
+      u64 issued = 0;
+      for (const auto& value : ps["issued_by_target_footprint"].items()) issued += value.value().get<u64>();
+      check(issued == ps["issued"].get<u64>(), "issued footprint cohorts do not partition issued tickets");
+      for (const auto& outcome : ps["outcomes"].items()) {
+        u64 source_sum = 0, footprint_sum = 0;
+        for (const auto& source : ps["outcomes_by_source"].items()) source_sum += source.value()[outcome.key()].get<u64>();
+        for (const auto& footprint : ps["outcomes_by_target_footprint"].items())
+          footprint_sum += footprint.value()[outcome.key()].get<u64>();
+        check(source_sum == outcome.value().get<u64>() && footprint_sum == outcome.value().get<u64>(),
+              "audit source/footprint cohorts do not partition ticket outcomes");
+      }
+    }
+  });
   test("stage4_perfect_L1_keeps_one_cycle_and_submission_width", [] {
     auto w = base_workload(); w.instructions = {pim(1)};
     Config c; c.perfect_l1 = true; mmu::Config m; m.l1_ports = 4; auto r = simulate(std::move(w), c, m);

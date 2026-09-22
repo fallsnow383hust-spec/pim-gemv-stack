@@ -96,8 +96,8 @@ struct Request {
   // True only for the first address generated from a PIM matrix operand.  It
   // is architectural address-generator metadata, not an inferred oracle.
   bool pim_matrix_base = false;
-  // All 4KB VPNs already known from this multi-address instruction. Predictors
-  // may not claim one of these sibling demands as a useful prefetch target.
+  // All 4KB VPNs known from this multi-address instruction. Membership says
+  // nothing about translation readiness; suppression is an explicit policy.
   std::vector<u64> known_instruction_vpns;
   u64 prefetch_ticket = 0;
   Request(u64 tag_ = 0, u64 asid_ = 0, u64 va_ = 0,
@@ -110,6 +110,7 @@ struct PrefetchConfig {
   unsigned history = 64, adjacent_latency = 2;
   unsigned fpq_entries = 16, sampler_entries = 64, fdt_threshold = 100;
   unsigned atp_enable_init = 0, atp_select1_init = 0, atp_select2_init = 0;
+  bool suppress_known_pim_pages = true;
   void validate() const;
 };
 struct PrefetchAudit {
@@ -118,6 +119,11 @@ struct PrefetchAudit {
   u64 demand_arrived = ~u64{0}, first_use = ~u64{0}, target_occurrence = ~u64{0};
   unsigned shift = 12;
   bool trigger_pim = false;
+  bool target_known_pim_page = false;
+  // Nonexclusive valid demand consumers at the first useful completion. A
+  // merged group can contain both the trigger instruction and other demands.
+  bool first_use_same_pim_instruction = false, first_use_other_pim_instruction = false;
+  bool first_use_cpu = false;
   int free_distance = 0;
   std::string source, outcome = "queued", semantic_outcome = "not_applicable";
   std::vector<u64> known_instruction_vpns;
@@ -236,6 +242,7 @@ class Model {
   void observe_demand(const Request& request);
   void observe_matrix_base(const Request& request);
   void observe_tlb_miss(const Operation& op);
+  bool suppress_known_page(const Request& trigger, u64 vpn) const;
   bool candidate(const Request& trigger, u64 va, std::optional<Entry> entry = {},
                  const std::string& source = "", int free_distance = 0,
                  u64 target_occurrence = ~u64{0});
@@ -248,7 +255,8 @@ class Model {
   void fpq_insert(unsigned predictor, const Request& trigger, u64 vpn);
   std::array<std::vector<u64>, 3> atp_predictions(const Request& trigger);
   void insert_pb(const Entry& entry);
-  void use_prefetch(u64 ticket, u64 use_cycle);
+  void use_prefetch(u64 ticket, u64 use_cycle, const Operation& op);
+  void record_prefetch_consumers(PrefetchAudit& audit, const Operation& op);
   Operation* select(State state, unsigned arbiter, const std::function<bool(const Operation&)>& eligible = {});
   void finish(Operation& op);
   void consume_pte(Operation& op, u64 address);

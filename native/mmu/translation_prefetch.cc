@@ -52,6 +52,12 @@ void PrefetchConfig::validate() const {
     throw std::invalid_argument("invalid prefetch resources/distance/counters");
 }
 
+bool Model::suppress_known_page(const Request& trigger, u64 vpn) const {
+  // The switch is scoped to PIM. CPU requests also carry their instruction's
+  // known pages and retain the legacy suppression regardless of this switch.
+  return known_sibling(trigger, vpn) && (!trigger.pim || prefetch_.suppress_known_pim_pages);
+}
+
 bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry,
                       const std::string& source, int free_distance, u64 target_occurrence) {
   if (prefetch_stopped_) return false;
@@ -70,6 +76,7 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
     audit.generated = cycle_;
     audit.source = source.empty() ? prefetch_.policy : source;
     audit.trigger_pim = trigger.pim;
+    audit.target_known_pim_page = trigger.pim && known_sibling(trigger, va >> 12);
     audit.free_distance = free_distance;
     audit.known_instruction_vpns = trigger.known_instruction_vpns;
     audit.target_occurrence = target_occurrence;
@@ -86,7 +93,7 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
   // silently disappear from the accuracy denominator.
   if (target_occurrence != kNoCycle) ticket = append_audit("not_admitted");
   const u64 target_vpn = va >> 12;
-  if (known_sibling(trigger, target_vpn)) {
+  if (suppress_known_page(trigger, target_vpn)) {
     ++prefetch_stats_.duplicate;
     ++prefetch_stats_.known_demand_duplicate;
     return false;
@@ -220,7 +227,7 @@ Request Model::prefetch_trigger(const Operation& op) const {
 }
 
 void Model::fpq_insert(unsigned predictor, const Request& trigger, u64 vpn) {
-  if (known_sibling(trigger, vpn) || !PageTable::canonical(vpn << 12)) return;
+  if (suppress_known_page(trigger, vpn) || !PageTable::canonical(vpn << 12)) return;
   auto& queue = fpq_.at(predictor);
   auto old = std::find_if(queue.begin(), queue.end(), [&](const auto& entry) {
     return entry.asid == trigger.asid && entry.vpn == vpn;
@@ -376,7 +383,7 @@ void Model::sbfp_line(const Operation& op, u64 pte, const Descriptor& descriptor
     ++prefetch_stats_.sbfp_free_considered;
     const u64 va = group_va + (static_cast<u64>(slot) << shift);
     const u64 vpn = va >> 12;
-    if (known_sibling(trigger, vpn)) {
+    if (suppress_known_page(trigger, vpn)) {
       ++prefetch_stats_.duplicate;
       ++prefetch_stats_.known_demand_duplicate;
       continue;
@@ -414,7 +421,19 @@ void Model::insert_pb(const Entry& entry) {
   }
 }
 
-void Model::use_prefetch(u64 ticket, u64 use_cycle) {
+void Model::record_prefetch_consumers(PrefetchAudit& audit, const Operation& op) {
+  for (const auto& waiter : op.waiters) {
+    const auto& request = waiter.request;
+    if (request.kind != Kind::Demand || op.fault || !op.result ||
+        (request.write ? !op.result->writable : !op.result->readable)) continue;
+    if (!request.pim) audit.first_use_cpu = true;
+    else if (audit.trigger_pim && request.instruction == audit.instruction)
+      audit.first_use_same_pim_instruction = true;
+    else audit.first_use_other_pim_instruction = true;
+  }
+}
+
+void Model::use_prefetch(u64 ticket, u64 use_cycle, const Operation& op) {
   if (!ticket) return;
   auto& audit = prefetch_audit_.at(ticket - 1);
   // A probe may have captured the translation before a concurrent eviction;
@@ -422,6 +441,7 @@ void Model::use_prefetch(u64 ticket, u64 use_cycle) {
   if (audit.outcome == "resident" || audit.outcome == "evicted") {
     audit.outcome = "timely";
     audit.first_use = use_cycle;
+    record_prefetch_consumers(audit, op);
     if (audit.source == "sbfp") {
       ++prefetch_stats_.sbfp_pq_hits;
       sbfp_increment(audit.free_distance);

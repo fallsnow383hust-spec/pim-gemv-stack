@@ -450,7 +450,92 @@ int main(int argc, char** argv) {
     const auto misses = m.prefetch_stats().atp_tlb_misses;
     one(m, {99, 0, 5 * 4096});
     check(m.prefetch_stats().atp_tlb_misses == misses,
-          "ATP trained on an L1/STLB hit rather than a real STLB miss");
+           "ATP trained on an L1/STLB hit rather than a real STLB miss");
+  });
+  test("stage57_SBFP_filter_switch_controls_learning_and_same_instruction_use", [] {
+    for (bool suppress : {true, false}) {
+      PrefetchConfig p; p.policy = "sbfp"; p.fdt_threshold = 0;
+      p.suppress_known_pim_pages = suppress;
+      Model m({}, nullptr, p); map_pages(m, 3);
+      const auto request = [](u64 vpn) {
+        Request r{vpn, 0, vpn * 4096}; r.pim = true; r.pc = 0x9000; r.instruction = 77;
+        r.known_instruction_vpns = {1, 2, 3}; return r;
+      };
+      one(m, request(1));
+      one(m, request(2));
+      check(m.prefetch_stats().sbfp_sampler_hits == (suppress ? 0u : 1u),
+            "filter switch did not control sibling sampler learning");
+      check(m.prefetch_stats().sbfp_installs == (suppress ? 0u : 1u),
+            "learned sibling translation installation mismatch");
+      m.stop_prefetch();
+      auto response = one(m, request(3));
+      check(response.path == (suppress ? "walk" : "pb"),
+            "known not-yet-requested sibling translation was not usable");
+      if (!suppress) {
+        const auto& audit = m.prefetch_audit().at(0);
+        check(audit.target_known_pim_page && audit.outcome == "timely" &&
+              audit.first_use_same_pim_instruction && !audit.first_use_other_pim_instruction &&
+              !audit.first_use_cpu, "same instruction PB consumer attribution mismatch");
+      }
+    }
+  });
+  test("stage57_ATP_filter_switch_controls_fake_queue_feedback", [] {
+    for (bool suppress : {true, false}) {
+      PrefetchConfig p; p.policy = "atp"; p.suppress_known_pim_pages = suppress;
+      Model m({}, nullptr, p); map_pages(m, 3);
+      for (u64 vpn : {1, 2}) {
+        Request r{vpn, 0, vpn * 4096}; r.pim = true; r.pc = 0x9000; r.instruction = 77;
+        r.known_instruction_vpns = {1, 2, 3}; one(m, r);
+      }
+      check(m.prefetch_audit().empty(), "cold ATP unexpectedly issued a real prefetch");
+      check(m.prefetch_stats().atp_fpq_hits[2] == (suppress ? 0u : 1u) &&
+            m.prefetch_stats().atp_enable_counter == (suppress ? 0u : 1u),
+            "sibling fake queue prediction did not change ATP learning");
+    }
+  });
+  test("stage57_known_footprint_is_not_consumer_identity", [] {
+    PrefetchConfig p; p.policy = "next_page"; p.distance = 1; p.suppress_known_pim_pages = false;
+    Model m({}, nullptr, p); map_pages(m, 2);
+    Request trigger{1, 0, 4096}; trigger.pim = true; trigger.instruction = 77;
+    trigger.known_instruction_vpns = {1, 2};
+    demand(m, trigger); m.stop_prefetch();
+    one(m, {2, 0, 8192});
+    Request later{3, 0, 8192}; later.pim = true; later.instruction = 77;
+    check(one(m, later).path == "l1", "later sibling did not use the promoted translation");
+    const auto& audit = m.prefetch_audit().at(0);
+    check(audit.target_known_pim_page && audit.outcome == "timely" && audit.first_use_cpu &&
+          !audit.first_use_same_pim_instruction && !audit.first_use_other_pim_instruction,
+          "known footprint was incorrectly treated as same-instruction consumption");
+  });
+  test("stage57_late_prefetch_records_all_valid_first_group_consumers", [] {
+    PrefetchConfig p; p.policy = "next_page"; p.distance = 1; p.suppress_known_pim_pages = false;
+    Model m({}, nullptr, p); map_pages(m, 2);
+    Request trigger{1, 0, 4096}; trigger.pim = true; trigger.instruction = 77;
+    trigger.known_instruction_vpns = {1, 2}; check(m.submit(trigger), "trigger submit");
+    for (unsigned i = 0; i < 40; ++i) m.tick();
+    m.stop_prefetch();
+    Request sibling{2, 0, 8192}; sibling.pim = true; sibling.instruction = 77;
+    Request other{3, 0, 8192}; other.pim = true; other.instruction = 78;
+    check(m.submit(sibling) && m.submit(other) && m.submit({4, 0, 8192}), "consumer submit");
+    m.run();
+    const auto& audit = m.prefetch_audit().at(0);
+    check(audit.outcome == "late" && audit.first_use_same_pim_instruction &&
+          audit.first_use_other_pim_instruction && audit.first_use_cpu,
+          "merged first-use group attribution dropped a consumer");
+  });
+  test("stage57_filter_switch_does_not_change_CPU_admission", [] {
+    for (bool suppress : {true, false}) {
+      PrefetchConfig p; p.policy = "next_page"; p.distance = 1;
+      p.suppress_known_pim_pages = suppress;
+      Model m({}, nullptr, p); map_pages(m, 3);
+      Request cpu{1, 0, 4096}; cpu.known_instruction_vpns = {1, 2};
+      one(m, cpu);
+      check(m.prefetch_stats().known_demand_duplicate == 1 && m.prefetch_audit().empty(),
+            "PIM-only switch changed CPU known-page handling");
+      demand(m, {2, 0, 8192});
+      check(m.prefetch_stats().issued == 1 && !m.prefetch_audit().at(0).target_known_pim_page,
+            "PIM-only switch changed ordinary CPU prefetch");
+    }
   });
   test("stage56_matrix_base_stride_uses_only_PIM_matrix_bases", [] {
     PrefetchConfig p; p.policy = "pim_matrix_base_stride"; p.distance = 1;
