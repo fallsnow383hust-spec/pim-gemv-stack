@@ -1,6 +1,6 @@
 # Stage 5：单核单线程 CPU+PIM 混合 Trace 进展
 
-最后更新：2026-09-18（Asia/Shanghai）
+最后更新：2026-09-22（Asia/Shanghai）
 
 ## 本阶段边界
 
@@ -127,6 +127,29 @@ IPC 0.26837；7,937,889 次翻译请求与响应逐项守恒。一次完整回�
 `codex/stage5-translation-bottleneck` 分支：软件栈仓库为 `15484ae`，
 ChampSim 仓库为 `f8971f7d`。大体积 trace、build 目录和运行日志仍仅保留在
 服务器，未提交 Git。
+
+## 2026-09-22 预取草案审计（未验收）
+
+服务器 ChampSim 工作树中出现了一组尚未提交的 Stage 5 翻译预取草案：
+ATP、SBFP、ATP+SBFP 和 PIM matrix-base stride，同时增加了按触发源、
+及时性和 matrix-base 的统计。本次只审计和验证现状，没有覆盖这些文件。
+
+- **已实现但未提交**：ChampSim 共 8 个修改文件，`git diff --check`
+  通过；代码仍只存在服务器工作树。
+- **已验证**：临时 Release build 成功；隔离 MMU 测试 2/2 通过，
+  Stage 5 O3/PIM 契约测试 1/1 通过。完整 6,657,463-event 真实混合
+  trace 在 `policy=none` 下回放成功，用时 18:26.64，峰值 RSS
+  171,248 KiB，请求/响应守恒。
+- **尚未验收**：新代码的 `policy=none` 没有复现冻结基线。周期数从
+  24,806,885 变为 24,802,314，demand walk 从 69,014 变为 69,167；
+  CPU/PIM DTLB miss 和请求合并数也发生了变化。原因是草案把下层查询顺序
+  从 `PB→STLB` 改成 `STLB→PB`；即使关闭预取，这也会改变时序、并发
+  合并和 cache 填充次序。
+
+因此这批代码目前只能称为“可编译、契约测试通过的草案”，不能称为
+Stage 5 预取实验结果，也未推送 GitHub。下一步必须先固定 PB 在翻译层次中的
+位置：要么恢复 Stage 5.3 路径以保持 demand-only 基线，要么明确版本化为新基线并
+重跑所有 demand-only 对照；两种口径不能混用。
 
 ## 当前不能声称的结论
 
