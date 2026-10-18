@@ -1,0 +1,35 @@
+# 实验与代码修改日志
+
+从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
+
+## 2026-10-18 · Stage532 · ChampSim 原生物理布局
+
+数据页和各级页表页改由固定版本 ChampSim `VirtualMemory` 分配，保留 Stage531 修正后的 oracle 和计时路径。旧 trace 可复用，各实验共享固定布局清单。只做构建与小规模验收，没有启动正式大实验。
+
+详细记录：[Stage532 修改与交接](docs/change-log/2026-10-18-stage532-native-layout.md)。本地完整证据位于 `reports/stage532-champsim-layout/`，可移植源码位于 `stage532-champsim-layout-v1-source/`。
+
+## 2026-10-17 · 工作负载与 trace 方法梳理
+
+梳理单请求大模型 prefill/decode、28 层与连续 token、8 次预热和测量窗口；同时记录 BEM 科学负载。检查 Pin 原始虚拟地址、转换器 `VM_MAP` 和自定义 MMU 的关系，识别旧物理布局为人工构造。
+
+本地证据：`reports/workload-summary-20261017/`、`reports/workload-details-20261017/`、`reports/trace-method-audit-20261017/`。
+
+## 2026-10-14 · Stage531 · Perfect PWC 语义修正
+
+有限 PWC 先真实查询并更新 LRU，再补缺失/更深的非叶指针；叶 PTE 仍真实访存。正式两模型复验完成，但完整结果与旧 PWC 一致：单基址 188891740 周期，展开 477305170 周期。不能宣称 LRU 修复解释或消除了展开模型减速。
+
+本地证据：`reports/stage531-pwc-corrected-server/FINAL_PWC_COMPARISON.json` 和 `FINAL_VERIFICATION.json`。这两组属于旧物理布局。
+
+## 2026-10-13 至 14 · Stage525–529 · 大矩阵科学负载与恢复
+
+采用 32768×32768 导体平板静电 BEM/GMRES，BF16 输入、FP32 PIM 累加、CPU double，8 次连续预热加 8 次测量迭代。Stage525 调度状态写入竞争导致中断；Stage526 遇内存守卫；保留失败证据。Stage528 压缩无损宿主统计，Stage529 接管为八核调度，最终两模型共 16 例完成。
+
+旧布局单基址 baseline 188893646 周期，Perfect L1 TLB 187791022 周期，周期减少约 0.584%。它是当前负载/模型的结果，不能外推到所有科学计算。
+
+本地最终证据：`reports/stage529-parallel-bem-server/final-20261014/FINAL_RESULTS.json`。Stage527 未正式启动，不算另一批完成实验。
+
+## 2026-10-11 · Stage524 · 层次 PTE oracle 与 DeepSeek 短窗口
+
+撤回旧固定 4/14/40 周期服务旁路作为“真实层次命中”的解释。新 PTE oracle 保留上层真实命中、目标层返回和普通回填；完成 walk 后填 L1 TLB/STLB。DeepSeek 28 层、8 预热加 8 测量 token 的八组完成。
+
+本地证据：`reports/stage524-hierarchical-oracle-server/`；早期语义问题交接保留在 `reports/handoff-20261011-pte-semantics/`。
