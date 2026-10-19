@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "synthetic_pim_instructions": 36,
+  "measured_pim_instructions": 30,
+  "bounded_oracle_cases": 8,
+  "additional_backend_cases": 4,
+  "summary_only_equality": true,
+  "invalid_config_rejections": 4,
+  "legacy_equal_cases": 16,
+  "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c",
+  "outcomes": {
+    "baseline": {
+      "cycles": 2302,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pc_role_stride": {
+      "cycles": 2302,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pim_l1": {
+      "cycles": 2128,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pim_pwc": {
+      "cycles": 2080,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pim_stlb": {
+      "cycles": 2133,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pte_l1d": {
+      "cycles": 1820,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pte_l2": {
+      "cycles": 1884,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    },
+    "pte_llc": {
+      "cycles": 2052,
+      "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+    }
+  },
+  "formal_experiments_started": false,
+  "binary_sha256": "d91a945ea1874c857442fdf0ea81eed6a75305d610483adc9fc1ecbfb997346e"
+}

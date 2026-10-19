@@ -1,0 +1,100 @@
+{
+  "config": {
+    "admission_interval": 1,
+    "compute_cycles": 96,
+    "data_cycles": 0,
+    "groups": 2,
+    "max_inflight": 64,
+    "merge_cycles": 4,
+    "merge_interval": 1,
+    "queue_per_group": 16,
+    "result_bytes": 128,
+    "result_slots_per_group": 2,
+    "return_beat_bytes": 128,
+    "return_beat_cycles": 10,
+    "return_lanes": 2
+  },
+  "config_sha256": "7c61faa47a60c59623388c31fc2db77c3d004e41f3d341452ea7376b63017ed1",
+  "counters": {
+    "accepted": 36,
+    "admission_block_cycles": 24,
+    "completed": 36,
+    "compute_service": 3456,
+    "core_wait": 0,
+    "data_service": 0,
+    "group_completed": [
+      18,
+      18
+    ],
+    "group_started": [
+      18,
+      18
+    ],
+    "inflight_block_cycles": 0,
+    "lane_busy_cycles": [
+      180,
+      180
+    ],
+    "lane_returned_bytes": [
+      2304,
+      2304
+    ],
+    "merge_service": 144,
+    "merge_wait": 0,
+    "queue_block_cycles": 0,
+    "queue_wait": 11356,
+    "result_buffer_wait": 0,
+    "return_service": 360,
+    "return_wait": 0,
+    "returned_bytes": 4608,
+    "started": 36
+  },
+  "cpu_clock_ps": 500,
+  "full_tile_result_bytes_including_tails": 128,
+  "measurement_counters": {
+    "accepted": 30,
+    "admission_block_cycles": 19,
+    "completed": 30,
+    "compute_service": 2880,
+    "core_wait": 0,
+    "data_service": 0,
+    "group_completed": [
+      15,
+      15
+    ],
+    "group_started": [
+      15,
+      15
+    ],
+    "inflight_block_cycles": 0,
+    "lane_busy_cycles": [
+      150,
+      150
+    ],
+    "lane_returned_bytes": [
+      1920,
+      1920
+    ],
+    "merge_service": 120,
+    "merge_wait": 0,
+    "queue_block_cycles": 0,
+    "queue_wait": 10786,
+    "result_buffer_wait": 0,
+    "return_service": 300,
+    "return_wait": 0,
+    "returned_bytes": 3840,
+    "started": 30
+  },
+  "model_scope": "fixed data preparation + nonoverlapping compute; independent abstract return lanes; CPU merge",
+  "pim_data_pte_contention_modeled": false,
+  "pim_row_buffer_or_vector_reuse_modeled": false,
+  "return_lanes_share_cpu_dram_bus": false,
+  "route": "matrix_base_PA -> native_DRAM_channel_and_bankgroup -> fixed_group; no free-group selection",
+  "schema": "stage533-bounded-pim-v1",
+  "wait_semantics": "stage sums are per completed instruction, not a global cycle partition; blocked-cycle counters may overlap",
+  "whole_run_peaks": {
+    "inflight": 12,
+    "queued": 10,
+    "results": 2
+  }
+}

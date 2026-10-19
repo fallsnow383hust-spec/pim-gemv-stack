@@ -1,0 +1,81 @@
+{
+  "schema": "pim-gemv-mmu-profile-v2",
+  "name": "xeon6_pim_translation_baseline",
+  "status": "paper modeling parameters; not auto-detected host specifications",
+  "page_table": {
+    "type": "x86-64 radix",
+    "levels": 4,
+    "base_page_bytes": 4096,
+    "pte_bytes": 8,
+    "pte_cache_line_bytes": 64,
+    "ptes_per_cache_line": 8
+  },
+  "l1_itlb": {
+    "entries": 128,
+    "ways": 8,
+    "latency_cycles": 1,
+    "mshrs": 4,
+    "role": "retained for completeness; not the primary data path"
+  },
+  "l1_dtlb": {
+    "entries": 64,
+    "ways": 4,
+    "latency_cycles": 1,
+    "mshrs": 4
+  },
+  "stlb": {
+    "entries": 1536,
+    "ways": 6,
+    "latency_cycles": 8,
+    "mshrs": 4
+  },
+  "page_table_walker": {
+    "pending_queue_entries": 4,
+    "max_concurrent_misses": 4,
+    "walks_initiated_per_cycle": 1,
+    "note": "paper-model parameter: pending requests are distinct from active walkers; not an auto-detected host property"
+  },
+  "page_structure_cache": {
+    "organization": "three-level split PSC",
+    "latency_cycles": 2,
+    "pml4": {"entries": 2, "ways": 2},
+    "pdp": {"entries": 4, "ways": 4},
+    "pd": {"entries": 32, "ways": 4}
+  },
+  "translation_prefetch_buffer": {
+    "entries": 64,
+    "ways": 64,
+    "latency_cycles": 2,
+    "note": "Stage 2 implements finite buffering and demand promotion; no predictor is implemented"
+  },
+  "replacement": {
+    "baseline": "LRU",
+    "sensitivity": ["pseudo-LRU"]
+  },
+  "page_sizes": {
+    "main": [4096],
+    "sensitivity": [2097152, 1073741824]
+  },
+  "stage2_timing": {
+    "scope": "translation-isolation data-side model, not measured Xeon timings",
+    "probe_order": ["L1 DTLB", "prefetch buffer", "STLB", "PSC", "PTE memory"],
+    "lookup_ports_per_cycle": {"l1_dtlb": 4, "prefetch_buffer": 1, "stlb": 1},
+    "ingress_requests": 1088,
+    "ingress_requests_note": "transport retention bound, not a claimed Xeon structure: 32 PIM-TQ entries × (33 aligned demand segments + 1 reserved prefetch request), so this undocumented queue cannot prevent a full instruction from reaching the explicitly modeled DTLB/MSHR/PTW resources",
+    "max_waiters_per_mshr": 32,
+    "miss_allocations_per_level_per_cycle": 1,
+    "walk_result_fills_per_cycle": 1,
+    "demand_priority_quota": 8,
+    "arbitration": "PIM sub-address demand requests use this same L1 DTLB request/lookup width; one multi-address instruction retains demand-injection ownership until its known sub-addresses are submitted. FIFO within MMU demand/prefetch class; when both eligible, at most quota consecutive demands before a prefetch",
+    "mixed_page_index": "shared capacity; (VA >> candidate_page_shift) % sets; parallel candidate-set probes; ASID tagged",
+    "request_merge_key": "ASID + 4KB VPN; no early huge-page-size oracle",
+    "memory": {
+      "backend": "fixed-latency finite-concurrency 64B PTE reads; no resident PTE-line/data cache",
+      "read_latency_cycles": 50,
+      "max_outstanding_lines": 4,
+      "requests_issued_per_cycle": 1,
+      "merge_inflight_same_line": true
+    },
+    "not_modeled": ["ITLB instruction stream", "CPU caches and DRAM queues", "dynamic page remapping and shootdowns", "x86 privilege/A-D/global/PCID details", "full OoO or PIM execution", "return/fill data bandwidth"]
+  }
+}

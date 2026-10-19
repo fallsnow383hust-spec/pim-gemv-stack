@@ -1,0 +1,30 @@
+{
+  "changed_or_added": [
+    "EXPERIMENT_CONTRACT.json",
+    "NATIVE_LAYOUT.md",
+    "README.md",
+    "scripts/apply_bounded_core.py",
+    "scripts/make_bounded_configs.py",
+    "configs/stage533-singlebase/baseline.json",
+    "configs/stage533-singlebase/pc_role_stride.json",
+    "configs/stage533-singlebase/pim_l1.json",
+    "configs/stage533-singlebase/pim_pwc.json",
+    "configs/stage533-singlebase/pim_stlb.json",
+    "configs/stage533-singlebase/pte_l1d.json",
+    "configs/stage533-singlebase/pte_l2.json",
+    "configs/stage533-singlebase/pte_llc.json",
+    "native/champsim_stage3/bounded_json.h",
+    "native/champsim_stage3/bounded_pim.cc",
+    "native/champsim_stage3/bounded_pim.h",
+    "native/champsim_stage3/bounded_tests.cc",
+    "native/champsim_stage3/CMakeLists.txt",
+    "native/champsim_stage3/pim_pipeline.cc",
+    "native/champsim_stage3/pim_pipeline.h",
+    "native/champsim_stage3/runner.cc",
+    "native/champsim_stage3/runner.h",
+    "native/champsim_stage3/shared_hierarchy.cc",
+    "native/champsim_stage3/shared_hierarchy.h"
+  ],
+  "parent_files": 128,
+  "parent_unchanged": true
+}

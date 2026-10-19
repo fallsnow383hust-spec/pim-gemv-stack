@@ -1,0 +1,30 @@
+{
+  "schema": "pim-ooo-isolation-v1",
+  "scope": "modeled compute-slice timing; not a measured Xeon configuration or full LLM execution",
+  "core": {"rob": 192, "registers": 512, "width": 4, "scheduler": 64, "buffer": 64},
+  "pim": {
+    "translation_queue": 32,
+    "ready_queue": 32,
+    "latency": 32,
+    "initiation_interval": 1,
+    "engines": 1,
+    "inflight": 64,
+    "cpu_memory_latency": 1,
+    "early_translation": true,
+    "ideal_translation": false
+  },
+  "assumptions": {
+    "core_cycle_ps": 500,
+    "frontend": "actual ChampSim frontend; ideal 1-cycle I-cache response, no ITLB; no branches in v8 compute slice",
+    "stage_latencies": "decode/dispatch/schedule=1 cycle each; CPU ALU=1 cycle",
+    "physical_register_pool": "shared pool of 512 generic register versions; each ZMM consumes one slot; not a byte-accurate Xeon vector RF",
+    "address_registers": "GPR address inputs are supplied live-ins in generated v8 slices; synthetic tests include real GPR producers",
+    "data_path": "CPU loads/stores and PIM use the same stage2 MMU; CPU data latency fixed after translation; no stock data cache or DRAM timing",
+    "ordering": "PIM/loads wait for older stores to retire; stores wait for older memory instructions to complete; no speculative disambiguation",
+    "translation_handoff": "each multi-address instruction continuously submits its derived addresses through the shared L1 DTLB request interface; submission bandwidth equals the MMU l1_dtlb lookup width, and requests submitted at cycle end begin MMU lookup next cycle",
+    "pim_execution": "fixed L and per-engine II; separate bounded translation, ready and in-flight resources",
+    "writeback": "ideal 128B return bandwidth; two ZMM versions completed atomically within one normal core completion slot",
+    "faults": "stop at faulting ROB head; no faulting issue/commit; no OS handler or restart",
+    "cycles": "cold finite compute slice, including modeled frontend start and final retirement; no warmup shortcut"
+  }
+}

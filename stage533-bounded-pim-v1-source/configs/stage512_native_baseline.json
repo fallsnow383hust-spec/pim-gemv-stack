@@ -1,0 +1,34 @@
+{
+  "schema": "pim-stage512-native-baseline-v1",
+  "scope": "Native compiled GEMV loop, per-instruction PIM emulation; no prefetch",
+  "core": {"rob": 192, "registers": 512, "width": 4, "scheduler": 64, "buffer": 64},
+  "pim": {
+    "translation_queue": 32, "ready_queue": 32, "data_ports": 1,
+    "latency": 32, "initiation_interval": 1, "engines": 1, "inflight": 64,
+    "cpu_memory_latency": 1, "early_translation": true,
+    "ideal_translation": false, "perfect_l1": false,
+    "memory_ordering": "address_disambiguated_ideal_coherence"
+  },
+  "translation_prefetch": {"policy": "none", "distance": 4, "queue": 64, "outstanding": 4,
+    "issue_ports": 1, "history": 64, "adjacent_latency": 2},
+  "amx_timing": {},
+  "memory_hierarchy": {
+    "enabled": true, "pte_shared": true, "clock_ps": 500,
+    "l1d": {"sets": 64, "ways": 12, "mshrs": 16, "hit_latency": 4, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "l2": {"sets": 2048, "ways": 16, "mshrs": 32, "hit_latency": 14, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "llc": {"sets": 16384, "ways": 16, "mshrs": 64, "hit_latency": 40, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "upper_rq": 64, "upper_wq": 64, "interconnect_rq": 64, "interconnect_wq": 64,
+    "dram_rq": 64, "dram_wq": 64, "channels": 2, "channel_width": 8,
+    "rows": 32768, "columns": 1024, "ranks": 2, "bankgroups": 8, "banks": 4,
+    "trp": 30, "trcd": 30, "tcas": 30, "tras": 64,
+    "data_bus_ps": 500, "refresh_us": 64000, "refreshes": 8192
+  },
+  "simulation": {"summary_only": false, "max_cycles": 10000000},
+  "assumptions": {
+    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
+    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
+    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
+    "pim_data": "Fixed 32-cycle service is still a research assumption, not a measured PIM backend.",
+    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance."
+  }
+}

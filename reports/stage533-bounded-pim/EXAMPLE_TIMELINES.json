@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "issued": 525,
+    "completed": 636,
+    "translations_done": 524,
+    "data_ready": 7,
+    "bounded_backend": {
+      "accepted": 525,
+      "buffered": 622,
+      "compute_done": 622,
+      "compute_start": 526,
+      "core_completed": 636,
+      "group": 1,
+      "merge_done": 636,
+      "merge_start": 632,
+      "return_done": 632,
+      "return_lane": 1,
+      "return_start": 622,
+      "service_start": 526
+    }
+  },
+  {
+    "id": 4,
+    "issued": 526,
+    "completed": 637,
+    "translations_done": 524,
+    "data_ready": 7,
+    "bounded_backend": {
+      "accepted": 526,
+      "buffered": 623,
+      "compute_done": 623,
+      "compute_start": 527,
+      "core_completed": 637,
+      "group": 0,
+      "merge_done": 637,
+      "merge_start": 633,
+      "return_done": 633,
+      "return_lane": 0,
+      "return_start": 623,
+      "service_start": 527
+    }
+  },
+  {
+    "id": 6,
+    "issued": 527,
+    "completed": 732,
+    "translations_done": 524,
+    "data_ready": 8,
+    "bounded_backend": {
+      "accepted": 527,
+      "buffered": 718,
+      "compute_done": 718,
+      "compute_start": 622,
+      "core_completed": 732,
+      "group": 1,
+      "merge_done": 732,
+      "merge_start": 728,
+      "return_done": 728,
+      "return_lane": 1,
+      "return_start": 718,
+      "service_start": 622
+    }
+  },
+  {
+    "id": 8,
+    "issued": 528,
+    "completed": 733,
+    "translations_done": 524,
+    "data_ready": 8,
+    "bounded_backend": {
+      "accepted": 528,
+      "buffered": 719,
+      "compute_done": 719,
+      "compute_start": 623,
+      "core_completed": 733,
+      "group": 0,
+      "merge_done": 733,
+      "merge_start": 729,
+      "return_done": 729,
+      "return_lane": 0,
+      "return_start": 719,
+      "service_start": 623
+    }
+  },
+  {
+    "id": 10,
+    "issued": 529,
+    "completed": 828,
+    "translations_done": 527,
+    "data_ready": 9,
+    "bounded_backend": {
+      "accepted": 529,
+      "buffered": 814,
+      "compute_done": 814,
+      "compute_start": 718,
+      "core_completed": 828,
+      "group": 1,
+      "merge_done": 828,
+      "merge_start": 824,
+      "return_done": 824,
+      "return_lane": 1,
+      "return_start": 814,
+      "service_start": 718
+    }
+  },
+  {
+    "id": 13,
+    "issued": 530,
+    "completed": 829,
+    "translations_done": 528,
+    "data_ready": 10,
+    "bounded_backend": {
+      "accepted": 530,
+      "buffered": 815,
+      "compute_done": 815,
+      "compute_start": 719,
+      "core_completed": 829,
+      "group": 0,
+      "merge_done": 829,
+      "merge_start": 825,
+      "return_done": 825,
+      "return_lane": 0,
+      "return_start": 815,
+      "service_start": 719
+    }
+  },
+  {
+    "id": 15,
+    "issued": 858,
+    "completed": 1337,
+    "translations_done": 857,
+    "data_ready": 838,
+    "bounded_backend": {
+      "accepted": 858,
+      "buffered": 1323,
+      "compute_done": 1323,
+      "compute_start": 1227,
+      "core_completed": 1337,
+      "group": 1,
+      "merge_done": 1337,
+      "merge_start": 1333,
+      "return_done": 1333,
+      "return_lane": 1,
+      "return_start": 1323,
+      "service_start": 1227
+    }
+  },
+  {
+    "id": 17,
+    "issued": 859,
+    "completed": 1338,
+    "translations_done": 858,
+    "data_ready": 838,
+    "bounded_backend": {
+      "accepted": 859,
+      "buffered": 1324,
+      "compute_done": 1324,
+      "compute_start": 1228,
+      "core_completed": 1338,
+      "group": 0,
+      "merge_done": 1338,
+      "merge_start": 1334,
+      "return_done": 1334,
+      "return_lane": 0,
+      "return_start": 1324,
+      "service_start": 1228
+    }
+  }
+]

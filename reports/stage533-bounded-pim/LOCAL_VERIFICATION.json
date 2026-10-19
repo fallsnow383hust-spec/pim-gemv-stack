@@ -1,0 +1,65 @@
+{
+  "status": "passed_local_windows",
+  "parent_unchanged": true,
+  "parent_files": 128,
+  "original_integrated_tests": 91,
+  "layout_tests": 9,
+  "bounded_tests": 14,
+  "host_async_tests": "passed",
+  "exact_latency_tests": "passed",
+  "integration": {
+    "status": "passed",
+    "synthetic_pim_instructions": 36,
+    "measured_pim_instructions": 30,
+    "bounded_oracle_cases": 8,
+    "additional_backend_cases": 4,
+    "summary_only_equality": true,
+    "invalid_config_rejections": 4,
+    "legacy_equal_cases": 16,
+    "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c",
+    "outcomes": {
+      "baseline": {
+        "cycles": 2302,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pc_role_stride": {
+        "cycles": 2302,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pim_l1": {
+        "cycles": 2128,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pim_pwc": {
+        "cycles": 2080,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pim_stlb": {
+        "cycles": 2133,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pte_l1d": {
+        "cycles": 1820,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pte_l2": {
+        "cycles": 1884,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pte_llc": {
+        "cycles": 2052,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      }
+    },
+    "formal_experiments_started": false,
+    "binary_sha256": "d91a945ea1874c857442fdf0ea81eed6a75305d610483adc9fc1ecbfb997346e"
+  },
+  "linux_release_asan_ubsan": "not_run_server_disk_guard",
+  "formal_experiments_started": false,
+  "source_manifest_sha256": "9d54852ca4059d035854a0df3ace46df7d4c6661b8963406756986471d319ce4",
+  "driver_manifest_sha256": "2a3e8c2c52736a43d01e607347e3577def2b2250bbaae39a418fabc955b0e0dd",
+  "windows_compatibility": "same type/fsync/environment adapters on old and new; Linux behavior not claimed from Windows results",
+  "server_free_bytes": 113867005952,
+  "server_required_free_gib": 125,
+  "linux_pending_reason": "read-only df below existing guard; no server builds or runs"
+}

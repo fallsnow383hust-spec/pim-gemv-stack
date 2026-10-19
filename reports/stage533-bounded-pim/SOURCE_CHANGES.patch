@@ -1,0 +1,2015 @@
+--- stage532/EXPERIMENT_CONTRACT.json
++++ stage533/EXPERIMENT_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "stage532-champsim-layout-contract-v1",
++  "schema": "stage533-bounded-pim-contract-v1",
+   "address_modes": {
+     "matrix_base_vector": "one aligned 2-byte probe at matrix VA, plus original 64-byte vector translation split only at real 4KiB crossings",
+     "matrix_base_only": "exactly one aligned 2-byte matrix-base probe; vector translation omitted by explicit model assumption",
+@@ -13,11 +13,11 @@
+   },
+   "prefetch": "PIM-only accepted-demand PC+ASID+operand-role FIFO history, 64 entries shared across roles, page stride, unchanged pages ignored, two matching nonzero strides to predict, one target one stride ahead, queue64/outstanding4/issue1, real lower translation path and PB fill, no future trace knowledge",
+   "metrics": "Per-ISA address-ready to translations-done latency; ratio of sums to address-ready-to-complete residence; no-retirement PIM translation-blocked ROB-head cycles divided by measurement cycles; actual tag probes by immutable independent-operation owner versus returned-request final paths; L1 request wait includes merged requests; STLB wait/holding is independent-operation only. Queue capacity/noncapacity split is observational, not causal attribution.",
+-  "comparisons": "New-layout oracle speedups require the same-model new-layout baseline and identical manifest; never use an old-layout baseline. Small gates provide functional validation, not formal workload performance.",
+-  "preservation": "Separate Stage532 source and gate directories; old source/results/large traces preserved; no formal experiment started by this modification task.",
++  "comparisons": "Same native layout manifest, backend parameters, trace, and window required for every new baseline/oracle pair. Old fixed-latency results cannot supply the new baseline. Synthetic gates validate constraints, not performance conclusions.",
++  "preservation": "Separate Stage533 source and local synthetic gates; historical source/results and large inputs preserved; no formal experiment started.",
+   "resources": "Existing stops: MemAvailable >=16GiB, disk free >=125GiB, Stage518 onward cumulative storage <15.75GiB. Hard bounds remain 12GiB RAM,120GiB disk,16GiB storage. Only newly generated reproducible build intermediates may be cleaned with retained inventory.",
+-  "source_parent": "stage531-pwc-corrected-v1-source",
+-  "change": "Native ChampSim data and page-table physical placement imported into existing page tables; retain Stage531 timing and oracle policies.",
++  "source_parent": "stage532-champsim-layout-v1-source",
++  "change": "Finite, PA-routed PIM service after unchanged translation; independent bounded return and CPU merge.",
+   "layout": {
+     "policy": "champsim explicitly enabled by new configs; trace remains backward-compatible default",
+     "allocator": "Unmodified pinned VirtualMemory::get_pte_pa and va_to_pa; allocator source hashes recorded per result",
+@@ -27,5 +27,17 @@
+     "timing": "Host setup without cache/TLB warming or minor-fault timing; fixed-layout experiment, not stock dynamic allocation timing",
+     "reproducibility": "All compared cases share one verified manifest and identical layout SHA256 covering data and all PTE addresses",
+     "trace_compatibility": "In native mode ignore VM_MAP PA fields explicitly; accept VA-only VM_PAGES; preserve instruction order and VAs"
++  },
++  "bounded_backend": {
++    "opt_in": "pim.execution_model=bounded_v1; legacy_fixed remains default",
++    "parameters": "See configs/stage533-singlebase; all service times are CPU cycles at 2 GHz.",
++    "route": "Native DRAM decode of matrix-base PA; fixed group from channel/bankgroup, return lane from channel.",
++    "data": "Fixed data service, default zero ideal supply; no explicit PIM data/PTE shared contention.",
++    "return": "128 B including tails; independent abstract lanes at 10 cycles/128 B; actual CPU/PTE DRAM configuration unchanged.",
++    "merge": "One abstract CPU merge unit; 4-cycle latency, II=1; modeling assumption.",
++    "completion": "Only after bounded return and merge; CPU core completion guard required.",
++    "limits": "Finite per-group queues, global inflight, result slots, nonoverlapping group compute, serialized return lanes.",
++    "scope": "No bank/row/reuse model, full tile physical-locality validation, real PIM controller or value simulation.",
++    "reference": "48 ns compute, 2 groups, and CPU merge timing are assumptions. FP16 paper timing is only a reference for BF16/FP32. No claim the paper specifies the complete instruction delay."
+   }
+ }
+--- stage532/NATIVE_LAYOUT.md
++++ stage533/NATIVE_LAYOUT.md
+@@ -1,4 +1,7 @@
+ # Stage532: ChampSim physical layout adapter
++
++Historical layout documentation retained in Stage533. The layout adapter is
++unchanged; Stage533's optional bounded backend is described in `README.md`.
+ 
+ This version changes physical data/page-table placement only. The Stage531
+ TLB/PWC/PTE oracle timing, finite lookup/LRU behavior, memory hierarchy, PIM
+--- stage532/README.md
++++ stage533/README.md
+@@ -0,0 +1,95 @@
++# Stage533：有容量上限的 PIM 黑盒
++
++本目录是当前代码快照，父版本为 `stage532-champsim-layout-v1-source`。
++本次改变 PIM 翻译完成之后的执行过程，地址翻译、CPU/PTE 的共享存储层次、
++Stage531 oracle 语义和 Stage532 物理布局保持原有实现。
++
++## 模型约定
++
++一条 PIM 指令必须先完成要求的地址翻译、源寄存器依赖及内存顺序检查，才能申请进入后端。
++后端依次执行：入队 → 数据准备 → 计算 → 等待结果缓冲/返回通路 → 返回 → CPU 合并 → CPU 完成。
++CPU 完成事件前不会唤醒依赖指令。这里是时间模拟，不计算实际矩阵数值。
++
++| 参数 | 参考配置 | 含义 |
++|---|---:|---|
++| CPU 时钟 | 2 GHz | 一个周期 0.5 ns；沿用现有 CPU 模型 |
++| 执行组 | 2 | 抽象为每组 8 个 PU，同组计算不重叠，不同组可并行 |
++| 计算时间 | 96 周期 | 48 ns 建模假设；不是论文直接给出的完整指令延迟 |
++| 数据准备 | 0 周期 | 默认理想供给；可以设为正数做敏感性检查 |
++| 每组等待队列 | 16 条 | 不含正在计算的指令，满时阻止该组新请求进入 |
++| 全局在途上限 | 64 条 | 从接受直到 CPU 确认完成，包括返回和合并阶段 |
++| 请求接受间隔 | 1 周期 | CPU 提交速率，不是计算吞吐率 |
++| 每组结果缓冲 | 2 条 | 包括等待返回与正在返回的结果；满时占住已完成计算的执行组 |
++| 返回通路 | 2 条 | 每条每 10 周期传输 128 B；共享该通路的组按顺序竞争 |
++| CPU 合并 | 延迟 4 周期，间隔 1 周期 | 一个抽象合并单元，属于明确的参考假设 |
++
++32 个 FP32 结果始终按 128 B 返回，尾块也遵守完整双 ZMM 的接口。
++两条返回通路是独立的抽象服务资源，不向真实 DRAM 队列发数据请求。
++每条相当于 25.6 GB/s 的数据传输上限；它不表示原有 CPU/PTE DRAM 已改成 DDR5-6400。
++论文 FP16 的 12 ns 参数只用于推导参考计算假设；本项目输入 BF16、结果 FP32，
++同一 PU 的四列依次计算得到 48 ns。PU 数量是解释参数，不模拟单个乘法器。
++
++数据准备和计算都占用执行组，默认的 0 周期数据准备明确代表理想供给。
++本版不模拟 PIM 矩阵/向量读流量、行缓冲、向量复用状态，也不模拟它们对 PTE 请求的干扰。
++CPU 普通数据与 PTE 之间原有的缓存、队列、bank、总线争用仍然保留。
++返回与合并可以同后续计算重叠，但受到返回通路、结果缓冲和在途上限约束。
++
++## 组归属
++
++翻译完成后，用矩阵基址的 PA 调用现有 ChampSim DRAM 地址解码，读取 channel、bankgroup。
++默认两组时 `group = channel`，返回通路始终是该 channel；不会选择任意空闲组。
++设 `C` 为通道数、`G` 为执行组数：
++
++- `G >= C`：`group = channel * (G/C) + bankgroup % (G/C)`。
++- `G < C`：`group = channel % G`。
++- 两个数量必须整除兼容；参考配置支持 1、2、4 组，通道数仍为 2。
++
++这是声明的抽象归属规则，不验证整个矩阵块的每一页都位于本组可访问的 bank。
++完整数据收集过程被数据供给假设覆盖；不能将本模型当作硬件布局可达性验证。
++既有全操作数范围的 CPU/PIM 顺序检查仍保留。
++
++## 配置与构建
++
++`configs/stage533-singlebase/` 提供八组相同后端参数的 baseline/oracle/prefetch 配置。
++`pim.execution_model = bounded_v1` 启用新模型，`bounded_backend` 字段全部显式填写。
++旧 `latency`、`initiation_interval`、`engines` 字段在此模式下禁止混用。
++旧配置默认 `legacy_fixed`，保留原行为，历史文件没有被覆盖。
++
++生成另一个参数组只写配置，不启动实验：
++
++```text
++python scripts/make_bounded_configs.py NEW_DIRECTORY --groups 4 --compute-cycles 192 --data-cycles 64 --manifest-in /absolute/shared-layout.json
++```
++
++配置中的 `manifest_in` 必须指向该比较组的真实布局清单。首次运行只对 baseline 使用
++`manifest_out` 创建新清单，随后所有 case 使用同一 `manifest_in`。
++默认文件中的服务器路径是预定位置，本次没有在那里创建文件或启动实验。
++
++Linux 构建须复制已打过 Stage532 补丁的 ChampSim 到新目录，更新新副本的 `pim_mmu/`，然后执行：
++
++```text
++python scripts/apply_bounded_core.py /path/to/new/champsim-copy
++cmake -S native/champsim_stage3 -B /path/to/new/build -DCHAMPSIM_ROOT=/path/to/new/champsim-copy -DCHAMPSIM_DEPS=/path/to/vcpkg_installed/x64-linux
++cmake --build /path/to/new/build -j 2
++ctest --test-dir /path/to/new/build --output-on-failure
++```
++
++必须先满足既定资源守卫。CPU 补丁把完成条件连接到后端真实状态；CMake 在缺少该补丁时拒绝构建。
++旧 `patches/core.patch` 是历史基础补丁，不能单独用它代替这个后续步骤。
++本地 Windows 构建和小样本验收脚本见相邻 `stage533-bounded-pim-v1-driver-source/`。
++
++## 可检查的输出
++
++非 summary-only 输出给每条 PIM 指令添加 `bounded_backend` 时间线，包含组号、返回通路、
++接受、数据准备开始、计算开始/结束、进入结果缓冲、返回开始/结束、合并开始/结束与 CPU 完成。
++所有时间戳均为 CPU 周期；同周期结束/开始允许无间隙衔接，接受后的最早服务时刻是下一周期。
++
++`summary.bounded_backend` 保存配置及其 SHA256、阶段累计周期、每组完成数、
++每通路返回字节数/忙碌周期、容量峰值，以及排除预热的 `measurement_counters`。
++原有完全排空的预热/测量边界会排空新后端。阶段时间的总和等于各条指令接受到完成时间之和；
++这些是指令累计值，不能当作整个模拟时长的分割。阻塞周期计数可能重叠。
++
++新模型性能比较必须使用相同后端参数、布局清单、trace、窗口的新 baseline。
++旧结果保留历史意义，但不能用旧固定 32 周期 baseline 计算新后端的加速比。
++本次小样本通过只能证明实现约束和兼容性；不能证明真实硬件性能或论文收益对参数稳定。
++正式性能实验、完整敏感性实验，以及服务器 Linux/ASan/UBSan 验收均另行记录。
+--- stage532/scripts/apply_bounded_core.py
++++ stage533/scripts/apply_bounded_core.py
+@@ -0,0 +1,27 @@
++"""Apply the small Stage533 completion gate to a verified Stage532 ChampSim copy.
++
++Never point this at a historical source directory. No simulation is launched.
++"""
++import argparse
++from pathlib import Path
++
++def apply(root):
++    path = Path(root) / 'src/ooo_cpu.cc'
++    text = path.read_text(encoding='utf-8')
++    old = '''    if (rob_it->executed && !rob_it->completed && (rob_it->ready_time <= current_time) && rob_it->completed_mem_ops == rob_it->num_mem_ops()) {
++      do_complete_execution(*rob_it);'''
++    new = '''    if (rob_it->executed && !rob_it->completed && (rob_it->ready_time <= current_time) && rob_it->completed_mem_ops == rob_it->num_mem_ops()) {
++#ifdef CHAMPSIM_PIM_STAGE3
++      if (pim_backend && rob_it->pim_record && !pim_backend->can_complete(*rob_it->pim_record)) continue;
++#endif
++      do_complete_execution(*rob_it);'''
++    if text.count(new) == 1:
++        return
++    if text.count(old) != 1:
++        raise RuntimeError('unexpected CPU completion loop; refusing to patch')
++    path.write_text(text.replace(old, new), encoding='utf-8', newline='\n')
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('champsim_copy', type=Path)
++    apply(parser.parse_args().champsim_copy)
+--- stage532/scripts/make_bounded_configs.py
++++ stage533/scripts/make_bounded_configs.py
+@@ -0,0 +1,36 @@
++"""Create eight matched bounded-backend configs. Does not launch any run."""
++import argparse
++import json
++from pathlib import Path
++
++def main():
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('output', type=Path)
++    p.add_argument('--groups', type=int, choices=(1,2,4), default=2)
++    p.add_argument('--compute-cycles', type=int, default=96)
++    p.add_argument('--data-cycles', type=int, default=0)
++    p.add_argument('--manifest-in', required=True)
++    a = p.parse_args()
++    if a.compute_cycles <= 0 or a.data_cycles < 0: p.error('invalid service times')
++    source = Path(__file__).resolve().parents[1] / 'configs/stage532-singlebase'
++    a.output.mkdir(parents=True, exist_ok=False)
++    for path in sorted(source.glob('*.json')):
++        j = json.loads(path.read_text(encoding='utf-8'))
++        j['schema'] = 'stage533-bounded-pim-v1'
++        j['description'] = 'Finite abstract PIM service; no new formal experiment started'
++        j['assumptions']['pim_data'] = ('Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, '
++            'row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.')
++        j['assumptions']['pim_return'] = 'Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.'
++        j['assumptions']['pim_compute'] = (f'{a.compute_cycles} cycles at 2 GHz = {a.compute_cycles/2:g} ns; '
++            '96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.')
++        j['assumptions']['pim_merge'] = 'CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.'
++        j['assumptions']['pim_route'] = 'Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.'
++        j['pim']['execution_model'] = 'bounded_v1'
++        for key in ('latency','initiation_interval','engines'): del j['pim'][key]
++        j['pim']['bounded_backend'] = dict(groups=a.groups,queue_per_group=16,result_slots_per_group=2,admission_interval=1,
++            data_cycles=a.data_cycles,compute_cycles=a.compute_cycles,return_lanes=2,result_bytes=128,return_beat_bytes=128,
++            return_beat_cycles=10,merge_cycles=4,merge_interval=1)
++        j['physical_layout'] = dict(policy='champsim',seed=None,manifest_in=a.manifest_in)
++        (a.output/path.name).write_text(json.dumps(j,indent=2)+'\n',encoding='utf-8')
++
++if __name__ == '__main__': main()
+--- stage532/configs/stage533-singlebase/baseline.json
++++ stage533/configs/stage533-singlebase/baseline.json
+@@ -0,0 +1,134 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pc_role_stride.json
++++ stage533/configs/stage533-singlebase/pc_role_stride.json
+@@ -0,0 +1,134 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 1,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "pc_role_stride",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pim_l1.json
++++ stage533/configs/stage533-singlebase/pim_l1.json
+@@ -0,0 +1,134 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": true,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": true,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pim_pwc.json
++++ stage533/configs/stage533-singlebase/pim_pwc.json
+@@ -0,0 +1,134 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": true,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pim_stlb.json
++++ stage533/configs/stage533-singlebase/pim_stlb.json
+@@ -0,0 +1,134 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": true,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": true,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pte_l1d.json
++++ stage533/configs/stage533-singlebase/pte_l1d.json
+@@ -0,0 +1,135 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_all_pte_hit_latency": 4,
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "l1d",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pte_l2.json
++++ stage533/configs/stage533-singlebase/pte_l2.json
+@@ -0,0 +1,135 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_all_pte_hit_latency": 14,
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "l2",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/configs/stage533-singlebase/pte_llc.json
++++ stage533/configs/stage533-singlebase/pte_llc.json
+@@ -0,0 +1,135 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "CPU-side abstract dual-ZMM merge: 4-cycle latency, one instruction per cycle. Modeling assumption, not measured CPU instruction timing.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_all_pte_hit_latency": 40,
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "llc",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v1",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1
++    }
++  },
++  "schema": "stage533-bounded-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage533-bounded-pim-v1/layout.json"
++  },
++  "description": "Finite abstract PIM service; no new formal experiment started"
++}
+--- stage532/native/champsim_stage3/bounded_json.h
++++ stage533/native/champsim_stage3/bounded_json.h
+@@ -0,0 +1,59 @@
++#pragma once
++#include "bounded_pim.h"
++#include <nlohmann/json.hpp>
++#include <limits>
++#include <stdexcept>
++
++namespace pim::ooo::bounded {
++using Json = nlohmann::json;
++inline Json configuration(const Config& c) {
++  return {{"groups", c.groups}, {"queue_per_group", c.queue_per_group}, {"result_slots_per_group", c.result_slots_per_group},
++    {"max_inflight", c.max_inflight}, {"admission_interval", c.admission_interval}, {"data_cycles", c.data_cycles},
++    {"compute_cycles", c.compute_cycles}, {"return_lanes", c.return_lanes}, {"result_bytes", c.result_bytes},
++    {"return_beat_bytes", c.return_beat_bytes}, {"return_beat_cycles", c.return_beat_cycles},
++    {"merge_cycles", c.merge_cycles}, {"merge_interval", c.merge_interval}};
++}
++inline Config parse(const Json& j, unsigned max_inflight) {
++  if (!j.is_object()) throw std::invalid_argument("bounded_backend must be an object");
++  Config c; c.max_inflight = max_inflight;
++  const std::map<std::string, unsigned*> fields = {
++    {"groups", &c.groups}, {"queue_per_group", &c.queue_per_group}, {"result_slots_per_group", &c.result_slots_per_group},
++    {"admission_interval", &c.admission_interval}, {"data_cycles", &c.data_cycles}, {"compute_cycles", &c.compute_cycles},
++    {"return_lanes", &c.return_lanes}, {"result_bytes", &c.result_bytes}, {"return_beat_bytes", &c.return_beat_bytes},
++    {"return_beat_cycles", &c.return_beat_cycles}, {"merge_cycles", &c.merge_cycles}, {"merge_interval", &c.merge_interval}};
++  for (const auto& item : j.items()) if (!fields.count(item.key())) throw std::invalid_argument("unknown bounded_backend field: " + item.key());
++  for (const auto& [key, dest] : fields) {
++    const auto& v = j.at(key);
++    if (!v.is_number_integer() || (v.is_number_integer() && !v.is_number_unsigned() && v.get<std::int64_t>() < 0) ||
++        v.get<std::uint64_t>() > std::numeric_limits<unsigned>::max()) throw std::invalid_argument("invalid bounded_backend integer: " + key);
++    *dest = v.get<unsigned>();
++  }
++  c.validate(); return c;
++}
++inline Json counters(const Stats& s, const Stats& warm = {}) {
++  Json j;
++#define PIM_COUNTER(x) j[#x] = s.x - warm.x
++  PIM_COUNTER(accepted); PIM_COUNTER(started); PIM_COUNTER(completed); PIM_COUNTER(returned_bytes);
++  PIM_COUNTER(queue_wait); PIM_COUNTER(data_service); PIM_COUNTER(compute_service); PIM_COUNTER(result_buffer_wait);
++  PIM_COUNTER(return_wait); PIM_COUNTER(return_service); PIM_COUNTER(merge_wait); PIM_COUNTER(merge_service); PIM_COUNTER(core_wait);
++  PIM_COUNTER(admission_block_cycles); PIM_COUNTER(queue_block_cycles); PIM_COUNTER(inflight_block_cycles);
++#undef PIM_COUNTER
++  const auto vector_delta = [](const auto& a, const auto& b) {
++    Json out = Json::array(); for (std::size_t i = 0; i < a.size(); ++i) out.push_back(a[i] - (b.empty() ? 0 : b.at(i))); return out;
++  };
++  j["group_started"] = vector_delta(s.group_started, warm.group_started);
++  j["group_completed"] = vector_delta(s.group_completed, warm.group_completed);
++  j["lane_returned_bytes"] = vector_delta(s.lane_returned_bytes, warm.lane_returned_bytes);
++  j["lane_busy_cycles"] = vector_delta(s.lane_busy_cycles, warm.lane_busy_cycles);
++  return j;
++}
++inline Json timeline(const Ticket& t) {
++  Json j = {{"group", t.group}, {"return_lane", t.lane}};
++  const auto stamp = [](Cycle c) -> Json { return c == unset ? Json(nullptr) : Json(c); };
++#define PIM_STAMP(x) j[#x] = stamp(t.x)
++  PIM_STAMP(accepted); PIM_STAMP(service_start); PIM_STAMP(compute_start); PIM_STAMP(compute_done);
++  PIM_STAMP(buffered); PIM_STAMP(return_start); PIM_STAMP(return_done); PIM_STAMP(merge_start); PIM_STAMP(merge_done); PIM_STAMP(core_completed);
++#undef PIM_STAMP
++  return j;
++}
++} // namespace pim::ooo::bounded
+--- stage532/native/champsim_stage3/bounded_pim.cc
++++ stage533/native/champsim_stage3/bounded_pim.cc
+@@ -0,0 +1,148 @@
++#include "bounded_pim.h"
++#include <algorithm>
++#include <limits>
++#include <stdexcept>
++#include <tuple>
++
++namespace pim::ooo::bounded {
++namespace {
++void require(bool condition, const char* message) { if (!condition) throw std::invalid_argument(message); }
++Cycle later(Cycle now, Cycle delay) {
++  require(delay < unset - now, "PIM timestamp overflow"); return now + delay;
++}
++}
++void Config::validate() const {
++  for (auto x : {groups, queue_per_group, result_slots_per_group, max_inflight,
++                 admission_interval, compute_cycles, return_lanes, result_bytes,
++                 return_beat_bytes, return_beat_cycles, merge_cycles, merge_interval})
++    require(x > 0, "bounded PIM capacities/timings must be positive (data_cycles may be zero)");
++  require(groups <= 64 && return_lanes <= 64, "bounded PIM topology exceeds supported 64 groups/lanes");
++  require(result_bytes == 128, "PIM ABI requires the full 128-byte dual-ZMM result, including tails");
++  require(Cycle(data_cycles) + compute_cycles < std::numeric_limits<unsigned>::max(), "PIM service time overflow");
++  (void)return_cycles();
++}
++unsigned Config::return_cycles() const {
++  require(return_beat_bytes && return_beat_cycles, "zero return bandwidth");
++  const Cycle beats = (Cycle(result_bytes) + return_beat_bytes - 1) / return_beat_bytes;
++  require(beats && beats * return_beat_cycles <= std::numeric_limits<unsigned>::max(), "PIM return time overflow");
++  return static_cast<unsigned>(beats * return_beat_cycles);
++}
++unsigned route_group(unsigned channel, unsigned bankgroup, unsigned channels, unsigned groups) {
++  require(channels && groups && channel < channels, "invalid PIM route");
++  require(groups % channels == 0 || channels % groups == 0, "groups and channels must divide one another");
++  if (groups < channels) return channel % groups;
++  const unsigned per_channel = groups / channels;
++  return channel * per_channel + bankgroup % per_channel;
++}
++Backend::Backend(Config config) : config_(config) {
++  config_.validate(); groups_.resize(config_.groups); lane_available_.resize(config_.return_lanes);
++  stats_.group_started.resize(config_.groups); stats_.group_completed.resize(config_.groups);
++  stats_.lane_returned_bytes.resize(config_.return_lanes); stats_.lane_busy_cycles.resize(config_.return_lanes);
++}
++bool Backend::can_accept(unsigned group) const {
++  require(group < groups_.size(), "PIM group out of range");
++  const auto blocked = [&](bool value, Cycle& last, Cycle& count) {
++    if (value && last != now_) { last = now_; ++count; }
++    return value;
++  };
++  // Counts are per cycle and may overlap; never sum them as a cycle partition.
++  const bool ingress = blocked(now_ < next_accept_, admission_block_at_, stats_.admission_block_cycles);
++  const bool inflight = blocked(entries_.size() >= config_.max_inflight, inflight_block_at_, stats_.inflight_block_cycles);
++  const bool queue = blocked(groups_[group].queue.size() >= config_.queue_per_group, queue_block_at_, stats_.queue_block_cycles);
++  return !ingress && !inflight && !queue;
++}
++std::shared_ptr<Ticket> Backend::accept(Cycle id, unsigned group, unsigned lane) {
++  require(now_ > 0 && lane < lane_available_.size() && !entries_.count(id) && can_accept(group), "illegal PIM acceptance");
++  auto t = std::make_shared<Ticket>();
++  t->id = id; t->order = order_++; t->group = group; t->lane = lane; t->accepted = now_;
++  entries_.emplace(id, t); groups_[group].queue.push_back(t);
++  next_accept_ = later(now_, config_.admission_interval); ++stats_.accepted; peaks(); return t;
++}
++void Backend::peaks() {
++  Cycle queued = 0, results = 0;
++  for (const auto& g : groups_) { queued += g.queue.size(); results += g.results; }
++  stats_.peak_inflight = std::max(stats_.peak_inflight, Cycle(entries_.size()));
++  stats_.peak_queued = std::max(stats_.peak_queued, queued); stats_.peak_results = std::max(stats_.peak_results, results);
++}
++void Backend::tick(Cycle now) {
++  require(now == now_ + 1, "bounded PIM must tick exactly once per CPU cycle"); now_ = now;
++  for (auto& [id, t] : entries_) {
++    (void)id;
++    if (t->state == State::Returning && t->return_done <= now_) {
++      require(groups_[t->group].results > 0, "PIM result slot underflow");
++      --groups_[t->group].results; t->state = State::MergeWait;
++      stats_.returned_bytes += config_.result_bytes;
++      stats_.lane_returned_bytes[t->lane] += config_.result_bytes;
++    }
++    if (t->state == State::Merging && t->merge_done <= now_) t->state = State::Ready;
++  }
++  // A full result buffer holds the finished computation in its execution group.
++  for (auto& g : groups_) if (g.active && g.active->compute_done <= now_ && g.results < config_.result_slots_per_group) {
++    g.active->buffered = now_; g.active->state = State::ReturnWait; ++g.results; g.active.reset();
++  }
++  // Oldest eligible result wins within each lane; lanes are independent.
++  for (unsigned lane = 0; lane < lane_available_.size(); ++lane) if (lane_available_[lane] <= now_) {
++    std::shared_ptr<Ticket> oldest;
++    for (const auto& [id, t] : entries_) {
++      (void)id;
++      if (t->state == State::ReturnWait && t->lane == lane &&
++          (!oldest || std::tie(t->buffered, t->order) < std::tie(oldest->buffered, oldest->order))) oldest = t;
++    }
++    if (oldest) {
++      oldest->return_start = now_; oldest->return_done = later(now_, config_.return_cycles());
++      oldest->state = State::Returning; lane_available_[lane] = oldest->return_done;
++      stats_.lane_busy_cycles[lane] += config_.return_cycles();
++    }
++  }
++  if (next_merge_ <= now_) {
++    std::shared_ptr<Ticket> oldest;
++    for (const auto& [id, t] : entries_) {
++      (void)id;
++      if (t->state == State::MergeWait && (!oldest ||
++          std::tie(t->return_done, t->order) < std::tie(oldest->return_done, oldest->order))) oldest = t;
++    }
++    if (oldest) {
++      oldest->merge_start = now_; oldest->merge_done = later(now_, config_.merge_cycles);
++      oldest->state = State::Merging; next_merge_ = later(now_, config_.merge_interval);
++    }
++  }
++  for (unsigned i = 0; i < groups_.size(); ++i) {
++    auto& g = groups_[i];
++    if (!g.active && !g.queue.empty()) {
++      g.active = g.queue.front(); g.queue.pop_front(); auto& t = *g.active;
++      t.service_start = now_; t.compute_start = later(now_, config_.data_cycles);
++      t.compute_done = later(t.compute_start, config_.compute_cycles); t.state = State::Computing;
++      ++stats_.started; ++stats_.group_started[i];
++    }
++  }
++  peaks();
++}
++void Backend::complete(const std::shared_ptr<Ticket>& t) {
++  require(t && ready(*t) && t->core_completed == unset && entries_.count(t->id) && entries_.at(t->id) == t,
++          "premature or duplicate bounded PIM completion");
++  t->core_completed = now_; ++stats_.completed; ++stats_.group_completed[t->group];
++  stats_.queue_wait += t->service_start - t->accepted;
++  stats_.data_service += t->compute_start - t->service_start;
++  stats_.compute_service += t->compute_done - t->compute_start;
++  stats_.result_buffer_wait += t->buffered - t->compute_done;
++  stats_.return_wait += t->return_start - t->buffered;
++  stats_.return_service += t->return_done - t->return_start;
++  stats_.merge_wait += t->merge_start - t->return_done;
++  stats_.merge_service += t->merge_done - t->merge_start;
++  stats_.core_wait += t->core_completed - t->merge_done;
++  entries_.erase(t->id);
++}
++std::string Backend::reason(const Ticket& t) const {
++  switch (t.state) {
++    case State::Queued: return "pim_group_queue";
++    case State::Computing: return now_ < t.compute_start ? "pim_abstract_data_service" :
++      now_ < t.compute_done ? "pim_compute" : "pim_result_buffer";
++    case State::ReturnWait: return "pim_return_queue";
++    case State::Returning: return "pim_return_transfer";
++    case State::MergeWait: return "pim_merge_queue";
++    case State::Merging: return "pim_cpu_merge";
++    case State::Ready: return "pim_core_completion";
++  }
++  throw std::logic_error("unknown bounded PIM state");
++}
++} // namespace pim::ooo::bounded
+--- stage532/native/champsim_stage3/bounded_pim.h
++++ stage533/native/champsim_stage3/bounded_pim.h
+@@ -0,0 +1,71 @@
++#pragma once
++#include <cstdint>
++#include <deque>
++#include <map>
++#include <memory>
++#include <string>
++#include <vector>
++
++namespace pim::ooo::bounded {
++using Cycle = std::uint64_t;
++constexpr Cycle unset = ~Cycle{0};
++// All times are CPU cycles (500 ps in the existing harness). This is an
++// abstract service model, NOT a second DRAM controller or DDR5 emulation.
++struct Config {
++  unsigned groups = 2, queue_per_group = 16, result_slots_per_group = 2;
++  unsigned max_inflight = 64, admission_interval = 1;
++  unsigned data_cycles = 0, compute_cycles = 96;
++  unsigned return_lanes = 2, result_bytes = 128;
++  unsigned return_beat_bytes = 128, return_beat_cycles = 10;
++  unsigned merge_cycles = 4, merge_interval = 1;
++  void validate() const;
++  unsigned return_cycles() const;
++};
++enum class State { Queued, Computing, ReturnWait, Returning, MergeWait, Merging, Ready };
++struct Ticket {
++  Cycle id = 0, order = 0;
++  unsigned group = 0, lane = 0;
++  State state = State::Queued;
++  Cycle accepted = unset, service_start = unset, compute_start = unset, compute_done = unset;
++  Cycle buffered = unset, return_start = unset, return_done = unset;
++  Cycle merge_start = unset, merge_done = unset, core_completed = unset;
++};
++struct Stats {
++  Cycle accepted = 0, started = 0, completed = 0, returned_bytes = 0;
++  Cycle queue_wait = 0, data_service = 0, compute_service = 0, result_buffer_wait = 0;
++  Cycle return_wait = 0, return_service = 0, merge_wait = 0, merge_service = 0, core_wait = 0;
++  Cycle peak_inflight = 0, peak_queued = 0, peak_results = 0;
++  Cycle admission_block_cycles = 0, queue_block_cycles = 0, inflight_block_cycles = 0;
++  std::vector<Cycle> group_started, group_completed, lane_returned_bytes, lane_busy_cycles;
++};
++// Route is derived from the real DRAM decoder by the caller. No free-engine
++// selection. One/two/four groups change compute only, not return-lane count.
++unsigned route_group(unsigned channel, unsigned bankgroup, unsigned channels, unsigned groups);
++class Backend {
++ public:
++  explicit Backend(Config config);
++  void tick(Cycle now);
++  bool can_accept(unsigned group) const;
++  std::shared_ptr<Ticket> accept(Cycle id, unsigned group, unsigned lane);
++  bool ready(const Ticket& ticket) const { return ticket.state == State::Ready; }
++  void complete(const std::shared_ptr<Ticket>& ticket);
++  bool idle() const { return entries_.empty(); }
++  std::string reason(const Ticket& ticket) const;
++  const Stats& stats() const { return stats_; }
++  const Config& config() const { return config_; }
++ private:
++  struct Group {
++    std::deque<std::shared_ptr<Ticket>> queue;
++    std::shared_ptr<Ticket> active;
++    unsigned results = 0;
++  };
++  Config config_;
++  std::vector<Group> groups_;
++  std::vector<Cycle> lane_available_;
++  std::map<Cycle, std::shared_ptr<Ticket>> entries_;
++  Cycle now_ = 0, next_accept_ = 0, next_merge_ = 0, order_ = 0;
++  mutable Stats stats_;
++  mutable Cycle admission_block_at_ = unset, queue_block_at_ = unset, inflight_block_at_ = unset;
++  void peaks();
++};
++} // namespace pim::ooo::bounded
+--- stage532/native/champsim_stage3/bounded_tests.cc
++++ stage533/native/champsim_stage3/bounded_tests.cc
+@@ -0,0 +1,86 @@
++#include "bounded_pim.h"
++#include "bounded_json.h"
++#include <algorithm>
++#include <functional>
++#include <iostream>
++#include <stdexcept>
++#include <vector>
++namespace pim::ooo {
++namespace {
++using namespace bounded;
++void check(bool c, const char* message) { if (!c) throw std::runtime_error(message); }
++template<class F> void rejects(F f) { bool threw = false; try { f(); } catch (const std::exception&) { threw = true; } check(threw, "invalid operation accepted"); }
++struct Trial { Stats stats; std::vector<std::shared_ptr<Ticket>> tickets; };
++Trial trial(Config c, unsigned count, bool same_group = false) {
++  Backend b(c); Trial out;
++  for (Cycle now = 1; now < 100000; ++now) {
++    b.tick(now);
++    for (const auto& t : out.tickets) if (b.ready(*t) && t->core_completed == unset) b.complete(t);
++    if (out.tickets.size() < count) {
++      const auto n = static_cast<unsigned>(out.tickets.size()); const unsigned g = same_group ? 0 : n % c.groups;
++      if (b.can_accept(g)) out.tickets.push_back(b.accept(n, g, same_group ? 0 : g % c.return_lanes));
++    }
++    if (out.tickets.size() == count && b.idle()) break;
++  }
++  check(b.idle() && out.tickets.size() == count, "backend did not drain"); out.stats = b.stats();
++  check(out.stats.completed == count && out.stats.returned_bytes == Cycle(count) * 128, "result conservation");
++  check(out.stats.peak_inflight <= c.max_inflight && out.stats.peak_queued <= Cycle(c.groups) * c.queue_per_group &&
++        out.stats.peak_results <= Cycle(c.groups) * c.result_slots_per_group, "capacity exceeded");
++  Cycle residence = 0;
++  for (const auto& t : out.tickets) {
++    residence += t->core_completed - t->accepted;
++    check(t->service_start > t->accepted && t->compute_done - t->compute_start == c.compute_cycles &&
++          t->return_done - t->return_start == c.return_cycles() && t->core_completed >= t->merge_done, "invalid lifecycle");
++  }
++  const auto& s = out.stats;
++  check(residence == s.queue_wait + s.data_service + s.compute_service + s.result_buffer_wait + s.return_wait +
++        s.return_service + s.merge_wait + s.merge_service + s.core_wait, "stage sums not conserved");
++  for (unsigned g = 0; g < c.groups; ++g) {
++    Cycle previous = 0;
++    for (const auto& t : out.tickets) if (t->group == g) { check(t->service_start >= previous, "same-group overlap"); previous = t->compute_done; }
++  }
++  for (unsigned lane = 0; lane < c.return_lanes; ++lane) {
++    std::vector<std::shared_ptr<Ticket>> list;
++    for (const auto& t : out.tickets) if (t->lane == lane) list.push_back(t);
++    std::sort(list.begin(), list.end(), [](const auto& a, const auto& b) { return a->return_start < b->return_start; });
++    Cycle previous = 0;
++    for (const auto& t : list) { check(t->return_start >= previous, "return bandwidth exceeded"); previous = t->return_done; }
++    check(s.lane_busy_cycles[lane] == list.size() * c.return_cycles(), "return occupancy mismatch");
++  }
++  return out;
++}
++}
++int bounded_self_test() {
++  unsigned passed = 0, failed = 0;
++  const auto test = [&](const char* name, auto body) {
++    try { body(); ++passed; std::cout << "PASS bounded " << name << '\n'; }
++    catch (const std::exception& e) { ++failed; std::cerr << "FAIL bounded " << name << ": " << e.what() << '\n'; }
++  };
++  test("same_group_serial", [] { auto r = trial({}, 12, true); check(r.stats.queue_wait > 12, "missing queue wait"); });
++  test("different_groups_parallel", [] { auto r = trial({}, 4); check(r.tickets[1]->compute_start < r.tickets[0]->compute_done, "independent groups serialized"); });
++  test("return_backpressure", [] { Config c; c.compute_cycles = 1; c.result_slots_per_group = 1; c.return_beat_cycles = 80;
++    auto r = trial(c, 30); check(r.stats.result_buffer_wait && r.stats.queue_wait, "return buffer did not stall compute"); });
++  test("bounded_request_queue", [] { Config c; c.queue_per_group = 1; auto r = trial(c, 8, true); check(r.stats.queue_block_cycles > 0, "queue backpressure absent"); });
++  test("inflight_until_core_completion", [] { Config c; c.max_inflight = 1; Backend b(c); b.tick(1); auto t = b.accept(1, 0, 0);
++    for (Cycle n = 2; n < 120; ++n) b.tick(n);
++    check(b.ready(*t) && !b.can_accept(1), "ready result freed inflight before CPU completion"); b.complete(t); check(b.can_accept(1), "completion did not release slot"); rejects([&] { b.complete(t); }); });
++  test("merge_and_core_readiness", [] { Config c; c.merge_cycles = 30; c.merge_interval = 20; auto r = trial(c, 24); check(r.stats.merge_wait > 0, "merge throughput missing"); });
++  test("fixed_data_service", [] { Config c; c.data_cycles = 37; auto r = trial(c, 8); check(r.stats.data_service == 8 * 37, "data delay lost"); });
++  test("ingress_bandwidth", [] { Config c; c.admission_interval = 4; auto r = trial(c, 8); for (unsigned i = 1; i < r.tickets.size(); ++i)
++    check(r.tickets[i]->accepted >= r.tickets[i-1]->accepted + 4, "admission bandwidth exceeded"); });
++  test("fixed_route", [] { check(route_group(1, 7, 2, 2) == 1 && route_group(1, 7, 2, 4) == 3 && route_group(1, 7, 2, 1) == 0, "route changed");
++    rejects([] { (void)route_group(0, 0, 2, 3); }); });
++  test("sensitivity_9_profiles", [] { for (unsigned g : {1u,2u,4u}) for (unsigned latency : {48u,96u,192u}) { Config c; c.groups = g; c.compute_cycles = latency; trial(c, 40); } });
++  test("return_rounds_up", [] { Config c; c.return_beat_bytes = 100; c.return_beat_cycles = 3; check(c.return_cycles() == 6, "fractional beat granted free bandwidth"); trial(c, 8); });
++  test("config_rejections", [] { Config c; c.result_bytes = 64; rejects([&] { Backend b(c); }); c = {}; c.compute_cycles = 0; rejects([&] { Backend b(c); });
++    auto j = configuration(Config{}); j.erase("max_inflight"); auto good = parse(j,64); check(good.compute_cycles == 96, "config readback");
++    j["groups"] = -1; rejects([&] { parse(j,64); }); j["groups"] = 2; j["typo"] = 1; rejects([&] { parse(j,64); }); });
++  test("no_early_completion", [] { Backend b({}); b.tick(1); auto t = b.accept(1,0,0); rejects([&] { b.complete(t); }); rejects([&] { b.tick(3); }); });
++  test("measurement_counter_delta", [] { auto r = trial({}, 4); auto j = counters(r.stats, r.stats); check(j["returned_bytes"] == 0 && j["completed"] == 0, "warmup counter leakage"); });
++  std::cout << "bounded tests: " << passed << " passed, " << failed << " failed\n";
++  return failed ? 1 : 0;
++}
++} // namespace pim::ooo
++#ifdef PIM_BOUNDED_STANDALONE
++int main() { return pim::ooo::bounded_self_test(); }
++#endif
+--- stage532/native/champsim_stage3/CMakeLists.txt
++++ stage533/native/champsim_stage3/CMakeLists.txt
+@@ -11,6 +11,11 @@
+ option(PIM_STAGE3_SANITIZE "ASan and UBSan" OFF)
+ if(NOT CHAMPSIM_ROOT OR NOT CHAMPSIM_DEPS)
+   message(FATAL_ERROR "CHAMPSIM_ROOT and CHAMPSIM_DEPS are required")
++endif()
++file(READ "${CHAMPSIM_ROOT}/src/ooo_cpu.cc" PIM_CORE_TEXT)
++string(FIND "${PIM_CORE_TEXT}" "!pim_backend->can_complete(*rob_it->pim_record)" PIM_COMPLETION_GUARD)
++if(PIM_COMPLETION_GUARD EQUAL -1)
++  message(FATAL_ERROR "Missing bounded PIM completion guard: run scripts/apply_bounded_core.py on this patched ChampSim copy before building")
+ endif()
+ if(PIM_STAGE3_SANITIZE)
+   add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
+@@ -38,13 +43,14 @@
+ file(SHA256 "${CHAMPSIM_ROOT}/src/vmem.cc" VMEM_CC_SHA)
+ file(SHA256 "${CHAMPSIM_ROOT}/inc/vmem.h" VMEM_H_SHA)
+ add_compile_definitions(PIM_VMEM_CC_SHA256="${VMEM_CC_SHA}" PIM_VMEM_H_SHA256="${VMEM_H_SHA}")
+-add_executable(pim_ooo physical_layout.cc layout_tests.cc runner.cc tests.cc oracle_tests.cc amx_tests.cc wide_trace_tests.cc pim_pipeline.cc shared_hierarchy.cc ${CHAMPSIM_ROOT}/pim_mmu/mmu.cc ${CHAMPSIM_ROOT}/pim_mmu/translation_prefetch.cc)
++add_executable(pim_ooo bounded_pim.cc bounded_tests.cc physical_layout.cc layout_tests.cc runner.cc tests.cc oracle_tests.cc amx_tests.cc wide_trace_tests.cc pim_pipeline.cc shared_hierarchy.cc ${CHAMPSIM_ROOT}/pim_mmu/mmu.cc ${CHAMPSIM_ROOT}/pim_mmu/translation_prefetch.cc)
+ target_compile_options(pim_ooo PRIVATE -Werror)
+ target_link_libraries(pim_ooo PRIVATE actual_champsim_core ${CHAMPSIM_DEPS}/lib/libfmt.a ZLIB::ZLIB LibLZMA::LibLZMA Threads::Threads)
+ add_executable(host_async_tests host_async_tests.cc)
+ target_link_libraries(host_async_tests PRIVATE Threads::Threads)
+ target_compile_options(host_async_tests PRIVATE -Werror)
+ enable_testing()
++add_test(NAME bounded_pim_backend COMMAND pim_ooo --bounded-self-test)
+ add_test(NAME actual_ooo_pim_contracts COMMAND pim_ooo --self-test)
+ add_test(NAME native_physical_layout COMMAND pim_ooo --layout-self-test)
+ set_tests_properties(native_physical_layout PROPERTIES TIMEOUT 60)
+--- stage532/native/champsim_stage3/pim_pipeline.cc
++++ stage533/native/champsim_stage3/pim_pipeline.cc
+@@ -51,6 +51,11 @@
+     opcode.compare(0, 4, "TTDP") == 0 || opcode == "LDTILECFG" || opcode == "STTILECFG";
+ }
+ void Config::validate() const {
++  require(execution_model == "legacy_fixed" || execution_model == "bounded_v1", "unknown PIM execution model");
++  if (execution_model == "bounded_v1") {
++    bounded_backend.validate();
++    require(bounded_backend.max_inflight == inflight, "bounded/global inflight capacity mismatch");
++  }
+   for (auto value : {translation_queue, ready_queue, data_ports, latency,
+                     initiation_interval, engines, inflight, cpu_memory_latency})
+     require(value > 0, "PIM resource sizes and latencies must be positive");
+@@ -142,6 +147,10 @@
+     : config_(config), dtlb_request_width_(mmu_config.l1_ports), mmu_(scoped_mmu(config, mmu_config), pte_memory, config.prefetch),
+       data_memory_(data_memory), next_engine_issue_(config.engines, 0) {
+   config_.validate();
++  if (config_.execution_model == "bounded_v1") {
++    require(data_memory_ != nullptr, "bounded PIM requires the real DRAM address decoder");
++    bounded_backend_ = std::make_unique<bounded::Backend>(config_.bounded_backend);
++  }
+   fast_stats_ = host_flag("PIM_HOST_FAST_STATS");
+   require(dtlb_request_width_ > 0, "shared DTLB request width must be positive");
+   for (const auto& [opcode, timing] : config_.amx_timing) {
+@@ -304,6 +313,7 @@
+ void Pipeline::begin_cycle(u64 now) {
+   require(now == now_ + 1, "PIM backend must advance exactly once per O3_CPU cycle, beginning at 1");
+   now_ = now; dispatch_blocked_ = rq_blocked_ = engine_blocked_ = amx_blocked_ = false;
++  if (bounded_backend_) bounded_backend_->tick(now);
+   // Responses arise from last cycle's issues. This is the explicit one-cycle
+   // core-to-MMU request handoff, not an implicit zero-latency cache lookup.
+   mmu_.tick();
+@@ -492,6 +502,7 @@
+   }
+   if (!r.memory()) return true;
+   if (r.kind != Kind::Pim) return true;
++  if (bounded_backend_) return bounded_backend_->can_accept(bounded_route(r).first);
+   return running_ < config_.inflight && std::any_of(next_engine_issue_.begin(), next_engine_issue_.end(), [&](u64 next) { return next <= now_; });
+ }
+ unsigned Pipeline::issue(Record& r) {
+@@ -499,6 +510,13 @@
+   r.issued = now_;
+   if (r.memory()) { r.rq = false; --rq_; }
+   if (r.kind == Kind::Pim) {
++    if (bounded_backend_) {
++      const auto [group, lane] = bounded_route(r);
++      r.engine = group; r.bounded_ticket = bounded_backend_->accept(r.id, group, lane);
++      r.running = true; ++running_; ++stats_.issued_pim;
++      // CPU timer is only a minimum handoff delay; can_complete gates wakeup.
++      return 1;
++    }
+     auto it = std::find_if(next_engine_issue_.begin(), next_engine_issue_.end(), [&](u64 next) { return next <= now_; });
+     r.engine = static_cast<unsigned>(std::distance(next_engine_issue_.begin(), it));
+     *it = now_ + config_.initiation_interval; r.running = true; ++running_; ++stats_.issued_pim;
+@@ -513,6 +531,8 @@
+ }
+ void Pipeline::complete(Record& r) {
+   require(r.issued != NEVER && !r.fault, "completion without legal issue");
++  require(can_complete(r), "PIM completion before return/CPU merge");
++  if (r.bounded_ticket) bounded_backend_->complete(r.bounded_ticket);
+   r.completed = now_;
+   if (r.kind == Kind::Pim) {
+     require(r.address_ready != NEVER && r.translations_done != NEVER && r.issued >= r.translations_done,
+@@ -539,7 +559,7 @@
+   r.retired = now_; records_.erase(r.id);
+ }
+ bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && perfect_pending_.empty() &&
+-  mmu_.idle() && !tq_ && !rq_ && !running_ && !translation_owner_; }
++  mmu_.idle() && !tq_ && !rq_ && !running_ && !translation_owner_ && (!bounded_backend_ || bounded_backend_->idle()); }
+ std::string Pipeline::head_reason(const Record& r) const {
+   if (r.fault) return "fault";
+   if (r.renamed == NEVER) return "rename_or_schedule";
+@@ -548,7 +568,18 @@
+   if (r.data_ready == NEVER) return "data_RAW";
+   if (!data_done(r)) return "data_memory";
+   if (r.issued == NEVER) return "queue_or_issue";
+-  if (r.completed == NEVER) return "execution_or_completion";
++  if (r.completed == NEVER) return r.bounded_ticket ? bounded_backend_->reason(*r.bounded_ticket) : "execution_or_completion";
+   return "retire_ready";
+ }
++std::pair<unsigned, unsigned> Pipeline::bounded_route(const Record& r) const {
++  require(r.kind == Kind::Pim && r.translations_done != NEVER && !r.addresses.empty() &&
++          r.addresses.front().returned && !r.fault, "PIM route before demanded translations completed");
++  const auto location = data_memory_->pim_location(r.addresses.front().pa);
++  require(location.channels == config_.bounded_backend.return_lanes, "PIM return lanes must match decoded channel count");
++  return {bounded::route_group(location.channel, location.bankgroup, location.channels, config_.bounded_backend.groups), location.channel};
++}
++bool Pipeline::can_complete(const Record& r) const {
++  if (bounded_backend_ && r.kind == Kind::Pim) return r.bounded_ticket && bounded_backend_->ready(*r.bounded_ticket);
++  return true;
++}
+ } // namespace pim::ooo
+--- stage532/native/champsim_stage3/pim_pipeline.h
++++ stage533/native/champsim_stage3/pim_pipeline.h
+@@ -1,6 +1,8 @@
+ #pragma once
+ #include "mmu.h"
+ #include "exact_latency.h"
++#include "bounded_pim.h"
++#include <stdexcept>
+ #include <array>
+ #include <map>
+ #include <memory>
+@@ -18,6 +20,8 @@
+   std::string unit;
+ };
+ struct Config {
++  std::string execution_model = "legacy_fixed";
++  bounded::Config bounded_backend;
+   unsigned translation_queue = 32, ready_queue = 32, data_ports = 1;
+   unsigned latency = 32, initiation_interval = 1, engines = 1, inflight = 64;
+   unsigned cpu_memory_latency = 1;
+@@ -47,11 +51,13 @@
+   void validate() const;
+ };
+ struct DataRequest { u64 token, pa, pc, instruction; unsigned bytes; bool write; };
++struct PimLocation { unsigned channel, bankgroup, channels; };
+ class DataPort {
+  public:
+   virtual ~DataPort() = default;
+   virtual bool issue_data(const DataRequest& request) = 0;
+   virtual std::vector<u64> take_data_completed() = 0;
++  virtual PimLocation pim_location(u64) const { throw std::logic_error("PIM backend requires a DRAM address decoder"); }
+ };
+ struct Access {
+   u64 va, pa = 0;
+@@ -74,6 +80,7 @@
+   bool write = false;
+ };
+ struct Record {
++  std::shared_ptr<bounded::Ticket> bounded_ticket;
+   u64 id = 0, pc = 0, asid = 0;
+   Kind kind = Kind::Alu;
+   u64 matrix = 0, vector = 0, stride = 0, cpu_va = 0;
+@@ -163,6 +170,7 @@
+   void observe(Record& record, bool address_ready, bool all_sources_ready);
+   bool can_issue(const Record& record) const;
+   unsigned issue(Record& record);
++  bool can_complete(const Record& record) const;
+   void complete(Record& record);
+   void retire(Record& record);
+   void dispatch_blocked() { dispatch_blocked_ = true; }
+@@ -174,8 +182,10 @@
+   void stop_prefetch() { mmu_.stop_prefetch(); }
+   bool drained() const;
+   bool ideal() const { return config_.ideal_translation; }
++  const bounded::Stats& bounded_stats() const { return bounded_backend_->stats(); }
+  private:
+   Config config_;
++  std::unique_ptr<bounded::Backend> bounded_backend_;
+   unsigned dtlb_request_width_ = 1;
+   mmu::Model mmu_;
+   DataPort* data_memory_ = nullptr;
+@@ -202,5 +212,6 @@
+   mmu::Response ideal_response(const Record& record, const Access& address) const;
+   bool store_order_ready(const Record& record) const;
+   const AmxTiming* amx_timing(const Record& record) const;
++  std::pair<unsigned, unsigned> bounded_route(const Record& record) const;
+ };
+ } // namespace pim::ooo
+--- stage532/native/champsim_stage3/runner.cc
++++ stage533/native/champsim_stage3/runner.cc
+@@ -1,4 +1,6 @@
+ #include "runner.h"
++#include "bounded_json.h"
++#include "layout_sha256.h"
+ #include "physical_layout.h"
+ #include "stage524_metrics.h"
+ #include "stage511_metrics.h"
+@@ -285,6 +287,11 @@
+     .retire_width(champsim::bandwidth::maximum_type{core_config.width})
+     .decode_latency(1).dispatch_latency(1).schedule_latency(1).execute_latency(1)};
+   cpu.warmup = false; cpu.show_heartbeat = false;
++  if (config.execution_model == "bounded_v1") {
++    require(memory_config.enabled, "bounded backend requires enabled memory hierarchy for address decoding");
++    require(config.bounded_backend.return_lanes == memory_config.channels, "return lanes must match physical channels");
++    (void)bounded::route_group(0, 0, memory_config.channels, config.bounded_backend.groups);
++  }
+   std::unique_ptr<SharedHierarchy> hierarchy;
+   if (memory_config.enabled) hierarchy = std::make_unique<SharedHierarchy>(memory_config);
+   cpu.pim_backend = std::make_shared<Pipeline>(config, mmu_config,
+@@ -307,6 +314,7 @@
+   bool fault = false, source_done = false;
+   std::map<std::string, u64> partition;
+   Stats warm_stats;
++  bounded::Stats warm_bounded;
+   mmu::Stats warm_mmu;
+   mmu::PrefetchStats warm_prefetch;
+   HierarchyStats warm_hierarchy;
+@@ -322,6 +330,7 @@
+         cpu.pim_backend->drained() && (!hierarchy || hierarchy->idle())) {
+       // Drain only in-flight work. Never invoke fast warmup or clear cache/TLB/PSC.
+       warm_stats = cpu.pim_backend->stats(); warm_mmu = cpu.pim_backend->mmu_stats();
++      if (config.execution_model == "bounded_v1") warm_bounded = cpu.pim_backend->bounded_stats();
+       warm_prefetch = cpu.pim_backend->prefetch_stats();
+       if (hierarchy) {
+         warm_hierarchy = hierarchy->stats();
+@@ -830,6 +839,21 @@
+       run.summary["amx_timing"][opcode] = {{"latency", timing.latency}, {"initiation_interval", timing.initiation_interval}, {"unit", timing.unit}};
+   }
+   if (!layout_metadata.is_null()) run.summary["physical_layout"] = layout_metadata;
++  if (config.execution_model == "bounded_v1") {
++    const auto& s = cpu.pim_backend->bounded_stats();
++    const auto cfg = bounded::configuration(config.bounded_backend);
++    run.summary["bounded_backend"] = {
++      {"schema", "stage533-bounded-pim-v1"}, {"cpu_clock_ps", 500}, {"config", cfg},
++      {"config_sha256", layout_sha256(cfg.dump())},
++      {"route", "matrix_base_PA -> native_DRAM_channel_and_bankgroup -> fixed_group; no free-group selection"},
++      {"model_scope", "fixed data preparation + nonoverlapping compute; independent abstract return lanes; CPU merge"},
++      {"pim_data_pte_contention_modeled", false}, {"pim_row_buffer_or_vector_reuse_modeled", false},
++      {"return_lanes_share_cpu_dram_bus", false}, {"full_tile_result_bytes_including_tails", 128},
++      {"counters", bounded::counters(s)},
++      {"measurement_counters", bounded::counters(s, warm_bounded)},
++      {"whole_run_peaks", {{"inflight", s.peak_inflight}, {"queued", s.peak_queued}, {"results", s.peak_results}}},
++      {"wait_semantics", "stage sums are per completed instruction, not a global cycle partition; blocked-cycle counters may overlap"}};
++  }
+   return run;
+ }
+ } // namespace
+@@ -955,6 +979,7 @@
+       if (r.amx_rows) j["amx"] = {{"rows", r.amx_rows}, {"col_bytes", r.amx_col_bytes},
+         {"reduction_pairs", r.amx_reduction_pairs}};
+     }
++    if (r.bounded_ticket) j["bounded_backend"] = bounded::timeline(*r.bounded_ticket);
+     for (const auto& a : r.addresses) j["addresses"].push_back({{"va", a.va}, {"pa", a.pa}, {"bytes", a.bytes},
+       {"write", a.write}, {"submitted", stamp(a.submitted)}, {"submission_order", stamp(a.submission_order)}, {"completed", stamp(a.completed)},
+       {"returned", a.returned}, {"fault", a.fault}, {"page_shift", a.page_shift}, {"path", a.path}});
+@@ -969,6 +994,7 @@
+ int main(int argc, char** argv) {
+   using namespace pim::ooo;
+   try {
++    if (argc == 2 && std::string(argv[1]) == "--bounded-self-test") return bounded_self_test();
+     if (argc == 2 && std::string(argv[1]) == "--layout-self-test") return layout_self_test();
+     if (argc == 2 && std::string(argv[1]) == "--self-test") {
+       const int legacy = self_test(), amx = amx_self_test(), wide = wide_trace_self_test(), oracle = oracle_self_test();
+@@ -980,7 +1006,16 @@
+     const auto& p = j.at("pim");
+     c.translation_queue = p.at("translation_queue"); c.ready_queue = p.at("ready_queue");
+     c.data_ports = p.value("data_ports", 1u);
+-    c.latency = p.at("latency"); c.initiation_interval = p.at("initiation_interval"); c.engines = p.at("engines"); c.inflight = p.at("inflight");
++    c.inflight = p.at("inflight");
++    c.execution_model = p.value("execution_model", std::string("legacy_fixed"));
++    if (c.execution_model == "bounded_v1") {
++      for (const auto* key : {"latency", "initiation_interval", "engines"})
++        if (p.contains(key)) throw std::invalid_argument(std::string("legacy PIM field forbidden in bounded mode: ") + key);
++      c.bounded_backend = bounded::parse(p.at("bounded_backend"), c.inflight);
++    } else {
++      if (p.contains("bounded_backend")) throw std::invalid_argument("bounded_backend requires execution_model=bounded_v1");
++      c.latency = p.at("latency"); c.initiation_interval = p.at("initiation_interval"); c.engines = p.at("engines");
++    }
+     c.cpu_memory_latency = p.at("cpu_memory_latency"); c.early_translation = p.at("early_translation"); c.ideal_translation = p.at("ideal_translation");
+     c.perfect_l1 = p.value("perfect_l1", false);
+     c.pim_perfect_l1 = p.value("pim_perfect_l1", false);
+--- stage532/native/champsim_stage3/runner.h
++++ stage533/native/champsim_stage3/runner.h
+@@ -6,6 +6,7 @@
+ 
+ namespace pim::ooo {
+ int oracle_self_test();
++int bounded_self_test();
+ using json = nlohmann::json;
+ struct CoreConfig {
+   unsigned rob = 192, registers = 512, width = 4, scheduler = 64, buffer = 64;
+--- stage532/native/champsim_stage3/shared_hierarchy.cc
++++ stage533/native/champsim_stage3/shared_hierarchy.cc
+@@ -168,6 +168,13 @@
+   ++cycle_; stats_.cycles = cycle_;
+ }
+ 
++PimLocation SharedHierarchy::pim_location(u64 pa) const {
++  const auto& mapping = dram_.channels.front().address_mapping;
++  const champsim::address address{pa};
++  return {static_cast<unsigned>(mapping.get_channel(address)), static_cast<unsigned>(mapping.get_bankgroup(address)),
++          static_cast<unsigned>(mapping.channels())};
++}
++
+ bool SharedHierarchy::idle() const {
+   const bool cache_empty = l1d_.MSHR.empty() && l1d_.inflight_fills.empty() && l2_.MSHR.empty() && l2_.inflight_fills.empty() &&
+     llc_.MSHR.empty() && llc_.inflight_fills.empty();
+--- stage532/native/champsim_stage3/shared_hierarchy.h
++++ stage533/native/champsim_stage3/shared_hierarchy.h
+@@ -62,6 +62,7 @@
+   std::vector<u64> take_completed() final;
+   bool issue_data(const DataRequest& request) final;
+   std::vector<u64> take_data_completed() final;
++  PimLocation pim_location(u64 pa) const final;
+   void tick();
+   bool idle() const;
+   const HierarchyStats& stats() const { return stats_; }

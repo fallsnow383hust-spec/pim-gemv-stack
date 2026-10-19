@@ -1,0 +1,217 @@
+diff --git a/inc/instruction.h b/inc/instruction.h
+index bb011ff8..d36a405d 100644
+--- a/inc/instruction.h
++++ b/inc/instruction.h
+@@ -29,6 +29,10 @@
+ #include "champsim.h"
+ #include "chrono.h"
+ #include "trace_instruction.h"
++#ifdef CHAMPSIM_PIM_STAGE3
++#include "pim_pipeline.h"
++#include <memory>
++#endif
+ 
+ // branch types
+ enum branch_type {
+@@ -95,6 +99,9 @@ struct program_ordered {
+ } // namespace champsim
+ 
+ struct ooo_model_instr : champsim::program_ordered<ooo_model_instr> {
++#ifdef CHAMPSIM_PIM_STAGE3
++  std::shared_ptr<pim::ooo::Record> pim_record;
++#endif
+   champsim::address ip{};
+   champsim::chrono::clock::time_point ready_time{};
+ 
+diff --git a/inc/ooo_cpu.h b/inc/ooo_cpu.h
+index c7d05248..75f43ca4 100644
+--- a/inc/ooo_cpu.h
++++ b/inc/ooo_cpu.h
+@@ -83,6 +83,10 @@ struct LSQ_ENTRY : champsim::program_ordered<LSQ_ENTRY> {
+ class O3_CPU : public champsim::operable
+ {
+ public:
++#ifdef CHAMPSIM_PIM_STAGE3
++  std::shared_ptr<pim::ooo::Pipeline> pim_backend;
++  void prepare_pim_translations();
++#endif
+   uint32_t cpu = 0;
+ 
+   // cycle
+diff --git a/inc/register_allocator.h b/inc/register_allocator.h
+index f9f5cf55..2267b58e 100644
+--- a/inc/register_allocator.h
++++ b/inc/register_allocator.h
+@@ -31,6 +31,9 @@ public:
+   void retire_dest_register(PHYSICAL_REGISTER_ID physreg);
+   void free_register(PHYSICAL_REGISTER_ID physreg);
+   bool isValid(PHYSICAL_REGISTER_ID physreg) const;
++#ifdef CHAMPSIM_PIM_STAGE3
++  uint64_t producer_of(PHYSICAL_REGISTER_ID physreg) const { return physical_register_file.at(physreg).producing_instruction_id; }
++#endif
+   bool isAllocated(PHYSICAL_REGISTER_ID archreg) const;
+   unsigned long count_free_registers() const;
+   int count_reg_dependencies(const ooo_model_instr& instr) const;
+diff --git a/src/ooo_cpu.cc b/src/ooo_cpu.cc
+index e30eef7a..4364c742 100644
+--- a/src/ooo_cpu.cc
++++ b/src/ooo_cpu.cc
+@@ -35,11 +35,20 @@
+ 
+ long O3_CPU::operate()
+ {
++#ifdef CHAMPSIM_PIM_STAGE3
++  if (pim_backend) {
++    if (warmup) throw std::logic_error("Stage 3 requires detailed (not fast-warmup) register semantics");
++    pim_backend->begin_cycle(current_time.time_since_epoch() / clock_period);
++  }
++#endif
+   long progress{0};
+   progress += retire_rob();                    // retire
+   progress += complete_inflight_instruction(); // finalize execution
+   progress += execute_instruction();           // execute instructions
+   progress += schedule_instruction();          // schedule instructions
++#ifdef CHAMPSIM_PIM_STAGE3
++  if (pim_backend) prepare_pim_translations();
++#endif
+   progress += handle_memory_return();          // finalize memory transactions
+   progress += operate_lsq();                   // execute memory transactions
+ 
+@@ -51,6 +60,10 @@ long O3_CPU::operate()
+   progress += check_dib();
+   initialize_instruction();
+ 
++#ifdef CHAMPSIM_PIM_STAGE3
++  if (pim_backend) pim_backend->finish_cycle();
++#endif
++
+   return progress;
+ }
+ 
+@@ -148,7 +161,8 @@ bool O3_CPU::do_predict_branch(ooo_model_instr& arch_instr)
+     }
+ 
+     // call code prefetcher every time the branch predictor is used
+-    l1i->impl_prefetcher_branch_operate(arch_instr.ip, arch_instr.branch, predicted_branch_target);
++    if (l1i != nullptr)
++      l1i->impl_prefetcher_branch_operate(arch_instr.ip, arch_instr.branch, predicted_branch_target);
+ 
+     // Calls and returns are not loop boundaries even when their target happens
+     // to have a lower address. Conditional/other branches and direct jumps are
+@@ -429,9 +443,18 @@ long O3_CPU::dispatch_instruction()
+          && ((std::size_t)std::count_if(std::begin(LQ), std::end(LQ), [](const auto& lq_entry) { return !lq_entry.has_value(); })
+              >= std::size(DISPATCH_BUFFER.front().source_memory))
+          && ((std::size(DISPATCH_BUFFER.front().destination_memory) + std::size(SQ)) <= SQ_SIZE)) {
++#ifdef CHAMPSIM_PIM_STAGE3
++    if (pim_backend && DISPATCH_BUFFER.front().pim_record && !pim_backend->can_admit(*DISPATCH_BUFFER.front().pim_record)) {
++      pim_backend->dispatch_blocked();
++      break;
++    }
++#endif
+     ROB.push_back(std::move(DISPATCH_BUFFER.front()));
+     DISPATCH_BUFFER.pop_front();
+     do_memory_scheduling(ROB.back());
++#ifdef CHAMPSIM_PIM_STAGE3
++    if (pim_backend && ROB.back().pim_record) pim_backend->admit(ROB.back().pim_record);
++#endif
+ 
+     available_dispatch_bandwidth.consume();
+     ROB.back().ready_time = current_time + (warmup ? champsim::chrono::clock::duration{} : SCHEDULING_LATENCY);
+@@ -445,13 +468,13 @@ long O3_CPU::schedule_instruction()
+   champsim::bandwidth search_bw{SCHEDULER_SIZE};
+   int progress{0};
+   for (auto rob_it = std::begin(ROB); rob_it != std::end(ROB) && search_bw.has_remaining(); ++rob_it) {
+-    // if there aren't enough physical registers available for the next instruction, stop scheduling
+-    unsigned long sources_to_allocate = std::count_if(rob_it->source_registers.begin(), rob_it->source_registers.end(),
+-                                                      [&alloc = std::as_const(reg_allocator)](auto srcreg) { return !alloc.isAllocated(srcreg); });
+-    if (reg_allocator.count_free_registers() < (sources_to_allocate + rob_it->destination_registers.size())) {
+-      break;
+-    }
+-    if (!rob_it->scheduled && rob_it->ready_time <= current_time) {
++    // Already scheduled sources are PHYSICAL IDs, not RAT indices. Also keep
++    // renaming in program order when an older unscheduled instruction waits.
++    if (!rob_it->scheduled) {
++      if (rob_it->ready_time > current_time) break;
++      unsigned long sources_to_allocate = std::count_if(rob_it->source_registers.begin(), rob_it->source_registers.end(),
++          [&alloc = std::as_const(reg_allocator)](auto srcreg) { return !alloc.isAllocated(srcreg); });
++      if (reg_allocator.count_free_registers() < sources_to_allocate + rob_it->destination_registers.size()) break;
+       do_scheduling(*rob_it);
+       ++progress;
+     }
+@@ -478,7 +501,31 @@ void O3_CPU::do_scheduling(ooo_model_instr& instr)
+   }
+ 
+   instr.scheduled = true;
++#ifdef CHAMPSIM_PIM_STAGE3
++  if (pim_backend && instr.pim_record) {
++    auto& r = *instr.pim_record;
++    r.renamed = current_time.time_since_epoch() / clock_period;
++    r.physical_sources.assign(instr.source_registers.begin(), instr.source_registers.end());
++    r.physical_destinations.assign(instr.destination_registers.begin(), instr.destination_registers.end());
++    for (auto src : instr.source_registers) r.producers.push_back(reg_allocator.producer_of(src));
++  }
++#endif
++}
++
++#ifdef CHAMPSIM_PIM_STAGE3
++void O3_CPU::prepare_pim_translations()
++{
++  for (auto& instr : ROB) {
++    if (!instr.pim_record || !instr.scheduled || instr.completed) continue;
++    auto& r = *instr.pim_record;
++    if (r.address_sources > instr.source_registers.size()) throw std::logic_error("invalid address source partition");
++    auto ready = [this](auto reg) { return reg_allocator.isValid(reg); };
++    bool addresses = std::all_of(instr.source_registers.begin(), instr.source_registers.begin() + r.address_sources, ready);
++    bool all = std::all_of(instr.source_registers.begin(), instr.source_registers.end(), ready);
++    pim_backend->observe(r, addresses, all);
++  }
+ }
++#endif
+ 
+ long O3_CPU::execute_instruction()
+ {
+@@ -487,6 +534,9 @@ long O3_CPU::execute_instruction()
+     if (rob_it->scheduled && !rob_it->executed && rob_it->ready_time <= current_time) {
+       bool ready = std::all_of(std::begin(rob_it->source_registers), std::end(rob_it->source_registers),
+                                [&alloc = std::as_const(reg_allocator)](auto srcreg) { return alloc.isValid(srcreg); });
++#ifdef CHAMPSIM_PIM_STAGE3
++      if (ready && pim_backend && rob_it->pim_record) ready = pim_backend->can_issue(*rob_it->pim_record);
++#endif
+       if (ready) {
+         do_execution(*rob_it);
+         exec_bw.consume();
+@@ -499,6 +549,14 @@ long O3_CPU::execute_instruction()
+ 
+ void O3_CPU::do_execution(ooo_model_instr& instr)
+ {
++#ifdef CHAMPSIM_PIM_STAGE3
++  if (pim_backend && instr.pim_record) {
++    const auto latency = pim_backend->issue(*instr.pim_record);
++    instr.executed = true;
++    instr.ready_time = current_time + latency * clock_period;
++    return;
++  }
++#endif
+   instr.executed = true;
+   instr.ready_time = current_time + (warmup ? champsim::chrono::clock::duration{} : EXEC_LATENCY);
+ 
+@@ -647,6 +705,9 @@ bool O3_CPU::execute_load(const LSQ_ENTRY& lq_entry)
+ 
+ void O3_CPU::do_complete_execution(ooo_model_instr& instr)
+ {
++#ifdef CHAMPSIM_PIM_STAGE3
++  if (pim_backend && instr.pim_record) pim_backend->complete(*instr.pim_record);
++#endif
+   for (auto dreg : instr.destination_registers) {
+     // mark physical register's data as valid
+     reg_allocator.complete_dest_register(dreg);
+@@ -742,6 +803,9 @@ long O3_CPU::retire_rob()
+   // commit register writes to backend RAT
+   // and recycle the old physical registers
+   for (auto rob_it = retire_begin; rob_it != retire_end; ++rob_it) {
++#ifdef CHAMPSIM_PIM_STAGE3
++    if (pim_backend && rob_it->pim_record) pim_backend->retire(*rob_it->pim_record);
++#endif
+     gemm_runtime_loop_context::state.retire_instruction(rob_it->instr_id, rob_it->ip.to<uint64_t>());
+     for (auto dreg : rob_it->destination_registers) {
+       reg_allocator.retire_dest_register(dreg);
