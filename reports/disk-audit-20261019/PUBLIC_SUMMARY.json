@@ -1,0 +1,26 @@
+{
+  "schema": "disk-audit-aggregate-only-v1",
+  "date": "2026-10-19",
+  "units": "GiB",
+  "current_project_total": 111.743927,
+  "historical_project_copies_total": 31.291489,
+  "current_change_server_experiment_directory_count": 0,
+  "current_change_local_total": 0.830533,
+  "available_disk": 103.804501,
+  "rebuildable_candidates_total": 2.847351,
+  "rebuildable_candidate_count": 1725,
+  "guard_scoped_logical_total": 14.84655,
+  "actions": {
+    "remote_files_written": false,
+    "files_deleted": false,
+    "limits_changed": false,
+    "experiments_started": false
+  },
+  "proposal_only": {
+    "small_gate_free_disk": 100,
+    "small_gate_additional_storage_cap": 1,
+    "enabled": false
+  },
+  "detailed_paths_and_file_metadata": "retained locally; not published",
+  "functional_or_performance_result_changes": false
+}
