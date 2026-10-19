@@ -87,7 +87,13 @@ Stage531 oracle、Stage532原生页布局和本次既有MMU源码保持原实现
 
 ## 同步状态
 
-**本地已保存，GitHub未同步。** GitHub HTTPS直连超时；经临时本机SSH转发的备用连接
+推送前记录：**本地已保存，GitHub未同步。** GitHub HTTPS直连超时；经临时本机SSH转发的备用连接
 分别遇到TLS断开与SOCKS连接超时。未关闭证书校验，临时转发已关闭。
 本地使用独立 `codex/stage533-bounded-pim` 分支，普通push结果另存于本地报告；
 仅在push和远端提交核验成功后才可把本节更新为已同步。没有force push或合并默认分支。
+
+2026-10-19 同步补记：随后HTTPS直连恢复，普通 `git push` 成功创建
+`codex/stage533-bounded-pim`。源码、配置与首份验收日志提交为
+`f739726f622e54411fe225f58d13ecc055e45fa0`，`ls-remote` 核对远端提交完全一致。
+**源码和日志已同步GitHub。** 上述连接失败保留为过程记录，不再表示最终同步状态。
+远端记录：https://github.com/fallsnow383hust-spec/pim-gemv-stack/blob/codex/stage533-bounded-pim/docs/change-log/2026-10-19-stage533-bounded-pim.md
