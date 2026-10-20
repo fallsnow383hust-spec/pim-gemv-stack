@@ -2,6 +2,14 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-20 · Xeon AMX / AVX 实际执行核验
+
+独立原生实验补充同二进制的动态指令验收：prefill 实际执行 AMX BF16，
+正式 decode 实际执行 AVX-512 BF16，不能称为 AMX decode 测量。
+原21次短测量进程耗时共107.18秒，ROI共32.40秒；未改变模拟器或性能基线。
+
+详细记录：[指令执行证据与实验范围澄清](docs/change-log/2026-10-20-xeon-isa-audit.md)。
+
 ## 2026-10-20 · 独立 Xeon 原生 perf 测量
 
 新建独立私有仓库 `fallsnow383hust-spec/xeon-llm-perf`，复用相同 DeepSeek 28 层、
