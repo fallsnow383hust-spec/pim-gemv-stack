@@ -2,6 +2,15 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-20 · 三个新增大模型的 Xeon perf 采集
+
+独立原生仓库新增SmolLM2-135M、Qwen2.5-0.5B-Instruct、SmolLM2-1.7B-Instruct，
+6次窗口预验收、3次实际指令核验和63次正式perf采集全部通过。
+保留63份原始计数CSV、TLB MPKI、walk/token、walker活动及逐次元数据；没有使用oneDNN。
+读walker活跃周期约0.1196%–0.1910%，不能解释为可消除的CPU停顿。
+
+详细记录：[新增模型、结果与比较边界](docs/change-log/2026-10-20-additional-native-models.md)。
+
 ## 2026-10-20 · 科学计算原生 MMU / TLB / walker 测量
 
 独立Xeon仓库完成ATAX、BiCG、两种GESUMMV与32768阶BEM的5例全尺寸预验收，
