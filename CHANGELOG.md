@@ -2,6 +2,16 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-20 · 模型内部 GEMV 单独测量
+
+独立Xeon仓库新增权重GEMV入口/出口计数，四模型24次对照验收、
+96次正式原生短窗口采集完成，保留96份逐算子JSON和96份CSV。
+GEMV占插桩后decode约91.5%–98.5%，读写合计STLB-miss MPKI仍小于1；
+插桩开销、7–9次minor fault和事件范围限制均已记录。
+独立仓库main已推送`6a51f32`，未改PIM模拟器或启动Stage533正式实验。
+
+详细记录：[GEMV原始计数、实现路径与比较边界](docs/change-log/2026-10-20-native-gemv-only.md)。
+
 ## 2026-10-20 · 三个新增大模型的 Xeon perf 采集
 
 独立原生仓库新增SmolLM2-135M、Qwen2.5-0.5B-Instruct、SmolLM2-1.7B-Instruct，
