@@ -1,0 +1,20 @@
+dirname: missing operand
+Try 'dirname --help' for more information.
+dirname: missing operand
+Try 'dirname --help' for more information.
+make[1]: 进入目录“/home/xfy/projects/Virtuoso-cpu-prefetch/experiments/translation_oracle/results/recorder-build4/sift”
+[CXX   ] results/recorder-build4/sift/sift_utils.o
+[CXX   ] results/recorder-build4/sift/sift_writer.o
+[CXX   ] results/recorder-build4/sift/zfstream.o
+[LD    ] results/recorder-build4/sift/libsift.a
+make[1]: 离开目录“/home/xfy/projects/Virtuoso-cpu-prefetch/experiments/translation_oracle/results/recorder-build4/sift”
+[CXX   ] results/recorder-build4/obj-intel64/bbv_count.o
+[CXX   ] results/recorder-build4/obj-intel64/emulation.o
+In file included from /home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/source/include/pin/pin.H:23,
+                 from recorder_control.h:5,
+                 from emulation.cc:2:
+/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/include/adaptor/pinrt_adaptor.PH:20:10: fatal error: pinos.h: 没有那个文件或目录
+   20 | #include <pinos.h>
+      |          ^~~~~~~~~
+compilation terminated.
+make: *** [makefile.pin.rules:133：obj-intel64/emulation.o] 错误 1

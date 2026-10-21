@@ -1,0 +1,19 @@
+{
+  "source_commit": "694cea99c70feb2b48ebce449690ddcfe29c20bd",
+  "preexisting_status": "M .gitignore\n M README.md\n M simulator/sniper/common/core/memory_subsystem/parametric_dram_directory_msi/cache_cntlr.cc\n M simulator/sniper/common/core/memory_subsystem/parametric_dram_directory_msi/cache_cntlr.h\n M simulator/sniper/common/core/memory_subsystem/parametric_dram_directory_msi/translation_components/tlb.cc\n M simulator/sniper/common/core/memory_subsystem/parametric_dram_directory_msi/translation_components/tlb.h\n M simulator/sniper/common/core/memory_subsystem/parametric_dram_directory_msi/translation_components/tlb_prefetching/tlb_prefetcher_base.cc\n M simulator/sniper/config/buildconf.sh\n M simulator/sniper/config/sniper.py\n?? experiments/cpu_prefetch/\n?? experiments/tlb_prefetch/\n?? experiments/translation_oracle/\n?? simulator/sniper/config/cpu_prefetch/\n?? simulator/sniper/config/tlb_validation/\n?? simulator/sniper/config/translation_oracle/",
+  "trace": "experiments/cpu_prefetch/data/four-streams.champsim.gz",
+  "trace_bytes": 211168,
+  "trace_sha256": "140dbf7a582e8153ffcec1f39f1cc5a10fb013215486d0a62f952a13000664fe",
+  "scope": "synthetic diagnostic; no LLM, no warmup, approximate 100k instruction hook; instruction+data Oracle",
+  "configuration": "Meteor Lake P-core reference + DDR4-2400 x4; not actual Xeon",
+  "binary_stat": {
+    "bytes": 109936432,
+    "mtime_ns": 1792498889651808066
+  },
+  "source_hashes": {
+    "simulator/sniper/config/translation_oracle/l1_hit.cfg": "448617d128900c8dc82cf8180593c1fab86b9c6e2705669aac847831efa0e02f",
+    "simulator/sniper/config/translation_oracle/base.cfg": "0e46e390f9b918d4facaa7d55290d1428a18e5fab7a23624c169ccc7ec2abdfb",
+    "simulator/sniper/config/translation_oracle/baseline.cfg": "4425e0c8c87640e92fec110de8e9b34701be5b05536b494048466856d453ed97",
+    "simulator/sniper/config/translation_oracle/stlb_hit.cfg": "a188765526e8cd840b4c5c1ec0e5d7f39996f49dbd03150a0db9cd5739bdfd54"
+  }
+}

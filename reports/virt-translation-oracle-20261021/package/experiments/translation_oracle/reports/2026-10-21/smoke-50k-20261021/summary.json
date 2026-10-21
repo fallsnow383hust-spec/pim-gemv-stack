@@ -1,0 +1,32 @@
+[
+  {
+    "case": "baseline",
+    "returncode": 0,
+    "host_seconds": 6.1400197088951245,
+    "instructions": 49831.0,
+    "frontend_instructions": 50004.0,
+    "cycles": 319770.0,
+    "scope": "wiring smoke only; mapping equivalence and LLM ROI not validated",
+    "window_passed": true
+  },
+  {
+    "case": "stlb_hit",
+    "returncode": 0,
+    "host_seconds": 5.0866070199990645,
+    "instructions": 49831.0,
+    "frontend_instructions": 50004.0,
+    "cycles": 310590.0,
+    "scope": "wiring smoke only; mapping equivalence and LLM ROI not validated",
+    "window_passed": true
+  },
+  {
+    "case": "l1_hit",
+    "returncode": 0,
+    "host_seconds": 5.088103138026781,
+    "instructions": 49831.0,
+    "frontend_instructions": 50004.0,
+    "cycles": 310080.0,
+    "scope": "wiring smoke only; mapping equivalence and LLM ROI not validated",
+    "window_passed": true
+  }
+]

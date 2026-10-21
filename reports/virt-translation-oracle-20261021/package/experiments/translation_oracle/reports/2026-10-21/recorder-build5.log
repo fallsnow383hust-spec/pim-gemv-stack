@@ -1,0 +1,35 @@
+dirname: missing operand
+Try 'dirname --help' for more information.
+dirname: missing operand
+Try 'dirname --help' for more information.
+make[1]: 进入目录“/home/xfy/projects/Virtuoso-cpu-prefetch/experiments/translation_oracle/results/recorder-build5/sift”
+[CXX   ] results/recorder-build5/sift/sift_utils.o
+[CXX   ] results/recorder-build5/sift/sift_writer.o
+sift_writer.cc: In function ‘String get_working_path()’:
+sift_writer.cc:112:13: error: ‘getcwd’ was not declared in this scope; did you mean ‘getwc’?
+  112 |    return ( getcwd(temp, MAXPATHLEN) ? String( temp ) : String("") );
+      |             ^~~~~~
+      |             getwc
+sift_writer.cc: In member function ‘uint64_t Sift::Writer::va2pa_lookup(uint64_t)’:
+sift_writer.cc:1087:4: error: ‘off64_t’ was not declared in this scope; did you mean ‘off_t’?
+ 1087 |    off64_t index = vp * sizeof(intptr_t);
+      |    ^~~~~~~
+      |    off_t
+sift_writer.cc:1088:11: error: expected ‘;’ before ‘offset’
+ 1088 |    off64_t offset = lseek64(fd_va, index, SEEK_SET);
+      |           ^~~~~~~
+      |           ;
+In file included from sift_writer.cc:5:
+sift_writer.cc:1089:16: error: ‘offset’ was not declared in this scope; did you mean ‘off_t’?
+ 1089 |    sift_assert(offset == index);
+      |                ^~~~~~
+sift_assert.h:36:29: note: in definition of macro ‘sift_assert’
+   36 | #define sift_assert(expr) ((expr) ? __ASSERT_VOID_CAST (0) : __sift_assert_fail (__STRING(expr), __FILE__, __LINE__, __ASSERT_FUNCTION))
+      |                             ^~~~
+sift_writer.cc:1091:19: error: ‘read’ was not declared in this scope; did you mean ‘fread’?
+ 1091 |    ssize_t size = read(fd_va, &pp, sizeof(intptr_t));
+      |                   ^~~~
+      |                   fread
+make[1]: *** [makefile.pin:22：sift_writer.o] 错误 1
+make[1]: 离开目录“/home/xfy/projects/Virtuoso-cpu-prefetch/experiments/translation_oracle/results/recorder-build5/sift”
+make: *** [makefile.pin.rules:137：sift/libsift.a] 错误 2

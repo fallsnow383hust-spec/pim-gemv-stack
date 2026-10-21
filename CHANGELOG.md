@@ -2,6 +2,15 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-21 · Xeon 大页配对与 Virtuoso Oracle 迁入
+
+三个完整 decode 负载完成 18 次预验收、174 次原生采集，保留 144 份 perf 与实际页覆盖率。
+135M 耗时增加 2.46%，Qwen0.5B 减少 3.04%，Smol1.7B 减少 5.87%；不是理想 TLB Oracle。
+模拟 Oracle 已进入既有 Virtuoso 仓库，三路径合成检查通过；完整 LLM Oracle 尚未启动，SIFT/Pin 4 兼容与轨迹验收待完成。
+独立 Xeon 分支已推送 `0c7168b`，Virtuoso 本地/服务器提交 `aa0b578`，自有远端地址待提供。
+
+详细记录：[两条路线、完整证据和比较边界](docs/change-log/2026-10-21-native-thp-virtuoso-oracle.md)。
+
 ## 2026-10-20 · 模型内部 GEMV 单独测量
 
 独立Xeon仓库新增权重GEMV入口/出口计数，四模型24次对照验收、
