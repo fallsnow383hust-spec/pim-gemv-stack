@@ -27,3 +27,5 @@ WCPI=WALK_ACTIVE/instructions，不是活动占比或stall CPI；PTW PKI=WALK_CO
 报告位于独立仓库`reports/phase-a-2026-10-21/REPORT.md`，含comparison.csv、每条件phase-a-metrics.json、36份原始CSV、gate/页覆盖/内存证据、来源哈希。模型未复制或重hash；结束后磁盘空闲约58.413GiB，native目录约157.83MiB，获批24/56/32GiB及256MiB边界复查通过。
 
 先前native的79159b2与本项目4cf5522普通push都因GitHub连接/低速超时失败；公开站点复查仍超时。本条写入时本地已保存、GitHub未同步最新结果；收尾将再尝试普通push并明确实际结果。此前834bfcb/0009dcf仅为已推送的准备版本，不代表完整报告已上云。完整LLM Virtuoso Oracle和PIM Stage533正式实验仍未启动。
+
+收尾核验：native本地及服务器已对齐17d3715，服务器工作区干净；部署前的本轮未提交文件保存在服务器stash `1f4ff30f3665571364569fb399403c3a3dd820c6`，所有ignored运行目录保留。服务器报告355项SHA256和导出器源码哈希均匹配。native推送17d3715再次低速超时，本项目推送3b9a060连接被重置，故最新结果/日志仍为本地已保存、GitHub未同步；没有force push或向服务器传送认证信息。
