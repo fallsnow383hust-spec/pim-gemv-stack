@@ -8,6 +8,7 @@
 135M 耗时增加 2.46%，Qwen0.5B 减少 3.04%，Smol1.7B 减少 5.87%；不是理想 TLB Oracle。
 模拟 Oracle 已进入既有 Virtuoso 仓库，三路径合成检查通过；完整 LLM Oracle 尚未启动，SIFT/Pin 4 兼容与轨迹验收待完成。
 独立 Xeon 分支已推送 `0c7168b`，Virtuoso 本地/服务器提交 `aa0b578`，自有远端地址待提供。
+本项目总日志保存在 `codex/xeon-thp-oracle-20261021`；两次 GitHub 推送连接失败，当前本地已保存、此项目 GitHub 未同步。
 
 详细记录：[两条路线、完整证据和比较边界](docs/change-log/2026-10-21-native-thp-virtuoso-oracle.md)。
 

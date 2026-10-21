@@ -41,3 +41,5 @@ THP 权重覆盖率 99.75%–99.99%，4 KiB 组为 0%。初次 Qwen 仅约 90.40
 本机到 GitHub 初期多次连接失败，服务器私有仓库读取缺少现成认证；原生 main 推送又被自动审批拒绝（远端未核验、结果文件较多）。改用独立 codex 分支后网络恢复，普通 push 成功，未强推、未合并默认分支。
 
 Virtuoso origin 是 CMU-SAFARI 上游；没有向其推送用户实验，已询问用户自己的 GitHub 地址。该仓库代码和提交已保存在本地及服务器，本项目保存可审查的小型交接副本；**不能把项目副本同步描述成用户 Virtuoso fork 已同步**。完整大模型 Oracle 仍需解决录制与一致性验收后才能正式执行。
+
+**最终同步核验**：原生 `xeon-llm-perf` 的 `codex/page-policy-20261021` 已成功推送至 `0c7168b`，服务器同一提交。Virtuoso 本地/服务器均为 `aa0b578`，未推送上游。PIM 总项目独立分支 `codex/xeon-thp-oracle-20261021` 两次普通 push 均在连接 GitHub 443 时超时，因此此项目为 **本地已保存、GitHub 未同步**。这不撤销已成功推送的原生仓库结果。最终现场检查没有 page_policy/run_smoke/build_recorder 运行进程，磁盘剩余 72.63 GiB；不自动恢复或重跑正式实验。
