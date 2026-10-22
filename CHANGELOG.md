@@ -2,6 +2,13 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-22 · ASAP条件估计与Utopia原生负载子集
+
+独立Xeon仓库完成98次正式、最终7次gate；GUPS/XSBench小页STLB MPKI约17–76，明显高于既有LLM。9GB XSBench THP未通过页覆盖门槛，失败保留，仅有小页正式结果。
+ASAP形式的7B条件投影约2%耗时下降（假设消去一半关键路径walk成本）；不能将既有约4%大页收益全当纯walk损失，也不拼接GEMV/14B缺失配对。
+独立仓库分支`codex/larger-model-perf-20261021`，提交`485a276`已同步本地/服务器/GitHub，1209报告文件哈希一致，实验已结束。
+[完成摘要](reports/xeon-asap-utopia-20261022/REPORT.md)；[完整变更日志](docs/change-log/2026-10-22-asap-utopia.md)。
+
 ## 2026-10-22 · 7B/14B GEMV-only 扩展与 L1 TLB 路径补充
 
 新增12次gate与48次正式PMU全部完成，旧96次仅复算L1路径等指标。7B/14B的GEMV时间占比99.314%/99.114%，读L1路径代理0.394867/0.337642 MPKI；GEMV是当前decode主要耗时对象，但不等于翻译占同样比例。
