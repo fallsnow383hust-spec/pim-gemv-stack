@@ -2,7 +2,7 @@
 
 2026-10-22，新完成12次原程序/插桩gate与48次正式PMU，旧四模型96次只重新计算指标，未重跑。
 完整报告、原始计数与手算示例已保存于本地 `standalone/xeon-llm-perf/reports/gemv-large-2026-10-22` 和服务器。
-[GitHub发布目标（待同步）](https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/codex/larger-model-perf-20261021/reports/gemv-large-2026-10-22/REPORT.md)：三次普通push因网络失败，当前不能声称新报告已在GitHub发布。
+[GitHub完整报告](https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/codex/larger-model-perf-20261021/reports/gemv-large-2026-10-22/REPORT.md)已发布。前三次普通push网络失败，恢复后重试成功，失败经过保留于日志。
 
 | 模型 | GEMV/token | GEMV ms/token | 占插桩decode时间 | 读L1路径代理MPKI | 退休读写STLB-miss MPKI | 读PTW PKI | 读walker活跃比例 |
 |---|---:|---:|---:|---:|---:|---:|---:|
