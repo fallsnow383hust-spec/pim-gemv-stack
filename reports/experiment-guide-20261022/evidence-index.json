@@ -1,0 +1,201 @@
+{
+  "date": "2026-10-22",
+  "native_commit": "485a276752c1594863bb68d3ca9f1a77802155c7",
+  "parent_preparation_commit": "d1bd9e8",
+  "scope": "Read-only synthesis of saved results; no new experiments; no large data hashing",
+  "source_files": [
+    {
+      "key": "R1",
+      "title": "阶段 A 的配对结果",
+      "path": "standalone/xeon-llm-perf/reports/phase-a-2026-10-21/REPORT.md",
+      "sha256": "619d33b424ddd4334c2c4dae4dff78ac2fc0e936274cceed592b467b0ed94a66",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/phase-a-2026-10-21/REPORT.md"
+    },
+    {
+      "key": "R2",
+      "title": "六模型 GEMV 对比",
+      "path": "standalone/xeon-llm-perf/reports/gemv-large-2026-10-22/REPORT.md",
+      "sha256": "1884b8ed867161d7268a448cf3c59faf13b3a10e3d92a654aa480076301bfdd8",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/gemv-large-2026-10-22/REPORT.md"
+    },
+    {
+      "key": "R3",
+      "title": "科学计算真机报告",
+      "path": "standalone/xeon-llm-perf/reports/scientific-2026-10-20/REPORT.md",
+      "sha256": "cd480c720393af0ace32e2849c3cc9ff6ea6a89f930c3f4cb98bc9f0fba28b27",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/scientific-2026-10-20/REPORT.md"
+    },
+    {
+      "key": "R4",
+      "title": "ASAP 估计与 Utopia 子集",
+      "path": "standalone/xeon-llm-perf/reports/asap-utopia-2026-10-22/REPORT.md",
+      "sha256": "4b77405abbcc1eab25aa18c05979357f2a193451a65dfed5e2c356230382d58c",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/asap-utopia-2026-10-22/REPORT.md"
+    },
+    {
+      "key": "R5",
+      "title": "14B 页策略未完成记录",
+      "path": "standalone/xeon-llm-perf/reports/model14b-incomplete-2026-10-21/REPORT.md",
+      "sha256": "7097b89cc32e0890d1bb200d432b56f01697fe05108d0d966787ec2cd551d14d",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/model14b-incomplete-2026-10-21/REPORT.md"
+    },
+    {
+      "key": "R6",
+      "title": "测量方法",
+      "path": "standalone/xeon-llm-perf/docs/MEASUREMENT_METHOD.md",
+      "sha256": "3ee3028c5b8a6c4479f1b5e3e42d01011cc7ca4a3d12b3d7c6cee0b81a52caf9",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/docs/MEASUREMENT_METHOD.md"
+    },
+    {
+      "key": "R7",
+      "title": "首批 GEMV 测量",
+      "path": "standalone/xeon-llm-perf/reports/gemv-only-2026-10-20/REPORT.md",
+      "sha256": "9bd56cc9f078a366a92c1c2c4661ac6ccd003ec54cf30edd4472299c43d2d152",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/gemv-only-2026-10-20/REPORT.md"
+    },
+    {
+      "key": "R8",
+      "title": "有界 PIM 后端记录",
+      "path": "docs/change-log/2026-10-19-stage533-bounded-pim.md",
+      "sha256": "393ee719fc2f41a957ec52036f37d396f790ded80af94fa2c0c624410b842f5d",
+      "url": "https://github.com/fallsnow383hust-spec/pim-gemv-stack/blob/codex/larger-native-budget-20261021/docs/change-log/2026-10-19-stage533-bounded-pim.md"
+    },
+    {
+      "key": "R9",
+      "title": "页策略与 Virtuoso Oracle 记录",
+      "path": "docs/change-log/2026-10-21-native-thp-virtuoso-oracle.md",
+      "sha256": "ff3922bbd6afb46ac69c2c67dc8af822da587e5eb4bc07c677faeb914b3da6f1",
+      "url": "https://github.com/fallsnow383hust-spec/pim-gemv-stack/blob/codex/larger-native-budget-20261021/docs/change-log/2026-10-21-native-thp-virtuoso-oracle.md"
+    },
+    {
+      "key": "R10",
+      "title": "旧长窗口 trace 删除记录",
+      "path": "docs/change-log/2026-10-22-delete-old-long-traces.md",
+      "sha256": "0b7abdb77d30bf11be3dbd5ef8dc3fb85caf28cc9665a0e7e1ecda0d77739a88",
+      "url": "https://github.com/fallsnow383hust-spec/pim-gemv-stack/blob/codex/larger-native-budget-20261021/docs/change-log/2026-10-22-delete-old-long-traces.md"
+    },
+    {
+      "key": "R11",
+      "title": "初始真机环境与基线",
+      "path": "standalone/xeon-llm-perf/reports/2026-10-20/REPORT.md",
+      "sha256": "ac4be51286644bea7ac75c4439f55c3851c5721a9b87a4f2df0756006c3cc3be",
+      "url": "https://github.com/fallsnow383hust-spec/xeon-llm-perf/blob/485a276752c1594863bb68d3ca9f1a77802155c7/reports/2026-10-20/REPORT.md"
+    },
+    {
+      "key": "phase",
+      "path": "standalone/xeon-llm-perf/reports/phase-a-2026-10-21/comparison.csv",
+      "sha256": "dfd462867159f8a3828f1eeda884a7f10c64eaf160bbf24d480d428e0ca9bf52"
+    },
+    {
+      "key": "gemv",
+      "path": "standalone/xeon-llm-perf/reports/gemv-large-2026-10-22/comparison/comparison.csv",
+      "sha256": "aedd5dcd2c1f9b2460108195b8d6aba318a4751f94848dc996eda0b3a2ac6517"
+    },
+    {
+      "key": "utopia",
+      "path": "standalone/xeon-llm-perf/reports/asap-utopia-2026-10-22/native/comparison.csv",
+      "sha256": "f330e766a08947ce83e671f19cbac37acdeceab811e8329d2e7b35c626361d48"
+    },
+    {
+      "key": "science",
+      "path": "standalone/xeon-llm-perf/reports/scientific-2026-10-20/summary.json",
+      "sha256": "bddf5f57b1f019bad941b1f7022233f1c37be78b7f901592c24de4bbdf2ddfcd"
+    },
+    {
+      "key": "src/decode.cpp",
+      "path": "standalone/xeon-llm-perf/src/decode.cpp",
+      "sha256": "382444435c5e2290684d257fc63fc38dbf48a4aaea6e7e57f11397701384b98b"
+    },
+    {
+      "key": "src/perf_window.h",
+      "path": "standalone/xeon-llm-perf/src/perf_window.h",
+      "sha256": "2d567fb7e407af9387d32c6936f20311949d2112b5e243e8b2745cd5616fb8d4"
+    },
+    {
+      "key": "src/gemv_counters.cpp",
+      "path": "standalone/xeon-llm-perf/src/gemv_counters.cpp",
+      "sha256": "f2be9ebddd22bef4588477859b235b5a39f02244ed01580a49d4a2cf3818067d"
+    },
+    {
+      "key": "src/page_policy.cpp",
+      "path": "standalone/xeon-llm-perf/src/page_policy.cpp",
+      "sha256": "9df9ef95411fe9ddf9f9f0a3479fbabd5ac57a2de4a30523c3a45068a5ede43b"
+    },
+    {
+      "key": "scripts/experiment.py",
+      "path": "standalone/xeon-llm-perf/scripts/experiment.py",
+      "sha256": "5b9d1cdb7067153be7e4b77513607c89c77a1730aa2614f1d9bba0514860fa0d"
+    },
+    {
+      "key": "scripts/gemv_profile.py",
+      "path": "standalone/xeon-llm-perf/scripts/gemv_profile.py",
+      "sha256": "1fd602e487bc82bb8df606c220fe46a60bd9ee5fb747960f5d72a11ac5d6a26e"
+    },
+    {
+      "key": "scripts/page_policy.py",
+      "path": "standalone/xeon-llm-perf/scripts/page_policy.py",
+      "sha256": "10ef5e5a091e92613523334d9f7e180b97d6c712ec1f3c2e060de84cb7d5820c"
+    },
+    {
+      "key": "scripts/phase_a.py",
+      "path": "standalone/xeon-llm-perf/scripts/phase_a.py",
+      "sha256": "e2a05cbf7ce68685d623fe88eea7fa94ee6427209355b88ef1c10b3e12f9c6cd"
+    },
+    {
+      "key": "scripts/compare_gemv_translation.py",
+      "path": "standalone/xeon-llm-perf/scripts/compare_gemv_translation.py",
+      "sha256": "ad2eb8aa98f8fcc8980f7a80de723800f8ef9b9992755695f0e0e15d0baf95fa"
+    },
+    {
+      "key": "scripts/export_utopia_native.py",
+      "path": "standalone/xeon-llm-perf/scripts/export_utopia_native.py",
+      "sha256": "7dbc28b6e7d1c6f45359fd8fedc119fa5f78e789d2e5818c86f4194239955123"
+    },
+    {
+      "key": "scripts/scientific.py",
+      "path": "standalone/xeon-llm-perf/scripts/scientific.py",
+      "sha256": "e4f46242f8db8082311557d370ca51c003113453c6b203ac9ba06f2ff95fd5b0"
+    },
+    {
+      "key": "scripts/utopia_native.py",
+      "path": "standalone/xeon-llm-perf/scripts/utopia_native.py",
+      "sha256": "6c0a6582237b6bf0e5318872bb0d836f9593873d4c0b110056e9419d29e8e43b"
+    },
+    {
+      "key": "scripts/verify_isa.py",
+      "path": "standalone/xeon-llm-perf/scripts/verify_isa.py",
+      "sha256": "ff18801de0e5a735b03a917150b346ec046360a9add5da85294ea9aa8146a193"
+    },
+    {
+      "key": "configs/phase-a-20261021.json",
+      "path": "standalone/xeon-llm-perf/configs/phase-a-20261021.json",
+      "sha256": "c3b9be31455220d9d2d1dfe7dee8c7fbf58fcd701b686ede1787a870f2cc2c0b"
+    },
+    {
+      "key": "configs/gemv-large-20261022.json",
+      "path": "standalone/xeon-llm-perf/configs/gemv-large-20261022.json",
+      "sha256": "6dbc861427778b237cca2a59974d2eaed8b9903b1485e19ffc6e791e4e2f7734"
+    },
+    {
+      "key": "configs/utopia-native-20261022.json",
+      "path": "standalone/xeon-llm-perf/configs/utopia-native-20261022.json",
+      "sha256": "ad472349ff15e97472d619faebd5afa8e363fa355daeb37079243e4ec8093f97"
+    }
+  ],
+  "numeric_checks": {
+    "14b_first_read_l1_proxy": 0.28809604279755896,
+    "14b_first_read_ptw_pki": 0.010968344115308594,
+    "14b_first_read_wcpi": 0.0019530185653480125,
+    "14b_first_read_active_percent": 0.04976145303053381,
+    "14b_first_read_walks_per_token": 18939.875,
+    "14b_first_combined_stlb_mpki": 0.011536315893772468,
+    "7b_a_pair5_time_reduction_percent": 4.263487688344359,
+    "gups8g_first_combined_stlb_mpki": 76.18020799101502
+  },
+  "table_rows": {
+    "phase_a": 10,
+    "gemv": 6,
+    "utopia": 7,
+    "scientific": 5
+  }
+}
