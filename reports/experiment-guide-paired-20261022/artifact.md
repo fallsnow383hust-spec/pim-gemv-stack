@@ -1,0 +1,18 @@
+# Word update execution contract
+Retained reference: C:/pim_gemv/reports/experiment-guide-20261022/地址翻译实验结果与代码导读.docx
+SHA256: 58fc66c4e3897d9a7255197f71be124d2a34f0d7eba86192b16720ed042aeca8
+28 pages, 1 section, 27 chapters, 23 tables, 4 native OMML equations and 4 figures. Original remains unchanged. Existing reference render and individual visual review: reports/experiment-guide-20261022/QA.json and .tmp/experiment-guide-20261022 page PNGs. Current source hash reverified, so retained reference renders remain applicable. Current section/style/field audits recorded alongside this contract.
+
+Page system: Letter portrait8.5x11 inches; left/right0.72,top0.66,bottom0.64; header/footer distances0.28. One section, same first/odd/even furniture. Header Microsoft YaHei8pt, black. Footer right,8pt, date text followed by PAGE field; date is an editable slot, field retained and refreshed in Word render; updateFields=true for future opening.
+
+Type: Microsoft YaHei including EastAsia. All heading/title styles black. Normal11pt,line1.20,after7pt; Title27pt bold,after14; Subtitle14,notbold,after10; Heading1 19pt bold,before0after12; Heading2 13,before11after6; Heading3 11.5,before8after5. Heading styles keepNext; chapter headings pageBreakBefore. Caption9pt,before4after9. Existing styles remain exact. Code snippetsConsolas9,EastAsiaYaHei. No new theme or design system.
+
+Patterns: cover with title/subtitles/date/4 conclusions and boundary; chapters2-27 mostly one-page prose/table/diagram mixes; chapter1 navigation; source links after sections; original4 figures and4 equations preserved. Original chapter and page flow preserved except local date/status edits and existing results-navigation row update. New chapters28-31 follow same chapter/table/prose styles, may span multiple pages with repeating table headers.
+
+Tables: centered fixed widths totaling6.95in, no fixed row heights, no row splitting; header repeated. BordersD9D9D9 size5, header273E50 whitebold, alternatingbodyF1F4F6/FFFFFF. Cellpad85twips all sides, verticalcenter,line1.12, paragraphafter0. Firstcolumn/narrativeleft, shortnumericcenter. New tables may vary column grids by content; do not shrink body to fit. Preserve existing23 tables except results-navigation/status row edits.
+
+Content slots and package inventory: template-package.json records exact body paragraph indices, semantic prefix anchors, editable table locations and every package part SHA. Only document XML/relationships, footer date XML and settings updateFields may change. No customXML/content controls/other package parts are to be reconstructed; retain headers, styles, numbering, theme, originalmedia and equations. New results must derive from complete accepted pairs and final native commit; no placeholders or speculative completion.
+
+Fidelity gate: compare all preserve-exact package parts; compare source/final section geometry; ensure31chapters, original4equations/4figures and originalbodycontent except declarededits survive. Run packagedrender and diagnose failure before fallback; hiddenWordCOM thenPoppler permitted when LibreOffice absent. Inspect everyfinalpage, check tablecontinuations, footerdate/pages, glyphs, clipping and newchapterflow. Page PNGs/PDF internalonly; deliverDOCX. Update QA with actualcounts/hashes and inspectstatus; no claimedQA beforeinspection.
+
+Render revision: the first appended navigation row caused an orphan source-only page. Reuse the existing results-navigation row instead, with the new chapter range in the existing explanation cell; retain original row count. New source links use the reference blue and 9pt size.

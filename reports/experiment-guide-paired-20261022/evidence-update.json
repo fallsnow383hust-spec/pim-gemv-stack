@@ -1,0 +1,232 @@
+{
+  "native_commit": "b44bdce020d8d7f0fce7b702bd36af7b9ac73207",
+  "completed_date": "2026年10月23日",
+  "formal_runs": 224,
+  "gate_runs": 80,
+  "source_files": [
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-first-2026-10-22\\overview.json",
+      "sha256": "920e86d16ef5eff4bb2498a680c610b2f6a24485a000a13538b0033e0021730a"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-first-2026-10-22\\acceptance.json",
+      "sha256": "5e44e7d469e307004d07038dbfefb2817ccef9a2752e3176e37b32e2bc8232a3"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-first-2026-10-22\\build.json",
+      "sha256": "2c621d7c69fc3c02a684521e94871522d4f9131b964e0c0aded86102da271d94"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-first-2026-10-22\\comparison.csv",
+      "sha256": "629487a3e0196c4fff45f8e3c5e92d499791721b6393ca44a63076906cef08b2"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-first-2026-10-22\\REPORT.md",
+      "sha256": "d00095a1d7c30ea7c88a6e8d8ba29dfe8d1f72ffa68cf6815d09e4188986760b"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-first-2026-10-22\\SHA256.json",
+      "sha256": "395c65c8c7d476f60a72d59958dc9e1cff119836d88fa5c4c0d8fccac0a7b86d"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-rest-2026-10-22\\overview.json",
+      "sha256": "3afb51323acb9c614f071432f14f9d4ea1f8c34af84c95d52a7d8d55eeb39cf1"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-rest-2026-10-22\\acceptance.json",
+      "sha256": "b75b1ea47996c038601db1bef25484f075caed1d61e72cc3147df5e4e04ae6d2"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-rest-2026-10-22\\build.json",
+      "sha256": "2c621d7c69fc3c02a684521e94871522d4f9131b964e0c0aded86102da271d94"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-rest-2026-10-22\\comparison.csv",
+      "sha256": "c954b242e77320f6716273acb35ea2aa1b322d8e38505ee6c2df671ce8af25f6"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-rest-2026-10-22\\REPORT.md",
+      "sha256": "300bac8b9b65d9a3520a7d0de4c70497c9e5a446b3400101b22c1e28eaf6ab95"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-rest-2026-10-22\\SHA256.json",
+      "sha256": "be31116b150b0279cce4dafc1efedee00c610068c0c8eb5726b73cbfb5374fcb"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-14b-2026-10-23\\overview.json",
+      "sha256": "d9bd65a60551ab07c9e408777553fd3a21a8d2dcdcda46814b8f43068ee59830"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-14b-2026-10-23\\acceptance.json",
+      "sha256": "ed2813869a75e4372d24706287c6c3a13c103cea59927b117f5a7c779705a803"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-14b-2026-10-23\\build.json",
+      "sha256": "b1456d44659afd948002d5e75742814787b16777ebd2c1342df1f172dc828a88"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-14b-2026-10-23\\comparison.csv",
+      "sha256": "3bb5958e5ea2651f6ea4d6687bdf5f3cf14ad3dab7507c81ca9c5dc1b2a18c33"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-14b-2026-10-23\\REPORT.md",
+      "sha256": "3cf9bdb02b6ccab398afe4d338c5fef8c5ffe4355236d1b61ffe262ebbbb9501"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-gemv-14b-2026-10-23\\SHA256.json",
+      "sha256": "d710f298b927ab32244390afe3711ff3006ff1bb12ae3936ddfb0d0dc749eb3d"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-a-2026-10-23\\overview.json",
+      "sha256": "2b87f994151cb12f20878cbef300c26ce5839f9cf528723e04a9bb2f30ca62b9"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-a-2026-10-23\\acceptance.json",
+      "sha256": "1762a6f6857ed480356361e7970ff5da819093f51500296553450f4ab8dbe438"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-a-2026-10-23\\build.json",
+      "sha256": "1436c7885b07bde23f4a96582a61de3c45639d7d1115610a5fe050214c0d4d5e"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-a-2026-10-23\\comparison.csv",
+      "sha256": "21491afd71a0d09aefde4d3f2c920e84b87aa600b83e8b13b031b6219dd6eba7"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-a-2026-10-23\\REPORT.md",
+      "sha256": "61af04f562d869fdcecefe2532ca1e593ae1a90b0ed37ffc91bf285238f46556"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-a-2026-10-23\\SHA256.json",
+      "sha256": "e960b32eb5a97a8ca68ee4ffb9ed0d9e48b8253226ce6539c45d6a2aba7529ae"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-b-2026-10-23\\overview.json",
+      "sha256": "4c61d1d1610c6d97e64576e3c3fb3e3860f01b561e9691ca062927ec97476ca9"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-b-2026-10-23\\acceptance.json",
+      "sha256": "e5cae12af4e10da66fc54f2c0ee55ed5e489b5c5b99b88a7dc09f6d93c61b241"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-b-2026-10-23\\build.json",
+      "sha256": "1436c7885b07bde23f4a96582a61de3c45639d7d1115610a5fe050214c0d4d5e"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-b-2026-10-23\\comparison.csv",
+      "sha256": "ea118537d9e8a787f98c537a701dcd69491f11bc0b52cf413f611079360ea27e"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-b-2026-10-23\\REPORT.md",
+      "sha256": "a7bb0a59bb4341134b49e17fb9205da657e6703df71bdc1928feacb7040a0457"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-decode-14b-b-2026-10-23\\SHA256.json",
+      "sha256": "0a693a98c3bc2d319dd257179a94cc7e7770a50410ec610323488ca71e02ed10"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-fault-diagnostics-2026-10-22\\REPORT.md",
+      "sha256": "c379a6dd570e7ca1ebe1815129c4de5efdf172eb316c09ed0b343aa08667f659"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-fault-diagnostics-2026-10-22\\overview.json",
+      "sha256": "192ac74b9a0ba65c287d9ef73e15bbb3311bdcbfd9b2dea007727ce2c76dcb3c"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-fault-diagnostics-2026-10-22\\SHA256.json",
+      "sha256": "4b6c9fa02c36c8d4915385d2bf64ed8403241f1489fd1e36228583a37df5fdc1"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-failures-2026-10-22\\README.md",
+      "sha256": "8c6e80ce961605334217a86ca079e60057aa638760967abc1fc4578a7cf9b4ea"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-failures-2026-10-22\\SHA256.json",
+      "sha256": "d1cdc745aaffd77a2b2962c62ba64634daa94380e223d9cd21c81b6dade459ab"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-completion-2026-10-22\\acceptance.json",
+      "sha256": "62449393b5856d504d8f3354d5dad9d307f3d7bd371c7d929f930674286efbbe"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-14b-a-2026-10-22\\acceptance.json",
+      "sha256": "48796688699e36bc9ce94f3746e18599c04301fa3340a9ecabd9062b295e14e7"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-14b-a-2026-10-22\\overview.json",
+      "sha256": "4f10c15e7f76d203ac4d13c4de1836c64a7e138acce0008c5cb353724ffaeae6"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-14b-a-2026-10-22\\SHA256.json",
+      "sha256": "b3518917b9dbcae667e082d2940080a0de9603253aae9c1907d25503f022be38"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-heap-diagnostics-2026-10-22\\REPORT.md",
+      "sha256": "1c70f1acf53fa131357550b1ebc54bc49732bffbcc23507d7c03e6f5b8da8287"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-heap-diagnostics-2026-10-22\\overview.json",
+      "sha256": "26b0703b982e908cd0fbb971c88050b81fa7a343efddedeccabfa08b2b222780"
+    },
+    {
+      "path": "standalone\\xeon-llm-perf\\reports\\paired-heap-diagnostics-2026-10-22\\SHA256.json",
+      "sha256": "b967a20788bcdc9cadf7f672b1bc1f895bf0d7e5ee0c29dc81b32650c21ec929"
+    },
+    {
+      "path": "reports\\experiment-guide-20261022\\地址翻译实验结果与代码导读.docx",
+      "sha256": "58fc66c4e3897d9a7255197f71be124d2a34f0d7eba86192b16720ed042aeca8"
+    }
+  ],
+  "inline_changes": [
+    {
+      "before": "资料截止 2026年10月22日",
+      "after": "资料截止 2026年10月23日  同版页配对补充版"
+    },
+    {
+      "before": "4  14B 的 GEMV 测量已完成，14B 大页对照仍不完整；Virtuoso 只有小型合成验收，完整大模型 Oracle 尚未启动。三类结果不能混写。",
+      "after": "4  本版已补齐六模型 GEMV 页对照及 14B 完整 decode 页对照，新增结果见第28至31章。Virtuoso 完整大模型 Oracle 尚未完成；大页效果仍不能称为纯翻译收益。"
+    },
+    {
+      "before": "本次仅整理和复算既有小型结果文件，没有启动新实验。原始报告、失败记录和数据保持原位。手册中的“我们”指项目已有工作，不代表读者亲自完成过每一项；面试陈述应按本人实际参与范围调整。",
+      "after": "前27章保留已有实验与代码导读，本版对过时状态作日期说明，并增加本轮真实运行的配对结果。原版、历史数据和失败记录保留。面试陈述应按本人实际参与范围调整。"
+    },
+    {
+      "before": "本次手册的生成工具是 Python、python-docx 与版式渲染工具，它们只整理证据，不属于被测 workload，也没有重新运行模型。",
+      "after": "手册生成使用 Python、python-docx 与版式渲染工具；它们只整理证据。模型运行由独立实验脚本执行。本版新增运行的范围和验收见第28至31章。"
+    },
+    {
+      "before": "高约束页对照还要求 ROI 零缺页与真实大页覆盖；GEMV-only 的合同允许并报告 minor fault，但不允许 major 或进程 swap。不同活动的门槛在正式运行前规定，因此不能把所有报告都称为“零缺页实测”。",
+      "after": "旧页对照要求 ROI 零缺页和真实大页覆盖；旧 mmap GEMV 合同允许并报告 minor fault。新增同版 GEMV 页对照也要求零缺页。各批次门槛不同，详见第31章。"
+    },
+    {
+      "before": "GEMV-only 尚无同版算子级页配对，所以不能把约 99% 占比乘另一个版本的约 4% 就称为实测 GEMV 翻译收益。后续需要算子级配对或严谨的模拟器 Oracle，并检查 PIM 改变计算与重叠后关键路径是否迁移。",
+      "after": "这是补充前的证据缺口。本版第28至30章已新增同版算子页配对，可计算 GEMV 的页策略效果；约99%的旧占比仍不能与另一版本时间差拼接，也不能直接外推 PIM 收益。"
+    },
+    {
+      "before": "21  未完成项与复现边界",
+      "after": "21  历史失败与复现边界"
+    },
+    {
+      "before": "14B 停止的原因",
+      "after": "旧版14B停止的原因"
+    },
+    {
+      "before": "一次诊断未复现，未定位具体缺页对象。释放磁盘与 GEMV 另一次活动成功都不等于这个根因已修复。目前不能报告 14B 的 4k/THP 收益。",
+      "after": "以上是旧14B失败记录，缺页根因未被该诊断定位。本版新增独立完整配对，结果见第28至31章；旧失败前缀仍不进入新统计。成功运行也不等于证明了旧故障的唯一根因。"
+    },
+    {
+      "before": "“工程上我保留源码版本、构建哈希、输入合同、原始 CSV 和失败记录，对缺失事件、swap、页覆盖和窗口错误做门槛检查。仍未完成的 14B 大页对照和完整模拟器 Oracle 会单独报告，不混进完成结果。”",
+      "after": "“工程上我保留版本、构建哈希、输入合同、原始计数和失败记录，检查缺失事件、swap、页覆盖和窗口错误。现在已补齐14B与GEMV页对照，完整模拟器Oracle仍未完成；两者明确区分。”"
+    },
+    {
+      "before": "先补齐同一算术版本的算子级页配对，并增加足够重复、观察频率与干扰；再按热点和数据路径判断是否值得改布局、预取或算子实现。任何代码优化都需同版正确性和性能对照，不能用换了工作量的更快结果作证明。",
+      "after": "本版已补齐同版算子页对照。下一步应观察计时离散度、频率与干扰，再按热点判断是否值得改布局、预取或实现。代码优化仍需独立正确性和性能对照，不能拿改变工作量的结果证明收益。"
+    },
+    {
+      "before": "本轮整理没有启动任何上表中的活动。文档表格从已保存 CSV/JSON 与报告生成，原件留在原目录，新的来源索引和生成脚本与 Word 同目录保存。",
+      "after": "上表保留补充前的批次关系。本版随后新增224次正式配对运行和80次最终预验收，另保留资源中止、ROI缺页拒绝和独立诊断，详见第28至31章。旧报告原件与失败证据均保持原位。"
+    }
+  ],
+  "original_preserved": true,
+  "output_sha256": "a76725977a72ebe5ad002267edac6f409c5cd7ffa53cbe33b0e1f0bb20a75435"
+}

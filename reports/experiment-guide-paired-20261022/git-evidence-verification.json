@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "commit": "b44bdce020d8d7f0fce7b702bd36af7b9ac73207",
+  "archive_sha256": "b388cc89b2f84891f69da9323cfe54fa295be3066dc8c84ffcf0ef831a00a226",
+  "manifests": [
+    {
+      "manifest": "reports/paired-14b-a-2026-10-22/SHA256.json",
+      "files": 330
+    },
+    {
+      "manifest": "reports/paired-completion-2026-10-22/SHA256.json",
+      "files": 6
+    },
+    {
+      "manifest": "reports/paired-decode-14b-a-2026-10-23/SHA256.json",
+      "files": 396
+    },
+    {
+      "manifest": "reports/paired-decode-14b-b-2026-10-23/SHA256.json",
+      "files": 395
+    },
+    {
+      "manifest": "reports/paired-failures-2026-10-22/SHA256.json",
+      "files": 1347
+    },
+    {
+      "manifest": "reports/paired-fault-diagnostics-2026-10-22/SHA256.json",
+      "files": 39
+    },
+    {
+      "manifest": "reports/paired-gemv-14b-2026-10-23/SHA256.json",
+      "files": 496
+    },
+    {
+      "manifest": "reports/paired-gemv-first-2026-10-22/SHA256.json",
+      "files": 1221
+    },
+    {
+      "manifest": "reports/paired-gemv-rest-2026-10-22/SHA256.json",
+      "files": 819
+    },
+    {
+      "manifest": "reports/paired-heap-diagnostics-2026-10-22/SHA256.json",
+      "files": 85
+    }
+  ],
+  "verified_file_entries": 5134,
+  "scope": "Only small published paired experiment evidence; no model or large trace reads"
+}

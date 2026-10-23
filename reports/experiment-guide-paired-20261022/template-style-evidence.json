@@ -1,0 +1,170 @@
+{
+  "input": "C:\\pim_gemv\\reports\\experiment-guide-20261022\\\u5730\u5740\u7ffb\u8bd1\u5b9e\u9a8c\u7ed3\u679c\u4e0e\u4ee3\u7801\u5bfc\u8bfb.docx",
+  "fonts_by_char_count": {
+    "Consolas": 460
+  },
+  "direct_run_formatting_runs": 676,
+  "direct_paragraph_formatting_paragraphs": 574,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 4,
+      "text": "\u8d44\u6599\u622a\u6b62 2026\u5e7410\u670822\u65e5",
+      "style": "Normal"
+    },
+    {
+      "para_index": 20,
+      "text": "\u4e0d\u8981\u628a\u4e24\u4e2a\u4ed3\u5e93\u91cc\u540c\u540d\u7684 baseline \u5f53\u6210\u540c\u4e00\u4e2a\u57fa\u7ebf\u3002\u9875\u5e03\u5c40\u3001\u7b97\u672f\u5b9e\u73b0\u3001\u6d4b\u91cf\u7a97\u53e3\u6216 PIM \u5b8c\u6210\u65f6\u5e8f\u53d8\u5316\uff0c\u90fd\u53ef\u80fd\u8ba9\u65e7\u52a0\u901f\u6bd4\u5931\u53bb\u53ef\u6bd4\u6027\u3002",
+      "style": "Normal"
+    },
+    {
+      "para_index": 265,
+      "text": "\u9605\u8bfb\u76ee\u7684",
+      "style": "Normal"
+    },
+    {
+      "para_index": 266,
+      "text": "\u7ae0\u8282",
+      "style": "Normal"
+    },
+    {
+      "para_index": 267,
+      "text": "\u8bfb\u5b8c\u5e94\u80fd\u56de\u7b54",
+      "style": "Normal"
+    },
+    {
+      "para_index": 286,
+      "text": "\u4ed3\u5e93",
+      "style": "Normal"
+    },
+    {
+      "para_index": 287,
+      "text": "\u627f\u62c5\u7684\u5de5\u4f5c",
+      "style": "Normal"
+    },
+    {
+      "para_index": 288,
+      "text": "\u5f53\u524d\u8bc1\u636e\u72b6\u6001",
+      "style": "Normal"
+    },
+    {
+      "para_index": 298,
+      "text": "\u6570\u636e\u5bb9\u91cf",
+      "style": "Normal"
+    },
+    {
+      "para_index": 299,
+      "text": "4 KiB \u9875\u6570\u91cf",
+      "style": "Normal"
+    },
+    {
+      "para_index": 300,
+      "text": "2 MiB \u9875\u6570\u91cf",
+      "style": "Normal"
+    },
+    {
+      "para_index": 307,
+      "text": "\u9636\u6bb5",
+      "style": "Normal"
+    },
+    {
+      "para_index": 308,
+      "text": "\u4e3b\u8981\u8f93\u5165\u5f62\u6001",
+      "style": "Normal"
+    },
+    {
+      "para_index": 309,
+      "text": "\u8fd9\u5957\u5b9e\u73b0\u7684\u5df2\u9a8c\u8bc1\u7b97\u672f\u8def\u5f84",
+      "style": "Normal"
+    },
+    {
+      "para_index": 319,
+      "text": "\u6a21\u578b",
+      "style": "Normal"
+    },
+    {
+      "para_index": 320,
+      "text": "\u5c42\u6570",
+      "style": "Normal"
+    },
+    {
+      "para_index": 321,
+      "text": "GEMV \u6b21\u6570\u6bcf token",
+      "style": "Normal"
+    },
+    {
+      "para_index": 322,
+      "text": "\u5cf0\u503c RSS GiB",
+      "style": "Normal"
+    },
+    {
+      "para_index": 347,
+      "text": "\u8d1f\u8f7d",
+      "style": "Normal"
+    },
+    {
+      "para_index": 348,
+      "text": "\u6570\u5b66\u64cd\u4f5c\u4e0e\u76f4\u89c2\u542b\u4e49",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_run_formatting": [
+      {
+        "para_index": 2,
+        "run_text": "\u5927\u6a21\u578b \u79d1\u5b66\u8ba1\u7b97\u4e0e\u5185\u5b58\u8bbf\u95ee\u8d1f\u8f7d",
+        "style": "Subtitle"
+      },
+      {
+        "para_index": 3,
+        "run_text": "\u9762\u5411\u8ba1\u7b97\u673a\u672c\u79d1\u751f\u7684\u5b66\u4e60\u4e0e\u9762\u8bd5\u624b\u518c",
+        "style": "Subtitle"
+      },
+      {
+        "para_index": 4,
+        "run_text": "\u8d44\u6599\u622a\u6b62 2026\u5e7410\u670822\u65e5",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "\u672c\u624b\u518c\u628a\u5df2\u4fdd\u5b58\u7684\u7ed3\u679c\u3001\u6d4b\u91cf\u4ee3\u7801\u548c\u5b9e\u9a8c\u903b\u8f91\u4e32\u6210\u4e00\u6761\u53ef\u68c0\u67e5\u7684\u8bc1\u636e\u94fe\u3002\u9605\u8bfb\u540e\uff0c\u4f60\u5e94\u80fd\u89e3\u91ca\u4e3a\u4ec0\u4e48\u9009\u62e9\u8fd9\u4e9b\u5de5\u4f5c\u8d1f\u8f7d\u3001\u7a0b\u5e8f\u5728\u54ea\u4e00\u6bb5\u8ba1\u6570\u3001\u4e00\u4e2a MPKI \u6570\u5b57\u5982\u4f55\u4ea7\u751f\uff0c\u4ee5\u53ca\u5b83",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "run_text": "1  \u5728\u5f53\u524d\u5355\u7ebf\u7a0b\u77ed decode \u7a97\u53e3\u4e2d\uff0c7B \u548c 14B \u7684\u6743\u91cd GEMV \u5360\u63d2\u6869\u540e decode \u65f6\u95f4\u7ea6 99%\u3002\u8fd9\u662f\u7b97\u5b50\u65f6\u95f4\u5360\u6bd4\uff0c\u5e76\u4e0d\u662f\u5730\u5740\u7ffb\u8bd1\u65f6\u95f4\u5360\u6bd4",
+        "style": "Normal"
+      }
+    ],
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 13,
+        "text": "\u6838\u5bf9\u6765\u6e90  [R1] \u9636\u6bb5 A \u7684\u914d\u5bf9\u7ed3\u679c  [R2] \u516d\u6a21\u578b GEMV \u5bf9\u6bd4  [R3] \u79d1\u5b66\u8ba1\u7b97\u771f\u673a\u62a5\u544a  [R4] ASAP \u4f30\u8ba1\u4e0e Utopia \u5b50\u96c6  [R5] 14B \u9875\u7b56\u7565\u672a\u5b8c\u6210\u8bb0\u5f55  ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 16,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 19,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 21,
+        "text": "\u6838\u5bf9\u6765\u6e90  [R8] \u6709\u754c PIM \u540e\u7aef\u8bb0\u5f55  [R9] \u9875\u7b56\u7565\u4e0e Virtuoso Oracle \u8bb0\u5f55  ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 31,
+        "text": "",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

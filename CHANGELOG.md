@@ -4,7 +4,7 @@
 
 ## 2026-10-23 · 14B页配对续作
 
-v4的14B GEMV完成28次正式与12次gate，配对耗时减少-2.413464%，负结果已同步GitHub。v3覆盖失败及v4 decode缺页记录保留；v5延长预热前稳定期，仅继续补齐两组完整decode，算术、8+8窗口与资源门槛不变。[本日记录](docs/change-log/2026-10-23-native-paired-14b.md)。
+六模型GEMV及14B完整decode输入A/B已补齐，共224次正式、80次对应预验收。14B decode A/B耗时减少5.028%/1.564%，14B GEMV为-2.413%，负结果保留；独立复算通过，37页Word补充版已完成逐页验收。[Word与来源清单](reports/experiment-guide-paired-20261022/README.md)；[本日记录](docs/change-log/2026-10-23-native-paired-14b.md)。
 
 ## 2026-10-22 · 补齐GEMV与14B页策略配对
 
