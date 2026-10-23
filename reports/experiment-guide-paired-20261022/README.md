@@ -17,6 +17,7 @@
 - `render_word.ps1`：隐藏Word实例刷新页码并导出内部PDF，关闭时不保存修改；需要Windows和Microsoft Word。
 - `verify_git_evidence.py`、`git-evidence-verification.json`：核对Git归档中10个清单、5134项小文件字节；不读取模型或大型trace。
 - `SHA256.json`：本目录交付文件清单。PDF和PNG仅用于内部验收，不作为交付件。
+- `.gitattributes`：仅对本交付目录禁用行尾转换，保证Git归档和工作区文件都可按清单逐字节校验；不修改仓库其它目录的规则。
 
 打包的`render_docx.py`因缺少LibreOffice失败，日志已保存；之后用隐藏Word和随运行时提供的Poppler完成渲染。最初Word路径形式错误已在辅助脚本中修正。新增导航导致的孤页经过逐页检查发现，最终通过复用原导航说明单元格消除，没有缩小正文字体或改页边距。最终Word SHA256为`a76725977a72ebe5ad002267edac6f409c5cd7ffa53cbe33b0e1f0bb20a75435`。
 
