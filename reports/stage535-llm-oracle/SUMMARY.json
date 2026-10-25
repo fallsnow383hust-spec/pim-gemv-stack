@@ -1,0 +1,55 @@
+{
+  "snapshot_at": "2026-10-25T18:57:29+0800",
+  "status": "running",
+  "simulator": "Stage534 bounded_v2",
+  "binary_sha256": "0561d792a3e6f8ccec3917dd0bb4e2a0ce8b6690d650a1611d0fd71bbe38f565",
+  "cases": [
+    "baseline",
+    "pim_l1",
+    "pim_stlb",
+    "pim_pwc",
+    "pte_l1d",
+    "pte_l2",
+    "pte_llc"
+  ],
+  "pilot": {
+    "status": "running",
+    "active": [
+      "baseline",
+      "pim_l1"
+    ],
+    "completed": [],
+    "last_baseline_progress": {
+      "cycles": 85427217,
+      "fed": 30000014,
+      "measuring": false,
+      "retired": 29999971
+    },
+    "elapsed_seconds": 779.5096249489579,
+    "role": "28-layer 1+1 diagnostic and runtime estimate"
+  },
+  "full": {
+    "status": "running",
+    "phase": "waiting_for_pilot",
+    "layers": 28,
+    "warmup": 8,
+    "measured": 8,
+    "reference_preflight": {
+      "elapsed_seconds": 6.9492730379570276,
+      "peak_rss": 3637944320,
+      "scope": "reference interface and bounded subprocess driver, not timed experiment",
+      "status": "passed"
+    },
+    "controller_live": true,
+    "capture_started": false,
+    "formal_replay_started": false
+  },
+  "current_performance_results": null,
+  "provisional_whole_queue_hours": [
+    24,
+    36
+  ],
+  "estimate_not_promise": true,
+  "snapshot_sha256": "d19dd8c4936774a00892d0a31e974339238d7d54ff4553d85ecc00bfa86353ee",
+  "large_input_rehashed": false
+}

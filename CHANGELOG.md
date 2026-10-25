@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-25 · Stage535 LLM baseline／Oracle 启动
+
+现存完整28层1＋1短窗口baseline与Oracle试跑已启动；用户批准40GiB新增预算、115GiB磁盘保留和55GiB累计上限后，完整28层8＋8重采/验收/回放主队列已启动，等待试跑通过。使用同版Stage534、同布局baseline，不复用旧周期。参考接口与计数验证通过，正式性能结果尚未产生；整轮暂按24–36小时规划。[运行方法与预算](reports/stage535-llm-oracle/PLAN.md)；[状态摘要](reports/stage535-llm-oracle/SUMMARY.json)；[本次日志](docs/change-log/2026-10-25-stage535-llm-oracle-start.md)。
+
 ## 2026-10-25 · 开题答辩汇报材料
 
 结合所附报告和项目生成两页Word，包含两项问答、选题修改建议、文献阅读及论文选题评价，填入用户确认的教师与通过结论。逐页排版检查通过，个人材料仅本地保存；本次未改动实验，当前代码仍为Stage534。[匿名生成记录](reports/proposal-defense-20261025/README.md)；[本次日志](docs/change-log/2026-10-25-proposal-defense-document.md)。

@@ -1,0 +1,46 @@
+{
+  "audit_at": "2026-10-25T18:45:52+0800",
+  "approval": "User explicitly approved this round in the current conversation on 2026-10-25",
+  "approved": true,
+  "audit_resources_gib": {
+    "disk_free": 156.45986938476562,
+    "mem_available": 56.10256576538086,
+    "stage_storage": 14.795443597249687
+  },
+  "estimates": [
+    {
+      "reference": "deepseek15-long-w8-m32-v1",
+      "ratio": 0.40115094061603107,
+      "native_gib": 10.104963283174484,
+      "mixed_gib": 22.36467022525724,
+      "total_gib": 32.46963350843172
+    },
+    {
+      "reference": "deepseek15-pilot-v2",
+      "ratio": 7.7379985706769405,
+      "native_gib": 10.15720396579471,
+      "mixed_gib": 22.355616356352073,
+      "total_gib": 32.51282032214679
+    },
+    {
+      "reference": "stage523-deepseek-short-v1/capture-7l-w8-m8",
+      "ratio": 3.0762477771888292,
+      "native_gib": 6.807660424698383,
+      "mixed_gib": 13.891199146063002,
+      "total_gib": 20.698859570761385
+    }
+  ],
+  "limits": {
+    "aggregate_tree_rss_gib": 12,
+    "cumulative_storage_cap_gib": 55,
+    "disk_reserve_gib": 115,
+    "gzip_level": 6,
+    "max_replay_concurrency": 2,
+    "mem_reserve_gib": 16,
+    "mixed_file_cap_gib": 26,
+    "native_file_cap_gib": 12,
+    "new_storage_cap_gib": 40,
+    "process_swap_bytes": 0
+  },
+  "old_audit_sha256": "aea475eb77b781392dcf752611561801b64233966ed37ecab76ef150e5bcb325"
+}
