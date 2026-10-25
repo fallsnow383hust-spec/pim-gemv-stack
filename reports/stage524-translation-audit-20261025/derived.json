@@ -1,0 +1,342 @@
+{
+  "schema": "stage524-translation-audit-v1",
+  "analysis_date": "2026-10-25 Asia/Shanghai",
+  "scope": "Existing Stage524 28-layer DeepSeek, 8 warmup + 8 measured decode; no new execution",
+  "historical_binary_sha256": "fc03f8fbbc276f6388ba5adbae959e90f1e47b2b5caa65e0fdedc79f60772e1f",
+  "definitions": {
+    "request_mpki": "Returned demand request paths, including merged waiters, per 1000 retired mixed CPU/PIM instructions",
+    "independent_ptw_pki": "Independent PIM-origin walk executions per 1000 retired mixed CPU/PIM instructions; not distinct virtual pages",
+    "walk_service": "Walker start through completion/fill; excludes earlier TLB probes. In this batch equals STLB holder time because both PTW waits are zero",
+    "request_latency": "MMU submission through response, including merged waiters; PIM pipeline handoff adds one cycle",
+    "pte_distribution": "All CPU+PIM physical TRANSLATION cache-line reads; not PIM-only and not leaf-only",
+    "walker_busy": "Cycles with at least one active walker; not CPU stall or an Oracle speedup bound"
+  },
+  "cases": [
+    {
+      "case": "baseline",
+      "instructions": 301050042,
+      "cycles": 434780315,
+      "ipc": 0.6924187494551127,
+      "pim_l1_miss_requests": 800160,
+      "pim_stlb_miss_requests": 799712,
+      "pim_walk_path_requests": 799712,
+      "pim_merged_walk_path_requests": 494360,
+      "pim_independent_walks": 305352,
+      "pim_independent_walk_cycles_sum": 29791461,
+      "pim_independent_walk_cycles_mean": 97.56432248683487,
+      "pim_request_walk_path_mmu_cycles_sum": 69476294,
+      "pim_request_walk_path_mmu_cycles_mean": 86.87664309151295,
+      "pim_stlb_request_mpki": 2.6564088637463135,
+      "pim_independent_ptw_pki": 1.0142898435470074,
+      "all_demand_walks": 345322,
+      "all_walker_busy_cycles": 9474401,
+      "all_walker_busy_percent": 2.1791237259672163,
+      "pim_pwc": {
+        "all_miss_rate": 0.0,
+        "all_misses": 0,
+        "any_hit_rate": 1.0,
+        "any_hits": 305352,
+        "deepest_hits": {
+          "pd": 273800,
+          "pdp": 31272,
+          "pml4": 280
+        },
+        "levels": {
+          "pd": {
+            "hit_rate": 0.8966700725719825,
+            "hits": 273800,
+            "misses": 31552,
+            "queries": 305352
+          },
+          "pdp": {
+            "hit_rate": 0.9975896670072572,
+            "hits": 304616,
+            "misses": 736,
+            "queries": 305352
+          },
+          "pml4": {
+            "hit_rate": 1.0,
+            "hits": 305352,
+            "misses": 0,
+            "queries": 305352
+          }
+        },
+        "queries": 305352,
+        "skipped_levels": 884224
+      },
+      "speedup": 1.0,
+      "cycle_reduction_percent": 0.0
+    },
+    {
+      "case": "pim_l1",
+      "instructions": 301050042,
+      "cycles": 425639023,
+      "ipc": 0.7072895710504439,
+      "pim_l1_miss_requests": 0,
+      "pim_stlb_miss_requests": 0,
+      "pim_walk_path_requests": 0,
+      "pim_merged_walk_path_requests": 0,
+      "pim_independent_walks": 0,
+      "pim_independent_walk_cycles_sum": 0,
+      "pim_independent_walk_cycles_mean": null,
+      "pim_request_walk_path_mmu_cycles_sum": 0,
+      "pim_request_walk_path_mmu_cycles_mean": null,
+      "pim_stlb_request_mpki": 0.0,
+      "pim_independent_ptw_pki": 0.0,
+      "all_demand_walks": 35820,
+      "all_walker_busy_cycles": 1066031,
+      "all_walker_busy_percent": 0.25045424465228133,
+      "pim_pwc": {
+        "all_miss_rate": null,
+        "all_misses": 0,
+        "any_hit_rate": null,
+        "any_hits": 0,
+        "deepest_hits": {
+          "pd": 0,
+          "pdp": 0,
+          "pml4": 0
+        },
+        "levels": {
+          "pd": {
+            "hit_rate": null,
+            "hits": 0,
+            "misses": 0,
+            "queries": 0
+          },
+          "pdp": {
+            "hit_rate": null,
+            "hits": 0,
+            "misses": 0,
+            "queries": 0
+          },
+          "pml4": {
+            "hit_rate": null,
+            "hits": 0,
+            "misses": 0,
+            "queries": 0
+          }
+        },
+        "queries": 0,
+        "skipped_levels": 0
+      },
+      "speedup": 1.0214766304451366,
+      "cycle_reduction_percent": 2.102508251782287
+    },
+    {
+      "case": "pte_l1d",
+      "instructions": 301050042,
+      "cycles": 425708225,
+      "ipc": 0.7071745959336351,
+      "pim_l1_miss_requests": 305472,
+      "pim_stlb_miss_requests": 305376,
+      "pim_walk_path_requests": 305376,
+      "pim_merged_walk_path_requests": 24,
+      "pim_independent_walks": 305352,
+      "pim_independent_walk_cycles_sum": 2292992,
+      "pim_independent_walk_cycles_mean": 7.509340040346879,
+      "pim_request_walk_path_mmu_cycles_sum": 5728688,
+      "pim_request_walk_path_mmu_cycles_mean": 18.759457193754585,
+      "pim_stlb_request_mpki": 1.0143695645124673,
+      "pim_independent_ptw_pki": 1.0142898435470074,
+      "all_demand_walks": 345322,
+      "all_walker_busy_cycles": 2161488,
+      "all_walker_busy_percent": 0.5077393090067733,
+      "pim_pwc": {
+        "all_miss_rate": 0.0,
+        "all_misses": 0,
+        "any_hit_rate": 1.0,
+        "any_hits": 305352,
+        "deepest_hits": {
+          "pd": 273800,
+          "pdp": 31272,
+          "pml4": 280
+        },
+        "levels": {
+          "pd": {
+            "hit_rate": 0.8966700725719825,
+            "hits": 273800,
+            "misses": 31552,
+            "queries": 305352
+          },
+          "pdp": {
+            "hit_rate": 0.9975896670072572,
+            "hits": 304616,
+            "misses": 736,
+            "queries": 305352
+          },
+          "pml4": {
+            "hit_rate": 1.0,
+            "hits": 305352,
+            "misses": 0,
+            "queries": 305352
+          }
+        },
+        "queries": 305352,
+        "skipped_levels": 884224
+      },
+      "speedup": 1.0213105819132342,
+      "cycle_reduction_percent": 2.0865917078145557
+    },
+    {
+      "case": "pte_l2",
+      "instructions": 301050042,
+      "cycles": 426109163,
+      "ipc": 0.7065091956260044,
+      "pim_l1_miss_requests": 313928,
+      "pim_stlb_miss_requests": 311672,
+      "pim_walk_path_requests": 311672,
+      "pim_merged_walk_path_requests": 6320,
+      "pim_independent_walks": 305352,
+      "pim_independent_walk_cycles_sum": 5725192,
+      "pim_independent_walk_cycles_mean": 18.74948256438471,
+      "pim_request_walk_path_mmu_cycles_sum": 9259392,
+      "pim_request_walk_path_mmu_cycles_mean": 29.708770759003055,
+      "pim_stlb_request_mpki": 1.035283031118129,
+      "pim_independent_ptw_pki": 1.0142898435470074,
+      "all_demand_walks": 345322,
+      "all_walker_busy_cycles": 3005403,
+      "all_walker_busy_percent": 0.7053129247070428,
+      "pim_pwc": {
+        "all_miss_rate": 0.0,
+        "all_misses": 0,
+        "any_hit_rate": 1.0,
+        "any_hits": 305352,
+        "deepest_hits": {
+          "pd": 273800,
+          "pdp": 31272,
+          "pml4": 280
+        },
+        "levels": {
+          "pd": {
+            "hit_rate": 0.8966700725719825,
+            "hits": 273800,
+            "misses": 31552,
+            "queries": 305352
+          },
+          "pdp": {
+            "hit_rate": 0.9975896670072572,
+            "hits": 304616,
+            "misses": 736,
+            "queries": 305352
+          },
+          "pml4": {
+            "hit_rate": 1.0,
+            "hits": 305352,
+            "misses": 0,
+            "queries": 305352
+          }
+        },
+        "queries": 305352,
+        "skipped_levels": 884224
+      },
+      "speedup": 1.0203496022919367,
+      "cycle_reduction_percent": 1.994375481327848
+    },
+    {
+      "case": "pte_llc",
+      "instructions": 301050042,
+      "cycles": 433376790,
+      "ipc": 0.6946612023223486,
+      "pim_l1_miss_requests": 519191,
+      "pim_stlb_miss_requests": 510647,
+      "pim_walk_path_requests": 510647,
+      "pim_merged_walk_path_requests": 205295,
+      "pim_independent_walks": 305352,
+      "pim_independent_walk_cycles_sum": 14625544,
+      "pim_independent_walk_cycles_mean": 47.89732505436349,
+      "pim_request_walk_path_mmu_cycles_sum": 25323150,
+      "pim_request_walk_path_mmu_cycles_mean": 49.590323648234495,
+      "pim_stlb_request_mpki": 1.6962196603845683,
+      "pim_independent_ptw_pki": 1.0142898435470074,
+      "all_demand_walks": 345322,
+      "all_walker_busy_cycles": 5312035,
+      "all_walker_busy_percent": 1.2257313087763653,
+      "pim_pwc": {
+        "all_miss_rate": 0.0,
+        "all_misses": 0,
+        "any_hit_rate": 1.0,
+        "any_hits": 305352,
+        "deepest_hits": {
+          "pd": 273800,
+          "pdp": 31272,
+          "pml4": 280
+        },
+        "levels": {
+          "pd": {
+            "hit_rate": 0.8966700725719825,
+            "hits": 273800,
+            "misses": 31552,
+            "queries": 305352
+          },
+          "pdp": {
+            "hit_rate": 0.9975896670072572,
+            "hits": 304616,
+            "misses": 736,
+            "queries": 305352
+          },
+          "pml4": {
+            "hit_rate": 1.0,
+            "hits": 305352,
+            "misses": 0,
+            "queries": 305352
+          }
+        },
+        "queries": 305352,
+        "skipped_levels": 884224
+      },
+      "speedup": 1.0032385790664977,
+      "cycle_reduction_percent": 0.32281245299710104
+    }
+  ],
+  "baseline_pte_service_distribution": {
+    "L1D": {
+      "reads": 138639,
+      "percent": 38.208455859048804
+    },
+    "L2": {
+      "reads": 8798,
+      "percent": 2.4247000818522304
+    },
+    "LLC": {
+      "reads": 10501,
+      "percent": 2.8940413229745707
+    },
+    "DRAM": {
+      "reads": 204911,
+      "percent": 56.47280273612439
+    }
+  },
+  "baseline_pte_read_latency": {
+    "avg": 81.98349175552364,
+    "count": 362849,
+    "max": 320,
+    "p50": 133,
+    "p95": 139,
+    "sum": 29747628
+  },
+  "source_sha256": {
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/baseline/results.json": "80884d6835ad643bd4eee216fd61cf6042fca01a4240c8abfb0567c026788118",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/baseline/replay.json": "58c397b5600c7297cf3f818b8ef3494eccf74791c7a8543c60f8b33823f29579",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/baseline/config.json": "4dbf4b3a6324deec4320518e7ba970d6ff59d75400415100264571034ff7aace",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pim_l1/results.json": "29e7b2e187a01a44a751d75e8bcba07fa63f4cb7c4cf47a6615eac72fbbfcfaf",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pim_l1/replay.json": "2ea73e4c734a44c746ee4c854a73c3c79b43fbec0cb746fefcd4e882aa99ecba",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pim_l1/config.json": "856b981e4c4e3b22a0fb34001843ab6966463836ec8dee4c849787b9dd41af96",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_l1d/results.json": "d15a39a68e52070be10a809a18d5526ab24698e9e4a156acf40e9f322d52ed3f",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_l1d/replay.json": "b4fd39d723e8461d4e25f8827184a47d3be9fc334849a1f0db129b300d2a9eae",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_l1d/config.json": "3e67693f5ad0873c841bff7af3735eeaad4101ccc34f2dd746eb89c3210bdf6d",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_l2/results.json": "73699223fab500a625f8807d44481dc5b6bacfe0f42bc4c5b09f75688c966704",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_l2/replay.json": "0cace1b77579812a86a4529380531ef7f9eef7d1256fac94efc4a633c5d7902b",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_l2/config.json": "7f4ab05bb8f495c3df2fe95e04e8566e69c3b2a5815d2fc257bfd33c8ef87a26",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_llc/results.json": "dc76dd6a31cd7aa2eb838cdcd0da77f04239ed7d8bd9261816fc62394d2f6048",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_llc/replay.json": "d12c3aa535ea8ec8efca9543abf74851821353214a9989be54c179f01a1de6e8",
+    "reports/stage524-hierarchical-oracle-server/28l-w8-m8/pte_llc/config.json": "520a98cbe9f89e61df476628eb89fa3603ca0b0b343c0b6dfff12ffd25c04139",
+    "stage524-hierarchical-oracle-v1-source/native/mmu/mmu.cc": "c5ab6ced20f5196372be9781a6910f954eb9510c7087d26450af1b5cf7aa07b5",
+    "stage524-hierarchical-oracle-v1-source/native/champsim_stage3/pim_pipeline.cc": "5c997a33fbaf0772f336d6119f4d1adc57a5a5e14a7f655cce6e33a5361ed116",
+    "stage524-hierarchical-oracle-v1-source/native/champsim_stage3/shared_hierarchy.cc": "1d6683f75c7361fedb11f18bbd01732315e0aa521203a437e6523a59cdbad4f0"
+  },
+  "verification": {
+    "historical_result_files_verified": 15,
+    "code_files_hashed": 3,
+    "all_assertions_passed": true
+  }
+}

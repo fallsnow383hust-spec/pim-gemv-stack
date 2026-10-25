@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-25 · Stage524 翻译计数口径复核
+
+复算既有正式结果：PTE L1D/L2/LLC 对照的独立 PIM walk 均保持 305352 次；请求 MPKI 降低主要来自合并等待减少，不能解释为同等比例的 walk 减少。基线独立 PIM walk 平均 97.56 周期；页表最终服务层级只能给出 CPU/PIM 合计。没有修改模拟器或启动实验。[复算与澄清记录](docs/change-log/2026-10-25-stage524-translation-accounting.md)。
+
 ## 2026-10-23 · 14B页配对续作
 
 六模型GEMV及14B完整decode输入A/B已补齐，共224次正式、80次对应预验收。14B decode A/B耗时减少5.028%/1.564%，14B GEMV为-2.413%，负结果保留；独立复算通过，37页Word补充版已完成逐页验收。[Word与来源清单](reports/experiment-guide-paired-20261022/README.md)；[本日记录](docs/change-log/2026-10-23-native-paired-14b.md)。
