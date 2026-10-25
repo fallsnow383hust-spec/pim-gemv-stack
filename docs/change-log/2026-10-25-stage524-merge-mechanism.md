@@ -43,3 +43,7 @@
 - 另核对 mmu.cc、mmu.h、tests.cc、pim_pipeline.cc、stage510_decode_mmu.cfg 五个小文件，原始字节 SHA256 全部与历史 SOURCE_SHA256 相符。
 - 数量守恒通过：PIM 请求=2×PIM 指令；walk 路径请求=独立 walk+合并等待者；矩阵与向量请求角色之和=总请求。原证据和性能数值未覆盖。
 - 本次同步采用当前 codex/larger-native-budget-20261021 分支的普通 Git commit/push，只提交本次日志和 CHANGELOG 索引。同步前 ls-remote 遇到低速超时（20 秒），未据此假定远端状态；最后一次成功核验为前一条记录提交 b33fc768c8f2d35258782baf6f569d5af9a18c6d。后续普通 push 若发现远端分叉应拒绝，不使用 force；最终提交及同步状态见会话收尾。
+
+## 同步结果
+
+机制解释已在本地提交 b55d0af。普通 push 连接 github.com:443 失败（约 21 秒超时），没有得到成功推送确认。本地已保存、GitHub 未同步；本条追加同步失败证据，不以此前提交的成功同步代替本次核验。
