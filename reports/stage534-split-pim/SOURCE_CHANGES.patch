@@ -1,0 +1,2367 @@
+--- stage533/EXPERIMENT_CONTRACT.json
++++ stage534/EXPERIMENT_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "stage533-bounded-pim-contract-v1",
++  "schema": "stage534-split-pim-contract-v1",
+   "address_modes": {
+     "matrix_base_vector": "one aligned 2-byte probe at matrix VA, plus original 64-byte vector translation split only at real 4KiB crossings",
+     "matrix_base_only": "exactly one aligned 2-byte matrix-base probe; vector translation omitted by explicit model assumption",
+@@ -14,10 +14,10 @@
+   "prefetch": "PIM-only accepted-demand PC+ASID+operand-role FIFO history, 64 entries shared across roles, page stride, unchanged pages ignored, two matching nonzero strides to predict, one target one stride ahead, queue64/outstanding4/issue1, real lower translation path and PB fill, no future trace knowledge",
+   "metrics": "Per-ISA address-ready to translations-done latency; ratio of sums to address-ready-to-complete residence; no-retirement PIM translation-blocked ROB-head cycles divided by measurement cycles; actual tag probes by immutable independent-operation owner versus returned-request final paths; L1 request wait includes merged requests; STLB wait/holding is independent-operation only. Queue capacity/noncapacity split is observational, not causal attribution.",
+   "comparisons": "Same native layout manifest, backend parameters, trace, and window required for every new baseline/oracle pair. Old fixed-latency results cannot supply the new baseline. Synthetic gates validate constraints, not performance conclusions.",
+-  "preservation": "Separate Stage533 source and local synthetic gates; historical source/results and large inputs preserved; no formal experiment started.",
++  "preservation": "Separate Stage534 source and synthetic gates; historical sources/results preserved; no formal experiment started",
+   "resources": "Existing stops: MemAvailable >=16GiB, disk free >=125GiB, Stage518 onward cumulative storage <15.75GiB. Hard bounds remain 12GiB RAM,120GiB disk,16GiB storage. Only newly generated reproducible build intermediates may be cleaned with retained inventory.",
+-  "source_parent": "stage532-champsim-layout-v1-source",
+-  "change": "Finite, PA-routed PIM service after unchanged translation; independent bounded return and CPU merge.",
++  "source_parent": "stage533-bounded-pim-v1-source",
++  "change": "Split partial-product issue and accumulator-gated final addition; explicit finite compute pipeline; observational translation/PTE accounting",
+   "layout": {
+     "policy": "champsim explicitly enabled by new configs; trace remains backward-compatible default",
+     "allocator": "Unmodified pinned VirtualMemory::get_pte_pa and va_to_pa; allocator source hashes recorded per result",
+@@ -29,15 +29,31 @@
+     "trace_compatibility": "In native mode ignore VM_MAP PA fields explicitly; accept VA-only VM_PAGES; preserve instruction order and VAs"
+   },
+   "bounded_backend": {
+-    "opt_in": "pim.execution_model=bounded_v1; legacy_fixed remains default",
+-    "parameters": "See configs/stage533-singlebase; all service times are CPU cycles at 2 GHz.",
++    "opt_in": "pim.execution_model=bounded_v2; bounded_v1 and legacy_fixed retained",
++    "parameters": "configs/stage534-singlebase; CPU cycles at 2 GHz",
+     "route": "Native DRAM decode of matrix-base PA; fixed group from channel/bankgroup, return lane from channel.",
+     "data": "Fixed data service, default zero ideal supply; no explicit PIM data/PTE shared contention.",
+     "return": "128 B including tails; independent abstract lanes at 10 cycles/128 B; actual CPU/PTE DRAM configuration unchanged.",
+-    "merge": "One abstract CPU merge unit; 4-cycle latency, II=1; modeling assumption.",
++    "merge": "PIM partial product does not read old accumulator; final CPU addition waits for both operands, then atomically completes the dual-ZMM destination",
+     "completion": "Only after bounded return and merge; CPU core completion guard required.",
+-    "limits": "Finite per-group queues, global inflight, result slots, nonoverlapping group compute, serialized return lanes.",
++    "limits": "In-order dispatch reserves one private 128B product slot until final completion; finite per-group queue, active computation slots and result slots; return lanes and CPU addition remain rate-limited",
+     "scope": "No bank/row/reuse model, full tile physical-locality validation, real PIM controller or value simulation.",
+-    "reference": "48 ns compute, 2 groups, and CPU merge timing are assumptions. FP16 paper timing is only a reference for BF16/FP32. No claim the paper specifies the complete instruction delay."
++    "reference": "Default 48ns compute latency/48ns interval and 2 groups retained as declared assumptions; delay and interval independently parameterized; external topology must be mapped as a complete profile"
++  },
++  "accounting": {
++    "schema": "stage534-translation-accounting-v1",
++    "scope": "new fields exported only for bounded_v2; old JSON schema retained for compatibility",
++    "lookup": "count actual tag lookup separately from timed probe and effective/oracle hit; do not infer misses from return paths",
++    "owners": [
++      "cpu",
++      "pim_matrix",
++      "pim_vector",
++      "pim_other",
++      "prefetch"
++    ],
++    "walk": "completed independent walks use immutable original operation owner; request merges and consumer cohorts are separate",
++    "pte": "physical transactions assigned to first issuer; descriptor references by walk owner; CPU/PIM beneficiary cohorts at line return may overlap; real service level propagated from cache response",
++    "denominator": "retired architectural CPU plus PIM instructions in same drained measurement window; multiply/add internal phases do not add instructions",
++    "limits": "wait times are observations, not automatically causal lost CPU cycles"
+   }
+ }
+--- stage533/README.md
++++ stage534/README.md
+@@ -1,95 +1,95 @@
+-# Stage533：有容量上限的 PIM 黑盒
++# Stage534：部分积与 CPU 累加分阶段执行
+ 
+-本目录是当前代码快照，父版本为 `stage532-champsim-layout-v1-source`。
+-本次改变 PIM 翻译完成之后的执行过程，地址翻译、CPU/PTE 的共享存储层次、
+-Stage531 oracle 语义和 Stage532 物理布局保持原有实现。
++父版本为 stage533-bounded-pim-v1-source。新行为由 pim.execution_model=bounded_v2 显式启用；
++bounded_v1 和 legacy_fixed 保留历史行为。本文描述模型，不报告正式工作负载性能。
+ 
+-## 模型约定
++## 指令依赖和有限缓冲
+ 
+-一条 PIM 指令必须先完成要求的地址翻译、源寄存器依赖及内存顺序检查，才能申请进入后端。
+-后端依次执行：入队 → 数据准备 → 计算 → 等待结果缓冲/返回通路 → 返回 → CPU 合并 → CPU 完成。
+-CPU 完成事件前不会唤醒依赖指令。这里是时间模拟，不计算实际矩阵数值。
++对 C_new=C_old+A*x，地址、翻译、输入生产者存储及内存顺序满足后可下放 A*x，不再等待旧累加器。
++结果回来后，CPU 加法必须同时等待部分积、正确重命名版本的旧累加器和合并端口。
++最后的双 ZMM 写回仍作为同一条架构指令完成，消费者不会只收到部分积，IPC/MPKI 分母不增加内部阶段。
+ 
+-| 参数 | 参考配置 | 含义 |
++每条 PIM 在按程序顺序进入 ROB 时预留一个私有 128 B 部分积槽，到最终完成才释放。
++容量等于 pim.inflight，默认 64 槽/8 KiB，覆盖尚在翻译和等待地址的指令。
++年轻请求不能占用老生产者尚未申请的最后一个槽形成循环等待。满时阻塞分派；
++执行组请求队列、活动计算槽、组侧结果缓冲和返回带宽仍分别有限。
++这比 Stage533 的“开始下放才占全局在途”更早约束容量，属于明确的模型变化。
++
++CPU 在本周期后端推进之后报告寄存器就绪，新就绪的加法最早下一周期开始。
++early_translation=false 仍保留保守开关语义；新参考配置为 true。
++本模型只计时，不计算实际矩阵数值，不新增缓存一致性协议或错误路径执行模型。
++
++## 参数依据与敏感性
++
++| 参数 | 参考值 | 来源与边界 |
+ |---|---:|---|
+-| CPU 时钟 | 2 GHz | 一个周期 0.5 ns；沿用现有 CPU 模型 |
+-| 执行组 | 2 | 抽象为每组 8 个 PU，同组计算不重叠，不同组可并行 |
+-| 计算时间 | 96 周期 | 48 ns 建模假设；不是论文直接给出的完整指令延迟 |
+-| 数据准备 | 0 周期 | 默认理想供给；可以设为正数做敏感性检查 |
+-| 每组等待队列 | 16 条 | 不含正在计算的指令，满时阻止该组新请求进入 |
+-| 全局在途上限 | 64 条 | 从接受直到 CPU 确认完成，包括返回和合并阶段 |
+-| 请求接受间隔 | 1 周期 | CPU 提交速率，不是计算吞吐率 |
+-| 每组结果缓冲 | 2 条 | 包括等待返回与正在返回的结果；满时占住已完成计算的执行组 |
+-| 返回通路 | 2 条 | 每条每 10 周期传输 128 B；共享该通路的组按顺序竞争 |
+-| CPU 合并 | 延迟 4 周期，间隔 1 周期 | 一个抽象合并单元，属于明确的参考假设 |
++| 计算几何 | 32×32，BF16 输入、FP32 输出 | 本项目 ISA；结果 128 B |
++| 计算延迟 | 96 周期＝48 ns | 既有 8-PU 组参考假设，非直接测得的整指令延迟 |
++| 计算启动间隔 | 96 周期 | 新字段 compute_interval，与延迟独立 |
++| 活动计算槽/组 | 1 | compute_slots_per_group，只有有限活动槽可用于流水重叠 |
++| 执行组数 | 2 | 项目参考配置，不宣称由论文唯一确定 |
++| 数据准备 | 0 周期 | 理想供给；正值占用组输入路径 |
++| 组排队/组结果槽 | 16 / 2 | 满时反压；结果槽满仍占住活动计算槽 |
++| 返回通路 | 2 条，每条 128 B/10 周期 | 25.6 GB/s 载荷带宽推导；独立于 CPU/PTE DRAM 总线 |
++| CPU 加法 | 延迟 4 周期、间隔 1 周期 | 既有建模假设；旧累加器等待单独计数 |
+ 
+-32 个 FP32 结果始终按 128 B 返回，尾块也遵守完整双 ZMM 的接口。
+-两条返回通路是独立的抽象服务资源，不向真实 DRAM 队列发数据请求。
+-每条相当于 25.6 GB/s 的数据传输上限；它不表示原有 CPU/PTE DRAM 已改成 DDR5-6400。
+-论文 FP16 的 12 ns 参数只用于推导参考计算假设；本项目输入 BF16、结果 FP32，
+-同一 PU 的四列依次计算得到 48 ns。PU 数量是解释参数，不模拟单个乘法器。
++可以参考外部论文/源码的拓扑、流水方式和带宽作为锚点。本版显式表达有限计算流水，
++但对齐外部实现必须采用完整 profile，不能混合单 bank 列间隔、另一种多 PU 分工和不同结果精度。
++详细私有资料对照保存在本地审查报告，未复制到本源码。
+ 
+-数据准备和计算都占用执行组，默认的 0 周期数据准备明确代表理想供给。
+-本版不模拟 PIM 矩阵/向量读流量、行缓冲、向量复用状态，也不模拟它们对 PTE 请求的干扰。
+-CPU 普通数据与 PTE 之间原有的缓存、队列、bank、总线争用仍然保留。
+-返回与合并可以同后续计算重叠，但受到返回通路、结果缓冲和在途上限约束。
++敏感性检查在完整参考 profile 附近改变有理由变化的参数，检查翻译方案的收益和排序是否稳定。
++0.5×/2× 变化是稳健性测试，不称为论文测量；有参考配置仍不等于结论已被证明对参数稳定。
++本轮只准备配置与合成验收，不启动正式敏感性实验。
+ 
+-## 组归属
+-
+-翻译完成后，用矩阵基址的 PA 调用现有 ChampSim DRAM 地址解码，读取 channel、bankgroup。
+-默认两组时 `group = channel`，返回通路始终是该 channel；不会选择任意空闲组。
+-设 `C` 为通道数、`G` 为执行组数：
+-
+-- `G >= C`：`group = channel * (G/C) + bankgroup % (G/C)`。
+-- `G < C`：`group = channel % G`。
+-- 两个数量必须整除兼容；参考配置支持 1、2、4 组，通道数仍为 2。
+-
+-这是声明的抽象归属规则，不验证整个矩阵块的每一页都位于本组可访问的 bank。
+-完整数据收集过程被数据供给假设覆盖；不能将本模型当作硬件布局可达性验证。
+-既有全操作数范围的 CPU/PIM 顺序检查仍保留。
+-
+-## 配置与构建
+-
+-`configs/stage533-singlebase/` 提供八组相同后端参数的 baseline/oracle/prefetch 配置。
+-`pim.execution_model = bounded_v1` 启用新模型，`bounded_backend` 字段全部显式填写。
+-旧 `latency`、`initiation_interval`、`engines` 字段在此模式下禁止混用。
+-旧配置默认 `legacy_fixed`，保留原行为，历史文件没有被覆盖。
+-
+-生成另一个参数组只写配置，不启动实验：
++生成匹配配置（不启动运行）：
+ 
+ ```text
+-python scripts/make_bounded_configs.py NEW_DIRECTORY --groups 4 --compute-cycles 192 --data-cycles 64 --manifest-in /absolute/shared-layout.json
++python scripts/make_split_configs.py NEW_DIRECTORY --manifest-in /absolute/shared-layout.json
++python scripts/make_split_configs.py OTHER_DIRECTORY --manifest-in /absolute/shared-layout.json --compute-cycles 96 --compute-interval 24 --compute-slots 4
+ ```
+ 
+-配置中的 `manifest_in` 必须指向该比较组的真实布局清单。首次运行只对 baseline 使用
+-`manifest_out` 创建新清单，随后所有 case 使用同一 `manifest_in`。
+-默认文件中的服务器路径是预定位置，本次没有在那里创建文件或启动实验。
++第二条仅演示有限流水语法，不是已校准硬件。数据准备与计算输入合用组输入路径，
++连续服务启动间距至少 data_cycles+compute_interval；活动计算还受槽数与结果背压限制。
++已有输出目录拒绝覆盖。参考配置中的 REQUIRED_SHARED_LAYOUT_MANIFEST.json 必须换成真实清单；
++先由 baseline 的 manifest_out 创建清单，随后同组各 case 统一使用 manifest_in。
+ 
+-Linux 构建须复制已打过 Stage532 补丁的 ChampSim 到新目录，更新新副本的 `pim_mmu/`，然后执行：
++## 地址和供给契约
+ 
+-```text
+-python scripts/apply_bounded_core.py /path/to/new/champsim-copy
+-cmake -S native/champsim_stage3 -B /path/to/new/build -DCHAMPSIM_ROOT=/path/to/new/champsim-copy -DCHAMPSIM_DEPS=/path/to/vcpkg_installed/x64-linux
+-cmake --build /path/to/new/build -j 2
+-ctest --test-dir /path/to/new/build --output-on-failure
+-```
++保留矩阵基址＋向量的需求翻译，完整操作数范围只用于顺序检查。
++省略页仍须在静态映射中合法、可读；功能查询不产生 TLB 请求或预取训练。
++矩阵基址 PA 经既有 DRAM 解码固定组，返回 lane 等于 channel，不任意挑选空闲组。
++完整矩阵块的物理收集仍被抽象，地址解码不是跨页物理布局可达性的证明。
+ 
+-必须先满足既定资源守卫。CPU 补丁把完成条件连接到后端真实状态；CMake 在缺少该补丁时拒绝构建。
+-旧 `patches/core.patch` 是历史基础补丁，不能单独用它代替这个后续步骤。
+-本地 Windows 构建和小样本验收脚本见相邻 `stage533-bounded-pim-v1-driver-source/`。
++不新增 PIM 数据流量、行状态、向量复用或与 PTE 的共享争用。
++CPU 普通数据/PTE 的既有缓存、队列和 DRAM 争用保留。PLB、成块及主动预计算未启用。
+ 
+-## 可检查的输出
++## 新统计
+ 
+-非 summary-only 输出给每条 PIM 指令添加 `bounded_backend` 时间线，包含组号、返回通路、
+-接受、数据准备开始、计算开始/结束、进入结果缓冲、返回开始/结束、合并开始/结束与 CPU 完成。
+-所有时间戳均为 CPU 周期；同周期结束/开始允许无间隙衔接，接受后的最早服务时刻是下一周期。
++bounded_backend 新增 accumulator_ready、accumulator_wait 和 merge_resource_wait。
++后两者之和等于原 merge_wait，不重复相加。生命周期是单指令累计，不是全程序互斥周期划分。
++既有 ROB 头部无退休原因统计保留，等待不自动等于因果性能损失。
+ 
+-`summary.bounded_backend` 保存配置及其 SHA256、阶段累计周期、每组完成数、
+-每通路返回字节数/忙碌周期、容量峰值，以及排除预热的 `measurement_counters`。
+-原有完全排空的预热/测量边界会排空新后端。阶段时间的总和等于各条指令接受到完成时间之和；
+-这些是指令累计值，不能当作整个模拟时长的分割。阻塞周期计数可能重叠。
++translation_accounting 分全程与排除预热的窗口，记录实际 L1/STLB tag 查询、自然命中、
++有效/Oracle 命中、请求/合并等待者、walk 返回路径请求、独立完成 walk 及平均服务时间。
++所有者分 CPU、PIM 矩阵、PIM 向量、未分类 PIM、预取；合并或晋升不重写原始所有者。
+ 
+-新模型性能比较必须使用相同后端参数、布局清单、trace、窗口的新 baseline。
+-旧结果保留历史意义，但不能用旧固定 32 周期 baseline 计算新后端的加速比。
+-本次小样本通过只能证明实现约束和兼容性；不能证明真实硬件性能或论文收益对参数稳定。
+-正式性能实验、完整敏感性实验，以及服务器 Linux/ASan/UBSan 验收均另行记录。
++PTE 物理事务按首次发起者归属，描述符引用按 walk 所有者归属。
++实际返回层级为 DRAM/L1D/L2/LLC；固定 backing 和旧计时 Oracle 单列。
++返回时已存在的 CPU/PIM 受益者可重叠，另列共享子集，不能把两类受益者直接相加。
++迟于该 PTE 返回才加入的等待者不追溯计入其受益者集合。
++
++完全排空的预热/测量边界支持计数相减。独立 walk PKI、真实 tag-miss MPKI 和返回路径 MPKI 分别输出，
++分母为同窗口退休架构指令。旧 stlb_misses 保持兼容含义，历史数据不改写。
++空样本平均值和零分母 MPKI 输出 null。
++
++## 构建、验收与比较
++
++将已有基础补丁的 ChampSim 复制到新目录，把本版 native/mmu 同步到新副本 pim_mmu，
++执行 scripts/apply_bounded_core.py，再用 native/champsim_stage3 的 CMake 构建。
++脚本幂等，未知 CPU 代码拒绝；CMake 同时验证最终完成和新源角色条件。
++历史 core.patch 不能单独替代后续补丁，不在历史源码目录原位操作。
++
++相邻 stage534-split-pim-v1-driver-source 保存构建/合成验收工具。
++新测试覆盖旧累加器延迟、连续累加的寄存器版本、乱序返回时的槽预留、输入存储可见性、
++有限流水和返回反压、真实 TLB 查询/合并区分、PTE 所有者/共享受益者与 Oracle 计数。
++每个新 profile 使用同版 baseline；旧 Stage524/Stage533 数字不能充当新模型基线。
+--- stage533/scripts/apply_bounded_core.py
++++ stage534/scripts/apply_bounded_core.py
+@@ -1,4 +1,4 @@
+-"""Apply the small Stage533 completion gate to a verified Stage532 ChampSim copy.
++"""Apply Stage533 completion and Stage534 source-role gates to a new ChampSim copy.
+ 
+ Never point this at a historical source directory. No simulation is launched.
+ """
+@@ -21,7 +21,27 @@
+         raise RuntimeError('unexpected CPU completion loop; refusing to patch')
+     path.write_text(text.replace(old, new), encoding='utf-8', newline='\n')
+ 
++def apply_split(root):
++    path = Path(root) / 'src/ooo_cpu.cc'
++    text = path.read_text(encoding='utf-8')
++    old = '      if (ready && pim_backend && rob_it->pim_record) ready = pim_backend->can_issue(*rob_it->pim_record);'
++    new = '''      if (pim_backend && rob_it->pim_record) {
++        const auto& r = *rob_it->pim_record;
++        if (r.address_sources > rob_it->source_registers.size()) throw std::logic_error("invalid PIM source partition");
++        const bool addresses = std::all_of(rob_it->source_registers.begin(),
++            rob_it->source_registers.begin() + r.address_sources,
++            [this](auto reg) { return reg_allocator.isValid(reg); });
++        ready = pim_backend->sources_ready_for_issue(r, addresses, ready) && pim_backend->can_issue(r);
++      }'''
++    if text.count(new) == 1:
++        return
++    if text.count(old) != 1:
++        raise RuntimeError('unexpected CPU issue loop; refusing to patch')
++    path.write_text(text.replace(old, new), encoding='utf-8', newline='\n')
++
+ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('champsim_copy', type=Path)
+-    apply(parser.parse_args().champsim_copy)
++    root = parser.parse_args().champsim_copy
++    apply(root)
++    apply_split(root)
+--- stage533/scripts/make_split_configs.py
++++ stage534/scripts/make_split_configs.py
+@@ -0,0 +1,48 @@
++"""Generate eight matched Stage534 configurations; never launch experiments."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++
++
++def generate(output, manifest, groups=2, compute=96, interval=None, slots=1, data=0, return_cycles=10):
++    interval = compute if interval is None else interval
++    if groups not in (1, 2, 4) or min(compute, interval, slots, return_cycles) <= 0 or data < 0 or slots > 64:
++        raise ValueError('invalid finite backend profile')
++    source = Path(__file__).resolve().parents[1] / 'configs/stage534-singlebase'
++    output.mkdir(parents=True, exist_ok=False)
++    for path in sorted(source.glob('*.json')):
++        j = json.loads(path.read_text(encoding='utf-8'))
++        backend = j['pim']['bounded_backend']
++        backend.update(groups=groups, compute_cycles=compute, compute_interval=interval,
++                       compute_slots_per_group=slots, data_cycles=data, return_beat_cycles=return_cycles)
++        j['physical_layout'] = dict(policy='champsim', seed=None, manifest_in=manifest)
++        j['parameter_provenance'] = {
++            'geometry': '32x32 BF16 input, FP32 output; project ISA contract',
++            'compute_cycles': f'{compute}/2={compute/2:g}ns; reference 96 cycles is a declared sequential-column assumption, not measured instruction latency',
++            'compute_interval': f'{interval} CPU cycles after data preparation; separate from compute latency; {slots} finite active slots per group',
++            'groups': f'{groups} abstract groups assigned by fixed PA channel/bankgroup rule; project modeling choice',
++            'return': f'128 B per {return_cycles} cycles per lane; 10-cycle reference derives from 25.6 GB/s payload bandwidth, excludes protocol traffic',
++            'sensitivity': 'variations are hypotheses to test, not claimed measurements from external paper/code',
++            'external_alignment': 'use a complete topology/profile to reproduce an external design; do not combine a single-bank column interval with an unrelated multi-PU geometry',
++        }
++        j['assumptions']['pim_compute'] = j['parameter_provenance']['compute_cycles']
++        j['assumptions']['pim_compute_profile'] = j['parameter_provenance']['compute_interval']
++        j['assumptions']['pim_return'] = j['parameter_provenance']['return'] + '; independent abstract lanes, no CPU/PTE shared DQ traffic'
++        j['backend_profile_sha256'] = hashlib.sha256(json.dumps(backend, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
++        (output/path.name).write_text(json.dumps(j, indent=2)+'\n', encoding='utf-8')
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('output', type=Path)
++    p.add_argument('--manifest-in', required=True)
++    p.add_argument('--groups', type=int, default=2)
++    p.add_argument('--compute-cycles', type=int, default=96)
++    p.add_argument('--compute-interval', type=int)
++    p.add_argument('--compute-slots', type=int, default=1)
++    p.add_argument('--data-cycles', type=int, default=0)
++    p.add_argument('--return-cycles', type=int, default=10)
++    a = p.parse_args()
++    generate(a.output, a.manifest_in, a.groups, a.compute_cycles, a.compute_interval,
++             a.compute_slots, a.data_cycles, a.return_cycles)
+--- stage533/configs/stage534-singlebase/baseline.json
++++ stage534/configs/stage534-singlebase/baseline.json
+@@ -0,0 +1,138 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pc_role_stride.json
++++ stage534/configs/stage534-singlebase/pc_role_stride.json
+@@ -0,0 +1,138 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 1,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "pc_role_stride",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pim_l1.json
++++ stage534/configs/stage534-singlebase/pim_l1.json
+@@ -0,0 +1,138 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": true,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": true,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pim_pwc.json
++++ stage534/configs/stage534-singlebase/pim_pwc.json
+@@ -0,0 +1,138 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": true,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pim_stlb.json
++++ stage534/configs/stage534-singlebase/pim_stlb.json
+@@ -0,0 +1,138 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": true,
++    "pim_pte_cache_hit": "none",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": true,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pte_l1d.json
++++ stage534/configs/stage534-singlebase/pte_l1d.json
+@@ -0,0 +1,139 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_all_pte_hit_latency": 4,
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "l1d",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pte_l2.json
++++ stage534/configs/stage534-singlebase/pte_l2.json
+@@ -0,0 +1,139 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_all_pte_hit_latency": 14,
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "l2",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/configs/stage534-singlebase/pte_llc.json
++++ stage534/configs/stage534-singlebase/pte_llc.json
+@@ -0,0 +1,139 @@
++{
++  "amx_timing": {},
++  "assumptions": {
++    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
++    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
++    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
++    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
++    "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
++    "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
++    "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
++    "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
++    "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted.",
++    "pim_address_contract": "Two demanded operand base translations identify a declared PIM block; full physical tile gather is abstracted, not proven by PA-to-bank decoding. Full operand ranges remain ordering metadata.",
++    "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology."
++  },
++  "core": {
++    "buffer": 64,
++    "registers": 512,
++    "rob": 192,
++    "scheduler": 64,
++    "width": 4
++  },
++  "memory_hierarchy": {
++    "bankgroups": 8,
++    "banks": 4,
++    "channel_width": 8,
++    "channels": 2,
++    "clock_ps": 500,
++    "columns": 1024,
++    "data_bus_ps": 500,
++    "dram_rq": 64,
++    "dram_wq": 64,
++    "enabled": true,
++    "interconnect_rq": 64,
++    "interconnect_wq": 64,
++    "l1d": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 4,
++      "mshrs": 16,
++      "sets": 64,
++      "tag_ports": 2,
++      "ways": 12
++    },
++    "l2": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 14,
++      "mshrs": 32,
++      "sets": 2048,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "llc": {
++      "fill_latency": 1,
++      "fill_ports": 2,
++      "hit_latency": 40,
++      "mshrs": 64,
++      "sets": 16384,
++      "tag_ports": 2,
++      "ways": 16
++    },
++    "pte_shared": true,
++    "ranks": 2,
++    "refresh_us": 64000,
++    "refreshes": 8192,
++    "rows": 32768,
++    "tcas": 30,
++    "tras": 64,
++    "trcd": 30,
++    "trp": 30,
++    "upper_rq": 64,
++    "upper_wq": 64
++  },
++  "pim": {
++    "cpu_memory_latency": 1,
++    "data_ports": 1,
++    "early_translation": true,
++    "ideal_translation": false,
++    "inflight": 64,
++    "memory_ordering": "address_disambiguated_ideal_coherence",
++    "perfect_l1": false,
++    "pim_address_mode": "matrix_base_vector",
++    "pim_all_pte_hit": "none",
++    "pim_all_pte_hit_latency": 40,
++    "pim_leaf_pte_l1_hit": false,
++    "pim_leaf_pte_l2_hit": false,
++    "pim_leaf_pte_llc_hit": false,
++    "pim_perfect_l1": false,
++    "pim_perfect_pwc": false,
++    "pim_perfect_stlb": false,
++    "pim_pte_cache_hit": "llc",
++    "ready_queue": 32,
++    "stage522_diagnostics": true,
++    "stage524_diagnostics": true,
++    "tlb_oracle_normal_lookup": false,
++    "translation_queue": 32,
++    "execution_model": "bounded_v2",
++    "bounded_backend": {
++      "groups": 2,
++      "queue_per_group": 16,
++      "result_slots_per_group": 2,
++      "admission_interval": 1,
++      "data_cycles": 0,
++      "compute_cycles": 96,
++      "return_lanes": 2,
++      "result_bytes": 128,
++      "return_beat_bytes": 128,
++      "return_beat_cycles": 10,
++      "merge_cycles": 4,
++      "merge_interval": 1,
++      "compute_interval": 96,
++      "compute_slots_per_group": 1
++    }
++  },
++  "schema": "stage534-split-pim-v1",
++  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
++  "simulation": {
++    "max_cycles": 10000000000,
++    "summary_only": true
++  },
++  "translation_prefetch": {
++    "adjacent_latency": 2,
++    "distance": 4,
++    "history": 64,
++    "issue_ports": 1,
++    "outstanding": 4,
++    "policy": "none",
++    "queue": 64,
++    "scope": "pim",
++    "suppress_known_pim_pages": true
++  },
++  "physical_layout": {
++    "policy": "champsim",
++    "seed": null,
++    "manifest_in": "REQUIRED_SHARED_LAYOUT_MANIFEST.json"
++  },
++  "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required"
++}
+--- stage533/native/champsim_stage3/bounded_json.h
++++ stage534/native/champsim_stage3/bounded_json.h
+@@ -7,20 +7,26 @@
+ namespace pim::ooo::bounded {
+ using Json = nlohmann::json;
+ inline Json configuration(const Config& c) {
+-  return {{"groups", c.groups}, {"queue_per_group", c.queue_per_group}, {"result_slots_per_group", c.result_slots_per_group},
++  Json result = {{"groups", c.groups}, {"queue_per_group", c.queue_per_group}, {"result_slots_per_group", c.result_slots_per_group},
+     {"max_inflight", c.max_inflight}, {"admission_interval", c.admission_interval}, {"data_cycles", c.data_cycles},
+     {"compute_cycles", c.compute_cycles}, {"return_lanes", c.return_lanes}, {"result_bytes", c.result_bytes},
+     {"return_beat_bytes", c.return_beat_bytes}, {"return_beat_cycles", c.return_beat_cycles},
+     {"merge_cycles", c.merge_cycles}, {"merge_interval", c.merge_interval}};
++  if (c.split_accumulator) {
++    result["compute_interval"] = c.compute_interval;
++    result["compute_slots_per_group"] = c.compute_slots_per_group;
++  }
++  return result;
+ }
+-inline Config parse(const Json& j, unsigned max_inflight) {
++inline Config parse(const Json& j, unsigned max_inflight, bool split = false) {
+   if (!j.is_object()) throw std::invalid_argument("bounded_backend must be an object");
+-  Config c; c.max_inflight = max_inflight;
+-  const std::map<std::string, unsigned*> fields = {
++  Config c; c.max_inflight = max_inflight; c.split_accumulator = split;
++  std::map<std::string, unsigned*> fields = {
+     {"groups", &c.groups}, {"queue_per_group", &c.queue_per_group}, {"result_slots_per_group", &c.result_slots_per_group},
+     {"admission_interval", &c.admission_interval}, {"data_cycles", &c.data_cycles}, {"compute_cycles", &c.compute_cycles},
+     {"return_lanes", &c.return_lanes}, {"result_bytes", &c.result_bytes}, {"return_beat_bytes", &c.return_beat_bytes},
+     {"return_beat_cycles", &c.return_beat_cycles}, {"merge_cycles", &c.merge_cycles}, {"merge_interval", &c.merge_interval}};
++  if (split) { fields["compute_interval"] = &c.compute_interval; fields["compute_slots_per_group"] = &c.compute_slots_per_group; }
+   for (const auto& item : j.items()) if (!fields.count(item.key())) throw std::invalid_argument("unknown bounded_backend field: " + item.key());
+   for (const auto& [key, dest] : fields) {
+     const auto& v = j.at(key);
+@@ -30,7 +36,7 @@
+   }
+   c.validate(); return c;
+ }
+-inline Json counters(const Stats& s, const Stats& warm = {}) {
++inline Json counters(const Stats& s, const Stats& warm = {}, bool split = false) {
+   Json j;
+ #define PIM_COUNTER(x) j[#x] = s.x - warm.x
+   PIM_COUNTER(accepted); PIM_COUNTER(started); PIM_COUNTER(completed); PIM_COUNTER(returned_bytes);
+@@ -38,6 +44,10 @@
+   PIM_COUNTER(return_wait); PIM_COUNTER(return_service); PIM_COUNTER(merge_wait); PIM_COUNTER(merge_service); PIM_COUNTER(core_wait);
+   PIM_COUNTER(admission_block_cycles); PIM_COUNTER(queue_block_cycles); PIM_COUNTER(inflight_block_cycles);
+ #undef PIM_COUNTER
++  if (split) {
++    j["accumulator_wait"] = s.accumulator_wait - warm.accumulator_wait;
++    j["merge_resource_wait"] = s.merge_resource_wait - warm.merge_resource_wait;
++  }
+   const auto vector_delta = [](const auto& a, const auto& b) {
+     Json out = Json::array(); for (std::size_t i = 0; i < a.size(); ++i) out.push_back(a[i] - (b.empty() ? 0 : b.at(i))); return out;
+   };
+@@ -53,6 +63,7 @@
+ #define PIM_STAMP(x) j[#x] = stamp(t.x)
+   PIM_STAMP(accepted); PIM_STAMP(service_start); PIM_STAMP(compute_start); PIM_STAMP(compute_done);
+   PIM_STAMP(buffered); PIM_STAMP(return_start); PIM_STAMP(return_done); PIM_STAMP(merge_start); PIM_STAMP(merge_done); PIM_STAMP(core_completed);
++  if (t.split_accumulator) PIM_STAMP(accumulator_ready);
+ #undef PIM_STAMP
+   return j;
+ }
+--- stage533/native/champsim_stage3/bounded_pim.cc
++++ stage534/native/champsim_stage3/bounded_pim.cc
+@@ -17,6 +17,9 @@
+                  return_beat_bytes, return_beat_cycles, merge_cycles, merge_interval})
+     require(x > 0, "bounded PIM capacities/timings must be positive (data_cycles may be zero)");
+   require(groups <= 64 && return_lanes <= 64, "bounded PIM topology exceeds supported 64 groups/lanes");
++  require(compute_slots_per_group > 0 && compute_slots_per_group <= max_inflight, "invalid compute pipeline capacity");
++  require(split_accumulator ? compute_interval > 0 : (compute_interval == 0 && compute_slots_per_group == 1),
++          "compute pipeline fields require bounded_v2 with a positive interval");
+   require(result_bytes == 128, "PIM ABI requires the full 128-byte dual-ZMM result, including tails");
+   require(Cycle(data_cycles) + compute_cycles < std::numeric_limits<unsigned>::max(), "PIM service time overflow");
+   (void)return_cycles();
+@@ -51,12 +54,19 @@
+   const bool queue = blocked(groups_[group].queue.size() >= config_.queue_per_group, queue_block_at_, stats_.queue_block_cycles);
+   return !ingress && !inflight && !queue;
+ }
+-std::shared_ptr<Ticket> Backend::accept(Cycle id, unsigned group, unsigned lane) {
++std::shared_ptr<Ticket> Backend::accept(Cycle id, unsigned group, unsigned lane, Cycle accumulator_ready) {
+   require(now_ > 0 && lane < lane_available_.size() && !entries_.count(id) && can_accept(group), "illegal PIM acceptance");
+   auto t = std::make_shared<Ticket>();
+   t->id = id; t->order = order_++; t->group = group; t->lane = lane; t->accepted = now_;
++  t->split_accumulator = config_.split_accumulator;
++  require(accumulator_ready == unset || accumulator_ready <= now_, "future accumulator readiness");
++  t->accumulator_ready = config_.split_accumulator ? accumulator_ready : now_;
+   entries_.emplace(id, t); groups_[group].queue.push_back(t);
+   next_accept_ = later(now_, config_.admission_interval); ++stats_.accepted; peaks(); return t;
++}
++void Backend::mark_accumulator_ready(const std::shared_ptr<Ticket>& t) {
++  require(t && entries_.count(t->id) && entries_.at(t->id) == t, "unowned accumulator notification");
++  if (t->accumulator_ready == unset) t->accumulator_ready = now_;
+ }
+ void Backend::peaks() {
+   Cycle queued = 0, results = 0;
+@@ -77,8 +87,9 @@
+     if (t->state == State::Merging && t->merge_done <= now_) t->state = State::Ready;
+   }
+   // A full result buffer holds the finished computation in its execution group.
+-  for (auto& g : groups_) if (g.active && g.active->compute_done <= now_ && g.results < config_.result_slots_per_group) {
+-    g.active->buffered = now_; g.active->state = State::ReturnWait; ++g.results; g.active.reset();
++  for (auto& g : groups_) while (!g.active.empty() && g.active.front()->compute_done <= now_ && g.results < config_.result_slots_per_group) {
++    auto t = g.active.front(); g.active.pop_front();
++    t->buffered = now_; t->state = State::ReturnWait; ++g.results;
+   }
+   // Oldest eligible result wins within each lane; lanes are independent.
+   for (unsigned lane = 0; lane < lane_available_.size(); ++lane) if (lane_available_[lane] <= now_) {
+@@ -98,7 +109,7 @@
+     std::shared_ptr<Ticket> oldest;
+     for (const auto& [id, t] : entries_) {
+       (void)id;
+-      if (t->state == State::MergeWait && (!oldest ||
++      if (t->state == State::MergeWait && t->accumulator_ready != unset && (!oldest ||
+           std::tie(t->return_done, t->order) < std::tie(oldest->return_done, oldest->order))) oldest = t;
+     }
+     if (oldest) {
+@@ -108,10 +119,13 @@
+   }
+   for (unsigned i = 0; i < groups_.size(); ++i) {
+     auto& g = groups_[i];
+-    if (!g.active && !g.queue.empty()) {
+-      g.active = g.queue.front(); g.queue.pop_front(); auto& t = *g.active;
++    if (g.active.size() < config_.compute_slots_per_group && now_ >= g.next_start && !g.queue.empty()) {
++      g.active.push_back(g.queue.front()); g.queue.pop_front(); auto& t = *g.active.back();
+       t.service_start = now_; t.compute_start = later(now_, config_.data_cycles);
+       t.compute_done = later(t.compute_start, config_.compute_cycles); t.state = State::Computing;
++      // Data preparation occupies this group's input path. It cannot overlap
++      // another preparation; compute may overlap only within declared slots.
++      g.next_start = config_.split_accumulator ? later(t.compute_start, config_.compute_interval) : t.compute_done;
+       ++stats_.started; ++stats_.group_started[i];
+     }
+   }
+@@ -128,6 +142,12 @@
+   stats_.return_wait += t->return_start - t->buffered;
+   stats_.return_service += t->return_done - t->return_start;
+   stats_.merge_wait += t->merge_start - t->return_done;
++  if (config_.split_accumulator) {
++    const Cycle operands = std::max(t->return_done, t->accumulator_ready);
++    require(t->merge_start >= operands, "CPU addition before both operands ready");
++    stats_.accumulator_wait += operands - t->return_done;
++    stats_.merge_resource_wait += t->merge_start - operands;
++  }
+   stats_.merge_service += t->merge_done - t->merge_start;
+   stats_.core_wait += t->core_completed - t->merge_done;
+   entries_.erase(t->id);
+@@ -139,7 +159,7 @@
+       now_ < t.compute_done ? "pim_compute" : "pim_result_buffer";
+     case State::ReturnWait: return "pim_return_queue";
+     case State::Returning: return "pim_return_transfer";
+-    case State::MergeWait: return "pim_merge_queue";
++    case State::MergeWait: return t.accumulator_ready == unset ? "pim_accumulator_RAW" : "pim_merge_queue";
+     case State::Merging: return "pim_cpu_merge";
+     case State::Ready: return "pim_core_completion";
+   }
+--- stage533/native/champsim_stage3/bounded_pim.h
++++ stage534/native/champsim_stage3/bounded_pim.h
+@@ -12,6 +12,8 @@
+ // All times are CPU cycles (500 ps in the existing harness). This is an
+ // abstract service model, NOT a second DRAM controller or DDR5 emulation.
+ struct Config {
++  bool split_accumulator = false; // bounded_v2 only; old profiles keep their timing.
++  unsigned compute_interval = 0, compute_slots_per_group = 1;
+   unsigned groups = 2, queue_per_group = 16, result_slots_per_group = 2;
+   unsigned max_inflight = 64, admission_interval = 1;
+   unsigned data_cycles = 0, compute_cycles = 96;
+@@ -29,11 +31,14 @@
+   Cycle accepted = unset, service_start = unset, compute_start = unset, compute_done = unset;
+   Cycle buffered = unset, return_start = unset, return_done = unset;
+   Cycle merge_start = unset, merge_done = unset, core_completed = unset;
++  Cycle accumulator_ready = unset;
++  bool split_accumulator = false;
+ };
+ struct Stats {
+   Cycle accepted = 0, started = 0, completed = 0, returned_bytes = 0;
+   Cycle queue_wait = 0, data_service = 0, compute_service = 0, result_buffer_wait = 0;
+   Cycle return_wait = 0, return_service = 0, merge_wait = 0, merge_service = 0, core_wait = 0;
++  Cycle accumulator_wait = 0, merge_resource_wait = 0;
+   Cycle peak_inflight = 0, peak_queued = 0, peak_results = 0;
+   Cycle admission_block_cycles = 0, queue_block_cycles = 0, inflight_block_cycles = 0;
+   std::vector<Cycle> group_started, group_completed, lane_returned_bytes, lane_busy_cycles;
+@@ -46,7 +51,8 @@
+   explicit Backend(Config config);
+   void tick(Cycle now);
+   bool can_accept(unsigned group) const;
+-  std::shared_ptr<Ticket> accept(Cycle id, unsigned group, unsigned lane);
++  std::shared_ptr<Ticket> accept(Cycle id, unsigned group, unsigned lane, Cycle accumulator_ready = unset);
++  void mark_accumulator_ready(const std::shared_ptr<Ticket>& ticket);
+   bool ready(const Ticket& ticket) const { return ticket.state == State::Ready; }
+   void complete(const std::shared_ptr<Ticket>& ticket);
+   bool idle() const { return entries_.empty(); }
+@@ -56,7 +62,8 @@
+  private:
+   struct Group {
+     std::deque<std::shared_ptr<Ticket>> queue;
+-    std::shared_ptr<Ticket> active;
++    std::deque<std::shared_ptr<Ticket>> active;
++    Cycle next_start = 0;
+     unsigned results = 0;
+   };
+   Config config_;
+--- stage533/native/champsim_stage3/bounded_tests.cc
++++ stage534/native/champsim_stage3/bounded_tests.cc
+@@ -18,7 +18,7 @@
+     for (const auto& t : out.tickets) if (b.ready(*t) && t->core_completed == unset) b.complete(t);
+     if (out.tickets.size() < count) {
+       const auto n = static_cast<unsigned>(out.tickets.size()); const unsigned g = same_group ? 0 : n % c.groups;
+-      if (b.can_accept(g)) out.tickets.push_back(b.accept(n, g, same_group ? 0 : g % c.return_lanes));
++      if (b.can_accept(g)) out.tickets.push_back(b.accept(n, g, same_group ? 0 : g % c.return_lanes, 0));
+     }
+     if (out.tickets.size() == count && b.idle()) break;
+   }
+@@ -37,7 +37,13 @@
+         s.return_service + s.merge_wait + s.merge_service + s.core_wait, "stage sums not conserved");
+   for (unsigned g = 0; g < c.groups; ++g) {
+     Cycle previous = 0;
+-    for (const auto& t : out.tickets) if (t->group == g) { check(t->service_start >= previous, "same-group overlap"); previous = t->compute_done; }
++    for (const auto& t : out.tickets) if (t->group == g) {
++      check(t->service_start >= previous, "same-group initiation bandwidth exceeded");
++      previous = c.split_accumulator ? t->compute_start + c.compute_interval : t->compute_done;
++      unsigned active=0;
++      for(const auto& other:out.tickets) if(other->group==g && other->service_start<=t->service_start && other->buffered>t->service_start) ++active;
++      check(active<=c.compute_slots_per_group,"compute slots exceeded while results blocked");
++    }
+   }
+   for (unsigned lane = 0; lane < c.return_lanes; ++lane) {
+     std::vector<std::shared_ptr<Ticket>> list;
+@@ -77,6 +83,40 @@
+     j["groups"] = -1; rejects([&] { parse(j,64); }); j["groups"] = 2; j["typo"] = 1; rejects([&] { parse(j,64); }); });
+   test("no_early_completion", [] { Backend b({}); b.tick(1); auto t = b.accept(1,0,0); rejects([&] { b.complete(t); }); rejects([&] { b.tick(3); }); });
+   test("measurement_counter_delta", [] { auto r = trial({}, 4); auto j = counters(r.stats, r.stats); check(j["returned_bytes"] == 0 && j["completed"] == 0, "warmup counter leakage"); });
++  test("v2_finite_compute_pipeline", [] {
++    Config c; c.split_accumulator=true;c.compute_interval=12;c.compute_slots_per_group=3;
++    auto r=trial(c,16,true);
++    check(r.tickets[1]->compute_start < r.tickets[0]->compute_done,"declared pipeline did not overlap");
++    check(r.tickets[3]->service_start >= r.tickets[0]->buffered,"pipeline ignored occupied result slot");
++  });
++  test("v2_pipeline_return_backpressure", [] {
++    Config c;c.split_accumulator=true;c.compute_cycles=12;c.compute_interval=3;c.compute_slots_per_group=2;
++    c.return_beat_cycles=80;c.result_slots_per_group=1;auto r=trial(c,20,true);
++    check(r.stats.result_buffer_wait>0,"finite pipeline bypassed result backpressure");
++  });
++  test("v2_delayed_accumulator_does_not_block_independent_addition", [] {
++    Config c;c.split_accumulator=true;c.compute_cycles=1;c.compute_interval=1;c.return_beat_cycles=1;
++    Backend b(c);b.tick(1);auto first=b.accept(1,0,0);
++    b.tick(2);auto second=b.accept(2,1,1,0);
++    for(Cycle n=3;n<=30;++n)b.tick(n);
++    check(first->state==State::MergeWait && b.ready(*second),"unready accumulator blocked independent result");
++    check(b.reason(*first)=="pim_accumulator_RAW","wrong wait reason");b.complete(second);
++    b.mark_accumulator_ready(first);
++    for(Cycle n=31;n<=36;++n)b.tick(n);
++    check(b.ready(*first) && first->merge_start>=first->accumulator_ready,"addition preceded accumulator");
++    b.complete(first);check(b.idle() && b.stats().merge_wait==b.stats().accumulator_wait+b.stats().merge_resource_wait,"merge wait partition failed");
++  });
++  test("v2_data_path_not_free_when_compute_pipelined", [] {
++    Config c;c.split_accumulator=true;c.compute_slots_per_group=4;c.compute_interval=1;c.data_cycles=17;
++    auto r=trial(c,8,true);
++    for(unsigned i=1;i<r.tickets.size();++i)check(r.tickets[i]->service_start>=r.tickets[i-1]->compute_start+1,"data input path oversubscribed");
++  });
++  test("v2_strict_config", [] {
++    Config c;c.split_accumulator=true;c.compute_interval=96;
++    auto j=configuration(c);j.erase("max_inflight");check(parse(j,64,true).compute_interval==96,"v2 config lost interval");
++    rejects([&]{parse(j,64,false);});j["compute_interval"]=0;rejects([&]{parse(j,64,true);});
++    j["compute_interval"]=96;j["compute_slots_per_group"]=65;rejects([&]{parse(j,64,true);});
++  });
+   std::cout << "bounded tests: " << passed << " passed, " << failed << " failed\n";
+   return failed ? 1 : 0;
+ }
+--- stage533/native/champsim_stage3/CMakeLists.txt
++++ stage534/native/champsim_stage3/CMakeLists.txt
+@@ -16,6 +16,10 @@
+ string(FIND "${PIM_CORE_TEXT}" "!pim_backend->can_complete(*rob_it->pim_record)" PIM_COMPLETION_GUARD)
+ if(PIM_COMPLETION_GUARD EQUAL -1)
+   message(FATAL_ERROR "Missing bounded PIM completion guard: run scripts/apply_bounded_core.py on this patched ChampSim copy before building")
++endif()
++string(FIND "${PIM_CORE_TEXT}" "sources_ready_for_issue" PIM_SOURCE_ROLE_GUARD)
++if(PIM_SOURCE_ROLE_GUARD EQUAL -1)
++  message(FATAL_ERROR "Missing Stage534 source-role gate: run scripts/apply_bounded_core.py on a new ChampSim copy")
+ endif()
+ if(PIM_STAGE3_SANITIZE)
+   add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
+--- stage533/native/champsim_stage3/pim_pipeline.cc
++++ stage534/native/champsim_stage3/pim_pipeline.cc
+@@ -51,9 +51,10 @@
+     opcode.compare(0, 4, "TTDP") == 0 || opcode == "LDTILECFG" || opcode == "STTILECFG";
+ }
+ void Config::validate() const {
+-  require(execution_model == "legacy_fixed" || execution_model == "bounded_v1", "unknown PIM execution model");
+-  if (execution_model == "bounded_v1") {
++  require(execution_model == "legacy_fixed" || bounded(), "unknown PIM execution model");
++  if (bounded()) {
+     bounded_backend.validate();
++    require(bounded_backend.split_accumulator == split_pim(), "execution model and accumulator policy differ");
+     require(bounded_backend.max_inflight == inflight, "bounded/global inflight capacity mismatch");
+   }
+   for (auto value : {translation_queue, ready_queue, data_ports, latency,
+@@ -147,7 +148,7 @@
+     : config_(config), dtlb_request_width_(mmu_config.l1_ports), mmu_(scoped_mmu(config, mmu_config), pte_memory, config.prefetch),
+       data_memory_(data_memory), next_engine_issue_(config.engines, 0) {
+   config_.validate();
+-  if (config_.execution_model == "bounded_v1") {
++  if (config_.bounded()) {
+     require(data_memory_ != nullptr, "bounded PIM requires the real DRAM address decoder");
+     bounded_backend_ = std::make_unique<bounded::Backend>(config_.bounded_backend);
+   }
+@@ -167,7 +168,12 @@
+   mmu_.map_at(entry, ptes);
+   if (config_.ideal_translation || config_.perfect_l1 || config_.pim_address_mode != "expanded") ideal_table_.map_at(entry, ptes);
+ }
+-bool Pipeline::can_admit(const Record& r) const { return !r.memory() || tq_ < config_.translation_queue; }
++bool Pipeline::can_admit(const Record& r) const {
++  if (config_.split_pim() && r.kind == Kind::Pim && product_reservations_ >= config_.inflight) {
++    product_capacity_blocked_ = true; return false;
++  }
++  return !r.memory() || tq_ < config_.translation_queue;
++}
+ void Pipeline::admit(const std::shared_ptr<Record>& r) {
+   require(can_admit(*r) && !records_.count(r->id), "invalid admission");
+   (void) amx_timing(*r); // Fail closed before mutating queues or expanding addresses.
+@@ -188,6 +194,10 @@
+     }
+   }
+   r->dispatched = now_; r->expand(config_.pim_address_mode);
++  if (config_.split_pim() && r->kind == Kind::Pim) {
++    ++product_reservations_;
++    stats_.peak_product_reservations = std::max(stats_.peak_product_reservations, product_reservations_);
++  }
+   stats_.stage522_ordering_ranges += r->ordering_addresses.size();
+   if (r->memory()) { r->tq = true; ++tq_; }
+   if (r->kind == Kind::Pim) ++stats_.pim_instructions;
+@@ -313,6 +323,7 @@
+ void Pipeline::begin_cycle(u64 now) {
+   require(now == now_ + 1, "PIM backend must advance exactly once per O3_CPU cycle, beginning at 1");
+   now_ = now; dispatch_blocked_ = rq_blocked_ = engine_blocked_ = amx_blocked_ = false;
++  product_capacity_blocked_ = false;
+   if (bounded_backend_) bounded_backend_->tick(now);
+   // Responses arise from last cycle's issues. This is the explicit one-cycle
+   // core-to-MMU request handoff, not an implicit zero-latency cache lookup.
+@@ -337,18 +348,22 @@
+     access.completed = now_; ++r.data_returned; ++stats_.data_responses; pending_data_.erase(it);
+   }
+ }
++bool Pipeline::sources_ready_for_issue(const Record& r, bool addresses, bool all) const {
++  return config_.split_pim() && r.kind == Kind::Pim ? addresses : all;
++}
+ void Pipeline::observe(Record& r, bool address_ready, bool all_sources_ready) {
+   if (address_ready && r.address_ready == NEVER) r.address_ready = now_;
+   if (all_sources_ready && r.data_ready == NEVER) r.data_ready = now_;
++  if (all_sources_ready && r.bounded_ticket) bounded_backend_->mark_accumulator_ready(r.bounded_ticket);
+   if (!r.memory() || r.issued != NEVER) return;
+   const bool trans = r.translations_done == NEVER;
+-  const bool raw = !all_sources_ready;
++  const bool raw = !sources_ready_for_issue(r, address_ready, all_sources_ready);
+   r.translation_only_wait += trans && !raw;
+   r.raw_only_wait += !trans && raw;
+   r.joint_wait += trans && raw;
+   // Never fill the ready queue with RAW-blocked younger operations: that can
+   // deadlock an older producer waiting for a ready slot. Keep them in TQ.
+-  if (!trans && all_sources_ready && data_done(r) && r.tq && !r.fault && store_order_ready(r)) {
++  if (!trans && !raw && data_done(r) && r.tq && !r.fault && store_order_ready(r)) {
+     if (rq_ < config_.ready_queue) {
+       r.rq = true; r.tq = false; --tq_; ++rq_; r.ready_queued = now_;
+     } else rq_blocked_ = true;
+@@ -356,6 +371,7 @@
+   if (r.rq && !can_issue(r)) engine_blocked_ = true;
+ }
+ void Pipeline::finish_cycle() {
++  stats_.product_capacity_block_cycles += product_capacity_blocked_;
+   // A multi-address memory instruction owns the shared DTLB request interface
+   // until all of its subrequests have been injected. Multiple instructions may
+   // have translations outstanding, but demand injection never follows A/B/A
+@@ -512,7 +528,7 @@
+   if (r.kind == Kind::Pim) {
+     if (bounded_backend_) {
+       const auto [group, lane] = bounded_route(r);
+-      r.engine = group; r.bounded_ticket = bounded_backend_->accept(r.id, group, lane);
++      r.engine = group; r.bounded_ticket = bounded_backend_->accept(r.id, group, lane, r.data_ready);
+       r.running = true; ++running_; ++stats_.issued_pim;
+       // CPU timer is only a minimum handoff delay; can_complete gates wakeup.
+       return 1;
+@@ -533,6 +549,9 @@
+   require(r.issued != NEVER && !r.fault, "completion without legal issue");
+   require(can_complete(r), "PIM completion before return/CPU merge");
+   if (r.bounded_ticket) bounded_backend_->complete(r.bounded_ticket);
++  if (config_.split_pim() && r.kind == Kind::Pim) {
++    require(product_reservations_ > 0, "PIM product reservation underflow"); --product_reservations_;
++  }
+   r.completed = now_;
+   if (r.kind == Kind::Pim) {
+     require(r.address_ready != NEVER && r.translations_done != NEVER && r.issued >= r.translations_done,
+@@ -559,13 +578,13 @@
+   r.retired = now_; records_.erase(r.id);
+ }
+ bool Pipeline::drained() const { return records_.empty() && pending_.empty() && pending_data_.empty() && perfect_pending_.empty() &&
+-  mmu_.idle() && !tq_ && !rq_ && !running_ && !translation_owner_ && (!bounded_backend_ || bounded_backend_->idle()); }
++  mmu_.idle() && !tq_ && !rq_ && !running_ && !product_reservations_ && !translation_owner_ && (!bounded_backend_ || bounded_backend_->idle()); }
+ std::string Pipeline::head_reason(const Record& r) const {
+   if (r.fault) return "fault";
+   if (r.renamed == NEVER) return "rename_or_schedule";
+   if (r.memory() && r.address_ready == NEVER) return "address_RAW";
+   if (r.memory() && r.translations_done == NEVER) return "translation";
+-  if (r.data_ready == NEVER) return "data_RAW";
++  if (r.data_ready == NEVER && !(config_.split_pim() && r.kind == Kind::Pim)) return "data_RAW";
+   if (!data_done(r)) return "data_memory";
+   if (r.issued == NEVER) return "queue_or_issue";
+   if (r.completed == NEVER) return r.bounded_ticket ? bounded_backend_->reason(*r.bounded_ticket) : "execution_or_completion";
+--- stage533/native/champsim_stage3/pim_pipeline.h
++++ stage534/native/champsim_stage3/pim_pipeline.h
+@@ -48,6 +48,8 @@
+   // Empty for legacy traces. Memory AMX latency is post-cache/DRAM overhead.
+   std::map<std::string, AmxTiming> amx_timing;
+   mmu::PrefetchConfig prefetch;
++  bool bounded() const { return execution_model == "bounded_v1" || execution_model == "bounded_v2"; }
++  bool split_pim() const { return execution_model == "bounded_v2"; }
+   void validate() const;
+ };
+ struct DataRequest { u64 token, pa, pc, instruction; unsigned bytes; bool write; };
+@@ -140,6 +142,7 @@
+   ExactLatency address_to_complete_samples, translation_to_issue_samples, translation_to_complete_samples;
+ };
+ struct Stats {
++  u64 peak_product_reservations = 0, product_capacity_block_cycles = 0;
+   u64 stage522_ordering_ranges = 0;
+   u64 admitted = 0, issued_pim = 0, translation_requests = 0, translation_responses = 0;
+   u64 data_requests = 0, data_responses = 0, data_port_rejections = 0;
+@@ -168,6 +171,7 @@
+   bool can_admit(const Record& record) const;
+   void admit(const std::shared_ptr<Record>& record);
+   void observe(Record& record, bool address_ready, bool all_sources_ready);
++  bool sources_ready_for_issue(const Record& record, bool addresses, bool all) const;
+   bool can_issue(const Record& record) const;
+   unsigned issue(Record& record);
+   bool can_complete(const Record& record) const;
+@@ -198,6 +202,8 @@
+   std::map<std::string, u64> next_amx_issue_;
+   u64 now_ = 0, next_tag_ = 0, next_data_tag_ = 1, next_submission_order_ = 0;
+   u64 tq_ = 0, rq_ = 0, running_ = 0, translation_owner_ = 0, last_data_record_ = 0;
++  u64 product_reservations_ = 0;
++  mutable bool product_capacity_blocked_ = false;
+   bool dispatch_blocked_ = false, rq_blocked_ = false, engine_blocked_ = false;
+   mutable bool amx_blocked_ = false;
+   Stats stats_;
+--- stage533/native/champsim_stage3/runner.cc
++++ stage534/native/champsim_stage3/runner.cc
+@@ -6,6 +6,7 @@
+ #include "stage511_metrics.h"
+ #include "stage518_metrics.h"
+ #include "stage522_metrics.h"
++#include "translation_accounting.h"
+ #include "host_async.h"
+ #include "xz_lines.h"
+ #include <algorithm>
+@@ -287,7 +288,7 @@
+     .retire_width(champsim::bandwidth::maximum_type{core_config.width})
+     .decode_latency(1).dispatch_latency(1).schedule_latency(1).execute_latency(1)};
+   cpu.warmup = false; cpu.show_heartbeat = false;
+-  if (config.execution_model == "bounded_v1") {
++  if (config.bounded()) {
+     require(memory_config.enabled, "bounded backend requires enabled memory hierarchy for address decoding");
+     require(config.bounded_backend.return_lanes == memory_config.channels, "return lanes must match physical channels");
+     (void)bounded::route_group(0, 0, memory_config.channels, config.bounded_backend.groups);
+@@ -330,7 +331,7 @@
+         cpu.pim_backend->drained() && (!hierarchy || hierarchy->idle())) {
+       // Drain only in-flight work. Never invoke fast warmup or clear cache/TLB/PSC.
+       warm_stats = cpu.pim_backend->stats(); warm_mmu = cpu.pim_backend->mmu_stats();
+-      if (config.execution_model == "bounded_v1") warm_bounded = cpu.pim_backend->bounded_stats();
++      if (config.bounded()) warm_bounded = cpu.pim_backend->bounded_stats();
+       warm_prefetch = cpu.pim_backend->prefetch_stats();
+       if (hierarchy) {
+         warm_hierarchy = hierarchy->stats();
+@@ -832,27 +833,39 @@
+       measured["stage524"] = stage524::metrics(config, hierarchy->stats(),
+         {hierarchy->l1d_stats(), hierarchy->l2_stats(), hierarchy->llc_stats()}, warm_hierarchy, warm_caches);
+     }
++    if (config.split_pim()) measured["translation_accounting"] = accounting::report(
++        m.accounting, warm_mmu.accounting, static_cast<u64>(cpu.num_retired) - measurement_begin);
+     run.summary["measurement"] = std::move(measured);
+     run.summary["amx_opcode_issues"] = s.amx_opcode_issues;
+     run.summary["amx_timing"] = json::object();
+     for (const auto& [opcode, timing] : config.amx_timing)
+       run.summary["amx_timing"][opcode] = {{"latency", timing.latency}, {"initiation_interval", timing.initiation_interval}, {"unit", timing.unit}};
+   }
++  if (config.split_pim()) run.summary["translation_accounting"] = accounting::report(m.accounting, {}, cpu.num_retired);
+   if (!layout_metadata.is_null()) run.summary["physical_layout"] = layout_metadata;
+-  if (config.execution_model == "bounded_v1") {
++  if (config.bounded()) {
+     const auto& s = cpu.pim_backend->bounded_stats();
+     const auto cfg = bounded::configuration(config.bounded_backend);
+     run.summary["bounded_backend"] = {
+-      {"schema", "stage533-bounded-pim-v1"}, {"cpu_clock_ps", 500}, {"config", cfg},
++      {"schema", config.split_pim() ? "stage534-bounded-pim-v2" : "stage533-bounded-pim-v1"}, {"cpu_clock_ps", 500}, {"config", cfg},
+       {"config_sha256", layout_sha256(cfg.dump())},
+       {"route", "matrix_base_PA -> native_DRAM_channel_and_bankgroup -> fixed_group; no free-group selection"},
+       {"model_scope", "fixed data preparation + nonoverlapping compute; independent abstract return lanes; CPU merge"},
+       {"pim_data_pte_contention_modeled", false}, {"pim_row_buffer_or_vector_reuse_modeled", false},
+       {"return_lanes_share_cpu_dram_bus", false}, {"full_tile_result_bytes_including_tails", 128},
+-      {"counters", bounded::counters(s)},
+-      {"measurement_counters", bounded::counters(s, warm_bounded)},
++      {"counters", bounded::counters(s, {}, config.split_pim())},
++      {"measurement_counters", bounded::counters(s, warm_bounded, config.split_pim())},
+       {"whole_run_peaks", {{"inflight", s.peak_inflight}, {"queued", s.peak_queued}, {"results", s.peak_results}}},
+       {"wait_semantics", "stage sums are per completed instruction, not a global cycle partition; blocked-cycle counters may overlap"}};
++    if (config.split_pim()) {
++      const auto& ps = cpu.pim_backend->stats();
++      auto& out = run.summary["bounded_backend"];
++      out["model_scope"] = "finite compute pipeline; independent partial product; accumulator-gated CPU addition; abstract data and return paths";
++      out["product_slots"] = {{"capacity", config.inflight}, {"reservation", "in-order dispatch through final completion; each instruction owns 128 B"},
++        {"peak_reserved", ps.peak_product_reservations}, {"capacity_block_cycles", ps.product_capacity_block_cycles}};
++      out["merge_wait_partition"] = "accumulator_wait + merge_resource_wait = merge_wait; do not add both children and parent";
++      out["accumulator_notification"] = "core readiness observed after backend tick; newly ready additions may start on the next cycle";
++    }
+   }
+   return run;
+ }
+@@ -1008,10 +1021,10 @@
+     c.data_ports = p.value("data_ports", 1u);
+     c.inflight = p.at("inflight");
+     c.execution_model = p.value("execution_model", std::string("legacy_fixed"));
+-    if (c.execution_model == "bounded_v1") {
++    if (c.bounded()) {
+       for (const auto* key : {"latency", "initiation_interval", "engines"})
+         if (p.contains(key)) throw std::invalid_argument(std::string("legacy PIM field forbidden in bounded mode: ") + key);
+-      c.bounded_backend = bounded::parse(p.at("bounded_backend"), c.inflight);
++      c.bounded_backend = bounded::parse(p.at("bounded_backend"), c.inflight, c.split_pim());
+     } else {
+       if (p.contains("bounded_backend")) throw std::invalid_argument("bounded_backend requires execution_model=bounded_v1");
+       c.latency = p.at("latency"); c.initiation_interval = p.at("initiation_interval"); c.engines = p.at("engines");
+--- stage533/native/champsim_stage3/shared_hierarchy.cc
++++ stage534/native/champsim_stage3/shared_hierarchy.cc
+@@ -107,7 +107,14 @@
+ 
+ std::vector<u64> SharedHierarchy::take_completed() {
+   std::vector<u64> result;
++  for (const auto& reply : take_completed_detailed()) result.push_back(reply.line);
++  return result;
++}
++std::vector<mmu::MemoryCompletion> SharedHierarchy::take_completed_detailed() {
++  std::vector<mmu::MemoryCompletion> result;
+   while (!pte_upper_.returned.empty()) {
++    const auto& response = pte_upper_.returned.front();
++    require(response.pte_service_level <= 3, "invalid PTE return level");
+     const u64 line = line_base(pte_upper_.returned.front().address.to<u64>());
+     auto it = pte_issue_cycle_.find(line); require(it != pte_issue_cycle_.end(), "unowned PTE hierarchy response");
+     const u64 latency = cycle_ - it->second;
+@@ -119,7 +126,8 @@
+     }
+     stats_.pte_latency_sum += latency; stats_.pte_latency_max = std::max(stats_.pte_latency_max, latency);
+     stats_.pte_latency_samples.push_back(latency);
+-    ++stats_.pte_completed; result.push_back(line); pte_issue_cycle_.erase(it); pte_upper_.returned.pop_front();
++    ++stats_.pte_completed; result.push_back({line, response.pte_service_level, response.pte_oracle_forced});
++    pte_issue_cycle_.erase(it); pte_upper_.returned.pop_front();
+   }
+   return result;
+ }
+--- stage533/native/champsim_stage3/shared_hierarchy.h
++++ stage534/native/champsim_stage3/shared_hierarchy.h
+@@ -60,6 +60,7 @@
+   bool issue(u64 line) final;
+   bool issue_oracle(u64 line, unsigned target) final;
+   std::vector<u64> take_completed() final;
++  std::vector<mmu::MemoryCompletion> take_completed_detailed() final;
+   bool issue_data(const DataRequest& request) final;
+   std::vector<u64> take_data_completed() final;
+   PimLocation pim_location(u64 pa) const final;
+--- stage533/native/champsim_stage3/tests.cc
++++ stage534/native/champsim_stage3/tests.cc
+@@ -1,5 +1,6 @@
+ #include "runner.h"
+ #include "stage522_metrics.h"
++#include "translation_accounting.h"
+ #include <algorithm>
+ #include <filesystem>
+ #include <fstream>
+@@ -53,10 +54,90 @@
+   for (unsigned cycle = 0; cycle < 100000 && !mmu.idle(); ++cycle) { hierarchy.tick(); mmu.tick(); }
+   check(mmu.idle(), "shared hierarchy MMU did not drain");
+ }
++Config split_config(unsigned capacity = 64) {
++  Config c; c.execution_model = "bounded_v2"; c.inflight = capacity;
++  c.bounded_backend.max_inflight = capacity; c.bounded_backend.split_accumulator = true;
++  c.bounded_backend.compute_interval = 96; c.pim_address_mode = "matrix_base_vector";
++  c.ideal_translation = true; c.memory_ordering = "address_disambiguated_ideal_coherence";
++  return c;
++}
+ }
+ int self_test() {
+   std::vector<std::pair<std::string, std::function<void()>>> tests;
+   auto test = [&](std::string name, std::function<void()> body) { tests.emplace_back(std::move(name), std::move(body)); };
++  test("stage534_partial_product_before_accumulator_no_early_consumer", [] {
++    auto w=base_workload();
++    auto producer=instruction(1,Kind::Alu,{}, {64,65}); producer.pim_record->alu_latency=400;
++    w.instructions={producer,pim(2),instruction(3,Kind::Alu,{64,65},{90})};
++    auto r=simulate(std::move(w),split_config(),{},{},small_hierarchy());
++    const auto& p=*r.records[1]; const auto& t=*p.bounded_ticket;
++    check(p.issued < r.records[0]->completed && t.return_done < r.records[0]->completed, "independent multiply waited for accumulator");
++    check(t.merge_start >= p.data_ready && p.data_ready >= r.records[0]->completed, "addition used unavailable accumulator");
++    check(r.records[2]->issued >= p.completed && p.completed >= t.merge_done, "consumer observed only partial product");
++    check(r.summary.at("retired")==3 && r.summary.at("translation_bottleneck").at("pim_instructions")==1, "internal stages changed architectural instruction counts");
++    check(r.summary["bounded_backend"]["counters"]["accumulator_wait"].get<u64>()>0, "accumulator wait not attributed");
++  });
++  test("stage534_multiple_products_preserve_accumulator_versions", [] {
++    auto w=base_workload(); auto producer=instruction(1,Kind::Alu,{}, {64,65}); producer.pim_record->alu_latency=700;
++    w.instructions={producer,pim(2),pim(3),pim(4),instruction(5,Kind::Alu,{64,65},{90})};
++    auto r=simulate(std::move(w),split_config(),{},{},small_hierarchy());
++    for(unsigned i=1;i<=3;++i) {
++      check(r.records[i]->bounded_ticket->return_done < r.records[0]->completed, "partial product chain unnecessarily serialized");
++      check(r.records[i]->bounded_ticket->merge_start >= r.records[i-1]->completed, "wrong accumulator generation");
++    }
++    check(r.records[4]->issued >= r.records[3]->completed, "chain consumer woke early");
++  });
++  test("stage534_inorder_reservation_prevents_product_capacity_deadlock", [] {
++    auto w=base_workload(); auto producer=instruction(1,Kind::Alu,{}, {128}); producer.pim_record->alu_latency=500;
++    auto young=pim(3); young.source_registers={131,132,133,64,65};
++    auto younger=pim(4); younger.source_registers={131,132,133,64,65};
++    w.instructions={producer,pim(2),young,younger};
++    auto r=simulate(std::move(w),split_config(2),{},{},small_hierarchy());
++    check(r.records[2]->issued < r.records[1]->issued, "test did not create out-of-order product arrival");
++    check(r.records[2]->bounded_ticket->merge_start >= r.records[1]->completed, "younger result used wrong accumulator");
++    check(r.summary["retired"]==4 && r.summary["bounded_backend"]["product_slots"]["peak_reserved"]==2, "reservation capacity or drain failed");
++    check(r.summary["bounded_backend"]["product_slots"]["capacity_block_cycles"].get<u64>()>0, "missing dispatch backpressure");
++  });
++  test("stage534_input_store_still_gates_partial_product", [] {
++    auto w=base_workload(); auto producer=instruction(1,Kind::Alu,{}, {80}); producer.pim_record->alu_latency=200;
++    w.instructions={producer,cpu_memory(2,Kind::Store,0x210000,64),pim(3)};
++    auto r=simulate(std::move(w),split_config(),{},{},small_hierarchy());
++    check(r.records[2]->issued>=data_completed(*r.records[1]), "multiply read input before producer store became visible");
++  });
++  test("stage534_actual_lookup_vs_merged_requests_and_roles", [] {
++    mmu::Config c; c.l1_ports=8; c.ingress=16; c.max_waiters=16;
++    mmu::Model m(c); m.map({1,0x200000,0x800000,12});
++    for(unsigned i=0;i<8;++i) { mmu::Request q{i,1,0x200000+64*i}; q.pim=true; q.operand_role=i%2+1; check(m.submit(q),"request admission"); }
++    m.run(); const auto& a=m.stats().accounting;
++    check(a.completed_walks[1]+a.completed_walks[2]==1 && a.walk_path[1]+a.walk_path[2]==8 &&
++      a.merged_walk_path[1]+a.merged_walk_path[2]==7, "walk/request conservation failed");
++    check(a.lookups[1][0].tag_lookups+a.lookups[2][0].tag_lookups==8 &&
++      a.lookups[1][1].tag_lookups+a.lookups[2][1].tag_lookups==1, "merged waiter fabricated STLB lookup");
++    auto j=accounting::report(a,a,10);
++    check(j["by_owner"]["pim_matrix"]["requests"]==0 && j["by_owner"]["pim_vector"]["stlb"]["tag_misses"]==0, "warmup subtraction failed");
++  });
++  test("stage534_pte_physical_returns_and_shared_consumer_cohorts", [] {
++    SharedHierarchy h(small_hierarchy()); mmu::Config c; c.l1_ports=2; mmu::Model m(c,&h);
++    m.map({1,0x200000,0x800000,12});
++    mmu::Request p{1,1,0x200000}; p.pim=true;p.operand_role=1;
++    check(m.submit(p) && m.submit({2,1,0x200040}),"shared admission"); drive(m,h);
++    const auto& a=m.stats().accounting;
++    u64 total=0,pim=0,cpu=0,shared=0;
++    for(unsigned l=0;l<6;++l) { for(unsigned o=0;o<5;++o) total+=a.pte_transactions[o][l];
++      pim+=a.pte_pim_consumers[l];cpu+=a.pte_cpu_consumers[l];shared+=a.pte_shared_consumers[l]; }
++    check(total==h.stats().pte_completed && total==m.stats().memory_transactions, "physical PTE transaction counted multiple times");
++    check(total>0 && pim==total && cpu==total && shared==total, "shared PIM/CPU beneficiary accounting lost");
++    check(a.pte_transactions[1][4]==0 && a.pte_transactions[1][5]==0, "real hierarchy used timer/unknown service attribution");
++  });
++  test("stage534_oracle_bypass_not_claimed_as_real_tag_hit", [] {
++    for(bool normal : {false,true}) {
++      mmu::Config c;c.pim_perfect_l1=true;c.tlb_oracle_normal_lookup=normal;mmu::Model m(c);
++      m.map({1,0x200000,0x800000,12});mmu::Request p{1,1,0x200000};p.pim=true;p.operand_role=1;
++      check(m.submit(p),"oracle admission");m.run();const auto& a=m.stats().accounting.lookups[1][0];
++      check(a.probes==1 && a.effective_hits==1 && a.tag_hits==0 && a.tag_lookups==unsigned(normal) &&
++        a.oracle_bypasses==unsigned(!normal) && a.oracle_resolved_misses==unsigned(normal),"oracle mislabeled natural lookup/hit");
++    }
++  });
+   test("stage522_prefetch_role_metrics_nonempty_and_measurement_boundary", [] {
+     std::deque<mmu::PrefetchAudit> audits;
+     check(stage522::prefetch_roles(audits).is_object() && stage522::prefetch_roles(audits).empty(),
+--- stage533/native/champsim_stage3/translation_accounting.h
++++ stage534/native/champsim_stage3/translation_accounting.h
+@@ -0,0 +1,53 @@
++#pragma once
++#include "mmu.h"
++#include <nlohmann/json.hpp>
++
++namespace pim::ooo::accounting {
++using Json = nlohmann::json;
++using mmu::u64;
++inline Json report(const mmu::TranslationAccounting& a, const mmu::TranslationAccounting& b, u64 retired) {
++  const char* owners[] = {"cpu", "pim_matrix", "pim_vector", "pim_other", "prefetch"};
++  const char* levels[] = {"dram", "l1d", "l2", "llc", "unattributed_or_fixed_backing", "legacy_timer_oracle"};
++  const auto delta = [](u64 x, u64 y) { if (x < y) throw std::logic_error("accounting counter regressed"); return x-y; };
++  const auto mpki = [retired](u64 n) -> Json { return retired ? Json(1000.0 * n / retired) : Json(nullptr); };
++  Json out = {{"schema", "stage534-translation-accounting-v1"}, {"retired_architectural_instructions", retired},
++    {"ownership", "disjoint original operation/transaction owner; merges and demand promotion do not relabel owners"},
++    {"pte_consumers", "nonexclusive CPU/PIM cohorts present when each PTE line returns; later waiters are not retroactively counted"},
++    {"legacy_stlb_misses", "response-path counter including merged waiters and PB hits; not actual STLB tag misses"},
++    {"mpki_denominator", "same-window retired CPU plus architectural PIM instructions; internal compute/add stages are not new instructions"}};
++  for (unsigned owner=0; owner<5; ++owner) {
++    auto& row = out["by_owner"][owners[owner]];
++#define DIFF(field) row[#field] = delta(a.field[owner], b.field[owner])
++    DIFF(requests); DIFF(completed); DIFF(merged); DIFF(walk_path); DIFF(merged_walk_path);
++    DIFF(completed_walks); DIFF(walk_cycles);
++#undef DIFF
++    const u64 walks=delta(a.completed_walks[owner],b.completed_walks[owner]);
++    row["mean_walk_cycles"] = walks ? Json(double(delta(a.walk_cycles[owner],b.walk_cycles[owner]))/walks) : Json(nullptr);
++    row["independent_walk_pki"] = mpki(walks);
++    row["walk_path_request_mpki"] = mpki(delta(a.walk_path[owner],b.walk_path[owner]));
++    for (unsigned stage=0; stage<2; ++stage) {
++      const auto& x=a.lookups[owner][stage]; const auto& y=b.lookups[owner][stage];
++      auto& lookup=row[stage==0 ? "l1" : "stlb"];
++#define DIFF(field) lookup[#field] = delta(x.field,y.field)
++      DIFF(probes); DIFF(tag_lookups); DIFF(tag_hits); DIFF(effective_hits);
++      DIFF(oracle_bypasses); DIFF(oracle_resolved_misses);
++#undef DIFF
++      const u64 misses=delta(x.tag_lookups,y.tag_lookups)-delta(x.tag_hits,y.tag_hits);
++      lookup["tag_misses"]=misses; lookup["tag_miss_mpki"]=mpki(misses);
++      lookup["effective_misses"]=delta(x.probes,y.probes)-delta(x.effective_hits,y.effective_hits);
++    }
++    for (unsigned level=0; level<6; ++level) {
++      row["pte_transactions"][levels[level]]=delta(a.pte_transactions[owner][level],b.pte_transactions[owner][level]);
++      row["pte_references"][levels[level]]=delta(a.pte_references[owner][level],b.pte_references[owner][level]);
++    }
++  }
++  for (unsigned level=0; level<6; ++level) {
++    auto& row=out["pte_line_return_cohorts"][levels[level]];
++    row["cpu"]=delta(a.pte_cpu_consumers[level],b.pte_cpu_consumers[level]);
++    row["pim"]=delta(a.pte_pim_consumers[level],b.pte_pim_consumers[level]);
++    row["shared_cpu_pim"]=delta(a.pte_shared_consumers[level],b.pte_shared_consumers[level]);
++    row["forced"]=delta(a.forced_transactions[level],b.forced_transactions[level]);
++  }
++  return out;
++}
++}
+--- stage533/native/mmu/mmu.cc
++++ stage534/native/mmu/mmu.cc
+@@ -11,6 +11,11 @@
+ u64 base(u64 address, unsigned shift) { return address & ~((u64{1} << shift) - 1); }
+ unsigned level_shift(unsigned level) { return 12 + 9 * (level - 1); }
+ void require(bool condition, const char* message) { if (!condition) throw std::invalid_argument(message); }
++unsigned accounting_origin(const Request& r) {
++  if (r.kind == Kind::Prefetch) return 4;
++  if (!r.pim) return 0;
++  return r.operand_role == 1 ? 1 : r.operand_role == 2 ? 2 : 3;
++}
+ }
+ 
+ void Config::validate() const {
+@@ -203,6 +208,8 @@
+   op.id = next_id_++; op.asid = r.asid; op.va = r.va;
+   op.prefetch_leader = r.prefetch_ticket;
+   op.diagnostic_origin = r.kind == Kind::Prefetch ? 2 : (r.pim ? 1 : 0);
++  op.accounting_origin = accounting_origin(r);
++  ++stats_.accounting.requests[op.accounting_origin];
+   op.state_since = cycle_; op.state_full_since = stats_.l1_full_cycles;
+   if (r.kind == Kind::Demand) observe_demand(r);
+   op.waiters.push_back({std::move(r), cycle_});
+@@ -283,6 +290,8 @@
+     if (pim) stats_.psc_by_demand_consumer[1].record(op.psc_hit_mask);
+     stats_.psc_shared_cpu_pim_walks += cpu && pim;
+     const u64 service = cycle_ - op.walk_started;
++    ++stats_.accounting.completed_walks[op.accounting_origin];
++    stats_.accounting.walk_cycles[op.accounting_origin] += service;
+     ++stats_.walk_service_count;
+     stats_.walk_service_sum += service;
+     stats_.walk_service_max = std::max(stats_.walk_service_max, service);
+@@ -290,6 +299,11 @@
+   }
+   for (auto& w : op.waiters) {
+     const auto& r = w.request;
++    const unsigned role = accounting_origin(r);
++    ++stats_.accounting.completed[role];
++    stats_.accounting.merged[role] += w.merged;
++    stats_.accounting.walk_path[role] += op.path == "walk";
++    stats_.accounting.merged_walk_path[role] += w.merged && op.path == "walk";
+     const unsigned origin = r.kind == Kind::Prefetch ? 2 : (r.pim ? 1 : 0);
+     auto& diag = stats_.rootcause.requests[origin][path];
+     ++diag.completed; diag.merged += w.merged; diag.service_sum += cycle_ - w.submitted;
+@@ -355,7 +369,24 @@
+   psc_[4 - op.level].insert({op.asid, base(op.va, shift), descriptor.address, shift, true, true});
+   op.table = descriptor.address; --op.level; set_state(op, State::MemoryWait);
+ }
+-void Model::complete_memory_line(u64 line) {
++void Model::account_memory(const MemoryRead& read, unsigned service_level, bool forced) {
++  require(service_level < 6, "invalid accounting service level");
++  ++stats_.accounting.pte_transactions[read.accounting_origin][service_level];
++  stats_.accounting.forced_transactions[service_level] += forced;
++  bool cpu = false, pim = false;
++  for (auto [id, pte] : read.consumers) {
++    (void)pte;
++    const auto& op = operations_.at(id);
++    ++stats_.accounting.pte_references[op.accounting_origin][service_level];
++    for (const auto& waiter : op.waiters) if (waiter.request.kind == Kind::Demand) {
++      cpu |= !waiter.request.pim; pim |= waiter.request.pim;
++    }
++  }
++  stats_.accounting.pte_cpu_consumers[service_level] += cpu;
++  stats_.accounting.pte_pim_consumers[service_level] += pim;
++  stats_.accounting.pte_shared_consumers[service_level] += cpu && pim;
++}
++void Model::complete_memory_line(u64 line, unsigned service_level, bool forced) {
+   auto it = std::find_if(memory_.begin(), memory_.end(), [&](const auto& read) {
+     return read.line == line && !read.forced_leaf_hit;
+   });
+@@ -363,6 +394,7 @@
+   const u64 latency = cycle_ - it->issued;
+   stats_.memory_latency_sum += latency;
+   stats_.memory_latency_max = std::max(stats_.memory_latency_max, latency);
++  account_memory(*it, service_level, forced);
+   for (auto [id, pte] : it->consumers) consume_pte(operations_.at(id), pte);
+   memory_.erase(it);
+ }
+@@ -404,11 +436,21 @@
+     auto* op = select(waiting, arbiter); if (!op) break;
+     op->forced_l1 = waiting == State::L1Wait && config_.pim_perfect_l1 && has_pim_demand(*op);
+     op->forced_stlb = waiting == State::STWait && config_.pim_perfect_stlb && has_pim_demand(*op);
++    const bool tag_lookup = config_.tlb_oracle_normal_lookup || !(op->forced_l1 || op->forced_stlb);
++    bool tag_hit = false;
+     if (config_.tlb_oracle_normal_lookup) {
+       op->result = cache.find(op->asid, op->va);
++      tag_hit = op->result.has_value();
+       if (!op->result && (op->forced_l1 || op->forced_stlb)) op->result = perfect_entry(op->asid, op->va);
+     } else {
+       op->result = op->forced_l1 || op->forced_stlb ? perfect_entry(op->asid, op->va) : cache.find(op->asid, op->va);
++      tag_hit = tag_lookup && op->result.has_value();
++    }
++    if (waiting == State::L1Wait || waiting == State::STWait) {
++      auto& count = stats_.accounting.lookups[op->accounting_origin][waiting == State::L1Wait ? 0 : 1];
++      ++count.probes; count.tag_lookups += tag_lookup; count.tag_hits += tag_hit;
++      count.effective_hits += op->result.has_value(); count.oracle_bypasses += !tag_lookup;
++      count.oracle_resolved_misses += tag_lookup && !tag_hit && op->result.has_value();
+     }
+     if (config_.stage522_diagnostics && (waiting == State::L1Wait || waiting == State::STWait)) {
+       auto& counts = stats_.stage522_probes[op->diagnostic_origin];
+@@ -497,7 +539,7 @@
+     }
+   }
+   if (memory_port_ != nullptr)
+-    for (u64 line : memory_port_->take_completed()) complete_memory_line(line);
++    for (const auto& reply : memory_port_->take_completed_detailed()) complete_memory_line(reply.line, reply.service_level, reply.forced);
+   // Fixed-latency backing reads and forced leaf-PTE cache hits complete locally.
+   // External ordinary reads retain ready=MAX and can only complete via their
+   // real hierarchy response above.
+@@ -508,6 +550,7 @@
+     const u64 latency = cycle_ - read.issued;
+     stats_.memory_latency_sum += latency;
+     stats_.memory_latency_max = std::max(stats_.memory_latency_max, latency);
++    account_memory(read, read.forced_leaf_hit ? 5 : 4, read.forced_leaf_hit);
+     for (auto [id, pte] : read.consumers) consume_pte(operations_.at(id), pte);
+   }
+   unsigned fill_used = 0;
+@@ -676,7 +719,7 @@
+                                       config_.pim_leaf_pte_llc_hit_latency;
+       const u64 ready = forced_leaf ? cycle_ + forced_latency :
+         (memory_port_ == nullptr ? cycle_ + config_.memory_latency : std::numeric_limits<u64>::max());
+-      memory_.push_back({line, cycle_, ready, forced_leaf, {{op->id, pte}}});
++      memory_.push_back({line, cycle_, ready, forced_leaf, {{op->id, pte}}, op->accounting_origin});
+       ++stats_.memory_transactions;
+       if (forced_leaf && config_.pim_all_pte_hit != "none")
+         ++stats_.pim_all_pte_hit_transactions[config_.pim_all_pte_hit == "l1d" ? 0 :
+--- stage533/native/mmu/mmu.h
++++ stage534/native/mmu/mmu.h
+@@ -140,12 +140,18 @@
+ // Optional asynchronous physical-memory path for page-table cache lines.
+ // The MMU owns descriptor consumption and same-line coalescing. With no port
+ // attached, the Stage 2 fixed-latency memory model remains unchanged.
++struct MemoryCompletion { u64 line; unsigned service_level = 4; bool forced = false; };
+ class MemoryPort {
+  public:
+   virtual ~MemoryPort() = default;
+   virtual bool issue(u64 line) = 0;
+   virtual bool issue_oracle(u64, unsigned) { throw std::logic_error("PTE oracle requires a capable cache hierarchy"); }
+   virtual std::vector<u64> take_completed() = 0;
++  virtual std::vector<MemoryCompletion> take_completed_detailed() {
++    std::vector<MemoryCompletion> result;
++    for (u64 line : take_completed()) result.push_back({line, 4, false});
++    return result;
++  }
+ };
+ 
+ struct Request {
+@@ -258,7 +264,22 @@
+   BoundedTime stlb_operation_wait, stlb_operation_capacity_wait, stlb_operation_noncapacity_wait;
+   BoundedTime stlb_holder_time;
+ };
++// Observation only. Disjoint owner roles: CPU, PIM matrix, PIM vector,
++// unclassified PIM, prefetch. Merging and promotion never rewrite ownership.
++struct LookupAccounting {
++  u64 probes = 0, tag_lookups = 0, tag_hits = 0, effective_hits = 0;
++  u64 oracle_bypasses = 0, oracle_resolved_misses = 0;
++};
++struct TranslationAccounting {
++  std::array<std::array<LookupAccounting, 2>, 5> lookups{};
++  std::array<u64, 5> requests{}, completed{}, merged{}, walk_path{}, merged_walk_path{};
++  std::array<u64, 5> completed_walks{}, walk_cycles{};
++  // Service levels: DRAM, L1D, L2, LLC, unattributed/fixed backing, legacy timer oracle.
++  std::array<std::array<u64, 6>, 5> pte_transactions{}, pte_references{};
++  std::array<u64, 6> pte_cpu_consumers{}, pte_pim_consumers{}, pte_shared_consumers{}, forced_transactions{};
++};
+ struct Stats {
++  TranslationAccounting accounting;
+   std::array<MshrWaitStats, 3> stage522_waits{};
+   std::array<std::array<u64, 4>, 3> stage522_probes{}; // L1 lookup/hit, STLB lookup/hit by operation owner
+   std::array<u64, 3> pim_all_pte_hit_transactions{};
+@@ -329,6 +350,7 @@
+     unsigned level = 4;
+     unsigned psc_hit_mask = 0; // output-only instrumentation, captured at probe
+     unsigned diagnostic_origin = 0;
++    unsigned accounting_origin = 0;
+     u64 state_since = 0, state_full_since = 0;
+     u64 l1_acquired = 0, l1_full_at_acquire = 0;
+     u64 stlb_full_at_wait = 0, stlb_acquired = 0;
+@@ -344,6 +366,7 @@
+     u64 line, issued, ready;
+     bool forced_leaf_hit = false;
+     std::vector<std::pair<u64, u64>> consumers;
++    unsigned accounting_origin = 0;
+   };
+   Config config_;
+   PageTable table_;
+@@ -415,7 +438,8 @@
+   void set_state(Operation& operation, State state);
+   void finish(Operation& op);
+   void consume_pte(Operation& op, u64 address);
+-  void complete_memory_line(u64 line);
++  void complete_memory_line(u64 line, unsigned service_level, bool forced);
++  void account_memory(const MemoryRead& read, unsigned service_level, bool forced);
+   void probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency, unsigned arbiter);
+   std::optional<Entry> perfect_entry(u64 asid, u64 va) const;
+   std::optional<Entry> perfect_pwc_entry(u64 asid, u64 va, unsigned& hit_mask) const;

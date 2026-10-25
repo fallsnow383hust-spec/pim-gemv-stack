@@ -1,0 +1,104 @@
+{
+  "status": "passed_linux_release_asan_ubsan",
+  "formal_experiments_started": false,
+  "counts": {
+    "SUMMARY": 66,
+    "AMX_SUMMARY": 9,
+    "WIDE_SUMMARY": 15,
+    "ORACLE_SUMMARY": 8,
+    "LAYOUT_SUMMARY": 9,
+    "bounded": 19,
+    "isolated_mmu": 83
+  },
+  "release": {
+    "status": "passed",
+    "mode": "release",
+    "resources_before": {
+      "disk_free": 168541286400,
+      "mem_available": 60415414272,
+      "stage_storage": 15352640525
+    },
+    "resources_after": {
+      "disk_free": 168484974592,
+      "mem_available": 59897876480,
+      "stage_storage": 15407691455
+    },
+    "binary_sha256": "0561d792a3e6f8ccec3917dd0bb4e2a0ce8b6690d650a1611d0fd71bbe38f565",
+    "formal_experiments_started": false
+  },
+  "asan": {
+    "status": "passed",
+    "mode": "asan",
+    "resources_before": {
+      "disk_free": 168484917248,
+      "mem_available": 60307169280,
+      "stage_storage": 15407691879
+    },
+    "resources_after": {
+      "disk_free": 168065216512,
+      "mem_available": 60089352192,
+      "stage_storage": 15826802770
+    },
+    "binary_sha256": "6545eb3cbd102da274c37719c9c6d5cc2fb975d40624bea38b76cced697b7e24",
+    "formal_experiments_started": false
+  },
+  "new_gate": {
+    "status": "passed",
+    "synthetic_pim_instructions": 36,
+    "measured_pim_instructions": 30,
+    "bounded_oracle_cases": 8,
+    "additional_backend_cases": 5,
+    "summary_only_equality": true,
+    "invalid_config_rejections": 6,
+    "legacy_equal_cases": 0,
+    "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c",
+    "outcomes": {
+      "baseline": {
+        "cycles": 2300,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pc_role_stride": {
+        "cycles": 2300,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pim_l1": {
+        "cycles": 2128,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pim_pwc": {
+        "cycles": 2078,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pim_stlb": {
+        "cycles": 2131,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pte_l1d": {
+        "cycles": 1818,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pte_l2": {
+        "cycles": 1882,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      },
+      "pte_llc": {
+        "cycles": 2050,
+        "layout_sha256": "cdf41e2c80333af8367bc0d6b06b407130d02c1689726cda9af978da0ab81c6c"
+      }
+    },
+    "formal_experiments_started": false,
+    "binary_sha256": "0561d792a3e6f8ccec3917dd0bb4e2a0ce8b6690d650a1611d0fd71bbe38f565"
+  },
+  "legacy_bounded_v1_equal": 8,
+  "legacy_fixed_equal": 16,
+  "release_asan_equal_cases": 14,
+  "parent_unchanged": true,
+  "parent_files": 143,
+  "local_linux_source_driver_match": true,
+  "evidence_payload_hashes_verified": 287,
+  "generated_matched_configs": 8,
+  "generator_refuses_existing_directory": true,
+  "source_manifest_sha256": "706dd4f5cdb8807be96a2bc791106dc094193df252438f68021a98c0144c5714",
+  "driver_manifest_sha256": "bfbe761db6bfa7591112ef80dfc4c0b79f0740d9a43cdc6f0cd303cc8de174e8",
+  "note": "Synthetic mechanism acceptance, not a formal LLM/BEM performance result. Windows runtime blocked by application control."
+}

@@ -1,0 +1,175 @@
+[
+  {
+    "name": "new-patch",
+    "command": [
+      "python3",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/scripts/apply_bounded_core.py",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim"
+    ],
+    "returncode": 0,
+    "seconds": 0.3178716949187219,
+    "peak_tree_rss": 10084352
+  },
+  {
+    "name": "release-configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/native/champsim_stage3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release",
+      "-G",
+      "Ninja",
+      "-DCHAMPSIM_ROOT=/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim",
+      "-DCHAMPSIM_DEPS=/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DPIM_STAGE3_SANITIZE=OFF"
+    ],
+    "returncode": 0,
+    "seconds": 0.3170727260876447,
+    "peak_tree_rss": 24584192
+  },
+  {
+    "name": "release-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release",
+      "-j",
+      "2"
+    ],
+    "returncode": 0,
+    "seconds": 8.453621700871736,
+    "peak_tree_rss": 558317568
+  },
+  {
+    "name": "release-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release",
+      "--output-on-failure"
+    ],
+    "returncode": 0,
+    "seconds": 1.6073959399946034,
+    "peak_tree_rss": 26746880
+  },
+  {
+    "name": "release-split-gate",
+    "command": [
+      "python3",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-driver-source/gate_split.py",
+      "--new",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release/pim_ooo",
+      "--source",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source",
+      "--output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release-split-gate-release-r2"
+    ],
+    "returncode": 0,
+    "seconds": 1.286971588851884,
+    "peak_tree_rss": 34762752
+  },
+  {
+    "name": "release-mmu-configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/native/mmu",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release-mmu",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DPIM_MMU_SANITIZE=OFF"
+    ],
+    "returncode": 0,
+    "seconds": 0.31534823309630156,
+    "peak_tree_rss": 12988416
+  },
+  {
+    "name": "release-mmu-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release-mmu",
+      "-j",
+      "2"
+    ],
+    "returncode": 0,
+    "seconds": 6.229737400077283,
+    "peak_tree_rss": 515842048
+  },
+  {
+    "name": "release-mmu-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release-mmu",
+      "--output-on-failure"
+    ],
+    "returncode": 0,
+    "seconds": 0.3249967908486724,
+    "peak_tree_rss": 18874368
+  },
+  {
+    "name": "parent-patch",
+    "command": [
+      "python3",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage533-bounded-pim-v1-source/scripts/apply_bounded_core.py",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/parent-champsim"
+    ],
+    "returncode": 0,
+    "seconds": 0.3149216559249908,
+    "peak_tree_rss": 10125312
+  },
+  {
+    "name": "parent-configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage533-bounded-pim-v1-source/native/champsim_stage3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/parent-release",
+      "-G",
+      "Ninja",
+      "-DCHAMPSIM_ROOT=/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/parent-champsim",
+      "-DCHAMPSIM_DEPS=/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    "returncode": 0,
+    "seconds": 0.9519046118948609,
+    "peak_tree_rss": 26300416
+  },
+  {
+    "name": "parent-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/parent-release",
+      "-j",
+      "2"
+    ],
+    "returncode": 0,
+    "seconds": 35.24038826208562,
+    "peak_tree_rss": 1556205568
+  },
+  {
+    "name": "legacy-gate",
+    "command": [
+      "python3",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-driver-source/gate_local.py",
+      "--new",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/release/pim_ooo",
+      "--old",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/parent-release/pim_ooo",
+      "--source",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source",
+      "--output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/legacy-gate-release-r2"
+    ],
+    "returncode": 0,
+    "seconds": 2.8668819919694215,
+    "peak_tree_rss": 29929472
+  }
+]

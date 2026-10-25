@@ -1,0 +1,320 @@
+Start testing: Oct 25 16:15 CST
+----------------------------------------------------------
+1/5 Testing: bounded_pim_backend
+1/5 Test: bounded_pim_backend
+Command: "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan/pim_ooo" "--bounded-self-test"
+Directory: /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan
+"bounded_pim_backend" start time: Oct 25 16:15 CST
+Output:
+----------------------------------------------------------
+PASS bounded same_group_serial
+PASS bounded different_groups_parallel
+PASS bounded return_backpressure
+PASS bounded bounded_request_queue
+PASS bounded inflight_until_core_completion
+PASS bounded merge_and_core_readiness
+PASS bounded fixed_data_service
+PASS bounded ingress_bandwidth
+PASS bounded fixed_route
+PASS bounded sensitivity_9_profiles
+PASS bounded return_rounds_up
+PASS bounded config_rejections
+PASS bounded no_early_completion
+PASS bounded measurement_counter_delta
+PASS bounded v2_finite_compute_pipeline
+PASS bounded v2_pipeline_return_backpressure
+PASS bounded v2_delayed_accumulator_does_not_block_independent_addition
+PASS bounded v2_data_path_not_free_when_compute_pipelined
+PASS bounded v2_strict_config
+bounded tests: 19 passed, 0 failed
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"bounded_pim_backend" end time: Oct 25 16:15 CST
+"bounded_pim_backend" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: actual_ooo_pim_contracts
+2/5 Test: actual_ooo_pim_contracts
+Command: "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan/pim_ooo" "--self-test"
+Directory: /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan
+"actual_ooo_pim_contracts" start time: Oct 25 16:15 CST
+Output:
+----------------------------------------------------------
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage534_partial_product_before_accumulator_no_early_consumer
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage534_multiple_products_preserve_accumulator_versions
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage534_inorder_reservation_prevents_product_capacity_deadlock
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage534_input_store_still_gates_partial_product
+PASS	stage534_actual_lookup_vs_merged_requests_and_roles
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage534_pte_physical_returns_and_shared_consumer_cohorts
+PASS	stage534_oracle_bypass_not_claimed_as_real_tag_hit
+PASS	stage522_prefetch_role_metrics_nonempty_and_measurement_boundary
+PASS	stage522_base_address_mode_has_one_matrix_probe_and_optional_vector
+PASS	stage522_base_address_retains_nonbase_column_and_vector_WAR
+PASS	stage522_row_major_base_has_no_gather_translation_fanout
+PASS	stage514_PIM_L1_control_retains_CPU_walks_and_issue_width
+PASS	stage514_PIM_prefetch_scope_is_exported
+PASS	stage515_PIM_walk_counterfactuals_are_labeled_and_keep_a_real_walk
+PASS	stage516_PIM_leaf_PTE_L2_and_LLC_counterfactuals_are_distinct
+PASS	one_macro_33_translations_two_atomic_zmm
+PASS	stage58_psc_summary_and_unchanged_execution
+PASS	stage59_row_major_gather_keeps_PU_columns_and_padded_M
+PASS	stage59_row_major_translation_and_fixed_execution
+PASS	stage59_row_major_trace_reader
+PASS	stage59_row_major_rejects_invalid_stride_and_overflow
+PASS	same_pair_true_RAW_both_halves
+PASS	independent_pairs_overlap
+PASS	address_GPR_dependency_not_ignored
+PASS	two_zmm_source_versions_may_have_different_producers
+PASS	WAW_WAR_rename_and_in_order_retirement
+PASS	II_and_execution_capacity_are_separate
+PASS	multiple_engines_independent_II
+PASS	finite_translation_ready_queues_no_dependency_deadlock
+PASS	PAs_survive_TLB_eviction_before_issue
+PASS	faulting_PIM_never_issues_or_commits
+PASS	tail_and_cross_page_expansion
+PASS	store_order_and_shared_CPU_PIM_MMU
+PASS	long_trace_physical_ID_above_255_and_recycling
+PASS	bounded_ROB_and_register_backpressure
+PASS	counterfactuals_and_mutually_exclusive_cycle_partition
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage35_PTE_line_resident_but_adjacent_translation_not_filled
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage35_external_hierarchy_ignores_fixed_PTE_latency_knob
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage35_CPU_data_and_PTE_share_L1D_to_DRAM_path
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage53_opposite_data_types_on_one_line_apply_backpressure
+PASS	multi_address_group_has_no_cross_instruction_round_robin
+PASS	group_owner_survives_DTLB_ingress_backpressure
+PASS	known_current_instruction_VPNs_are_not_prefetch_targets
+PASS	stage57_known_PIM_page_filter_and_audit_cohorts
+PASS	stage4_perfect_L1_keeps_one_cycle_and_submission_width
+PASS	stage4_TQ_translated_RAW_is_not_translation_wait
+PASS	stage4_unadmitted_suffix_cannot_change_predictions
+PASS	stage53_CPU_instruction_keeps_all_memory_operands
+PASS	stage53_PIM_slowest_subaddress_is_accounted_once
+STAGE511_PROGRESS {"cycles":0,"fed":2,"measuring":true,"retired":0}
+PASS	stage53_v9_reader_streams_without_instruction_audit
+PASS	stage55_SBFP_is_sampled_not_adjacent_eager
+PASS	stage55_PB_hit_is_also_an_STLB_miss
+PASS	stage56_matrix_base_role_is_tagged_and_reported
+PASS	stage512_memory_ordering_mode_is_explicit_and_legacy_is_default
+PASS	stage512_disjoint_bytes_can_bypass_an_older_store
+PASS	stage512_overlapping_store_waits_for_completion_not_retirement
+PASS	stage512_physical_aliases_not_just_VA_are_ordered
+PASS	stage512_cross_page_and_nonbase_PIM_operands_are_ordered
+PASS	stage512_unknown_older_store_address_blocks_until_translated
+PASS	stage512_younger_store_protects_older_PIM_reads
+PASS	stage512_younger_store_waits_for_unknown_older_PIM_address
+PASS	stage512_CPU_store_order_and_overlapping_load_are_preserved
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage512_hierarchy_data_response_is_ideal_visibility_point
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage512_partial_store_response_does_not_release_overlap
+PASS	stage512_CPU_read_operand_does_not_create_false_store_RAW
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage512_CPU_store_PIM_read_CPU_store_load_handoff
+SUMMARY	66	0
+PASS	stage510_AMX_requires_explicit_profile
+PASS	stage510_AMX_shape_and_profile_fail_closed
+PASS	stage510_AMX_true_TMM_RAW_uses_configured_latency
+PASS	stage510_AMX_independent_TMMs_obey_finite_II
+PASS	stage510_AMX_units_are_distinct
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage510_AMX_full_tile_load_crosses_16_pages
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage510_AMX_full_tile_store_crosses_16_pages
+PASS	stage510_CPU_actual_wide_operand_splits_pages
+PASS	stage510_non_AMX_timing_remains_legacy
+AMX_SUMMARY	9	0
+PASS	decode_prefix_equals_materialized_complete_window_and_drains
+PASS	decode_prefix_typed_async_matches_sync_and_gzip
+PASS	decode_prefix_unavailable_tokens_rejected
+STAGE511_PROGRESS {"cycles":0,"fed":1,"measuring":false,"retired":0}
+PASS	decode_prefix_premature_EOF_rejected
+PASS	decode_prefix_missing_metadata_rejected
+PASS	decode_prefix_invalid_window_order_rejected
+Off-chip DRAM Size: 32 GiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	v10_measurement_keeps_warm_tlb_and_cache
+PASS	v10_missing_cpu_width_rejected
+PASS	v10_more_than_two_destinations_not_truncated
+STAGE511_PROGRESS {"cycles":0,"fed":1,"measuring":false,"retired":0}
+PASS	v10_invalid_measurement_boundary_rejected
+PASS	v10_gzip_streaming_matches_plain_with_large_VM_MAP
+PASS	v10_truncated_gzip_fails_closed
+PASS	v10_xz_matches_plain_large_VM_MAP_and_reopens
+PASS	v10_truncated_and_corrupt_xz_fail_closed
+PASS	exact_latency_matches_sort_and_window_subtraction
+PASS	prefetch_measured_trigger_cohort_and_warm_carry
+STAGE511_PROGRESS {"cycles":0,"fed":1,"measuring":false,"retired":0}
+PASS	v10_no_prefetch_measured_counters_are_zero
+WIDE_SUMMARY	15	0
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_cold_targets_traverse_real_levels_and_install_lines
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_llc_oracle_retains_natural_L1_and_L2_hits
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_finite_input_fill_bandwidth_and_MSHRs
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_walk_all_page_sizes_fills_both_TLBs_and_preserves_permissions
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_real_PWC_skips_upper_descriptors_but_keeps_leaf
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_CPU_only_reads_are_not_oracles_and_late_PIM_does_not_rewrite_issued_read
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	stage524_same_line_descriptor_merge_conserves_reads_and_replies
+PASS	stage524_TLB_oracles_retain_ports_mapping_and_STLB_refill
+ORACLE_SUMMARY	8	0
+<end of output>
+Test time =   4.36 sec
+----------------------------------------------------------
+Test Passed.
+"actual_ooo_pim_contracts" end time: Oct 25 16:15 CST
+"actual_ooo_pim_contracts" time elapsed: 00:00:04
+----------------------------------------------------------
+
+3/5 Testing: native_physical_layout
+3/5 Test: native_physical_layout
+Command: "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan/pim_ooo" "--layout-self-test"
+Directory: /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan
+"native_physical_layout" start time: Oct 25 16:15 CST
+Output:
+----------------------------------------------------------
+RUN	sha256_known_vectors
+PASS	sha256_known_vectors
+RUN	native_data_and_each_PTE_match_unmodified_VirtualMemory
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	native_data_and_each_PTE_match_unmodified_VirtualMemory
+RUN	fixed_inventory_and_seed_ignore_old_PA_and_input_order
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	fixed_inventory_and_seed_ignore_old_PA_and_input_order
+RUN	manifest_roundtrip_tamper_inventory_and_overwrite_rejected
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	manifest_roundtrip_tamper_inventory_and_overwrite_rejected
+RUN	unsupported_pages_duplicates_and_capacity_fail_closed
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	unsupported_pages_duplicates_and_capacity_fail_closed
+RUN	zero_root_cold_walk_PWC_and_finite_TLB_fills
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	zero_root_cold_walk_PWC_and_finite_TLB_fills
+RUN	native_zero_root_TLB_oracles
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	native_zero_root_TLB_oracles
+RUN	native_PTE_oracles_preserve_hierarchy_and_return_conservation
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	native_PTE_oracles_preserve_hierarchy_and_return_conservation
+RUN	all_eight_cases_two_models_share_identical_layout
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	all_eight_cases_two_models_share_identical_layout
+LAYOUT_SUMMARY	9	0
+<end of output>
+Test time =   2.51 sec
+----------------------------------------------------------
+Test Passed.
+"native_physical_layout" end time: Oct 25 16:15 CST
+"native_physical_layout" time elapsed: 00:00:02
+----------------------------------------------------------
+
+4/5 Testing: bounded_host_async_contracts
+4/5 Test: bounded_host_async_contracts
+Command: "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan/host_async_tests"
+Directory: /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan
+"bounded_host_async_contracts" start time: Oct 25 16:15 CST
+Output:
+----------------------------------------------------------
+host async FIFO, EOF, partial-batch errors, cancellation and bound passed
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"bounded_host_async_contracts" end time: Oct 25 16:15 CST
+"bounded_host_async_contracts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: lossless_statistics_memory_contract
+5/5 Test: lossless_statistics_memory_contract
+Command: "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan/exact_latency_tests"
+Directory: /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan
+"lossless_statistics_memory_contract" start time: Oct 25 16:15 CST
+Output:
+----------------------------------------------------------
+PASS exact integer distributions, all percentiles, warm subtraction; 128000000 samples use 128 bins
+<end of output>
+Test time =  51.22 sec
+----------------------------------------------------------
+Test Passed.
+"lossless_statistics_memory_contract" end time: Oct 25 16:16 CST
+"lossless_statistics_memory_contract" time elapsed: 00:00:51
+----------------------------------------------------------
+
+End testing: Oct 25 16:16 CST

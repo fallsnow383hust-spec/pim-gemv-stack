@@ -1,0 +1,103 @@
+Start testing: Oct 25 16:17 CST
+----------------------------------------------------------
+1/1 Testing: isolated_mmu
+1/1 Test: isolated_mmu
+Command: "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan-mmu/mmu_tests"
+Directory: /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan-mmu
+"isolated_mmu" start time: Oct 25 16:17 CST
+Output:
+----------------------------------------------------------
+PASS	stage522_pim_STLB_retains_L1_miss_latency_capacity_and_CPU_walk
+PASS	stage522_all_PTE_hit_preserves_all_levels_and_CPU_memory
+PASS	stage522_STLB_wait_partition_and_independent_holders
+PASS	stage522_pc_role_stride_has_separate_matrix_vector_history
+PASS	stage518_stlb_hit_only_congestion
+PASS	stage518_walk_congestion_and_cpu_pim_merge
+PASS	stage514_pim_L1_hit_keeps_CPU_cold_and_L1_latency
+PASS	stage514_pim_L1_hit_keeps_finite_lookup_ports
+PASS	stage514_pim_L1_hit_retains_faults_ASIDs_and_page_sizes
+PASS	stage515_PIM_perfect_PWC_reads_only_leaf_and_does_not_warm_CPU_PWC
+PASS	stage531_PWC_oracle_preserves_real_hit_LRU_at_every_level
+PASS	stage531_PWC_shallow_hit_completes_deeper_miss_without_finite_insert
+PASS	stage531_PWC_real_leaf_memory_backpressure_and_TLB_refill_all_page_sizes
+PASS	stage531_PWC_oracle_retains_leaf_permissions_ASIDs_and_faults
+PASS	stage515_PIM_leaf_PTE_L1_hit_only_bypasses_the_final_descriptor
+PASS	stage516_PIM_leaf_PTE_L2_and_LLC_hits_use_selected_latency
+PASS	stage514_pim_only_CPU_stream_does_not_train_or_trigger
+PASS	stage514_pim_stride_ignores_CPU_same_PC_history
+PASS	stage514_CPU_led_merged_walk_preserves_PIM_ATP_trigger
+PASS	stage514_SBFP_CPU_feedback_does_not_train_PIM_FDT
+PASS	stage514_scopes_and_counterfactual_combinations_fail_closed
+PASS	config_validation
+PASS	cold_4096
+PASS	cold_2097152
+PASS	cold_1073741824
+PASS	l1_hit_latency
+PASS	stlb_hit_latency
+PASS	prefetch_buffer_hit_promotion
+PASS	psc_deepest_skip_12
+PASS	psc_deepest_skip_21
+PASS	psc_deepest_skip_30
+PASS	psc_no_query_on_l1_or_stlb_hit
+PASS	mapping_overlap_radix_preflight_is_atomic
+PASS	mapping_large_reverse_order_radix_lookup
+PASS	psc_lower_hit_without_upper_hit
+PASS	psc_origin_and_late_merged_consumers
+PASS	psc_prefetch_origin_survives_demand_upgrade
+PASS	psc_asid_and_fault_counts
+PASS	same_4k_merge_offsets
+PASS	late_prefetch_upgrade
+PASS	huge_page_no_oracle_merge
+PASS	asid_isolation
+PASS	leaf_permissions_per_waiter
+PASS	missing_pte_no_negative_tlb_fill
+PASS	invalid_and_immutable_mapping
+PASS	canonical_upper_and_noncanonical_fault
+PASS	set_associativity_lru
+PASS	mixed_page_sizes_share_capacity
+PASS	inflight_pte_line_merge_not_resident_cache
+PASS	pte_line_merge_disable
+PASS	adjacent_pte_not_automatically_prefetched
+PASS	finite_ingress_backpressure
+PASS	bounded_merge_waiters
+PASS	resource_saturation_0
+PASS	resource_saturation_1
+PASS	resource_saturation_2
+PASS	resource_saturation_3
+PASS	resource_saturation_4
+PASS	ptw_queue_wait_and_walker_service_are_separate
+PASS	l1_lookup_bandwidth
+PASS	bounded_demand_priority_on_warm_hits
+PASS	long_mixed_stress_conservation
+PASS	external_memory_port_backpressure_and_completion
+PASS	external_memory_coalesces_same_PTE_line
+PASS	stage4_adjacent_leaf_line_and_timely_counter_oracle
+PASS	stage4_adjacent_mixed_leaf_nonleaf_and_permissions
+PASS	stage4_next_page_timely_and_fault_are_separate
+PASS	stage4_known_sibling_VPN_is_not_a_prefetch
+PASS	stage4_late_prefetch_merge_oracle
+PASS	stage4_PC_stride_prefix_and_bounded_queue
+PASS	stage4_prefetch_ASID_and_eviction
+PASS	stage55_SBFP_is_learned_not_eager
+PASS	stage55_SBFP_sampler_trains_free_distance
+PASS	stage55_SBFP_PIM_sibling_is_not_training_or_success
+PASS	stage55_ATP_trains_only_on_real_STLB_misses
+PASS	stage57_SBFP_filter_switch_controls_learning_and_same_instruction_use
+PASS	stage57_ATP_filter_switch_controls_fake_queue_feedback
+PASS	stage57_known_footprint_is_not_consumer_identity
+PASS	stage57_late_prefetch_records_all_valid_first_group_consumers
+PASS	stage57_filter_switch_does_not_change_CPU_admission
+PASS	stage56_matrix_base_stride_uses_only_PIM_matrix_bases
+PASS	stage56_matrix_base_accuracy_is_bound_to_intended_occurrence
+PASS	stage56_matrix_base_semantic_late_is_prediction_time_based
+SUMMARY	83	0
+ANALYTICAL_COLD_CYCLES	4KB=213	2MB=163	1GB=113
+<end of output>
+Test time =   0.94 sec
+----------------------------------------------------------
+Test Passed.
+"isolated_mmu" end time: Oct 25 16:17 CST
+"isolated_mmu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 25 16:17 CST

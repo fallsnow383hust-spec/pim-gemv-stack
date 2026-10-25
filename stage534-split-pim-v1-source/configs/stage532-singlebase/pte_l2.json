@@ -1,0 +1,119 @@
+{
+  "amx_timing": {},
+  "assumptions": {
+    "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
+    "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
+    "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
+    "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
+    "pim_data": "Fixed 32-cycle service is still a research assumption, not a measured PIM backend."
+  },
+  "core": {
+    "buffer": 64,
+    "registers": 512,
+    "rob": 192,
+    "scheduler": 64,
+    "width": 4
+  },
+  "memory_hierarchy": {
+    "bankgroups": 8,
+    "banks": 4,
+    "channel_width": 8,
+    "channels": 2,
+    "clock_ps": 500,
+    "columns": 1024,
+    "data_bus_ps": 500,
+    "dram_rq": 64,
+    "dram_wq": 64,
+    "enabled": true,
+    "interconnect_rq": 64,
+    "interconnect_wq": 64,
+    "l1d": {
+      "fill_latency": 1,
+      "fill_ports": 2,
+      "hit_latency": 4,
+      "mshrs": 16,
+      "sets": 64,
+      "tag_ports": 2,
+      "ways": 12
+    },
+    "l2": {
+      "fill_latency": 1,
+      "fill_ports": 2,
+      "hit_latency": 14,
+      "mshrs": 32,
+      "sets": 2048,
+      "tag_ports": 2,
+      "ways": 16
+    },
+    "llc": {
+      "fill_latency": 1,
+      "fill_ports": 2,
+      "hit_latency": 40,
+      "mshrs": 64,
+      "sets": 16384,
+      "tag_ports": 2,
+      "ways": 16
+    },
+    "pte_shared": true,
+    "ranks": 2,
+    "refresh_us": 64000,
+    "refreshes": 8192,
+    "rows": 32768,
+    "tcas": 30,
+    "tras": 64,
+    "trcd": 30,
+    "trp": 30,
+    "upper_rq": 64,
+    "upper_wq": 64
+  },
+  "pim": {
+    "cpu_memory_latency": 1,
+    "data_ports": 1,
+    "early_translation": true,
+    "engines": 1,
+    "ideal_translation": false,
+    "inflight": 64,
+    "initiation_interval": 1,
+    "latency": 32,
+    "memory_ordering": "address_disambiguated_ideal_coherence",
+    "perfect_l1": false,
+    "pim_address_mode": "matrix_base_vector",
+    "pim_all_pte_hit": "none",
+    "pim_all_pte_hit_latency": 14,
+    "pim_leaf_pte_l1_hit": false,
+    "pim_leaf_pte_l2_hit": false,
+    "pim_leaf_pte_llc_hit": false,
+    "pim_perfect_l1": false,
+    "pim_perfect_pwc": false,
+    "pim_perfect_stlb": false,
+    "pim_pte_cache_hit": "l2",
+    "ready_queue": 32,
+    "stage522_diagnostics": true,
+    "stage524_diagnostics": true,
+    "tlb_oracle_normal_lookup": false,
+    "translation_queue": 32
+  },
+  "schema": "stage527-singlebase-recovery-v1",
+  "scope": "Same BEM 32768-square 8+8 actual GMRES iterations; original per-column single-base PIM translations",
+  "simulation": {
+    "max_cycles": 10000000000,
+    "summary_only": true
+  },
+  "translation_prefetch": {
+    "adjacent_latency": 2,
+    "distance": 4,
+    "history": 64,
+    "issue_ports": 1,
+    "outstanding": 4,
+    "policy": "none",
+    "queue": 64,
+    "scope": "pim",
+    "suppress_known_pim_pages": true
+  },
+  "physical_layout": {
+    "policy": "champsim",
+    "seed": null,
+    "manifest_in": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage532-champsim-layout-v1/formal-layout.json"
+  },
+  "description": "Stage532 native ChampSim fixed physical layout; corrected Stage531 oracle semantics; no formal run yet"
+}

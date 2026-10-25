@@ -1,0 +1,74 @@
+{
+  "schema": "pim-stage5-translation-bottleneck-v1",
+  "scope": "single-core single-thread real SmolLM2 CPU/PIM mixed-trace timing model",
+  "core": {
+    "rob": 192,
+    "registers": 512,
+    "width": 4,
+    "scheduler": 64,
+    "buffer": 64
+  },
+  "pim": {
+    "translation_queue": 32,
+    "ready_queue": 32,
+    "data_ports": 1,
+    "latency": 32,
+    "initiation_interval": 1,
+    "engines": 1,
+    "inflight": 64,
+    "cpu_memory_latency": 1,
+    "early_translation": true,
+    "ideal_translation": false,
+    "perfect_l1": false
+  },
+  "translation_prefetch": {
+    "policy": "none",
+    "distance": 1,
+    "queue": 32,
+    "outstanding": 4,
+    "issue_ports": 1,
+    "history": 64,
+    "adjacent_latency": 2
+  },
+  "memory_hierarchy": {
+    "enabled": true,
+    "pte_shared": true,
+    "clock_ps": 500,
+    "l1d": {"sets": 64, "ways": 12, "mshrs": 16, "hit_latency": 4, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "l2": {"sets": 2048, "ways": 16, "mshrs": 32, "hit_latency": 14, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "llc": {"sets": 16384, "ways": 16, "mshrs": 64, "hit_latency": 40, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "upper_rq": 64,
+    "upper_wq": 64,
+    "interconnect_rq": 64,
+    "interconnect_wq": 64,
+    "dram_rq": 64,
+    "dram_wq": 64,
+    "channels": 2,
+    "channel_width": 8,
+    "rows": 32768,
+    "columns": 1024,
+    "ranks": 2,
+    "bankgroups": 8,
+    "banks": 4,
+    "trp": 30,
+    "trcd": 30,
+    "tcas": 30,
+    "tras": 64,
+    "data_bus_ps": 500,
+    "refresh_us": 64000,
+    "refreshes": 8192
+  },
+  "simulation": {
+    "summary_only": true,
+    "max_cycles": 1000000000
+  },
+  "assumptions": {
+    "instruction_stream": "pim-mixed-trace-v9 is consumed line by line; the multi-GB trace is never materialized as a C++ instruction vector",
+    "ordinary_cpu_memory": "the upstream 64-byte input_instr format preserves up to four read and two write addresses but no byte sizes or address-source register identity; each nonzero address therefore generates one one-byte translation/data request at the captured VA",
+    "instruction_fetch": "ideal one-cycle instruction-cache return and no ITLB model",
+    "branch_prediction": "captured branch direction and taken target are preserved, but the isolation harness instantiates no branch-predictor or BTB modules; absolute IPC includes the core's empty-module default behavior",
+    "pte_path": "baseline PTE reads and ordinary CPU data share the modeled L1D/L2/LLC/DRAM hierarchy",
+    "pim_data": "PIM matrix/vector data service remains outside the CPU cache hierarchy; their address translations use the shared MMU",
+    "parameters": "explicit research-model parameters, not auto-detected Xeon 6 structures or measured latency values"
+  }
+}

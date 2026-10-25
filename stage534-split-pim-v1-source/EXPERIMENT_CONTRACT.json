@@ -1,0 +1,59 @@
+{
+  "schema": "stage534-split-pim-contract-v1",
+  "address_modes": {
+    "matrix_base_vector": "one aligned 2-byte probe at matrix VA, plus original 64-byte vector translation split only at real 4KiB crossings",
+    "matrix_base_only": "exactly one aligned 2-byte matrix-base probe; vector translation omitted by explicit model assumption",
+    "expanded": "unchanged legacy demand expansion; used only for regression"
+  },
+  "ordering": "Full original operand footprint retained for CPU/PIM overlap checks, resolved via static functional mapping only after demanded translations complete; no extra TLB requests, cache warming, predictor input or oracle prefetch. All omitted pages must be mapped and readable. This is a translation abstraction, not evidence that arbitrary matrix pages are physically contiguous or permission-safe in hardware. The functional ordering table imports exactly the same native physical mapping.",
+  "ideal_modes": {
+    "pim_l1_pim_stlb": "Probe real finite TLB and update LRU first; synthesize only eligible missing PIM translations; STLB return fills L1 normally",
+    "pim_pwc": "Probe each finite PWC level once and update LRU; supplement missing or deeper non-leaf pointers; retain same-depth real hit and do not insert synthetic entries; leaf still issues real memory request",
+    "pte_l1d_l2_llc": "Preserve real upper-cache hits; force only target-level miss to return there, with normal hierarchy contention and cache fill; target forwarded reads zero; complete valid walk fills L1 TLB and STLB; policy fixed at physical issue, late PIM does not upgrade issued CPU transactions. No fixed 4/14/40 service bypass."
+  },
+  "prefetch": "PIM-only accepted-demand PC+ASID+operand-role FIFO history, 64 entries shared across roles, page stride, unchanged pages ignored, two matching nonzero strides to predict, one target one stride ahead, queue64/outstanding4/issue1, real lower translation path and PB fill, no future trace knowledge",
+  "metrics": "Per-ISA address-ready to translations-done latency; ratio of sums to address-ready-to-complete residence; no-retirement PIM translation-blocked ROB-head cycles divided by measurement cycles; actual tag probes by immutable independent-operation owner versus returned-request final paths; L1 request wait includes merged requests; STLB wait/holding is independent-operation only. Queue capacity/noncapacity split is observational, not causal attribution.",
+  "comparisons": "Same native layout manifest, backend parameters, trace, and window required for every new baseline/oracle pair. Old fixed-latency results cannot supply the new baseline. Synthetic gates validate constraints, not performance conclusions.",
+  "preservation": "Separate Stage534 source and synthetic gates; historical sources/results preserved; no formal experiment started",
+  "resources": "Existing stops: MemAvailable >=16GiB, disk free >=125GiB, Stage518 onward cumulative storage <15.75GiB. Hard bounds remain 12GiB RAM,120GiB disk,16GiB storage. Only newly generated reproducible build intermediates may be cleaned with retained inventory.",
+  "source_parent": "stage533-bounded-pim-v1-source",
+  "change": "Split partial-product issue and accumulator-gated final addition; explicit finite compute pipeline; observational translation/PTE accounting",
+  "layout": {
+    "policy": "champsim explicitly enabled by new configs; trace remains backward-compatible default",
+    "allocator": "Unmodified pinned VirtualMemory::get_pte_pa and va_to_pa; allocator source hashes recorded per result",
+    "allocation_order": "Full inventory sorted by ASID and VA; for each page, PTE levels 4,3,2,1 then data",
+    "scope": "4KiB leaves, four levels, lower-canonical user VAs; no inferred physical aliases",
+    "seed": "null selects native unshuffled allocation; unsigned seed selects native permutation",
+    "timing": "Host setup without cache/TLB warming or minor-fault timing; fixed-layout experiment, not stock dynamic allocation timing",
+    "reproducibility": "All compared cases share one verified manifest and identical layout SHA256 covering data and all PTE addresses",
+    "trace_compatibility": "In native mode ignore VM_MAP PA fields explicitly; accept VA-only VM_PAGES; preserve instruction order and VAs"
+  },
+  "bounded_backend": {
+    "opt_in": "pim.execution_model=bounded_v2; bounded_v1 and legacy_fixed retained",
+    "parameters": "configs/stage534-singlebase; CPU cycles at 2 GHz",
+    "route": "Native DRAM decode of matrix-base PA; fixed group from channel/bankgroup, return lane from channel.",
+    "data": "Fixed data service, default zero ideal supply; no explicit PIM data/PTE shared contention.",
+    "return": "128 B including tails; independent abstract lanes at 10 cycles/128 B; actual CPU/PTE DRAM configuration unchanged.",
+    "merge": "PIM partial product does not read old accumulator; final CPU addition waits for both operands, then atomically completes the dual-ZMM destination",
+    "completion": "Only after bounded return and merge; CPU core completion guard required.",
+    "limits": "In-order dispatch reserves one private 128B product slot until final completion; finite per-group queue, active computation slots and result slots; return lanes and CPU addition remain rate-limited",
+    "scope": "No bank/row/reuse model, full tile physical-locality validation, real PIM controller or value simulation.",
+    "reference": "Default 48ns compute latency/48ns interval and 2 groups retained as declared assumptions; delay and interval independently parameterized; external topology must be mapped as a complete profile"
+  },
+  "accounting": {
+    "schema": "stage534-translation-accounting-v1",
+    "scope": "new fields exported only for bounded_v2; old JSON schema retained for compatibility",
+    "lookup": "count actual tag lookup separately from timed probe and effective/oracle hit; do not infer misses from return paths",
+    "owners": [
+      "cpu",
+      "pim_matrix",
+      "pim_vector",
+      "pim_other",
+      "prefetch"
+    ],
+    "walk": "completed independent walks use immutable original operation owner; request merges and consumer cohorts are separate",
+    "pte": "physical transactions assigned to first issuer; descriptor references by walk owner; CPU/PIM beneficiary cohorts at line return may overlap; real service level propagated from cache response",
+    "denominator": "retired architectural CPU plus PIM instructions in same drained measurement window; multiply/add internal phases do not add instructions",
+    "limits": "wait times are observations, not automatically causal lost CPU cycles"
+  }
+}

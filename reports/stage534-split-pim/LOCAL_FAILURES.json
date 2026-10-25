@@ -1,0 +1,14 @@
+{
+  "windows_build_r1": "Zig could not resolve its own executable in restricted environment; no source compiler error",
+  "windows_build_r2": "Compiled successfully with existing toolchain outside restricted environment",
+  "windows_runs_r1_r2": "Windows application control blocked the new EXE (WinError 4551); no security policy was changed",
+  "wsl": "No installed distribution; not installed by this task",
+  "ssh_initial": "Default identity rejected; existing experiment-specific key succeeded",
+  "server_resources_readonly": {
+    "disk_free_bytes": 168285851648,
+    "mem_available_kib": 59000188,
+    "stage518_onward_allocated_bytes": 15370149888
+  },
+  "linux_release_r1": "Build passed; 1 integrated test read pim_instructions at the wrong JSON level. Actual value is in translation_bottleneck. Fixed test and corresponding gate reader without changing simulator behavior; original logs retained.",
+  "upload_r2_review": "Auto-review initially rejected SCP because destination ownership and payload scope were unconfirmed. Read-only account/owner checks and prior Stage532 handoff identified the same experiment server; archive inventory confirmed project-only small source/driver files. Retry approved and succeeded; no external private repo/PDF payload."
+}

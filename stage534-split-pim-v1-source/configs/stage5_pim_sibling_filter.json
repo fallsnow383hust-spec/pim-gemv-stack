@@ -1,0 +1,39 @@
+{
+  "schema": "pim-stage5-sibling-filter-v1",
+  "scope": "single-core single-thread real SmolLM2 paired PIM known-page suppression experiment",
+  "core": {"rob": 192, "registers": 512, "width": 4, "scheduler": 64, "buffer": 64},
+  "pim": {
+    "translation_queue": 32, "ready_queue": 32, "data_ports": 1,
+    "latency": 32, "initiation_interval": 1, "engines": 1, "inflight": 64,
+    "cpu_memory_latency": 1, "early_translation": true,
+    "ideal_translation": false, "perfect_l1": false
+  },
+  "translation_prefetch": {
+    "policy": "none", "distance": 4, "queue": 64, "outstanding": 4,
+    "issue_ports": 1, "history": 64, "adjacent_latency": 2,
+    "fpq_entries": 16, "sampler_entries": 64, "fdt_threshold": 100,
+    "atp_enable_init": 0, "atp_select1_init": 0, "atp_select2_init": 0,
+    "suppress_known_pim_pages": true
+  },
+  "memory_hierarchy": {
+    "enabled": true, "pte_shared": true, "clock_ps": 500,
+    "l1d": {"sets": 64, "ways": 12, "mshrs": 16, "hit_latency": 4, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "l2": {"sets": 2048, "ways": 16, "mshrs": 32, "hit_latency": 14, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "llc": {"sets": 16384, "ways": 16, "mshrs": 64, "hit_latency": 40, "fill_latency": 1, "tag_ports": 2, "fill_ports": 2},
+    "upper_rq": 64, "upper_wq": 64, "interconnect_rq": 64, "interconnect_wq": 64,
+    "dram_rq": 64, "dram_wq": 64, "channels": 2, "channel_width": 8,
+    "rows": 32768, "columns": 1024, "ranks": 2, "bankgroups": 8, "banks": 4,
+    "trp": 30, "trcd": 30, "tcas": 30, "tras": 64,
+    "data_bus_ps": 500, "refresh_us": 64000, "refreshes": 8192
+  },
+  "simulation": {"summary_only": true, "max_cycles": 1000000000},
+  "assumptions": {
+    "formal_baseline": "No translation prefetching; adjacent_pte_eager excluded in every case.",
+    "lookup_order": "L1 DTLB, STLB, shared prefetch queue, PTW; ATP trains on actual demand STLB misses.",
+    "pim_siblings": "Paired on/off switch removes only current-PIM-footprint suppression, consistently in real PQ, ATP Fake PQ and SBFP sampler. Other deduplication and resource rules are unchanged.",
+    "cohorts": "Target footprint membership is separate from actual first-use consumer; merged waiters allow nonexclusive consumer groups.",
+    "initialization": "ATP cold 0/0/0 and midpoint 128/32/2 counters are both reported.",
+    "parameters": "Fixed PACC=4 trace and PIM latency=32/II=1/engine=1 are research assumptions, not measured hardware.",
+    "memory": "CPU data and PTE traffic share L1D/L2/LLC/DRAM; PIM data service remains outside CPU cache hierarchy."
+  }
+}

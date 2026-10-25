@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "mode": "asan",
+  "resources_before": {
+    "disk_free": 168484917248,
+    "mem_available": 60307169280,
+    "stage_storage": 15407691879
+  },
+  "resources_after": {
+    "disk_free": 168065216512,
+    "mem_available": 60089352192,
+    "stage_storage": 15826802770
+  },
+  "binary_sha256": "6545eb3cbd102da274c37719c9c6d5cc2fb975d40624bea38b76cced697b7e24",
+  "formal_experiments_started": false
+}

@@ -1,0 +1,3 @@
+# Preserve the exact bytes of the validated source payload.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.patch -whitespace

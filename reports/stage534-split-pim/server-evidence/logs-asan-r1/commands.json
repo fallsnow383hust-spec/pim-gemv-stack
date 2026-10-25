@@ -1,0 +1,115 @@
+[
+  {
+    "name": "new-patch",
+    "command": [
+      "python3",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/scripts/apply_bounded_core.py",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim"
+    ],
+    "returncode": 0,
+    "seconds": 0.31498668994754553,
+    "peak_tree_rss": 10547200
+  },
+  {
+    "name": "asan-configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/native/champsim_stage3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan",
+      "-G",
+      "Ninja",
+      "-DCHAMPSIM_ROOT=/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim",
+      "-DCHAMPSIM_DEPS=/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DPIM_STAGE3_SANITIZE=ON"
+    ],
+    "returncode": 0,
+    "seconds": 0.6363280059304088,
+    "peak_tree_rss": 26079232
+  },
+  {
+    "name": "asan-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan",
+      "-j",
+      "2"
+    ],
+    "returncode": 0,
+    "seconds": 41.43905547214672,
+    "peak_tree_rss": 2200485888
+  },
+  {
+    "name": "asan-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan",
+      "--output-on-failure"
+    ],
+    "returncode": 0,
+    "seconds": 58.67194008384831,
+    "peak_tree_rss": 695558144
+  },
+  {
+    "name": "asan-split-gate",
+    "command": [
+      "python3",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-driver-source/gate_split.py",
+      "--new",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan/pim_ooo",
+      "--source",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source",
+      "--output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan-split-gate-asan-r1"
+    ],
+    "returncode": 0,
+    "seconds": 13.966729363892227,
+    "peak_tree_rss": 458104832
+  },
+  {
+    "name": "asan-mmu-configure",
+    "command": [
+      "cmake",
+      "-S",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/native/mmu",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan-mmu",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DPIM_MMU_SANITIZE=ON"
+    ],
+    "returncode": 0,
+    "seconds": 0.31356257502920926,
+    "peak_tree_rss": 18657280
+  },
+  {
+    "name": "asan-mmu-build",
+    "command": [
+      "cmake",
+      "--build",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan-mmu",
+      "-j",
+      "2"
+    ],
+    "returncode": 0,
+    "seconds": 5.521011924138293,
+    "peak_tree_rss": 683667456
+  },
+  {
+    "name": "asan-mmu-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/asan-mmu",
+      "--output-on-failure"
+    ],
+    "returncode": 0,
+    "seconds": 1.2748705721460283,
+    "peak_tree_rss": 64061440
+  }
+]

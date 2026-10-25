@@ -1,0 +1,16 @@
+{
+  "schema": "pim-vmm-trace-suite-config-v5",
+  "output_dir": "artifacts/server_runs/xeon6_traces_v8",
+  "address_mode": "replay",
+  "asid": 1,
+  "check": false,
+  "accumulator_pairs": 4,
+  "mmu_profile": "xeon6_mmu_baseline.json",
+  "page_policies": ["4k", "2m", "1g"],
+  "workloads": [
+    {"name": "square_4096", "m": 4096, "k": 4096},
+    {"name": "llama_ffn_up", "m": 4096, "k": 11008},
+    {"name": "llama_ffn_down", "m": 11008, "k": 4096},
+    {"name": "tail_validation", "m": 4103, "k": 4097}
+  ]
+}

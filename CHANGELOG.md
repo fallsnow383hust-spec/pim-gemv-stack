@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-25 · Stage534 分阶段 PIM 与翻译统计
+
+新增部分积/旧累加器分阶段执行、有限计算流水和真实 TLB 查询/独立 walk/PTE 层级归属统计。Linux Release 与 ASan/UBSan 验收通过，24 个旧场景完整 JSON 保持一致，冻结父源码未变。已提供同参数匹配配置生成器；未启动正式大模型或敏感性实验，未提高资源限额。[实现与验收报告](reports/stage534-split-pim/README.md)；[本次记录](docs/change-log/2026-10-25-stage534-split-pim.md)。
+
 ## 2026-10-25 · PIM 设计资料与 Stage533 实现复核
 
 读取用户指定仓库和论文，形成修改建议：保留详细翻译模型与已有有界 PIM 后端；优先分离部分积启动和旧累加器等待，澄清请求/独立 walk/合并计数及单基址契约。外部资料详细对照仅本地保存，GitHub 同步本项目建议。未修改模拟器、配置或启动实验。[建议与代码落点](reports/ilpim-design-review-20261025/README.md)；[本次记录](docs/change-log/2026-10-25-ilpim-design-review.md)。
