@@ -4,7 +4,7 @@
 
 ## 2026-10-26 · Stage536多模型并行准备与1.7B子队列启动
 
-核查现有1.7B/7B/14B全层BF16权重，完成多模型形状合同与最多六路调度；1.7B参考验收和驱动检查通过，19:58在原内存/磁盘限额内启动全层1＋1、七项baseline／Oracle子队列，回放最多四路。7B/14B尚未启动，新增48GiB与40GiB进程树内存预算待批准；三模型完整8＋8估计约309GiB，不能误称已启动。没有修改模拟器、删除历史文件或重算旧加速比。[计划与预算](reports/stage536-multimodel/PLAN.md)；[启动日志](docs/change-log/2026-10-26-stage536-multimodel-start.md)。
+核查现有1.7B/7B/14B全层BF16权重，完成多模型形状合同与最多六路调度；1.7B参考验收和驱动检查通过，19:58在原内存/磁盘限额内启动全层1＋1、七项baseline／Oracle子队列，回放最多四路。20:07采集验收通过并进入转换，尚无Oracle结果。7B/14B尚未启动，新增48GiB与40GiB进程树内存预算待批准；三模型完整8＋8估计约309GiB，不能误称已启动。没有修改模拟器、删除历史文件或重算旧加速比。[计划与预算](reports/stage536-multimodel/PLAN.md)；[启动日志](docs/change-log/2026-10-26-stage536-multimodel-start.md)。
 
 ## 2026-10-26 · Stage535完整LLM baseline／Oracle七项完成
 

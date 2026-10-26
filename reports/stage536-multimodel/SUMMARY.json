@@ -1,9 +1,9 @@
 {
-  "at": "2026-10-26T20:02:48+0800",
+  "at": "2026-10-26T20:09:42+0800",
   "simulator": "Stage534 bounded_v2 unchanged",
   "new_model_campaign": "Stage536",
   "smollm2_17b": {
-    "status": "capture_running",
+    "status": "conversion",
     "launched_at": "2026-10-26T19:58:57+0800",
     "layers": 24,
     "warmup": 1,
@@ -13,7 +13,20 @@
     "max_replay_concurrency": 4,
     "replays_started": false,
     "controller_live_identity_verified": true,
-    "peak_tree_rss_gib": 3.5799217224121094
+    "peak_tree_rss_gib": 3.582427978515625,
+    "native_trace_bytes": 1241895044,
+    "capture_validation": {
+      "status": "capture_coverage_passed_not_model_numeric_certification",
+      "decode_windows": 2,
+      "pim_invocations": 338,
+      "pim_instructions": 3342336,
+      "cpu_instructions": 100735321,
+      "same_input_shape_coverage": true,
+      "observer_amx_calls_including_prefill": 165,
+      "strict_model_numeric_gate": "not_evaluated_for_this_capture",
+      "formal_steady_state_claim": false,
+      "trace_bytes": 1241895044
+    }
   },
   "qwen25_7b": {
     "status": "not_started_pending_resource_approval",
@@ -25,10 +38,10 @@
   },
   "new_full_8p8_started": false,
   "resource_snapshot_gib": {
-    "disk_free": 130.72574996948242,
-    "mem_available": 47.779605865478516,
-    "new_task_bytes": 0.11390030290931463,
-    "stage_storage": 35.91037606727332
+    "disk_free": 129.49786376953125,
+    "mem_available": 47.696678161621094,
+    "new_task_bytes": 1.156862510368228,
+    "stage_storage": 36.95333827473223
   },
   "validation": {
     "new_linux_tests_passed": 7,
