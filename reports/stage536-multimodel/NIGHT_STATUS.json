@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-26T20:43:39+0800",
+  "at": "2026-10-26T20:53:24+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
@@ -20,19 +20,33 @@
         "smollm2-17b:replay:pim_stlb",
         "smollm2-17b:replay:pim_pwc"
       ],
-      "live_identity_verified": true
+      "live_identity_verified": true,
+      "completed": {
+        "smollm2-17b": []
+      },
+      "tree_rss_bytes": 3523194880,
+      "tree_swap_bytes": 0,
+      "replay_last_progress": {
+        "smollm2-17b/baseline": "STAGE511_PROGRESS {\"cycles\":94619273,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}",
+        "smollm2-17b/pim_l1": "STAGE511_PROGRESS {\"cycles\":94297273,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}",
+        "smollm2-17b/pim_pwc": "STAGE511_PROGRESS {\"cycles\":94606729,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}",
+        "smollm2-17b/pim_stlb": "STAGE511_PROGRESS {\"cycles\":94311273,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}"
+      }
     },
     "stage536-qwen-large-pilot-v1": {
       "status": "waiting_for_prerequisite",
       "stages": null,
       "active": [],
-      "live_identity_verified": true
+      "live_identity_verified": true,
+      "completed": {},
+      "tree_rss_bytes": 22642688,
+      "tree_swap_bytes": 0
     }
   },
   "resources_gib": {
-    "disk_free": 126.60746765136719,
-    "mem_available": 42.0361213684082,
-    "stage_storage": 39.51154353003949
+    "disk_free": 126.40435409545898,
+    "mem_available": 40.27181625366211,
+    "stage_storage": 39.51154500618577
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
   "qwen_computation_started": false,
@@ -52,5 +66,12 @@
     "linux_passed": 4,
     "initial_windows_temp_acl_failure_preserved": true
   },
-  "explicit_resource_approval": true
+  "explicit_resource_approval": true,
+  "checkpoint_evidence_local": "heartbeat-20261026-2052.json",
+  "git_sync": {
+    "confirmed_commit": "a71f1d52ea33542e933d6a901002d33e66d950b2",
+    "branch": "codex/stage536-multimodel-20261026",
+    "at": "2026-10-26T20:58:44+08:00",
+    "prior_two_failures_preserved": true
+  }
 }

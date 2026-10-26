@@ -4,7 +4,7 @@
 
 ## 2026-10-26 · Stage536资源限额获明确批准、1.7B四路回放
 
-用户明确回复批准48GiB新增文件、40GiB任务内存、80GiB磁盘保留、16GiB系统可用内存及零swap方案，并要求三个模型并行推进。授权已追加本地及服务器，未重复启动或改写冻结配置。1.7B trace转换/覆盖验收通过，20:42 baseline/L1/STLB/PWC四项开始并行；7B/14B控制器存活并自动等待前置验收，无需再确认。[批准凭据](reports/stage536-multimodel/EXPLICIT_APPROVAL_20261026.json)；[本次日志](docs/change-log/2026-10-26-stage536-explicit-approval.md)。
+用户明确回复批准48GiB新增文件、40GiB任务内存、80GiB磁盘保留、16GiB系统可用内存及零swap方案，并要求三个模型并行推进。授权已追加本地及服务器，未重复启动或改写冻结配置。1.7B trace转换/覆盖验收通过，20:42 baseline/L1/STLB/PWC四项开始并行；7B/14B控制器存活并自动等待前置验收，无需再确认。[批准凭据](reports/stage536-multimodel/EXPLICIT_APPROVAL_20261026.json)；[本次日志](docs/change-log/2026-10-26-stage536-explicit-approval.md)。 20:53巡检四项继续前进、无新完成；此前网络失败的日志已普通重试同步，保留失败证据。
 
 ## 2026-10-26 · Stage536夜间自动监测和接续已设置
 
