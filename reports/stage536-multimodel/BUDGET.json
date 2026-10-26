@@ -1,6 +1,6 @@
 {
   "at": "2026-10-26T19:44:01+0800",
-  "approved": false,
+  "approved": true,
   "scope": "three full-layer 1+1 PIM pilot campaigns; not 8+8",
   "audit_resources_gib": {
     "disk_free": 130.98601150512695,
@@ -54,5 +54,8 @@
       "qwen25-14b"
     ],
     "wait_for_smollm17_before_expansion": true
-  }
+  },
+  "authorization_date": "2026-10-26",
+  "authorization": "User directed overnight monitoring and automatic start of the already-described following jobs without asking again, after the 48 GiB/40 GiB/80 GiB/16 GiB proposal was presented. This authorizes that bounded continuation, not broader resource increases or a full 8+8 campaign.",
+  "user_instruction": "我要求你半夜也要监测，如果前面的任务结束了，直接开始后面的 不要问我，因为我已经睡觉了"
 }

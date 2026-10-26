@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-26T20:33:20+0800",
+  "authorization": "automatic bounded continuation authorized by user 2026-10-26",
+  "automation": {
+    "id": "stage536",
+    "name": "Stage536 夜间监测与自动接续",
+    "status": "ACTIVE",
+    "interval_minutes": 15,
+    "destination": "current thread"
+  },
+  "campaigns": {
+    "stage536-smollm17-pilot-v1": {
+      "status": "running",
+      "stages": {
+        "smollm2-17b": "conversion"
+      },
+      "live_identity_verified": true
+    },
+    "stage536-qwen-large-pilot-v1": {
+      "status": "waiting_for_prerequisite",
+      "stages": null,
+      "live_identity_verified": true
+    }
+  },
+  "resources_gib": {
+    "disk_free": 127.64480972290039,
+    "mem_available": 45.41987228393555,
+    "stage_storage": 38.51785414945334
+  },
+  "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
+  "qwen_computation_started": false,
+  "per_model_cases": 7,
+  "total_cases": 21,
+  "full_8p8_authorized": false,
+  "limits": {
+    "total_new_storage_gib": 48,
+    "qwen_new_storage_gib": 44,
+    "qwen_rss_gib": 40,
+    "disk_reserve_gib": 80,
+    "system_mem_reserve_gib": 16,
+    "qwen_max_replays": 6
+  },
+  "tests": {
+    "windows_passed": 4,
+    "linux_passed": 4,
+    "initial_windows_temp_acl_failure_preserved": true
+  }
+}
