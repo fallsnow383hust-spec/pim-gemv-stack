@@ -1,0 +1,30 @@
+{
+  "status": "capture_coverage_passed_conversion_running",
+  "at": "2026-10-26T22:24:47+0800",
+  "collected_at": "2026-10-26T22:26:52+08:00",
+  "capture_completed_at": "2026-10-26T22:24:06+0800",
+  "conversion_started_at": "2026-10-26T22:24:07+0800",
+  "model": "qwen25-7b",
+  "capture_check": {
+    "status": "capture_coverage_passed_not_model_numeric_certification",
+    "decode_windows": 2,
+    "pim_invocations": 394,
+    "pim_instructions": 13809152,
+    "cpu_instructions": 246022450,
+    "same_input_shape_coverage": true,
+    "observer_amx_calls_including_prefill": 193,
+    "strict_model_numeric_gate": "not_evaluated_for_this_capture",
+    "formal_steady_state_claim": false,
+    "trace_bytes": 2947436045
+  },
+  "evidence_directory": "qwen7-capture-evidence-20261026-2224",
+  "evidence_file_sha256": {
+    "contract.json": "53bcce33ea0276fbf8043de320ef311d4bc07f245166c0a64b28d00fe9d018d6",
+    "capture/capture-check.json": "7ab177b16071150c5d7333aacf2d5acf2b4d2ac950f85f2a5041407efa717f26",
+    "capture/workload.json": "8964c3fd761ed821f4e64c64f773af4793e925e78724301f50d528d3343a688b",
+    "capture/routing.json": "0efc0abb66318de8d8bf087401d9db92400371d6d94db232ea30a5ed069dff04",
+    "capture/capture-resources.txt": "c6698d80d07f564a8ca016d254b25bc5b37c1a46cc90814ea99b98f8ba3ae948",
+    "capture/qwen25-7b-conversion.process.json": "e77eaebb4c01052ee70cc34188718ee132d260992b9a166a8006949c88bdc01d"
+  },
+  "note": "No simulator case completed; trace conversion and native operand validation still pending. No trace hash recomputed by monitor."
+}

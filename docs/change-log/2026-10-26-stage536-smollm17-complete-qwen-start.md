@@ -49,3 +49,11 @@
 此前首批四项的四次Git push失败记录保留（连接重置及443连接失败），上次确认远端仍为`c89752e`。本次完成报告与接续记录只暂存本任务文件后普通commit/push至`codex/stage536-multimodel-20261026`，不能把本地保存声称为已同步。
 
 报告：[1.7B完整七项](../../reports/stage536-multimodel/SMOLLM17_COMPLETE_20261026.md)；[原始计数派生与哈希](../../reports/stage536-multimodel/SMOLLM17_COMPLETE_20261026.json)；[7B启动证据](../../reports/stage536-multimodel/QWEN7_START_20261026.json)。
+
+## 22:24追加：7B采集通过并进入转换
+
+本轮收尾复查发现7B采集于22:24:06结束（1664.97秒），22:24:07覆盖检查通过并自动启动转换器。共两次decode、394次GEMV、13,809,152条PIM指令、246,022,450条CPU指令，native文件2,947,436,045字节；再下载6个小文件5,469字节，输入/全层数量/小文件SHA256核对通过，证据存于qwen7-capture-evidence-20261026-2224。未重新hash trace，转换和回放仍未验收完成。
+
+22:24:47转换进程的PID启动时刻、完整命令、PGID/SID均匹配，整体7项现场检查通过。磁盘122.918GiB、MemAvailable38.933GiB、Qwen树RSS约0.060GiB且swap=0，累计Stage518+42.260GiB、Qwen新增2.745GiB。转换预留2GiB加14B的31GiB低于40GiB；14B此时仍因系统可用内存未大于49GiB的原准入条件而等待。该状态区别于此前采集期间总预留48.1GiB的阻塞，不修改门槛。
+
+本轮首个完成报告提交为75e7c52，普通push再次连接github.com:443约21秒后失败；从首批四项起已保留五次失败。**本地已保存，GitHub未确认同步本次新增结果**，最后确认远端仍为c89752e。此追加与检查点只本地正常提交，下一轮继续普通推送，不密集重试或force push。

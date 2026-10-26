@@ -74,3 +74,9 @@ python -B reports/stage536-multimodel/verify_completed.py --evidence evidence-sm
 两个执行组、96周期计算/II96、每条128B返回、两返回通路及CPU合并保持不变；允许提前翻译。PIM数据理想供给，没有PIM数据与PTE的DRAM争用；CPU数据/PTE共享层次仍保留。原生产者和全层形状覆盖不等于独立完整logit数值认证。没有修改Stage534二进制，也没有拿Stage535或其他模型baseline计算收益。
 
 本模型七项完成不代表总任务结束；仍需完成7B/14B各七项并作最终汇总。
+
+## 22:24接续更新
+
+7B于22:24:06完成采集、22:24:07通过覆盖检查并自动进入转换：两次decode、394个GEMV、13,809,152条PIM指令、246,022,450条CPU指令，native压缩文件2,947,436,045字节。本地另存6个小文件5,469字节并核对输入、数量和SHA256；[采集证据](QWEN7_CAPTURE_20261026.json)。转换、native操作数验收及模拟回放仍待完成，不增加已完成case数。
+
+22:24:47转换器身份和资源守卫正常；磁盘空闲122.918GiB、MemAvailable38.933GiB，Qwen树RSS约0.060GiB、swap为0。此时转换预留2GiB，与14B的31GiB合计33GiB，已不受40GiB预留总额限制；但系统可用内存仍未满足14B现有准入要求（大于49GiB，含系统保留及余量），因此14B继续等待。

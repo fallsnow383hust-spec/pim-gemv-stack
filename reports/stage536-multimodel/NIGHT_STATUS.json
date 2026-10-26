@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-26T22:12:31+0800",
+  "at": "2026-10-26T22:24:47+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
@@ -28,29 +28,30 @@
       "status": "running",
       "stages": {
         "qwen25-14b": "pending_reference",
-        "qwen25-7b": "capture"
+        "qwen25-7b": "conversion"
       },
       "active": [
-        "qwen25-7b:gzip",
-        "qwen25-7b:capture"
+        "qwen25-7b:conversion"
       ],
       "completed": {
         "qwen25-14b": [],
         "qwen25-7b": []
       },
       "live_identity_verified": true,
-      "tree_rss_bytes": 15641743360,
+      "tree_rss_bytes": 64585728,
       "tree_swap_bytes": 0,
       "completed_cases_independently_verified": 0,
       "prerequisite_passed_at": "2026-10-26T21:56:06+0800",
       "qwen7_capture_started_at": "2026-10-26T21:56:21+0800",
-      "qwen14_computation_started": false
+      "qwen14_computation_started": false,
+      "qwen7_capture_completed_at": "2026-10-26T22:24:06+0800",
+      "qwen7_conversion_started_at": "2026-10-26T22:24:07+0800"
     }
   },
   "resources_gib": {
-    "disk_free": 125.01724243164062,
-    "mem_available": 37.84407424926758,
-    "stage_storage": 40.12835461460054
+    "disk_free": 122.91791152954102,
+    "mem_available": 38.907630920410156,
+    "stage_storage": 42.25972337741405
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
   "qwen_computation_started": true,
@@ -71,32 +72,31 @@
     "initial_windows_temp_acl_failure_preserved": true
   },
   "explicit_resource_approval": true,
-  "checkpoint_evidence_local": "heartbeat-20261026-2213.json",
+  "checkpoint_evidence_local": "heartbeat-20261026-2208-final.json",
   "git_sync": {
     "confirmed_commit": "c89752e31f05c93122be6c4e259a6eb0d1f0e0a7",
     "branch": "codex/stage536-multimodel-20261026",
     "at": "2026-10-26T20:58:44+08:00",
     "prior_two_failures_preserved": true,
-    "note": "Four first-four push attempts failed through 21:56. Prior commit c89752e remains last confirmed remote; completion report to be committed and retried.",
+    "note": "Local completion report retained; ordinary push failed again. Last confirmed remote c89752e. Retry in a later heartbeat.",
     "pending": true,
-    "pending_result_commit": "e03e87f",
-    "failed_push_attempts": 4
+    "pending_result_commit": "75e7c52",
+    "failed_push_attempts": 5,
+    "last_attempt_error": "Failed to connect to github.com port 443 after 21100 ms: Could not connect to server"
   },
   "verified_total_cases": 7,
   "latest_verified_result": "SMOLLM17_COMPLETE_20261026.json",
   "latest_result_collected_at": "2026-10-26T22:10:48+08:00",
   "latest_result_collected_at_note": "Local evidence COLLECTION.json save time; completed campaign state time is stored separately.",
-  "qwen_start_scope": "qwen25-7b reference passed and trace capture started; neither Qwen replay begun",
+  "qwen_start_scope": "qwen25-7b capture coverage passed and conversion running; neither Qwen replay begun",
   "checks": {
-    "smollm_complete_7": true,
-    "smollm_replays_exited": true,
+    "smollm_completed_7": true,
+    "smollm_processes_exited": true,
     "qwen_controller_identity": true,
     "qwen_resources": true,
     "combined_storage": true,
-    "smollm_final_resource_sample": true,
-    "capture/qwen25-7b-capture.process.json_identity": true,
-    "capture/qwen25-7b-gzip.process.json_identity": true,
-    "qwen7_capture_advances": true
+    "qwen7_conversion_identity": true,
+    "qwen7_capture_coverage": true
   },
   "monitor_source_sha256": "f9259b135d52b6e546a8a693dd43d741f5c2985d950ff7d90226a6bb602b497a"
 }
