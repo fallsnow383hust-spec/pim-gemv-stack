@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-26T20:43:39+0800",
+  "user_answer": "批准这组限额，开始三个模型并行",
+  "scope": "SmolLM2-1.7B, Qwen2.5-7B, Qwen2.5-14B; full layers, BF16, F32 KV, context256, 1+1 decode, baseline plus six Oracles per model",
+  "limits": {
+    "total_new_storage_gib": 48,
+    "minimum_free_disk_gib": 80,
+    "maximum_task_rss_gib": 40,
+    "minimum_system_mem_available_gib": 16,
+    "process_swap_bytes": 0,
+    "maximum_replay_concurrency": 6
+  },
+  "preserve_old_files": true,
+  "download_models": false,
+  "new_full_8p8_authorized": false,
+  "existing_queue_action": "Continue existing controllers; do not duplicate or change frozen inputs/configuration",
+  "night_monitor": "Existing 15-minute heartbeat and independent server continuation remain active"
+}

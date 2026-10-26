@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-26T20:33:20+0800",
+  "at": "2026-10-26T20:43:39+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
@@ -12,20 +12,27 @@
     "stage536-smollm17-pilot-v1": {
       "status": "running",
       "stages": {
-        "smollm2-17b": "conversion"
+        "smollm2-17b": "replay"
       },
+      "active": [
+        "smollm2-17b:replay:baseline",
+        "smollm2-17b:replay:pim_l1",
+        "smollm2-17b:replay:pim_stlb",
+        "smollm2-17b:replay:pim_pwc"
+      ],
       "live_identity_verified": true
     },
     "stage536-qwen-large-pilot-v1": {
       "status": "waiting_for_prerequisite",
       "stages": null,
+      "active": [],
       "live_identity_verified": true
     }
   },
   "resources_gib": {
-    "disk_free": 127.64480972290039,
-    "mem_available": 45.41987228393555,
-    "stage_storage": 38.51785414945334
+    "disk_free": 126.60746765136719,
+    "mem_available": 42.0361213684082,
+    "stage_storage": 39.51154353003949
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
   "qwen_computation_started": false,
@@ -44,5 +51,6 @@
     "windows_passed": 4,
     "linux_passed": 4,
     "initial_windows_temp_acl_failure_preserved": true
-  }
+  },
+  "explicit_resource_approval": true
 }

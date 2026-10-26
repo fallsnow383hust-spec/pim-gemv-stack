@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-26 · Stage536资源限额获明确批准、1.7B四路回放
+
+用户明确回复批准48GiB新增文件、40GiB任务内存、80GiB磁盘保留、16GiB系统可用内存及零swap方案，并要求三个模型并行推进。授权已追加本地及服务器，未重复启动或改写冻结配置。1.7B trace转换/覆盖验收通过，20:42 baseline/L1/STLB/PWC四项开始并行；7B/14B控制器存活并自动等待前置验收，无需再确认。[批准凭据](reports/stage536-multimodel/EXPLICIT_APPROVAL_20261026.json)；[本次日志](docs/change-log/2026-10-26-stage536-explicit-approval.md)。
+
 ## 2026-10-26 · Stage536夜间自动监测和接续已设置
 
 用户授权夜间监测、前序结束后自动开始后续且不再逐项询问；按前述48GiB存储/40GiB内存方案记录有界接续授权，原待确认预算另存保留。20:29服务器Qwen接续控制器已启动，等待1.7B七项通过后自动放行7B/14B；每15分钟的本聊天巡检已启用。新增合计存储守卫通过Windows/Linux各4项测试，冻结的1.7B驱动和模拟器未改，7B/14B此时仍处于等待而非计算中。[夜间运行规则](reports/stage536-multimodel/NIGHT_MONITOR.md)；[本次日志](docs/change-log/2026-10-26-stage536-night-continuation.md)。
