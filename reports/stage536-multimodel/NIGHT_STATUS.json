@@ -75,7 +75,10 @@
     "confirmed_commit": "c9443688c6bf44cdf93c92b2ff1e6e6eb81030c7",
     "branch": "codex/stage536-multimodel-20261026",
     "pending": true,
-    "note": "New terminal failure and automation deletion records pending this-turn commit/push."
+    "note": "Stop report saved locally; initial push failed. Automation deleted; no future periodic retry promised. One bounded retry in this turn.",
+    "pending_result_commit": "99af0a0",
+    "failed_push_attempts_this_stop": 1,
+    "last_attempt_error": "Failed to connect to github.com port 443 after 21063 ms: Could not connect to server"
   },
   "verified_total_cases": 7,
   "latest_verified_result": "SMOLLM17_COMPLETE_20261026.json",
