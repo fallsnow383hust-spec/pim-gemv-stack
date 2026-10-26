@@ -33,3 +33,7 @@
 当前结论只适用于此1.7B、此1＋1输入及Stage534参数。模型全层BF16/F32 KV/context256，两个PIM组96周期计算/II96、128B返回与CPU合并不变；PIM取数理想供给、未计PIM数据与PTE的DRAM争用。原生产者和形状覆盖通过不等于独立完整logit认证。不能把Stage535或其他模型baseline混入，也不与真机perf页策略收益混算。
 
 三项PTE对照继续运行，随后服务器控制器自动放行7B/14B；等待七项通过的状态不能写成Qwen已开始计算。21项结束后再做最终汇总。报告见[首批结果](../../reports/stage536-multimodel/SMOLLM17_PARTIAL_20261026_2123.md)，完整派生计数与小文件哈希见[JSON](../../reports/stage536-multimodel/SMOLLM17_PARTIAL_20261026_2123.json)。
+
+## 推送记录
+
+首批结果本地提交为`e03e87f`。首轮普通push遭遇`Recv failure: Connection was reset`，本地已保存，本次新增记录尚未确认GitHub同步；上次确认远端为`c89752e`。保留此次失败后继续普通重试，不force push。实验控制器及本地验收结果不受推送失败影响。
