@@ -15,3 +15,5 @@
 这些是完整28层8＋8正式窗口的部分结果，与1＋1试跑区分。只直接干预PIM需求，普通CPU请求机制保持原有实现；PIM数据理想供给、未计PIM数据/PTE共享DRAM争用的边界仍然存在。只能使用本轮同版同布局baseline计算收益，不与旧Stage524/533混算。后续需等待LLC完成，取得小型证据并完成七项一致性复核，再形成最终报告。
 
 本次记录及只读脚本使用普通commit/push同步当前`codex/stage535-llm-oracle-20261025`分支；不纳入工作区其它改动，不包含大型输入或原始主机快照。首轮`git ls-remote`遇到`Recv failure: Connection was reset`，本地记录已保存；该失败不影响服务器实验。随后重试，只有成功push并核对远端提交后才报告GitHub同步完成。
+
+同步结果：第二次以HTTP/1.1及20秒低速超时重试，仍报`Failed to connect to github.com port 443`。本地数据和日志提交`3dfcf4c`已保存，GitHub未同步；未能读取远端分支，因此本次未执行push，也未强制更新远端。网络恢复后可在检查分支关系后普通push。
