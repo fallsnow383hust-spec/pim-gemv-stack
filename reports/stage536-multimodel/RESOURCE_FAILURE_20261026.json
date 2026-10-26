@@ -1,0 +1,79 @@
+{
+  "status": "stopped_after_resource_guard_failure",
+  "overall_complete": false,
+  "planned_cases": 21,
+  "validated_cases": 7,
+  "failed_at": "2026-10-26T22:43:41+0800",
+  "error": "task RSS/swap guard",
+  "affected_stages": {
+    "qwen25-14b": "reference",
+    "qwen25-7b": "conversion"
+  },
+  "trigger_logic": "aggregate job-tree RSS >= 40 GiB OR aggregate job-tree VmSwap != 0",
+  "trigger_rss_bytes": null,
+  "trigger_swap_bytes": null,
+  "exact_trigger_unknown": true,
+  "evidence_limitation": "The guard raises a combined message before saving the failed sample; both time resource reports are empty. Last resource file is four seconds earlier and has no per-job RSS/swap values.",
+  "last_resource_sample_at": "2026-10-26T22:43:37+08:00",
+  "last_resource_sample": {
+    "disk_free": 141726306304,
+    "mem_available": 52870320128,
+    "new_task_bytes": 2947746188,
+    "stage_storage": 45376032461
+  },
+  "inspection_at": "2026-10-26T22:52:43+0800",
+  "remaining_owned_processes": [],
+  "current_memory_after_stop": {
+    "MemTotal": 65817497600,
+    "MemAvailable": 53752606720,
+    "SwapTotal": 8589930496,
+    "SwapFree": 7240097792
+  },
+  "successful_scope": "SmolLM2-1.7B all seven cases complete and independently verified; Qwen7B capture coverage passed, conversion interrupted; Qwen14B reference interrupted before acceptance.",
+  "preserved_qwen7_native": {
+    "bytes": 2947436045,
+    "mtime_ns": 1793024646248968178
+  },
+  "qwen_replay_cases_completed": 0,
+  "experiment_restarted": false,
+  "resource_limits_changed": false,
+  "simulator_changed": false,
+  "frozen_binary_sha256": "0561d792a3e6f8ccec3917dd0bb4e2a0ce8b6690d650a1611d0fd71bbe38f565",
+  "frozen_failure_source_sha256": {
+    "campaign.py": "a760d32dd61ecf39475a30d6096f0a157a6e4bb226123124f50c6364fcb498b2",
+    "linux_gate.py": "2e50d09287050bb853f4ee8a4577f909ebdbbeebdfb182eeebdf5f5822ca2e9f"
+  },
+  "evidence_directory": "failure-evidence-20261026-2243",
+  "downloaded_evidence_sha256": {
+    "state.json": "faa30dce6875b10a6e993ef44ff969b81f21f4f73ea440a7bddd2baf022e03e4",
+    "manifest.json": "b263a43c2c45c92236c68c97a78266f543d06c5edf523b2a51e5761c7a29ec37",
+    "launch.json": "8fa8355f196c3718e7841600515a71c479b5bdc9972c7c70dc50daea0d128657",
+    "resources-current.json": "a59355a733a254109dde2f1ad4de596a5616165e47fd955aa85c0c54f868cc10",
+    "combined-resources.json": "c2ccb645ecae0d4db91c61203b03298384d9946d0b868a0f06161eb432dd5878",
+    "events.jsonl": "58ad5cdddc4b0c12685623a12ac6af73e77a4aae9cc258f1161194b2938e209c",
+    "controller.log": "61c931ff6acdb734894fdab00f4da0ad71d572a529f79766b88289c75bfe3432",
+    "driver-sha256.json": "485c8101efb166ac7f3211878f0ccd86353add14af6a5544408edbb2255449c7",
+    "night-wrapper-sha256.json": "2b4866b3b42fde4ed850480d92067046dfb95f4f6e5a61b50e156be606bcb537",
+    "qwen25-14b/contract.json": "67dabbceca6702a0a14652245766e966fad655d9607c1b94f1dd8568eb043200",
+    "qwen25-14b/capture/reference/qwen25-14b-reference.process.json": "657bc9abb0adfa807981b294b15ad4fcd7304c76b38976f2a2d415de1807f31b",
+    "qwen25-14b/capture/reference/qwen25-14b-reference.log": "814e09961b09ec015de681a0b4edbbcadd2d48124c5b87ee05f4895b0522cc2d",
+    "qwen25-14b/capture/reference/resources.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qwen25-7b/capture/qwen25-7b-conversion.process.json": "e77eaebb4c01052ee70cc34188718ee132d260992b9a166a8006949c88bdc01d",
+    "qwen25-7b/capture/qwen25-7b-conversion.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qwen25-7b/capture/conversion-resources.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qwen25-7b/capture/conversion.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "automation": {
+    "id": "stage536",
+    "status": "DELETED",
+    "delete_status": "deleted",
+    "reason": "Terminal failure; no task processes remain; trigger values missing, so no safe automatic restart."
+  },
+  "recovery_requirements": [
+    "Keep original failed directory and evidence immutable; do not run its one-shot controller again.",
+    "Before any bounded diagnostic/resume, record per-job RSS and VmSwap and preserve the exact failed sample.",
+    "Use a new isolated run directory and keep the original simulator, input contract, ROI and approved limits; do not rerun 1.7B or reuse it as another model baseline.",
+    "Retained 7B native input still needs successful conversion/native-operand validation and subsequent seven-case replay; no new trace copy or hash is needed for logging."
+  ],
+  "note": "Current system memory and global swap do not reconstruct the failed process sample. This stop is not completion of all 21 cases."
+}

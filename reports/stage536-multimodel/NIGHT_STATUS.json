@@ -1,12 +1,14 @@
 {
-  "at": "2026-10-26T22:33:43+0800",
+  "at": "2026-10-26T22:52:43+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
     "name": "Stage536 夜间监测与自动接续",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "interval_minutes": 15,
-    "destination": "current thread"
+    "destination": "current thread",
+    "delete_status": "deleted",
+    "reason": "Terminal resource guard failure; no owned processes remain; no safe automatic restart with missing trigger sample."
   },
   "campaigns": {
     "stage536-smollm17-pilot-v1": {
@@ -25,32 +27,28 @@
       }
     },
     "stage536-qwen-large-pilot-v1": {
-      "status": "running",
-      "stages": {
-        "qwen25-14b": "pending_reference",
+      "status": "failed",
+      "failed_at": "2026-10-26T22:43:41+0800",
+      "error": "task RSS/swap guard",
+      "stages_at_failure": {
+        "qwen25-14b": "reference",
         "qwen25-7b": "conversion"
       },
-      "active": [
-        "qwen25-7b:conversion"
-      ],
-      "completed": {
-        "qwen25-14b": [],
-        "qwen25-7b": []
-      },
-      "live_identity_verified": true,
-      "tree_rss_bytes": 197181440,
-      "tree_swap_bytes": 0,
+      "active": [],
+      "controller_exited": true,
+      "owned_processes_remaining": [],
+      "tree_rss_bytes": null,
+      "tree_swap_bytes": null,
       "completed_cases_independently_verified": 0,
-      "prerequisite_passed_at": "2026-10-26T21:56:06+0800",
-      "qwen7_capture_started_at": "2026-10-26T21:56:21+0800",
-      "qwen14_computation_started": false,
-      "qwen7_capture_completed_at": "2026-10-26T22:24:06+0800",
-      "qwen7_conversion_started_at": "2026-10-26T22:24:07+0800"
+      "qwen7_capture_passed": true,
+      "qwen7_conversion_complete": false,
+      "qwen14_reference_passed": false
     }
   },
   "resources_gib": {
-    "disk_free": 122.85819244384766,
-    "mem_available": 38.31223678588867,
+    "disk_free": 131.9929084777832,
+    "mem_available": 49.239322662353516,
+    "new_task_bytes": 2.7453025691211224,
     "stage_storage": 42.25972337741405
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
@@ -72,36 +70,30 @@
     "initial_windows_temp_acl_failure_preserved": true
   },
   "explicit_resource_approval": true,
-  "checkpoint_evidence_local": "heartbeat-20261026-2230.json",
+  "checkpoint_evidence_local": "failure-evidence-20261026-2243/INSPECTION.json",
   "git_sync": {
-    "confirmed_commit": "e783fd44606347530c72606ffa76399fb1372961",
+    "confirmed_commit": "c9443688c6bf44cdf93c92b2ff1e6e6eb81030c7",
     "branch": "codex/stage536-multimodel-20261026",
-    "at": "2026-10-26T22:36:52+08:00",
-    "pending": false,
-    "failed_push_attempts_before_recovery": 5,
-    "verification": "ordinary git push succeeded; ls-remote matched exact commit",
-    "note": "Prior first-four and completed-model results are now synchronized; historical network failures remain recorded."
+    "pending": true,
+    "note": "New terminal failure and automation deletion records pending this-turn commit/push."
   },
   "verified_total_cases": 7,
   "latest_verified_result": "SMOLLM17_COMPLETE_20261026.json",
   "latest_result_collected_at": "2026-10-26T22:10:48+08:00",
   "latest_result_collected_at_note": "Local evidence COLLECTION.json save time; completed campaign state time is stored separately.",
-  "qwen_start_scope": "qwen25-7b capture coverage passed and conversion running; neither Qwen replay begun",
+  "qwen_start_scope": "7B captured but conversion interrupted; 14B reference interrupted; no Qwen replay cases",
   "checks": {
-    "smollm_completed_unchanged": true,
-    "no_new_cases": true,
-    "qwen_controller_identity": true,
-    "qwen_conversion_identity": true,
-    "qwen_resources": true,
-    "combined_storage": true,
-    "conversion_advancing": true
+    "smollm_seven_valid": true,
+    "failure_evidence_hashes_match": true,
+    "failure_guard_source_matches_frozen_hashes": true,
+    "no_owned_processes_remain": true,
+    "automation_deleted": true,
+    "no_restart_or_resource_raise": true
   },
   "monitor_source_sha256": "f9259b135d52b6e546a8a693dd43d741f5c2985d950ff7d90226a6bb602b497a",
-  "conversion_progress": {
-    "first_at": "2026-10-26T22:33:43+0800",
-    "last_at": "2026-10-26T22:35:20+0800",
-    "cpu_ticks_delta": 9695,
-    "rchar_delta": 164757504,
-    "note": "CPU and read-character counters confirm work; not an overall conversion completion percentage."
-  }
+  "overall_status": "stopped_after_resource_guard_failure",
+  "overall_complete": false,
+  "resource_snapshot_note": "resources_gib below is the final BEFORE-failure controller sample, not the trigger sample or current live usage.",
+  "failure_report": "RESOURCE_FAILURE_20261026.json",
+  "stopped_handoff": "STOPPED_20261026.md"
 }
