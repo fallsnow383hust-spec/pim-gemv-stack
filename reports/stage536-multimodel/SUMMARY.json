@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-26T20:02:48+0800",
+  "simulator": "Stage534 bounded_v2 unchanged",
+  "new_model_campaign": "Stage536",
+  "smollm2_17b": {
+    "status": "capture_running",
+    "launched_at": "2026-10-26T19:58:57+0800",
+    "layers": 24,
+    "warmup": 1,
+    "measured": 1,
+    "planned_cases": 7,
+    "validated_cases": 0,
+    "max_replay_concurrency": 4,
+    "replays_started": false,
+    "controller_live_identity_verified": true,
+    "peak_tree_rss_gib": 3.5799217224121094
+  },
+  "qwen25_7b": {
+    "status": "not_started_pending_resource_approval",
+    "layers": 28
+  },
+  "qwen25_14b": {
+    "status": "not_started_pending_resource_approval",
+    "layers": 48
+  },
+  "new_full_8p8_started": false,
+  "resource_snapshot_gib": {
+    "disk_free": 130.72574996948242,
+    "mem_available": 47.779605865478516,
+    "new_task_bytes": 0.11390030290931463,
+    "stage_storage": 35.91037606727332
+  },
+  "validation": {
+    "new_linux_tests_passed": 7,
+    "inherited_oracle_fixtures_passed": 7,
+    "inherited_corrupt_samples_rejected": 35,
+    "python_syntax_passed": 5
+  },
+  "scope": "Full-layer 1+1 short-window pilot; no performance result yet; independent host task parallelism only"
+}
