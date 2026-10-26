@@ -37,3 +37,5 @@
 ## 推送记录
 
 首批结果本地提交为`e03e87f`。首轮普通push遭遇`Recv failure: Connection was reset`，本地已保存，本次新增记录尚未确认GitHub同步；上次确认远端为`c89752e`。保留此次失败后继续普通重试，不force push。实验控制器及本地验收结果不受推送失败影响。
+
+记录首轮失败的本地提交为`af6c6c5`。第二次普通push连接github.com:443约21秒后失败，错误为`Could not connect to server`。本轮不继续密集重试；保留两次失败证据和待同步检查点，由后续夜间巡检普通重试。**本地已保存；GitHub本次新增结果尚未获同步成功确认。**

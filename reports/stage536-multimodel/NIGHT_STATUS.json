@@ -73,7 +73,10 @@
     "branch": "codex/stage536-multimodel-20261026",
     "at": "2026-10-26T20:58:44+08:00",
     "prior_two_failures_preserved": true,
-    "note": "Previous checkpoint push confirmed; current results to be committed separately."
+    "note": "First-four result pushes failed: connection reset, then github.com:443 connection timeout. Last confirmed remote remains c89752e; retry on later heartbeat.",
+    "pending": true,
+    "pending_result_commit": "e03e87f",
+    "failed_push_attempts": 2
   },
   "verified_total_cases": 4,
   "latest_verified_result": "SMOLLM17_PARTIAL_20261026_2123.json",
