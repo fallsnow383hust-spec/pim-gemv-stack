@@ -1,0 +1,31 @@
+{
+  "status": "reference_passed_capture_running",
+  "model": "qwen25-7b",
+  "layers": 28,
+  "gemv_calls_per_decode": 197,
+  "pim_tiles_per_decode": 6904576,
+  "warmup": 1,
+  "measured": 1,
+  "context": 256,
+  "kv": "f32",
+  "threads": 1,
+  "state_at": "2026-10-26T22:16:53+0800",
+  "binary_sha256": "0561d792a3e6f8ccec3917dd0bb4e2a0ce8b6690d650a1611d0fd71bbe38f565",
+  "evidence_directory": "qwen7-start-evidence-20261026-2213",
+  "evidence_file_sha256": {
+    "manifest.json": "b263a43c2c45c92236c68c97a78266f543d06c5edf523b2a51e5761c7a29ec37",
+    "driver-sha256.json": "485c8101efb166ac7f3211878f0ccd86353add14af6a5544408edbb2255449c7",
+    "night-wrapper-sha256.json": "2b4866b3b42fde4ed850480d92067046dfb95f4f6e5a61b50e156be606bcb537",
+    "launch.json": "8fa8355f196c3718e7841600515a71c479b5bdc9972c7c70dc50daea0d128657",
+    "state.json": "9a5f7b941de78cab97e33c1aed720d86a0b0dc3156e5fdd14c7c0e4d5faa7bd3",
+    "resources-current.json": "591210e375b58e0094c8498ac2f7e3fa46011af3a70d70c96be2b0857851f71e",
+    "combined-resources.json": "69f3a69ab9df814ef2387c859429813c1414398d443da96d2ca8056446842f19",
+    "qwen25-7b/contract.json": "53bcce33ea0276fbf8043de320ef311d4bc07f245166c0a64b28d00fe9d018d6",
+    "qwen25-7b/capture/reference/workload.json": "50ff26de01018d3df5d204d0ba211648a06d42af776cf2d4fdb23b67afd5c4af",
+    "qwen25-7b/capture/reference/routing.json": "26191c386d83e38b23c4399a79c191ecd4f1ae77b8463593bceab1359f9c7f45",
+    "qwen25-7b/capture/reference/resources.txt": "a8fca60ca55bf847a59ac9bb9a25c6b0c4c43ecc48b9c94a37f77c417f713ebc",
+    "qwen25-7b/capture/qwen25-7b-capture.process.json": "df7486f893b93baf328a2620149dcbc7e966085fe07615155a1424b2996f111b",
+    "qwen25-7b/capture/qwen25-7b-gzip.process.json": "d401da4204a6b13806ea32a5a47fe9fc656664b3913acb529963291ac3f44a14"
+  },
+  "note": "Reference finite output and full route coverage only; capture and simulator cases are not yet complete."
+}

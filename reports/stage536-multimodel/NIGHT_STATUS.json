@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-26T21:23:39+0800",
+  "at": "2026-10-26T22:12:31+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
@@ -10,46 +10,50 @@
   },
   "campaigns": {
     "stage536-smollm17-pilot-v1": {
-      "status": "running",
-      "stages": {
-        "smollm2-17b": "replay"
-      },
-      "active": [
-        "smollm2-17b:replay:pte_l1d",
-        "smollm2-17b:replay:pte_l2",
-        "smollm2-17b:replay:pte_llc"
-      ],
-      "live_identity_verified": true,
-      "completed": {
-        "smollm2-17b": [
-          "pim_stlb",
-          "pim_pwc",
-          "baseline",
-          "pim_l1"
-        ]
-      },
-      "tree_rss_bytes": 2748948480,
-      "tree_swap_bytes": 0,
-      "completed_cases_independently_verified": 4
+      "status": "completed",
+      "completed_at": "2026-10-26T21:56:01+0800",
+      "validated_cases": 7,
+      "active": [],
+      "controller_exited": true,
+      "all_replay_processes_exited": true,
+      "completed_cases_independently_verified": 7,
+      "final_resources_sample": {
+        "disk_free": 135159869440,
+        "mem_available": 42522222592,
+        "new_task_bytes": 3992104827,
+        "stage_storage": 42428302350
+      }
     },
     "stage536-qwen-large-pilot-v1": {
-      "status": "waiting_for_prerequisite",
-      "stages": null,
-      "active": [],
+      "status": "running",
+      "stages": {
+        "qwen25-14b": "pending_reference",
+        "qwen25-7b": "capture"
+      },
+      "active": [
+        "qwen25-7b:gzip",
+        "qwen25-7b:capture"
+      ],
+      "completed": {
+        "qwen25-14b": [],
+        "qwen25-7b": []
+      },
       "live_identity_verified": true,
-      "completed": {},
-      "tree_rss_bytes": 22642688,
+      "tree_rss_bytes": 15641743360,
       "tree_swap_bytes": 0,
-      "completed_cases_independently_verified": 0
+      "completed_cases_independently_verified": 0,
+      "prerequisite_passed_at": "2026-10-26T21:56:06+0800",
+      "qwen7_capture_started_at": "2026-10-26T21:56:21+0800",
+      "qwen14_computation_started": false
     }
   },
   "resources_gib": {
-    "disk_free": 126.10125350952148,
-    "mem_available": 39.69892120361328,
-    "stage_storage": 39.513195789419115
+    "disk_free": 125.01724243164062,
+    "mem_available": 37.84407424926758,
+    "stage_storage": 40.12835461460054
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
-  "qwen_computation_started": false,
+  "qwen_computation_started": true,
   "per_model_cases": 7,
   "total_cases": 21,
   "full_8p8_authorized": false,
@@ -67,18 +71,32 @@
     "initial_windows_temp_acl_failure_preserved": true
   },
   "explicit_resource_approval": true,
-  "checkpoint_evidence_local": "heartbeat-20261026-2122.json",
+  "checkpoint_evidence_local": "heartbeat-20261026-2213.json",
   "git_sync": {
     "confirmed_commit": "c89752e31f05c93122be6c4e259a6eb0d1f0e0a7",
     "branch": "codex/stage536-multimodel-20261026",
     "at": "2026-10-26T20:58:44+08:00",
     "prior_two_failures_preserved": true,
-    "note": "First-four result pushes failed: connection reset, then github.com:443 connection timeout. Last confirmed remote remains c89752e; retry on later heartbeat.",
+    "note": "Four first-four push attempts failed through 21:56. Prior commit c89752e remains last confirmed remote; completion report to be committed and retried.",
     "pending": true,
     "pending_result_commit": "e03e87f",
-    "failed_push_attempts": 2
+    "failed_push_attempts": 4
   },
-  "verified_total_cases": 4,
-  "latest_verified_result": "SMOLLM17_PARTIAL_20261026_2123.json",
-  "latest_result_collected_at": "2026-10-26T21:27:24+0800"
+  "verified_total_cases": 7,
+  "latest_verified_result": "SMOLLM17_COMPLETE_20261026.json",
+  "latest_result_collected_at": "2026-10-26T22:10:48+08:00",
+  "latest_result_collected_at_note": "Local evidence COLLECTION.json save time; completed campaign state time is stored separately.",
+  "qwen_start_scope": "qwen25-7b reference passed and trace capture started; neither Qwen replay begun",
+  "checks": {
+    "smollm_complete_7": true,
+    "smollm_replays_exited": true,
+    "qwen_controller_identity": true,
+    "qwen_resources": true,
+    "combined_storage": true,
+    "smollm_final_resource_sample": true,
+    "capture/qwen25-7b-capture.process.json_identity": true,
+    "capture/qwen25-7b-gzip.process.json_identity": true,
+    "qwen7_capture_advances": true
+  },
+  "monitor_source_sha256": "f9259b135d52b6e546a8a693dd43d741f5c2985d950ff7d90226a6bb602b497a"
 }
