@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-26T20:53:24+0800",
+  "at": "2026-10-26T21:23:39+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
@@ -15,23 +15,22 @@
         "smollm2-17b": "replay"
       },
       "active": [
-        "smollm2-17b:replay:baseline",
-        "smollm2-17b:replay:pim_l1",
-        "smollm2-17b:replay:pim_stlb",
-        "smollm2-17b:replay:pim_pwc"
+        "smollm2-17b:replay:pte_l1d",
+        "smollm2-17b:replay:pte_l2",
+        "smollm2-17b:replay:pte_llc"
       ],
       "live_identity_verified": true,
       "completed": {
-        "smollm2-17b": []
+        "smollm2-17b": [
+          "pim_stlb",
+          "pim_pwc",
+          "baseline",
+          "pim_l1"
+        ]
       },
-      "tree_rss_bytes": 3523194880,
+      "tree_rss_bytes": 2748948480,
       "tree_swap_bytes": 0,
-      "replay_last_progress": {
-        "smollm2-17b/baseline": "STAGE511_PROGRESS {\"cycles\":94619273,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}",
-        "smollm2-17b/pim_l1": "STAGE511_PROGRESS {\"cycles\":94297273,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}",
-        "smollm2-17b/pim_pwc": "STAGE511_PROGRESS {\"cycles\":94606729,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}",
-        "smollm2-17b/pim_stlb": "STAGE511_PROGRESS {\"cycles\":94311273,\"fed\":30000010,\"measuring\":false,\"retired\":29999994}"
-      }
+      "completed_cases_independently_verified": 4
     },
     "stage536-qwen-large-pilot-v1": {
       "status": "waiting_for_prerequisite",
@@ -40,13 +39,14 @@
       "live_identity_verified": true,
       "completed": {},
       "tree_rss_bytes": 22642688,
-      "tree_swap_bytes": 0
+      "tree_swap_bytes": 0,
+      "completed_cases_independently_verified": 0
     }
   },
   "resources_gib": {
-    "disk_free": 126.40435409545898,
-    "mem_available": 40.27181625366211,
-    "stage_storage": 39.51154500618577
+    "disk_free": 126.10125350952148,
+    "mem_available": 39.69892120361328,
+    "stage_storage": 39.513195789419115
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
   "qwen_computation_started": false,
@@ -67,11 +67,15 @@
     "initial_windows_temp_acl_failure_preserved": true
   },
   "explicit_resource_approval": true,
-  "checkpoint_evidence_local": "heartbeat-20261026-2052.json",
+  "checkpoint_evidence_local": "heartbeat-20261026-2122.json",
   "git_sync": {
-    "confirmed_commit": "a71f1d52ea33542e933d6a901002d33e66d950b2",
+    "confirmed_commit": "c89752e31f05c93122be6c4e259a6eb0d1f0e0a7",
     "branch": "codex/stage536-multimodel-20261026",
     "at": "2026-10-26T20:58:44+08:00",
-    "prior_two_failures_preserved": true
-  }
+    "prior_two_failures_preserved": true,
+    "note": "Previous checkpoint push confirmed; current results to be committed separately."
+  },
+  "verified_total_cases": 4,
+  "latest_verified_result": "SMOLLM17_PARTIAL_20261026_2123.json",
+  "latest_result_collected_at": "2026-10-26T21:27:24+0800"
 }

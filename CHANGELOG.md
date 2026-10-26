@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-26 · Stage536 1.7B首批四项完成，PTE三项自动接续
+
+1.7B全层1＋1的baseline、PIM L1/STLB/PWC已完成，35个小型证据文件下载及四项独立复算通过；理想L1/STLB测量周期分别减少0.3799%/0.3710%，PWC减少0.0209%。保留自然tag/有效miss及walk合并的不同口径，新增只读导出和复算脚本。PTE三项21:19自动启动，7B/14B控制器继续等待1.7B七项通过；尚非21项最终结果，未改实验定义或额度。[首批结果](reports/stage536-multimodel/SMOLLM17_PARTIAL_20261026_2123.md)；[本次日志](docs/change-log/2026-10-26-stage536-smollm17-first-four.md)。
+
 ## 2026-10-26 · Stage536资源限额获明确批准、1.7B四路回放
 
 用户明确回复批准48GiB新增文件、40GiB任务内存、80GiB磁盘保留、16GiB系统可用内存及零swap方案，并要求三个模型并行推进。授权已追加本地及服务器，未重复启动或改写冻结配置。1.7B trace转换/覆盖验收通过，20:42 baseline/L1/STLB/PWC四项开始并行；7B/14B控制器存活并自动等待前置验收，无需再确认。[批准凭据](reports/stage536-multimodel/EXPLICIT_APPROVAL_20261026.json)；[本次日志](docs/change-log/2026-10-26-stage536-explicit-approval.md)。 20:53巡检四项继续前进、无新完成；此前网络失败的日志已普通重试同步，保留失败证据。
