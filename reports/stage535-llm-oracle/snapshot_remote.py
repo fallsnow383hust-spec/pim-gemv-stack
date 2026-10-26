@@ -7,8 +7,11 @@ def identity(row):
     p=pathlib.Path(f"/proc/{row['pid']}")
     try:
         same=p.joinpath('stat').read_text().split(') ',1)[1].split()[19]==row['start_ticks']
-        command=p.joinpath('cmdline').read_text().replace('\x00',' ')
-        return dict(live=same,command_matches=all(str(x) in command for x in row['command']),
+        argv=p.joinpath('cmdline').read_text().rstrip('\x00').split('\x00')
+        expected=[str(x) for x in row['command']]
+        # taskset execs its command without changing PID/start time.
+        if expected[:2]==['taskset','-c']:expected=expected[3:]
+        return dict(live=same,command_matches=argv==expected,
             pgid=os.getpgid(row['pid']),sid=os.getsid(row['pid']))
     except (FileNotFoundError,ProcessLookupError):return dict(live=False,command_matches=False)
 for name in ('stage535-llm-oracle-v1','stage535-full28-w8-m8-v1'):

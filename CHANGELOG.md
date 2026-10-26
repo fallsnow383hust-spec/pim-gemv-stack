@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-26 · Stage535正式回放4/7完成
+
+完整28层8＋8已完成重采与输入验收，baseline及L1/STLB/PWC四项正式结果通过独立复算；理想L1/STLB周期减少1.5666%/1.5570%，PWC减少0.0179%。PTE-L1D/L2运行中、LLC排队，预计今日15–16时完成；资源守卫正常。只修正只读进程快照对taskset exec的误报，未改实验配置或重跑。[进展报告](reports/stage535-llm-oracle/PROGRESS_20261026.md)；[本次日志](docs/change-log/2026-10-26-stage535-progress.md)。
+
 ## 2026-10-25 · Stage535 LLM baseline／Oracle 启动
 
 现存完整28层1＋1短窗口baseline与Oracle试跑已启动；用户批准40GiB新增预算、115GiB磁盘保留和55GiB累计上限后，完整28层8＋8重采/验收/回放主队列已启动，等待试跑通过。使用同版Stage534、同布局baseline，不复用旧周期。参考接口与计数验证通过，正式性能结果尚未产生；整轮暂按24–36小时规划。[运行方法与预算](reports/stage535-llm-oracle/PLAN.md)；[状态摘要](reports/stage535-llm-oracle/SUMMARY.json)；[本次日志](docs/change-log/2026-10-25-stage535-llm-oracle-start.md)。
