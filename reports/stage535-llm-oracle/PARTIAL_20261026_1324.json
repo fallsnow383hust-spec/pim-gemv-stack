@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "snapshot_at": "2026-10-26T13:24:09+0800",
+  "scope": "6 of 7 full28 w8+m8 cases; verified snapshot",
+  "downloaded_manifest_entries": 42,
+  "downloaded_manifests": [
+    {
+      "entries": 26,
+      "sha256": "c2e5869bb81ca6c7c174eaf9929267575af15964d7bc7d2b38e0684a97baa811"
+    },
+    {
+      "entries": 16,
+      "sha256": "ffe43db9d3c544f3e90cbde2875470235619d33cf4470527e6ac12b55f3cbf5e"
+    }
+  ],
+  "full_trace_instructions": 605023491,
+  "measured_retired": 301054853,
+  "measured_pim_instructions": 12059136,
+  "layout_sha256": "72c5c7e617fb146749ed360af68718d5dbd58056a556ad159f4c285727309919",
+  "results": [
+    {
+      "case": "baseline",
+      "cycles": 889282022,
+      "cycle_reduction_pct": 0.0,
+      "speedup": 1.0,
+      "ipc": 0.3385369832653606,
+      "host_wall_seconds": 13319.67110855109,
+      "pim_l1_tag_miss_mpki": 2.4069234984230596,
+      "pim_stlb_tag_miss_mpki": 1.0142470614815169,
+      "pim_ptw_pki": 1.0142470614815169,
+      "pim_independent_walks": 305344,
+      "pim_mean_walk_cycles": 96.90096415845734,
+      "pim_l1_effective_miss_mpki": 2.4069234984230596,
+      "pim_stlb_effective_miss_mpki": 1.0142470614815169
+    },
+    {
+      "case": "pim_l1",
+      "cycles": 875350626,
+      "cycle_reduction_pct": 1.5665891871588955,
+      "speedup": 1.0159152179551878,
+      "ipc": 0.3439248731399205,
+      "host_wall_seconds": 13258.724428663962,
+      "pim_l1_tag_miss_mpki": 40.05627506027946,
+      "pim_stlb_tag_miss_mpki": 0.0,
+      "pim_ptw_pki": 0.0,
+      "pim_independent_walks": 0,
+      "pim_mean_walk_cycles": null,
+      "pim_l1_effective_miss_mpki": 0.0,
+      "pim_stlb_effective_miss_mpki": 0.0
+    },
+    {
+      "case": "pim_stlb",
+      "cycles": 875436095,
+      "cycle_reduction_pct": 1.55697817536673,
+      "speedup": 1.015816033950485,
+      "ipc": 0.34389129568618027,
+      "host_wall_seconds": 13270.77495731297,
+      "pim_l1_tag_miss_mpki": 1.014300207942504,
+      "pim_stlb_tag_miss_mpki": 1.0135030110276946,
+      "pim_ptw_pki": 0.0,
+      "pim_independent_walks": 0,
+      "pim_mean_walk_cycles": null,
+      "pim_l1_effective_miss_mpki": 1.014300207942504,
+      "pim_stlb_effective_miss_mpki": 0.0
+    },
+    {
+      "case": "pim_pwc",
+      "cycles": 889123054,
+      "cycle_reduction_pct": 0.01787599389926342,
+      "speedup": 1.0001787918998217,
+      "ipc": 0.3385975109357585,
+      "host_wall_seconds": 13275.205615150975,
+      "pim_l1_tag_miss_mpki": 2.3992704080408895,
+      "pim_stlb_tag_miss_mpki": 1.0142470614815169,
+      "pim_ptw_pki": 1.0142470614815169,
+      "pim_independent_walks": 305344,
+      "pim_mean_walk_cycles": 94.89139134877384,
+      "pim_l1_effective_miss_mpki": 2.3992704080408895,
+      "pim_stlb_effective_miss_mpki": 1.0142470614815169
+    },
+    {
+      "case": "pte_l1d",
+      "cycles": 875741964,
+      "cycle_reduction_pct": 1.5225831249290667,
+      "speedup": 1.0154612415033248,
+      "ipc": 0.34377118532143336,
+      "host_wall_seconds": 13231.353255380178,
+      "pim_l1_tag_miss_mpki": 1.014300207942504,
+      "pim_stlb_tag_miss_mpki": 1.0142470614815169,
+      "pim_ptw_pki": 1.0142470614815169,
+      "pim_independent_walks": 305344,
+      "pim_mean_walk_cycles": 7.384857734227626,
+      "pim_l1_effective_miss_mpki": 1.014300207942504,
+      "pim_stlb_effective_miss_mpki": 1.0142470614815169
+    },
+    {
+      "case": "pte_l2",
+      "cycles": 876491739,
+      "cycle_reduction_pct": 1.4382707266739292,
+      "speedup": 1.0145925881909539,
+      "ipc": 0.3434771140495598,
+      "host_wall_seconds": 13175.237671773182,
+      "pim_l1_tag_miss_mpki": 1.0435440481007625,
+      "pim_stlb_tag_miss_mpki": 1.0142470614815169,
+      "pim_ptw_pki": 1.0142470614815169,
+      "pim_independent_walks": 305344,
+      "pim_mean_walk_cycles": 18.58677426116118,
+      "pim_l1_effective_miss_mpki": 1.0435440481007625,
+      "pim_stlb_effective_miss_mpki": 1.0142470614815169
+    }
+  ],
+  "remaining": {
+    "at": "2026-10-26T13:24:09+0800",
+    "completed": [
+      "pim_l1",
+      "baseline",
+      "pim_stlb",
+      "pim_pwc",
+      "pte_l1d",
+      "pte_l2"
+    ],
+    "pending": [],
+    "running": {
+      "pte_llc": [
+        9,
+        37
+      ]
+    }
+  },
+  "resources_gib": {
+    "disk_free": 133.56727981567383,
+    "mem_available": 50.825172424316406,
+    "stage_storage": 35.79595348704606,
+    "this_task_bytes": 21.05456906463951
+  },
+  "captured_file_gib": {
+    "native.jsonl.gz": 6.78489700332284,
+    "mixed-v12.jsonl.gz": 14.15461411792785
+  },
+  "mean_completed_case_host_hours": 3.6819892146681643,
+  "eta": "2026-10-26 15:00-16:00 Asia/Shanghai if current replay rates persist; not guaranteed",
+  "metric_note": "Natural tag misses and effective misses differ under Oracle; PTW counts independent walks only"
+}
