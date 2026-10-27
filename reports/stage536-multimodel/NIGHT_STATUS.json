@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-26T22:52:43+0800",
+  "at": "2026-10-27T09:34:59+0800",
   "authorization": "automatic bounded continuation authorized by user 2026-10-26",
   "automation": {
     "id": "stage536",
@@ -46,10 +46,9 @@
     }
   },
   "resources_gib": {
-    "disk_free": 131.9929084777832,
-    "mem_available": 49.239322662353516,
-    "new_task_bytes": 2.7453025691211224,
-    "stage_storage": 42.25972337741405
+    "disk_free": 130.80598831176758,
+    "mem_available": 48.019046783447266,
+    "stage_storage": 42.25980055518448
   },
   "qwen_controller_started_at": "2026-10-26T20:29:48+0800",
   "qwen_computation_started": true,
@@ -72,13 +71,11 @@
   "explicit_resource_approval": true,
   "checkpoint_evidence_local": "failure-evidence-20261026-2243/INSPECTION.json",
   "git_sync": {
-    "confirmed_commit": "c9443688c6bf44cdf93c92b2ff1e6e6eb81030c7",
+    "confirmed_commit": "1db9661222fd43b0f21173e3b311d56062ead0ca",
     "branch": "codex/stage536-multimodel-20261026",
-    "pending": true,
-    "note": "Stop report saved locally; initial push failed. Automation deleted; no future periodic retry promised. One bounded retry in this turn.",
-    "pending_result_commit": "99af0a0",
-    "failed_push_attempts_this_stop": 1,
-    "last_attempt_error": "Failed to connect to github.com port 443 after 21063 ms: Could not connect to server"
+    "confirmed_at": "2026-10-27T09:37:38+08:00",
+    "pending": false,
+    "note": "Previously pending failure records pushed and exact remote ref verified. The current status-update commit receipt is stored separately in git-sync-20261027.json."
   },
   "verified_total_cases": 7,
   "latest_verified_result": "SMOLLM17_COMPLETE_20261026.json",
@@ -96,7 +93,20 @@
   "monitor_source_sha256": "f9259b135d52b6e546a8a693dd43d741f5c2985d950ff7d90226a6bb602b497a",
   "overall_status": "stopped_after_resource_guard_failure",
   "overall_complete": false,
-  "resource_snapshot_note": "resources_gib below is the final BEFORE-failure controller sample, not the trigger sample or current live usage.",
+  "resource_snapshot_note": "resources_gib is the live 2026-10-27 check; before_failure_resources_gib preserves the historical pre-failure sample. Neither reconstructs the missing trigger RSS/swap.",
   "failure_report": "RESOURCE_FAILURE_20261026.json",
-  "stopped_handoff": "STOPPED_20261026.md"
+  "stopped_handoff": "STOPPED_20261026.md",
+  "last_live_check": {
+    "at": "2026-10-27T09:34:59+0800",
+    "source": "status-live-20261027.json",
+    "owned_processes_remaining": [],
+    "new_completions": 0,
+    "restarted": false
+  },
+  "before_failure_resources_gib": {
+    "disk_free": 131.9929084777832,
+    "mem_available": 49.239322662353516,
+    "new_task_bytes": 2.7453025691211224,
+    "stage_storage": 42.25972337741405
+  }
 }
