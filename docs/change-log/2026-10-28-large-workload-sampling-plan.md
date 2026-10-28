@@ -40,3 +40,5 @@ calculate_budget.py仅做整数算术、JSON读写和三个小源码哈希，不
 提交前只读核验远端：vecmat为`c8a3e91bb21845a08a8807ff15b9039eefcdd56e`，与本地起点一致；matvec参考分支仍为`f6db533d8ef83f715ada9a8c5ecdac69c9ef48cf`。不存在本次需合并的远端更新；最终同步状态以本次push及后续远端核验为准。
 
 首次同步记录：设计与预算本地提交`d1fd5a7`完成；普通push报`curl 52 Empty reply from server`及连接断开。随后ls-remote确认远端仍为c8a3e91，故首次尝试为“本地已保存、GitHub未同步”，没有把输出中的Everything up-to-date误判为成功。追加保留本失败证据后进行普通非强制重试，最终结果另以远端核验和本轮回复为准。
+
+最终同步核验：失败记录提交4899aae后，以临时HTTP/1.1（未修改持久配置）普通非强制重试，仍报curl 52。再次ls-remote确认远端vecmat仍为`c8a3e91bb21845a08a8807ff15b9039eefcdd56e`。本轮方案和证据均已本地保存/提交，GitHub未同步；未强推、未改变认证、未创建替代远端提交。网络恢复后可普通push接续。
