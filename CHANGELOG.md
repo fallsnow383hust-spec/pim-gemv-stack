@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-28 · 两布局的大规模负载与采样方案
+
+按用户要求同时考虑行/列主序，提出真实尺寸算子实测、参数化地址/指令源和连续窗口采样组合。核对Qwen32B/72B官方固定配置与Meta的405B构造参数，计算单张FFN矩阵270/462/1664MiB；补充大矩阵容量、当前资源快照、采样预热/加权/误差要求及现有流式输入和逐页元数据的边界。6项容量断言通过，未下载权重、恢复旧任务或新增正式实验。[设计与执行顺序](docs/design/large-workload-sampling.md)；[来源与预算](reports/scale-sampling-20261028/budget.json)；[本轮日志](docs/change-log/2026-10-28-large-workload-sampling-plan.md)。
+
 ## 2026-10-28 · 保留两条分支并采用向量矩阵乘
 
 按用户选择创建matvec参考分支与当前vecmat分支，均从f6db533起步，现有未提交源码改动保留。固定A[输入,输出]及y←y+xA，建议当前沿用列主序A；行主序配合逐行读取/输入广播作为后续对照。补充oneMKL/Netlib依据、三项页面几何核验及公平计数边界，未改实现或启动实验。[设计合同](docs/design/pim-vecmat-layout.md)；[分支与核查日志](docs/change-log/2026-10-28-vecmat-branches-layout.md)。

@@ -1,0 +1,147 @@
+{
+  "schema": "large-workload-budget-v1",
+  "status": "arithmetic estimates; no performance measurement",
+  "input_sha256": "4499e4abbcb6587428ee80f6f77b8afe49d8e6bd8f98451e6e4168165e5b6536",
+  "nominal_dense_weight_budgets": [
+    {
+      "nominal_parameters_billions": 32,
+      "bf16_weight_bytes": 64000000000,
+      "bf16_weight_gib": 59.604644775390625,
+      "4k_pages_if_contiguous_aligned": 15625000
+    },
+    {
+      "nominal_parameters_billions": 72,
+      "bf16_weight_bytes": 144000000000,
+      "bf16_weight_gib": 134.1104507446289,
+      "4k_pages_if_contiguous_aligned": 35156250
+    },
+    {
+      "nominal_parameters_billions": 175,
+      "bf16_weight_bytes": 350000000000,
+      "bf16_weight_gib": 325.9629011154175,
+      "4k_pages_if_contiguous_aligned": 85449219
+    },
+    {
+      "nominal_parameters_billions": 405,
+      "bf16_weight_bytes": 810000000000,
+      "bf16_weight_gib": 754.3712854385376,
+      "4k_pages_if_contiguous_aligned": 197753907
+    }
+  ],
+  "single_matrix_budgets": [
+    {
+      "M": 16384,
+      "N": 16384,
+      "elements": 268435456,
+      "bf16_gib": 0.5,
+      "fp32_gib": 1.0,
+      "fp64_gib": 2.0,
+      "bf16_4k_pages_if_contiguous_aligned": 131072,
+      "full_gemv_pim_tiles": 262144
+    },
+    {
+      "M": 32768,
+      "N": 32768,
+      "elements": 1073741824,
+      "bf16_gib": 2.0,
+      "fp32_gib": 4.0,
+      "fp64_gib": 8.0,
+      "bf16_4k_pages_if_contiguous_aligned": 524288,
+      "full_gemv_pim_tiles": 1048576
+    },
+    {
+      "M": 65536,
+      "N": 65536,
+      "elements": 4294967296,
+      "bf16_gib": 8.0,
+      "fp32_gib": 16.0,
+      "fp64_gib": 32.0,
+      "bf16_4k_pages_if_contiguous_aligned": 2097152,
+      "full_gemv_pim_tiles": 4194304
+    },
+    {
+      "M": 32768,
+      "N": 65536,
+      "elements": 2147483648,
+      "bf16_gib": 4.0,
+      "fp32_gib": 8.0,
+      "fp64_gib": 16.0,
+      "bf16_4k_pages_if_contiguous_aligned": 1048576,
+      "full_gemv_pim_tiles": 2097152
+    },
+    {
+      "M": 100000,
+      "N": 100000,
+      "elements": 10000000000,
+      "bf16_gib": 18.62645149230957,
+      "fp32_gib": 37.25290298461914,
+      "fp64_gib": 74.50580596923828,
+      "bf16_4k_pages_if_contiguous_aligned": 4882813,
+      "full_gemv_pim_tiles": 9765625
+    }
+  ],
+  "official_shape_single_ffn_matrix_budgets": [
+    {
+      "model": "Qwen2.5-32B-Instruct",
+      "layers": 64,
+      "A_shape_for_one_up_or_gate_projection": [
+        5120,
+        27648
+      ],
+      "bf16_bytes_one_matrix": 283115520,
+      "bf16_mib_one_matrix": 270.0,
+      "bf16_gib_one_matrix": 0.263671875,
+      "pim_tiles_one_gemv": 138240,
+      "scope": "one projection, not a whole FFN/layer/model; down projection reverses axes"
+    },
+    {
+      "model": "Qwen2.5-72B-Instruct",
+      "layers": 80,
+      "A_shape_for_one_up_or_gate_projection": [
+        8192,
+        29568
+      ],
+      "bf16_bytes_one_matrix": 484442112,
+      "bf16_mib_one_matrix": 462.0,
+      "bf16_gib_one_matrix": 0.451171875,
+      "pim_tiles_one_gemv": 236544,
+      "scope": "one projection, not a whole FFN/layer/model; down projection reverses axes"
+    },
+    {
+      "model": "Llama-3.1-405B",
+      "layers": 126,
+      "A_shape_for_one_up_or_gate_projection": [
+        16384,
+        53248
+      ],
+      "bf16_bytes_one_matrix": 1744830464,
+      "bf16_mib_one_matrix": 1664.0,
+      "bf16_gib_one_matrix": 1.625,
+      "pim_tiles_one_gemv": 851968,
+      "scope": "one projection, not a whole FFN/layer/model; down projection reverses axes"
+    }
+  ],
+  "resource_snapshot_time": "2026-10-28T07:57:41.963233+00:00",
+  "resource_snapshot_gib": {
+    "disk_free_gib": 120.34970092773438,
+    "disk_total_gib": 461.1400680541992,
+    "MemTotal_gib": 61.29732131958008,
+    "MemAvailable_gib": 34.05780792236328,
+    "SwapTotal_gib": 7.999996185302734,
+    "SwapFree_gib": 3.583171844482422,
+    "system_swap_used_gib": 4.4168243408203125
+  },
+  "source_sha256": {
+    "stage534-split-pim-v1-source/native/champsim_stage3/runner.cc": "ed87e01c1901ffe465ba5bc7aab047d1256afbbb28fe405a3d352afea1c6f450",
+    "stage534-split-pim-v1-source/native/champsim_stage3/physical_layout.h": "bfc8217d8da728d5f785dc00347fb2ab4618246ac0f2f0d4bd7df08edcce1020",
+    "stage534-split-pim-v1-source/native/mmu/mmu.h": "09ff8d6e76bc5e5eb5f2976cb6a41d2d6f4d5dcb7a947508ab38fdae95056fdf"
+  },
+  "arithmetic_assertions_passed": 6,
+  "limits": [
+    "KV and activations excluded from weight-only budgets",
+    "nominal B labels are not exact model parameter counts",
+    "single FFN matrix is not a complete layer or model",
+    "resource snapshot is not a reservation or a new authorization",
+    "simulation logical memory is not host resident memory"
+  ]
+}

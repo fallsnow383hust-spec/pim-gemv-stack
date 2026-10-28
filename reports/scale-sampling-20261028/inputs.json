@@ -1,0 +1,125 @@
+{
+  "schema": "large-workload-budget-inputs-v1",
+  "date": "2026-10-28",
+  "status": "design_and_arithmetic_only_no_new_experiment",
+  "source_head": "c8a3e91bb21845a08a8807ff15b9039eefcdd56e",
+  "operation": {
+    "definition": "y_new = y_old + x A",
+    "A_axes": [
+      "input/reduction M",
+      "output N"
+    ],
+    "layouts": [
+      "column_major",
+      "row_major"
+    ],
+    "tile": [
+      32,
+      32
+    ],
+    "input_bytes": 2,
+    "result_bytes": 4
+  },
+  "resource_snapshot": {
+    "time": "2026-10-28T07:57:41.963233+00:00",
+    "kind": "read_only_resource_snapshot_not_reservation",
+    "disk_free_bytes": 129224507392,
+    "disk_total_bytes": 495145377792,
+    "MemTotal_bytes": 65817497600,
+    "MemAvailable_bytes": 36569292800,
+    "SwapTotal_bytes": 8589930496,
+    "SwapFree_bytes": 3847401472
+  },
+  "parameter_counts_billions_nominal": [
+    32,
+    72,
+    175,
+    405
+  ],
+  "dense_matrix_shapes": [
+    [
+      16384,
+      16384
+    ],
+    [
+      32768,
+      32768
+    ],
+    [
+      65536,
+      65536
+    ],
+    [
+      32768,
+      65536
+    ],
+    [
+      100000,
+      100000
+    ]
+  ],
+  "model_configs": [
+    {
+      "model": "Qwen2.5-32B-Instruct",
+      "layers": 64,
+      "input_dim": 5120,
+      "ffn_dim": 27648,
+      "attention_heads": 40,
+      "kv_heads": 8,
+      "vocab_size": 152064,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct/raw/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd/config.json",
+      "source_revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+      "source_sha256": "9c6772f138ef9e5b3d1c18f2c87e451bbc01f5f1a4eabb36f9bf4f53829b903e",
+      "source_bytes": 663,
+      "source_read": "original response bytes hashed; selected fields retained; no weights retrieved"
+    },
+    {
+      "model": "Qwen2.5-72B-Instruct",
+      "layers": 80,
+      "input_dim": 8192,
+      "ffn_dim": 29568,
+      "attention_heads": 64,
+      "kv_heads": 8,
+      "vocab_size": 152064,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/raw/495f39366efef23836d0cfae4fbe635880d2be31/config.json",
+      "source_revision": "495f39366efef23836d0cfae4fbe635880d2be31",
+      "source_sha256": "14ca217334fe0fd10148413592d68c99eeb33431ed89c1afa130fee560be2a29",
+      "source_bytes": 663,
+      "source_read": "original response bytes hashed; selected fields retained; no weights retrieved"
+    },
+    {
+      "model": "Llama-3.1-405B",
+      "layers": 126,
+      "input_dim": 16384,
+      "ffn_dim": 53248,
+      "attention_heads": 128,
+      "kv_heads": 8,
+      "vocab_size": 128256,
+      "source": "https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama3_1/_model_builders.py",
+      "source_git_blob_sha": "62a591b4b9da28f265c04d67ed8c9c81a5dadc64",
+      "source_function": "llama3_1_405b",
+      "source_read": "GitHub connector read of Meta-authored constructor, lines 1-115; selected numeric fields retained; not a checkpoint download"
+    }
+  ],
+  "references": {
+    "simpoint": "https://cseweb.ucsd.edu/~calder/simpoint/",
+    "simpoint_faq": "https://cseweb.ucsd.edu/~calder/simpoint/sim-points-FAQ.htm",
+    "smarts": "https://users.ece.cmu.edu/~jhoe/distribution/2003/isca03.pdf",
+    "suitesparse": "https://sparse.tamu.edu/",
+    "historical_scientific_report": "standalone/xeon-llm-perf/reports/scientific-2026-10-20/REPORT.md",
+    "historical_irregular_report": "standalone/xeon-llm-perf/reports/asap-utopia-2026-10-22/REPORT.md"
+  },
+  "frozen_source_files": [
+    "stage534-split-pim-v1-source/native/champsim_stage3/runner.cc",
+    "stage534-split-pim-v1-source/native/champsim_stage3/physical_layout.h",
+    "stage534-split-pim-v1-source/native/mmu/mmu.h"
+  ],
+  "exclusions": [
+    "KV and activations excluded from weight-only budgets",
+    "nominal B labels are not exact model parameter counts",
+    "single FFN matrix is not a complete layer or model",
+    "resource snapshot is not a reservation or a new authorization",
+    "simulation logical memory is not host resident memory"
+  ],
+  "existing_experiment_state": "No Stage536 restart; full-footprint timing and row-major route are not claimed implemented."
+}
