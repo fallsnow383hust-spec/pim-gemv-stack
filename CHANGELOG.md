@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-28 · Stage538重复测量、步长诊断与采样校准
+
+继续完成232项真机测量、78项PIM校准及8个小gate。真机补足3对perf/5对wall；32768²行间增加64B使大页相对耗时从约慢3倍变为快13.4%，LLC miss下降而PTW增加，保留所有负收益。PIM增加完整2048×4096参考与1/8/16块窗口/分段，发现约1%周期误差会淹没约0.03%的Oracle收益，现有方法尚不足以外推完整大模型。CPU4启动异常与联动中止均保留，仅补跑2项；最终无残留任务，新增约127.9MiB，未提高资源限额。[实验报告](reports/stage538-sampling-calibration/REPORT.md)；[脚本入口](experiments/stage538-sampling-calibration/README.md)；[详细日志](docs/change-log/2026-10-28-stage538-sampling-pairs-stride.md)。
+
 ## 2026-10-28 · Stage537完整页面翻译与大尺寸算子试跑
 
 独立新增full_pages、指令内同页复用和参数化输入，保留旧模式及计算黑盒。完成48项真机行/列主序4k/THP GEMV试跑、38项PIM baseline/Oracle及2项逐条trace等价性对照；Release/ASan验收通过。使用32B/72B/405B配置对应矩阵形状及32768²科学矩阵，未加载完整模型；大尺寸PIM仅前128输出、完整归约维，不作全模型或代表性采样结论。完整保留THP变慢样本及启动/构建失败，独立核对1036个证据文件和原始计数。结束无残留任务，新增约240.4MiB，真机峰值RSS约2.02GiB。[实验报告](reports/stage537-scale-pilot/REPORT.md)；[实现入口](experiments/stage537-scale-pilot/README.md)；[本轮日志](docs/change-log/2026-10-28-stage537-full-pages-scale-pilot.md)。
