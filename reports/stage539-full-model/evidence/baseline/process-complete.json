@@ -1,0 +1,48 @@
+{
+  "mode": "baseline",
+  "cpu": 2,
+  "result": {
+    "time": "2026-10-28T14:14:12.928085+00:00",
+    "argv": [
+      "taskset",
+      "-c",
+      "2",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/config.json",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/replay.json"
+    ],
+    "returncode": 0,
+    "seconds": 3067.8647175759543,
+    "peak_tree_rss": 1071325184,
+    "failure": null,
+    "last_sample": {
+      "time": "2026-10-28T14:14:12.677288+00:00",
+      "disk_free": 127266123776,
+      "MemAvailable": 37700050944,
+      "processes": [
+        {
+          "pid": 2314505,
+          "ppid": 2314501,
+          "pgid": 2314505,
+          "sid": 2314505,
+          "start_ticks": 140458886,
+          "rss": 0,
+          "swap": 0
+        }
+      ],
+      "job_rss": 0,
+      "job_swap": 0,
+      "combined_rss": 930099200,
+      "combined_swap": 0
+    }
+  },
+  "output_sha256": "d8d6415360a5f1241be999cfd821e87ac659e70f5bebfef3c061b5dc2b61de4c",
+  "output_keys": [
+    "instructions",
+    "prefetch_events",
+    "summary"
+  ],
+  "semantic_validation": "pending independent export"
+}

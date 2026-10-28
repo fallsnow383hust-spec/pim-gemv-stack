@@ -15,3 +15,7 @@
 - 所有三项验收完成，更新报告和CHANGELOG，普通commit/push到`codex/pim-vecmat-20261028`并核验远端，然后暂停`stage539`监测。网络失败如实标注本地已保存/GitHub未同步。只暂存本轮文件。
 
 自动任务`stage539`为本聊天heartbeat，每30分钟触发，状态ACTIVE；服务器接续由独立控制器执行。初次创建请求缺少destination被API拒绝，补齐destination=thread后创建成功，没有重复任务。官方调度说明：[Scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=app)。
+
+进度补记：22:06 L1 Oracle结束并经服务器/本地验收，22:11已保存collected-pim-l1独立157文件快照；STLB已自动入场，baseline继续执行。两次GitHub普通push网络失败，当前本地已保存/GitHub未同步，远端最后确认e031974。后续检查先读CHECKPOINT，避免重复汇报L1完成或重复启动STLB；有新完成时再导出新目录。不要把本地导出中缺少服务器文件系统访问误判为源trace变更。
+
+22:19进一步更新：baseline也已完成，并在collected-baseline-pair的160文件快照中独立验收。baseline/L1周期170,047,991/157,901,727，下降7.1428%、speedup1.076923。现在只剩STLB Oracle；不要再报告baseline正在运行。最新快照及活进程见CHECKPOINT.json，当前已验收2/3。上述较早进度保留为历史。

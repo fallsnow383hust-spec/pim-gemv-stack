@@ -1,61 +1,27 @@
 {
-  "time": "2026-10-28T13:55:48.772301+00:00",
+  "time": "2026-10-28T14:19:43.373092+00:00",
   "status": "functional_complete_real_trace_running",
   "functional_validated_cases": 12,
-  "timed_validated_cases": 0,
+  "timed_validated_cases": 2,
   "timed_planned_cases": 3,
   "active": [
     {
-      "case": "full-model-pim_l1",
-      "pid": 2314506,
-      "start_ticks": 140458887,
-      "pgid": 2314506,
-      "sid": 2314506,
-      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_l1/replay.json ",
-      "user_ticks": 195977,
-      "system_ticks": 186,
-      "progress": [
-        "STAGE511_PROGRESS {\"cycles\":219387964,\"fed\":70000014,\"measuring\":true,\"retired\":69999792}"
-      ]
-    },
-    {
-      "case": "full-model-baseline",
-      "pid": 2314505,
-      "start_ticks": 140458886,
-      "pgid": 2314505,
-      "sid": 2314505,
-      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/replay.json ",
-      "user_ticks": 196248,
-      "system_ticks": 123,
-      "progress": [
-        "STAGE511_PROGRESS {\"cycles\":202727458,\"fed\":60000013,\"measuring\":true,\"retired\":59999944}"
-      ]
+      "pid": 2315737,
+      "start_ticks": 140717465,
+      "pgid": 2315737,
+      "sid": 2315737,
+      "user_ticks": 81069,
+      "system_ticks": 97,
+      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/replay.json "
     }
   ],
-  "queued": [
-    "pim_stlb"
-  ],
+  "queued": [],
   "resources": {
-    "time": "2026-10-28T13:55:48.628182+00:00",
-    "disk_free": 127344558080,
-    "MemAvailable": 37589180416,
-    "processes": [
-      {
-        "pid": 2314505,
-        "ppid": 2314501,
-        "pgid": 2314505,
-        "sid": 2314505,
-        "start_ticks": 140458886,
-        "rss": 905183232,
-        "swap": 0
-      }
-    ],
-    "job_rss": 905183232,
-    "job_swap": 0,
-    "combined_rss": 1834266624,
-    "combined_swap": 0
+    "disk_free": 127243112448,
+    "MemAvailable": 38501150720,
+    "MemTotal": 65817497600
   },
-  "new_storage_bytes": 8094401,
+  "new_storage_bytes": 11860996,
   "monitor": {
     "id": "stage539",
     "kind": "heartbeat",
@@ -72,5 +38,66 @@
     "no huge input rehash",
     "no large model time or speedup inferred from functional counters"
   ],
-  "git_sync": "pending ordinary commit/push"
+  "git_sync": {
+    "status": "local_saved_github_not_synced",
+    "attempts": 2,
+    "error": "Could not connect to github.com port 443 after about 21 seconds",
+    "latest_local_commit_before_this_update": "08c8099",
+    "last_confirmed_remote": "e0319740d6f15194a2309e279c30652c723eb3cc"
+  },
+  "timed_results": [
+    {
+      "mode": "baseline",
+      "sha256": "d8d6415360a5f1241be999cfd821e87ac659e70f5bebfef3c061b5dc2b61de4c",
+      "cycles": 170047991,
+      "retired": 50839817,
+      "pim_instructions": 1671168,
+      "ipc": 0.2989733468829985,
+      "cpu_translation_requests": 13429301,
+      "pim_translation_requests": 55391232,
+      "independent_pim_walks": 835681,
+      "merged_pim_waiters": 4811549,
+      "merged_pim_walk_path": 1995952,
+      "mean_pim_walk_cycles": 63.25050946473595,
+      "pim_l1_tag_misses": 36005766,
+      "pim_l1_tag_misses_mpki": 708.2198191232671,
+      "pim_l1_effective_misses": 36005766,
+      "pim_l1_effective_misses_mpki": 708.2198191232671,
+      "pim_stlb_tag_misses": 835681,
+      "pim_stlb_tag_misses_mpki": 16.437529663019834,
+      "pim_stlb_effective_misses": 835681,
+      "pim_stlb_effective_misses_mpki": 16.437529663019834,
+      "source_trace": "Existing frozen full mixed trace; no big-input rehash",
+      "cycle_reduction": 0.0,
+      "speedup": 1.0,
+      "ipc_speedup": 1.0
+    },
+    {
+      "mode": "pim_l1",
+      "sha256": "0d632e79eb1b5dbb8ba3db811348d6810e2ceee506b931298031efd9a1ecd5ad",
+      "cycles": 157901727,
+      "retired": 50839817,
+      "pim_instructions": 1671168,
+      "ipc": 0.3219712536772951,
+      "cpu_translation_requests": 13429301,
+      "pim_translation_requests": 55391232,
+      "independent_pim_walks": 0,
+      "merged_pim_waiters": 0,
+      "merged_pim_walk_path": 0,
+      "mean_pim_walk_cycles": null,
+      "pim_l1_tag_misses": 53693472,
+      "pim_l1_tag_misses_mpki": 1056.1303161260396,
+      "pim_l1_effective_misses": 0,
+      "pim_l1_effective_misses_mpki": 0.0,
+      "pim_stlb_tag_misses": 0,
+      "pim_stlb_tag_misses_mpki": 0.0,
+      "pim_stlb_effective_misses": 0,
+      "pim_stlb_effective_misses_mpki": 0.0,
+      "source_trace": "Existing frozen full mixed trace; no big-input rehash",
+      "cycle_reduction": 0.0714284475139727,
+      "speedup": 1.0769229332114905,
+      "ipc_speedup": 1.0769229332114905
+    }
+  ],
+  "latest_snapshot": "evidence/LIVE-SNAPSHOT-baseline-pair.json"
 }

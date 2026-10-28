@@ -1,0 +1,27 @@
+{
+  "time": "2026-10-28T14:19:43.373092+00:00",
+  "live": [
+    {
+      "pid": 2314501,
+      "start_ticks": 140458881,
+      "pgid": 2314501,
+      "sid": 2314501,
+      "user_ticks": 87433,
+      "system_ticks": 40126,
+      "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/start_replays.py "
+    },
+    {
+      "pid": 2315737,
+      "start_ticks": 140717465,
+      "pgid": 2315737,
+      "sid": 2315737,
+      "user_ticks": 81069,
+      "system_ticks": 97,
+      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/replay.json "
+    }
+  ],
+  "disk_free": 127243112448,
+  "MemTotal": 65817497600,
+  "MemAvailable": 38501150720,
+  "new_storage_bytes": 11860996
+}

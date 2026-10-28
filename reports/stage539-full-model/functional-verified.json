@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "files": 145,
-  "archive_sha256": "9b3854003bd56840ef38686da4608f50616b7be9dfe05ca51c7ace641761a04e",
+  "files": 160,
+  "archive_sha256": "19fa792c0f38ee49930665a5037a3e1cdd8d95b634c12de55906cd7bab9c16cf",
   "models": [
     {
       "model": "qwen32b",
@@ -370,9 +370,22 @@
     }
   ],
   "full_trace_replay_state": {
-    "time": "2026-10-28T13:23:05.058129+00:00",
+    "time": "2026-10-28T14:14:12.938553+00:00",
     "status": "running",
-    "completed": [],
+    "completed": [
+      {
+        "mode": "pim_l1",
+        "status": "process_complete_pending_validation",
+        "seconds": 2585.6828104478773,
+        "output_sha256": "0d632e79eb1b5dbb8ba3db811348d6810e2ceee506b931298031efd9a1ecd5ad"
+      },
+      {
+        "mode": "baseline",
+        "status": "process_complete_pending_validation",
+        "seconds": 3067.8647175759543,
+        "output_sha256": "d8d6415360a5f1241be999cfd821e87ac659e70f5bebfef3c061b5dc2b61de4c"
+      }
+    ],
     "planned": [
       "baseline",
       "pim_l1",
@@ -380,39 +393,30 @@
     ]
   },
   "snapshot": {
-    "time": "2026-10-28T13:40:16.700659+00:00",
+    "time": "2026-10-28T14:19:43.373092+00:00",
     "live": [
       {
         "pid": 2314501,
         "start_ticks": 140458881,
         "pgid": 2314501,
         "sid": 2314501,
-        "user_ticks": 28331,
-        "system_ticks": 13108,
+        "user_ticks": 87433,
+        "system_ticks": 40126,
         "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/start_replays.py "
       },
       {
-        "pid": 2314505,
-        "start_ticks": 140458886,
-        "pgid": 2314505,
-        "sid": 2314505,
-        "user_ticks": 103076,
-        "system_ticks": 88,
-        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/replay.json "
-      },
-      {
-        "pid": 2314506,
-        "start_ticks": 140458887,
-        "pgid": 2314506,
-        "sid": 2314506,
-        "user_ticks": 102938,
-        "system_ticks": 116,
-        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_l1/replay.json "
+        "pid": 2315737,
+        "start_ticks": 140717465,
+        "pgid": 2315737,
+        "sid": 2315737,
+        "user_ticks": 81069,
+        "system_ticks": 97,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/replay.json "
       }
     ],
-    "disk_free": 127410417664,
+    "disk_free": 127243112448,
     "MemTotal": 65817497600,
-    "MemAvailable": 37600964608,
-    "new_storage_bytes": 6064733
+    "MemAvailable": 38501150720,
+    "new_storage_bytes": 11860996
   }
 }

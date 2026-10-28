@@ -4,7 +4,9 @@
 
 ## 2026-10-28 · Stage539完整模型权重工作集与full_pages对照
 
-纠正单矩阵不能代表真实模型工作集的问题：完成32B/72B/405B全部449/561/883张权重投影矩阵、连续两token、两布局/两页大小的12项功能TLB序列，独立计数与145个证据文件核验通过。活跃GEMV权重地址范围59.6/133.1/752.0GiB；保留跨矩阵和跨token状态，但功能计数没有CPU/KV/PTE时序，不能当Oracle加速比。同时启动真实1.7B完整24层1+1混合trace的full_pages新baseline/L1/STLB三项，当前两项执行、一项自动排队，尚无最终时序收益。新增30分钟自动监测，不提高物理资源边界。[报告](reports/stage539-full-model/REPORT.md)；[代码入口](experiments/stage539-full-model/README.md)；[检查点](reports/stage539-full-model/CHECKPOINT.json)；[详细日志](docs/change-log/2026-10-28-stage539-full-model-working-set.md)。
+纠正单矩阵不能代表真实模型工作集的问题：完成32B/72B/405B全部449/561/883张权重投影矩阵、连续两token、两布局/两页大小的12项功能TLB序列，独立计数与初次145文件证据核验通过。活跃GEMV权重地址范围59.6/133.1/752.0GiB；保留跨矩阵和跨token状态，但功能计数没有CPU/KV/PTE时序，不能当Oracle加速比。同时运行真实1.7B完整24层1+1混合trace的full_pages新baseline/L1/STLB三项：baseline/L1已通过服务器与本地验收，周期170,047,991→157,901,727，减少7.1428%、加速1.076923倍；STLB自动接续后仍运行。最新160文件快照已核验。30分钟自动监测继续，不提高物理资源边界。[报告](reports/stage539-full-model/REPORT.md)；[代码入口](experiments/stage539-full-model/README.md)；[检查点](reports/stage539-full-model/CHECKPOINT.json)；[详细日志](docs/change-log/2026-10-28-stage539-full-model-working-set.md)。
+
+两次普通push因GitHub 443网络连接失败；本地已保存并提交，当前新增结果尚未同步GitHub，监测将继续普通重试。
 
 ## 2026-10-28 · Stage538重复测量、步长诊断与采样校准
 
