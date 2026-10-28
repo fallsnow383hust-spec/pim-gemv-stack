@@ -19,3 +19,5 @@
 进度补记：22:06 L1 Oracle结束并经服务器/本地验收，22:11已保存collected-pim-l1独立157文件快照；STLB已自动入场，baseline继续执行。两次GitHub普通push网络失败，当前本地已保存/GitHub未同步，远端最后确认e031974。后续检查先读CHECKPOINT，避免重复汇报L1完成或重复启动STLB；有新完成时再导出新目录。不要把本地导出中缺少服务器文件系统访问误判为源trace变更。
 
 22:19进一步更新：baseline也已完成，并在collected-baseline-pair的160文件快照中独立验收。baseline/L1周期170,047,991/157,901,727，下降7.1428%、speedup1.076923。现在只剩STLB Oracle；不要再报告baseline正在运行。最新快照及活进程见CHECKPOINT.json，当前已验收2/3。上述较早进度保留为历史。
+
+Git同步补记：第三次普通push已成功，远端精确核验为`6c780b2b6fd669027d7e06e7a115b4796ecd8f69`。代码、功能结果和baseline/L1配对已经同步；不要把前两次网络失败继续报告成当前未同步。同步回执另有后续提交。

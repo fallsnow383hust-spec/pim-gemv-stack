@@ -39,11 +39,13 @@
     "no large model time or speedup inferred from functional counters"
   ],
   "git_sync": {
-    "status": "local_saved_github_not_synced",
-    "attempts": 2,
-    "error": "Could not connect to github.com port 443 after about 21 seconds",
-    "latest_local_commit_before_this_update": "08c8099",
-    "last_confirmed_remote": "e0319740d6f15194a2309e279c30652c723eb3cc"
+    "status": "confirmed_synced",
+    "confirmed_commit": "6c780b2b6fd669027d7e06e7a115b4796ecd8f69",
+    "confirmed_at": "2026-10-28T14:27:15.499559+00:00",
+    "branch": "codex/pim-vecmat-20261028",
+    "attempts": 3,
+    "prior_network_failures": 2,
+    "note": "This synchronization receipt is committed separately after the verified experiment commit."
   },
   "timed_results": [
     {
