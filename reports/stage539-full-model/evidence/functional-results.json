@@ -1,0 +1,486 @@
+{
+  "time": "2026-10-28T13:35:06.980099+00:00",
+  "status": "passed",
+  "results": [
+    {
+      "model": "qwen32b",
+      "layout": "column",
+      "page_shift": 12,
+      "name": "qwen32b-column-12",
+      "input": "qwen32b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 4.567842465126887,
+      "counts_sha256": "f0019b894f60abe3f57ea4681c868bfca8a4f5e030b496e2d982079744163718",
+      "totals": [
+        {
+          "pim_instructions": 31234560,
+          "requests": 1030740480,
+          "matrix_requests": 999505920,
+          "vector_requests": 31234560,
+          "l1_misses": 999646700,
+          "stlb_misses": 15780419,
+          "token": 0,
+          "l1_miss_per_1000_pim": 32004.50718691091,
+          "stlb_miss_per_1000_pim": 505.2230285939677,
+          "l1_miss_ratio": 0.9698335511185124,
+          "stlb_miss_per_request": 0.015309788745271748
+        },
+        {
+          "pim_instructions": 31234560,
+          "requests": 1030740480,
+          "matrix_requests": 999505920,
+          "vector_requests": 31234560,
+          "l1_misses": 999646700,
+          "stlb_misses": 15780419,
+          "token": 1,
+          "l1_miss_per_1000_pim": 32004.50718691091,
+          "stlb_miss_per_1000_pim": 505.2230285939677,
+          "l1_miss_ratio": 0.9698335511185124,
+          "stlb_miss_per_request": 0.015309788745271748
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "column",
+      "page_shift": 12,
+      "name": "qwen72b-column-12",
+      "input": "qwen72b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 10.306173453107476,
+      "counts_sha256": "8326e8c5a93b80d800c80f39a18f39305cb4a7d931eb339ddacc10ce2e95017f",
+      "totals": [
+        {
+          "pim_instructions": 69783552,
+          "requests": 2302857216,
+          "matrix_requests": 2233073664,
+          "vector_requests": 69783552,
+          "l1_misses": 2284010496,
+          "stlb_misses": 35583940,
+          "token": 0,
+          "l1_miss_per_1000_pim": 32729.926043317486,
+          "stlb_miss_per_1000_pim": 509.9187269802489,
+          "l1_miss_ratio": 0.9918159407065905,
+          "stlb_miss_per_request": 0.015452082635765117
+        },
+        {
+          "pim_instructions": 69783552,
+          "requests": 2302857216,
+          "matrix_requests": 2233073664,
+          "vector_requests": 69783552,
+          "l1_misses": 2284010496,
+          "stlb_misses": 35583940,
+          "token": 1,
+          "l1_miss_per_1000_pim": 32729.926043317486,
+          "stlb_miss_per_1000_pim": 509.9187269802489,
+          "l1_miss_ratio": 0.9918159407065905,
+          "stlb_miss_per_request": 0.015452082635765117
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen32b",
+      "layout": "column",
+      "page_shift": 21,
+      "name": "qwen32b-column-21",
+      "input": "qwen32b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 2.800754727097228,
+      "counts_sha256": "3e60e23cdbec1cea3d930b35561d88e4855b76eda9b79a7a35aa787067d9e4a3",
+      "totals": [
+        {
+          "pim_instructions": 31234560,
+          "requests": 1030740480,
+          "matrix_requests": 999505920,
+          "vector_requests": 31234560,
+          "l1_misses": 30760,
+          "stlb_misses": 30508,
+          "token": 0,
+          "l1_miss_per_1000_pim": 0.9848065732317023,
+          "stlb_miss_per_1000_pim": 0.9767385870010655,
+          "l1_miss_ratio": 2.9842623431263705e-05,
+          "stlb_miss_per_request": 2.9598139000032286e-05
+        },
+        {
+          "pim_instructions": 31234560,
+          "requests": 1030740480,
+          "matrix_requests": 999505920,
+          "vector_requests": 31234560,
+          "l1_misses": 30760,
+          "stlb_misses": 30504,
+          "token": 1,
+          "l1_miss_per_1000_pim": 0.9848065732317023,
+          "stlb_miss_per_1000_pim": 0.9766105237275633,
+          "l1_miss_ratio": 2.9842623431263705e-05,
+          "stlb_miss_per_request": 2.9594258294774646e-05
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "llama405b",
+      "layout": "column",
+      "page_shift": 21,
+      "name": "llama405b-column-21",
+      "input": "llama405b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 30.576928111957386,
+      "counts_sha256": "590469a6f506d1633bf01b90e8d5a579c4a34ea0110d277d377e8bab93f1f76a",
+      "totals": [
+        {
+          "pim_instructions": 394285056,
+          "requests": 13011406848,
+          "matrix_requests": 12617121792,
+          "vector_requests": 394285056,
+          "l1_misses": 385549,
+          "stlb_misses": 385549,
+          "token": 0,
+          "l1_miss_per_1000_pim": 0.9778432992398272,
+          "stlb_miss_per_1000_pim": 0.9778432992398272,
+          "l1_miss_ratio": 2.963161512847961e-05,
+          "stlb_miss_per_request": 2.963161512847961e-05
+        },
+        {
+          "pim_instructions": 394285056,
+          "requests": 13011406848,
+          "matrix_requests": 12617121792,
+          "vector_requests": 394285056,
+          "l1_misses": 385549,
+          "stlb_misses": 385549,
+          "token": 1,
+          "l1_miss_per_1000_pim": 0.9778432992398272,
+          "stlb_miss_per_1000_pim": 0.9778432992398272,
+          "l1_miss_ratio": 2.963161512847961e-05,
+          "stlb_miss_per_request": 2.963161512847961e-05
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "column",
+      "page_shift": 21,
+      "name": "qwen72b-column-21",
+      "input": "qwen72b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 5.4089405331760645,
+      "counts_sha256": "01fac4654c2384b87783226fbdbccdc12d8540e3e71b56e1f5e609bd4f49e6f4",
+      "totals": [
+        {
+          "pim_instructions": 69783552,
+          "requests": 2302857216,
+          "matrix_requests": 2233073664,
+          "vector_requests": 69783552,
+          "l1_misses": 68469,
+          "stlb_misses": 68153,
+          "token": 0,
+          "l1_miss_per_1000_pim": 0.9811624378191584,
+          "stlb_miss_per_1000_pim": 0.9766341501217938,
+          "l1_miss_ratio": 2.973219508542904e-05,
+          "stlb_miss_per_request": 2.9594974246114963e-05
+        },
+        {
+          "pim_instructions": 69783552,
+          "requests": 2302857216,
+          "matrix_requests": 2233073664,
+          "vector_requests": 69783552,
+          "l1_misses": 68469,
+          "stlb_misses": 68153,
+          "token": 1,
+          "l1_miss_per_1000_pim": 0.9811624378191584,
+          "stlb_miss_per_1000_pim": 0.9766341501217938,
+          "l1_miss_ratio": 2.973219508542904e-05,
+          "stlb_miss_per_request": 2.9594974246114963e-05
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen32b",
+      "layout": "row",
+      "page_shift": 12,
+      "name": "qwen32b-row-12",
+      "input": "qwen32b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 4.27740147896111,
+      "counts_sha256": "a6d320a9e4799b0c08ebc0cedfcddb6208636b2749a6f62ec1b6bf518eb244eb",
+      "totals": [
+        {
+          "pim_instructions": 31234560,
+          "requests": 1020254720,
+          "matrix_requests": 989020160,
+          "vector_requests": 31234560,
+          "l1_misses": 247395820,
+          "stlb_misses": 247395820,
+          "token": 0,
+          "l1_miss_per_1000_pim": 7920.579639988526,
+          "stlb_miss_per_1000_pim": 7920.579639988526,
+          "l1_miss_ratio": 0.2424843670412032,
+          "stlb_miss_per_request": 0.2424843670412032
+        },
+        {
+          "pim_instructions": 31234560,
+          "requests": 1020254720,
+          "matrix_requests": 989020160,
+          "vector_requests": 31234560,
+          "l1_misses": 247395820,
+          "stlb_misses": 247395820,
+          "token": 1,
+          "l1_miss_per_1000_pim": 7920.579639988526,
+          "stlb_miss_per_1000_pim": 7920.579639988526,
+          "l1_miss_ratio": 0.2424843670412032,
+          "stlb_miss_per_request": 0.2424843670412032
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "llama405b",
+      "layout": "column",
+      "page_shift": 12,
+      "name": "llama405b-column-12",
+      "input": "llama405b.txt",
+      "status": "passed",
+      "cpu": 10,
+      "process_seconds": 65.79274761700071,
+      "counts_sha256": "fa02ed25fad90bfb9f504d9317acbfe6a3a0ae4648ddc7a0189aadcfe79ccfe8",
+      "totals": [
+        {
+          "pim_instructions": 394285056,
+          "requests": 13011406848,
+          "matrix_requests": 12617121792,
+          "vector_requests": 394285056,
+          "l1_misses": 13011406848,
+          "stlb_misses": 197564888,
+          "token": 0,
+          "l1_miss_per_1000_pim": 33000.0,
+          "stlb_miss_per_1000_pim": 501.0712046869968,
+          "l1_miss_ratio": 1.0,
+          "stlb_miss_per_request": 0.015183975899605963
+        },
+        {
+          "pim_instructions": 394285056,
+          "requests": 13011406848,
+          "matrix_requests": 12617121792,
+          "vector_requests": 394285056,
+          "l1_misses": 13011406848,
+          "stlb_misses": 197564888,
+          "token": 1,
+          "l1_miss_per_1000_pim": 33000.0,
+          "stlb_miss_per_1000_pim": 501.0712046869968,
+          "l1_miss_ratio": 1.0,
+          "stlb_miss_per_request": 0.015183975899605963
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "row",
+      "page_shift": 12,
+      "name": "qwen72b-row-12",
+      "input": "qwen72b.txt",
+      "status": "passed",
+      "cpu": 10,
+      "process_seconds": 9.28561808494851,
+      "counts_sha256": "98aaefb64daeb7762655edd81e2225bb2772190b6cf6c4bf9b371a2deaf54116",
+      "totals": [
+        {
+          "pim_instructions": 69783552,
+          "requests": 2281885696,
+          "matrix_requests": 2212102144,
+          "vector_requests": 69783552,
+          "l1_misses": 1266360928,
+          "stlb_misses": 553215248,
+          "token": 0,
+          "l1_miss_per_1000_pim": 18146.98294520749,
+          "stlb_miss_per_1000_pim": 7927.587979471151,
+          "l1_miss_ratio": 0.5549624725812734,
+          "stlb_miss_per_request": 0.2424377561811054
+        },
+        {
+          "pim_instructions": 69783552,
+          "requests": 2281885696,
+          "matrix_requests": 2212102144,
+          "vector_requests": 69783552,
+          "l1_misses": 1266360928,
+          "stlb_misses": 553215248,
+          "token": 1,
+          "l1_miss_per_1000_pim": 18146.98294520749,
+          "stlb_miss_per_1000_pim": 7927.587979471151,
+          "l1_miss_ratio": 0.5549624725812734,
+          "stlb_miss_per_request": 0.2424377561811054
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen32b",
+      "layout": "row",
+      "page_shift": 21,
+      "name": "qwen32b-row-21",
+      "input": "qwen32b.txt",
+      "status": "passed",
+      "cpu": 10,
+      "process_seconds": 2.682410040870309,
+      "counts_sha256": "6124d945b1942ae0bb1d1b0c71fb145bd5cb0e885715e1effd50f9d2669a1a2f",
+      "totals": [
+        {
+          "pim_instructions": 31234560,
+          "requests": 1020254720,
+          "matrix_requests": 989020160,
+          "vector_requests": 31234560,
+          "l1_misses": 4964861,
+          "stlb_misses": 30508,
+          "token": 0,
+          "l1_miss_per_1000_pim": 158.95408803581674,
+          "stlb_miss_per_1000_pim": 0.9767385870010655,
+          "l1_miss_ratio": 0.0048662955462729935,
+          "stlb_miss_per_request": 2.990233654591669e-05
+        },
+        {
+          "pim_instructions": 31234560,
+          "requests": 1020254720,
+          "matrix_requests": 989020160,
+          "vector_requests": 31234560,
+          "l1_misses": 4964861,
+          "stlb_misses": 30504,
+          "token": 1,
+          "l1_miss_per_1000_pim": 158.95408803581674,
+          "stlb_miss_per_1000_pim": 0.9766105237275633,
+          "l1_miss_ratio": 0.0048662955462729935,
+          "stlb_miss_per_request": 2.9898415956360387e-05
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "llama405b",
+      "layout": "row",
+      "page_shift": 21,
+      "name": "llama405b-row-21",
+      "input": "llama405b.txt",
+      "status": "passed",
+      "cpu": 10,
+      "process_seconds": 31.18734744307585,
+      "counts_sha256": "34ab0e254c44c548c953d178c402376b12504f0484a0868a5884da64ad442cf2",
+      "totals": [
+        {
+          "pim_instructions": 394285056,
+          "requests": 12945346560,
+          "matrix_requests": 12551061504,
+          "vector_requests": 394285056,
+          "l1_misses": 110908801,
+          "stlb_misses": 2391553,
+          "token": 0,
+          "l1_miss_per_1000_pim": 281.2909069523548,
+          "stlb_miss_per_1000_pim": 6.065543097834274,
+          "l1_miss_ratio": 0.008567464801807515,
+          "stlb_miss_per_request": 0.00018474229244581924
+        },
+        {
+          "pim_instructions": 394285056,
+          "requests": 12945346560,
+          "matrix_requests": 12551061504,
+          "vector_requests": 394285056,
+          "l1_misses": 110908801,
+          "stlb_misses": 2391553,
+          "token": 1,
+          "l1_miss_per_1000_pim": 281.2909069523548,
+          "stlb_miss_per_1000_pim": 6.065543097834274,
+          "l1_miss_ratio": 0.008567464801807515,
+          "stlb_miss_per_request": 0.00018474229244581924
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "llama405b",
+      "layout": "row",
+      "page_shift": 12,
+      "name": "llama405b-row-12",
+      "input": "llama405b.txt",
+      "status": "passed",
+      "cpu": 8,
+      "process_seconds": 52.76515413983725,
+      "counts_sha256": "0f78969a01d0481a23c8049ecd844ddf89800cf9c53637ca96b0113584419d41",
+      "totals": [
+        {
+          "pim_instructions": 394285056,
+          "requests": 12945346560,
+          "matrix_requests": 12551061504,
+          "vector_requests": 394285056,
+          "l1_misses": 7750687572,
+          "stlb_misses": 3138322248,
+          "token": 0,
+          "l1_miss_per_1000_pim": 19657.573763079676,
+          "stlb_miss_per_1000_pim": 7959.526236774239,
+          "l1_miss_ratio": 0.5987238376413153,
+          "stlb_miss_per_request": 0.24242860038194297
+        },
+        {
+          "pim_instructions": 394285056,
+          "requests": 12945346560,
+          "matrix_requests": 12551061504,
+          "vector_requests": 394285056,
+          "l1_misses": 7750687572,
+          "stlb_misses": 3138322248,
+          "token": 1,
+          "l1_miss_per_1000_pim": 19657.573763079676,
+          "stlb_miss_per_1000_pim": 7959.526236774239,
+          "l1_miss_ratio": 0.5987238376413153,
+          "stlb_miss_per_request": 0.24242860038194297
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "row",
+      "page_shift": 21,
+      "name": "qwen72b-row-21",
+      "input": "qwen72b.txt",
+      "status": "passed",
+      "cpu": 10,
+      "process_seconds": 5.639201372861862,
+      "counts_sha256": "9d46177b167769629d4bfc3a06f5bafbd8de99b3200ede1fe129a64dc2a0b5bf",
+      "totals": [
+        {
+          "pim_instructions": 69783552,
+          "requests": 2281885696,
+          "matrix_requests": 2212102144,
+          "vector_requests": 69783552,
+          "l1_misses": 11183985,
+          "stlb_misses": 68153,
+          "token": 0,
+          "l1_miss_per_1000_pim": 160.26677747787903,
+          "stlb_miss_per_1000_pim": 0.9766341501217938,
+          "l1_miss_ratio": 0.004901202991720756,
+          "stlb_miss_per_request": 2.9866964905151847e-05
+        },
+        {
+          "pim_instructions": 69783552,
+          "requests": 2281885696,
+          "matrix_requests": 2212102144,
+          "vector_requests": 69783552,
+          "l1_misses": 11183985,
+          "stlb_misses": 68153,
+          "token": 1,
+          "l1_miss_per_1000_pim": 160.26677747787903,
+          "stlb_miss_per_1000_pim": 0.9766341501217938,
+          "l1_miss_ratio": 0.004901202991720756,
+          "stlb_miss_per_request": 2.9866964905151847e-05
+        }
+      ],
+      "note": "serial functional TLB events, not independent walks or cycle loss"
+    }
+  ]
+}

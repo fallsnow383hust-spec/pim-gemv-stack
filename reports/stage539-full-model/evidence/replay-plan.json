@@ -1,0 +1,53 @@
+{
+  "time": "2026-10-28T13:23:05.057925+00:00",
+  "modes": [
+    "baseline",
+    "pim_l1",
+    "pim_stlb"
+  ],
+  "binary_sha256": "97e5ad01f4d486433df196ce9aec8459a91b82dc1a00f0db2e7f47f4aa0aa739",
+  "source_trace": {
+    "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz",
+    "bytes": 2680578405,
+    "mtime_ns": 1793018511072940785,
+    "inode": 16920715,
+    "device": 66305
+  },
+  "source_layout": {
+    "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/layout.json",
+    "bytes": 66190456,
+    "mtime_ns": 1793018562580378733,
+    "inode": 16920773,
+    "device": 66305
+  },
+  "source_hash_policy": "Reuse capture SHA256 evidence and filesystem identity; do not rehash big trace",
+  "source_mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "cpus": [
+    2,
+    6
+  ],
+  "full_layers": 24,
+  "gemv_calls_per_token": 169,
+  "warmup_decode": 1,
+  "measured_decode": 1,
+  "expected_roi_retired": 50839817,
+  "expected_roi_pim": 1671168,
+  "expected_total_instructions": 104077657,
+  "resource_limits": {
+    "aggregate_rss_gib": 8,
+    "process_as_gib": 12,
+    "available_memory_gib": 32,
+    "disk_reserve_gib": 115,
+    "new_storage_mib": 512,
+    "swap_bytes": 0,
+    "per_case_hours": 12
+  },
+  "changes": "Only full_pages address mode and frozen Stage537 implementation; fresh matched baselines",
+  "exclusions": [
+    "not 8+8",
+    "not steady state",
+    "no PIM data/PTE shared traffic",
+    "no old-baseline speedups",
+    "does not certify numerical full-model logits"
+  ]
+}

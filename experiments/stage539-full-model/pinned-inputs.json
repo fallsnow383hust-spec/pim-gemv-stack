@@ -1,0 +1,46 @@
+{
+  "source_metadata_file": "reports\\scale-sampling-20261028\\inputs.json",
+  "model_configs": [
+    {
+      "model": "Qwen2.5-32B-Instruct",
+      "layers": 64,
+      "input_dim": 5120,
+      "ffn_dim": 27648,
+      "attention_heads": 40,
+      "kv_heads": 8,
+      "vocab_size": 152064,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct/raw/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd/config.json",
+      "source_revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+      "source_sha256": "9c6772f138ef9e5b3d1c18f2c87e451bbc01f5f1a4eabb36f9bf4f53829b903e",
+      "source_bytes": 663,
+      "source_read": "original response bytes hashed; selected fields retained; no weights retrieved"
+    },
+    {
+      "model": "Qwen2.5-72B-Instruct",
+      "layers": 80,
+      "input_dim": 8192,
+      "ffn_dim": 29568,
+      "attention_heads": 64,
+      "kv_heads": 8,
+      "vocab_size": 152064,
+      "source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/raw/495f39366efef23836d0cfae4fbe635880d2be31/config.json",
+      "source_revision": "495f39366efef23836d0cfae4fbe635880d2be31",
+      "source_sha256": "14ca217334fe0fd10148413592d68c99eeb33431ed89c1afa130fee560be2a29",
+      "source_bytes": 663,
+      "source_read": "original response bytes hashed; selected fields retained; no weights retrieved"
+    },
+    {
+      "model": "Llama-3.1-405B",
+      "layers": 126,
+      "input_dim": 16384,
+      "ffn_dim": 53248,
+      "attention_heads": 128,
+      "kv_heads": 8,
+      "vocab_size": 128256,
+      "source": "https://github.com/meta-pytorch/torchtune/blob/main/torchtune/models/llama3_1/_model_builders.py",
+      "source_git_blob_sha": "62a591b4b9da28f265c04d67ed8c9c81a5dadc64",
+      "source_function": "llama3_1_405b",
+      "source_read": "GitHub connector read of Meta-authored constructor, lines 1-115; selected numeric fields retained; not a checkpoint download"
+    }
+  ]
+}

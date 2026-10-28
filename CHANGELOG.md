@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-28 · Stage539完整模型权重工作集与full_pages对照
+
+纠正单矩阵不能代表真实模型工作集的问题：完成32B/72B/405B全部449/561/883张权重投影矩阵、连续两token、两布局/两页大小的12项功能TLB序列，独立计数与145个证据文件核验通过。活跃GEMV权重地址范围59.6/133.1/752.0GiB；保留跨矩阵和跨token状态，但功能计数没有CPU/KV/PTE时序，不能当Oracle加速比。同时启动真实1.7B完整24层1+1混合trace的full_pages新baseline/L1/STLB三项，当前两项执行、一项自动排队，尚无最终时序收益。新增30分钟自动监测，不提高物理资源边界。[报告](reports/stage539-full-model/REPORT.md)；[代码入口](experiments/stage539-full-model/README.md)；[检查点](reports/stage539-full-model/CHECKPOINT.json)；[详细日志](docs/change-log/2026-10-28-stage539-full-model-working-set.md)。
+
 ## 2026-10-28 · Stage538重复测量、步长诊断与采样校准
 
 继续完成232项真机测量、78项PIM校准及8个小gate。真机补足3对perf/5对wall；32768²行间增加64B使大页相对耗时从约慢3倍变为快13.4%，LLC miss下降而PTW增加，保留所有负收益。PIM增加完整2048×4096参考与1/8/16块窗口/分段，发现约1%周期误差会淹没约0.03%的Oracle收益，现有方法尚不足以外推完整大模型。CPU4启动异常与联动中止均保留，仅补跑2项；最终无残留任务，新增约127.9MiB，未提高资源限额。[实验报告](reports/stage538-sampling-calibration/REPORT.md)；[脚本入口](experiments/stage538-sampling-calibration/README.md)；[详细日志](docs/change-log/2026-10-28-stage538-sampling-pairs-stride.md)。

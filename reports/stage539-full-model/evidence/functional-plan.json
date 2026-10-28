@@ -1,0 +1,105 @@
+{
+  "time": "2026-10-28T13:33:11.387822+00:00",
+  "cases": [
+    {
+      "model": "qwen32b",
+      "layout": "column",
+      "page_shift": 12,
+      "name": "qwen32b-column-12",
+      "input": "qwen32b.txt"
+    },
+    {
+      "model": "llama405b",
+      "layout": "column",
+      "page_shift": 12,
+      "name": "llama405b-column-12",
+      "input": "llama405b.txt"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "column",
+      "page_shift": 12,
+      "name": "qwen72b-column-12",
+      "input": "qwen72b.txt"
+    },
+    {
+      "model": "qwen32b",
+      "layout": "column",
+      "page_shift": 21,
+      "name": "qwen32b-column-21",
+      "input": "qwen32b.txt"
+    },
+    {
+      "model": "llama405b",
+      "layout": "column",
+      "page_shift": 21,
+      "name": "llama405b-column-21",
+      "input": "llama405b.txt"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "column",
+      "page_shift": 21,
+      "name": "qwen72b-column-21",
+      "input": "qwen72b.txt"
+    },
+    {
+      "model": "qwen32b",
+      "layout": "row",
+      "page_shift": 12,
+      "name": "qwen32b-row-12",
+      "input": "qwen32b.txt"
+    },
+    {
+      "model": "llama405b",
+      "layout": "row",
+      "page_shift": 12,
+      "name": "llama405b-row-12",
+      "input": "llama405b.txt"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "row",
+      "page_shift": 12,
+      "name": "qwen72b-row-12",
+      "input": "qwen72b.txt"
+    },
+    {
+      "model": "qwen32b",
+      "layout": "row",
+      "page_shift": 21,
+      "name": "qwen32b-row-21",
+      "input": "qwen32b.txt"
+    },
+    {
+      "model": "llama405b",
+      "layout": "row",
+      "page_shift": 21,
+      "name": "llama405b-row-21",
+      "input": "llama405b.txt"
+    },
+    {
+      "model": "qwen72b",
+      "layout": "row",
+      "page_shift": 21,
+      "name": "qwen72b-row-21",
+      "input": "qwen72b.txt"
+    }
+  ],
+  "planned": 12,
+  "binary_sha256": "ade898ecfe911e60f89523a38d0d20346769e5328d43d58eb4b5e567ea2935eb",
+  "source_sha256": "f627452dc8cc079f8b1c7ff20f3c51be0eca00c9d080009feee23fd5f98216db",
+  "concurrency": 2,
+  "cpus": [
+    8,
+    10
+  ],
+  "max_seconds_per_case": 10800,
+  "timing_model": false,
+  "not_sampled": true,
+  "whole_campaign_storage_mib": 512,
+  "aggregate_rss_gib_including_real_trace": 8,
+  "available_memory_gib": 32,
+  "disk_reserve_gib": 115,
+  "instructions": "Generate every PIM tile of every dense matrix for two full tokens. Never reset TLB between matrices or tokens."
+}

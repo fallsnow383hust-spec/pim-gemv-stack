@@ -1,0 +1,76 @@
+{
+  "time": "2026-10-28T13:55:48.772301+00:00",
+  "status": "functional_complete_real_trace_running",
+  "functional_validated_cases": 12,
+  "timed_validated_cases": 0,
+  "timed_planned_cases": 3,
+  "active": [
+    {
+      "case": "full-model-pim_l1",
+      "pid": 2314506,
+      "start_ticks": 140458887,
+      "pgid": 2314506,
+      "sid": 2314506,
+      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_l1/replay.json ",
+      "user_ticks": 195977,
+      "system_ticks": 186,
+      "progress": [
+        "STAGE511_PROGRESS {\"cycles\":219387964,\"fed\":70000014,\"measuring\":true,\"retired\":69999792}"
+      ]
+    },
+    {
+      "case": "full-model-baseline",
+      "pid": 2314505,
+      "start_ticks": 140458886,
+      "pgid": 2314505,
+      "sid": 2314505,
+      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/baseline/replay.json ",
+      "user_ticks": 196248,
+      "system_ticks": 123,
+      "progress": [
+        "STAGE511_PROGRESS {\"cycles\":202727458,\"fed\":60000013,\"measuring\":true,\"retired\":59999944}"
+      ]
+    }
+  ],
+  "queued": [
+    "pim_stlb"
+  ],
+  "resources": {
+    "time": "2026-10-28T13:55:48.628182+00:00",
+    "disk_free": 127344558080,
+    "MemAvailable": 37589180416,
+    "processes": [
+      {
+        "pid": 2314505,
+        "ppid": 2314501,
+        "pgid": 2314505,
+        "sid": 2314505,
+        "start_ticks": 140458886,
+        "rss": 905183232,
+        "swap": 0
+      }
+    ],
+    "job_rss": 905183232,
+    "job_swap": 0,
+    "combined_rss": 1834266624,
+    "combined_swap": 0
+  },
+  "new_storage_bytes": 8094401,
+  "monitor": {
+    "id": "stage539",
+    "kind": "heartbeat",
+    "destination": "current thread",
+    "status": "ACTIVE",
+    "interval_minutes": 30
+  },
+  "source_binary_sha256": "97e5ad01f4d486433df196ce9aec8459a91b82dc1a00f0db2e7f47f4aa0aa739",
+  "branch": "codex/pim-vecmat-20261028",
+  "starting_commit": "e0319740d6f15194a2309e279c30652c723eb3cc",
+  "forbidden": [
+    "no blind restart",
+    "no old baseline speedup",
+    "no huge input rehash",
+    "no large model time or speedup inferred from functional counters"
+  ],
+  "git_sync": "pending ordinary commit/push"
+}
