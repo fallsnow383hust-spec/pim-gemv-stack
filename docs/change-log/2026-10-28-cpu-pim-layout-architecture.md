@@ -80,3 +80,5 @@ PIM将更多计算折叠成较少退休指令，因此CPU与PIM的每千退休�
 按项目规则仅提交本次三份文件，普通push，不修改独立xeon-llm-perf仓库或其它工作区改动。
 
 同步过程：首次git ls-remote访问GitHub 443端口约21秒后连接失败，本地记录已保存；进行普通重试，最终同步状态以实际push及远端提交核验为准，不覆盖这条网络失败证据。
+
+最终同步结果：本地分析提交79b93ee已保存；两次普通push均返回`curl 52 Empty reply from server`和sideband断连（第二次仅对该命令指定HTTP/1.1）。末次ls-remote确认远端仍为a82b839780eb544e1ba5acd67ddb67d779974e0b，没有收到本轮提交。因此为“本地已保存、GitHub未同步”；停止本轮重复重试，保留待后续普通push的提交，不force push。
