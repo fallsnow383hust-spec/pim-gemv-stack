@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-28 · Stage539全部15项完成与最终Oracle配对
+
+12项大模型完整权重投影功能回放和3项真实1.7B完整24层时序回放全部验收。相同full_pages、同布局、1+1 decode窗口下，baseline为170,047,991周期，L1 Oracle为157,901,727（减少7.1428%、1.076923倍），STLB Oracle为158,982,772（减少6.5071%、1.069600倍）。最终163文件快照经服务器/本地独立核验，25,437条资源样本通过，19个任务进程组无残留。超大模型功能计数仍不等于其推理加速比；旧单矩阵和旧matrix_base_vector基线不混用。[最终报告](reports/stage539-full-model/REPORT.md)；[配对数据](reports/stage539-full-model/timed-comparison.csv)；[收尾日志](docs/change-log/2026-10-28-stage539-final.md)。完成最终同步后删除本轮监测，不新增实验。
+
 ## 2026-10-28 · Stage539完整模型权重工作集与full_pages对照
 
 纠正单矩阵不能代表真实模型工作集的问题：完成32B/72B/405B全部449/561/883张权重投影矩阵、连续两token、两布局/两页大小的12项功能TLB序列，独立计数与初次145文件证据核验通过。活跃GEMV权重地址范围59.6/133.1/752.0GiB；保留跨矩阵和跨token状态，但功能计数没有CPU/KV/PTE时序，不能当Oracle加速比。同时运行真实1.7B完整24层1+1混合trace的full_pages新baseline/L1/STLB三项：baseline/L1已通过服务器与本地验收，周期170,047,991→157,901,727，减少7.1428%、加速1.076923倍；STLB自动接续后仍运行。最新160文件快照已核验。30分钟自动监测继续，不提高物理资源边界。[报告](reports/stage539-full-model/REPORT.md)；[代码入口](experiments/stage539-full-model/README.md)；[检查点](reports/stage539-full-model/CHECKPOINT.json)；[详细日志](docs/change-log/2026-10-28-stage539-full-model-working-set.md)。

@@ -61,7 +61,8 @@ def validate(summary,config):
     return metrics
 
 
-def main(root):
+def main(root, output_name='replay-validation.json'):
+    assert output_name in ('replay-validation.json','replay-validation-local.json')
     base_cfg=json.loads((root/'replays/baseline/config.json').read_text())
     rows=[];pending=[]
     for mode in MODES:
@@ -100,11 +101,14 @@ def main(root):
     result=dict(status='passed' if len(rows)==3 else 'partial',validated=rows,pending=pending,
                 source_check=source_check,mpki_denominator='all retired architectural instructions in the same decode ROI',
                 scope='full 24 layers, 1 warmup + 1 measured decode; no steady-state claim')
-    target=root/'replay-validation.json'
+    # Local verification has a different filesystem-access statement. Preserve
+    # the exported, final server validation verbatim and use a separate output.
+    target=root/output_name
     if target.exists() and json.loads(target.read_text()).get('status')=='passed':
         assert json.loads(target.read_text())==result,'do not overwrite a changed final result'
     else:target.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))
 
 
-if __name__=='__main__':main(Path(sys.argv[1]))
+if __name__=='__main__':
+    main(Path(sys.argv[1]),sys.argv[2] if len(sys.argv)>2 else 'replay-validation.json')

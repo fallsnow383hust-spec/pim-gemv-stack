@@ -1,7 +1,7 @@
 {
   "status": "verified",
-  "files": 160,
-  "archive_sha256": "19fa792c0f38ee49930665a5037a3e1cdd8d95b634c12de55906cd7bab9c16cf",
+  "files": 163,
+  "archive_sha256": "11648ec281f134943f617741251aaee642c0983a61b7d33e597bf2b3f4b7f19e",
   "models": [
     {
       "model": "qwen32b",
@@ -370,8 +370,8 @@
     }
   ],
   "full_trace_replay_state": {
-    "time": "2026-10-28T14:14:12.938553+00:00",
-    "status": "running",
+    "time": "2026-10-28T14:51:31.875392+00:00",
+    "status": "processes_complete_pending_validation",
     "completed": [
       {
         "mode": "pim_l1",
@@ -384,39 +384,31 @@
         "status": "process_complete_pending_validation",
         "seconds": 3067.8647175759543,
         "output_sha256": "d8d6415360a5f1241be999cfd821e87ac659e70f5bebfef3c061b5dc2b61de4c"
-      }
-    ],
-    "planned": [
-      "baseline",
-      "pim_l1",
-      "pim_stlb"
-    ]
-  },
-  "snapshot": {
-    "time": "2026-10-28T14:19:43.373092+00:00",
-    "live": [
-      {
-        "pid": 2314501,
-        "start_ticks": 140458881,
-        "pgid": 2314501,
-        "sid": 2314501,
-        "user_ticks": 87433,
-        "system_ticks": 40126,
-        "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/start_replays.py "
       },
       {
-        "pid": 2315737,
-        "start_ticks": 140717465,
-        "pgid": 2315737,
-        "sid": 2315737,
-        "user_ticks": 81069,
-        "system_ticks": 97,
-        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/mixed-v12.jsonl.gz /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage539-full-model-v1/replays/pim_stlb/replay.json "
+        "mode": "pim_stlb",
+        "status": "process_complete_pending_validation",
+        "seconds": 2721.0129582101945,
+        "output_sha256": "0fa7ad3a292c288e742bed8311ca61e51fc9a3adaaca0f28616b4b1d8a785b1f"
       }
     ],
-    "disk_free": 127243112448,
+    "resources": {
+      "time": "2026-10-28T14:51:31.875580+00:00",
+      "disk_free": 127110107136,
+      "MemAvailable": 41384521728,
+      "processes": [],
+      "job_rss": 0,
+      "job_swap": 0,
+      "combined_rss": 25923584,
+      "combined_swap": 0
+    }
+  },
+  "snapshot": {
+    "time": "2026-10-28T15:03:07.502204+00:00",
+    "live": [],
+    "disk_free": 127061811200,
     "MemTotal": 65817497600,
-    "MemAvailable": 38501150720,
-    "new_storage_bytes": 11860996
+    "MemAvailable": 41411452928,
+    "new_storage_bytes": 15041175
   }
 }

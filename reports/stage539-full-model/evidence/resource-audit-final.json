@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "runs": [
+    {
+      "run": "runs\\full-model-baseline",
+      "samples": 8541,
+      "seconds": 3067.8647175759543,
+      "min_mem_available": 37199867904,
+      "min_disk_free": 127266123776,
+      "max_sampled_combined_rss": 2166452224,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "runs\\full-model-pim_l1",
+      "samples": 7198,
+      "seconds": 2585.6828104478773,
+      "min_mem_available": 37199867904,
+      "min_disk_free": 127301922816,
+      "max_sampled_combined_rss": 2166452224,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "runs\\full-model-pim_stlb",
+      "samples": 9184,
+      "seconds": 2721.0129582101945,
+      "min_mem_available": 37415956480,
+      "min_disk_free": 127110553600,
+      "max_sampled_combined_rss": 1967931392,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\compile",
+      "samples": 2,
+      "seconds": 0.6061338908039033,
+      "min_mem_available": 37511487488,
+      "min_disk_free": 127444656128,
+      "max_sampled_combined_rss": 1837236224,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\independent-tests",
+      "samples": 3,
+      "seconds": 0.9087740068789572,
+      "min_mem_available": 37528891392,
+      "min_disk_free": 127444500480,
+      "max_sampled_combined_rss": 1854431232,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\llama405b-column-12",
+      "samples": 147,
+      "seconds": 65.79274761700071,
+      "min_mem_available": 37531664384,
+      "min_disk_free": 127437647872,
+      "max_sampled_combined_rss": 1846030336,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\llama405b-column-21",
+      "samples": 67,
+      "seconds": 30.576928111957386,
+      "min_mem_available": 37585494016,
+      "min_disk_free": 127439429632,
+      "max_sampled_combined_rss": 1844805632,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\llama405b-row-12",
+      "samples": 117,
+      "seconds": 52.76515413983725,
+      "min_mem_available": 37595557888,
+      "min_disk_free": 127433285632,
+      "max_sampled_combined_rss": 1847246848,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\llama405b-row-21",
+      "samples": 68,
+      "seconds": 31.18734744307585,
+      "min_mem_available": 37597081600,
+      "min_disk_free": 127433576448,
+      "max_sampled_combined_rss": 1846599680,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen32b-column-12",
+      "samples": 10,
+      "seconds": 4.567842465126887,
+      "min_mem_available": 37531664384,
+      "min_disk_free": 127443525632,
+      "max_sampled_combined_rss": 1843343360,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen32b-column-21",
+      "samples": 7,
+      "seconds": 2.800754727097228,
+      "min_mem_available": 37595549696,
+      "min_disk_free": 127442026496,
+      "max_sampled_combined_rss": 1844756480,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen32b-row-12",
+      "samples": 11,
+      "seconds": 4.27740147896111,
+      "min_mem_available": 37597954048,
+      "min_disk_free": 127438204928,
+      "max_sampled_combined_rss": 1845948416,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen32b-row-21",
+      "samples": 7,
+      "seconds": 2.682410040870309,
+      "min_mem_available": 37600845824,
+      "min_disk_free": 127436226560,
+      "max_sampled_combined_rss": 1846562816,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen72b-column-12",
+      "samples": 24,
+      "seconds": 10.306173453107476,
+      "min_mem_available": 37569396736,
+      "min_disk_free": 127442493440,
+      "max_sampled_combined_rss": 1844436992,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen72b-column-21",
+      "samples": 13,
+      "seconds": 5.4089405331760645,
+      "min_mem_available": 37593538560,
+      "min_disk_free": 127438802944,
+      "max_sampled_combined_rss": 1845866496,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen72b-row-12",
+      "samples": 21,
+      "seconds": 9.28561808494851,
+      "min_mem_available": 37596614656,
+      "min_disk_free": 127436713984,
+      "max_sampled_combined_rss": 1846509568,
+      "max_combined_swap": 0
+    },
+    {
+      "run": "functional\\runs\\qwen72b-row-21",
+      "samples": 17,
+      "seconds": 5.639201372861862,
+      "min_mem_available": 37597224960,
+      "min_disk_free": 127432863744,
+      "max_sampled_combined_rss": 1847246848,
+      "max_combined_swap": 0
+    }
+  ],
+  "total_samples": 25437,
+  "min_mem_available": 37199867904,
+  "min_disk_free": 127110553600,
+  "max_sampled_combined_rss": 2166452224,
+  "max_combined_swap": 0,
+  "scope": "3 timed cases plus 12 functional cases and compile/reference gates; sampled guard values, not a continuous whole-server RSS audit"
+}

@@ -14,6 +14,7 @@ def main():
     f=COLLECTED/'functional';plan=json.loads((f/'functional-plan.json').read_text())
     timing_file=REPORT/'evidence/replay-validation.json'
     timing=json.loads(timing_file.read_text()) if timing_file.exists() else {'validated':[]}
+    finished=timing.get('status')=='passed' and len(timing['validated'])==3
     measured=[r for r in j['counts'] if r['token']==1]
     lines=['# Stage539：完整模型权重地址工作集与真实混合trace对照','',
         f"截至2026-10-28本次快照：**32B/72B/405B的12项全投影地址序列实验完成并独立核验；1.7B完整模型full_pages时序对照已验收{len(timing['validated'])}/3项。两者不能合并成超大模型的性能结论。**",'',
@@ -43,10 +44,11 @@ def main():
                 lines.append(f"| {model} | {'列' if layout=='column' else '行'}主序 | {'4KiB' if shift==12 else '2MiB'} | {r['l1_mpki_pim']:.3f} | {r['stlb_mpki_pim']:.3f} | {r['stlb_misses']:,} |")
     lines+=['',
         '1. 在4KiB列主序下，第二token的STLB未命中分别约1578万、3558万、1.976亿；与第一token相同。虽然跨token权重地址复用，中间大量矩阵访问已经替换先前TLB条目，不能假定“做过一次预热就全部命中”。','2. 这个固定访问顺序下，4KiB行主序的STLB未命中约为列主序的15–16倍，而L1未命中不一定更多。访问步长和两级TLB各自的局部性都有影响，不能只凭总参数量推断未命中率。','3. 更大的页显著减少STLB未命中，但405B行主序仍有约239万次；这是当前地址布局和容量假设下的计数结果，不是性能损失或Oracle收益。','4. 本轮功能实验没有抽样，覆盖全部投影访问。因此它可以作为后续采样的全局地址/标签历史参考；带时序采样的精度仍需另外校准，尤其是关键路径收益。','',
-        '## 已在运行的真实混合trace时序对照','',
+        '## 真实混合trace时序对照','',
         '复用已有SmolLM2-1.7B完整24层、169次GEMV/token的真实CPU+PIM混合trace，1个decode预热+1个decode测量。新跑baseline、PIM L1 Oracle、PIM STLB Oracle，整个trace104,077,657条指令，测量窗口50,839,817条退休指令和1,671,168条PIM指令。当前状态见CHECKPOINT.json。','',
         '使用Stage537已验收的full_pages二进制、同一旧物理布局、同一MMU参数，保留CPU普通请求、早期翻译、同页复用、在途walk合并、有限计算和128B返回黑盒。与Stage536相比完整覆盖所有访问页面；旧matrix_base_vector结果不能充当新baseline。各Oracle使用自己的完整预热过程，同一token边界排空在途请求但保留TLB/缓存/PWC。不是8+8、不是稳态窗口。','',
-        '逐项验收核对地址模式、指令/请求/返回守恒、同布局与Oracle配置差异。尚未完成的case不填入结果；baseline验收之前不计算加速比。服务器控制器自动接续，当前状态见CHECKPOINT.json。','',
+        ('三个case均已通过服务器和本地独立验收，指令/请求/返回守恒、同布局与Oracle配置差异检查通过。全部进程已退出，详细状态见CHECKPOINT.json。' if finished else
+         '逐项验收核对地址模式、指令/请求/返回守恒、同布局与Oracle配置差异。尚未完成的case不填入结果；baseline验收之前不计算加速比。服务器控制器自动接续，当前状态见CHECKPOINT.json。'),'',
         '## 证据、版本与资源','',
         f"- 功能回放二进制SHA256：`{plan['binary_sha256']}`。",
         f"- 功能回放C++源码SHA256：`{plan['source_sha256']}`。",
@@ -57,7 +59,7 @@ def main():
         '- 本轮没有重跑或改写历史正式数据，没有下载权重、复制大trace、重新hash旧GGUF/trace。',
         '- 完整模型时序回放CPU2/6最多2项；功能序列CPU8/10最多2项，已结束。守卫覆盖并行总RSS<8GiB、MemAvailable≥32GiB、磁盘≥115GiB、零swap、新目录<512MiB。时序每case上限12小时，功能序列3小时；不是小算子180秒超时。',
         '- 21:40:16北京时间快照：时序两个case仍存活且CPU时间推进，系统可用内存约35.0GiB、磁盘约118.7GiB；本轮新增约5.8MiB。这些是快照，不是资源预留或完成声明。','',
-        '源码与执行入口见../../experiments/stage539-full-model/README.md。固定模型配置来源、每张矩阵地址、逐矩阵/逐token计数、测试、配置和快照保存在evidence/；完整本地导出保存在collected-initial/，归档不上传GitHub。']
+        '源码与执行入口见../../experiments/stage539-full-model/README.md。固定模型配置来源、每张矩阵地址、逐矩阵/逐token计数、测试、配置和快照保存在evidence/；历史导出保留在collected-initial/及后续独立目录，最终导出在collected-final/，归档不上传GitHub。']
     if timing['validated']:
         lines+=['','## 新完成的时序case','',
             '| case | 测量周期 | 退休指令 | PIM指令 | PIM翻译请求 | speedup |',
@@ -65,13 +67,29 @@ def main():
         for x in timing['validated']:
             speed=f"{x['speedup']:.6f}" if 'speedup' in x else '等待本轮baseline'
             lines.append(f"| {x['mode']} | {x['cycles']:,} | {x['retired']:,} | {x['pim_instructions']:,} | {x['pim_translation_requests']:,} | {speed} |")
-        lines+=['','L1 Oracle的自然tag miss和有效miss分别记录。Oracle模式下的自然标签状态不能直接替代baseline的miss统计。原始结果及本地独立复核见evidence/baseline/、evidence/pim_l1/和evidence/replay-validation.json。']
+        lines+=['','Oracle的自然tag miss和有效miss分别记录。Oracle模式下的自然标签状态不能直接替代baseline的miss统计。原始结果及本地独立复核见evidence/baseline/、evidence/pim_l1/、evidence/pim_stlb/和evidence/replay-validation.json。']
         base=next((x for x in timing['validated'] if x['mode']=='baseline'),None)
         l1=next((x for x in timing['validated'] if x['mode']=='pim_l1'),None)
         if base and l1:
             lines+=['',f"本轮L1 Oracle周期减少=1−{l1['cycles']}/{base['cycles']}={100*l1['cycle_reduction']:.4f}%；加速比={base['cycles']}/{l1['cycles']}={l1['speedup']:.6f}。因退休指令相同，IPC从{base['ipc']:.6f}变为{l1['ipc']:.6f}，IPC比值相同。",
                 f"baseline的PIM自然L1 miss MPKI={base['pim_l1_tag_misses_mpki']:.3f}，自然STLB miss MPKI={base['pim_stlb_tag_misses_mpki']:.3f}，分母是该ROI全部退休指令。独立PIM walk {base['independent_pim_walks']:,}次，平均{base['mean_pim_walk_cycles']:.3f}周期；合并等待总计{base['merged_pim_waiters']:,}次，其中walk路径合并{base['merged_pim_walk_path']:,}次。合并等待不是额外独立walk，平均walk时长也不能直接当CPU停顿时间。",
-                '这是一组完整1.7B、1+1窗口的匹配因果对照，不证明32B/72B/405B具有相同收益，也不证明长期稳态结果。STLB Oracle未结束时仍保留待完成状态。']
+                '这是一组完整1.7B、1+1窗口的匹配因果对照，不证明32B/72B/405B具有相同收益，也不证明长期稳态结果。']
+        stlb=next((x for x in timing['validated'] if x['mode']=='pim_stlb'),None)
+        if base and stlb:
+            lines+=['',f"STLB Oracle周期减少=1−{stlb['cycles']}/{base['cycles']}={100*stlb['cycle_reduction']:.4f}%；加速比={stlb['speedup']:.6f}，IPC={stlb['ipc']:.6f}。只强制PIM翻译命中，CPU普通请求仍使用原机制；收益分母是整个decode测量窗口。L1和STLB两种干预的收益不能相加。",
+                '', '| case | L1自然 / 有效miss MPKI | STLB自然 / 有效miss MPKI | 独立PIM walk | 全部合并等待 / walk路径合并 |',
+                '|---|---:|---:|---:|---:|']
+            for x in timing['validated']:
+                lines.append(f"| {x['mode']} | {x['pim_l1_tag_misses_mpki']:.3f} / {x['pim_l1_effective_misses_mpki']:.3f} | {x['pim_stlb_tag_misses_mpki']:.3f} / {x['pim_stlb_effective_misses_mpki']:.3f} | {x['independent_pim_walks']:,} | {x['merged_pim_waiters']:,} / {x['merged_pim_walk_path']:,} |")
+            lines+=['','STLB Oracle中的自然tag miss较大不表示有效miss变多；有效STLB miss与独立PIM walk均为零。普通L1查找与共享资源等待仍存在。两种Oracle下的自然标签状态均不能代替baseline状态，也不能将合并等待次数当作独立页表遍历次数。']
+    if finished:
+        live=json.loads((REPORT/'evidence/process-groups-final.json').read_text())
+        audit=json.loads((REPORT/'evidence/resource-audit-final.json').read_text())
+        lines+=['','## 最终验收与资源','',
+            '12项功能回放、3项真实混合trace时序回放全部通过。STLB回放在北京时间22:51:31结束；服务器原始验收与本地复核的全部指标一致，仅源文件系统可访问性说明不同，两个验收文件分别保留。未重跑实验或改变冻结二进制。',
+            f"最终现场检查时间{live['time']}，核验{len(live['checked_process_groups'])}个任务进程组无残留成员；磁盘空闲{live['disk_free']/2**30:.3f}GiB、MemAvailable {live['MemAvailable']/2**30:.3f}GiB，本轮新增{live['new_storage_bytes']/2**20:.3f}MiB。",
+            f"独立复核{audit['total_samples']:,}条资源样本：MemAvailable最低{audit['min_mem_available']/2**30:.3f}GiB、磁盘最低{audit['min_disk_free']/2**30:.3f}GiB、守卫记录的combined RSS峰值{audit['max_sampled_combined_rss']/2**30:.3f}GiB、进程swap始终0。该RSS是守卫采样值，不是连续的全服务器内存审计。",
+            '最终源trace size/mtime/device/inode未变，原采集SHA复用；未重新hash大输入。结束的独立控制器状态仍保留processes_complete_pending_validation历史文字，最终验收以replay-validation-server-final.json与本地replay-validation.json为准。']
     (REPORT/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
     evidence=REPORT/'evidence';evidence.mkdir(exist_ok=True)
     for n in ('functional-plan.json','functional-test-results.json','functional-results.json'):
