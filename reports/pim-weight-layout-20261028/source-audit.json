@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-28",
+  "scope": "Static code and arithmetic audit; no simulator/config changes, workload runs, large input reads, or trace profiling.",
+  "repository_head_before": "dd0d69bc9a419f0bd5a1a0968984e54358925410",
+  "user_decision": "Model translation for pages covering the complete PIM memory footprint, allowing same-page reuse and in-flight walk merging; computation may remain a black box.",
+  "server_read_only_audit": {
+    "kind": "read_only_weight_layout_audit",
+    "files": [
+      {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/llama_cpp/stage512/llama-stage513-clean.patch",
+        "size": 2576,
+        "sha256": "29464660b9fc16992f9522936aa4b93bd39ed98355f59dc4fc7412a513b303ff",
+        "excerpts": [
+          {
+            "first_line": 23,
+            "last_line": 41,
+            "text": "@@ -1465,6 +1475,22 @@\n         (nb01 / sizeof(ggml_bf16_t)) % 32 == 0;\n+#ifdef PIM_TRACE_STAGE513\n+    // Real input conversion has completed above. Keep Args stores and all\n+    // assembly loads/branches/address producers in the captured program.\n+    if (stage5_pim_gemv) {\n+        GGML_ASSERT(ne00 % 32 == 0 && nb00 == sizeof(ggml_bf16_t));\n+        GGML_ASSERT(dst->type == GGML_TYPE_F32 && nb0 == sizeof(float));\n+        GGML_ASSERT(src1->type != vec_dot_type || nb10 == sizeof(ggml_bf16_t));\n+        const PimNativeArgs args = {\n+            (const uint16_t *)src0->data,\n+            (const uint16_t *)(src1->type == vec_dot_type ? src1->data : params->wdata),\n+            (float *)dst->data, (uint64_t)ne00, (uint64_t)ne01,\n+            nb01 / sizeof(ggml_bf16_t), 4};\n+        GGML_ASSERT(pim_native_gemv(&args) == 0);\n+        return;\n+    }\n+    // Never silently leave a BF16 weight GEMV on the old CPU dot path.\n+    GGML_ASSERT(src0->type != GGML_TYPE_BF16);"
+          }
+        ]
+      },
+      {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/pim_native/pim_native.h",
+        "size": 3365,
+        "sha256": "ed7054c23d8627273d675408f9bf2bd3627fef1e52bec39805b48d902aafb8ce",
+        "excerpts": [
+          {
+            "first_line": 1,
+            "last_line": 35,
+            "text": "#ifndef PIM_NATIVE_H\n#define PIM_NATIVE_H\n\n#include <stdint.h>\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n/* Fixed x86-64 SysV layout consumed by gemv.S; lengths are in elements.\n * matrix: ordinary BF16 column-major, not a packed tile layout.\n * vector/matrix columns must be padded to ceil(m / 32) * 32 BF16 elements.\n * output contains exactly k FP32 values. Only beta=0 is currently supported.\n */\ntypedef struct PimNativeArgs {\n    const uint16_t *matrix;       /* offset 0 */\n    const uint16_t *vector;       /* offset 8 */\n    float *output;                /* offset 16 */\n    uint64_t m;                   /* offset 24; 1..UINT32_MAX */\n    uint64_t k;                   /* offset 32; 1..UINT32_MAX */\n    uint64_t ldm;                 /* offset 40; >=m, multiple of 32 */\n    uint64_t accumulator_pairs;   /* offset 48; 1, 2, 4, or 8 */\n} PimNativeArgs;\n\n/* Returns 0 on accepted arguments, 1 otherwise. IMPORTANT: the marker NOPs\n * require the functional DBI emulator. Bare execution does NOT compute GEMV.\n * The driver separately requires the emulator-count handshake and numeric check.\n */\nint pim_native_gemv(const PimNativeArgs *args);\n\n/* Called before native execution. The bare function is a no-op; Pin intercepts\n * its pointer arguments, then writes readiness magic 0x50494d4e41543132.\n * Explicit registration avoids relying on Pin enumerating ELF data symbols. */\nvoid pim_native_register_emulator(uint64_t *counter, uint64_t *ready);\n"
+          }
+        ]
+      },
+      {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/pim_native/gemv.S",
+        "size": 5069,
+        "sha256": "e324dfe37356d975601e3e5d33e991dc5452ebb2f8fd2b30e22467cde6299fb4",
+        "excerpts": [
+          {
+            "first_line": 1,
+            "last_line": 15,
+            "text": "/* Real SysV x86-64 front-end for column-major BF16 GEMV.\n * Only the eight-byte NOPs require functional DBI substitution. All loop,\n * address, mask, initialization and output-store instructions are real.\n * No function calls or hidden compute helpers occur in this kernel.\n */\n.text\n.p2align 4\n.globl pim_native_gemv\n.type pim_native_gemv,@function\npim_native_gemv:\n    testq %rdi, %rdi\n    jz .Linvalid\n    cmpq $0, 0(%rdi)\n    je .Linvalid\n    cmpq $0, 8(%rdi)"
+          },
+          {
+            "first_line": 48,
+            "last_line": 64,
+            "text": "    pushq %r12\n    pushq %r13\n    pushq %r14\n    pushq %r15\n    movq %rdi, %r12\n    movq 0(%r12), %r14        /* group matrix base */\n    movq 8(%r12), %r15       /* vector base */\n    movq 16(%r12), %rbx      /* group output base */\n    movq 32(%r12), %rbp      /* remaining output columns */\n    movq 40(%r12), %r10\n    shlq $1, %r10           /* real column stride in bytes */\n    movq %r10, %rdi\n    shlq $5, %rdi           /* bytes between 32-column slots */\n\n.Lgroup:\n    leaq 31(%rbp), %rax\n    shrq $5, %rax"
+          }
+        ]
+      },
+      {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/llama_cpp/stage513/CMakeLists.txt",
+        "size": 471,
+        "sha256": "d6e8642d810e9015476d0a3732fd47c22804c1bfdc8c8b248d8c87af8dad7835",
+        "excerpts": [
+          {
+            "first_line": 1,
+            "last_line": 8,
+            "text": "cmake_minimum_required(VERSION 3.18)\nproject(pim_stage513_capture LANGUAGES C CXX ASM)\nadd_compile_definitions(PIM_TRACE_STAGE513=1)\nset(STAGE512_NATIVE_GEMV ON CACHE BOOL \"\" FORCE)\nset(STAGE512_VERIFY_GEMV OFF CACHE BOOL \"\" FORCE)\nadd_subdirectory(\"${CMAKE_CURRENT_LIST_DIR}/../stage512\" stage512)\nset_target_properties(stage510-decode PROPERTIES OUTPUT_NAME stage513-decode\n                                               RUNTIME_OUTPUT_DIRECTORY \"${CMAKE_BINARY_DIR}\")"
+          }
+        ]
+      },
+      {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-build-v1/llama.cpp-stage512-clean/ggml/src/ggml-cpu/ggml-cpu.c",
+        "size": 138637,
+        "sha256": "87363fed798ea299905e0b5bd15848b9b04aa1154f98f055397c1db43de29e10",
+        "excerpts": [
+          {
+            "first_line": 1467,
+            "last_line": 1489,
+            "text": "        ne00 > 0 && ne01 > 0 && ne00 <= UINT32_MAX && ne01 <= UINT32_MAX &&\n        nb01 % sizeof(ggml_bf16_t) == 0 &&\n        nb01 / sizeof(ggml_bf16_t) >= (size_t) ne00 &&\n        (nb01 / sizeof(ggml_bf16_t)) % 32 == 0;\n#ifdef PIM_TRACE_STAGE513\n    // Real input conversion has completed above. Keep Args stores and all\n    // assembly loads/branches/address producers in the captured program.\n    if (stage5_pim_gemv) {\n        GGML_ASSERT(ne00 % 32 == 0 && nb00 == sizeof(ggml_bf16_t));\n        GGML_ASSERT(dst->type == GGML_TYPE_F32 && nb0 == sizeof(float));\n        GGML_ASSERT(src1->type != vec_dot_type || nb10 == sizeof(ggml_bf16_t));\n        const PimNativeArgs args = {\n            (const uint16_t *)src0->data,\n            (const uint16_t *)(src1->type == vec_dot_type ? src1->data : params->wdata),\n            (float *)dst->data, (uint64_t)ne00, (uint64_t)ne01,\n            nb01 / sizeof(ggml_bf16_t), 4};\n        GGML_ASSERT(pim_native_gemv(&args) == 0);\n        return;\n    }\n    // Never silently leave a BF16 weight GEMV on the old CPU dot path.\n    GGML_ASSERT(src0->type != GGML_TYPE_BF16);\n#else\n    pim_trace_gemv_descriptor stage5_descriptor = {0};"
+          }
+        ]
+      }
+    ],
+    "checkout": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-build-v1/llama.cpp-stage512-clean",
+    "checkout_head": "930e2fa5995789efbf249a8bf61325bb626e417b"
+  },
+  "local_checks": {
+    "files": [
+      {
+        "path": "reports/trace-method-audit-20261017/source/pim_native.h",
+        "size": 3365,
+        "sha256": "ed7054c23d8627273d675408f9bf2bd3627fef1e52bec39805b48d902aafb8ce"
+      },
+      {
+        "path": "reports/trace-method-audit-20261017/source/gemv.S",
+        "size": 5069,
+        "sha256": "e324dfe37356d975601e3e5d33e991dc5452ebb2f8fd2b30e22467cde6299fb4"
+      },
+      {
+        "path": "reports/stage536-multimodel/evidence-smollm17-20261026-2209/model/capture/workload.json",
+        "size": 926,
+        "sha256": "0b2d12f9433b596b047e1b27056bc3f0aa812e24c44f274ecfcba13f979db6c7",
+        "layout_fields": {
+          "passed": true,
+          "warmup_decode_tokens": 1,
+          "measured_decode_tokens": 1,
+          "context_capacity": 256,
+          "threads": 1,
+          "warmup_native_us": 0,
+          "measured_native_us": 0,
+          "pim_matrix_layout": "column-major",
+          "pim_accumulator_pairs": 4,
+          "warmup_in_trace": true
+        }
+      }
+    ],
+    "toy_identity": {
+      "M": 3,
+      "K": 2,
+      "W_output_by_input": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d",
+          "e",
+          "f"
+        ]
+      ],
+      "A_input_by_output": [
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "e"
+        ],
+        [
+          "c",
+          "f"
+        ]
+      ],
+      "flat_sequence": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "identical": true
+    },
+    "page_geometry_example": {
+      "kind": "arithmetic_only_not_trace_measurement",
+      "element_bytes": 2,
+      "ldm_elements": 4096,
+      "stride_bytes": 8192,
+      "matrix_base": 0,
+      "vector_base": 134217728,
+      "page_bytes": 4096,
+      "matrix_payload_bytes": 2048,
+      "matrix_span_bytes": 254016,
+      "matrix_pages": 32,
+      "matrix_vector_pages": 33,
+      "assumptions": "Full tile, 64-byte-aligned segments, vector on a separate page; no implication about actual TLB requests or walks."
+    }
+  },
+  "sources": [
+    {
+      "title": "PyTorch Linear documentation: weights are [out_features, in_features]",
+      "url": "https://docs.pytorch.org/docs/main/generated/torch.nn.Linear.html",
+      "use": "Conventional neural-network axis notation only; project layout comes from inspected local/server sources."
+    }
+  ]
+}
