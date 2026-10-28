@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-28",
+  "scope": "Read-only functional-semantics audit and exact integer arithmetic example; no workload, timing, layout, or implementation changes.",
+  "source": [
+    {
+      "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/pim_native/emulation.cpp",
+      "size": 1326,
+      "sha256": "6a5df4edc7492de0ab122cc4b7a11ada3cd06b2ca8a843cf19ac9c136131be8e",
+      "excerpts": [
+        {
+          "first_line": 14,
+          "last_line": 35,
+          "text": "extern \"C\" int pim_native_emulate_tile(const uint16_t *matrix,\n                                        const uint16_t *vector,\n                                        uint64_t column_stride_bytes,\n                                        uint32_t valid_m,\n                                        uint32_t valid_outputs,\n                                        float accum[32]) {\n    if (!matrix || !vector || !accum || !valid_m || valid_m > 32 ||\n        !valid_outputs || valid_outputs > 32 || (column_stride_bytes & 1) ||\n        column_stride_bytes < static_cast<uint64_t>(valid_m) * 2)\n        return 0;\n    const uint64_t stride = column_stride_bytes / 2;\n    for (uint32_t column = 0; column < valid_outputs; ++column) {\n        float dot = 0.0f;\n        for (uint32_t row = 0; row < valid_m; ++row) {\n            const float product = native_bf16_to_fp32(vector[row]) *\n                                  native_bf16_to_fp32(matrix[column * stride + row]);\n            dot = dot + product;\n        }\n        accum[column] = accum[column] + dot;\n    }\n    return 1;\n}"
+        }
+      ]
+    }
+  ],
+  "contract": {
+    "index_equation": "acc_new[j] = acc_old[j] + sum_i x[i] * A[i,j]",
+    "A_axes": "[input, output]",
+    "row_vector_equation": "acc_new^T = acc_old^T + x^T A",
+    "column_vector_equation": "acc_new = acc_old + A^T x",
+    "W_axes": "[output, input]",
+    "W_relation": "W=A^T",
+    "W_equation": "acc_new = acc_old + W x",
+    "address": "base + j*stride_bytes + 2*i",
+    "precision": "BF16 operands, FP32 products/dot/accumulator; existing increasing reduction order and no contraction preserved"
+  },
+  "exact_toy_example": {
+    "A": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "x": [
+      10,
+      20
+    ],
+    "Ax": [
+      50,
+      110
+    ],
+    "xTA": [
+      70,
+      100
+    ],
+    "W": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "Wx": [
+      70,
+      100
+    ],
+    "passed": true
+  }
+}
