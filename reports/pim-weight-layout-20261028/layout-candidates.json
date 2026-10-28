@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-28",
+  "current_branch": "codex/pim-vecmat-20261028",
+  "preserved_branch": "codex/pim-matvec-20261028",
+  "common_committed_base": "f6db533d8ef83f715ada9a8c5ecdac69c9ef48cf",
+  "status": "Design branches and arithmetic-only layout comparison; no new simulator implementation or performance experiment.",
+  "operation": "row_y_new = row_y_old + row_x * A",
+  "matrix_axes": [
+    "input",
+    "output"
+  ],
+  "column_major_address": "base + 2*(j*LDC+i); LDC >= input_elements",
+  "row_major_address": "base + 2*(i*LDR+j); LDR >= output_elements",
+  "recommended_current_reference_layout": "column-major A; input dimension contiguous; preserves existing native operand pointers and byte strides",
+  "optional_comparison": "row-major A with row-wise read/coalescing and input broadcast; not merely toggling a label on existing trace",
+  "assumptions": {
+    "tile_input": 32,
+    "tile_output": 32,
+    "element_bytes": 2,
+    "page_bytes": 4096,
+    "matrix_base": 0,
+    "tile_origin": [
+      0,
+      0
+    ],
+    "leading_dimensions": "unpadded full dimensions",
+    "alignment": "all illustrated segments are 64-byte aligned",
+    "counts": "matrix-only unique virtual pages; vector is excluded; not TLB requests or page walks",
+    "trace_profiled": false
+  },
+  "geometry_examples": [
+    {
+      "input_elements": 4096,
+      "output_elements": 4096,
+      "column_stride_bytes": 8192,
+      "row_stride_bytes": 8192,
+      "segments_per_layout": 32,
+      "bytes_per_segment": 64,
+      "matrix_payload_bytes": 2048,
+      "column_major_matrix_pages": 32,
+      "row_major_matrix_pages": 32
+    },
+    {
+      "input_elements": 4096,
+      "output_elements": 1024,
+      "column_stride_bytes": 8192,
+      "row_stride_bytes": 2048,
+      "segments_per_layout": 32,
+      "bytes_per_segment": 64,
+      "matrix_payload_bytes": 2048,
+      "column_major_matrix_pages": 32,
+      "row_major_matrix_pages": 16
+    },
+    {
+      "input_elements": 1024,
+      "output_elements": 4096,
+      "column_stride_bytes": 2048,
+      "row_stride_bytes": 8192,
+      "segments_per_layout": 32,
+      "bytes_per_segment": 64,
+      "matrix_payload_bytes": 2048,
+      "column_major_matrix_pages": 16,
+      "row_major_matrix_pages": 32
+    }
+  ],
+  "sources": [
+    {
+      "title": "Intel oneMKL GEMV: independent Layout and trans parameters",
+      "url": "https://www.intel.com/content/www/us/en/docs/onemkl/developer-reference-c/2026-0/cblas-gemv.html"
+    },
+    {
+      "title": "Netlib reference SGEMV: transpose branch computes one column dot per output",
+      "url": "https://netlib.org/lapack/explore-html/db/d58/sgemv_8f_source.html",
+      "source_lines": "299-308"
+    },
+    {
+      "title": "Existing native operand layout audit",
+      "path": "reports/pim-weight-layout-20261028/source-audit.json"
+    },
+    {
+      "title": "Existing CPU reference kernel audit",
+      "path": "reports/pim-weight-layout-20261028/cpu-decode-audit.json"
+    },
+    {
+      "title": "Existing functional operation audit",
+      "path": "reports/pim-weight-layout-20261028/operation-audit.json"
+    }
+  ]
+}
