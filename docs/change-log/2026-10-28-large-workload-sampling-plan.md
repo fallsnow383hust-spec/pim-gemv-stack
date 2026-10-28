@@ -38,3 +38,5 @@ calculate_budget.py仅做整数算术、JSON读写和三个小源码哈希，不
 仅提交本轮设计文档、容量脚本/JSON、日志与CHANGELOG。普通commit/push后以远端核验记录结果；不force push、不合并默认分支、不提交其他工作区改动。
 
 提交前只读核验远端：vecmat为`c8a3e91bb21845a08a8807ff15b9039eefcdd56e`，与本地起点一致；matvec参考分支仍为`f6db533d8ef83f715ada9a8c5ecdac69c9ef48cf`。不存在本次需合并的远端更新；最终同步状态以本次push及后续远端核验为准。
+
+首次同步记录：设计与预算本地提交`d1fd5a7`完成；普通push报`curl 52 Empty reply from server`及连接断开。随后ls-remote确认远端仍为c8a3e91，故首次尝试为“本地已保存、GitHub未同步”，没有把输出中的Everything up-to-date误判为成功。追加保留本失败证据后进行普通非强制重试，最终结果另以远端核验和本轮回复为准。
