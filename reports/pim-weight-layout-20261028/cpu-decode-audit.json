@@ -1,0 +1,47 @@
+{
+  "kind": "read_only_cpu_decode_layout_audit",
+  "config_path": "/home/xfy/projects/xeon-llm-perf/local.json",
+  "source_paths": {
+    "llama_source": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/llama.cpp-stage512",
+    "libraries": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/llama-build-v1/stage510",
+    "stack_source": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1"
+  },
+  "files": [
+    {
+      "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/llama.cpp-stage512/ggml/src/ggml-cpu/vec.cpp",
+      "size": 25309,
+      "sha256": "cda0babb53f9c8ff1faa7459b2c49019d15e5970dfe0c613d58e2659e919f524",
+      "excerpts": [
+        {
+          "first_line": 139,
+          "last_line": 159,
+          "text": "void ggml_vec_dot_bf16(int n, float * GGML_RESTRICT s, size_t bs, ggml_bf16_t * GGML_RESTRICT x, size_t bx, ggml_bf16_t * GGML_RESTRICT y, size_t by, int nrc) {\n    assert(nrc == 1);\n    GGML_UNUSED(nrc);\n    GGML_UNUSED(bx);\n    GGML_UNUSED(by);\n    GGML_UNUSED(bs);\n    int i = 0;\n    ggml_float sumf = 0;\n\n#if defined(__AVX512BF16__)\n    __m512 c1 = _mm512_setzero_ps();\n    __m512 c2 = _mm512_setzero_ps();\n    for (; i + 64 <= n; i += 64) {\n        c1 = _mm512_dpbf16_ps(c1, m512bh(_mm512_loadu_si512((x + i))),\n                             m512bh(_mm512_loadu_si512((y + i))));\n        c2 = _mm512_dpbf16_ps(c2, m512bh(_mm512_loadu_si512((x + i + 32))),\n                             m512bh(_mm512_loadu_si512((y + i + 32))));\n    }\n    sumf += (ggml_float)_mm512_reduce_add_ps(c1);\n    sumf += (ggml_float)_mm512_reduce_add_ps(c2);\n"
+        }
+      ]
+    },
+    {
+      "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/llama.cpp-stage512/ggml/src/ggml-cpu/ggml-cpu.c",
+      "size": 136983,
+      "sha256": "463fc760031fa9081f537732ce758b18c831660b4daaf58141adf5bd795894dc",
+      "excerpts": [
+        {
+          "first_line": 1245,
+          "last_line": 1271,
+          "text": "                // TODO: this is a bit of a hack, we should probably have a better way to handle this\n                const char * src1_col = (const char*)wdata +\n                    (src1_cont || src1->type != vec_dot_type\n                        ? (i11 + i12 * ne11 + i13 * ne12 * ne11) * row_size\n                        : (i11 * nb11 + i12 * nb12 + i13 * nb13));\n                float * dst_col = (float*)((char*)dst->data + (i1 * nb1 + i2 * nb2 + i3 * nb3));\n\n                //for (int64_t ir0 = iir0; ir0 < iir0 + blck_0 && ir0 < ir0_end; ++ir0) {\n                //    vec_dot(ne00, &dst_col[ir0], src0_row + ir0*nb01, src1_col);\n                //}\n\n                for (int64_t ir0 = iir0; ir0 < iir0 + blck_0 && ir0 < ir0_end; ir0 += num_rows_per_vec_dot) {\n                    vec_dot(ne00, &tmp[ir0 - iir0], (num_rows_per_vec_dot > 1 ? 16 : 0), src0_row + ir0 * nb01, (num_rows_per_vec_dot > 1 ? nb01 : 0), src1_col, (num_rows_per_vec_dot > 1 ? src1_col_stride : 0), num_rows_per_vec_dot);\n                }\n\n                for (int cn = 0; cn < num_rows_per_vec_dot; ++cn) {\n                    memcpy(&dst_col[iir0 + cn * nb1 / nb0], tmp + (cn * 16), (MIN(iir0 + blck_0, ir0_end) - iir0) * sizeof(float));\n                }\n            }\n        }\n    }\n}\n\n#ifdef PIM_TRACE_STAGE510\nstatic void ggml_compute_forward_mul_mat_stage510_reference(\n#else\nvoid ggml_compute_forward_mul_mat("
+        }
+      ]
+    }
+  ],
+  "date": "2026-10-28",
+  "scope": "Read-only source review. No build, benchmark, perf session, binary hash, or large input access.",
+  "prior_isa_evidence": "standalone/xeon-llm-perf/reports/larger-models-2026-10-21/isa-evidence.json",
+  "prior_build_evidence": "standalone/xeon-llm-perf/reports/gemv-only-2026-10-20/build.json",
+  "cpu_dispatch_source_matches_recorded_original_sha256": true,
+  "interpretation": {
+    "notation": "W[output,input], y[output]=sum_input W[output,input]*x[input]",
+    "layout": "Current unquantized BF16 weight route is input-contiguous, row-major in this fixed W notation, with byte row stride nb01.",
+    "cpu_schedule": "BF16 dot kernel requires nrc=1, scans reduction elements contiguously, then returns one scalar dot product. AVX512BF16 branch reads two adjacent 32-element vectors per loop iteration.",
+    "pim_schedule": "PIM takes 32 inputs across 32 outputs per instruction; four accumulator slots interleave up to 128 outputs per reduction step in a full group.",
+    "limits": "Schedule is a source-level description, not a promise of hardware serialization or a measured TLB working-set distribution. Packed or quantized backends require their own layout audit."
+  }
+}
