@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "files": 46,
+  "check": "final published source generator reproduces every measured source hash",
+  "preserved_attempt": "local-final-source-check",
+  "first_attempt_mismatches": [
+    "pim_pipeline.cc",
+    "pim_pipeline.h",
+    "runner.cc",
+    "tests.cc"
+  ],
+  "cause": "Windows text newline translation; LF normalized hashes already matched",
+  "fix": "explicit LF writes, then exact byte hash verification in new r2 directory"
+}

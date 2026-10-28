@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-28 · Stage537完整页面翻译与大尺寸算子试跑
+
+独立新增full_pages、指令内同页复用和参数化输入，保留旧模式及计算黑盒。完成48项真机行/列主序4k/THP GEMV试跑、38项PIM baseline/Oracle及2项逐条trace等价性对照；Release/ASan验收通过。使用32B/72B/405B配置对应矩阵形状及32768²科学矩阵，未加载完整模型；大尺寸PIM仅前128输出、完整归约维，不作全模型或代表性采样结论。完整保留THP变慢样本及启动/构建失败，独立核对1036个证据文件和原始计数。结束无残留任务，新增约240.4MiB，真机峰值RSS约2.02GiB。[实验报告](reports/stage537-scale-pilot/REPORT.md)；[实现入口](experiments/stage537-scale-pilot/README.md)；[本轮日志](docs/change-log/2026-10-28-stage537-full-pages-scale-pilot.md)。
+
 ## 2026-10-28 · 两布局的大规模负载与采样方案
 
 按用户要求同时考虑行/列主序，提出真实尺寸算子实测、参数化地址/指令源和连续窗口采样组合。核对Qwen32B/72B官方固定配置与Meta的405B构造参数，计算单张FFN矩阵270/462/1664MiB；补充大矩阵容量、当前资源快照、采样预热/加权/误差要求及现有流式输入和逐页元数据的边界。6项容量断言通过，未下载权重、恢复旧任务或新增正式实验。[设计与执行顺序](docs/design/large-workload-sampling.md)；[来源与预算](reports/scale-sampling-20261028/budget.json)；[本轮日志](docs/change-log/2026-10-28-large-workload-sampling-plan.md)。

@@ -1,0 +1,5078 @@
+{
+  "schema": "stage537-reviewed-raw-v1",
+  "records": [
+    {
+      "record": {
+        "name": "native-qwen32-ffn-column-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 34911,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280620
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 17.4555
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:05.365507+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5728070449549705,
+        "peak_tree_rss": 29913088,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:05.115212+00:00",
+          "disk_free": 128539779072,
+          "MemAvailable": 39073300480,
+          "processes": [
+            {
+              "pid": 2307628,
+              "ppid": 2307612,
+              "pgid": 2307628,
+              "sid": 2307628,
+              "start_ticks": 139180859,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-column-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 30278,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280452
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 15.139
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:05.655665+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.2884112340398133,
+        "peak_tree_rss": 37490688,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:05.403446+00:00",
+          "disk_free": 128539750400,
+          "MemAvailable": 39225507840,
+          "processes": [
+            {
+              "pid": 2307629,
+              "ppid": 2307612,
+              "pgid": 2307629,
+              "sid": 2307629,
+              "start_ticks": 139180917,
+              "rss": 37490688,
+              "swap": 0
+            }
+          ],
+          "job_rss": 37490688,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-column-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 29511,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280464
+        },
+        "counts": {
+          "cycles:u": 106302319,
+          "instructions:u": 89248614,
+          "dtlb_load_misses.stlb_hit:u": 802,
+          "dtlb_load_misses.walk_completed:u": 29,
+          "dtlb_load_misses.walk_active:u": 3161,
+          "dtlb_load_misses.walk_pending:u": 5963
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 14.7555,
+          "cpi": 1.1910808945447602,
+          "read_l1_path_proxy_mpki": 0.009311068965171828,
+          "read_stlb_hit_mpki": 0.00898613394713334,
+          "read_ptw_pki": 0.0003249350180384874,
+          "read_wcpi": 3.541791696619513e-05,
+          "read_walker_active_fraction": 2.9735945835763e-05,
+          "read_walks_per_gemv": 14.5
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:05 2026\n\n106302319;;cycles:u;29545314;100.00;;\n89248614;;instructions:u;29545314;100.00;;\n802;;dtlb_load_misses.stlb_hit:u;29545314;100.00;;\n29;;dtlb_load_misses.walk_completed:u;29545314;100.00;;\n3161;;dtlb_load_misses.walk_active:u;29545314;100.00;;\n5963;;dtlb_load_misses.walk_pending:u;29545314;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:05.944324+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-column-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.2864111950621009,
+        "peak_tree_rss": 18927616,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:05.692014+00:00",
+          "disk_free": 128539705344,
+          "MemAvailable": 39228563456,
+          "processes": [
+            {
+              "pid": 2307630,
+              "ppid": 2307612,
+              "pgid": 2307630,
+              "sid": 2307630,
+              "start_ticks": 139180946,
+              "rss": 18927616,
+              "swap": 0
+            }
+          ],
+          "job_rss": 18927616,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-column-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 34800,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280620
+        },
+        "counts": {
+          "cycles:u": 119691724,
+          "instructions:u": 89248619,
+          "dtlb_load_misses.stlb_hit:u": 48532,
+          "dtlb_load_misses.walk_completed:u": 41577,
+          "dtlb_load_misses.walk_active:u": 737414,
+          "dtlb_load_misses.walk_pending:u": 1544091
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 17.4,
+          "cpi": 1.341104493728917,
+          "read_l1_path_proxy_mpki": 1.0096402724169884,
+          "read_stlb_hit_mpki": 0.543784324550725,
+          "read_ptw_pki": 0.46585594786626333,
+          "read_wcpi": 0.008262469585103608,
+          "read_walker_active_fraction": 0.006160943926248401,
+          "read_walks_per_gemv": 20788.5
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:05 2026\n\n119691724;;cycles:u;34833079;100.00;;\n89248619;;instructions:u;34833079;100.00;;\n48532;;dtlb_load_misses.stlb_hit:u;34833079;100.00;;\n41577;;dtlb_load_misses.walk_completed:u;34833079;100.00;;\n737414;;dtlb_load_misses.walk_active:u;34833079;100.00;;\n1544091;;dtlb_load_misses.walk_pending:u;34833079;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:06.519336+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-column-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5724352390971035,
+        "peak_tree_rss": 19005440,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:06.269021+00:00",
+          "disk_free": 128539541504,
+          "MemAvailable": 39058935808,
+          "processes": [
+            {
+              "pid": 2307632,
+              "ppid": 2307612,
+              "pgid": 2307632,
+              "sid": 2307632,
+              "start_ticks": 139180975,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-column-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 34554,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280620
+        },
+        "counts": {
+          "cycles:u": 119085696,
+          "instructions:u": 89248619,
+          "mem_inst_retired.stlb_miss_loads:u": 41422,
+          "mem_inst_retired.stlb_miss_stores:u": 61
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 17.277,
+          "cpi": 1.3343141589675467,
+          "retired_read_write_stlb_miss_mpki": 0.46480271028059267
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:06 2026\n\n119085696;;cycles:u;34568430;100.00;;\n89248619;;instructions:u;34568430;100.00;;\n41422;;mem_inst_retired.stlb_miss_loads:u;34568430;100.00;;\n61;;mem_inst_retired.stlb_miss_stores:u;34568430;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:07.095988+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-column-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5744263778906316,
+        "peak_tree_rss": 18833408,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:06.845620+00:00",
+          "disk_free": 128539488256,
+          "MemAvailable": 39052218368,
+          "processes": [
+            {
+              "pid": 2307634,
+              "ppid": 2307612,
+              "pgid": 2307634,
+              "sid": 2307634,
+              "start_ticks": 139181032,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-column-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 30106,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280452
+        },
+        "counts": {
+          "cycles:u": 106616064,
+          "instructions:u": 89248614,
+          "mem_inst_retired.stlb_miss_loads:u": 42,
+          "mem_inst_retired.stlb_miss_stores:u": 2
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 15.053,
+          "cpi": 1.1945962992769836,
+          "retired_read_write_stlb_miss_mpki": 0.0004930048549549464
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:07 2026\n\n106616064;;cycles:u;30138041;100.00;;\n89248614;;instructions:u;30138041;100.00;;\n42;;mem_inst_retired.stlb_miss_loads:u;30138041;100.00;;\n2;;mem_inst_retired.stlb_miss_stores:u;30138041;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:07.386755+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-column-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.2882837578654289,
+        "peak_tree_rss": 18747392,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:07.134275+00:00",
+          "disk_free": 128539389952,
+          "MemAvailable": 39218810880,
+          "processes": [
+            {
+              "pid": 2307636,
+              "ppid": 2307612,
+              "pgid": 2307636,
+              "sid": 2307636,
+              "start_ticks": 139181090,
+              "rss": 18747392,
+              "swap": 0
+            }
+          ],
+          "job_rss": 18747392,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-row-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 124605,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280620
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 62.3025
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:07.963090+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5737546121235937,
+        "peak_tree_rss": 287756288,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:07.712649+00:00",
+          "disk_free": 128539324416,
+          "MemAvailable": 39027425280,
+          "processes": [
+            {
+              "pid": 2307638,
+              "ppid": 2307612,
+              "pgid": 2307638,
+              "sid": 2307638,
+              "start_ticks": 139181119,
+              "rss": 287756288,
+              "swap": 0
+            }
+          ],
+          "job_rss": 287756288,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-row-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 157325,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280464
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 78.6625
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:08.539885+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5743370149284601,
+        "peak_tree_rss": 287764480,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:08.289395+00:00",
+          "disk_free": 128539205632,
+          "MemAvailable": 38979706880,
+          "processes": [
+            {
+              "pid": 2307639,
+              "ppid": 2307612,
+              "pgid": 2307639,
+              "sid": 2307639,
+              "start_ticks": 139181177,
+              "rss": 287764480,
+              "swap": 0
+            }
+          ],
+          "job_rss": 287764480,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-row-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 156630,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280452
+        },
+        "counts": {
+          "cycles:u": 530441547,
+          "instructions:u": 115033937,
+          "dtlb_load_misses.stlb_hit:u": 785453,
+          "dtlb_load_misses.walk_completed:u": 53,
+          "dtlb_load_misses.walk_active:u": 2117,
+          "dtlb_load_misses.walk_pending:u": 4011
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 78.315,
+          "cpi": 4.6111744136862844,
+          "read_l1_path_proxy_mpki": 6.828471844791333,
+          "read_stlb_hit_mpki": 6.828011111190604,
+          "read_ptw_pki": 0.00046073360072862674,
+          "read_wcpi": 1.8403264768726468e-05,
+          "read_walker_active_fraction": 3.991014678192242e-06,
+          "read_walks_per_gemv": 26.5
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:08 2026\n\n530441547;;cycles:u;156660881;100.00;;\n115033937;;instructions:u;156660881;100.00;;\n785453;;dtlb_load_misses.stlb_hit:u;156660881;100.00;;\n53;;dtlb_load_misses.walk_completed:u;156660881;100.00;;\n2117;;dtlb_load_misses.walk_active:u;156660881;100.00;;\n4011;;dtlb_load_misses.walk_pending:u;156660881;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:09.116782+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-row-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5743539321701974,
+        "peak_tree_rss": 306593792,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:08.866291+00:00",
+          "disk_free": 128539156480,
+          "MemAvailable": 39003545600,
+          "processes": [
+            {
+              "pid": 2307640,
+              "ppid": 2307612,
+              "pgid": 2307640,
+              "sid": 2307640,
+              "start_ticks": 139181234,
+              "rss": 18841600,
+              "swap": 0
+            },
+            {
+              "pid": 2307641,
+              "ppid": 2307640,
+              "pgid": 2307640,
+              "sid": 2307640,
+              "start_ticks": 139181237,
+              "rss": 287752192,
+              "swap": 0
+            }
+          ],
+          "job_rss": 306593792,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-row-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 130153,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280628
+        },
+        "counts": {
+          "cycles:u": 440654548,
+          "instructions:u": 115033910,
+          "dtlb_load_misses.stlb_hit:u": 960770,
+          "dtlb_load_misses.walk_completed:u": 8820796,
+          "dtlb_load_misses.walk_active:u": 296490146,
+          "dtlb_load_misses.walk_pending:u": 671334098
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 65.0765,
+          "cpi": 3.830649136415514,
+          "read_l1_path_proxy_mpki": 85.03202229672972,
+          "read_stlb_hit_mpki": 8.352058971132946,
+          "read_ptw_pki": 76.67996332559677,
+          "read_wcpi": 2.5774151813147967,
+          "read_walker_active_fraction": 0.6728403175359942,
+          "read_walks_per_gemv": 4410398.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:09 2026\n\n440654548;;cycles:u;130187908;100.00;;\n115033910;;instructions:u;130187908;100.00;;\n960770;;dtlb_load_misses.stlb_hit:u;130187908;100.00;;\n8820796;;dtlb_load_misses.walk_completed:u;130187908;100.00;;\n296490146;;dtlb_load_misses.walk_active:u;130187908;100.00;;\n671334098;;dtlb_load_misses.walk_pending:u;130187908;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:09.696946+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-row-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5773755949921906,
+        "peak_tree_rss": 306442240,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:09.446607+00:00",
+          "disk_free": 128539029504,
+          "MemAvailable": 39056551936,
+          "processes": [
+            {
+              "pid": 2307642,
+              "ppid": 2307612,
+              "pgid": 2307642,
+              "sid": 2307642,
+              "start_ticks": 139181292,
+              "rss": 18743296,
+              "swap": 0
+            },
+            {
+              "pid": 2307643,
+              "ppid": 2307642,
+              "pgid": 2307642,
+              "sid": 2307642,
+              "start_ticks": 139181294,
+              "rss": 287698944,
+              "swap": 0
+            }
+          ],
+          "job_rss": 306442240,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-row-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 127841,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280620
+        },
+        "counts": {
+          "cycles:u": 432819391,
+          "instructions:u": 115033908,
+          "mem_inst_retired.stlb_miss_loads:u": 8826520,
+          "mem_inst_retired.stlb_miss_stores:u": 236
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 63.9205,
+          "cpi": 3.7625374859037217,
+          "retired_read_write_stlb_miss_mpki": 76.7317754691947
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:09 2026\n\n432819391;;cycles:u;127874235;100.00;;\n115033908;;instructions:u;127874235;100.00;;\n8826520;;mem_inst_retired.stlb_miss_loads:u;127874235;100.00;;\n236;;mem_inst_retired.stlb_miss_stores:u;127874235;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:10.275776+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-row-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5763058890588582,
+        "peak_tree_rss": 306556928,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:10.025295+00:00",
+          "disk_free": 128538972160,
+          "MemAvailable": 39055761408,
+          "processes": [
+            {
+              "pid": 2307644,
+              "ppid": 2307612,
+              "pgid": 2307644,
+              "sid": 2307644,
+              "start_ticks": 139181350,
+              "rss": 18804736,
+              "swap": 0
+            },
+            {
+              "pid": 2307645,
+              "ppid": 2307644,
+              "pgid": 2307644,
+              "sid": 2307644,
+              "start_ticks": 139181352,
+              "rss": 287752192,
+              "swap": 0
+            }
+          ],
+          "job_rss": 306556928,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen32-ffn-row-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 5120,
+          "N": 27648,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 283115520,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 283115520,
+            "Rss": 283115520,
+            "Size": 283115520,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 155888,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 280452
+        },
+        "counts": {
+          "cycles:u": 527991900,
+          "instructions:u": 115033936,
+          "mem_inst_retired.stlb_miss_loads:u": 47,
+          "mem_inst_retired.stlb_miss_stores:u": 3
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 77.944,
+          "cpi": 4.589879459570956,
+          "retired_read_write_stlb_miss_mpki": 0.00043465434408851314
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen32-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:10 2026\n\n527991900;;cycles:u;155918606;100.00;;\n115033936;;instructions:u;155918606;100.00;;\n47;;mem_inst_retired.stlb_miss_loads:u;155918606;100.00;;\n3;;mem_inst_retired.stlb_miss_stores:u;155918606;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:10.852201+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen32-ffn-row-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "5120",
+          "27648",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.573513942072168,
+        "peak_tree_rss": 306511872,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:10.601688+00:00",
+          "disk_free": 128538836992,
+          "MemAvailable": 38970970112,
+          "processes": [
+            {
+              "pid": 2307646,
+              "ppid": 2307612,
+              "pgid": 2307646,
+              "sid": 2307646,
+              "start_ticks": 139181408,
+              "rss": 18755584,
+              "swap": 0
+            },
+            {
+              "pid": 2307647,
+              "ppid": 2307646,
+              "pgid": 2307646,
+              "sid": 2307646,
+              "start_ticks": 139181410,
+              "rss": 287756288,
+              "swap": 0
+            }
+          ],
+          "job_rss": 306511872,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-column-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 57200,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477288
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 28.6
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:11.427384+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5723040390294045,
+        "peak_tree_rss": 413159424,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:11.177087+00:00",
+          "disk_free": 128538791936,
+          "MemAvailable": 38961029120,
+          "processes": [
+            {
+              "pid": 2307648,
+              "ppid": 2307612,
+              "pgid": 2307648,
+              "sid": 2307648,
+              "start_ticks": 139181466,
+              "rss": 413159424,
+              "swap": 0
+            }
+          ],
+          "job_rss": 413159424,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-column-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 54022,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477060
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 27.011
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:12.003246+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5735197570174932,
+        "peak_tree_rss": 488644608,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:11.752784+00:00",
+          "disk_free": 128538673152,
+          "MemAvailable": 38811586560,
+          "processes": [
+            {
+              "pid": 2307649,
+              "ppid": 2307612,
+              "pgid": 2307649,
+              "sid": 2307649,
+              "start_ticks": 139181523,
+              "rss": 488644608,
+              "swap": 0
+            }
+          ],
+          "job_rss": 488644608,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-column-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 53081,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477060
+        },
+        "counts": {
+          "cycles:u": 197828646,
+          "instructions:u": 152216957,
+          "dtlb_load_misses.stlb_hit:u": 139,
+          "dtlb_load_misses.walk_completed:u": 1,
+          "dtlb_load_misses.walk_active:u": 578,
+          "dtlb_load_misses.walk_pending:u": 578
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 26.5405,
+          "cpi": 1.2996491974281157,
+          "read_l1_path_proxy_mpki": 0.0009197398421254736,
+          "read_stlb_hit_mpki": 0.0009131702718245773,
+          "read_ptw_pki": 6.56957030089624e-06,
+          "read_wcpi": 3.7972116339180266e-06,
+          "read_walker_active_fraction": 2.92172044689625e-06,
+          "read_walks_per_gemv": 0.5
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:12 2026\n\n197828646;;cycles:u;53099316;100.00;;\n152216957;;instructions:u;53099316;100.00;;\n139;;dtlb_load_misses.stlb_hit:u;53099316;100.00;;\n1;;dtlb_load_misses.walk_completed:u;53099316;100.00;;\n578;;dtlb_load_misses.walk_active:u;53099316;100.00;;\n578;;dtlb_load_misses.walk_pending:u;53099316;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:12.580524+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-column-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5745688879396766,
+        "peak_tree_rss": 477839360,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:12.329966+00:00",
+          "disk_free": 128538615808,
+          "MemAvailable": 38899843072,
+          "processes": [
+            {
+              "pid": 2307651,
+              "ppid": 2307612,
+              "pgid": 2307651,
+              "sid": 2307651,
+              "start_ticks": 139181581,
+              "rss": 18821120,
+              "swap": 0
+            },
+            {
+              "pid": 2307652,
+              "ppid": 2307651,
+              "pgid": 2307651,
+              "sid": 2307651,
+              "start_ticks": 139181583,
+              "rss": 459018240,
+              "swap": 0
+            }
+          ],
+          "job_rss": 477839360,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-column-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 56377,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477284
+        },
+        "counts": {
+          "cycles:u": 214930945,
+          "instructions:u": 152216961,
+          "dtlb_load_misses.stlb_hit:u": 56251,
+          "dtlb_load_misses.walk_completed:u": 44644,
+          "dtlb_load_misses.walk_active:u": 1074964,
+          "dtlb_load_misses.walk_pending:u": 2230249
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 28.1885,
+          "cpi": 1.4120039159105273,
+          "read_l1_path_proxy_mpki": 0.6628367780907148,
+          "read_stlb_hit_mpki": 0.36954488928470985,
+          "read_ptw_pki": 0.293291888806005,
+          "read_wcpi": 0.007062051383354053,
+          "read_walker_active_fraction": 0.005001438950542929,
+          "read_walks_per_gemv": 22322.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:12 2026\n\n214930945;;cycles:u;56408125;100.00;;\n152216961;;instructions:u;56408125;100.00;;\n56251;;dtlb_load_misses.stlb_hit:u;56408125;100.00;;\n44644;;dtlb_load_misses.walk_completed:u;56408125;100.00;;\n1074964;;dtlb_load_misses.walk_active:u;56408125;100.00;;\n2230249;;dtlb_load_misses.walk_pending:u;56408125;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:13.158848+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-column-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5753050548955798,
+        "peak_tree_rss": 411811840,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:12.908472+00:00",
+          "disk_free": 128538488832,
+          "MemAvailable": 39001817088,
+          "processes": [
+            {
+              "pid": 2307653,
+              "ppid": 2307612,
+              "pgid": 2307653,
+              "sid": 2307653,
+              "start_ticks": 139181639,
+              "rss": 18939904,
+              "swap": 0
+            },
+            {
+              "pid": 2307654,
+              "ppid": 2307653,
+              "pgid": 2307653,
+              "sid": 2307653,
+              "start_ticks": 139181640,
+              "rss": 392871936,
+              "swap": 0
+            }
+          ],
+          "job_rss": 411811840,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-column-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 56716,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477292
+        },
+        "counts": {
+          "cycles:u": 205456494,
+          "instructions:u": 152216960,
+          "mem_inst_retired.stlb_miss_loads:u": 44380,
+          "mem_inst_retired.stlb_miss_stores:u": 101
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 28.358,
+          "cpi": 1.34976085450662,
+          "retired_read_write_stlb_miss_mpki": 0.29222105079486543
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:13 2026\n\n205456494;;cycles:u;56748200;100.00;;\n152216960;;instructions:u;56748200;100.00;;\n44380;;mem_inst_retired.stlb_miss_loads:u;56748200;100.00;;\n101;;mem_inst_retired.stlb_miss_stores:u;56748200;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:13.734348+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-column-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5725484050344676,
+        "peak_tree_rss": 425766912,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:13.483984+00:00",
+          "disk_free": 128538431488,
+          "MemAvailable": 38993399808,
+          "processes": [
+            {
+              "pid": 2307655,
+              "ppid": 2307612,
+              "pgid": 2307655,
+              "sid": 2307655,
+              "start_ticks": 139181696,
+              "rss": 18898944,
+              "swap": 0
+            },
+            {
+              "pid": 2307656,
+              "ppid": 2307655,
+              "pgid": 2307655,
+              "sid": 2307655,
+              "start_ticks": 139181698,
+              "rss": 406867968,
+              "swap": 0
+            }
+          ],
+          "job_rss": 425766912,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-column-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 54419,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477052
+        },
+        "counts": {
+          "cycles:u": 192199335,
+          "instructions:u": 152216959,
+          "mem_inst_retired.stlb_miss_loads:u": 4,
+          "mem_inst_retired.stlb_miss_stores:u": 4
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 27.2095,
+          "cpi": 1.2626670264776476,
+          "retired_read_write_stlb_miss_mpki": 5.255656171662186e-05
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:13 2026\n\n192199335;;cycles:u;54438698;100.00;;\n152216959;;instructions:u;54438698;100.00;;\n4;;mem_inst_retired.stlb_miss_loads:u;54438698;100.00;;\n4;;mem_inst_retired.stlb_miss_stores:u;54438698;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:14.310237+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-column-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.5729982231277972,
+        "peak_tree_rss": 507244544,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:14.059768+00:00",
+          "disk_free": 128538382336,
+          "MemAvailable": 38839406592,
+          "processes": [
+            {
+              "pid": 2307657,
+              "ppid": 2307612,
+              "pgid": 2307657,
+              "sid": 2307657,
+              "start_ticks": 139181754,
+              "rss": 18874368,
+              "swap": 0
+            },
+            {
+              "pid": 2307658,
+              "ppid": 2307657,
+              "pgid": 2307657,
+              "sid": 2307657,
+              "start_ticks": 139181756,
+              "rss": 488370176,
+              "swap": 0
+            }
+          ],
+          "job_rss": 507244544,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-row-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 247995,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477292
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 123.9975
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:15.176190+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.8629719540476799,
+        "peak_tree_rss": 489111552,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:14.925701+00:00",
+          "disk_free": 128538202112,
+          "MemAvailable": 38863224832,
+          "processes": [
+            {
+              "pid": 2307659,
+              "ppid": 2307612,
+              "pgid": 2307659,
+              "sid": 2307659,
+              "start_ticks": 139181811,
+              "rss": 489111552,
+              "swap": 0
+            }
+          ],
+          "job_rss": 489111552,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-row-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 257451,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477056
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 128.7255
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:16.034430+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.8550799188669771,
+        "peak_tree_rss": 489103360,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:15.784020+00:00",
+          "disk_free": 128538079232,
+          "MemAvailable": 38789472256,
+          "processes": [
+            {
+              "pid": 2307660,
+              "ppid": 2307612,
+              "pgid": 2307660,
+              "sid": 2307660,
+              "start_ticks": 139181898,
+              "rss": 489103360,
+              "swap": 0
+            }
+          ],
+          "job_rss": 489103360,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-row-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 256864,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 477060
+        },
+        "counts": {
+          "cycles:u": 869695200,
+          "instructions:u": 196824166,
+          "dtlb_load_misses.stlb_hit:u": 1486444,
+          "dtlb_load_misses.walk_completed:u": 178,
+          "dtlb_load_misses.walk_active:u": 5015,
+          "dtlb_load_misses.walk_pending:u": 12780
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 128.432,
+          "cpi": 4.418640341145914,
+          "read_l1_path_proxy_mpki": 7.553046103088785,
+          "read_stlb_hit_mpki": 7.552141742594759,
+          "read_ptw_pki": 0.0009043604940259216,
+          "read_wcpi": 2.5479594817640432e-05,
+          "read_walker_active_fraction": 5.7663880403157334e-06,
+          "read_walks_per_gemv": 89.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:16 2026\n\n869695200;;cycles:u;256891687;100.00;;\n196824166;;instructions:u;256891687;100.00;;\n1486444;;dtlb_load_misses.stlb_hit:u;256891687;100.00;;\n178;;dtlb_load_misses.walk_completed:u;256891687;100.00;;\n5015;;dtlb_load_misses.walk_active:u;256891687;100.00;;\n12780;;dtlb_load_misses.walk_pending:u;256891687;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:16.894114+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-row-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.8569474758114666,
+        "peak_tree_rss": 508108800,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:16.643677+00:00",
+          "disk_free": 128538030080,
+          "MemAvailable": 38817099776,
+          "processes": [
+            {
+              "pid": 2307663,
+              "ppid": 2307612,
+              "pgid": 2307663,
+              "sid": 2307663,
+              "start_ticks": 139181984,
+              "rss": 19001344,
+              "swap": 0
+            },
+            {
+              "pid": 2307664,
+              "ppid": 2307663,
+              "pgid": 2307663,
+              "sid": 2307663,
+              "start_ticks": 139181986,
+              "rss": 489107456,
+              "swap": 0
+            }
+          ],
+          "job_rss": 508108800,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-row-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 248084,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477280
+        },
+        "counts": {
+          "cycles:u": 839383496,
+          "instructions:u": 196824156,
+          "dtlb_load_misses.stlb_hit:u": 1591167,
+          "dtlb_load_misses.walk_completed:u": 15112882,
+          "dtlb_load_misses.walk_active:u": 547666425,
+          "dtlb_load_misses.walk_pending:u": 1274299625
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 124.042,
+          "cpi": 4.264636582513784,
+          "read_l1_path_proxy_mpki": 84.86788074935274,
+          "read_stlb_hit_mpki": 8.084205883753414,
+          "read_ptw_pki": 76.78367486559932,
+          "read_wcpi": 2.7825163136988125,
+          "read_walker_active_fraction": 0.6524627034125055,
+          "read_walks_per_gemv": 7556441.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:16 2026\n\n839383496;;cycles:u;248119991;100.00;;\n196824156;;instructions:u;248119991;100.00;;\n1591167;;dtlb_load_misses.stlb_hit:u;248119991;100.00;;\n15112882;;dtlb_load_misses.walk_completed:u;248119991;100.00;;\n547666425;;dtlb_load_misses.walk_active:u;248119991;100.00;;\n1274299625;;dtlb_load_misses.walk_pending:u;248119991;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:17.752529+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-row-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.855495713185519,
+        "peak_tree_rss": 508039168,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:17.502047+00:00",
+          "disk_free": 128537903104,
+          "MemAvailable": 38862368768,
+          "processes": [
+            {
+              "pid": 2307665,
+              "ppid": 2307612,
+              "pgid": 2307665,
+              "sid": 2307665,
+              "start_ticks": 139182070,
+              "rss": 18939904,
+              "swap": 0
+            },
+            {
+              "pid": 2307666,
+              "ppid": 2307665,
+              "pgid": 2307665,
+              "sid": 2307665,
+              "start_ticks": 139182072,
+              "rss": 489099264,
+              "swap": 0
+            }
+          ],
+          "job_rss": 508039168,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-row-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 248022,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 477292
+        },
+        "counts": {
+          "cycles:u": 841403856,
+          "instructions:u": 196824156,
+          "mem_inst_retired.stlb_miss_loads:u": 15106977,
+          "mem_inst_retired.stlb_miss_stores:u": 427
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 124.011,
+          "cpi": 4.274901379483116,
+          "retired_read_write_stlb_miss_mpki": 76.75584291594778
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:17 2026\n\n841403856;;cycles:u;248044761;100.00;;\n196824156;;instructions:u;248044761;100.00;;\n15106977;;mem_inst_retired.stlb_miss_loads:u;248044761;100.00;;\n427;;mem_inst_retired.stlb_miss_stores:u;248044761;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:18.605031+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-row-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.8493270890321583,
+        "peak_tree_rss": 507645952,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:18.354585+00:00",
+          "disk_free": 128537772032,
+          "MemAvailable": 38861451264,
+          "processes": [
+            {
+              "pid": 2307667,
+              "ppid": 2307612,
+              "pgid": 2307667,
+              "sid": 2307667,
+              "start_ticks": 139182156,
+              "rss": 18538496,
+              "swap": 0
+            },
+            {
+              "pid": 2307668,
+              "ppid": 2307667,
+              "pgid": 2307667,
+              "sid": 2307667,
+              "start_ticks": 139182158,
+              "rss": 489107456,
+              "swap": 0
+            }
+          ],
+          "job_rss": 507645952,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-qwen72-ffn-row-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 8192,
+          "N": 29568,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 484442112,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 484442112,
+            "Rss": 484442112,
+            "Size": 484442112,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 257578,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 477068
+        },
+        "counts": {
+          "cycles:u": 872022772,
+          "instructions:u": 196824165,
+          "mem_inst_retired.stlb_miss_loads:u": 145,
+          "mem_inst_retired.stlb_miss_stores:u": 6
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 128.789,
+          "cpi": 4.430466005025348,
+          "retired_read_write_stlb_miss_mpki": 0.0007671822207400194
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "qwen72-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:18 2026\n\n872022772;;cycles:u;257591857;100.00;;\n196824165;;instructions:u;257591857;100.00;;\n145;;mem_inst_retired.stlb_miss_loads:u;257591857;100.00;;\n6;;mem_inst_retired.stlb_miss_stores:u;257591857;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:19.461259+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-qwen72-ffn-row-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "8192",
+          "29568",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 0.8529250868596137,
+        "peak_tree_rss": 507981824,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:19.210801+00:00",
+          "disk_free": 128537636864,
+          "MemAvailable": 38804131840,
+          "processes": [
+            {
+              "pid": 2307669,
+              "ppid": 2307612,
+              "pgid": 2307669,
+              "sid": 2307669,
+              "start_ticks": 139182241,
+              "rss": 18866176,
+              "swap": 0
+            },
+            {
+              "pid": 2307670,
+              "ppid": 2307669,
+              "pgid": 2307669,
+              "sid": 2307669,
+              "start_ticks": 139182243,
+              "rss": 489115648,
+              "swap": 0
+            }
+          ],
+          "job_rss": 507981824,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-column-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 200745,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 1708404
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 100.3725
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:21.449178+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 1.9847102710045874,
+        "peak_tree_rss": 1749667840,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:21.198886+00:00",
+          "disk_free": 128537432064,
+          "MemAvailable": 37880045568,
+          "processes": [
+            {
+              "pid": 2307671,
+              "ppid": 2307612,
+              "pgid": 2307671,
+              "sid": 2307671,
+              "start_ticks": 139182327,
+              "rss": 520863744,
+              "swap": 0
+            }
+          ],
+          "job_rss": 520863744,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-column-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 315654,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 1708352
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 157.827
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:23.173326+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 1.7214008220471442,
+        "peak_tree_rss": 1749725184,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:22.922799+00:00",
+          "disk_free": 128537321472,
+          "MemAvailable": 37638868992,
+          "processes": [
+            {
+              "pid": 2307672,
+              "ppid": 2307612,
+              "pgid": 2307672,
+              "sid": 2307672,
+              "start_ticks": 139182525,
+              "rss": 1749725184,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1749725184,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-column-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 208568,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 2,
+          "max_rss_kib": 1708400
+        },
+        "counts": {
+          "cycles:u": 776188379,
+          "instructions:u": 546751513,
+          "dtlb_load_misses.stlb_hit:u": 161,
+          "dtlb_load_misses.walk_completed:u": 6,
+          "dtlb_load_misses.walk_active:u": 1951,
+          "dtlb_load_misses.walk_pending:u": 2102
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 104.284,
+          "cpi": 1.419636453754084,
+          "read_l1_path_proxy_mpki": 0.00030544039847951916,
+          "read_stlb_hit_mpki": 0.0002944664919473209,
+          "read_ptw_pki": 1.0973906532198293e-05,
+          "read_wcpi": 3.5683486073864783e-06,
+          "read_walker_active_fraction": 2.5135650736146874e-06,
+          "read_walks_per_gemv": 3.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:23 2026\n\n776188379;;cycles:u;208590314;100.00;;\n546751513;;instructions:u;208590314;100.00;;\n161;;dtlb_load_misses.stlb_hit:u;208590314;100.00;;\n6;;dtlb_load_misses.walk_completed:u;208590314;100.00;;\n1951;;dtlb_load_misses.walk_active:u;208590314;100.00;;\n2102;;dtlb_load_misses.walk_pending:u;208590314;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:24.613523+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-column-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 1.4369523879140615,
+        "peak_tree_rss": 1768108032,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:24.363018+00:00",
+          "disk_free": 128537198592,
+          "MemAvailable": 37640826880,
+          "processes": [
+            {
+              "pid": 2307674,
+              "ppid": 2307612,
+              "pgid": 2307674,
+              "sid": 2307674,
+              "start_ticks": 139182698,
+              "rss": 18796544,
+              "swap": 0
+            },
+            {
+              "pid": 2307675,
+              "ppid": 2307674,
+              "pgid": 2307674,
+              "sid": 2307674,
+              "start_ticks": 139182700,
+              "rss": 1749311488,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1768108032,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-column-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 200124,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 1708412
+        },
+        "counts": {
+          "cycles:u": 753033917,
+          "instructions:u": 546751505,
+          "dtlb_load_misses.stlb_hit:u": 109701,
+          "dtlb_load_misses.walk_completed:u": 80188,
+          "dtlb_load_misses.walk_active:u": 2557979,
+          "dtlb_load_misses.walk_pending:u": 5259404
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 100.062,
+          "cpi": 1.3772873236078245,
+          "read_l1_path_proxy_mpki": 0.3473040279971429,
+          "read_stlb_hit_mpki": 0.20064142301720778,
+          "read_ptw_pki": 0.14666260497993508,
+          "read_wcpi": 0.004678503811342961,
+          "read_walker_active_fraction": 0.0033968974600648697,
+          "read_walks_per_gemv": 40094.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:24 2026\n\n753033917;;cycles:u;200151218;100.00;;\n546751505;;instructions:u;200151218;100.00;;\n109701;;dtlb_load_misses.stlb_hit:u;200151218;100.00;;\n80188;;dtlb_load_misses.walk_completed:u;200151218;100.00;;\n2557979;;dtlb_load_misses.walk_active:u;200151218;100.00;;\n5259404;;dtlb_load_misses.walk_pending:u;200151218;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:26.618053+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-column-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.001089118188247,
+        "peak_tree_rss": 1768517632,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:26.367739+00:00",
+          "disk_free": 128536969216,
+          "MemAvailable": 38394142720,
+          "processes": [
+            {
+              "pid": 2307676,
+              "ppid": 2307612,
+              "pgid": 2307676,
+              "sid": 2307676,
+              "start_ticks": 139182842,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-column-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 197137,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 1708396
+        },
+        "counts": {
+          "cycles:u": 804673802,
+          "instructions:u": 546751501,
+          "mem_inst_retired.stlb_miss_loads:u": 80222,
+          "mem_inst_retired.stlb_miss_stores:u": 248
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 98.5685,
+          "cpi": 1.47173588097749,
+          "retired_read_write_stlb_miss_mpki": 0.147178379671243
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:26 2026\n\n804673802;;cycles:u;197164260;100.00;;\n546751501;;instructions:u;197164260;100.00;;\n80222;;mem_inst_retired.stlb_miss_loads:u;197164260;100.00;;\n248;;mem_inst_retired.stlb_miss_stores:u;197164260;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:28.620323+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-column-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 1.9991461329627782,
+        "peak_tree_rss": 1768488960,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:28.369937+00:00",
+          "disk_free": 128536764416,
+          "MemAvailable": 38527188992,
+          "processes": [
+            {
+              "pid": 2307678,
+              "ppid": 2307612,
+              "pgid": 2307678,
+              "sid": 2307678,
+              "start_ticks": 139183042,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-column-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 204937,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 1708352
+        },
+        "counts": {
+          "cycles:u": 842358507,
+          "instructions:u": 546751509,
+          "mem_inst_retired.stlb_miss_loads:u": 8,
+          "mem_inst_retired.stlb_miss_stores:u": 12
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 102.4685,
+          "cpi": 1.540660598341394,
+          "retired_read_write_stlb_miss_mpki": 3.65796887082757e-05
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:28 2026\n\n842358507;;cycles:u;204975956;100.00;;\n546751509;;instructions:u;204975956;100.00;;\n8;;mem_inst_retired.stlb_miss_loads:u;204975956;100.00;;\n12;;mem_inst_retired.stlb_miss_stores:u;204975956;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:30.057568+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-column-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 1.4338964028283954,
+        "peak_tree_rss": 1768632320,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:29.807108+00:00",
+          "disk_free": 128536580096,
+          "MemAvailable": 37611827200,
+          "processes": [
+            {
+              "pid": 2307680,
+              "ppid": 2307612,
+              "pgid": 2307680,
+              "sid": 2307680,
+              "start_ticks": 139183243,
+              "rss": 18911232,
+              "swap": 0
+            },
+            {
+              "pid": 2307681,
+              "ppid": 2307680,
+              "pgid": 2307680,
+              "sid": 2307680,
+              "start_ticks": 139183245,
+              "rss": 1749721088,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1768632320,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-row-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 832356,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 2,
+          "max_rss_kib": 1708372
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 416.178
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:32.913715+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.852795567829162,
+        "peak_tree_rss": 1749766144,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:32.663413+00:00",
+          "disk_free": 128536375296,
+          "MemAvailable": 37580460032,
+          "processes": [
+            {
+              "pid": 2307682,
+              "ppid": 2307612,
+              "pgid": 2307682,
+              "sid": 2307682,
+              "start_ticks": 139183386,
+              "rss": 1749766144,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1749766144,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-row-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 1275869,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 2,
+          "max_rss_kib": 1708364
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 637.9345
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:36.067346+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 3.1507300259545445,
+        "peak_tree_rss": 1749737472,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:35.816923+00:00",
+          "disk_free": 128536186880,
+          "MemAvailable": 37613506560,
+          "processes": [
+            {
+              "pid": 2307684,
+              "ppid": 2307612,
+              "pgid": 2307684,
+              "sid": 2307684,
+              "start_ticks": 139183672,
+              "rss": 1749737472,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1749737472,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-row-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 1270744,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 1708356
+        },
+        "counts": {
+          "cycles:u": 5190994040,
+          "instructions:u": 708872747,
+          "dtlb_load_misses.stlb_hit:u": 7492914,
+          "dtlb_load_misses.walk_completed:u": 1147077,
+          "dtlb_load_misses.walk_active:u": 33973491,
+          "dtlb_load_misses.walk_pending:u": 70959628
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 635.372,
+          "cpi": 7.322885612359421,
+          "read_l1_path_proxy_mpki": 12.188352615564723,
+          "read_stlb_hit_mpki": 10.57018206964585,
+          "read_ptw_pki": 1.6181705459188713,
+          "read_wcpi": 0.047926078613937745,
+          "read_walker_active_fraction": 0.006544698517896969,
+          "read_walks_per_gemv": 573538.5
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:36 2026\n\n5190994040;;cycles:u;1270784401;100.00;;\n708872747;;instructions:u;1270784401;100.00;;\n7492914;;dtlb_load_misses.stlb_hit:u;1270784401;100.00;;\n1147077;;dtlb_load_misses.walk_completed:u;1270784401;100.00;;\n33973491;;dtlb_load_misses.walk_active:u;1270784401;100.00;;\n70959628;;dtlb_load_misses.walk_pending:u;1270784401;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:39.222986+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-row-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 3.15233459090814,
+        "peak_tree_rss": 1768566784,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:38.972563+00:00",
+          "disk_free": 128535859200,
+          "MemAvailable": 37626884096,
+          "processes": [
+            {
+              "pid": 2307685,
+              "ppid": 2307612,
+              "pgid": 2307685,
+              "sid": 2307685,
+              "start_ticks": 139183987,
+              "rss": 18841600,
+              "swap": 0
+            },
+            {
+              "pid": 2307686,
+              "ppid": 2307685,
+              "pgid": 2307685,
+              "sid": 2307685,
+              "start_ticks": 139183989,
+              "rss": 1749725184,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1768566784,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-row-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 867065,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 1708396
+        },
+        "counts": {
+          "cycles:u": 3541178369,
+          "instructions:u": 708872343,
+          "dtlb_load_misses.stlb_hit:u": 4250349,
+          "dtlb_load_misses.walk_completed:u": 54479136,
+          "dtlb_load_misses.walk_active:u": 2378801432,
+          "dtlb_load_misses.walk_pending:u": 5056018713
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 433.5325,
+          "cpi": 4.9955092817043365,
+          "read_l1_path_proxy_mpki": 82.84916964238228,
+          "read_stlb_hit_mpki": 5.99593007397102,
+          "read_ptw_pki": 76.85323956841127,
+          "read_wcpi": 3.3557543265586256,
+          "read_walker_active_fraction": 0.6717541970843321,
+          "read_walks_per_gemv": 27239568.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:39 2026\n\n3541178369;;cycles:u;867101398;100.00;;\n708872343;;instructions:u;867101398;100.00;;\n4250349;;dtlb_load_misses.stlb_hit:u;867101398;100.00;;\n54479136;;dtlb_load_misses.walk_completed:u;867101398;100.00;;\n2378801432;;dtlb_load_misses.walk_active:u;867101398;100.00;;\n5056018713;;dtlb_load_misses.walk_pending:u;867101398;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:42.077619+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-row-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.8511023570317775,
+        "peak_tree_rss": 1768644608,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:41.827280+00:00",
+          "disk_free": 128535576576,
+          "MemAvailable": 37596344320,
+          "processes": [
+            {
+              "pid": 2307687,
+              "ppid": 2307612,
+              "pgid": 2307687,
+              "sid": 2307687,
+              "start_ticks": 139184303,
+              "rss": 18919424,
+              "swap": 0
+            },
+            {
+              "pid": 2307688,
+              "ppid": 2307687,
+              "pgid": 2307687,
+              "sid": 2307687,
+              "start_ticks": 139184305,
+              "rss": 1749725184,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1768644608,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-row-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 834311,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 2,
+          "max_rss_kib": 1708400
+        },
+        "counts": {
+          "cycles:u": 3407426072,
+          "instructions:u": 708872312,
+          "mem_inst_retired.stlb_miss_loads:u": 54456618,
+          "mem_inst_retired.stlb_miss_stores:u": 575
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 417.1555,
+          "cpi": 4.80682629906414,
+          "retired_read_write_stlb_miss_mpki": 76.82228813022111
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:42 2026\n\n3407426072;;cycles:u;834342128;100.00;;\n708872312;;instructions:u;834342128;100.00;;\n54456618;;mem_inst_retired.stlb_miss_loads:u;834342128;100.00;;\n575;;mem_inst_retired.stlb_miss_stores:u;834342128;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:44.921080+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-row-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.8399642119184136,
+        "peak_tree_rss": 1768390656,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:44.670725+00:00",
+          "disk_free": 128535371776,
+          "MemAvailable": 37582553088,
+          "processes": [
+            {
+              "pid": 2307690,
+              "ppid": 2307612,
+              "pgid": 2307690,
+              "sid": 2307690,
+              "start_ticks": 139184588,
+              "rss": 18661376,
+              "swap": 0
+            },
+            {
+              "pid": 2307691,
+              "ppid": 2307690,
+              "pgid": 2307690,
+              "sid": 2307690,
+              "start_ticks": 139184591,
+              "rss": 1749729280,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1768390656,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-llama405-ffn-row-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 16384,
+          "N": 53248,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 1744830464,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 1744830464,
+            "Rss": 1744830464,
+            "Size": 1744830464,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 1283108,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 1708360
+        },
+        "counts": {
+          "cycles:u": 5241344356,
+          "instructions:u": 708872760,
+          "mem_inst_retired.stlb_miss_loads:u": 1078590,
+          "mem_inst_retired.stlb_miss_stores:u": 17
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 641.554,
+          "cpi": 7.393914185671346,
+          "retired_read_write_stlb_miss_mpki": 1.5215805442996568
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "llama405-ffn"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:44 2026\n\n5241344356;;cycles:u;1283145815;100.00;;\n708872760;;instructions:u;1283145815;100.00;;\n1078590;;mem_inst_retired.stlb_miss_loads:u;1283145815;100.00;;\n17;;mem_inst_retired.stlb_miss_stores:u;1283145815;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:48.080101+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-llama405-ffn-row-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "16384",
+          "53248",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 3.1554174199700356,
+        "peak_tree_rss": 1768202240,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:47.829703+00:00",
+          "disk_free": 128535089152,
+          "MemAvailable": 37621837824,
+          "processes": [
+            {
+              "pid": 2307692,
+              "ppid": 2307612,
+              "pgid": 2307692,
+              "sid": 2307692,
+              "start_ticks": 139184873,
+              "rss": 18472960,
+              "swap": 0
+            },
+            {
+              "pid": 2307693,
+              "ppid": 2307692,
+              "pgid": 2307692,
+              "sid": 2307692,
+              "start_ticks": 139184875,
+              "rss": 1749729280,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1768202240,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-column-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 243340,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 2101332
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 121.67
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:50.367025+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.2831302939448506,
+        "peak_tree_rss": 2152321024,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:50.116566+00:00",
+          "disk_free": 128534888448,
+          "MemAvailable": 37263605760,
+          "processes": [
+            {
+              "pid": 2307733,
+              "ppid": 2307612,
+              "pgid": 2307733,
+              "sid": 2307733,
+              "start_ticks": 139185189,
+              "rss": 2152321024,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2152321024,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-column-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 380642,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 2101128
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 190.321
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:50:52.381599+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.0111694461666048,
+        "peak_tree_rss": 2152284160,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:52.131191+00:00",
+          "disk_free": 128534687744,
+          "MemAvailable": 37180190720,
+          "processes": [
+            {
+              "pid": 2307734,
+              "ppid": 2307612,
+              "pgid": 2307734,
+              "sid": 2307734,
+              "start_ticks": 139185417,
+              "rss": 2152284160,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2152284160,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-column-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 258954,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 2101124
+        },
+        "counts": {
+          "cycles:u": 1109079217,
+          "instructions:u": 672007243,
+          "dtlb_load_misses.stlb_hit:u": 472,
+          "dtlb_load_misses.walk_completed:u": 8,
+          "dtlb_load_misses.walk_active:u": 585,
+          "dtlb_load_misses.walk_pending:u": 2274
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 129.477,
+          "cpi": 1.6503977130496494,
+          "read_l1_path_proxy_mpki": 0.000714278015601686,
+          "read_stlb_hit_mpki": 0.0007023733820083246,
+          "read_ptw_pki": 1.1904633593361433e-05,
+          "read_wcpi": 8.705263315145548e-07,
+          "read_walker_active_fraction": 5.274645769509537e-07,
+          "read_walks_per_gemv": 4.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:52 2026\n\n1109079217;;cycles:u;258974214;100.00;;\n672007243;;instructions:u;258974214;100.00;;\n472;;dtlb_load_misses.stlb_hit:u;258974214;100.00;;\n8;;dtlb_load_misses.walk_completed:u;258974214;100.00;;\n585;;dtlb_load_misses.walk_active:u;258974214;100.00;;\n2274;;dtlb_load_misses.walk_pending:u;258974214;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:54.397573+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-column-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.012686932925135,
+        "peak_tree_rss": 2171314176,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:54.147239+00:00",
+          "disk_free": 128534474752,
+          "MemAvailable": 39371108352,
+          "processes": [
+            {
+              "pid": 2307736,
+              "ppid": 2307612,
+              "pgid": 2307736,
+              "sid": 2307736,
+              "start_ticks": 139185619,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-column-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 243385,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 2101292
+        },
+        "counts": {
+          "cycles:u": 993813463,
+          "instructions:u": 672007227,
+          "dtlb_load_misses.stlb_hit:u": 135271,
+          "dtlb_load_misses.walk_completed:u": 49642,
+          "dtlb_load_misses.walk_active:u": 2317863,
+          "dtlb_load_misses.walk_pending:u": 4372611
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 121.6925,
+          "cpi": 1.4788731773564692,
+          "read_l1_path_proxy_mpki": 0.275165195507637,
+          "read_stlb_hit_mpki": 0.20129396614361114,
+          "read_ptw_pki": 0.07387122936402588,
+          "read_wcpi": 0.0034491637989482516,
+          "read_walker_active_fraction": 0.002332291809574731,
+          "read_walks_per_gemv": 24821.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:54 2026\n\n993813463;;cycles:u;243421011;100.00;;\n672007227;;instructions:u;243421011;100.00;;\n135271;;dtlb_load_misses.stlb_hit:u;243421011;100.00;;\n49642;;dtlb_load_misses.walk_completed:u;243421011;100.00;;\n2317863;;dtlb_load_misses.walk_active:u;243421011;100.00;;\n4372611;;dtlb_load_misses.walk_pending:u;243421011;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:56.687073+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-column-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.286016806960106,
+        "peak_tree_rss": 2171125760,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:56.436688+00:00",
+          "disk_free": 128534286336,
+          "MemAvailable": 37283561472,
+          "processes": [
+            {
+              "pid": 2307738,
+              "ppid": 2307612,
+              "pgid": 2307738,
+              "sid": 2307738,
+              "start_ticks": 139185820,
+              "rss": 18845696,
+              "swap": 0
+            },
+            {
+              "pid": 2307739,
+              "ppid": 2307738,
+              "pgid": 2307738,
+              "sid": 2307738,
+              "start_ticks": 139185823,
+              "rss": 2152280064,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2171125760,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-column-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "column",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 243168,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 0,
+          "max_rss_kib": 2101292
+        },
+        "counts": {
+          "cycles:u": 992917331,
+          "instructions:u": 672007227,
+          "mem_inst_retired.stlb_miss_loads:u": 49227,
+          "mem_inst_retired.stlb_miss_stores:u": 79
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 121.584,
+          "cpi": 1.4775396619358083,
+          "retired_read_write_stlb_miss_mpki": 0.07337123474120019
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:56 2026\n\n992917331;;cycles:u;243201961;100.00;;\n672007227;;instructions:u;243201961;100.00;;\n49227;;mem_inst_retired.stlb_miss_loads:u;243201961;100.00;;\n79;;mem_inst_retired.stlb_miss_stores:u;243201961;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:50:58.974280+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-column-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "column",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 2.2833219941239804,
+        "peak_tree_rss": 2171183104,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:50:58.723964+00:00",
+          "disk_free": 128534102016,
+          "MemAvailable": 37295304704,
+          "processes": [
+            {
+              "pid": 2307740,
+              "ppid": 2307612,
+              "pgid": 2307740,
+              "sid": 2307740,
+              "start_ticks": 139186049,
+              "rss": 18898944,
+              "swap": 0
+            },
+            {
+              "pid": 2307741,
+              "ppid": 2307740,
+              "pgid": 2307740,
+              "sid": 2307740,
+              "start_ticks": 139186051,
+              "rss": 2152284160,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2171183104,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-column-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "column",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 253470,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 2101168
+        },
+        "counts": {
+          "cycles:u": 1085548209,
+          "instructions:u": 672007239,
+          "mem_inst_retired.stlb_miss_loads:u": 9,
+          "mem_inst_retired.stlb_miss_stores:u": 13
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 126.735,
+          "cpi": 1.615381719124606,
+          "retired_read_write_stlb_miss_mpki": 3.2737742576609356e-05
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:50:58 2026\n\n1085548209;;cycles:u;253500052;100.00;;\n672007239;;instructions:u;253500052;100.00;;\n9;;mem_inst_retired.stlb_miss_loads:u;253500052;100.00;;\n13;;mem_inst_retired.stlb_miss_stores:u;253500052;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:51:00.695774+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-column-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "column",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 1.717380362097174,
+        "peak_tree_rss": 2171244544,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:00.445417+00:00",
+          "disk_free": 128533905408,
+          "MemAvailable": 37206786048,
+          "processes": [
+            {
+              "pid": 2307742,
+              "ppid": 2307612,
+              "pgid": 2307742,
+              "sid": 2307742,
+              "start_ticks": 139186278,
+              "rss": 18919424,
+              "swap": 0
+            },
+            {
+              "pid": 2307743,
+              "ppid": 2307742,
+              "pgid": 2307742,
+              "sid": 2307742,
+              "start_ticks": 139186280,
+              "rss": 2152325120,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2171244544,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-row-4k-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 1132940,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 1,
+          "max_rss_kib": 2101292
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 566.47
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:51:04.420055+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 3.7210291298106313,
+        "peak_tree_rss": 2152280064,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:04.169725+00:00",
+          "disk_free": 128533614592,
+          "MemAvailable": 38680743936,
+          "processes": [
+            {
+              "pid": 2307744,
+              "ppid": 2307612,
+              "pgid": 2307744,
+              "sid": 2307744,
+              "start_ticks": 139186450,
+              "rss": 0,
+              "swap": 0
+            }
+          ],
+          "job_rss": 0,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-row-thp-wall",
+        "group": "wall",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": false,
+          "measured_iterations": 2,
+          "wall_us": 3493505,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 0,
+          "involuntary_context_switches": 5,
+          "max_rss_kib": 2101100
+        },
+        "counts": null,
+        "metrics": {
+          "wall_ms_per_gemv": 1746.7525
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": null,
+      "run_result": {
+        "time": "2026-10-28T09:51:11.003144+00:00",
+        "argv": [
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 6.579321020981297,
+        "peak_tree_rss": 2152321024,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:10.752862+00:00",
+          "disk_free": 128533131264,
+          "MemAvailable": 37274161152,
+          "processes": [
+            {
+              "pid": 2307746,
+              "ppid": 2307612,
+              "pgid": 2307746,
+              "sid": 2307746,
+              "start_ticks": 139186823,
+              "rss": 2152321024,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2152321024,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-row-thp-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 3484429,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 5,
+          "max_rss_kib": 2101120
+        },
+        "counts": {
+          "cycles:u": 14235150403,
+          "instructions:u": 872440019,
+          "dtlb_load_misses.stlb_hit:u": 1715591,
+          "dtlb_load_misses.walk_completed:u": 1669878,
+          "dtlb_load_misses.walk_active:u": 75887316,
+          "dtlb_load_misses.walk_pending:u": 114332043
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 1742.2145,
+          "cpi": 16.31648032298711,
+          "read_l1_path_proxy_mpki": 3.8804604629215205,
+          "read_stlb_hit_mpki": 1.966428594101436,
+          "read_ptw_pki": 1.9140318688200844,
+          "read_wcpi": 0.08698284620985502,
+          "read_walker_active_fraction": 0.0053309809767803406,
+          "read_walks_per_gemv": 834939.0
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:51:11 2026\n\n14235150403;;cycles:u;3484475972;100.00;;\n872440019;;instructions:u;3484475972;100.00;;\n1715591;;dtlb_load_misses.stlb_hit:u;3484475972;100.00;;\n1669878;;dtlb_load_misses.walk_completed:u;3484475972;100.00;;\n75887316;;dtlb_load_misses.walk_active:u;3484475972;100.00;;\n114332043;;dtlb_load_misses.walk_pending:u;3484475972;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:51:17.579211+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-row-thp-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 6.572669277898967,
+        "peak_tree_rss": 2171170816,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:17.328904+00:00",
+          "disk_free": 128532619264,
+          "MemAvailable": 37337690112,
+          "processes": [
+            {
+              "pid": 2307764,
+              "ppid": 2307612,
+              "pgid": 2307764,
+              "sid": 2307764,
+              "start_ticks": 139187481,
+              "rss": 18894848,
+              "swap": 0
+            },
+            {
+              "pid": 2307765,
+              "ppid": 2307764,
+              "pgid": 2307764,
+              "sid": 2307764,
+              "start_ticks": 139187483,
+              "rss": 2152275968,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2171170816,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-row-4k-load_walk",
+        "group": "load_walk",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 1148404,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 2,
+          "max_rss_kib": 2101292
+        },
+        "counts": {
+          "cycles:u": 4689186156,
+          "instructions:u": 872437681,
+          "dtlb_load_misses.stlb_hit:u": 7282242,
+          "dtlb_load_misses.walk_completed:u": 67049505,
+          "dtlb_load_misses.walk_active:u": 3234381818,
+          "dtlb_load_misses.walk_pending:u": 9246843304
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 574.202,
+          "cpi": 5.374809293685241,
+          "read_l1_path_proxy_mpki": 85.20006485139425,
+          "read_stlb_hit_mpki": 8.347005360489467,
+          "read_ptw_pki": 76.85305949090477,
+          "read_wcpi": 3.707292667933264,
+          "read_walker_active_fraction": 0.6897533410699594,
+          "read_walks_per_gemv": 33524752.5
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:51:17 2026\n\n4689186156;;cycles:u;1148435700;100.00;;\n872437681;;instructions:u;1148435700;100.00;;\n7282242;;dtlb_load_misses.stlb_hit:u;1148435700;100.00;;\n67049505;;dtlb_load_misses.walk_completed:u;1148435700;100.00;;\n3234381818;;dtlb_load_misses.walk_active:u;1148435700;100.00;;\n9246843304;;dtlb_load_misses.walk_pending:u;1148435700;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:51:21.286841+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-row-4k-load_walk/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,dtlb_load_misses.stlb_hit:u,dtlb_load_misses.walk_completed:u,dtlb_load_misses.walk_active:u,dtlb_load_misses.walk_pending:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 3.703915659803897,
+        "peak_tree_rss": 2171183104,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:21.036523+00:00",
+          "disk_free": 128532295680,
+          "MemAvailable": 37320159232,
+          "processes": [
+            {
+              "pid": 2307767,
+              "ppid": 2307612,
+              "pgid": 2307767,
+              "sid": 2307767,
+              "start_ticks": 139188138,
+              "rss": 18903040,
+              "swap": 0
+            },
+            {
+              "pid": 2307768,
+              "ppid": 2307767,
+              "pgid": 2307767,
+              "sid": 2307767,
+              "start_ticks": 139188141,
+              "rss": 1438744576,
+              "swap": 0
+            }
+          ],
+          "job_rss": 1457647616,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-row-4k-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "row",
+          "policy": "4k",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 0,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 1148036,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 2,
+          "max_rss_kib": 2101292
+        },
+        "counts": {
+          "cycles:u": 4688756162,
+          "instructions:u": 872437681,
+          "mem_inst_retired.stlb_miss_loads:u": 67028885,
+          "mem_inst_retired.stlb_miss_stores:u": 500
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 574.018,
+          "cpi": 5.374316428682543,
+          "retired_read_write_stlb_miss_mpki": 76.8299976717764
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:51:21 2026\n\n4688756162;;cycles:u;1148068317;100.00;;\n872437681;;instructions:u;1148068317;100.00;;\n67028885;;mem_inst_retired.stlb_miss_loads:u;1148068317;100.00;;\n500;;mem_inst_retired.stlb_miss_stores:u;1148068317;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:51:24.997969+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-row-4k-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "row",
+          "4k",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 3.707351750927046,
+        "peak_tree_rss": 2171129856,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:24.747620+00:00",
+          "disk_free": 128531992576,
+          "MemAvailable": 37751394304,
+          "processes": [
+            {
+              "pid": 2307769,
+              "ppid": 2307612,
+              "pgid": 2307769,
+              "sid": 2307769,
+              "start_ticks": 139188509,
+              "rss": 18849792,
+              "swap": 0
+            },
+            {
+              "pid": 2307770,
+              "ppid": 2307769,
+              "pgid": 2307769,
+              "sid": 2307769,
+              "start_ticks": 139188511,
+              "rss": 685563904,
+              "swap": 0
+            }
+          ],
+          "job_rss": 704413696,
+          "job_swap": 0
+        }
+      }
+    },
+    {
+      "record": {
+        "name": "native-dense32768-row-thp-retired_combined",
+        "group": "retired_combined",
+        "case": {
+          "schema": "stage537-native-shape-v1",
+          "scope": "shape-derived GEMV only, custom AVX512 FP32 kernels with BF16 storage",
+          "M": 32768,
+          "N": 32768,
+          "layout": "row",
+          "policy": "thp",
+          "warmup": 1,
+          "measured": 2,
+          "payload_bytes": 2147483648,
+          "validation": "all outputs exact against independent double reference",
+          "matrix_before": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          },
+          "matrix_after": {
+            "AnonHugePages": 2147483648,
+            "Rss": 2147483648,
+            "Size": 2147483648,
+            "Swap": 0
+          }
+        },
+        "roi": {
+          "schema": "xeon-scientific-perf-roi-v1",
+          "completed": true,
+          "perf_controlled": true,
+          "measured_iterations": 2,
+          "wall_us": 3491549,
+          "minor_faults": 0,
+          "major_faults": 0,
+          "voluntary_context_switches": 2,
+          "involuntary_context_switches": 5,
+          "max_rss_kib": 2101120
+        },
+        "counts": {
+          "cycles:u": 14262069555,
+          "instructions:u": 872440025,
+          "mem_inst_retired.stlb_miss_loads:u": 1692232,
+          "mem_inst_retired.stlb_miss_stores:u": 7
+        },
+        "metrics": {
+          "wall_ms_per_gemv": 1745.7745,
+          "cpi": 16.347335228000343,
+          "retired_read_write_stlb_miss_mpki": 1.9396622707675522
+        },
+        "scope": "one predeclared pilot repetition; no confidence interval or full-model extrapolation",
+        "model_shape": "dense32768"
+      },
+      "original_perf_csv": "# started on Wed Oct 28 17:51:25 2026\n\n14262069555;;cycles:u;3491108730;100.00;;\n872440025;;instructions:u;3491108730;100.00;;\n1692232;;mem_inst_retired.stlb_miss_loads:u;3491108730;100.00;;\n7;;mem_inst_retired.stlb_miss_stores:u;3491108730;100.00;;\n",
+      "run_result": {
+        "time": "2026-10-28T09:51:31.571276+00:00",
+        "argv": [
+          "perf",
+          "stat",
+          "--no-big-num",
+          "-x",
+          ";",
+          "-o",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native-data/native-dense32768-row-thp-retired_combined/perf.csv",
+          "--delay=-1",
+          "--control=fd:3,6",
+          "-e",
+          "{cycles:u,instructions:u,mem_inst_retired.stlb_miss_loads:u,mem_inst_retired.stlb_miss_stores:u}",
+          "--",
+          "taskset",
+          "-c",
+          "2",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/native_shape",
+          "32768",
+          "32768",
+          "row",
+          "thp",
+          "1",
+          "2"
+        ],
+        "returncode": 0,
+        "seconds": 6.569556129164994,
+        "peak_tree_rss": 2170892288,
+        "failure": null,
+        "last_sample": {
+          "time": "2026-10-28T09:51:31.320972+00:00",
+          "disk_free": 128531611648,
+          "MemAvailable": 37279064064,
+          "processes": [
+            {
+              "pid": 2307772,
+              "ppid": 2307612,
+              "pgid": 2307772,
+              "sid": 2307772,
+              "start_ticks": 139188880,
+              "rss": 18616320,
+              "swap": 0
+            },
+            {
+              "pid": 2307773,
+              "ppid": 2307772,
+              "pgid": 2307772,
+              "sid": 2307772,
+              "start_ticks": 139188882,
+              "rss": 2152275968,
+              "swap": 0
+            }
+          ],
+          "job_rss": 2170892288,
+          "job_swap": 0
+        }
+      }
+    }
+  ]
+}

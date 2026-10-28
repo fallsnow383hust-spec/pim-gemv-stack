@@ -1,0 +1,387 @@
+{
+  "asan-ctest": {
+    "result": {
+      "time": "2026-10-28T09:41:01.974721+00:00",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan",
+        "--output-on-failure"
+      ],
+      "returncode": 8,
+      "seconds": 0.28784125996753573,
+      "peak_tree_rss": 18817024,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T09:41:01.722774+00:00",
+        "disk_free": 128579014656,
+        "MemAvailable": 39256002560,
+        "processes": [
+          {
+            "pid": 2307207,
+            "ppid": 2306630,
+            "pgid": 2307207,
+            "sid": 2307207,
+            "start_ticks": 139126549,
+            "rss": 18817024,
+            "swap": 0
+          }
+        ],
+        "job_rss": 18817024,
+        "job_swap": 0
+      }
+    },
+    "stdout": "Test project /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan\n    Start 1: bounded_pim_backend\n1/5 Test #1: bounded_pim_backend ...................***Failed    0.03 sec\n==2307208==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 0x02008fff7000 (errno: 12)\n==2307208==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v or ulimit -d\n\n    Start 2: actual_ooo_pim_contracts\n2/5 Test #2: actual_ooo_pim_contracts ..............***Failed    0.02 sec\n==2307209==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 0x02008fff7000 (errno: 12)\n==2307209==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v or ulimit -d\n\n    Start 3: native_physical_layout\n3/5 Test #3: native_physical_layout ................***Failed    0.02 sec\n==2307210==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 0x02008fff7000 (errno: 12)\n==2307210==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v or ulimit -d\n\n    Start 4: bounded_host_async_contracts\n4/5 Test #4: bounded_host_async_contracts ..........***Failed    0.01 sec\n==2307211==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 0x02008fff7000 (errno: 12)\n==2307211==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v or ulimit -d\n\n    Start 5: lossless_statistics_memory_contract\n5/5 Test #5: lossless_statistics_memory_contract ...***Failed    0.00 sec\n==2307212==ERROR: AddressSanitizer failed to allocate 0xdfff0001000 (15392894357504) bytes at address 0x02008fff7000 (errno: 12)\n==2307212==ReserveShadowMemoryRange failed while trying to map 0xdfff0001000 bytes. Perhaps you're using ulimit -v or ulimit -d\n\n\n0% tests passed, 5 tests failed out of 5\n\nTotal Test time (real) =   0.09 sec\n\nThe following tests FAILED:\n\t  1 - bounded_pim_backend (Failed)\n\t  2 - actual_ooo_pim_contracts (Failed)\n\t  3 - native_physical_layout (Failed)\n\t  4 - bounded_host_async_contracts (Failed)\n\t  5 - lossless_statistics_memory_contract (Failed)\n",
+    "stderr": "Errors while running CTest\n"
+  },
+  "asan-ctest-r2": {
+    "result": {
+      "time": "2026-10-28T09:43:40.717203+00:00",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "seconds": 8.25767445890233,
+      "peak_tree_rss": 318631936,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T09:43:40.466568+00:00",
+        "disk_free": 128567480320,
+        "MemAvailable": 39411617792,
+        "processes": [
+          {
+            "pid": 2307410,
+            "ppid": 2307409,
+            "pgid": 2307410,
+            "sid": 2307410,
+            "start_ticks": 139141626,
+            "rss": 19001344,
+            "swap": 0
+          },
+          {
+            "pid": 2307455,
+            "ppid": 2307410,
+            "pgid": 2307410,
+            "sid": 2307410,
+            "start_ticks": 139141857,
+            "rss": 23793664,
+            "swap": 0
+          }
+        ],
+        "job_rss": 42795008,
+        "job_swap": 0
+      }
+    },
+    "stdout": "Test project /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan\n    Start 1: bounded_pim_backend\n1/5 Test #1: bounded_pim_backend ...................   Passed    0.09 sec\n    Start 2: actual_ooo_pim_contracts\n2/5 Test #2: actual_ooo_pim_contracts ..............   Passed    1.28 sec\n    Start 3: native_physical_layout\n3/5 Test #3: native_physical_layout ................   Passed    0.77 sec\n    Start 4: bounded_host_async_contracts\n4/5 Test #4: bounded_host_async_contracts ..........   Passed    0.16 sec\n    Start 5: lossless_statistics_memory_contract\n5/5 Test #5: lossless_statistics_memory_contract ...   Passed    5.72 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   8.02 sec\n",
+    "stderr": ""
+  },
+  "asan-parametric-build-r2": {
+    "result": {
+      "time": "2026-10-28T10:05:15.637384+00:00",
+      "argv": [
+        "taskset",
+        "-c",
+        "2,3",
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan",
+        "-j",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 52.25643261615187,
+      "peak_tree_rss": 24543232,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T10:05:15.386839+00:00",
+        "disk_free": 128504356864,
+        "MemAvailable": 39273005056,
+        "processes": [
+          {
+            "pid": 2308568,
+            "ppid": 2308516,
+            "pgid": 2308568,
+            "sid": 2308568,
+            "start_ticks": 139266718,
+            "rss": 18690048,
+            "swap": 0
+          },
+          {
+            "pid": 2308569,
+            "ppid": 2308568,
+            "pgid": 2308568,
+            "sid": 2308568,
+            "start_ticks": 139266720,
+            "rss": 5853184,
+            "swap": 0
+          }
+        ],
+        "job_rss": 24543232,
+        "job_swap": 0
+      }
+    },
+    "stdout": "[1/2] Building CXX object CMakeFiles/pim_ooo.dir/runner.cc.o\n[2/2] Linking CXX executable pim_ooo\n",
+    "stderr": ""
+  },
+  "asan-parametric-ctest-r2": {
+    "result": {
+      "time": "2026-10-28T10:05:23.570236+00:00",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "seconds": 7.931915212888271,
+      "peak_tree_rss": 347082752,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T10:05:23.319889+00:00",
+        "disk_free": 128474628096,
+        "MemAvailable": 39123660800,
+        "processes": [
+          {
+            "pid": 2308583,
+            "ppid": 2308516,
+            "pgid": 2308583,
+            "sid": 2308583,
+            "start_ticks": 139271944,
+            "rss": 18874368,
+            "swap": 0
+          },
+          {
+            "pid": 2308627,
+            "ppid": 2308583,
+            "pgid": 2308583,
+            "sid": 2308583,
+            "start_ticks": 139272165,
+            "rss": 23674880,
+            "swap": 0
+          }
+        ],
+        "job_rss": 42549248,
+        "job_swap": 0
+      }
+    },
+    "stdout": "Test project /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/asan\n    Start 1: bounded_pim_backend\n1/5 Test #1: bounded_pim_backend ...................   Passed    0.09 sec\n    Start 2: actual_ooo_pim_contracts\n2/5 Test #2: actual_ooo_pim_contracts ..............   Passed    1.20 sec\n    Start 3: native_physical_layout\n3/5 Test #3: native_physical_layout ................   Passed    0.74 sec\n    Start 4: bounded_host_async_contracts\n4/5 Test #4: bounded_host_async_contracts ..........   Passed    0.16 sec\n    Start 5: lossless_statistics_memory_contract\n5/5 Test #5: lossless_statistics_memory_contract ...   Passed    5.71 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   7.91 sec\n",
+    "stderr": ""
+  },
+  "release-ctest": {
+    "result": {
+      "time": "2026-10-28T09:37:36.384706+00:00",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "seconds": 1.426526753930375,
+      "peak_tree_rss": 26419200,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T09:37:36.134340+00:00",
+        "disk_free": 128804909056,
+        "MemAvailable": 39234367488,
+        "processes": [
+          {
+            "pid": 2306867,
+            "ppid": 2306630,
+            "pgid": 2306867,
+            "sid": 2306867,
+            "start_ticks": 139105876,
+            "rss": 18800640,
+            "swap": 0
+          },
+          {
+            "pid": 2306903,
+            "ppid": 2306867,
+            "pgid": 2306867,
+            "sid": 2306867,
+            "start_ticks": 139105913,
+            "rss": 7618560,
+            "swap": 0
+          }
+        ],
+        "job_rss": 26419200,
+        "job_swap": 0
+      }
+    },
+    "stdout": "Test project /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release\n    Start 1: bounded_pim_backend\n1/5 Test #1: bounded_pim_backend ...................   Passed    0.02 sec\n    Start 2: actual_ooo_pim_contracts\n2/5 Test #2: actual_ooo_pim_contracts ..............   Passed    0.11 sec\n    Start 3: native_physical_layout\n3/5 Test #3: native_physical_layout ................   Passed    0.07 sec\n    Start 4: bounded_host_async_contracts\n4/5 Test #4: bounded_host_async_contracts ..........   Passed    0.14 sec\n    Start 5: lossless_statistics_memory_contract\n5/5 Test #5: lossless_statistics_memory_contract ...   Passed    0.81 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   1.15 sec\n",
+    "stderr": ""
+  },
+  "release-parametric-build": {
+    "result": {
+      "time": "2026-10-28T09:59:30.383755+00:00",
+      "argv": [
+        "taskset",
+        "-c",
+        "2,3",
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release",
+        "-j",
+        "1"
+      ],
+      "returncode": 1,
+      "seconds": 2.5593419019132853,
+      "peak_tree_rss": 24539136,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T09:59:30.133328+00:00",
+        "disk_free": 128500617216,
+        "MemAvailable": 38997528576,
+        "processes": [
+          {
+            "pid": 2308008,
+            "ppid": 2308006,
+            "pgid": 2308008,
+            "sid": 2308008,
+            "start_ticks": 139237163,
+            "rss": 18735104,
+            "swap": 0
+          },
+          {
+            "pid": 2308009,
+            "ppid": 2308008,
+            "pgid": 2308008,
+            "sid": 2308008,
+            "start_ticks": 139237164,
+            "rss": 5804032,
+            "swap": 0
+          }
+        ],
+        "job_rss": 24539136,
+        "job_swap": 0
+      }
+    },
+    "stdout": "[1/2] Building CXX object CMakeFiles/pim_ooo.dir/runner.cc.o\nFAILED: [code=1] CMakeFiles/pim_ooo.dir/runner.cc.o \n/usr/bin/c++ -DCHAMPSIM_PIM_STAGE3 -DPIM_VMEM_CC_SHA256=\\\"318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343\\\" -DPIM_VMEM_H_SHA256=\\\"c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff\\\" -I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc -I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/pim_mmu -I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no -I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/replacement/lru -I/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux/include -I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3 -I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wpedantic -Werror -MD -MT CMakeFiles/pim_ooo.dir/runner.cc.o -MF CMakeFiles/pim_ooo.dir/runner.cc.o.d -o CMakeFiles/pim_ooo.dir/runner.cc.o -c /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/runner.cc\nIn file included from /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/runner.cc:885:\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/stage537_parametric.inc: In function ‘pim::ooo::Run pim::ooo::simulate_parametric(const std::string&, Config, pim::mmu::Config, CoreConfig, MemoryConfig, bool, pim::mmu::u64)’:\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/stage537_parametric.inc:4:41: error: ambiguous overload for ‘operator>>’ (operand types are ‘std::ifstream’ {aka ‘std::basic_ifstream<char>’} and ‘pim::ooo::json’ {aka ‘nlohmann::json_abi_v3_12_0::basic_json<>’})\n    4 |   std::ifstream input(path);json d;input>>d;\n      |                                    ~~~~~^~~\n      |                                    |      |\n      |                                    |      pim::ooo::json {aka nlohmann::json_abi_v3_12_0::basic_json<>}\n      |                                    std::ifstream {aka std::basic_ifstream<char>}\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/stage537_parametric.inc:4:41: note: there are 2 candidates\n    4 |   std::ifstream input(path);json d;input>>d;\n      |                                    ~~~~~^~~\nIn file included from /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc/champsim.h:25,\n                 from /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc/ooo_cpu.h:37,\n                 from /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/runner.h:2,\n                 from /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/runner.cc:1:\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc/extent.h:211:16: note: candidate 1: ‘constexpr auto operator>>(EXT, champsim::data::bits) [with EXT = std::basic_ifstream<char>]’\n  211 | constexpr auto operator>>(EXT ext, champsim::data::bits shamt)\n      |                ^~~~~~~~\nIn file included from /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3/runner.h:5:\n/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux/include/nlohmann/json.hpp:4171:26: note: candidate 2: ‘std::istream& nlohmann::json_abi_v3_12_0::operator>>(std::istream&, basic_json<>&)’\n 4171 |     friend std::istream& operator>>(std::istream& i, basic_json& j)\n      |                          ^~~~~~~~\nninja: build stopped: subcommand failed.\n",
+    "stderr": ""
+  },
+  "release-parametric-build-r2": {
+    "result": {
+      "time": "2026-10-28T10:04:21.932252+00:00",
+      "argv": [
+        "taskset",
+        "-c",
+        "2,3",
+        "cmake",
+        "--build",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release",
+        "-j",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 16.868215665919706,
+      "peak_tree_rss": 24530944,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T10:04:21.681807+00:00",
+        "disk_free": 128479510528,
+        "MemAvailable": 38613164032,
+        "processes": [
+          {
+            "pid": 2308518,
+            "ppid": 2308516,
+            "pgid": 2308518,
+            "sid": 2308518,
+            "start_ticks": 139264886,
+            "rss": 18776064,
+            "swap": 0
+          },
+          {
+            "pid": 2308519,
+            "ppid": 2308518,
+            "pgid": 2308518,
+            "sid": 2308518,
+            "start_ticks": 139264888,
+            "rss": 5754880,
+            "swap": 0
+          }
+        ],
+        "job_rss": 24530944,
+        "job_swap": 0
+      }
+    },
+    "stdout": "[1/2] Building CXX object CMakeFiles/pim_ooo.dir/runner.cc.o\n[2/2] Linking CXX executable pim_ooo\n",
+    "stderr": ""
+  },
+  "release-parametric-ctest-r2": {
+    "result": {
+      "time": "2026-10-28T10:04:23.380018+00:00",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release",
+        "--output-on-failure"
+      ],
+      "returncode": 0,
+      "seconds": 1.4467154939193279,
+      "peak_tree_rss": 26972160,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T10:04:23.129579+00:00",
+        "disk_free": 128479432704,
+        "MemAvailable": 39327854592,
+        "processes": [
+          {
+            "pid": 2308530,
+            "ppid": 2308516,
+            "pgid": 2308530,
+            "sid": 2308530,
+            "start_ticks": 139266573,
+            "rss": 0,
+            "swap": 0
+          }
+        ],
+        "job_rss": 0,
+        "job_swap": 0
+      }
+    },
+    "stdout": "Test project /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release\n    Start 1: bounded_pim_backend\n1/5 Test #1: bounded_pim_backend ...................   Passed    0.02 sec\n    Start 2: actual_ooo_pim_contracts\n2/5 Test #2: actual_ooo_pim_contracts ..............   Passed    0.10 sec\n    Start 3: native_physical_layout\n3/5 Test #3: native_physical_layout ................   Passed    0.07 sec\n    Start 4: bounded_host_async_contracts\n4/5 Test #4: bounded_host_async_contracts ..........   Passed    0.14 sec\n    Start 5: lossless_statistics_memory_contract\n5/5 Test #5: lossless_statistics_memory_contract ...   Passed    0.82 sec\n\n100% tests passed, 0 tests failed out of 5\n\nTotal Test time (real) =   1.16 sec\n",
+    "stderr": ""
+  },
+  "sim-toy-full-column-baseline": {
+    "result": {
+      "time": "2026-10-28T10:11:44.577833+00:00",
+      "argv": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/sim-data/toy-full-column/toy-full-column-baseline.config.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/stage534-split-pim-v1-source/configs/xeon6_mmu_baseline.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/sim-data/toy-full-column/descriptor.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/sim-data/toy-full-column/toy-full-column-baseline.json"
+      ],
+      "returncode": 1,
+      "seconds": 0.2827589879743755,
+      "peak_tree_rss": 0,
+      "failure": null,
+      "last_sample": {
+        "time": "2026-10-28T10:11:44.322693+00:00",
+        "disk_free": 128448360448,
+        "MemAvailable": 39462559744,
+        "processes": [
+          {
+            "pid": 2308908,
+            "ppid": 2308906,
+            "pgid": 2308908,
+            "sid": 2308908,
+            "start_ticks": 139310810,
+            "rss": 0,
+            "swap": 0
+          }
+        ],
+        "job_rss": 0,
+        "job_swap": 0
+      }
+    },
+    "stdout": "",
+    "stderr": "missing or invalid config value\n"
+  }
+}
