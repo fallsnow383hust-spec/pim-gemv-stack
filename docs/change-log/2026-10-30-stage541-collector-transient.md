@@ -7,3 +7,5 @@
 当前7B输入扫描由00:37约12,000,001条推进至01:06的58,000,001条，仍是运行中的同一case；未完成时不发布指标。MemAvailable42,732,621,824B、RSS2,512,613,376B、RAM34,425,752B、swap0，满足本轮边界。现场记录为`reports/stage541-layer-sampling/milestones/20261030-0106-live.json`，新错误在`collector-errors.jsonl`末尾。完整1.7B校准结果及其边界保持不变，不扫描/hash大输入，不影响其他项目。
 
 上轮GitHub连接失败记录保留。本轮只提交这份小型运行记录、原错误和现场快照，再普通推送本任务积压提交并核验；无新实验启动或资源扩张。
+
+本地提交`68a48bc95cf970768fc48618562fec24af78e7db`的普通推送仍返回`Recv failure: Connection was reset`，只读核验返回`Failed to connect to github.com port 443 after 21096 ms`。本地已保存，GitHub未确认同步；回执存`milestones/publication-20261030-0105.json`，等待后续普通重试，不影响当前实验。
