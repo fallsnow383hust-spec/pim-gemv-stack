@@ -2,20 +2,20 @@
   "resources-current.json": {
     "path": "resources-current.json",
     "bytes": 356,
-    "mtime_ns": 1793302515760242849,
-    "sha256": "e2d1cb3fa3445150c8ae2a327d240355b376f27ec18544c888fd149f1ff5e6f3"
+    "mtime_ns": 1793309694043367948,
+    "sha256": "34a0229bd9b4064b0976ec0f44f078d3a131540a8e9b06846b2a8edaf69f7506"
   },
   "active.json": {
     "path": "active.json",
-    "bytes": 973,
-    "mtime_ns": 1793301246574341041,
-    "sha256": "b9788dcc53a9367f49c036b1b4d4f0214016ca277cf8dab95922c5669648d3a8"
+    "bytes": 985,
+    "mtime_ns": 1793309367902162388,
+    "sha256": "35416da9e2e735f57c3557b907af66f0caeedaad6818088f16f708d4a8b29a5a"
   },
   "state.json": {
     "path": "state.json",
-    "bytes": 15402,
-    "mtime_ns": 1793301246545860048,
-    "sha256": "fc71bbd2e0dd9f164b33c605a8549c8d647f0f0f3371daff0aeb86c8dd2a1a44"
+    "bytes": 15627,
+    "mtime_ns": 1793309367870167414,
+    "sha256": "9af98e6911bbd9326577f1b9f456f41b4d1a1e1a0ccf5b03b6e794b35b0a7c93"
   },
   "equivalence.json": {
     "path": "equivalence.json",
@@ -25,9 +25,9 @@
   },
   "events.jsonl": {
     "path": "events.jsonl",
-    "bytes": 18008,
-    "mtime_ns": 1793301246545860048,
-    "sha256": "103fbb7aaebbda69e70c205dabfd4e35d656f7c43ed04a70d550f282911c5937"
+    "bytes": 18199,
+    "mtime_ns": 1793309367870167414,
+    "sha256": "839e28772f37fbccd7735120a7be9013123e35703bfe6df45dbd706689c488a8"
   },
   "controller.py.launch.json": {
     "path": "controller.py.launch.json",
@@ -578,7 +578,7 @@
   "archive-ack.json": {
     "path": "archive-ack.json",
     "bytes": 229,
-    "mtime_ns": 1793302458973814201,
+    "mtime_ns": 1793309637112375860,
     "sha256": "0095d6ae999b80f52de2e64b1f804bb95d8257f5066b498f87609948e3ae10e5"
   },
   "runs/smollm17-entry-w1-baseline/result.json": {
@@ -4144,5 +4144,65 @@
     "bytes": 247,
     "mtime_ns": 1793291413350642532,
     "sha256": "6dab4f8f016910c07ed313cbc7bb0e4d54370c080a969befd3562ba126f2c543"
+  },
+  "runs/qwen7b-full-pim_l1/result.json": {
+    "path": "runs/qwen7b-full-pim_l1/result.json",
+    "bytes": 2925,
+    "mtime_ns": 1793309367868342114,
+    "sha256": "364e764d79cf7c7b274fee6673efbba5c89403aa48f2623b04de081193f7b800"
+  },
+  "runs/qwen7b-full-pim_l1/metrics.json": {
+    "path": "runs/qwen7b-full-pim_l1/metrics.json",
+    "bytes": 1174,
+    "mtime_ns": 1793309367866342136,
+    "sha256": "8414ed4712afe56539e35fc4bd537e7c1360b1aa331e4d2d3fc649b614f0ed4e"
+  },
+  "runs/qwen7b-full-pim_l1/output.json": {
+    "path": "runs/qwen7b-full-pim_l1/output.json",
+    "bytes": 351178,
+    "mtime_ns": 1793309367585345192,
+    "sha256": "9549f94040fb8ccf41eccabd96e2b4a2eedd2fed9702fe9ae65aecad77d38c04"
+  },
+  "runs/qwen7b-full-pim_l1/producer.json": {
+    "path": "runs/qwen7b-full-pim_l1/producer.json",
+    "bytes": 715,
+    "mtime_ns": 1793309367412738204,
+    "sha256": "3529a6852707321ead9cfc6cde45bd7bdb4b7004b4f318d64583f34f4eab7a25"
+  },
+  "runs/qwen7b-full-pim_l1/launch.json": {
+    "path": "runs/qwen7b-full-pim_l1/launch.json",
+    "bytes": 630,
+    "mtime_ns": 1793301246574298252,
+    "sha256": "18955568d4fa55e3cf157f17af658323b1bdd9509d39cd111013464f43b1cb59"
+  },
+  "runs/qwen7b-full-pim_l1/resources.jsonl": {
+    "path": "runs/qwen7b-full-pim_l1/resources.jsonl",
+    "bytes": 576356,
+    "mtime_ns": 1793309362860760598,
+    "sha256": "85d7be50f00e58242347e6e76e10e5c6d487326655113113919e86564ce215aa"
+  },
+  "runs/qwen7b-full-pim_l1/simulator.log": {
+    "path": "runs/qwen7b-full-pim_l1/simulator.log",
+    "bytes": 83471,
+    "mtime_ns": 1793309367585345192,
+    "sha256": "bf053c6acf073ce246e05f86c978b37d788c7f80333d117657ad673f3480c88b"
+  },
+  "runs/qwen7b-full-pim_l1/producer.log": {
+    "path": "runs/qwen7b-full-pim_l1/producer.log",
+    "bytes": 16600,
+    "mtime_ns": 1793309332060731577,
+    "sha256": "0d1da6c2d96bb9cf7fdc106f508fef68a7acca1bac6581e7aa46bc2c996e065f"
+  },
+  "runs/qwen7b-full-pim_l1/config.json": {
+    "path": "runs/qwen7b-full-pim_l1/config.json",
+    "bytes": 4063,
+    "mtime_ns": 1793301246546121271,
+    "sha256": "62797373cf3225924124c2312f87c2b81523e6fa6ad67bb8a73754837950e75c"
+  },
+  "runs/qwen7b-full-pim_l1/job.json": {
+    "path": "runs/qwen7b-full-pim_l1/job.json",
+    "bytes": 245,
+    "mtime_ns": 1793301246545978007,
+    "sha256": "f7ebf2aa44b49a1a9b3121fe28c5b5ffabb9236c0542d7f2062e3b50ce258317"
   }
 }

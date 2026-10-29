@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-30 · Stage541完成7B完整L1 Oracle配对
+
+05:34:55冻结62/120项＋2gate。7B同轮完整28层1+1 decode的baseline/L1为448,658,956/406,006,104周期，周期减少9.506743%、加速比及IPC加速比1.105055×；PIM有效L1 miss与独立walk清零，自然tag观察另列，不能混作实际miss。新增小文件SHA、原始计数与1,619份资源记录验收通过，05:29自动接续STLB；7B采样误差仍待后续样本。未改定义或重跑。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-qwen7b-l1-paired.md)。
+
 ## 2026-10-30 · Stage541完成7B完整baseline并接续L1
 
 03:35冻结61/120项＋2gate。7B完整28层1+1 baseline为448,658,956周期、IPC0.286267，PIM L1/STLB MPKI1050.5237/26.9021，独立walk3,455,212、均值57.8902周期。03:14自动接续L1，尚无7B完整优化配对或采样误差；不能借用旧模型baseline。来源小文件哈希、计数与进程退出已核对，原定义与资源不变。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-qwen7b-baseline.md)。
