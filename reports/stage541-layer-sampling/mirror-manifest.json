@@ -1,21 +1,21 @@
 {
   "resources-current.json": {
     "path": "resources-current.json",
-    "bytes": 292,
-    "mtime_ns": 1793279603805293920,
-    "sha256": "23cc48403875928984c8eef5c1e0d80e45e26333e1cac91b3712fee03df989c8"
+    "bytes": 354,
+    "mtime_ns": 1793279793321242461,
+    "sha256": "da8794cea083ef7c69cd808893cf18ba2eb2126b86cd836e7aea751bd4bac00c"
   },
   "active.json": {
     "path": "active.json",
-    "bytes": 101,
-    "mtime_ns": 1793279600687317388,
-    "sha256": "11bc891bc6f701e7a3d289907095c0e44e04badad764fff86d4c832508784052"
+    "bytes": 1107,
+    "mtime_ns": 1793279652889220416,
+    "sha256": "2182b6b10417499ee966953423b143c796bb9c6fd5728edf67d7b00d41c6c5c1"
   },
   "state.json": {
     "path": "state.json",
-    "bytes": 3491,
-    "mtime_ns": 1793279600705792431,
-    "sha256": "10b0bfe071d7fdecfd42c9275bdbd342110e11bdb82bc0352e930948f73ad7b8"
+    "bytes": 3494,
+    "mtime_ns": 1793279652862178495,
+    "sha256": "c3a3e6529f3c6bbe35140399dd649462c7f85adacb18f2e8b2637e12fcfee985"
   },
   "equivalence.json": {
     "path": "equivalence.json",
@@ -25,9 +25,9 @@
   },
   "events.jsonl": {
     "path": "events.jsonl",
-    "bytes": 3618,
-    "mtime_ns": 1793279600705792431,
-    "sha256": "cc2f689d90eb1ad167a625ac99ada18c547fa62db324d8122507894b4b2e74da"
+    "bytes": 4006,
+    "mtime_ns": 1793279652862178495,
+    "sha256": "65478d18cc4e9851193344db1752e6e81c0c37eb86539f5eb53e6c0dfe72dd6c"
   },
   "controller.py.launch.json": {
     "path": "controller.py.launch.json",
@@ -559,9 +559,9 @@
   },
   "archive-request.json": {
     "path": "archive-request.json",
-    "bytes": 227,
-    "mtime_ns": 1793277730010151324,
-    "sha256": "5586c6ff3b1c6783acb09c358262da0ba1a778de89b45123ff2305de720fa705"
+    "bytes": 240,
+    "mtime_ns": 1793279652861765016,
+    "sha256": "fc01966a6197144932746d4b3efe292d0e2a8a7bc2e1ed4f8075183ff3949edd"
   },
   "build-runs/prepare-smollm17-entry/result.json": {
     "path": "build-runs/prepare-smollm17-entry/result.json",
@@ -577,9 +577,9 @@
   },
   "archive-ack.json": {
     "path": "archive-ack.json",
-    "bytes": 221,
-    "mtime_ns": 1793279544298096003,
-    "sha256": "91d94be51d22ebe27b93a316fcf014ff4a66d31cec1a6123ed4e0740ef1d2705"
+    "bytes": 230,
+    "mtime_ns": 1793279737701817025,
+    "sha256": "224199b7d8bcc32d3a570cfcb7ddedf687a447e1f91b1c7d5bfbdf40345cd734"
   },
   "runs/smollm17-entry-w1-baseline/result.json": {
     "path": "runs/smollm17-entry-w1-baseline/result.json",
@@ -1003,9 +1003,9 @@
   },
   "build-runs/prepare-smollm17-layer-001/log.txt": {
     "path": "build-runs/prepare-smollm17-layer-001/log.txt",
-    "bytes": 618,
-    "mtime_ns": 1793279604637066437,
-    "sha256": "6ad0dfdc2908d17eb3b8c7cb230ce02144acb7da565048664fa87a8e81341d12"
+    "bytes": 3008,
+    "mtime_ns": 1793279649230608832,
+    "sha256": "29128d3e3064854524578d046abf30b8844fc8d6756e40a9581aeac2ed11e25e"
   },
   "runs/smollm17-entry-w4-pc_role_stride/result.json": {
     "path": "runs/smollm17-entry-w4-pc_role_stride/result.json",
@@ -1072,5 +1072,17 @@
     "bytes": 228,
     "mtime_ns": 1793279600705734267,
     "sha256": "cc78972012471311c4b1e1d8994270921e7d8d66729601593c5471ca0f21eea8"
+  },
+  "build-runs/prepare-smollm17-layer-001/result.json": {
+    "path": "build-runs/prepare-smollm17-layer-001/result.json",
+    "bytes": 829,
+    "mtime_ns": 1793279652861139963,
+    "sha256": "750ada94348889f331b7cc0fc8222be0a5379690059c958747dfa547b10bf29a"
+  },
+  "cache/smollm17-layer-001/producer.json": {
+    "path": "cache/smollm17-layer-001/producer.json",
+    "bytes": 755,
+    "mtime_ns": 1793279652284854541,
+    "sha256": "d966cffb5b22b60c82371ad08d8ee2110c83a16a7552ffc355c1e237f8c1c26e"
   }
 }

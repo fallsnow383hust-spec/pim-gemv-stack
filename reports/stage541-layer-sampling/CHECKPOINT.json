@@ -1,8 +1,8 @@
 {
-  "time": "2026-10-29T13:13:24Z",
+  "time": "2026-10-29T13:16:37Z",
   "state": {
     "schema": "stage541-controller-v1",
-    "status": "preparing_sample",
+    "status": "running",
     "started": "2026-10-29T09:13:18Z",
     "completed": [
       {
@@ -148,7 +148,7 @@
     ],
     "planned_formal_cases": 120,
     "planned_gates": 2,
-    "current": "smollm17-layer-001"
+    "current": "smollm17-layer-001-w1-baseline"
   },
   "live": {
     "controller": {
@@ -157,21 +157,72 @@
       "pgid": 2354267,
       "sid": 2354267,
       "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
+    },
+    "simulator": {
+      "identity": {
+        "pid": 2386721,
+        "start_ticks": 149045669,
+        "pgid": 2386721,
+        "sid": 2386721,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/output.json "
+      },
+      "matches": true
+    },
+    "producer": {
+      "identity": {
+        "pid": 2386720,
+        "start_ticks": 149045669,
+        "pgid": 2386720,
+        "sid": 2386720,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/smollm17-settings.json /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/job.json --cache-input /dev/shm/pim-stage541-20261029-v1/cache/smollm17-layer-001/trace.jsonl.gz "
+      },
+      "matches": true
     }
   },
   "controller_identity_matches": true,
   "active": {
-    "status": "validated",
-    "last_label": "smollm17-entry-w4-pc_role_stride",
-    "time": "2026-10-29T13:13:20Z"
+    "label": "smollm17-layer-001-w1-baseline",
+    "started": "2026-10-29T13:14:12Z",
+    "job": {
+      "model": "smollm17",
+      "unit": "layer-001",
+      "begin": 53468107,
+      "end": 55514068,
+      "warmup_begin": 49686078,
+      "warmup_layers": 1,
+      "expected_pim": 65536,
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/producer.json"
+    },
+    "case": "baseline",
+    "processes": {
+      "simulator": {
+        "pid": 2386721,
+        "start_ticks": 149045669,
+        "pgid": 2386721,
+        "sid": 2386721,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/output.json "
+      },
+      "producer": {
+        "pid": 2386720,
+        "start_ticks": 149045669,
+        "pgid": 2386720,
+        "sid": 2386720,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/smollm17-settings.json /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-001-w1-baseline/job.json --cache-input /dev/shm/pim-stage541-20261029-v1/cache/smollm17-layer-001/trace.jsonl.gz "
+      }
+    }
   },
   "resources": {
-    "time": "2026-10-29T13:13:23Z",
-    "disk_free_bytes": 121834487808,
+    "time": "2026-10-29T13:16:33Z",
+    "disk_free_bytes": 121834405888,
     "processes": {
-      "2386577": {
-        "VmSize": 36823040,
-        "VmRSS": 22851584,
+      "2386720": {
+        "VmSize": 35897344,
+        "VmRSS": 23027712,
+        "VmSwap": 0
+      },
+      "2386721": {
+        "VmSize": 911462400,
+        "VmRSS": 901996544,
         "VmSwap": 0
       },
       "2354267": {
@@ -180,9 +231,9 @@
         "VmSwap": 0
       }
     },
-    "available_memory_bytes": 48136589312,
-    "ram_workspace_bytes": 11882376,
-    "aggregate_rss_bytes": 47370240
+    "available_memory_bytes": 47075799040,
+    "ram_workspace_bytes": 146033073,
+    "aggregate_rss_bytes": 949542912
   },
   "locally_validated": 14,
   "formal_validated": 12,
