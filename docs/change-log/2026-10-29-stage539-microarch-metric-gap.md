@@ -31,3 +31,5 @@
 本轮是数据核查与报告更正，不是新一轮大模型正式实验。已完成的是指标透明化；未完成的时序接入及校准不得写成已启动或已验收。
 
 入口：[指标表](../../reports/stage539-full-model/MICROARCH_METRICS.md)、[机器可读指标](../../reports/stage539-full-model/microarch-metrics.json)、[复算脚本](../../experiments/stage539-full-model/export_microarch_metrics.py)。本任务日志按授权普通commit/push，实际同步状态以本轮远端核验结果为准。
+
+同步回执（2026-10-29 10:08北京时间）：本次`074165af379c875385d4d58f91284c8818557806`已普通push至`codex/pim-vecmat-20261028`，随后`git ls-remote`与本地HEAD精确一致。此次一并补同步之前`8f95c8f`、`4f1d986`、`6cf5c02`收尾记录，不再存在那些提交的网络待同步问题；历史失败经过保留。最后同步回执另作小型后续提交，不修改任何实验指标。

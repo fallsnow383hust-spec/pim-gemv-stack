@@ -1,6 +1,6 @@
 {
   "time": "2026-10-28T15:08:24.292911+00:00",
-  "status": "experiments_complete_closure_sync_pending",
+  "status": "planned_stage539_runs_complete_large_model_timing_not_implemented",
   "functional_validated_cases": 12,
   "timed_validated_cases": 3,
   "timed_planned_cases": 3,
@@ -41,13 +41,11 @@
     "verification": "git ls-remote --heads origin codex/pim-vecmat-20261028",
     "verified_date_local": "2026-10-29",
     "note": "Closure receipt is a separate follow-up commit; original evidence snapshot time is unchanged.",
-    "closure_receipt_status": "local_saved_github_not_synced_due_to_network",
+    "closure_receipt_status": "verified_on_remote",
     "closure_push_failures": 4,
-    "closure_pending_commits_known": [
-      "8f95c8f",
-      "4f1d986"
-    ],
-    "remaining_action": "Ordinary push of existing follow-up commits when network recovers; do not restart any experiment or deleted monitor."
+    "closure_pending_commits_known": [],
+    "remaining_action": "No pending experiment reruns or monitor restoration. Timed large-model microarchitecture evaluation remains separate unfinished work.",
+    "closure_receipt_verified_commit": "074165af379c875385d4d58f91284c8818557806"
   },
   "timed_results": [
     {
@@ -132,5 +130,18 @@
   "latest_snapshot": "evidence/process-groups-final.json",
   "final_archive_sha256": "11648ec281f134943f617741251aaee642c0983a61b7d33e597bf2b3f4b7f19e",
   "final_archive_files": 163,
-  "completion_recorded_utc": "2026-10-29T00:40:13+00:00"
+  "completion_recorded_utc": "2026-10-29T00:40:13+00:00",
+  "large_model_microarchitecture": {
+    "status": "functional_mpki_available_timed_metrics_not_implemented_or_run",
+    "models": [
+      "qwen32b",
+      "qwen72b",
+      "llama405b"
+    ],
+    "functional_cases_verified": 12,
+    "timed_cases": 0,
+    "report": "MICROARCH_METRICS.md",
+    "data": "microarch-metrics.json",
+    "updated_utc": "2026-10-29T02:08:51+00:00"
+  }
 }
