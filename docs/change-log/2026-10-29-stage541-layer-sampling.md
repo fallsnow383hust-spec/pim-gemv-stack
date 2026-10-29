@@ -45,3 +45,7 @@
 应用已确认创建本聊天每30分钟Stage541监测（automationId=stage541，ACTIVE）；首次调用缺destination返回参数错误，第二次明确destination=thread后成功，没有创建第二个任务。正常无变化保持安静，完成/失败才记录并同步；122项及最终分析结束后暂停。具体边界和恢复本地助手的方法写入MONITOR.md。
 
 Git归档设置保留证据原字节，避免CRLF/LF转换破坏小文件校验；代码和说明仍按文本保存。提交前逐字节核对了策略、两模型settings、冻结转换器和两个已完成正式case的producer/output。策略规范化内容SHA与文件字节SHA分别记载于publication-hashes.json，没有改变冻结策略。
+
+## 同步回执
+
+120个本轮代码/配置/小型证据文件以提交`c0c12854c4c783734491b890064fc9849e663d8b`普通push至GitHub分支`codex/pim-vecmat-20261028`；git ls-remote核验远端头与该提交完全相同。未暂存其他25个既有跟踪改动，未提交大trace或GGUF。这里的120个文件与120项计划实验是不同计数；正式实验仍在运行。
