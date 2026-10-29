@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-30 · Stage541完成7B完整baseline并接续L1
+
+03:35冻结61/120项＋2gate。7B完整28层1+1 baseline为448,658,956周期、IPC0.286267，PIM L1/STLB MPKI1050.5237/26.9021，独立walk3,455,212、均值57.8902周期。03:14自动接续L1，尚无7B完整优化配对或采样误差；不能借用旧模型baseline。来源小文件哈希、计数与进程退出已核对，原定义与资源不变。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-qwen7b-baseline.md)。
+
 ## 2026-10-30 · Stage541收集器一次访问错误后继续运行
 
 01:05核查发现00:40一次本地PermissionError，原助手随后继续更新且进程身份正常；没有重启、改代码或重跑，根因尚不能从repr确定，保留错误证据。正式仍60/120＋2gate，7B完整baseline扫描已推进至约5800万条，资源正常，无新性能结果。[运行记录](docs/change-log/2026-10-30-stage541-collector-transient.md)；[完整校准报告](reports/stage541-layer-sampling/REPORT.md)。

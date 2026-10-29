@@ -1,0 +1,82 @@
+{
+  "checkpoint_time": "2026-10-29T19:35:18Z",
+  "formal_validated": 61,
+  "new_labels": [
+    "qwen7b-full-baseline"
+  ],
+  "scope": "Qwen2.5-7B complete 28-layer 1+1 decode baseline; no same-round Oracle or prefetch result completed yet",
+  "denominator": "all 128436313 measured retired CPU+PIM instructions",
+  "formulas": {
+    "ipc": "retired/cycles",
+    "mpki": "misses/retired*1000",
+    "walk_mean": "independent_walk_cycles/independent_walks"
+  },
+  "rows": [
+    {
+      "model": "qwen7b",
+      "unit": "full",
+      "warmup_layers": null,
+      "case": "baseline",
+      "cycles": 448658956,
+      "retired": 128436313,
+      "pim_instructions": 6904576,
+      "ipc": 0.2862671329356011,
+      "layout_sha256": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "pim_translation_requests": 227851008,
+      "cpu_translation_requests": 21418710,
+      "independent_pim_walks": 3455212,
+      "walk_cycles": 200022748,
+      "mean_walk_cycles": 57.89015203698065,
+      "merged_pim_waiters": 9034706,
+      "merged_pim_walk_path": 4641717,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 134925393,
+      "pim_l1_tag_misses_mpki": 1050.5237175408483,
+      "pim_l1_effective_misses": 134925393,
+      "pim_l1_effective_misses_mpki": 1050.5237175408483,
+      "pim_stlb_tag_misses": 3455212,
+      "pim_stlb_tag_misses_mpki": 26.90214254281809,
+      "pim_stlb_effective_misses": 3455212,
+      "pim_stlb_effective_misses_mpki": 26.90214254281809,
+      "pte_references": {
+        "dram": 1359773,
+        "l1d": 2114376,
+        "l2": 1384,
+        "legacy_timer_oracle": 0,
+        "llc": 94,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 432383,
+        "l1d": 2064685,
+        "l2": 468,
+        "legacy_timer_oracle": 0,
+        "llc": 32,
+        "unattributed_or_fixed_backing": 0
+      },
+      "normalized_plain_sha256": "333f4ce40536c0b9bfbfc5c05bf1581eab1a48de42bacb53390617e843e17ec0",
+      "label": "qwen7b-full-baseline",
+      "result_sha256": "c223842ef90b397cb69a5aa777377bee812feaf318b4d2e52d32f8fb86cd6f4e",
+      "output_sha256": "c94aefa96fb4a3133cc2ad616c5372fba8419bb0e2ddd6b47d451adf73ee88d0",
+      "producer_sha256": "3e878e32ce0103ad9c8ce1758b69b151181ac4bcb6ccc3ed7c394cddf2a11d96",
+      "config_sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+    }
+  ],
+  "case_started_utc": "2026-10-29T16:30:13Z",
+  "case_validated_utc": "2026-10-29T19:14:06Z",
+  "timestamp_note": "result.time records case start; CASE_VALIDATED event is completion evidence",
+  "wall_seconds_including_warmup": 9833.191475770902,
+  "resource_samples": 1960,
+  "same_model_optimization_comparison_available": false
+}

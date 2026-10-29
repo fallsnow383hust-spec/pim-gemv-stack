@@ -1,5 +1,5 @@
 {
-  "time": "2026-10-29T16:35:22Z",
+  "time": "2026-10-29T19:35:18Z",
   "state": {
     "schema": "stage541-controller-v1",
     "status": "running",
@@ -624,11 +624,21 @@
         "seconds": 366.352182490984,
         "gate": false,
         "result_sha256": "d3aa5485a1d7ed6a8d4c9c4680ab91fb64a564bd03101c419e079108fe7fd3e2"
+      },
+      {
+        "label": "qwen7b-full-baseline",
+        "model": "qwen7b",
+        "unit": "full",
+        "case": "baseline",
+        "warmup_layers": null,
+        "seconds": 9833.191475770902,
+        "gate": false,
+        "result_sha256": "c223842ef90b397cb69a5aa777377bee812feaf318b4d2e52d32f8fb86cd6f4e"
       }
     ],
     "planned_formal_cases": 120,
     "planned_gates": 2,
-    "current": "qwen7b-full-baseline"
+    "current": "qwen7b-full-pim_l1"
   },
   "live": {
     "controller": {
@@ -640,29 +650,29 @@
     },
     "simulator": {
       "identity": {
-        "pid": 2428294,
-        "start_ticks": 150221717,
-        "pgid": 2428294,
-        "sid": 2428294,
-        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/output.json "
+        "pid": 2450495,
+        "start_ticks": 151205036,
+        "pgid": 2450495,
+        "sid": 2450495,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/output.json "
       },
       "matches": true
     },
     "producer": {
       "identity": {
-        "pid": 2428293,
-        "start_ticks": 150221717,
-        "pgid": 2428293,
-        "sid": 2428293,
-        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/job.json "
+        "pid": 2450494,
+        "start_ticks": 151205036,
+        "pgid": 2450494,
+        "sid": 2450494,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/job.json "
       },
       "matches": true
     }
   },
   "controller_identity_matches": true,
   "active": {
-    "label": "qwen7b-full-baseline",
-    "started": "2026-10-29T16:30:13Z",
+    "label": "qwen7b-full-pim_l1",
+    "started": "2026-10-29T19:14:06Z",
     "job": {
       "begin": 131395289,
       "end": 259831602,
@@ -672,52 +682,52 @@
       "model": "qwen7b",
       "unit": "full",
       "warmup_layers": null,
-      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/producer.json"
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/producer.json"
     },
-    "case": "baseline",
+    "case": "pim_l1",
     "processes": {
       "simulator": {
-        "pid": 2428294,
-        "start_ticks": 150221717,
-        "pgid": 2428294,
-        "sid": 2428294,
-        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/output.json "
+        "pid": 2450495,
+        "start_ticks": 151205036,
+        "pgid": 2450495,
+        "sid": 2450495,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/output.json "
       },
       "producer": {
-        "pid": 2428293,
-        "start_ticks": 150221717,
-        "pgid": 2428293,
-        "sid": 2428293,
-        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/job.json "
+        "pid": 2450494,
+        "start_ticks": 151205036,
+        "pgid": 2450494,
+        "sid": 2450494,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_l1/job.json "
       }
     }
   },
   "resources": {
-    "time": "2026-10-29T16:35:19Z",
-    "disk_free_bytes": 120155623424,
+    "time": "2026-10-29T19:35:15Z",
+    "disk_free_bytes": 120195518464,
     "processes": {
       "2354267": {
         "VmSize": 37826560,
         "VmRSS": 24522752,
         "VmSwap": 0
       },
-      "2428293": {
-        "VmSize": 37855232,
-        "VmRSS": 24260608,
+      "2450494": {
+        "VmSize": 38006784,
+        "VmRSS": 24338432,
         "VmSwap": 0
       },
-      "2428294": {
-        "VmSize": 2467209216,
-        "VmRSS": 2463666176,
+      "2450495": {
+        "VmSize": 2467213312,
+        "VmRSS": 2463514624,
         "VmSwap": 0
       }
     },
-    "available_memory_bytes": 42711273472,
-    "ram_workspace_bytes": 34291582,
-    "aggregate_rss_bytes": 2512449536
+    "available_memory_bytes": 45583282176,
+    "ram_workspace_bytes": 35531192,
+    "aggregate_rss_bytes": 2512375808
   },
-  "locally_validated": 62,
-  "formal_validated": 60,
+  "locally_validated": 63,
+  "formal_validated": 61,
   "estimates": 8,
   "completed": false,
   "no_large_models_run": true

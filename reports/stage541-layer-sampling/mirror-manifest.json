@@ -2,20 +2,20 @@
   "resources-current.json": {
     "path": "resources-current.json",
     "bytes": 356,
-    "mtime_ns": 1793291719502396719,
-    "sha256": "812653616ab2ac838019aa28f371b6f938617e53cb79dce90bbe8f39ba97e9d1"
+    "mtime_ns": 1793302515760242849,
+    "sha256": "e2d1cb3fa3445150c8ae2a327d240355b376f27ec18544c888fd149f1ff5e6f3"
   },
   "active.json": {
     "path": "active.json",
-    "bytes": 985,
-    "mtime_ns": 1793291413378228087,
-    "sha256": "eb29c5b684c89be3cf0f940dd11816fb3ddea0a56c859b9cc4fd5a9926742192"
+    "bytes": 973,
+    "mtime_ns": 1793301246574341041,
+    "sha256": "b9788dcc53a9367f49c036b1b4d4f0214016ca277cf8dab95922c5669648d3a8"
   },
   "state.json": {
     "path": "state.json",
-    "bytes": 15177,
-    "mtime_ns": 1793291413350554552,
-    "sha256": "f12fdae54d534781eccbe3838a8c31e7f5367e8e31e4a11ba7357fcefd7cf430"
+    "bytes": 15402,
+    "mtime_ns": 1793301246545860048,
+    "sha256": "fc71bbd2e0dd9f164b33c605a8549c8d647f0f0f3371daff0aeb86c8dd2a1a44"
   },
   "equivalence.json": {
     "path": "equivalence.json",
@@ -25,9 +25,9 @@
   },
   "events.jsonl": {
     "path": "events.jsonl",
-    "bytes": 17817,
-    "mtime_ns": 1793291413350554552,
-    "sha256": "d3011c7c56fc9d92e542c02c59481199a6bbda7205e634fb091d98f87cbae122"
+    "bytes": 18008,
+    "mtime_ns": 1793301246545860048,
+    "sha256": "103fbb7aaebbda69e70c205dabfd4e35d656f7c43ed04a70d550f282911c5937"
   },
   "controller.py.launch.json": {
     "path": "controller.py.launch.json",
@@ -578,7 +578,7 @@
   "archive-ack.json": {
     "path": "archive-ack.json",
     "bytes": 229,
-    "mtime_ns": 1793291663459688343,
+    "mtime_ns": 1793302458973814201,
     "sha256": "0095d6ae999b80f52de2e64b1f804bb95d8257f5066b498f87609948e3ae10e5"
   },
   "runs/smollm17-entry-w1-baseline/result.json": {
@@ -4084,5 +4084,65 @@
     "bytes": 247,
     "mtime_ns": 1793291046969698492,
     "sha256": "c34e459779785c274ab92a1067e328964a01d69fd1eef7bb7b36fd64b2d5d6dc"
+  },
+  "runs/qwen7b-full-baseline/result.json": {
+    "path": "runs/qwen7b-full-baseline/result.json",
+    "bytes": 3069,
+    "mtime_ns": 1793301246545205439,
+    "sha256": "c223842ef90b397cb69a5aa777377bee812feaf318b4d2e52d32f8fb86cd6f4e"
+  },
+  "runs/qwen7b-full-baseline/metrics.json": {
+    "path": "runs/qwen7b-full-baseline/metrics.json",
+    "bytes": 1308,
+    "mtime_ns": 1793301246543846099,
+    "sha256": "801d47dfcd996689c743864fd9280e04acfb7ef1fad6cc04c82607787298031b"
+  },
+  "runs/qwen7b-full-baseline/output.json": {
+    "path": "runs/qwen7b-full-baseline/output.json",
+    "bytes": 355941,
+    "mtime_ns": 1793301245385218935,
+    "sha256": "c94aefa96fb4a3133cc2ad616c5372fba8419bb0e2ddd6b47d451adf73ee88d0"
+  },
+  "runs/qwen7b-full-baseline/producer.json": {
+    "path": "runs/qwen7b-full-baseline/producer.json",
+    "bytes": 713,
+    "mtime_ns": 1793301245208458197,
+    "sha256": "3e878e32ce0103ad9c8ce1758b69b151181ac4bcb6ccc3ed7c394cddf2a11d96"
+  },
+  "runs/qwen7b-full-baseline/launch.json": {
+    "path": "runs/qwen7b-full-baseline/launch.json",
+    "bytes": 636,
+    "mtime_ns": 1793291413378175849,
+    "sha256": "3e734eb432a215cb041fd7c9d91f1c2e17a13ab4a290582b006de267f48cab6d"
+  },
+  "runs/qwen7b-full-baseline/resources.jsonl": {
+    "path": "runs/qwen7b-full-baseline/resources.jsonl",
+    "bytes": 697752,
+    "mtime_ns": 1793301241537789279,
+    "sha256": "b4ef957ae029f45f974ba9d88633ca5dc1f0bd281599b5f92a1870e70255d083"
+  },
+  "runs/qwen7b-full-baseline/simulator.log": {
+    "path": "runs/qwen7b-full-baseline/simulator.log",
+    "bytes": 88175,
+    "mtime_ns": 1793301245446218282,
+    "sha256": "299dcdfcd890224a6a34aabfb14df69ba38c1d907dcd3e5ce78fdbe32437032f"
+  },
+  "runs/qwen7b-full-baseline/producer.log": {
+    "path": "runs/qwen7b-full-baseline/producer.log",
+    "bytes": 16609,
+    "mtime_ns": 1793301207135628424,
+    "sha256": "fb55b3511d8a97a871059b3e52b4670f6efcb900d196db8df006297fc3453aeb"
+  },
+  "runs/qwen7b-full-baseline/config.json": {
+    "path": "runs/qwen7b-full-baseline/config.json",
+    "bytes": 4065,
+    "mtime_ns": 1793291413350723950,
+    "sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+  },
+  "runs/qwen7b-full-baseline/job.json": {
+    "path": "runs/qwen7b-full-baseline/job.json",
+    "bytes": 247,
+    "mtime_ns": 1793291413350642532,
+    "sha256": "6dab4f8f016910c07ed313cbc7bb0e4d54370c080a969befd3562ba126f2c543"
   }
 }
