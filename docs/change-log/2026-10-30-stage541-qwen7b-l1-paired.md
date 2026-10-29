@@ -27,6 +27,12 @@
 
 这证明当前完整28层1+1混合decode在固定模型下对PIM理想L1有约9.51%的周期响应。它不是实际硬件改进已实现的收益，不是全部CPU/PIM理想翻译，也不是长窗口稳态或超大模型的结论。PIM数据与PTE共享争用、行缓冲/向量复用和返回与CPU DRAM总线争用仍沿用原抽象。本轮7B尚未完成STLB、预取器和采样误差对照。
 
+## 同轮源码复核补充：共享TLB状态边界
+
+CPU保持正常翻译机制，不代表它的TLB状态与baseline相同。原始计数中CPU有效L1 miss从1,093,306降至69,947，独立walk从16,969降至8,346；PIM强制命中不回填有限TLB，减少了PIM权重映射的填充/替换干扰，时序与下层流量也随之改变。因此9.506743%是当前Oracle整体干预的周期响应，包含间接共享干扰变化；不能将它全部写成“只移除PIM walk延迟而CPU状态完全固定”的收益。这里没有修改Oracle实现或重跑，只补充准确解释。
+
+版本链核对：冻结源码`reports/stage537-scale-pilot/local-final-source-check-r2/native/mmu/mmu.cc`的SHA为`ddcb3d17deaa1536edca1b1197f3f024c8a44cc2aa32a0439faf0cf8fe93eebe`。401行perfect_entry为功能性翻译；437/441行限定PIM Oracle并先查真实tag；499行L1命中直接完成；527/560行是普通STLB/walk填充路径。计数定义见同冻结目录的`native/champsim_stage3/translation_accounting.h:35`。Stage541的`evidence/build-runs/link-reader/result.json`记录复用既有MMU object，两个case二进制SHA相同。自然tag观察不是额外维护的baseline影子TLB。
+
 ## 输入、版本与验收证据
 
 输入仍为Stage536既有7B BF16/F32 KV、context256、单应用线程、全28层、1预热＋1测量decode的CPU/PIM混合trace。全流259,831,602条，ROI为[131395289,259831602)，测量PIM6,904,576条；全局3,460,895个4KiB数据页。同源stat、冻结转换器、完整语义header/VM/ROI/计数构成的语义输入身份两臂均为`9fb9cecbf77af1dd00b8c462afc2289ece94bbee68171831945328e44917f471`。这是输入合同，不是独立指令体hash；含producer_result路径的整流SHA差异保留。
@@ -46,3 +52,5 @@
 05:36:23现场核验控制器、STLB producer/simulator完整命令、start_ticks、PGID/SID均匹配，绑定CPU2/6；原L1两个进程确已退出。STLB输入扫描至14,000,001，当前MemAvailable45,600,395,264B、RSS2,512,433,152B、RAM36,506,158B，swap0。Windows助手启动时间与命令匹配，未并发collect_once或重启；历史一次访问错误保留，没有新增错误。
 
 原队列继续STLB、步长预取器完整参考及7B的56项样本；不启动32B/72B/405B、不改选层或阈值。Git发布检查点固定62项，实时本地检查点继续更新。只暂存本轮报告、日志和小文件，普通commit/push并核验远端；不包含工作区其他未提交改动。
+
+首次普通push提交b1f0e48时连接被重置，失败证据保存在`milestones/publication-attempt-20261030-0535-reset.json`，未据此宣称远端同步。补充源码解释后继续普通重试，最终同步状态以远端核验及`publication-20261030-0535.json`回执为准；不修改凭据或force push。

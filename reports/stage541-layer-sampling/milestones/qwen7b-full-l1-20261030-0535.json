@@ -79,7 +79,8 @@
       "producer_sha256": "3e878e32ce0103ad9c8ce1758b69b151181ac4bcb6ccc3ed7c394cddf2a11d96",
       "config_sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226",
       "cpu_independent_walks": 16969,
-      "pim_per_request_service_cycles": 91.28938905111185
+      "pim_per_request_service_cycles": 91.28938905111185,
+      "cpu_effective_l1_misses": 1093306
     },
     {
       "model": "qwen7b",
@@ -146,7 +147,8 @@
       "producer_sha256": "3529a6852707321ead9cfc6cde45bd7bdb4b7004b4f318d64583f34f4eab7a25",
       "config_sha256": "62797373cf3225924124c2312f87c2b81523e6fa6ad67bb8a73754837950e75c",
       "cpu_independent_walks": 8346,
-      "pim_per_request_service_cycles": 2.0
+      "pim_per_request_service_cycles": 2.0,
+      "cpu_effective_l1_misses": 69947
     }
   ],
   "cycle_saved": 42652852,
@@ -164,5 +166,11 @@
   },
   "all_checks_passed": true,
   "natural_tag_note": "Oracle-side tag lookups are observed under Oracle execution state; not baseline counterfactual misses and not effective misses",
-  "source_live_sha_evidence": "20261030-0537-live.json"
+  "source_live_sha_evidence": "20261030-0537-live.json",
+  "oracle_shared_state_note": "CPU translation mechanism remains normal, but shared TLB state/timing and interference change; PIM oracle returns do not fill finite TLBs. Total speedup is not pure PIM walk latency removal.",
+  "source_semantics_evidence": {
+    "frozen_mmu_source": "reports/stage537-scale-pilot/local-final-source-check-r2/native/mmu/mmu.cc",
+    "sha256": "ddcb3d17deaa1536edca1b1197f3f024c8a44cc2aa32a0439faf0cf8fe93eebe",
+    "reused_object_link_record": "reports/stage541-layer-sampling/evidence/build-runs/link-reader/result.json"
+  }
 }
