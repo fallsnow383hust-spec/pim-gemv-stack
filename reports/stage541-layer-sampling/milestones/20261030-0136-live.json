@@ -1,0 +1,101 @@
+{
+  "time": "2026-10-29T17:36:12.991766+00:00",
+  "status": "running",
+  "formal_completed": 60,
+  "current": "qwen7b-full-baseline",
+  "controller_identity": {
+    "pid": 2354267,
+    "start_ticks": 147600254,
+    "pgid": 2354267,
+    "sid": 2354267,
+    "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
+  },
+  "controller_identity_matches": true,
+  "active": {
+    "label": "qwen7b-full-baseline",
+    "started": "2026-10-29T16:30:13Z",
+    "job": {
+      "begin": 131395289,
+      "end": 259831602,
+      "warmup_begin": 0,
+      "instructions": 128436313,
+      "expected_pim": 6904576,
+      "model": "qwen7b",
+      "unit": "full",
+      "warmup_layers": null,
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/producer.json"
+    },
+    "case": "baseline",
+    "processes": {
+      "simulator": {
+        "pid": 2428294,
+        "start_ticks": 150221717,
+        "pgid": 2428294,
+        "sid": 2428294,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/output.json "
+      },
+      "producer": {
+        "pid": 2428293,
+        "start_ticks": 150221717,
+        "pgid": 2428293,
+        "sid": 2428293,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/job.json "
+      }
+    }
+  },
+  "resources": {
+    "time": "2026-10-29T17:36:11Z",
+    "disk_free_bytes": 120204664832,
+    "processes": {
+      "2354267": {
+        "VmSize": 37826560,
+        "VmRSS": 24522752,
+        "VmSwap": 0
+      },
+      "2428293": {
+        "VmSize": 37916672,
+        "VmRSS": 24330240,
+        "VmSwap": 0
+      },
+      "2428294": {
+        "VmSize": 2467209216,
+        "VmRSS": 2463666176,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 45633560576,
+    "ram_workspace_bytes": 34557691,
+    "aggregate_rss_bytes": 2512519168
+  },
+  "children": {
+    "simulator": {
+      "identity": {
+        "pid": 2428294,
+        "start_ticks": 150221717,
+        "pgid": 2428294,
+        "sid": 2428294,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/output.json "
+      },
+      "matches": true
+    },
+    "producer": {
+      "identity": {
+        "pid": 2428293,
+        "start_ticks": 150221717,
+        "pgid": 2428293,
+        "sid": 2428293,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-baseline/job.json "
+      },
+      "matches": true
+    }
+  },
+  "producer.log": " 85000000, \"seconds\": 3183.7}\n{\"scanned\": 86000001, \"emitted\": 86000000, \"seconds\": 3206.32}\n{\"scanned\": 87000001, \"emitted\": 87000000, \"seconds\": 3237.14}\n{\"scanned\": 88000001, \"emitted\": 88000000, \"seconds\": 3287.35}\n{\"scanned\": 89000001, \"emitted\": 89000000, \"seconds\": 3334.2}\n{\"scanned\": 90000001, \"emitted\": 90000000, \"seconds\": 3367.24}\n{\"scanned\": 91000001, \"emitted\": 91000000, \"seconds\": 3386.85}\n{\"scanned\": 92000001, \"emitted\": 92000000, \"seconds\": 3436.04}\n{\"scanned\": 93000001, \"emitted\": 93000000, \"seconds\": 3483.66}\n{\"scanned\": 94000001, \"emitted\": 94000000, \"seconds\": 3526.7}\n{\"scanned\": 95000001, \"emitted\": 95000000, \"seconds\": 3539.91}\n{\"scanned\": 96000001, \"emitted\": 96000000, \"seconds\": 3585.06}\n{\"scanned\": 97000001, \"emitted\": 97000000, \"seconds\": 3634.98}\n{\"scanned\": 98000001, \"emitted\": 98000000, \"seconds\": 3679.33}\n{\"scanned\": 99000001, \"emitted\": 99000000, \"seconds\": 3700.28}\n{\"scanned\": 100000001, \"emitted\": 100000000, \"seconds\": 3734.48}\n{\"scanned\": 101000001, \"emitted\": 101000000, \"seconds\": 3785.74}\n{\"scanned\": 102000001, \"emitted\": 102000000, \"seconds\": 3832.64}\n{\"scanned\": 103000001, \"emitted\": 103000000, \"seconds\": 3863.19}\n{\"scanned\": 104000001, \"emitted\": 104000000, \"seconds\": 3885.61}\n{\"scanned\": 105000001, \"emitted\": 105000000, \"seconds\": 3935.93}\n",
+  "simulator.log": "Off-chip DRAM Size: 32 GiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nSTAGE511_PROGRESS {\"cycles\":0,\"fed\":8,\"measuring\":false,\"retired\":0}\nSTAGE511_PROGRESS {\"cycles\":35559925,\"fed\":10000011,\"measuring\":false,\"retired\":9999862}\nSTAGE511_PROGRESS {\"cycles\":70355269,\"fed\":20000011,\"measuring\":false,\"retired\":19999803}\nSTAGE511_PROGRESS {\"cycles\":103426599,\"fed\":30000013,\"measuring\":false,\"retired\":29999998}\nSTAGE511_PROGRESS {\"cycles\":137327142,\"fed\":40000016,\"measuring\":false,\"retired\":39999804}\nSTAGE511_PROGRESS {\"cycles\":172202512,\"fed\":50000016,\"measuring\":false,\"retired\":49999824}\nSTAGE511_PROGRESS {\"cycles\":205645416,\"fed\":60000019,\"measuring\":false,\"retired\":60000003}\nSTAGE511_PROGRESS {\"cycles\":239126421,\"fed\":70000019,\"measuring\":false,\"retired\":69999837}\nSTAGE511_PROGRESS {\"cycles\":274097966,\"fed\":80000022,\"measuring\":false,\"retired\":79999834}\nSTAGE511_PROGRESS {\"cycles\":307880348,\"fed\":90000022,\"measuring\":false,\"retired\":89999979}\nSTAGE511_PROGRESS {\"cycles\":340918148,\"fed\":100000023,\"measuring\":false,\"retired\":99999809}\n",
+  "events_tail": "el\":\"smollm17-head_tail-w1-pim_stlb\"}\n{\"time\":\"2026-10-29T16:05:02Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w1-pim_stlb\",\"cycles\":7364118}\n{\"time\":\"2026-10-29T16:05:02Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w1-pc_role_stride\"}\n{\"time\":\"2026-10-29T16:07:23Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w1-pc_role_stride\",\"cycles\":7767000}\n{\"time\":\"2026-10-29T16:07:23Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-baseline\"}\n{\"time\":\"2026-10-29T16:13:24Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-baseline\",\"cycles\":7924116}\n{\"time\":\"2026-10-29T16:13:24Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-pim_l1\"}\n{\"time\":\"2026-10-29T16:18:40Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-pim_l1\",\"cycles\":7311562}\n{\"time\":\"2026-10-29T16:18:40Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-pim_stlb\"}\n{\"time\":\"2026-10-29T16:24:06Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-pim_stlb\",\"cycles\":7366024}\n{\"time\":\"2026-10-29T16:24:06Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-pc_role_stride\"}\n{\"time\":\"2026-10-29T16:30:13Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-pc_role_stride\",\"cycles\":7779687}\n{\"time\":\"2026-10-29T16:30:13Z\",\"event\":\"CACHE_ARCHIVED_LOCALLY\",\"label\":\"smollm17-head_tail\",\"bytes\":80302501,\"sha256\":\"75168325280e3681beeb827d4120bc2e7165adde45b9c3322334dd5374bc83f6\",\"local_path\":\"C:\\\\pim_gemv\\\\reports\\\\stage541-layer-sampling\\\\traces\\\\smollm17-head_tail.jsonl.gz\"}\n{\"time\":\"2026-10-29T16:30:13Z\",\"event\":\"CASE_STARTED\",\"label\":\"qwen7b-full-baseline\"}\n",
+  "limit_check": {
+    "rss_plus_ram_below_8GiB": true,
+    "memavailable_at_least_32GiB": true,
+    "ram_below_512MiB": true,
+    "swap_zero": true
+  }
+}
