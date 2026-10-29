@@ -54,3 +54,5 @@ CPU保持正常翻译机制，不代表它的TLB状态与baseline相同。原始
 原队列继续STLB、步长预取器完整参考及7B的56项样本；不启动32B/72B/405B、不改选层或阈值。Git发布检查点固定62项，实时本地检查点继续更新。只暂存本轮报告、日志和小文件，普通commit/push并核验远端；不包含工作区其他未提交改动。
 
 首次普通push提交b1f0e48时连接被重置，失败证据保存在`milestones/publication-attempt-20261030-0535-reset.json`，未据此宣称远端同步。补充源码解释后继续普通重试，最终同步状态以远端核验及`publication-20261030-0535.json`回执为准；不修改凭据或force push。
+
+第二次普通push提交ac69e74再次失败：`Failed to connect to github.com port 443 after 21122 ms: Could not connect to server`。截至本轮收尾为“本地已保存、GitHub未确认同步”；完整回执已保存，后续监测普通重试。服务器STLB队列及本地收集不受影响，未重启、扩容或更改凭据。
