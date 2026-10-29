@@ -1,9 +1,9 @@
 {
   "files": {
-    "state.json": "968c83a39c04b2f6e16fa0368e515b6ecb3e561f2ce2f7cb55589cb6b58d0916",
+    "state.json": "682126cabe42eaacb7c537d8d828fa5d2cd528fa7d7cf5001b3dad5fb30775b5",
     "plan.json": "d880900268a09cbfcbb49b1809dcf644664a0a0ddf08444aa6257241f1c1c27f",
     "launch.json": "92f852aa2dfd47f8d23b2febeac2c7b7b81e8a3fec643bb3985b92c93c97daee",
-    "resources-current.json": "5226e1a913709f1bb861057e8070800e9fadf44715c354c971f9402f1403be96",
+    "resources-current.json": "3e013b7a0d2e6a8a7cc31cfcc4efc3c39d7527cd353eea6d40fdfa625409619b",
     "controller.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "controller.py": "5fc2d3890f2f1d1ac4208e4a772c355fef57f8d469d34587c22e839925690f47",
     "validate_case.py": "f18a7280d14f1476847412dc995c14c48c83f7793154decee336c0c55cb51eaa",
@@ -47,12 +47,20 @@
     "runs/gesummv-4096-pilot-baseline/simulator.log": "dc3b013da806ac113829cb2dd44a1a5eaf3d997b6eec2c4a4d5fce554e0726a8",
     "runs/gesummv-4096-pilot-baseline/input-contract.json": "d6b15396d5a34fcb88437c53b7415f53c4d718bc8e036241de41fdcdbab0c119",
     "runs/gesummv-4096-pilot-baseline/config.json": "b1bd9c033b4b1ac2f6096cea6c98cf497599ffabd73f5029cc5548897f09e013",
+    "runs/atax-2048x3072-full-baseline/result.json": "3e3b72a0e4edbb2d42a94aeb0f7f33ca7bbf443f04fb98d4dc32809c027424c3",
+    "runs/atax-2048x3072-full-baseline/metrics.json": "83c9a1b9f79b2cec75d6ef493072b5fd57ec9b7d5c7cc90ed63698b7785e7183",
+    "runs/atax-2048x3072-full-baseline/output.json": "b2aab329c9017b2fee51383afcadb69bd3cf1baef4313c724ff5195c159880d7",
+    "runs/atax-2048x3072-full-baseline/launch.json": "f59df13985da70831fdb3dbaaa22b744279cb5fc6b443bd78242730bdc347367",
+    "runs/atax-2048x3072-full-baseline/resources.jsonl": "685669b1ba7487ef5fa97016987651aadd9925f76b6eba4758efcb5d0813d59e",
+    "runs/atax-2048x3072-full-baseline/simulator.log": "5a31c69c8a958a6dff855b41431d23aa8bd25250e027876b94d84c2749732a83",
+    "runs/atax-2048x3072-full-baseline/input-contract.json": "6aeb4805e8d67fa0d251e335bfac5dec4695e382024da64b9498b05c3cec57b1",
+    "runs/atax-2048x3072-full-baseline/config.json": "66a7a6f552fb8c1b818e7a4156833cb93235255c15be39ac184c446c4ba70261",
     "layouts/atax-2048x3072-capture.json": "c87aadf091d9d4eada6e6cf2ef3c0f90deb2116ad6352feae2050a9561331754",
     "layouts/gesummv-4096-pilot.json": "c5aacefe359f8cd8b896204eb72b2283cfadc607ffe72e924b558d68fafbe5cf",
     "layouts/gesummv-2048-pilot.json": "9898de3638595202fc421acbaed80aee16f4d194d37db01b99fbefe43b58648a",
     "layouts/bicg-2048x3072-pilot.json": "67ac36df96724c53ef17181299f190e529eb9a1d726a90c580b3107f3a777e11",
     "layouts/atax-2048x3072-pilot.json": "2d2f600ab5a899e7771b6bba97c362644dfd65c7be68949f0eb2b1d22fa0e563"
   },
-  "validated": 4,
+  "validated": 5,
   "status": "running"
 }

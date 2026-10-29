@@ -1,35 +1,35 @@
 {
-  "time": "2026-10-29T11:30:27Z",
+  "time": "2026-10-29T11:35:15Z",
   "status": "running",
   "formal_planned": 16,
   "gates_planned": 4,
   "current": {
     "load": "atax-2048x3072",
     "kind": "capture",
-    "case": "baseline"
+    "case": "pim_l1"
   },
-  "completed_count": 4,
-  "formal_completed": 0,
+  "completed_count": 5,
+  "formal_completed": 1,
   "gate_completed": 4,
   "recent_completed": [
-    {
-      "label": "gesummv-2048-pilot-baseline",
-      "status": "passed",
-      "seconds": 15.189601972931996
-    },
     {
       "label": "gesummv-4096-pilot-baseline",
       "status": "passed",
       "seconds": 45.49945979099721
+    },
+    {
+      "label": "atax-2048x3072-full-baseline",
+      "status": "passed",
+      "seconds": 287.9541689120233
     }
   ],
   "resources": {
-    "time": "2026-10-29T11:33:09Z",
-    "available_memory": 50115121152,
-    "ram_bytes": 4685281,
-    "disk_free": 121570291712,
-    "own_rss": 262639616,
-    "combined_rss_ram": 1225162855
+    "time": "2026-10-29T11:37:01Z",
+    "available_memory": 48974295040,
+    "ram_bytes": 5198919,
+    "disk_free": 121530167296,
+    "own_rss": 61923328,
+    "combined_rss_ram": 1024977054
   },
   "controller_verified": true,
   "controller_identity_now": {
@@ -43,18 +43,18 @@
   "latest_launches": [
     {
       "identity": {
-        "pid": 2366723,
-        "start_ticks": 148423150,
-        "pgid": 2366723,
-        "sid": 2366723,
-        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-baseline/output.json "
+        "pid": 2367391,
+        "start_ticks": 148451946,
+        "pgid": 2367391,
+        "sid": 2367391,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_l1/output.json "
       },
       "argv": [
         "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo",
-        "/dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-baseline/config.json",
+        "/dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_l1/config.json",
         "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg",
         "/home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz",
-        "/dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-baseline/output.json"
+        "/dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_l1/output.json"
       ],
       "affinity": [
         4

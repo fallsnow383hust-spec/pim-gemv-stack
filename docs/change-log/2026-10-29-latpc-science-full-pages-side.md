@@ -37,3 +37,7 @@ WORKLOAD_PROGRESS.md梳理六种真机模型、1.7B/7B真实PIM校准、32B/72B/
 ## 19:33验收与启动记录
 
 四项短gate均通过，52个小文件逐一核验SHA并在本地独立重算4项输出；原ATAX失败记录保留，未重跑。ATAX完整8+32 baseline已于19:30自动开始；此时正式完成0/16，不能报告最终收益。科学RSS约0.245GiB，与Stage541合计约1.14GiB，系统MemAvailable约46.67GiB，进程零swap，RAM小文件约4.47MiB。
+
+## 19:37首项正式baseline通过
+
+ATAX完整8+32 baseline于19:35通过，耗时287.954秒，16项正式完成1项；L1 Oracle已自动接续。60份小文件核对SHA，本地独立重算5项（4gate＋1正式）通过。GitHub已普通推送并核验445e00a；本次新增正式证据将追加普通提交。无完整Oracle配对，不提前报告收益。

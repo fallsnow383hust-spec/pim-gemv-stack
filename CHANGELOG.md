@@ -4,7 +4,7 @@
 
 ## 2026-10-29 · LATPC科学负载full_pages独立侧任务
 
-用户更正参考论文为LATPC并选择PIM路线。核对其表3后复用ATAX/BiCG/GESUMMV四尺寸完整科学trace，冻结新full_pages baseline/L1/STLB/步长预取共16项；四项1+1 gate已通过，52份小证据本地独立复算，8+32正式ATAX baseline已启动。修复导出字段错误并保留首次失败，未重跑已完成模拟。CPU4独立RAM队列，主Stage541不变；未实现MVT或LATPC硬件，不将GPU数值当PIM结论。[工作负载汇报](reports/latpc-science-full-pages-20261029/WORKLOAD_PROGRESS.md)；[本轮方案](reports/latpc-science-full-pages-20261029/PLAN.md)；[检查点](reports/latpc-science-full-pages-20261029/CHECKPOINT.json)；[日志](docs/change-log/2026-10-29-latpc-science-full-pages-side.md)。
+用户更正参考论文为LATPC并选择PIM路线。核对其表3后复用ATAX/BiCG/GESUMMV四尺寸完整科学trace，冻结新full_pages baseline/L1/STLB/步长预取共16项；四项1+1 gate与ATAX完整8+32 baseline已通过，60份小证据本地独立复算，正式1/16，L1 Oracle自动接续。修复导出字段错误并保留首次失败，未重跑已完成模拟。CPU4独立RAM队列，主Stage541不变；未实现MVT或LATPC硬件，不将GPU数值当PIM结论。[工作负载汇报](reports/latpc-science-full-pages-20261029/WORKLOAD_PROGRESS.md)；[本轮方案](reports/latpc-science-full-pages-20261029/PLAN.md)；[检查点](reports/latpc-science-full-pages-20261029/CHECKPOINT.json)；[日志](docs/change-log/2026-10-29-latpc-science-full-pages-side.md)。
 
 ## 2026-10-29 · Stage541统一整层采样校准已启动
 
