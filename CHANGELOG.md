@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-30 · Stage541完成1.7B校准并自动接续7B
+
+00:35冻结60/120项＋2gate。1.7B两种预热×四配置的完整工程校准通过预声明适用门槛：最大周期误差0.3424%、最大优化收益误差0.2273个百分点、baseline最大L1 MPKI误差0.2207%、walk延迟误差0.5143%。保留局部负向变化，不外推稳态/7B/超大模型；7B完整baseline已于00:30自动启动。60份原始output独立复算、120个output/producer SHA及新5项资源验收通过，未改定义或重跑。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-smollm17-calibrated.md)。
+
 ## 2026-10-30 · Stage541首批七单元加权估计
 
 00:05:47冻结验收55/120项＋2gate。1.7B前1层预热的baseline/L1/STLB七单元已齐：周期误差−0.2580%/−0.0139%/−0.2910%，两项Oracle收益误差−0.2273/+0.0310个百分点；已到达项目通过预声明目标，预取器及前4层未齐，不能宣布整体校准通过。新增7项原始计数、70个小文件SHA与343份资源记录通过，head_tail样本已归档；队列自动继续，未改参数或重跑。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-first-weighted-estimates.md)。
