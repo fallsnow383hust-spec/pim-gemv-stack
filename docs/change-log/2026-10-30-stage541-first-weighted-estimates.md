@@ -38,3 +38,7 @@ head_tail新trace80,302,501B、SHA `75168325280e3681beeb827d4120bc2e7165adde45b9
 00:07:02现场核验控制器及当前head_tail-w1-stride输入生产者/模拟器的完整命令、start_ticks、PGID/SID匹配；本批已完成7项原进程均无残留。输入扫描从101,000,001前进至103,000,001。当前MemAvailable41,514,885,120B、RSS949,784,576B、RAM112,214,377B，swap0，仍符合资源线。Windows收集助手PID32728的完整命令与启动ticks匹配，未并发收集或重复启动。现场证据存 `milestones/20261030-0007-live.json`。
 
 后续由原控制器自动完成head_tail剩余配置，再接续7B。所有120项仍未完成；32B/72B/405B只保留统一选层规则，无新真实时序结果。上一轮61d1068已普通push，首次远端读取连接重置后只读重试核验成功，完整回执保留。本轮只提交本任务小型证据、报告和日志，普通commit/push并核验；无其他工作区改动、大trace或凭据。
+
+## 本轮网络同步失败记录
+
+本地结果提交为`6fbb817ce41acea5cf796eeb0c9d9b3f819f35d1`。普通push首次返回`Recv failure: Connection was reset`，一次普通重试返回`Failed to connect to github.com port 443 after 21096 ms`；两次只读ls-remote核验也分别在21067/21078ms后连接失败。**本地已保存，GitHub未确认同步**，不能宣称远端已有本批记录。详细返回码和错误保存在`milestones/publication-20261030-0005.json`；后续心跳普通重试，不force push，不修改网络或凭据。此故障不影响已运行的服务器实验及本地证据收集。

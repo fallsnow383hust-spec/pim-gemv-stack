@@ -1,0 +1,31 @@
+{
+  "local_commit": "6fbb817ce41acea5cf796eeb0c9d9b3f819f35d1",
+  "branch": "codex/pim-vecmat-20261028",
+  "attempts": [
+    {
+      "attempt": 1,
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Recv failure: Connection was reset"
+    },
+    {
+      "attempt": 2,
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Failed to connect to github.com port 443 after 21096 ms: Could not connect to server"
+    }
+  ],
+  "remote_verified": false,
+  "verifications": [
+    {
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Failed to connect to github.com port 443 after 21067 ms: Could not connect to server"
+    },
+    {
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Failed to connect to github.com port 443 after 21078 ms: Could not connect to server"
+    }
+  ]
+}
