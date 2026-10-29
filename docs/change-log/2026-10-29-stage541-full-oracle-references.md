@@ -50,3 +50,9 @@ Windows收集助手PID32728的完整命令和UTC启动时间`2026-10-29T11:03:27
 首次`git ls-remote`连接GitHub时返回`Recv failure: Connection was reset`，尚未获远端状态；本地证据已保存。保留该网络失败并进行普通重试，不能把连接失败误报成实验失败或已经同步。
 
 本轮20个文件已提交为`fd2aedc`，分支`codex/pim-vecmat-20261028`。第二次普通远端检查仍失败：`Failed to connect to github.com port 443 after 21052 ms: Could not connect to server`。因此本轮**本地已保存、GitHub未同步**，未执行force push，也未更改远端或凭据；后续监测可在网络恢复后普通重试。服务器实验与本地收集助手运行不受此次GitHub连接失败影响。
+
+### 20:37追加：GitHub连接恢复并补同步
+
+本次先核验远端仍为`07c5815e9fa6264a3115683594c039ec5f772bdd`、属于本地祖先，再普通push。远端分支`codex/pim-vecmat-20261028`已通过`git ls-remote`确认到达`028a9123ad64a3ba9908ecf2b19c3f5ecf972ae6`，包含实验记录提交`fd2aedc`及网络失败记录。上文“未同步”是保留的历史状态，现在这两项已同步。
+
+20:36:51现场仍为3项正式＋2项gate完成，完整步长预取器对照从上轮5,000万条扫描推进至9,600万条；控制器/子进程完整身份均匹配，资源检查通过、进程swap为0，收集助手检查点持续更新。没有新增已验收case或采样误差结论，没有重启任务。临时检查命令曾将已解析的DateTime再转字符串解析、损失小数秒而误报身份不符；按原DateTime的UTC ticks复核后精确一致，未执行任何停止或恢复动作。
