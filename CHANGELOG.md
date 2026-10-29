@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-29 · Stage539结果同步核验与监测删除
+
+GitHub分支`codex/pim-vecmat-20261028`已现场核验包含最终结果提交`4f7ca2ef4b7737e22580e291e385b39149bf092e`。12项功能回放、3项1.7B完整24层1+1时序对照全部完成；本轮仅补记同步回执，未重跑或新增实验。`stage539`自动监测已由应用工具确认删除。[收尾回执](docs/change-log/2026-10-29-stage539-sync-close.md)；[实验报告](reports/stage539-full-model/REPORT.md)。
+
 ## 2026-10-28 · Stage539全部15项完成与最终Oracle配对
 
 12项大模型完整权重投影功能回放和3项真实1.7B完整24层时序回放全部验收。相同full_pages、同布局、1+1 decode窗口下，baseline为170,047,991周期，L1 Oracle为157,901,727（减少7.1428%、1.076923倍），STLB Oracle为158,982,772（减少6.5071%、1.069600倍）。最终163文件快照经服务器/本地独立核验，25,437条资源样本通过，19个任务进程组无残留。超大模型功能计数仍不等于其推理加速比；旧单矩阵和旧matrix_base_vector基线不混用。[最终报告](reports/stage539-full-model/REPORT.md)；[配对数据](reports/stage539-full-model/timed-comparison.csv)；[收尾日志](docs/change-log/2026-10-28-stage539-final.md)。完成最终同步后删除本轮监测，不新增实验。

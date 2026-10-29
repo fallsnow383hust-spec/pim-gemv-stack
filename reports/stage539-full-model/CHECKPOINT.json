@@ -1,6 +1,6 @@
 {
   "time": "2026-10-28T15:08:24.292911+00:00",
-  "status": "experiments_complete_pending_final_sync",
+  "status": "complete",
   "functional_validated_cases": 12,
   "timed_validated_cases": 3,
   "timed_planned_cases": 3,
@@ -16,9 +16,14 @@
     "id": "stage539",
     "kind": "heartbeat",
     "destination": "current thread",
-    "status": "ACTIVE",
+    "status": "DELETED",
     "interval_minutes": 30,
-    "completion_action": "delete after final result sync"
+    "completion_action": "deleted after final result commit verified on GitHub",
+    "delete_receipt": {
+      "automationId": "stage539",
+      "mode": "delete",
+      "deleteStatus": "deleted"
+    }
   },
   "source_binary_sha256": "97e5ad01f4d486433df196ce9aec8459a91b82dc1a00f0db2e7f47f4aa0aa739",
   "branch": "codex/pim-vecmat-20261028",
@@ -30,9 +35,12 @@
     "no large model time or speedup inferred from functional counters"
   ],
   "git_sync": {
-    "status": "final_completion_update_pending",
-    "prior_confirmed_commit": "99ce06f0d0b8231ffef02176a9695fc3b6c0fb4a",
-    "branch": "codex/pim-vecmat-20261028"
+    "status": "final_experiment_results_verified_on_remote",
+    "confirmed_commit": "4f7ca2ef4b7737e22580e291e385b39149bf092e",
+    "branch": "codex/pim-vecmat-20261028",
+    "verification": "git ls-remote --heads origin codex/pim-vecmat-20261028",
+    "verified_date_local": "2026-10-29",
+    "note": "Closure receipt is a separate follow-up commit; original evidence snapshot time is unchanged."
   },
   "timed_results": [
     {
@@ -116,5 +124,6 @@
   ],
   "latest_snapshot": "evidence/process-groups-final.json",
   "final_archive_sha256": "11648ec281f134943f617741251aaee642c0983a61b7d33e597bf2b3f4b7f19e",
-  "final_archive_files": 163
+  "final_archive_files": 163,
+  "completion_recorded_utc": "2026-10-29T00:40:13+00:00"
 }
