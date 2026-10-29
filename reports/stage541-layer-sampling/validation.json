@@ -1,7 +1,7 @@
 {
   "schema": "stage541-local-validation-v1",
-  "validated_cases": 4,
-  "formal_cases": 2,
+  "validated_cases": 5,
+  "formal_cases": 3,
   "rows": [
     {
       "model": "qwen7b",
@@ -246,6 +246,67 @@
       "label": "smollm17-full-pim_l1",
       "cycle_reduction": 0.0714284475139727,
       "speedup": 1.0769229332114905
+    },
+    {
+      "model": "smollm17",
+      "unit": "full",
+      "warmup_layers": null,
+      "case": "pim_stlb",
+      "cycles": 158982772,
+      "retired": 50839817,
+      "pim_instructions": 1671168,
+      "ipc": 0.3197819258051432,
+      "layout_sha256": "29682c7622c728647cd38318c57dc043607e32b19eccb969d21777acf33a67f8",
+      "pim_translation_requests": 55391232,
+      "cpu_translation_requests": 13429301,
+      "independent_pim_walks": 0,
+      "walk_cycles": 0,
+      "mean_walk_cycles": null,
+      "merged_pim_waiters": 2947380,
+      "merged_pim_walk_path": 0,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 34879891,
+      "pim_l1_tag_misses_mpki": 686.0742830761959,
+      "pim_l1_effective_misses": 34879891,
+      "pim_l1_effective_misses_mpki": 686.0742830761959,
+      "pim_stlb_tag_misses": 31798544,
+      "pim_stlb_tag_misses_mpki": 625.4653513013235,
+      "pim_stlb_effective_misses": 0,
+      "pim_stlb_effective_misses_mpki": 0.0,
+      "pte_references": {
+        "dram": 0,
+        "l1d": 0,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 0,
+        "l1d": 0,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "normalized_plain_sha256": "e9f86c4eaf94411526cca9320f065b5a1eb6d505684b67c46cb217788f12b1a1",
+      "semantic_input_identity_sha256": "e287a1de85aa0ac5dd9bb8d896fde8f53583334291f5d04962763d0fe8e01edc",
+      "instruction_body_bytes": 37621038059,
+      "pair_evidence": "frozen deterministic converter, source stat identity, complete semantic header, VM, ROI and body counts; not a retrospective body hash",
+      "label": "smollm17-full-pim_stlb",
+      "cycle_reduction": 0.06507115394265373,
+      "speedup": 1.0696001136525661
     }
   ],
   "estimates": [],
