@@ -46,3 +46,5 @@ baseline的PIM L1 tag MPKI分别893.048/1253.060，STLB为24.584/32.268，分母
 完整VA清单不恢复历史TLB/PWC/PTE cache/预测器状态。仍待做预热收敛、完整前缀误差、更多阶段及权重；其余六个窗口尚未跑时序；32B/72B/405B真实trace尚未取得，旧功能地址流不能改名为真实trace；Virtuoso PIM适配仍待实现和验收。旧Stage539完整token结果不作本轮baseline。所有比率仅用同模型、同窗口、同布局的新baseline。
 
 入口：[报告](../../reports/stage540-sampled-traces/REPORT.md)、[代码说明](../../experiments/stage540-sampled-traces/README.md)、[检查点](../../reports/stage540-sampled-traces/CHECKPOINT.json)。按用户授权普通commit/push，仅本轮小文件；实际同步回执随后追加。
+
+同步回执：实验提交`22fe379cbb501a61f18bb308c7c50bd27123360b`已普通push至`codex/pim-vecmat-20261028`，随后`git ls-remote`与本地提交精确一致。只提交77个明确列出的本任务文件；70项源码/证据SHA在暂存区逐字节核验通过，大trace/模型和其他未提交修改均未入提交。原始Windows证据保留CRLF，局部gitattributes声明cr-at-eol以避免将行尾当作数据修改。
