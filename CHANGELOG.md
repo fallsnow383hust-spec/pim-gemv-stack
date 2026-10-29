@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-29 · 工作负载与实验进展PPT（13页）
+
+将六个Xeon模型、当前PIM时序输入、128输出试跑、五层采样与代表性判据、LATPC科学内核整理为13页可编辑汇报，附讲稿与来源。冻结科学19:49和Stage541 20:00快照；ATAX完整配对L1/STLB周期减少0.9816%/0.2514%，步长预取为−0.1122%，保留负收益。未把功能地址验证写成超大模型时序结果，采样尚未验收通过。生成与逐页检查完成，实验队列和硬件参数不变。[PPT与说明](reports/workload-progress-ppt-20261029/README.md)；[本次日志](docs/change-log/2026-10-29-workload-progress-ppt.md)。
+
 ## 2026-10-29 · LATPC科学负载full_pages独立侧任务
 
 用户更正参考论文为LATPC并选择PIM路线。核对其表3后复用ATAX/BiCG/GESUMMV四尺寸完整科学trace，冻结新full_pages baseline/L1/STLB/步长预取共16项；四项1+1 gate与ATAX完整8+32 baseline已通过，60份小证据本地独立复算，正式1/16，L1 Oracle自动接续。修复导出字段错误并保留首次失败，未重跑已完成模拟。CPU4独立RAM队列，主Stage541不变；未实现MVT或LATPC硬件，不将GPU数值当PIM结论。[工作负载汇报](reports/latpc-science-full-pages-20261029/WORKLOAD_PROGRESS.md)；[本轮方案](reports/latpc-science-full-pages-20261029/PLAN.md)；[检查点](reports/latpc-science-full-pages-20261029/CHECKPOINT.json)；[日志](docs/change-log/2026-10-29-latpc-science-full-pages-side.md)。
