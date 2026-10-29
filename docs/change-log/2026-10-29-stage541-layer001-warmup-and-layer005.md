@@ -39,3 +39,7 @@
 ## 发布附记：第5层前4层baseline完成
 
 22:10检查点新增该baseline并已独立补审，正式完成25/120，队列接续同单元L1。周期6,688,127，比前1层baseline多3,463（+0.05180515%）；walk数仍32,772，平均延迟63.487367周期，比前1层多0.46630751%。两种预热的测量ROI和计数一致，预热输入范围分别核验，不能要求两者预热合同完全相同。68条资源记录通过，MemAvailable最低40.501823GiB、RSS加RAM最高1.112124GiB、swap=0。10个小文件来源SHA与守恒复算通过；result SHA为`7684ed12d6b5e9dcb06238bffc7bc271815cae67f0e9d8c9b0dd4479058ba17b`。保留前述24项分析快照，此附记不提前分析尚未完成的前4层优化配对。
+
+## 同步失败回执
+
+本轮92个文件已本地提交`6f9a0cc36b8e8992c1a86d118f501bcae0387a9b`。首次普通push失败：`Recv failure: Connection was reset`；随后仅本命令指定HTTP/1.1做普通非强制重试，失败为`Failed to connect to github.com port 443 after 21092 ms: Could not connect to server`。仓库网络配置、凭据及实验均未修改。因此本轮及上轮待推送提交仍为**本地已保存、GitHub未同步**，不能以先前远端读取成功替代推送成功。后续监测可普通重试；服务器自动队列和本地收集助手不受影响。
