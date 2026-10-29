@@ -1,0 +1,115 @@
+{
+  "time": "2026-10-29T23:35:52.972926+00:00",
+  "status": "running",
+  "formal_completed": 62,
+  "current": "qwen7b-full-pim_stlb",
+  "controller_identity": {
+    "pid": 2354267,
+    "start_ticks": 147600254,
+    "pgid": 2354267,
+    "sid": 2354267,
+    "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
+  },
+  "controller_identity_matches": true,
+  "active": {
+    "label": "qwen7b-full-pim_stlb",
+    "started": "2026-10-29T21:29:27Z",
+    "job": {
+      "begin": 131395289,
+      "end": 259831602,
+      "warmup_begin": 0,
+      "instructions": 128436313,
+      "expected_pim": 6904576,
+      "model": "qwen7b",
+      "unit": "full",
+      "warmup_layers": null,
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/producer.json"
+    },
+    "case": "pim_stlb",
+    "processes": {
+      "simulator": {
+        "pid": 2468195,
+        "start_ticks": 152017169,
+        "pgid": 2468195,
+        "sid": 2468195,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/output.json "
+      },
+      "producer": {
+        "pid": 2468194,
+        "start_ticks": 152017169,
+        "pgid": 2468194,
+        "sid": 2468194,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/job.json "
+      }
+    }
+  },
+  "resources": {
+    "time": "2026-10-29T23:35:52Z",
+    "disk_free_bytes": 120193859584,
+    "processes": {
+      "2468194": {
+        "VmSize": 37933056,
+        "VmRSS": 24211456,
+        "VmSwap": 0
+      },
+      "2354267": {
+        "VmSize": 37826560,
+        "VmRSS": 24522752,
+        "VmSwap": 0
+      },
+      "2468195": {
+        "VmSize": 2467213312,
+        "VmRSS": 2463662080,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 45573857280,
+    "ram_workspace_bytes": 37031412,
+    "aggregate_rss_bytes": 2512396288
+  },
+  "children": {
+    "simulator": {
+      "actual": {
+        "pid": 2468195,
+        "start_ticks": 152017169,
+        "pgid": 2468195,
+        "sid": 2468195,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/output.json "
+      },
+      "expected": {
+        "pid": 2468195,
+        "start_ticks": 152017169,
+        "pgid": 2468195,
+        "sid": 2468195,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/output.json "
+      },
+      "affinity": [
+        6
+      ],
+      "matches": true
+    },
+    "producer": {
+      "actual": {
+        "pid": 2468194,
+        "start_ticks": 152017169,
+        "pgid": 2468194,
+        "sid": 2468194,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/job.json "
+      },
+      "expected": {
+        "pid": 2468194,
+        "start_ticks": 152017169,
+        "pgid": 2468194,
+        "sid": 2468194,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pim_stlb/job.json "
+      },
+      "affinity": [
+        2
+      ],
+      "matches": true
+    }
+  },
+  "producer_tail": ", \"emitted\": 211000000, \"seconds\": 6788.44}\n{\"scanned\": 212000001, \"emitted\": 212000000, \"seconds\": 6828.1}\n{\"scanned\": 213000001, \"emitted\": 213000000, \"seconds\": 6866.53}\n{\"scanned\": 214000001, \"emitted\": 214000000, \"seconds\": 6898.77}\n{\"scanned\": 215000001, \"emitted\": 215000000, \"seconds\": 6913.58}\n{\"scanned\": 216000001, \"emitted\": 216000000, \"seconds\": 6953.0}\n{\"scanned\": 217000001, \"emitted\": 217000000, \"seconds\": 6991.1}\n{\"scanned\": 218000001, \"emitted\": 218000000, \"seconds\": 7030.79}\n{\"scanned\": 219000001, \"emitted\": 219000000, \"seconds\": 7045.19}\n{\"scanned\": 220000001, \"emitted\": 220000000, \"seconds\": 7077.52}\n{\"scanned\": 221000001, \"emitted\": 221000000, \"seconds\": 7116.75}\n{\"scanned\": 222000001, \"emitted\": 222000000, \"seconds\": 7155.45}\n{\"scanned\": 223000001, \"emitted\": 223000000, \"seconds\": 7176.95}\n{\"scanned\": 224000001, \"emitted\": 224000000, \"seconds\": 7201.29}\n{\"scanned\": 225000001, \"emitted\": 225000000, \"seconds\": 7240.63}\n{\"scanned\": 226000001, \"emitted\": 226000000, \"seconds\": 7279.04}\n{\"scanned\": 227000001, \"emitted\": 227000000, \"seconds\": 7309.12}\n{\"scanned\": 228000001, \"emitted\": 228000000, \"seconds\": 7325.92}\n{\"scanned\": 229000001, \"emitted\": 229000000, \"seconds\": 7364.93}\n{\"scanned\": 230000001, \"emitted\": 230000000, \"seconds\": 7402.99}\n{\"scanned\": 231000001, \"emitted\": 231000000, \"seconds\": 7441.77}\n{\"scanned\": 232000001, \"emitted\": 232000000, \"seconds\": 7454.89}\n{\"scanned\": 233000001, \"emitted\": 233000000, \"seconds\": 7489.34}\n{\"scanned\": 234000001, \"emitted\": 234000000, \"seconds\": 7528.5}\n{\"scanned\": 235000001, \"emitted\": 235000000, \"seconds\": 7567.46}\n",
+  "simulator_tail": "easuring\":false,\"retired\":60000003}\nSTAGE511_PROGRESS {\"cycles\":218299655,\"fed\":70000019,\"measuring\":false,\"retired\":69999817}\nSTAGE511_PROGRESS {\"cycles\":249818911,\"fed\":80000022,\"measuring\":false,\"retired\":79999834}\nSTAGE511_PROGRESS {\"cycles\":280664842,\"fed\":90000022,\"measuring\":false,\"retired\":89999979}\nSTAGE511_PROGRESS {\"cycles\":310658734,\"fed\":100000023,\"measuring\":false,\"retired\":99999799}\nSTAGE511_PROGRESS {\"cycles\":342272877,\"fed\":110000026,\"measuring\":false,\"retired\":110000002}\nSTAGE511_PROGRESS {\"cycles\":373337530,\"fed\":120000028,\"measuring\":false,\"retired\":119999992}\nSTAGE511_PROGRESS {\"cycles\":408833303,\"fed\":130000029,\"measuring\":false,\"retired\":129999833}\nSTAGE511_PROGRESS {\"cycles\":446263521,\"fed\":140000031,\"measuring\":true,\"retired\":139999851}\nSTAGE511_PROGRESS {\"cycles\":476077369,\"fed\":150000033,\"measuring\":true,\"retired\":149999983}\nSTAGE511_PROGRESS {\"cycles\":507066365,\"fed\":160000033,\"measuring\":true,\"retired\":159999878}\nSTAGE511_PROGRESS {\"cycles\":538586591,\"fed\":170000033,\"measuring\":true,\"retired\":169999821}\nSTAGE511_PROGRESS {\"cycles\":568710069,\"fed\":180000034,\"measuring\":true,\"retired\":179999994}\nSTAGE511_PROGRESS {\"cycles\":599436375,\"fed\":190000037,\"measuring\":true,\"retired\":189999829}\nSTAGE511_PROGRESS {\"cycles\":631021693,\"fed\":200000039,\"measuring\":true,\"retired\":199999801}\nSTAGE511_PROGRESS {\"cycles\":661488162,\"fed\":210000040,\"measuring\":true,\"retired\":210000027}\nSTAGE511_PROGRESS {\"cycles\":691869718,\"fed\":220000041,\"measuring\":true,\"retired\":219999854}\nSTAGE511_PROGRESS {\"cycles\":723377590,\"fed\":230000044,\"measuring\":true,\"retired\":229999842}\n",
+  "events_tail": "\":\"2026-10-29T16:07:23Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-baseline\"}\n{\"time\":\"2026-10-29T16:13:24Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-baseline\",\"cycles\":7924116}\n{\"time\":\"2026-10-29T16:13:24Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-pim_l1\"}\n{\"time\":\"2026-10-29T16:18:40Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-pim_l1\",\"cycles\":7311562}\n{\"time\":\"2026-10-29T16:18:40Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-pim_stlb\"}\n{\"time\":\"2026-10-29T16:24:06Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-pim_stlb\",\"cycles\":7366024}\n{\"time\":\"2026-10-29T16:24:06Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-head_tail-w4-pc_role_stride\"}\n{\"time\":\"2026-10-29T16:30:13Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-head_tail-w4-pc_role_stride\",\"cycles\":7779687}\n{\"time\":\"2026-10-29T16:30:13Z\",\"event\":\"CACHE_ARCHIVED_LOCALLY\",\"label\":\"smollm17-head_tail\",\"bytes\":80302501,\"sha256\":\"75168325280e3681beeb827d4120bc2e7165adde45b9c3322334dd5374bc83f6\",\"local_path\":\"C:\\\\pim_gemv\\\\reports\\\\stage541-layer-sampling\\\\traces\\\\smollm17-head_tail.jsonl.gz\"}\n{\"time\":\"2026-10-29T16:30:13Z\",\"event\":\"CASE_STARTED\",\"label\":\"qwen7b-full-baseline\"}\n{\"time\":\"2026-10-29T19:14:06Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"qwen7b-full-baseline\",\"cycles\":448658956}\n{\"time\":\"2026-10-29T19:14:06Z\",\"event\":\"CASE_STARTED\",\"label\":\"qwen7b-full-pim_l1\"}\n{\"time\":\"2026-10-29T21:29:27Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"qwen7b-full-pim_l1\",\"cycles\":406006104}\n{\"time\":\"2026-10-29T21:29:27Z\",\"event\":\"CASE_STARTED\",\"label\":\"qwen7b-full-pim_stlb\"}\n"
+}

@@ -56,3 +56,5 @@ CPU保持正常翻译机制，不代表它的TLB状态与baseline相同。原始
 首次普通push提交b1f0e48时连接被重置，失败证据保存在`milestones/publication-attempt-20261030-0535-reset.json`，未据此宣称远端同步。补充源码解释后继续普通重试，最终同步状态以远端核验及`publication-20261030-0535.json`回执为准；不修改凭据或force push。
 
 第二次普通push提交ac69e74再次失败：`Failed to connect to github.com port 443 after 21122 ms: Could not connect to server`。截至本轮收尾为“本地已保存、GitHub未确认同步”；完整回执已保存，后续监测普通重试。服务器STLB队列及本地收集不受影响，未重启、扩容或更改凭据。
+
+07:35轮次补记：普通push已补同步到`8aaf677d9a33aa5769526115abb6329df11a73cf`，随后ls-remote返回同一提交，确认7B L1验收、共享TLB解释及此前失败日志已到GitHub。恢复回执为`milestones/publication-restored-20261030-0735.json`；失败证据保留。07:35:52现场STLB仍正常运行，扫描至235,000,001条，正式仍62/120；未重跑或改参数。
