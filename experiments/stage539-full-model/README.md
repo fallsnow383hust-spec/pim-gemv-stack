@@ -1,5 +1,6 @@
 # Stage539：全模型权重地址工作集
 
+- `export_microarch_metrics.py`：从既有12份小型原始计数复核24组逐token计数，明确每千条PIM的MPKI分母；输出12组第二token指标及Oracle/PTW等未测字段（null）。只作数据审计，不执行模拟。超大模型时序微架构评估尚未完成。
 - `start_replays.py`：既有完整24层SmolLM2-1.7B真实混合trace的新full_pages baseline/L1/STLB三项；旧输入只读。
 - `model_inventory.py`：依据固定模型配置生成32B/72B/405B各层全部七类权重投影和lm_head，独立地址、跨token稳定地址。
 - `tlb_stream.cc`：全部PIM tile的串行功能TLB序列，4KiB指令内去重；64项4路L1/1536项6路STLB，LRU。保持TLB直到两次完整token访问结束，逐矩阵仅清统计计数。

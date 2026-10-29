@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-29 · Stage539超大模型MPKI明确分母与时序指标缺项
+
+回应用户对超大模型MPKI、Oracle及PTW延迟的追问：从12份原始小文件复核24组逐token计数，发布12组第二token的L1/STLB标签miss/千条PIM。明确这些是串行立即填充的功能计数，不能代替有时序MPKI、独立walk或Xeon MPKI；Oracle周期、PTW延迟、PTE服务层级和完整decode IPC均未测，JSON用null而非0。原“15项完成”仅是已运行案例完成，超大模型微架构评估仍未完成；保留原始证据，未新增实验或提高资源额度。[指标与缺项](reports/stage539-full-model/MICROARCH_METRICS.md)；[本轮核查日志](docs/change-log/2026-10-29-stage539-microarch-metric-gap.md)。
+
 ## 2026-10-29 · Stage539结果同步核验与监测删除
 
 GitHub分支`codex/pim-vecmat-20261028`已现场核验包含最终结果提交`4f7ca2ef4b7737e22580e291e385b39149bf092e`。12项功能回放、3项1.7B完整24层1+1时序对照全部完成；本轮仅补记同步回执，未重跑或新增实验。`stage539`自动监测已由应用工具确认删除。[收尾回执](docs/change-log/2026-10-29-stage539-sync-close.md)；[实验报告](reports/stage539-full-model/REPORT.md)。
