@@ -1,0 +1,271 @@
+{
+  "schema": "stage541-layer-plan-v1",
+  "policy_id": "edge-plus-three-interior-strata-v1",
+  "model": "qwen7b",
+  "layers": 28,
+  "core": 18,
+  "thread": 0,
+  "units": [
+    {
+      "name": "entry",
+      "begin": 131395289,
+      "end": 131655912,
+      "represented_instructions": 260623,
+      "layer": null,
+      "instructions": 260623,
+      "instruction_weight": 0.002029200262078529,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 119529641,
+        "4": 106606364
+      },
+      "expected_pim": 0,
+      "invocations": []
+    },
+    {
+      "name": "layer-001",
+      "begin": 131655912,
+      "end": 135963671,
+      "represented_instructions": 4307759,
+      "layer": 0,
+      "stratum": {
+        "begin_layer": 0,
+        "end_layer": 1,
+        "selected_layer": 0,
+        "represented_layers": 1
+      },
+      "instructions": 4307759,
+      "instruction_weight": 0.033540039412373976,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 119529641,
+        "4": 106606364
+      },
+      "expected_pim": 227584,
+      "invocations": [
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ]
+    },
+    {
+      "name": "layer-005",
+      "begin": 148886948,
+      "end": 153194707,
+      "represented_instructions": 34462072,
+      "layer": 4,
+      "stratum": {
+        "begin_layer": 1,
+        "end_layer": 9,
+        "selected_layer": 4,
+        "represented_layers": 8
+      },
+      "instructions": 4307759,
+      "instruction_weight": 0.2683203152989918,
+      "expansion_factor": 8.0,
+      "warmup_begins": {
+        "1": 144579189,
+        "4": 131655912
+      },
+      "expected_pim": 227584,
+      "invocations": [
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236
+      ]
+    },
+    {
+      "name": "layer-014",
+      "begin": 187656779,
+      "end": 191964538,
+      "represented_instructions": 38769831,
+      "layer": 13,
+      "stratum": {
+        "begin_layer": 9,
+        "end_layer": 18,
+        "selected_layer": 13,
+        "represented_layers": 9
+      },
+      "instructions": 4307759,
+      "instruction_weight": 0.3018603547113658,
+      "expansion_factor": 9.0,
+      "warmup_begins": {
+        "1": 183349020,
+        "4": 170425743
+      },
+      "expected_pim": 227584,
+      "invocations": [
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299
+      ]
+    },
+    {
+      "name": "layer-023",
+      "begin": 226426610,
+      "end": 230734369,
+      "represented_instructions": 38769831,
+      "layer": 22,
+      "stratum": {
+        "begin_layer": 18,
+        "end_layer": 27,
+        "selected_layer": 22,
+        "represented_layers": 9
+      },
+      "instructions": 4307759,
+      "instruction_weight": 0.3018603547113658,
+      "expansion_factor": 9.0,
+      "warmup_begins": {
+        "1": 222118851,
+        "4": 209195574
+      },
+      "expected_pim": 227584,
+      "invocations": [
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362
+      ]
+    },
+    {
+      "name": "layer-028",
+      "begin": 247965405,
+      "end": 252278250,
+      "represented_instructions": 4312845,
+      "layer": 27,
+      "stratum": {
+        "begin_layer": 27,
+        "end_layer": 28,
+        "selected_layer": 27,
+        "represented_layers": 1
+      },
+      "instructions": 4312845,
+      "instruction_weight": 0.03357963880510958,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 243657646,
+        "4": 230734369
+      },
+      "expected_pim": 227584,
+      "invocations": [
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397
+      ]
+    },
+    {
+      "name": "head_tail",
+      "begin": 252278250,
+      "end": 259831602,
+      "represented_instructions": 7553352,
+      "layer": null,
+      "instructions": 7553352,
+      "instruction_weight": 0.05881009679871455,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 247965405,
+        "4": 235042128
+      },
+      "expected_pim": 532224,
+      "invocations": [
+        398
+      ]
+    }
+  ],
+  "full": {
+    "begin": 131395289,
+    "end": 259831602,
+    "warmup_begin": 0,
+    "instructions": 128436313,
+    "expected_pim": 6904576
+  },
+  "source_total": 259831602,
+  "register_names": {
+    "zmm0": 219,
+    "zmm1": 220,
+    "zmm2": 221,
+    "zmm3": 222,
+    "zmm4": 223,
+    "zmm5": 224,
+    "zmm6": 225,
+    "zmm7": 226,
+    "zmm8": 227,
+    "zmm9": 228,
+    "zmm10": 229,
+    "zmm11": 230,
+    "zmm12": 231,
+    "zmm13": 232,
+    "zmm14": 233,
+    "zmm15": 234,
+    "zmm16": 235,
+    "zmm17": 236,
+    "zmm18": 237,
+    "zmm19": 238,
+    "zmm20": 239,
+    "zmm21": 240,
+    "zmm22": 241,
+    "zmm23": 242,
+    "zmm24": 243,
+    "zmm25": 244,
+    "zmm26": 245,
+    "zmm27": 246,
+    "zmm28": 247,
+    "zmm29": 248,
+    "zmm30": 249,
+    "zmm31": 250,
+    "r8": 11,
+    "r9": 12,
+    "r10": 13,
+    "r11": 14,
+    "rax": 10,
+    "rcx": 9,
+    "rsp": 6,
+    "rip": 42,
+    "rflags": 41,
+    "tilecfg": 267,
+    "tmm0": 259,
+    "tmm1": 260,
+    "tmm2": 261,
+    "tmm3": 262,
+    "tmm4": 263,
+    "tmm5": 264,
+    "tmm6": 265,
+    "tmm7": 266
+  },
+  "cases": [
+    "baseline",
+    "pim_l1",
+    "pim_stlb",
+    "pc_role_stride"
+  ],
+  "warmup_layers": [
+    1,
+    4
+  ],
+  "boundary_definition": "Q invocation begin to next Q begin; last layer ends at lm_head begin; all intervening CPU/attention/KV retained",
+  "entry_and_head": "always included without extrapolation",
+  "estimator": "instruction-weighted CPI and event PKI; walk latency from weighted walk-cycle sums divided by weighted completed walks",
+  "history": "contiguous prior one or four layer intervals, crossing the token boundary where necessary; no per-layer state reset",
+  "selection_uses_performance_results": false,
+  "scope": "same-input all-layer 1+1 captured decode; not long-context, steady-state, or large-model numeric certification",
+  "markers_sha256": "7f943c9bc2b8100896af70ea299bfc9519178d76bcedccffe936d535cf117075"
+}

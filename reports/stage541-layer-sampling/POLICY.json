@@ -1,0 +1,90 @@
+{
+  "policy_id": "edge-plus-three-interior-strata-v1",
+  "frozen_before_measurement": true,
+  "shared_models": {
+    "smollm17": {
+      "layers": 24,
+      "selected_layers_one_based": [
+        1,
+        5,
+        12,
+        19,
+        24
+      ]
+    },
+    "qwen7b": {
+      "layers": 28,
+      "selected_layers_one_based": [
+        1,
+        5,
+        14,
+        23,
+        28
+      ]
+    },
+    "qwen32b": {
+      "layers": 64,
+      "selected_layers_one_based": [
+        1,
+        11,
+        32,
+        53,
+        64
+      ]
+    },
+    "qwen72b": {
+      "layers": 80,
+      "selected_layers_one_based": [
+        1,
+        14,
+        40,
+        66,
+        80
+      ]
+    },
+    "llama405b": {
+      "layers": 126,
+      "selected_layers_one_based": [
+        1,
+        22,
+        63,
+        104,
+        126
+      ]
+    }
+  },
+  "plans_sha256": {
+    "smollm17": "0a99bd20db28f1acc49c3c7533d38ced049e71baa7be3db8e3b1c968a898608c",
+    "qwen7b": "bc18533e57818e8550efa8a3f43c800d1e1fd808f3ddce74a8e5d1eff2d2cc51"
+  },
+  "cases": [
+    "baseline",
+    "pim_l1",
+    "pim_stlb",
+    "pc_role_stride"
+  ],
+  "warmup_layers": [
+    1,
+    4
+  ],
+  "actual_models_this_round": [
+    "smollm17",
+    "qwen7b"
+  ],
+  "gates": {
+    "cycle_relative_error_max": 0.02,
+    "baseline_pim_mpki_relative_error_max": 0.05,
+    "baseline_mean_walk_latency_relative_error_max": 0.1,
+    "reduction_error": "abs(sample-full) <= min(0.005,max(0.0005,0.2*abs(full)))",
+    "neutral_resolution": 0.001,
+    "note": "Predeclared engineering calibration targets, not ISCA rules. Effects below 0.1 percentage point are treated as unresolved/neutral, not proven speedups."
+  },
+  "limitations": [
+    "Only captured 1+1 decode and existing column-major PIM layout.",
+    "1/4 layers are hypotheses to test, not guaranteed sufficient warmup.",
+    "Large-model selection is a frozen policy, not completed capture or measured performance.",
+    "Full and sampled runs share the same input semantics, global page inventory, physical layout and hardware.",
+    "Full reference uses the same ROI warmup drain as Stage539; separate sample drains contribute to measured sampling error."
+  ],
+  "policy_sha256": "7bcae73af04709c7e56067c73a80b172c3a24691c8ec6383c74b9a31d0aa6276"
+}

@@ -1,0 +1,70 @@
+--- frozen/runner.cc
++++ stage541/runner.cc
+@@ -36,6 +36,7 @@
+ class TraceLines {
+  public:
+   explicit TraceLines(const std::string& path) {
++    if (path == "-") { standard_input_ = true; return; }
+     if (path.size() >= 3 && path.compare(path.size() - 3, 3, ".xz") == 0) {
+       xz_ = std::make_unique<XzLines>(path);
+     } else if (path.size() >= 3 && path.compare(path.size() - 3, 3, ".gz") == 0) {
+@@ -54,6 +55,10 @@
+   TraceLines& operator=(const TraceLines&) = delete;
+   ~TraceLines() { if (compressed_) gzclose(compressed_); }
+   bool getline(std::string& line) {
++    if (standard_input_) {
++      const bool found = static_cast<bool>(std::getline(std::cin, line));
++      require(!std::cin.bad(), "error reading streamed trace"); return found;
++    }
+     if (xz_) return xz_->getline(line);
+     line.clear();
+     if (!compressed_) {
+@@ -81,6 +86,7 @@
+     }
+   }
+  private:
++  bool standard_input_ = false;
+   std::unique_ptr<XzLines> xz_;
+   std::ifstream plain_;
+   gzFile compressed_ = nullptr;
+@@ -896,7 +902,11 @@
+           "expected v9/v10 mixed trace header");
+   // Host-only bounded source: stop at a validated, closed decode window.
+   // Zero leaves the existing full-trace path and JSON byte-for-byte unchanged.
+-  u64 instruction_limit = NEVER;
++  u64 instruction_limit = header.value("host_instruction_limit", NEVER);
++  const bool host_bounded = instruction_limit != NEVER;
++  if (host_bounded) require(wide && measured_decode_tokens == 0 &&
++    instruction_limit > header.at("measurement_begin_event_seq").get<u64>(),
++    "invalid host sampling limit");
+   json selected_windows = wide ? header.at("decode_windows") : json::array();
+   unsigned warmup_tokens = 0;
+   if (measured_decode_tokens) {
+@@ -972,6 +982,11 @@
+       {"exclusive_end_event_seq", instruction_limit}, {"stop_kind", "closed_decode_window_then_full_drain"},
+       {"original_vm_map_retained", !native_layout}, {"original_branch_lookahead_retained", true}};
+   }
++  if (host_bounded) {
++    require(*event_seq == instruction_limit && run.summary.at("retired").get<u64>() == instruction_limit,
++            "stream ended before its declared instruction limit");
++    run.summary["host_sample_limit"] = instruction_limit;
++  }
+   if (wide) run.summary["decode_windows"] = selected_windows;
+   return run;
+ }
+@@ -1108,9 +1123,12 @@
+       max_cycles = j.at("simulation").value("max_cycles", max_cycles);
+       measured_decode_tokens = j.at("simulation").value("measured_decode_tokens", 0u);
+     }
+-    TraceLines trace_header(argv[3]); std::string first_line;
+-    if (!trace_header.getline(first_line)) throw std::runtime_error("empty trace");
+-    const auto schema = json::parse(first_line).at("schema").get<std::string>();
++    std::string schema = "pim-mixed-trace-v12";
++    if (std::string(argv[3]) != "-") {
++      TraceLines trace_header(argv[3]); std::string first_line;
++      if (!trace_header.getline(first_line)) throw std::runtime_error("empty trace");
++      schema = json::parse(first_line).at("schema").get<std::string>();
++    } // stdin is validated once by simulate_trace, without consuming a probe header.
+     auto result = schema == "pim-parametric-pilot-v1"
+       ? simulate_parametric(argv[3], c, pim::mmu::Config::read(argv[2]), core, memory, summary_only, max_cycles)
+       : (schema == "pim-mixed-trace-v9" || schema == "pim-mixed-trace-v10" || schema == "pim-mixed-trace-v12")

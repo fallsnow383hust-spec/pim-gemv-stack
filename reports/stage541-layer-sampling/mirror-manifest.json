@@ -1,0 +1,428 @@
+{
+  "resources-current.json": {
+    "path": "resources-current.json",
+    "bytes": 352,
+    "mtime_ns": 1793272233577881766,
+    "sha256": "62ba3552d79dd1b09e73470aa77a175f5040e51fc3035ca73a1bac532d39cb14"
+  },
+  "active.json": {
+    "path": "active.json",
+    "bytes": 997,
+    "mtime_ns": 1793271316038297794,
+    "sha256": "289be62c7992f9c1ec462fefb6fd37899f51c65958d4de88c9313edc5506666a"
+  },
+  "state.json": {
+    "path": "state.json",
+    "bytes": 1126,
+    "mtime_ns": 1793271316008695659,
+    "sha256": "00e5011864a945772ddbeb591d2b4f01a4371aefd64839cb260febfdb9a99358"
+  },
+  "equivalence.json": {
+    "path": "equivalence.json",
+    "bytes": 156,
+    "mtime_ns": 1793265329264248875,
+    "sha256": "6c1edb3f1abe97a8edebfc67bea3d63eb11f61a677a70a54be08a65dde42bcf1"
+  },
+  "events.jsonl": {
+    "path": "events.jsonl",
+    "bytes": 937,
+    "mtime_ns": 1793271316008695659,
+    "sha256": "aa91caa9fd998445715704d844db1193be39eb292ffad717ad4face4fa3226bd"
+  },
+  "controller.py.launch.json": {
+    "path": "controller.py.launch.json",
+    "bytes": 149,
+    "mtime_ns": 1793265198749421677,
+    "sha256": "b2186613e6c157daa98197943cdf48a924edb63f97d9f5f3071dcb0f8d51907d"
+  },
+  "controller.py.log": {
+    "path": "controller.py.log",
+    "bytes": 0,
+    "mtime_ns": 1793265198738524109,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "qwen7b-expected.json": {
+    "path": "qwen7b-expected.json",
+    "bytes": 37740,
+    "mtime_ns": 1793265198738524109,
+    "sha256": "4f930f17f323a7c4d093195e3a4619f37d137d7b4250c2c17e56c83f404fb22d"
+  },
+  "qwen7b-gate.json": {
+    "path": "qwen7b-gate.json",
+    "bytes": 208,
+    "mtime_ns": 1793265198738463720,
+    "sha256": "0dafa36fa9d8cd5c5d7d77d4c810765b87a7f0bdb0d7bd15a34acc476c9a5c71"
+  },
+  "qwen7b-settings.json": {
+    "path": "qwen7b-settings.json",
+    "bytes": 29792,
+    "mtime_ns": 1793265198738449208,
+    "sha256": "1472fb0f8c0a6b2d11f29a1e41023fcfbc99a46a3be8eabd81042553b6c3675d"
+  },
+  "smollm17-expected.json": {
+    "path": "smollm17-expected.json",
+    "bytes": 37477,
+    "mtime_ns": 1793265198738395577,
+    "sha256": "3b14676d9ae1e3d9b62106233bf2d76e6ab73c4e7e582bea35502517af4b13bd"
+  },
+  "smollm17-gate.json": {
+    "path": "smollm17-gate.json",
+    "bytes": 207,
+    "mtime_ns": 1793265198738340183,
+    "sha256": "30c62d84319422024fe217d8240d25207322ee50ad79f0695f8b3c0a8ea68caa"
+  },
+  "smollm17-settings.json": {
+    "path": "smollm17-settings.json",
+    "bytes": 39879,
+    "mtime_ns": 1793265198738325378,
+    "sha256": "ce13d8c56bb286b661d719954bda44114c54c86095c0b842cac3064558a1f615"
+  },
+  "controller.py": {
+    "path": "controller.py",
+    "bytes": 5980,
+    "mtime_ns": 1793265198738236785,
+    "sha256": "d5b97c617430d629a56393dbee9f97f034b45696d556001e79323fd651a927ef"
+  },
+  "validate_case.py": {
+    "path": "validate_case.py",
+    "bytes": 4218,
+    "mtime_ns": 1793265198738215405,
+    "sha256": "f18a7280d14f1476847412dc995c14c48c83f7793154decee336c0c55cb51eaa"
+  },
+  "run_remote.py": {
+    "path": "run_remote.py",
+    "bytes": 6210,
+    "mtime_ns": 1793265198738193606,
+    "sha256": "412c32ee2fbbd5b9e805f317ea853c6c2410cac92c1b1fba2f21972f21be6f8f"
+  },
+  "stream_native.py": {
+    "path": "stream_native.py",
+    "bytes": 7010,
+    "mtime_ns": 1793265198738152881,
+    "sha256": "963cbf3ce0720cc421a27b7087087950a583ee879b7c8becdeb0681ba3ef5493"
+  },
+  "build.json": {
+    "path": "build.json",
+    "bytes": 596,
+    "mtime_ns": 1793263960144666494,
+    "sha256": "2ca1ed4af5bfd7b6d994b494722a17aad0a511e4b6783e2b9dacd7bb7957aa01"
+  },
+  "reader.patch": {
+    "path": "reader.patch",
+    "bytes": 3415,
+    "mtime_ns": 1793263940683083439,
+    "sha256": "40b2318c0ee893cda76b32831cbfd98e95f254801245d3b0c10310dd64b50bf1"
+  },
+  "runner.cc": {
+    "path": "runner.cc",
+    "bytes": 76802,
+    "mtime_ns": 1793263940679334529,
+    "sha256": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704"
+  },
+  "build_remote.py.launch.json": {
+    "path": "build_remote.py.launch.json",
+    "bytes": 90,
+    "mtime_ns": 1793263940647474602,
+    "sha256": "50d4c20e61099efdd73fc41bcfd372f1c3e3b2226bae7f5a6d1d138cd88a5562"
+  },
+  "build_remote.py.log": {
+    "path": "build_remote.py.log",
+    "bytes": 0,
+    "mtime_ns": 1793263940646602285,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build_remote.py": {
+    "path": "build_remote.py",
+    "bytes": 2629,
+    "mtime_ns": 1793263940646602285,
+    "sha256": "f5f5914fcdb1cba517e5908e79cd1b71f8de702fab355ff7ffce3f13b7550057"
+  },
+  "remote_common.py": {
+    "path": "remote_common.py",
+    "bytes": 4884,
+    "mtime_ns": 1793263940646582725,
+    "sha256": "d3921b909f7ed2fb2e85e8861d3924335832f09449d5374a0bab477826dfcd47"
+  },
+  "reader_patch.py": {
+    "path": "reader_patch.py",
+    "bytes": 2782,
+    "mtime_ns": 1793263940646536391,
+    "sha256": "7431711c753fd2d667fa305d17e1f69c9d54fc766d7b9baa70db8a98c1cc3ec5"
+  },
+  "build-runs/self-test/result.json": {
+    "path": "build-runs/self-test/result.json",
+    "bytes": 336,
+    "mtime_ns": 1793263960129121258,
+    "sha256": "44fcbc1415f0b84ed4e7f36757100108c575dfcb574eb956f2085a7e6213a982"
+  },
+  "build-runs/self-test/log.txt": {
+    "path": "build-runs/self-test/log.txt",
+    "bytes": 8903,
+    "mtime_ns": 1793263959204131401,
+    "sha256": "6064250b2c74ebe36857adaf94cc32c2127702af32e25f3f5cd0e0e32fea26f5"
+  },
+  "build-runs/link-reader/result.json": {
+    "path": "build-runs/link-reader/result.json",
+    "bytes": 2382,
+    "mtime_ns": 1793263959086988300,
+    "sha256": "7a9bec75ecb35ece467a0fd3a5fa1aab96cca8f5c07a9bad0ec2c676b5065011"
+  },
+  "build-runs/link-reader/log.txt": {
+    "path": "build-runs/link-reader/log.txt",
+    "bytes": 0,
+    "mtime_ns": 1793263958063143912,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "build-runs/compile-reader/result.json": {
+    "path": "build-runs/compile-reader/result.json",
+    "bytes": 2579,
+    "mtime_ns": 1793263958042709988,
+    "sha256": "2c5b3a33658c71e6bfac26a35cacbb584b0c05839a2094581b6867d4a5818469"
+  },
+  "build-runs/compile-reader/log.txt": {
+    "path": "build-runs/compile-reader/log.txt",
+    "bytes": 0,
+    "mtime_ns": 1793263940696334343,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs/qwen7b-equivalence-gate/result.json": {
+    "path": "runs/qwen7b-equivalence-gate/result.json",
+    "bytes": 3087,
+    "mtime_ns": 1793265329263183401,
+    "sha256": "b7e83c9491d2181a56f0528425dad3cc7d8249b4ab970ccb185aaa600cc0e2a4"
+  },
+  "runs/qwen7b-equivalence-gate/metrics.json": {
+    "path": "runs/qwen7b-equivalence-gate/metrics.json",
+    "bytes": 1225,
+    "mtime_ns": 1793265329261002656,
+    "sha256": "5c738a0b32ed1555cf3278b8fc1fc90ac170eb47c00d8bbc6e5a9aa0b8a4cb62"
+  },
+  "runs/qwen7b-equivalence-gate/output.json": {
+    "path": "runs/qwen7b-equivalence-gate/output.json",
+    "bytes": 352431,
+    "mtime_ns": 1793265325941130114,
+    "sha256": "2a4064cf38d660d1cb5c0702366e3c910ffd0fb14ac3d872688bde21efbd24ce"
+  },
+  "runs/qwen7b-equivalence-gate/producer.json": {
+    "path": "runs/qwen7b-equivalence-gate/producer.json",
+    "bytes": 717,
+    "mtime_ns": 1793265325769888711,
+    "sha256": "f7e9ccbbd8d0f7c6bd8135b0a413eed28bd9f8629be710a56aa19c5d4e2f71ec"
+  },
+  "runs/qwen7b-equivalence-gate/launch.json": {
+    "path": "runs/qwen7b-equivalence-gate/launch.json",
+    "bytes": 715,
+    "mtime_ns": 1793265259033853620,
+    "sha256": "f0e15815764495a2fa37f2170d9500e7c7188cc14bc2f4f87236e7324f7feb93"
+  },
+  "runs/qwen7b-equivalence-gate/resources.jsonl": {
+    "path": "runs/qwen7b-equivalence-gate/resources.jsonl",
+    "bytes": 4976,
+    "mtime_ns": 1793265324252866791,
+    "sha256": "e12e70aa7016c9c912a865428e0a9b6c79d88d54a452cb1989e0b5b228c8593a"
+  },
+  "runs/qwen7b-equivalence-gate/simulator.log": {
+    "path": "runs/qwen7b-equivalence-gate/simulator.log",
+    "bytes": 82392,
+    "mtime_ns": 1793265325941130114,
+    "sha256": "a2fa2751d7c4673c37344bd4643dc13bd932b21bf7d0303703f75c8850225dc3"
+  },
+  "runs/qwen7b-equivalence-gate/producer.log": {
+    "path": "runs/qwen7b-equivalence-gate/producer.log",
+    "bytes": 60,
+    "mtime_ns": 1793265287412553191,
+    "sha256": "4d4d2576642a4ff293224a935d1910c05d080ef8ae1fbd986bbcccca5cb87242"
+  },
+  "runs/qwen7b-equivalence-gate/config.json": {
+    "path": "runs/qwen7b-equivalence-gate/config.json",
+    "bytes": 4065,
+    "mtime_ns": 1793265259004044320,
+    "sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+  },
+  "runs/qwen7b-equivalence-gate/job.json": {
+    "path": "runs/qwen7b-equivalence-gate/job.json",
+    "bytes": 262,
+    "mtime_ns": 1793265259003871736,
+    "sha256": "f89f3424f0ccd002fe84eed3167b3af6ba9d367ef4a2c1d9f7714b81bf6d72a1"
+  },
+  "runs/smollm17-equivalence-gate/result.json": {
+    "path": "runs/smollm17-equivalence-gate/result.json",
+    "bytes": 3100,
+    "mtime_ns": 1793265259003202854,
+    "sha256": "d543ec51dd8590ee66a98d9118ba297080eab34b8782d47f6a84670743dad2df"
+  },
+  "runs/smollm17-equivalence-gate/metrics.json": {
+    "path": "runs/smollm17-equivalence-gate/metrics.json",
+    "bytes": 1224,
+    "mtime_ns": 1793265259001208379,
+    "sha256": "876ee638c3b683c6cba3509dc0689b0f5ac70414647e22825bbbb34c2dd7ce24"
+  },
+  "runs/smollm17-equivalence-gate/output.json": {
+    "path": "runs/smollm17-equivalence-gate/output.json",
+    "bytes": 352196,
+    "mtime_ns": 1793265256645891036,
+    "sha256": "445423fc94fb35a4e070e93be06150329c791ba882965118bdecd162f7db8b21"
+  },
+  "runs/smollm17-equivalence-gate/producer.json": {
+    "path": "runs/smollm17-equivalence-gate/producer.json",
+    "bytes": 718,
+    "mtime_ns": 1793265256589833763,
+    "sha256": "bb59be194f59713a3085197ac09219c36da537662f801fdacb02a93e789f4fdf"
+  },
+  "runs/smollm17-equivalence-gate/launch.json": {
+    "path": "runs/smollm17-equivalence-gate/launch.json",
+    "bytes": 725,
+    "mtime_ns": 1793265198809233992,
+    "sha256": "8066df85e55e49d408e847d791b8ddfe9fc224400fd58b92dc65eab2f40da8d3"
+  },
+  "runs/smollm17-equivalence-gate/resources.jsonl": {
+    "path": "runs/smollm17-equivalence-gate/resources.jsonl",
+    "bytes": 4231,
+    "mtime_ns": 1793265253992775763,
+    "sha256": "d1a546e921cf753bd431b3acef34a87b30180db55240a2be3e43fd5faf703028"
+  },
+  "runs/smollm17-equivalence-gate/simulator.log": {
+    "path": "runs/smollm17-equivalence-gate/simulator.log",
+    "bytes": 82083,
+    "mtime_ns": 1793265256645891036,
+    "sha256": "406350ac3fdd89d988cff6ab94ec8764f66e89f91939e5819cac495e64d3e0d6"
+  },
+  "runs/smollm17-equivalence-gate/producer.log": {
+    "path": "runs/smollm17-equivalence-gate/producer.log",
+    "bytes": 59,
+    "mtime_ns": 1793265228280202516,
+    "sha256": "064120725f412d02a1ea73c9616dca48856d4b33f21f63491a2ec1bc1d6e8fcb"
+  },
+  "runs/smollm17-equivalence-gate/config.json": {
+    "path": "runs/smollm17-equivalence-gate/config.json",
+    "bytes": 4184,
+    "mtime_ns": 1793265198777125371,
+    "sha256": "68ed283693622ea3b204e63d88a433991ae5ee401850bb62d755fbdd7f80e5b7"
+  },
+  "runs/smollm17-equivalence-gate/job.json": {
+    "path": "runs/smollm17-equivalence-gate/job.json",
+    "bytes": 263,
+    "mtime_ns": 1793265198776685976,
+    "sha256": "2149cbe5ec4e0683b5247ac9703285d5cf714417bf5b61fed389f5e548622ca4"
+  },
+  "runs/smollm17-full-baseline/result.json": {
+    "path": "runs/smollm17-full-baseline/result.json",
+    "bytes": 3072,
+    "mtime_ns": 1793268558367490919,
+    "sha256": "27773a58ad5c8231ea829e236100a80e95d834dbf801ee06f4e67cecee54ed39"
+  },
+  "runs/smollm17-full-baseline/metrics.json": {
+    "path": "runs/smollm17-full-baseline/metrics.json",
+    "bytes": 1300,
+    "mtime_ns": 1793268558366410162,
+    "sha256": "7c340ea5c8f80f48a4596cc66a8993228dbebec37c3ada8f78340c832d21f419"
+  },
+  "runs/smollm17-full-baseline/output.json": {
+    "path": "runs/smollm17-full-baseline/output.json",
+    "bytes": 355061,
+    "mtime_ns": 1793268557440501049,
+    "sha256": "f288fd9890539720ea6d05f243466935360e6a91b7e2ea30080743b6b926b80e"
+  },
+  "runs/smollm17-full-baseline/producer.json": {
+    "path": "runs/smollm17-full-baseline/producer.json",
+    "bytes": 718,
+    "mtime_ns": 1793268557383032882,
+    "sha256": "c53f04b3bd205c0c1b9660d8d0fede6c5f018b80416097ab89768d7264cae908"
+  },
+  "runs/smollm17-full-baseline/launch.json": {
+    "path": "runs/smollm17-full-baseline/launch.json",
+    "bytes": 644,
+    "mtime_ns": 1793265329296586082,
+    "sha256": "c46e79b5277de8efd74c1ef855caca10fb6fa9ecbfe659dbac482eff560ccab5"
+  },
+  "runs/smollm17-full-baseline/resources.jsonl": {
+    "path": "runs/smollm17-full-baseline/resources.jsonl",
+    "bytes": 226683,
+    "mtime_ns": 1793268553360434087,
+    "sha256": "77e73ea283339cf99d2cc87a04e053cecc0c04d530f6af127ec2de00a42ac542"
+  },
+  "runs/smollm17-full-baseline/simulator.log": {
+    "path": "runs/smollm17-full-baseline/simulator.log",
+    "bytes": 85833,
+    "mtime_ns": 1793268557441501038,
+    "sha256": "2ffe35c70c494005687b6021135b7680fa72d480cfacde4b2443e5cfbe1f1c92"
+  },
+  "runs/smollm17-full-baseline/producer.log": {
+    "path": "runs/smollm17-full-baseline/producer.log",
+    "bytes": 6543,
+    "mtime_ns": 1793268553942539277,
+    "sha256": "216bb3c9bb7c360d68b7593fc0426c62f378c9812f3924b286e3ace18a97478d"
+  },
+  "runs/smollm17-full-baseline/config.json": {
+    "path": "runs/smollm17-full-baseline/config.json",
+    "bytes": 4184,
+    "mtime_ns": 1793265329269980549,
+    "sha256": "68ed283693622ea3b204e63d88a433991ae5ee401850bb62d755fbdd7f80e5b7"
+  },
+  "runs/smollm17-full-baseline/job.json": {
+    "path": "runs/smollm17-full-baseline/job.json",
+    "bytes": 249,
+    "mtime_ns": 1793265329269879453,
+    "sha256": "9bb8134da7a7725bafb0334dcf6eab2a6be0bd5e7f209b9c8e74b55767558575"
+  },
+  "runs/smollm17-full-pim_l1/result.json": {
+    "path": "runs/smollm17-full-pim_l1/result.json",
+    "bytes": 2934,
+    "mtime_ns": 1793271316007724346,
+    "sha256": "60d8481acdd7f4ca98eb4e5fa54990432df15a0b7dd50a73e858da81e1a4e4a6"
+  },
+  "runs/smollm17-full-pim_l1/metrics.json": {
+    "path": "runs/smollm17-full-pim_l1/metrics.json",
+    "bytes": 1173,
+    "mtime_ns": 1793271316005749179,
+    "sha256": "0b44b11bef23a9d5e2ef2483dc4952920a1f1842f494e07c1812c0d02188daa3"
+  },
+  "runs/smollm17-full-pim_l1/output.json": {
+    "path": "runs/smollm17-full-pim_l1/output.json",
+    "bytes": 351176,
+    "mtime_ns": 1793271313690372920,
+    "sha256": "45e19fe1f78a580790e4c0559876b724bc40f3ad59589e8bf96ceb76151b717a"
+  },
+  "runs/smollm17-full-pim_l1/producer.json": {
+    "path": "runs/smollm17-full-pim_l1/producer.json",
+    "bytes": 716,
+    "mtime_ns": 1793271313633081952,
+    "sha256": "3b35985fb81d2d921c79a5b7b488191cb3a34f95a8ab48dd4c55ab3363541ecd"
+  },
+  "runs/smollm17-full-pim_l1/launch.json": {
+    "path": "runs/smollm17-full-pim_l1/launch.json",
+    "bytes": 638,
+    "mtime_ns": 1793268558397490591,
+    "sha256": "40de2c7c6b97b148ef713c2edf2ecb2c5d21cb55a60486c24d1cee9c99d31ebe"
+  },
+  "runs/smollm17-full-pim_l1/resources.jsonl": {
+    "path": "runs/smollm17-full-pim_l1/resources.jsonl",
+    "bytes": 193595,
+    "mtime_ns": 1793271310999869592,
+    "sha256": "cf51398e9a8d1a63b412b1c2ec75f6bf3f6dc4e9f84d6651c19e850d42745791"
+  },
+  "runs/smollm17-full-pim_l1/simulator.log": {
+    "path": "runs/smollm17-full-pim_l1/simulator.log",
+    "bytes": 82007,
+    "mtime_ns": 1793271313690372920,
+    "sha256": "3c7b75f1179dc4cb4d2a9ed77c0b96b69dcf884cb6dea32dee0df98b8400c888"
+  },
+  "runs/smollm17-full-pim_l1/producer.log": {
+    "path": "runs/smollm17-full-pim_l1/producer.log",
+    "bytes": 6535,
+    "mtime_ns": 1793271310240410644,
+    "sha256": "2e462c559270857faed5f61f06ab7c23d887ddd0964dd9db7bad53b5abdb1c1f"
+  },
+  "runs/smollm17-full-pim_l1/config.json": {
+    "path": "runs/smollm17-full-pim_l1/config.json",
+    "bytes": 4182,
+    "mtime_ns": 1793268558370167066,
+    "sha256": "f4bca7abac488201fe5980d4c9f0dc65fe6ce9e3d3cfcfc52e741892c19de996"
+  },
+  "runs/smollm17-full-pim_l1/job.json": {
+    "path": "runs/smollm17-full-pim_l1/job.json",
+    "bytes": 247,
+    "mtime_ns": 1793268558369765176,
+    "sha256": "9c672376380d90364fbcfd1bc78cc1845445b4cce6a47e5873ac4efbdea8b963"
+  }
+}

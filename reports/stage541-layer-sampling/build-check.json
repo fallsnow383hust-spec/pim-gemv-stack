@@ -1,0 +1,35 @@
+{
+  "build.json": {
+    "status": "compiled_self_tests_passed_trace_equivalence_pending",
+    "time": "2026-10-29T08:52:40Z",
+    "original_runner_sha256": "e30a3743c062cc0d3b1c701d4bec0c98f131a739ef7a05912f98ac82a4147c27",
+    "runner_sha256": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704",
+    "binary_sha256": "a35215daf4e58136bfa5f08968cf50f00be48951205af3d109e4c09e188debbe",
+    "original_binary_sha256": "97e5ad01f4d486433df196ce9aec8459a91b82dc1a00f0db2e7f47f4aa0aa739",
+    "patch_sha256": "40b2318c0ee893cda76b32831cbfd98e95f254801245d3b0c10310dd64b50bf1",
+    "persistent_server_files_created": 0,
+    "hardware_model_modified": false
+  },
+  "resources-current.json": {
+    "time": "2026-10-29T08:52:39Z",
+    "disk_free_bytes": 121798184960,
+    "processes": {
+      "2353593": {
+        "VmSize": 35241984,
+        "VmRSS": 21544960,
+        "VmSwap": 0
+      },
+      "2353613": {
+        "VmSize": 10268672,
+        "VmRSS": 7131136,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 58963288064,
+    "ram_workspace_bytes": 4417658,
+    "aggregate_rss_bytes": 28676096
+  },
+  "build-runs/self-test/log.txt": "es\":0,\"fed\":1,\"measuring\":false,\"retired\":0}\nPASS\tv10_invalid_measurement_boundary_rejected\nPASS\tv10_gzip_streaming_matches_plain_with_large_VM_MAP\nPASS\tv10_truncated_gzip_fails_closed\nPASS\tv10_xz_matches_plain_large_VM_MAP_and_reopens\nPASS\tv10_truncated_and_corrupt_xz_fail_closed\nPASS\texact_latency_matches_sort_and_window_subtraction\nPASS\tprefetch_measured_trigger_cohort_and_warm_carry\nSTAGE511_PROGRESS {\"cycles\":0,\"fed\":1,\"measuring\":false,\"retired\":0}\nPASS\tv10_no_prefetch_measured_counters_are_zero\nWIDE_SUMMARY\t15\t0\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_cold_targets_traverse_real_levels_and_install_lines\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_llc_oracle_retains_natural_L1_and_L2_hits\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_finite_input_fill_bandwidth_and_MSHRs\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_walk_all_page_sizes_fills_both_TLBs_and_preserves_permissions\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_real_PWC_skips_upper_descriptors_but_keeps_leaf\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_CPU_only_reads_are_not_oracles_and_late_PIM_does_not_rewrite_issued_read\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_same_line_descriptor_merge_conserves_reads_and_replies\nPASS\tstage524_TLB_oracles_retain_ports_mapping_and_STLB_refill\nORACLE_SUMMARY\t8\t0\n",
+  "build-runs/link-reader/log.txt": "",
+  "build-runs/compile-reader/log.txt": ""
+}

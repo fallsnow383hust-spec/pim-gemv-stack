@@ -1,0 +1,74 @@
+{
+  "state.json": {
+    "schema": "stage541-controller-v1",
+    "status": "running",
+    "started": "2026-10-29T09:13:18Z",
+    "completed": [],
+    "planned_formal_cases": 120,
+    "planned_gates": 2,
+    "current": "smollm17-equivalence-gate"
+  },
+  "active.json": {
+    "label": "smollm17-equivalence-gate",
+    "started": "2026-10-29T09:13:18Z",
+    "job": {
+      "model": "smollm17",
+      "unit": "equivalence-gate",
+      "begin": 53468107,
+      "end": 53718107,
+      "warmup_begin": 52468107,
+      "warmup_layers": null,
+      "expected_pim": 12288,
+      "legacy_gate": true,
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/smollm17-equivalence-gate/producer.json"
+    },
+    "case": "baseline",
+    "processes": {
+      "simulator": {
+        "pid": 2354270,
+        "start_ticks": 147600260,
+        "pgid": 2354270,
+        "sid": 2354270,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/smollm17-equivalence-gate/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/smollm17-equivalence-gate/output.json "
+      },
+      "producer": {
+        "pid": 2354269,
+        "start_ticks": 147600260,
+        "pgid": 2354269,
+        "sid": 2354269,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/smollm17-settings.json /dev/shm/pim-stage541-20261029-v1/runs/smollm17-equivalence-gate/job.json --cache-input /dev/shm/pim-stage541-20261029-v1/gates/smollm17.jsonl.gz "
+      }
+    }
+  },
+  "resources-current.json": {
+    "time": "2026-10-29T09:14:03Z",
+    "disk_free_bytes": 121769635840,
+    "processes": {
+      "2354267": {
+        "VmSize": 35696640,
+        "VmRSS": 22151168,
+        "VmSwap": 0
+      },
+      "2354269": {
+        "VmSize": 35643392,
+        "VmRSS": 22847488,
+        "VmSwap": 0
+      },
+      "2354270": {
+        "VmSize": 911466496,
+        "VmRSS": 902131712,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 57510207488,
+    "ram_workspace_bytes": 66488151,
+    "aggregate_rss_bytes": 947130368
+  },
+  "controller_identity": {
+    "pid": 2354267,
+    "start_ticks": 147600254,
+    "pgid": 2354267,
+    "sid": 2354267,
+    "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
+  }
+}
