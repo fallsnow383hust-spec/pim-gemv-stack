@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-29 · LATPC科学负载full_pages独立侧任务
+
+用户更正参考论文为LATPC并选择PIM路线。核对其表3后复用ATAX/BiCG/GESUMMV四尺寸完整科学trace，冻结新full_pages baseline/L1/STLB/步长预取共16项；四项1+1 gate已通过，52份小证据本地独立复算，8+32正式ATAX baseline已启动。修复导出字段错误并保留首次失败，未重跑已完成模拟。CPU4独立RAM队列，主Stage541不变；未实现MVT或LATPC硬件，不将GPU数值当PIM结论。[工作负载汇报](reports/latpc-science-full-pages-20261029/WORKLOAD_PROGRESS.md)；[本轮方案](reports/latpc-science-full-pages-20261029/PLAN.md)；[检查点](reports/latpc-science-full-pages-20261029/CHECKPOINT.json)；[日志](docs/change-log/2026-10-29-latpc-science-full-pages-side.md)。
+
 ## 2026-10-29 · Stage541统一整层采样校准已启动
 
 冻结大小模型通用规则：首末层必选，中间三段各选中间层，另保留入口与输出头。1.7B/7B使用原完整混合trace，比对完整decode和7单元加权估计，前1/4层连续预热各测baseline/L1/STLB/步长预取；共120项正式校准，另2项入口等价检查。两项等价检查通过，1.7B完整baseline/L1已验收，周期170,047,991/157,901,727与Stage539一致；正在自动接续，尚无采样误差结论。32B/72B/405B仅冻结同一选层方法，未启动真实时序实验。宿主机流式读取改动未改变模拟硬件，7项本地测试通过；修复输出路径导致的配对哈希误报并保留证据。服务器仅RAM新增文件，本地收集助手及30分钟监测已启用。[方案](reports/stage541-layer-sampling/PLAN.md)；[报告](reports/stage541-layer-sampling/REPORT.md)；[检查点](reports/stage541-layer-sampling/CHECKPOINT.json)；[本轮日志](docs/change-log/2026-10-29-stage541-layer-sampling.md)。
