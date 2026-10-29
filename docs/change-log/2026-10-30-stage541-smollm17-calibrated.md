@@ -44,3 +44,5 @@ baseline前1/4层估计的L1 MPKI为709.525056/709.782925，相对完整708.2198
 ## 同步
 
 上轮`6fbb817`结果和`75044bd`网络失败记录本地已提交，GitHub未确认同步。本轮首次只读远端查询仍返回连接重置。只暂存本轮明确的小文件、报告和日志，按授权普通commit/push并核验远端，保留网络失败证据，不force push，不修改凭据或网络设置。
+
+本轮结果提交`04e76553c140abd9535fc57cc9194f32da85adb3`后，两次普通push分别返回`Failed to connect to github.com port 443 after 21072 ms`和`after 21105 ms`；两次只读远端核验也在21071/21102ms后失败。**本地已保存，GitHub未确认同步**。完整返回码与错误见`milestones/publication-20261030-0035.json`；后续心跳普通重试，实验及收集不因此重启。
