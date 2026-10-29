@@ -1,0 +1,62 @@
+{
+  "time": "2026-10-29T13:12:39Z",
+  "controller": {
+    "pid": 2354267,
+    "start_ticks": 147600254,
+    "pgid": 2354267,
+    "sid": 2354267,
+    "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
+  },
+  "resources": {
+    "time": "2026-10-29T13:12:39Z",
+    "disk_free_bytes": 121834487808,
+    "processes": {
+      "2385834": {
+        "VmSize": 36945920,
+        "VmRSS": 23392256,
+        "VmSwap": 0
+      },
+      "2354267": {
+        "VmSize": 37826560,
+        "VmRSS": 24518656,
+        "VmSwap": 0
+      },
+      "2385835": {
+        "VmSize": 911458304,
+        "VmRSS": 902168576,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 47128223744,
+    "ram_workspace_bytes": 97937954,
+    "aggregate_rss_bytes": 950079488
+  },
+  "status": "running",
+  "current": "smollm17-entry-w4-pc_role_stride",
+  "formal_completed": 11,
+  "current_processes": {
+    "simulator": {
+      "pid": 2385835,
+      "start_ticks": 149004844,
+      "pgid": 2385835,
+      "sid": 2385835,
+      "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/smollm17-entry-w4-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/smollm17-entry-w4-pc_role_stride/output.json "
+    },
+    "producer": {
+      "pid": 2385834,
+      "start_ticks": 149004844,
+      "pgid": 2385834,
+      "sid": 2385834,
+      "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/smollm17-settings.json /dev/shm/pim-stage541-20261029-v1/runs/smollm17-entry-w4-pc_role_stride/job.json "
+    }
+  },
+  "completed_entry_stlb_processes": {
+    "simulator": null,
+    "producer": null
+  },
+  "producer_tail": [
+    "{\"scanned\": 50000001, \"emitted\": 6451805, \"seconds\": 219.06}",
+    "{\"scanned\": 51000001, \"emitted\": 7451805, \"seconds\": 237.7}",
+    "{\"scanned\": 52000001, \"emitted\": 8451805, \"seconds\": 286.02}"
+  ]
+}
