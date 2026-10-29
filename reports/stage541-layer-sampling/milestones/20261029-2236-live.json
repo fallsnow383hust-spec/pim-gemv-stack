@@ -1,0 +1,809 @@
+{
+  "time": "2026-10-29T14:37:06Z",
+  "controller": {
+    "pid": 2354267,
+    "start_ticks": 147600254,
+    "pgid": 2354267,
+    "sid": 2354267,
+    "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
+  },
+  "resources": {
+    "time": "2026-10-29T14:37:06Z",
+    "disk_free_bytes": 121788989440,
+    "processes": {
+      "2398088": {
+        "VmSize": 911466496,
+        "VmRSS": 902049792,
+        "VmSwap": 0
+      },
+      "2354267": {
+        "VmSize": 37826560,
+        "VmRSS": 24522752,
+        "VmSwap": 0
+      },
+      "2398087": {
+        "VmSize": 36945920,
+        "VmRSS": 23449600,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 47098671104,
+    "ram_workspace_bytes": 115861572,
+    "aggregate_rss_bytes": 950022144
+  },
+  "state": {
+    "schema": "stage541-controller-v1",
+    "status": "running",
+    "started": "2026-10-29T09:13:18Z",
+    "completed": [
+      {
+        "label": "smollm17-equivalence-gate",
+        "model": "smollm17",
+        "unit": "equivalence-gate",
+        "case": "baseline",
+        "warmup_layers": null,
+        "seconds": 60.216828586068004,
+        "gate": true,
+        "result_sha256": "d543ec51dd8590ee66a98d9118ba297080eab34b8782d47f6a84670743dad2df"
+      },
+      {
+        "label": "qwen7b-equivalence-gate",
+        "model": "qwen7b",
+        "unit": "equivalence-gate",
+        "case": "baseline",
+        "warmup_layers": null,
+        "seconds": 70.25369445211254,
+        "gate": true,
+        "result_sha256": "b7e83c9491d2181a56f0528425dad3cc7d8249b4ab970ccb185aaa600cc0e2a4"
+      },
+      {
+        "label": "smollm17-full-baseline",
+        "model": "smollm17",
+        "unit": "full",
+        "case": "baseline",
+        "warmup_layers": null,
+        "seconds": 3229.095180699136,
+        "gate": false,
+        "result_sha256": "27773a58ad5c8231ea829e236100a80e95d834dbf801ee06f4e67cecee54ed39"
+      },
+      {
+        "label": "smollm17-full-pim_l1",
+        "model": "smollm17",
+        "unit": "full",
+        "case": "pim_l1",
+        "warmup_layers": null,
+        "seconds": 2757.63242612686,
+        "gate": false,
+        "result_sha256": "60d8481acdd7f4ca98eb4e5fa54990432df15a0b7dd50a73e858da81e1a4e4a6"
+      },
+      {
+        "label": "smollm17-full-pim_stlb",
+        "model": "smollm17",
+        "unit": "full",
+        "case": "pim_stlb",
+        "warmup_layers": null,
+        "seconds": 2888.0628144249786,
+        "gate": false,
+        "result_sha256": "593e7d50b48ffe50f076e23b2b2724558694dd5b8c79767bcc609ec303a34c8c"
+      },
+      {
+        "label": "smollm17-full-pc_role_stride",
+        "model": "smollm17",
+        "unit": "full",
+        "case": "pc_role_stride",
+        "warmup_layers": null,
+        "seconds": 3485.0422020209953,
+        "gate": false,
+        "result_sha256": "b0fb8adb7e3d329819a3def17b901ae76a5b102a19f944a541665a88180767c4"
+      },
+      {
+        "label": "smollm17-entry-w1-baseline",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "baseline",
+        "warmup_layers": 1,
+        "seconds": 145.4371726741083,
+        "gate": false,
+        "result_sha256": "b652d9cba46f6ef36c420e0e06a5188bcbb55a1a118ffb558c5db6451763e725"
+      },
+      {
+        "label": "smollm17-entry-w1-pim_l1",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "pim_l1",
+        "warmup_layers": 1,
+        "seconds": 125.36777918203734,
+        "gate": false,
+        "result_sha256": "496f14c3a84b9af813eee3718b8df6481bd92b28796d1b18d3d5c4635dd6d09b"
+      },
+      {
+        "label": "smollm17-entry-w1-pim_stlb",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "pim_stlb",
+        "warmup_layers": 1,
+        "seconds": 130.40741624985822,
+        "gate": false,
+        "result_sha256": "fdfb1a25c989e549950a4f6d5b389077a9f230fc8af2f5d0e0d6656568a535d1"
+      },
+      {
+        "label": "smollm17-entry-w1-pc_role_stride",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "pc_role_stride",
+        "warmup_layers": 1,
+        "seconds": 145.45766081102192,
+        "gate": false,
+        "result_sha256": "0895e30c7a3f348c72bd89027312fe1dd404e9520da770ed9d8a77e4b0a1a9f7"
+      },
+      {
+        "label": "smollm17-entry-w4-baseline",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "baseline",
+        "warmup_layers": 4,
+        "seconds": 351.0550581901334,
+        "gate": false,
+        "result_sha256": "37dcc3b914b7e1c085cc8acbcffad747eb30b40e540c816b88563df153148d9a"
+      },
+      {
+        "label": "smollm17-entry-w4-pim_l1",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "pim_l1",
+        "warmup_layers": 4,
+        "seconds": 300.9060393390246,
+        "gate": false,
+        "result_sha256": "92320688b7babeed2a46ce71b3b421b483fe7291a77999881f04c6310a7c2566"
+      },
+      {
+        "label": "smollm17-entry-w4-pim_stlb",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "pim_stlb",
+        "warmup_layers": 4,
+        "seconds": 315.93514759093523,
+        "gate": false,
+        "result_sha256": "fb5779d0ec8d8e53dcf75799faf07d24b75f93d00bea439844eaa1f5afbc6d56"
+      },
+      {
+        "label": "smollm17-entry-w4-pc_role_stride",
+        "model": "smollm17",
+        "unit": "entry",
+        "case": "pc_role_stride",
+        "warmup_layers": 4,
+        "seconds": 356.0635196240619,
+        "gate": false,
+        "result_sha256": "4e0745a46b5aafc3569e11ac786648bca4773de7f608a5c8db97d198b02a9e37"
+      },
+      {
+        "label": "smollm17-layer-001-w1-baseline",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "baseline",
+        "warmup_layers": 1,
+        "seconds": 210.64537773118354,
+        "gate": false,
+        "result_sha256": "f52a5859d54203adc6b262a771c913e7d9bf9985770dc9471116a5ea9cce584e"
+      },
+      {
+        "label": "smollm17-layer-001-w1-pim_l1",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "pim_l1",
+        "warmup_layers": 1,
+        "seconds": 180.53149062395096,
+        "gate": false,
+        "result_sha256": "9c3dd2339b6a2c90f7b73806c7a499261d038d26f0accb1ab5ab9682d10ec89d"
+      },
+      {
+        "label": "smollm17-layer-001-w1-pim_stlb",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "pim_stlb",
+        "warmup_layers": 1,
+        "seconds": 185.55138548789546,
+        "gate": false,
+        "result_sha256": "6af56896f3ae74378a5c32d9875deeeb754aeecdbf97dffb3e8ec4378ce57401"
+      },
+      {
+        "label": "smollm17-layer-001-w1-pc_role_stride",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "pc_role_stride",
+        "warmup_layers": 1,
+        "seconds": 210.63309975503944,
+        "gate": false,
+        "result_sha256": "6d450524e2ce9a68c13b30393840a82b0a1acd00e858e07d5f984540d847b74f"
+      },
+      {
+        "label": "smollm17-layer-001-w4-baseline",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "baseline",
+        "warmup_layers": 4,
+        "seconds": 416.26419332809746,
+        "gate": false,
+        "result_sha256": "0d7375b38ded0e863ee34e7f3fbaa2129052241e82de1e03bd4df1b18c681d3e"
+      },
+      {
+        "label": "smollm17-layer-001-w4-pim_l1",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "pim_l1",
+        "warmup_layers": 4,
+        "seconds": 356.0740201170556,
+        "gate": false,
+        "result_sha256": "35c1061fbf4956fd18ff054ab0a77fe7d0ded0e58801da0b599f28fff9144475"
+      },
+      {
+        "label": "smollm17-layer-001-w4-pim_stlb",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "pim_stlb",
+        "warmup_layers": 4,
+        "seconds": 371.11379452212714,
+        "gate": false,
+        "result_sha256": "36161ac21c8ab5f8fee46e0b2f553c7e5c6bcd7aa73cdc78e07575ad5513a2b3"
+      },
+      {
+        "label": "smollm17-layer-001-w4-pc_role_stride",
+        "model": "smollm17",
+        "unit": "layer-001",
+        "case": "pc_role_stride",
+        "warmup_layers": 4,
+        "seconds": 436.39460741798393,
+        "gate": false,
+        "result_sha256": "99cbdacbf137648df7cfb14372c5cdb28ce4e9491f59a43eecca4e71661c16ba"
+      },
+      {
+        "label": "smollm17-layer-005-w1-baseline",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "baseline",
+        "warmup_layers": 1,
+        "seconds": 130.4090007909108,
+        "gate": false,
+        "result_sha256": "bdadcc2c8f47b8b0835c7cb981c441fb0950f866c5a5f6eb6d0798259144ce3a"
+      },
+      {
+        "label": "smollm17-layer-005-w1-pim_l1",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "pim_l1",
+        "warmup_layers": 1,
+        "seconds": 115.35718706296757,
+        "gate": false,
+        "result_sha256": "59ae333838547761b09c7c9767e90f0d94067630a1e54ec7e4ca38eab5d3952c"
+      },
+      {
+        "label": "smollm17-layer-005-w1-pim_stlb",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "pim_stlb",
+        "warmup_layers": 1,
+        "seconds": 120.39368905103765,
+        "gate": false,
+        "result_sha256": "f255bc32ac6c7a1da83523d204610f45aa0917d49979e1ce441239930cbd2a00"
+      },
+      {
+        "label": "smollm17-layer-005-w1-pc_role_stride",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "pc_role_stride",
+        "warmup_layers": 1,
+        "seconds": 130.41910731815733,
+        "gate": false,
+        "result_sha256": "dcb83a56b8c7ce0a55ca97372a9f0a297b9cfe1827413863da80e7b8f4a29f6b"
+      },
+      {
+        "label": "smollm17-layer-005-w4-baseline",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "baseline",
+        "warmup_layers": 4,
+        "seconds": 341.3894209389109,
+        "gate": false,
+        "result_sha256": "7684ed12d6b5e9dcb06238bffc7bc271815cae67f0e9d8c9b0dd4479058ba17b"
+      },
+      {
+        "label": "smollm17-layer-005-w4-pim_l1",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "pim_l1",
+        "warmup_layers": 4,
+        "seconds": 295.9691345698666,
+        "gate": false,
+        "result_sha256": "8bbf041eb23952f230db4fc88df1f94971451bb6f28a26f8aa6321706e0ba0ec"
+      },
+      {
+        "label": "smollm17-layer-005-w4-pim_stlb",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "pim_stlb",
+        "warmup_layers": 4,
+        "seconds": 306.05574058298953,
+        "gate": false,
+        "result_sha256": "daf2d31456f6aa98b85cc0ad6f46ca31f4e928d1e4cc4c8a7f86e37fa5109565"
+      },
+      {
+        "label": "smollm17-layer-005-w4-pc_role_stride",
+        "model": "smollm17",
+        "unit": "layer-005",
+        "case": "pc_role_stride",
+        "warmup_layers": 4,
+        "seconds": 341.15584340691566,
+        "gate": false,
+        "result_sha256": "304fabb76b403f50afa3cca41b15f52a94f23abd17e4933b12ee5ce1b6700ee9"
+      },
+      {
+        "label": "smollm17-layer-012-w1-baseline",
+        "model": "smollm17",
+        "unit": "layer-012",
+        "case": "baseline",
+        "warmup_layers": 1,
+        "seconds": 130.42970339907333,
+        "gate": false,
+        "result_sha256": "449d0e5723aa9289f2d9a0e6e725a90965da233d783f797e96916be525822ab8"
+      },
+      {
+        "label": "smollm17-layer-012-w1-pim_l1",
+        "model": "smollm17",
+        "unit": "layer-012",
+        "case": "pim_l1",
+        "warmup_layers": 1,
+        "seconds": 115.39029361587018,
+        "gate": false,
+        "result_sha256": "b28fd1221a4d7cf658fe37bbf887a546ce0ec0e26561b2f6a55c21b720493efb"
+      },
+      {
+        "label": "smollm17-layer-012-w1-pim_stlb",
+        "model": "smollm17",
+        "unit": "layer-012",
+        "case": "pim_stlb",
+        "warmup_layers": 1,
+        "seconds": 120.39267970412038,
+        "gate": false,
+        "result_sha256": "225d8b4e69e3372531ca8e1b8af8b6b75bda59e1a391fc9f4dddbcf2acb828b8"
+      },
+      {
+        "label": "smollm17-layer-012-w1-pc_role_stride",
+        "model": "smollm17",
+        "unit": "layer-012",
+        "case": "pc_role_stride",
+        "warmup_layers": 1,
+        "seconds": 130.42908385396004,
+        "gate": false,
+        "result_sha256": "2e3f4f706a889ba447f70ab5b57e354e1fc3ca959bb1e07c2cf40636cac5bb98"
+      }
+    ],
+    "planned_formal_cases": 120,
+    "planned_gates": 2,
+    "current": "smollm17-layer-012-w4-baseline"
+  },
+  "active": {
+    "label": "smollm17-layer-012-w4-baseline",
+    "started": "2026-10-29T14:33:13Z",
+    "job": {
+      "model": "smollm17",
+      "unit": "layer-012",
+      "begin": 75973678,
+      "end": 78019639,
+      "warmup_begin": 67789834,
+      "warmup_layers": 4,
+      "expected_pim": 65536,
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/producer.json"
+    },
+    "case": "baseline",
+    "processes": {
+      "simulator": {
+        "pid": 2398088,
+        "start_ticks": 149519701,
+        "pgid": 2398088,
+        "sid": 2398088,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/output.json "
+      },
+      "producer": {
+        "pid": 2398087,
+        "start_ticks": 149519701,
+        "pgid": 2398087,
+        "sid": 2398087,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/smollm17-settings.json /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/job.json "
+      }
+    }
+  },
+  "live": {
+    "simulator": {
+      "pid": 2398088,
+      "start_ticks": 149519701,
+      "pgid": 2398088,
+      "sid": 2398088,
+      "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/output.json "
+    },
+    "producer": {
+      "pid": 2398087,
+      "start_ticks": 149519701,
+      "pgid": 2398087,
+      "sid": 2398087,
+      "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/smollm17-settings.json /dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-012-w4-baseline/job.json "
+    }
+  },
+  "reviewed_completed": {
+    "smollm17-layer-005-w4-pim_l1": {
+      "small_files": {
+        "result.json": {
+          "bytes": 2947,
+          "sha256": "8bbf041eb23952f230db4fc88df1f94971451bb6f28a26f8aa6321706e0ba0ec"
+        },
+        "metrics.json": {
+          "bytes": 1167,
+          "sha256": "738b851df7e66b8c6ce632fcf9add7ee8b808a58d26358f133f5a45cbb4c9aa7"
+        },
+        "output.json": {
+          "bytes": 350291,
+          "sha256": "8d9c2bac167691cfef883f706a1344744bce77395a7469dc8764a8e96d3b9217"
+        },
+        "producer.json": {
+          "bytes": 699,
+          "sha256": "d3329b496e21ac1d5016c12f7ada57cbaed021f4294b6bdf6d5e19a20de5b381"
+        },
+        "launch.json": {
+          "bytes": 662,
+          "sha256": "1e52457854cc014cc861d0c6b4511b94f0793d74e5c83088b3aa0f5f3eb5db90"
+        },
+        "resources.jsonl": {
+          "bytes": 20867,
+          "sha256": "6006bd86285bb209c3a96298ee05dc2041f976403b285ee648e522221d392a2e"
+        },
+        "simulator.log": {
+          "bytes": 80308,
+          "sha256": "c47f0564a5763ecc1618a050470bd77f11b6c9c6b5af11b2900933baa9c6803f"
+        },
+        "producer.log": {
+          "bytes": 3466,
+          "sha256": "3eb2e0939903ac4786738c621302539c295ec9e6835fa2294bdd3889ee2d2845"
+        },
+        "config.json": {
+          "bytes": 4182,
+          "sha256": "f4bca7abac488201fe5980d4c9f0dc65fe6ce9e3d3cfcfc52e741892c19de996"
+        },
+        "job.json": {
+          "bytes": 237,
+          "sha256": "b93e8a2db778ab50874092feda44c0f70af94a5abdf1c2355aa7171f238d4d96"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    },
+    "smollm17-layer-005-w4-pim_stlb": {
+      "small_files": {
+        "result.json": {
+          "bytes": 3004,
+          "sha256": "daf2d31456f6aa98b85cc0ad6f46ca31f4e928d1e4cc4c8a7f86e37fa5109565"
+        },
+        "metrics.json": {
+          "bytes": 1213,
+          "sha256": "e3dc7671b511e9c3e18f668d316d385eaf0a65679dda4dca14309e1292a6ddb5"
+        },
+        "output.json": {
+          "bytes": 351952,
+          "sha256": "ca4b4ee7833863b2842d6fb639809de428b8a2a973dd332bbd28cba08629f08d"
+        },
+        "producer.json": {
+          "bytes": 701,
+          "sha256": "0f7b4ef9ce58cca80a1eb41e53a62ea70a87f8638b3537fa1ab9f814efaa568e"
+        },
+        "launch.json": {
+          "bytes": 668,
+          "sha256": "454f8cd8c3c61c02f27ebf7faa42052776405882b93505d6c855a69f3aabb8ab"
+        },
+        "resources.jsonl": {
+          "bytes": 21574,
+          "sha256": "ba074fa85453109f15d09265ee2a01f1a5f54535cbf35ce7cc7fd1bd5bfb196d"
+        },
+        "simulator.log": {
+          "bytes": 81933,
+          "sha256": "16b36340e7ac82f395cd5b1fd43b9dabefef83c0c68a8fde2b143e00979578b2"
+        },
+        "producer.log": {
+          "bytes": 3469,
+          "sha256": "d4844639c16f0196c9b04d5fe33f1ad2cb9d2a6f5d611d52f8f500eda64b93e9"
+        },
+        "config.json": {
+          "bytes": 4182,
+          "sha256": "c9c1effcb4c03e07e263384852b63b50eaf7ca2344f0b205d42c37dc7ced33e9"
+        },
+        "job.json": {
+          "bytes": 239,
+          "sha256": "983af36369cbb25061576e3f34aad32270d273437798ff4335becdaf587dce5e"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    },
+    "smollm17-layer-005-w4-pc_role_stride": {
+      "small_files": {
+        "result.json": {
+          "bytes": 3112,
+          "sha256": "304fabb76b403f50afa3cca41b15f52a94f23abd17e4933b12ee5ce1b6700ee9"
+        },
+        "metrics.json": {
+          "bytes": 1291,
+          "sha256": "efdc506687ce09290963ce8572b6763d8233a08061375c6411de506a8332fe19"
+        },
+        "output.json": {
+          "bytes": 356273,
+          "sha256": "293f53fa91163552ce28bf6e57e6a1bd61eb5657e3927059aafb662dc739459f"
+        },
+        "producer.json": {
+          "bytes": 707,
+          "sha256": "91ca31535a8416dfaf7aff02ecbe6d64ac1d10dc3190e206168c13cda8caf602"
+        },
+        "launch.json": {
+          "bytes": 686,
+          "sha256": "4f4a93d658cd03424ce8ddab7b5d5ba717ad2c0c70e9284f04acf6194964d343"
+        },
+        "resources.jsonl": {
+          "bytes": 24052,
+          "sha256": "b817947924c458881d629e48baad1789af718664904f06c4a8be4227daa98d6a"
+        },
+        "simulator.log": {
+          "bytes": 85629,
+          "sha256": "5979b93f0b2a6f356a5d3f49704f6cd9b31eaad3df6a18f0f73a392eebf5f787"
+        },
+        "producer.log": {
+          "bytes": 3468,
+          "sha256": "d8859a97e21a3b6a4c390e1f70dd92a980fff22f159d92dbf5e94e2ff7d48b1c"
+        },
+        "config.json": {
+          "bytes": 4194,
+          "sha256": "09748fb098acb0d7c76eed5c2b8c187cec218ae794ac646793fe1904869a534f"
+        },
+        "job.json": {
+          "bytes": 245,
+          "sha256": "aabe9f2f0b124662cfe9f6ced99f6745c8b6548f05715c642b79398ebaa82711"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    },
+    "smollm17-layer-012-w1-baseline": {
+      "small_files": {
+        "result.json": {
+          "bytes": 3152,
+          "sha256": "449d0e5723aa9289f2d9a0e6e725a90965da233d783f797e96916be525822ab8"
+        },
+        "metrics.json": {
+          "bytes": 1273,
+          "sha256": "0d8e0fbbd7034aac1352d17c105d4bf58e606c841fa26a5be295e6fa7db67db1"
+        },
+        "output.json": {
+          "bytes": 353273,
+          "sha256": "42a2448f9cd7c692784b4c42b6187b0dd0cca96ae64aa2d6c602be0d6c13685a"
+        },
+        "producer.json": {
+          "bytes": 699,
+          "sha256": "991eb2ca26589668a6c5def34e21068b53ac3270f6da30d100176714df231e74"
+        },
+        "launch.json": {
+          "bytes": 756,
+          "sha256": "027118961124024ede390fa007369864d1cda7408f0f1b0702cc342d0fbc2675"
+        },
+        "resources.jsonl": {
+          "bytes": 9198,
+          "sha256": "21078f1ec438a9333612e45efca0db8423174d60e00b7656ffed0c3ac34fafb0"
+        },
+        "simulator.log": {
+          "bytes": 83160,
+          "sha256": "ef375bc6f737f5f3b61d9926136d50b6c63cf30031827b59834b47d63bb0b220"
+        },
+        "producer.log": {
+          "bytes": 297,
+          "sha256": "f0674a016422ea915e22ff8a08c2c92066ba8a153fc1472545930c25749f50c4"
+        },
+        "config.json": {
+          "bytes": 4184,
+          "sha256": "68ed283693622ea3b204e63d88a433991ae5ee401850bb62d755fbdd7f80e5b7"
+        },
+        "job.json": {
+          "bytes": 239,
+          "sha256": "cbd243306a1aa03f97d07e4d993d232f34f28fa849f014a5a970c22b450f8f27"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    },
+    "smollm17-layer-012-w1-pim_l1": {
+      "small_files": {
+        "result.json": {
+          "bytes": 3035,
+          "sha256": "b28fd1221a4d7cf658fe37bbf887a546ce0ec0e26561b2f6a55c21b720493efb"
+        },
+        "metrics.json": {
+          "bytes": 1166,
+          "sha256": "ec13e99687e43d2c422240e93ab0d20de4027a04e24ae1fa79a743c5bf945591"
+        },
+        "output.json": {
+          "bytes": 350130,
+          "sha256": "3ee05973a9c6a2e541f27d4c41fb849ef17e2203fba9dcdd53bd8bd5d28222fd"
+        },
+        "producer.json": {
+          "bytes": 694,
+          "sha256": "da87ab06d8292167298eddbff64788c11350da479a73ba0e2e93548eb6670e5b"
+        },
+        "launch.json": {
+          "bytes": 750,
+          "sha256": "241782037ef847c892fa6c2a255b71d700ea8ee564f93dc0a659c7e90cb0b035"
+        },
+        "resources.jsonl": {
+          "bytes": 8137,
+          "sha256": "ceecd950f677ea54e397521e109fbe5efa372a2df24f3effdf9fb72d88e7297e"
+        },
+        "simulator.log": {
+          "bytes": 80059,
+          "sha256": "a8cbfe284c9ff86077023d79853a2e76fe70da4c84ec46b9282623081509b32c"
+        },
+        "producer.log": {
+          "bytes": 298,
+          "sha256": "4fb71df373975eae6fd2eaff5b2f360d9ee3cb1fd34f860cbd5e850f10c14227"
+        },
+        "config.json": {
+          "bytes": 4182,
+          "sha256": "f4bca7abac488201fe5980d4c9f0dc65fe6ce9e3d3cfcfc52e741892c19de996"
+        },
+        "job.json": {
+          "bytes": 237,
+          "sha256": "e239d2b1aee0a1d5ae449c3df5b4c44f8d997cb0b908ea88ecfc04133cdc3b88"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    },
+    "smollm17-layer-012-w1-pim_stlb": {
+      "small_files": {
+        "result.json": {
+          "bytes": 3088,
+          "sha256": "225d8b4e69e3372531ca8e1b8af8b6b75bda59e1a391fc9f4dddbcf2acb828b8"
+        },
+        "metrics.json": {
+          "bytes": 1209,
+          "sha256": "6330fbe89782af6dcecd818fdc88f5d58cd2876628274c8ee6cef5b06fd2b6c9"
+        },
+        "output.json": {
+          "bytes": 351780,
+          "sha256": "9ff407b1144095dde9a5f7619340047626baffaabd8a158345be58430a1b2e9d"
+        },
+        "producer.json": {
+          "bytes": 699,
+          "sha256": "83ae5d3a519266ccc5343baf3b97de02de097bec152e05f5e012bfd1e9b6fbd4"
+        },
+        "launch.json": {
+          "bytes": 756,
+          "sha256": "f6a1552150a70373cfb285fb958f040a355f6f6aff04a2380e338746e3dc183b"
+        },
+        "resources.jsonl": {
+          "bytes": 8491,
+          "sha256": "e578c9725e03f974474279a76bfa18220f4021518b23fd614b7465dd45516231"
+        },
+        "simulator.log": {
+          "bytes": 81673,
+          "sha256": "72e1d9e75982ff47066b62277638949f55a41f71e815859cf283040c0a41729e"
+        },
+        "producer.log": {
+          "bytes": 297,
+          "sha256": "4e858bf5c9edc71a7811b6d5a00a84ad5140943fe5e3c88fcef0a6c7dc15a13f"
+        },
+        "config.json": {
+          "bytes": 4182,
+          "sha256": "c9c1effcb4c03e07e263384852b63b50eaf7ca2344f0b205d42c37dc7ced33e9"
+        },
+        "job.json": {
+          "bytes": 239,
+          "sha256": "71cc471e654dadddabea172e52972388c8a0de11a01e8d14019a32cf691540a0"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    },
+    "smollm17-layer-012-w1-pc_role_stride": {
+      "small_files": {
+        "result.json": {
+          "bytes": 3200,
+          "sha256": "2e3f4f706a889ba447f70ab5b57e354e1fc3ca959bb1e07c2cf40636cac5bb98"
+        },
+        "metrics.json": {
+          "bytes": 1291,
+          "sha256": "44ad8943eef5e18b8b422164c5255f044b9fee02147d1e087188cc979a1dac69"
+        },
+        "output.json": {
+          "bytes": 355907,
+          "sha256": "c64f07b8168f97d69df328a60d0f17048e5f7dad46e33fc0754fe6eb9cc81d3c"
+        },
+        "producer.json": {
+          "bytes": 705,
+          "sha256": "6f7a6393c4f6bdb6be5bed042bdec5e6665c7f59baddf1bb4208608eab230a6c"
+        },
+        "launch.json": {
+          "bytes": 774,
+          "sha256": "9ee0e464f59d51af908c3616aae394fe7d90edfba112dd1ec2ecfe32c02f3676"
+        },
+        "resources.jsonl": {
+          "bytes": 9199,
+          "sha256": "39db8cb52789d2e71112b8c5837902a100d9960d2e8cbebcae1f2f245e5c5535"
+        },
+        "simulator.log": {
+          "bytes": 85175,
+          "sha256": "cceece075236e726d317b9ad726bdafceb955e08a2e0ec5a3a1c09b068f6b783"
+        },
+        "producer.log": {
+          "bytes": 298,
+          "sha256": "7376286f2dd39103842f3a25f242d18bbaf45b07b6bb019412010c960b5a24b5"
+        },
+        "config.json": {
+          "bytes": 4194,
+          "sha256": "09748fb098acb0d7c76eed5c2b8c187cec218ae794ac646793fe1904869a534f"
+        },
+        "job.json": {
+          "bytes": 245,
+          "sha256": "fc20e9c43a2da051c4516d13a643a72705fdd19c744e031e7aed77bfb669fe91"
+        }
+      },
+      "completed_processes": {
+        "simulator": {
+          "absent": true
+        },
+        "producer": {
+          "absent": true
+        }
+      }
+    }
+  },
+  "events_tail": [
+    "{\"time\":\"2026-10-29T14:31:02Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-layer-012-w1-pim_stlb\",\"cycles\":6237792}",
+    "{\"time\":\"2026-10-29T14:31:02Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-layer-012-w1-pc_role_stride\"}",
+    "{\"time\":\"2026-10-29T14:33:13Z\",\"event\":\"CASE_VALIDATED\",\"label\":\"smollm17-layer-012-w1-pc_role_stride\",\"cycles\":6584156}",
+    "{\"time\":\"2026-10-29T14:33:13Z\",\"event\":\"CASE_STARTED\",\"label\":\"smollm17-layer-012-w4-baseline\"}"
+  ],
+  "producer_tail": [
+    "{\"scanned\": 71000001, \"emitted\": 3210166, \"seconds\": 115.09}",
+    "{\"scanned\": 72000001, \"emitted\": 4210166, \"seconds\": 158.93}",
+    "{\"scanned\": 73000001, \"emitted\": 5210166, \"seconds\": 177.94}",
+    "{\"scanned\": 74000001, \"emitted\": 6210166, \"seconds\": 219.64}"
+  ]
+}
