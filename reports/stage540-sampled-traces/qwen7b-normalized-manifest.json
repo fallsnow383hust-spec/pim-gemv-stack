@@ -1,0 +1,73 @@
+{
+  "schema": "stage540-normalized-samples-v1",
+  "status": "replay_inputs_prepared",
+  "model": "qwen7b",
+  "archive_sha256": "a5e23e2187d398e6ceb8390e60878bcf6c6c646f1d6df2af9b53109d307e0148",
+  "global_metadata_sha256": "5e97bdb39bb0d5b1cfc454c06761520498362c7d6183a2aa2252d0f16c0a2f19",
+  "mapping_policy": "full-capture CPU/PC plus all model invocation ranges; one fixed global register map",
+  "global_page_count": 3460895,
+  "samples": [
+    {
+      "name": "front_q",
+      "trace": "front_q.jsonl.gz",
+      "bytes": 31986723,
+      "sha256": "6ab59e80f9b5615567c860f3c7e4f7a4a458c4cb01376600a4c1e4adadf12724",
+      "total_instructions": 1250000,
+      "warmup": 1000000,
+      "measured": 250000,
+      "last_measured_pc": 8200548,
+      "last_measured_event": "CPU_INSTR",
+      "last_measured_opcode": "CMP",
+      "captured_lookahead_pc": 8200553,
+      "lookahead_not_retired": true,
+      "branch_lookahead_preserved": "All internal records retain successor PC; final measured instruction is not a taken branch."
+    },
+    {
+      "name": "middle_q",
+      "trace": "middle_q.jsonl.gz",
+      "bytes": 27045319,
+      "sha256": "7b4c080b010c8bc89c49e257a80a7a16ce6edf9fdebf015943cfcc69994f328d",
+      "total_instructions": 1250000,
+      "warmup": 1000000,
+      "measured": 250000,
+      "last_measured_pc": 8200548,
+      "last_measured_event": "CPU_INSTR",
+      "last_measured_opcode": "CMP",
+      "captured_lookahead_pc": 8200553,
+      "lookahead_not_retired": true,
+      "branch_lookahead_preserved": "All internal records retain successor PC; final measured instruction is not a taken branch."
+    },
+    {
+      "name": "late_q",
+      "trace": "late_q.jsonl.gz",
+      "bytes": 26871346,
+      "sha256": "44cfedf4b259369c4e49f5f20816c13bf70ed6e93264e853e35c8dcc504af661",
+      "total_instructions": 1250000,
+      "warmup": 1000000,
+      "measured": 250000,
+      "last_measured_pc": 8200548,
+      "last_measured_event": "CPU_INSTR",
+      "last_measured_opcode": "CMP",
+      "captured_lookahead_pc": 8200553,
+      "lookahead_not_retired": true,
+      "branch_lookahead_preserved": "All internal records retain successor PC; final measured instruction is not a taken branch."
+    },
+    {
+      "name": "lm_head",
+      "trace": "lm_head.jsonl.gz",
+      "bytes": 26988018,
+      "sha256": "b0f7b3f84c5913458c42098c67842c42cc82448be8ac5908b2ceaf73c9e5a31c",
+      "total_instructions": 1250000,
+      "warmup": 1000000,
+      "measured": 250000,
+      "last_measured_pc": 7517621,
+      "last_measured_event": "CPU_INSTR",
+      "last_measured_opcode": "CMOVNBE",
+      "captured_lookahead_pc": 7517625,
+      "lookahead_not_retired": true,
+      "branch_lookahead_preserved": "All internal records retain successor PC; final measured instruction is not a taken branch."
+    }
+  ],
+  "simulator_modified": false,
+  "whole_model_performance_accepted": false
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "stage540-local-checkpoint-v1",
+  "time": "2026-10-29T13:49:54.595646+08:00",
+  "status": "eight_front_window_cases_validated",
+  "completed": [
+    "8 candidate windows independently validated",
+    "8 mixed-v12 replay inputs",
+    "7B full-capture VA inventory",
+    "8 front-window timing cases validated"
+  ],
+  "running": [],
+  "not_started": [
+    "remaining six windows timing",
+    "warmup convergence and full-prefix calibration",
+    "representative window weights",
+    "32B/72B/405B real trace capture",
+    "Virtuoso PIM adapter"
+  ],
+  "formal_whole_model_sampling_accepted": false,
+  "source_models": [
+    "SmolLM2-1.7B",
+    "Qwen2.5-7B"
+  ],
+  "limits": {
+    "server_persistent_storage_bytes": 0,
+    "per_replay_seconds": 180,
+    "rss_gib": 8,
+    "address_space_gib": 12,
+    "available_memory_gib": 32,
+    "swap_bytes": 0,
+    "concurrent_replays": 1
+  },
+  "failed": [],
+  "do_not_restart": [
+    "Stage536",
+    "Stage539",
+    "completed Stage540 cases"
+  ],
+  "binary_sha256": "97e5ad01f4d486433df196ce9aec8459a91b82dc1a00f0db2e7f47f4aa0aa739"
+}

@@ -1,0 +1,479 @@
+{
+  "schema": "stage540-sample-validation-v1",
+  "status": "extraction_validated_only",
+  "model": "smollm17",
+  "archive_sha256": "57f87f643f3c3681ce5fcda7d49d52d1eea34d4105aef6da8c5348563f1afa52",
+  "archive_bytes": 96139564,
+  "archive_crc_and_eof_checked": true,
+  "markers_sha256": "730a8e077720906051f2a9328ef583e4e383dc9dc8156001afdc8c85f5a96df7",
+  "source_identity": {
+    "bytes": 1241895044,
+    "mtime_ns": 1793016476645927572,
+    "inode": 16920707,
+    "device": 66305
+  },
+  "source_path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/native.jsonl.gz",
+  "source_register_ids": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    39,
+    41,
+    42,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267
+  ],
+  "plan": {
+    "schema": "stage540-native-sample-plan-v1",
+    "layers": 24,
+    "source_measured_begin": 53237840,
+    "source_total_instructions": 104077657,
+    "source_cpu_instructions": 100735321,
+    "source_pim_instructions": 3342336,
+    "samples": [
+      {
+        "name": "front_q",
+        "warmup_begin": 52468107,
+        "measured_begin": 53468107,
+        "measured_end": 53718107,
+        "exclusive_trace_end": 53718108,
+        "warmup_instructions": 1000000,
+        "measured_instructions": 250000,
+        "lookahead_instructions": 1,
+        "anchor_invocation": 174,
+        "anchor_call_index": 0,
+        "anchor_shape": [
+          2048,
+          2048
+        ],
+        "statistically_representative": false,
+        "weight": null
+      },
+      {
+        "name": "middle_q",
+        "warmup_begin": 77019639,
+        "measured_begin": 78019639,
+        "measured_end": 78269639,
+        "exclusive_trace_end": 78269640,
+        "warmup_instructions": 1000000,
+        "measured_instructions": 250000,
+        "lookahead_instructions": 1,
+        "anchor_invocation": 258,
+        "anchor_call_index": 84,
+        "anchor_shape": [
+          2048,
+          2048
+        ],
+        "statistically_representative": false,
+        "weight": null
+      },
+      {
+        "name": "late_q",
+        "warmup_begin": 99525210,
+        "measured_begin": 100525210,
+        "measured_end": 100775210,
+        "exclusive_trace_end": 100775211,
+        "warmup_instructions": 1000000,
+        "measured_instructions": 250000,
+        "lookahead_instructions": 1,
+        "anchor_invocation": 335,
+        "anchor_call_index": 161,
+        "anchor_shape": [
+          2048,
+          2048
+        ],
+        "statistically_representative": false,
+        "weight": null
+      },
+      {
+        "name": "lm_head",
+        "warmup_begin": 101574337,
+        "measured_begin": 102574337,
+        "measured_end": 102824337,
+        "exclusive_trace_end": 102824338,
+        "warmup_instructions": 1000000,
+        "measured_instructions": 250000,
+        "lookahead_instructions": 1,
+        "anchor_invocation": 342,
+        "anchor_call_index": 168,
+        "anchor_shape": [
+          2048,
+          49152
+        ],
+        "statistically_representative": false,
+        "weight": null
+      }
+    ],
+    "source_register_map": {
+      "zmm0": 219,
+      "zmm1": 220,
+      "zmm2": 221,
+      "zmm3": 222,
+      "zmm4": 223,
+      "zmm5": 224,
+      "zmm6": 225,
+      "zmm7": 226,
+      "zmm8": 227,
+      "zmm9": 228,
+      "zmm10": 229,
+      "zmm11": 230,
+      "zmm12": 231,
+      "zmm13": 232,
+      "zmm14": 233,
+      "zmm15": 234,
+      "zmm16": 235,
+      "zmm17": 236,
+      "zmm18": 237,
+      "zmm19": 238,
+      "zmm20": 239,
+      "zmm21": 240,
+      "zmm22": 241,
+      "zmm23": 242,
+      "zmm24": 243,
+      "zmm25": 244,
+      "zmm26": 245,
+      "zmm27": 246,
+      "zmm28": 247,
+      "zmm29": 248,
+      "zmm30": 249,
+      "zmm31": 250,
+      "r8": 11,
+      "r9": 12,
+      "r10": 13,
+      "r11": 14,
+      "rax": 10,
+      "rcx": 9,
+      "rsp": 6,
+      "rip": 42,
+      "rflags": 41,
+      "tilecfg": 267,
+      "tmm0": 259,
+      "tmm1": 260,
+      "tmm2": 261,
+      "tmm3": 262,
+      "tmm4": 263,
+      "tmm5": 264,
+      "tmm6": 265,
+      "tmm7": 266
+    },
+    "source_core": 18,
+    "source_thread": 0,
+    "selection": "predeclared front/middle/last Q and lm_head anchors, contiguous mixed instruction windows",
+    "state_policy": "bounded preceding instruction history; global state equivalence and warmup convergence NOT validated",
+    "acceptance": "trace extraction only; no whole-model CPI, speedup or prefetch claim",
+    "future_prefetch_comparison": "same source intervals, VA/PA layout and ROI for none/Oracle/prefetch",
+    "source_numeric_scope": "captured PIM substitution and CPU flow; not original x86 GEMV or independent numeric certification"
+  },
+  "samples": [
+    {
+      "name": "front_q",
+      "counts": {
+        "warmup": {
+          "cpu": 956947,
+          "branches": 112152,
+          "memory_operands": 563916,
+          "pim": 43053
+        },
+        "measured": {
+          "cpu": 237712,
+          "branches": 36501,
+          "memory_operands": 53472,
+          "pim": 12288
+        },
+        "lookahead": {
+          "cpu": 1,
+          "branches": 0,
+          "memory_operands": 1
+        }
+      },
+      "first_seq": 52468107,
+      "last_seq": 53718107,
+      "dependency_liveins": {
+        "5": 50,
+        "7": 54,
+        "225": 1,
+        "226": 1,
+        "10": 1,
+        "11": 1,
+        "12": 2,
+        "13": 43221,
+        "4": 62,
+        "42": 1,
+        "16": 1,
+        "15": 21863,
+        "17": 12,
+        "219": 1,
+        "220": 1,
+        "3": 32289,
+        "221": 1,
+        "222": 1,
+        "224": 1,
+        "223": 1,
+        "251": 1688,
+        "18": 168,
+        "6": 1,
+        "39": 1930
+      },
+      "measured_missing_producers": 21,
+      "raw_capture_sha256": "8c5075ba590362ac4ef4266c5fcf348e4a06956fd27f840a15a7efabb27c6cb2",
+      "measured_invocations": [
+        174,
+        175,
+        176
+      ],
+      "measured_pim_pcs": [
+        7517491,
+        7517538,
+        7517585,
+        7517632
+      ],
+      "selected_page_count": 28538,
+      "measured_page_count": 6522
+    },
+    {
+      "name": "middle_q",
+      "counts": {
+        "warmup": {
+          "cpu": 946752,
+          "branches": 108424,
+          "memory_operands": 166431,
+          "pim": 53248
+        },
+        "measured": {
+          "cpu": 237712,
+          "branches": 36501,
+          "memory_operands": 53472,
+          "pim": 12288
+        },
+        "lookahead": {
+          "cpu": 1,
+          "branches": 0,
+          "memory_operands": 1
+        }
+      },
+      "first_seq": 77019639,
+      "last_seq": 78269639,
+      "dependency_liveins": {
+        "10": 3,
+        "251": 78645,
+        "8": 5,
+        "223": 1,
+        "219": 1,
+        "224": 1,
+        "220": 1,
+        "222": 1,
+        "221": 1,
+        "9": 3,
+        "42": 1,
+        "4": 1,
+        "13": 1,
+        "14": 1,
+        "5": 2,
+        "6": 1,
+        "15": 1,
+        "18": 162,
+        "16": 21,
+        "17": 1,
+        "39": 49
+      },
+      "measured_missing_producers": 21,
+      "raw_capture_sha256": "8c4ce38bc6bcd8148c6e266307910e34aed184d0b70b4d93cb5bec11f994c567",
+      "measured_invocations": [
+        258,
+        259,
+        260
+      ],
+      "measured_pim_pcs": [
+        7517491,
+        7517538,
+        7517585,
+        7517632
+      ],
+      "selected_page_count": 33705,
+      "measured_page_count": 6523
+    },
+    {
+      "name": "late_q",
+      "counts": {
+        "warmup": {
+          "cpu": 946752,
+          "branches": 108424,
+          "memory_operands": 166431,
+          "pim": 53248
+        },
+        "measured": {
+          "cpu": 237712,
+          "branches": 36501,
+          "memory_operands": 53472,
+          "pim": 12288
+        },
+        "lookahead": {
+          "cpu": 1,
+          "branches": 0,
+          "memory_operands": 1
+        }
+      },
+      "first_seq": 99525210,
+      "last_seq": 100775210,
+      "dependency_liveins": {
+        "10": 3,
+        "251": 78645,
+        "8": 5,
+        "223": 1,
+        "219": 1,
+        "224": 1,
+        "220": 1,
+        "222": 1,
+        "221": 1,
+        "9": 3,
+        "42": 1,
+        "4": 1,
+        "13": 1,
+        "14": 1,
+        "5": 2,
+        "6": 1,
+        "15": 1,
+        "18": 162,
+        "16": 21,
+        "17": 1,
+        "39": 49
+      },
+      "measured_missing_producers": 21,
+      "raw_capture_sha256": "428fa7cabba73574c4b3b35195a378ced0ecda60a13e8ce4369530234e44fc09",
+      "measured_invocations": [
+        335,
+        336,
+        337
+      ],
+      "measured_pim_pcs": [
+        7517491,
+        7517538,
+        7517585,
+        7517632
+      ],
+      "selected_page_count": 33706,
+      "measured_page_count": 6524
+    },
+    {
+      "name": "lm_head",
+      "counts": {
+        "warmup": {
+          "cpu": 946752,
+          "branches": 108752,
+          "memory_operands": 166212,
+          "pim": 53248
+        },
+        "measured": {
+          "cpu": 231154,
+          "branches": 29456,
+          "memory_operands": 10175,
+          "pim": 18846
+        },
+        "lookahead": {
+          "cpu": 1,
+          "branches": 0,
+          "memory_operands": 0
+        }
+      },
+      "first_seq": 101574337,
+      "last_seq": 102824337,
+      "dependency_liveins": {
+        "10": 4,
+        "251": 77542,
+        "8": 5,
+        "223": 1,
+        "219": 1,
+        "220": 1,
+        "222": 1,
+        "221": 1,
+        "9": 1,
+        "42": 1,
+        "4": 1,
+        "13": 1,
+        "14": 1,
+        "5": 2,
+        "6": 1,
+        "15": 1,
+        "18": 135,
+        "16": 17,
+        "17": 1,
+        "39": 32
+      },
+      "measured_missing_producers": 0,
+      "raw_capture_sha256": "9c735a373641e71f8a3762119eff0c507bea81d2797c9d31c7aa2028ea022106",
+      "measured_invocations": [
+        342
+      ],
+      "measured_pim_pcs": [
+        7517491,
+        7517538,
+        7517585,
+        7517632
+      ],
+      "selected_page_count": 36716,
+      "measured_page_count": 9486
+    }
+  ],
+  "total_records": 5000004,
+  "seconds": 74.79699999978766,
+  "whole_model_performance_accepted": false,
+  "warmup_convergence_validated": false,
+  "global_mapping_equivalence_validated": false,
+  "livein_policy": "Registers written before the retained prefix have no producer in the trace. Read-only/live-in registers can remain so throughout; counters are diagnostics, not proof of missing RAW dependencies. No numerical state is simulated.",
+  "limits": "Four diagnostic anchors, no statistical weights; no 32B/72B/405B real trace acquired."
+}

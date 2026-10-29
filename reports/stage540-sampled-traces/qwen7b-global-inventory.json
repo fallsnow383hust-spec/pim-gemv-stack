@@ -1,0 +1,792 @@
+{
+  "schema": "stage540-global-va-inventory-v1",
+  "status": "full_capture_inventory_passed",
+  "source_path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-qwen-large-pilot-v1/qwen25-7b/capture/native.jsonl.gz",
+  "source_identity": {
+    "bytes": 2947436045,
+    "mtime_ns": 1793024646248968178,
+    "inode": 16920800,
+    "device": 66305
+  },
+  "markers_sha256": "7f943c9bc2b8100896af70ea299bfc9519178d76bcedccffe936d535cf117075",
+  "source_crc_and_eof_checked": true,
+  "source_rehashed": false,
+  "server_files_created": 0,
+  "total_instructions": 259831602,
+  "cpu_instructions": 246022450,
+  "pim_instructions": 13809152,
+  "cpu_memory_operands": 44168863,
+  "cpu_page_count": 8548,
+  "pc_page_count": 170,
+  "invocation_count": 394,
+  "page_count": 3460895,
+  "vm_map": {
+    "event": "VM_PAGES",
+    "asid": 1,
+    "segments": [
+      {
+        "va_base": 0,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 32768,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 4763648,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 4976640,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 4993024,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5009408,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5021696,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5083136,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5111808,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5128192,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5160960,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5181440,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5197824,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5214208,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5230592,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5246976,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5279744,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5304320,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5365760,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5414912,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5926912,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5935104,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 6144000,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 6602752,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 6631424,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7393280,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7512064,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7540736,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7786496,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7802880,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7835648,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7872512,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8024064,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8048640,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8089600,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8130560,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8171520,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8192000,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8212480,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8314880,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8368128,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8404992,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8450048,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8466432,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8478720,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8536064,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8654848,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9027584,
+        "length": 32768,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9064448,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9084928,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9113600,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9191424,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9293824,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9334784,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9404416,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9883648,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9904128,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9916416,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9932800,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 10543104,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 10805248,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 10821632,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 11083776,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 776720384,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 776781824,
+        "length": 65536,
+        "page_size": 4096
+      },
+      {
+        "va_base": 776880128,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 776900608,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777076736,
+        "length": 53248,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777175040,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777187328,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777216000,
+        "length": 40960,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777543680,
+        "length": 57344,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777605120,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 777613312,
+        "length": 614400,
+        "page_size": 4096
+      },
+      {
+        "va_base": 778358784,
+        "length": 389120,
+        "page_size": 4096
+      },
+      {
+        "va_base": 783630336,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 783650816,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 783675392,
+        "length": 507904,
+        "page_size": 4096
+      },
+      {
+        "va_base": 785911808,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 786575360,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 787234816,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 787898368,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 788475904,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 788496384,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 788512768,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 788525056,
+        "length": 32768,
+        "page_size": 4096
+      },
+      {
+        "va_base": 788561920,
+        "length": 90112,
+        "page_size": 4096
+      },
+      {
+        "va_base": 789094400,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 812281856,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 819417088,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 819429376,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 819474432,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 819539968,
+        "length": 200704,
+        "page_size": 4096
+      },
+      {
+        "va_base": 819769344,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 819798016,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 821067776,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "va_base": 823152640,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569409777664,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569410564096,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569410789376,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569410846720,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569411354624,
+        "length": 610304,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569412423680,
+        "length": 81920,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569412538368,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569412648960,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569413214208,
+        "length": 77824,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569416593408,
+        "length": 77824,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569417379840,
+        "length": 81920,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569420759040,
+        "length": 81920,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569421549568,
+        "length": 77824,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569499631616,
+        "length": 29364224,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569529225216,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128569558441984,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128570618990592,
+        "length": 14141911040,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584905818112,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584905953280,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906055680,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906100736,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906268672,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906317824,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906334208,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906346496,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906375168,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906657792,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906915840,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584906985472,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584907399168,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584907423744,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584907571200,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584907636736,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584907821056,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584907853824,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584910536704,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584910639104,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584910647296,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584910753792,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584910831616,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584911966208,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584912572416,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584967180288,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584967204864,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584967249920,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584967286784,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584967462912,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584967516160,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584968806400,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128584968871936,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128586097733632,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128586097758208,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 128586098012160,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 140735834034176,
+        "length": 81920,
+        "page_size": 4096
+      }
+    ]
+  },
+  "policy": "Full-model invocation ranges plus all captured CPU byte operands and PCs; no per-window physical remapping.",
+  "seconds": 404.2441635010764,
+  "peak_sampled_rss_bytes": 24838144,
+  "resources": {
+    "MemAvailable": 49552949248,
+    "VmRSS": 26030080,
+    "VmSwap": 0
+  }
+}

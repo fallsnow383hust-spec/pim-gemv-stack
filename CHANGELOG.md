@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-29 · Stage540 PIM混合trace采样与时序入口
+
+核实ChampSim已有PIM扩展；另窗口Virtuoso PIM讨论仍是移植方案，CPU Oracle/预取扩展不能视为PIM接入。沿用PIM路线，从完整1.7B/7B捕获提取并校验8个连续窗口，保留CPU/PIM依赖、PC/VA、精确宽度和全模型地址清单。完成两个前部窗口各baseline/L1/STLB/pc_role_stride共8项时序验收，L1 Oracle加速1.091430×/1.125712×，原预取器1.029041×/1.000145×。这是100万指令预热＋25万测量的诊断窗口，未完成代表性/预热校准，也未取得32B/72B/405B真实trace。使用匿名内存回放，服务器持久新增0字节；10项测试及8进程无残留核验通过。[报告](reports/stage540-sampled-traces/REPORT.md)；[方法与代码](experiments/stage540-sampled-traces/README.md)；[本轮日志](docs/change-log/2026-10-29-stage540-pim-sampled-traces.md)；[检查点](reports/stage540-sampled-traces/CHECKPOINT.json)。
+
 ## 2026-10-29 · Stage539超大模型MPKI明确分母与时序指标缺项
 
 回应用户对超大模型MPKI、Oracle及PTW延迟的追问：从12份原始小文件复核24组逐token计数，发布12组第二token的L1/STLB标签miss/千条PIM。明确这些是串行立即填充的功能计数，不能代替有时序MPKI、独立walk或Xeon MPKI；Oracle周期、PTW延迟、PTE服务层级和完整decode IPC均未测，JSON用null而非0。原“15项完成”仅是已运行案例完成，超大模型微架构评估仍未完成；保留原始证据，未新增实验或提高资源额度。[指标与缺项](reports/stage539-full-model/MICROARCH_METRICS.md)；[本轮核查日志](docs/change-log/2026-10-29-stage539-microarch-metric-gap.md)。
