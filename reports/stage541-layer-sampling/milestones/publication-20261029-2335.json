@@ -1,0 +1,20 @@
+{
+  "local_commit": "61d10687d1f11e886be5e8b1224fe4934af3c8dd",
+  "branch": "codex/pim-vecmat-20261028",
+  "attempts": [
+    {
+      "attempt": 1,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "To https://github.com/fallsnow383hust-spec/pim-gemv-stack.git\n   fa1dedb..61d1068  HEAD -> codex/pim-vecmat-20261028"
+    }
+  ],
+  "remote_verified": true,
+  "verification_stdout": "",
+  "verification_stderr": "error: RPC failed; curl 60 Recv failure: Connection was reset\nfatal: expected flush after ref listing",
+  "verification_retry": {
+    "returncode": 0,
+    "stdout": "61d10687d1f11e886be5e8b1224fe4934af3c8dd\trefs/heads/codex/pim-vecmat-20261028",
+    "stderr": ""
+  }
+}

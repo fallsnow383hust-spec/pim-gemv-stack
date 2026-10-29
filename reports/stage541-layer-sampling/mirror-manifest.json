@@ -2,20 +2,20 @@
   "resources-current.json": {
     "path": "resources-current.json",
     "bytes": 354,
-    "mtime_ns": 1793288220637528101,
-    "sha256": "aaee38e19604e07933957b4eaf098b9af84e64c12c3113eb01ca988534de1f89"
+    "mtime_ns": 1793289947882016492,
+    "sha256": "fbd8dcf92d21797cd6a1e5b57b9dd8e15570a5cdb813fb0e80b87b5ddf420c6f"
   },
   "active.json": {
     "path": "active.json",
-    "bytes": 1021,
-    "mtime_ns": 1793288125262442071,
-    "sha256": "13156caa5c4665bb4975e043b3fd5f63325593e08ed59447b85b4abfd6d8f5f1"
+    "bytes": 1146,
+    "mtime_ns": 1793289902693885191,
+    "sha256": "c22596b1a65f6615df5669086745b5396ce23f13e593ff6402e27c4ae94f277b"
   },
   "state.json": {
     "path": "state.json",
-    "bytes": 12270,
-    "mtime_ns": 1793288125231612049,
-    "sha256": "1c3048884a921e83af8db44dbb1282c7d057306c935bab81f8f987b80b9dc702"
+    "bytes": 13968,
+    "mtime_ns": 1793289902663309857,
+    "sha256": "fbfdde9df57af866095450ff98422c851729a1aec667559a73768e38c62044d5"
   },
   "equivalence.json": {
     "path": "equivalence.json",
@@ -25,9 +25,9 @@
   },
   "events.jsonl": {
     "path": "events.jsonl",
-    "bytes": 14323,
-    "mtime_ns": 1793288125231612049,
-    "sha256": "e4e89f62203ff6838a28bd51d0f6e7f3bdf886d3e177c0cca62919155796979b"
+    "bytes": 16472,
+    "mtime_ns": 1793289902663309857,
+    "sha256": "9eb81d8a0277557b7f84ee859e2a44780fc247e7af89b0eeb1ff72f060102d1a"
   },
   "controller.py.launch.json": {
     "path": "controller.py.launch.json",
@@ -560,8 +560,8 @@
   "archive-request.json": {
     "path": "archive-request.json",
     "bytes": 239,
-    "mtime_ns": 1793287628525038884,
-    "sha256": "6373f01223d8a9af340333f0748b712a1b5797c53971529833680312dff22f91"
+    "mtime_ns": 1793289516345340150,
+    "sha256": "9928cde34ba6904a1d4d8a54cfdbd8cc725b73c055e27fa8cf9a16237cf68895"
   },
   "build-runs/prepare-smollm17-entry/result.json": {
     "path": "build-runs/prepare-smollm17-entry/result.json",
@@ -578,8 +578,8 @@
   "archive-ack.json": {
     "path": "archive-ack.json",
     "bytes": 229,
-    "mtime_ns": 1793288160180422475,
-    "sha256": "4077f242155a24ee4ceac4126d2e6efc326a8702e75db68034ca81a363a2568a"
+    "mtime_ns": 1793289887510921151,
+    "sha256": "0095d6ae999b80f52de2e64b1f804bb95d8257f5066b498f87609948e3ae10e5"
   },
   "runs/smollm17-entry-w1-baseline/result.json": {
     "path": "runs/smollm17-entry-w1-baseline/result.json",
@@ -3340,5 +3340,449 @@
     "bytes": 247,
     "mtime_ns": 1793287994778409300,
     "sha256": "9d3ac72fa85cf949ac698ab40b33927a352280bcfa4894a7ebe3a2786e488be8"
+  },
+  "runs/smollm17-layer-024-w4-baseline/result.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/result.json",
+    "bytes": 3067,
+    "mtime_ns": 1793288476479741911,
+    "sha256": "55ce1e6c84af5b4f1fb0be426fe1bfb9a4453234751f529559b5b998a6fc9226"
+  },
+  "runs/smollm17-layer-024-w4-baseline/metrics.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/metrics.json",
+    "bytes": 1275,
+    "mtime_ns": 1793288476477604825,
+    "sha256": "9ba7277717b9dcbf1729525d97572305c4d40b7e6112d7ded38e0f2f7dfffaf1"
+  },
+  "runs/smollm17-layer-024-w4-baseline/output.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/output.json",
+    "bytes": 353534,
+    "mtime_ns": 1793288475922268650,
+    "sha256": "be2c0ca5ba945e3064ddcdd6e1f2496644ccec9c67d9c4b5a27053e167a10ddc"
+  },
+  "runs/smollm17-layer-024-w4-baseline/producer.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/producer.json",
+    "bytes": 702,
+    "mtime_ns": 1793288475867954597,
+    "sha256": "7691f56dcaeb5dd8944c7af2ad4716a9d330e1ce8712b330da347f5288aca289"
+  },
+  "runs/smollm17-layer-024-w4-baseline/launch.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/launch.json",
+    "bytes": 668,
+    "mtime_ns": 1793288125262398811,
+    "sha256": "e6a2e0b0ae7688360d4a129afed1280d2ac40e7dcbbf3034c9a4d511fa540784"
+  },
+  "runs/smollm17-layer-024-w4-baseline/resources.jsonl": {
+    "path": "runs/smollm17-layer-024-w4-baseline/resources.jsonl",
+    "bytes": 24745,
+    "mtime_ns": 1793288471471668545,
+    "sha256": "6d7a32a2fcd5d7a78b2d9da5b57711200f4690e4a329591fcb1ef6d9f026504e"
+  },
+  "runs/smollm17-layer-024-w4-baseline/simulator.log": {
+    "path": "runs/smollm17-layer-024-w4-baseline/simulator.log",
+    "bytes": 83509,
+    "mtime_ns": 1793288475923268639,
+    "sha256": "bd88b29e8bdb3adf6ae1298312d878ef0f137a85a038e62465833ee59c85fae8"
+  },
+  "runs/smollm17-layer-024-w4-baseline/producer.log": {
+    "path": "runs/smollm17-layer-024-w4-baseline/producer.log",
+    "bytes": 5576,
+    "mtime_ns": 1793288449530554108,
+    "sha256": "8b11f92190db021a3b5689316c614281bea87fb15366d321034d72c7d27c74aa"
+  },
+  "runs/smollm17-layer-024-w4-baseline/config.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/config.json",
+    "bytes": 4184,
+    "mtime_ns": 1793288125232240509,
+    "sha256": "68ed283693622ea3b204e63d88a433991ae5ee401850bb62d755fbdd7f80e5b7"
+  },
+  "runs/smollm17-layer-024-w4-baseline/job.json": {
+    "path": "runs/smollm17-layer-024-w4-baseline/job.json",
+    "bytes": 241,
+    "mtime_ns": 1793288125231931646,
+    "sha256": "1698d8cec8c3c43c0a1f088f026b80f7993556bfa436dd73194fb29557f10552"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/result.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/result.json",
+    "bytes": 2949,
+    "mtime_ns": 1793288782575590331,
+    "sha256": "350a6f994b0365d384eb2cf0d9b7e1a2f4378d0784c8b82c23f9891a4731b438"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/metrics.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/metrics.json",
+    "bytes": 1167,
+    "mtime_ns": 1793288782573646266,
+    "sha256": "01284961fc55bb872866d9e5d73262704ce9485099f93f462e9ce5b12abd9a1e"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/output.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/output.json",
+    "bytes": 350241,
+    "mtime_ns": 1793288782362954128,
+    "sha256": "170f2e1081b25dbc7c49e7049ad23d86eae6bf06e0626b80ba58049e97d97883"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/producer.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/producer.json",
+    "bytes": 701,
+    "mtime_ns": 1793288782308720755,
+    "sha256": "bd62ccfc4dca53264c7d9966f754d7090da8546921d9cc976176c37073ba6ba6"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/launch.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/launch.json",
+    "bytes": 662,
+    "mtime_ns": 1793288476509895779,
+    "sha256": "9703c2cc403a6b7c21197aae861281b299fd90a8debece9156d893f6756b0e5f"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/resources.jsonl": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/resources.jsonl",
+    "bytes": 21559,
+    "mtime_ns": 1793288777567942600,
+    "sha256": "2b03a57e53491100b40ea5a57b0a07ba7d2e6909c8877e8ef7a1fd9435f51568"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/simulator.log": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/simulator.log",
+    "bytes": 80258,
+    "mtime_ns": 1793288782362954128,
+    "sha256": "25702639eb96a063c358250d73c159723ba40cac0ee0e47c8d03c7473cbfcaa3"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/producer.log": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/producer.log",
+    "bytes": 5576,
+    "mtime_ns": 1793288760508190513,
+    "sha256": "f5e7258f9a2af5b3334d8eb25503cf0f263aa2a19af16842524acb3f3ce35592"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/config.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/config.json",
+    "bytes": 4182,
+    "mtime_ns": 1793288476480783531,
+    "sha256": "f4bca7abac488201fe5980d4c9f0dc65fe6ce9e3d3cfcfc52e741892c19de996"
+  },
+  "runs/smollm17-layer-024-w4-pim_l1/job.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_l1/job.json",
+    "bytes": 239,
+    "mtime_ns": 1793288476480607069,
+    "sha256": "2790e6b1793dacf45c20fbe79da325df48ea3be89f619d398df08a610dd524dd"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/result.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/result.json",
+    "bytes": 3004,
+    "mtime_ns": 1793289103698843565,
+    "sha256": "3ebf723c92391fdd28e29dd382854a45cce71eb3035a857fa503d2ff7d63c029"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/metrics.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/metrics.json",
+    "bytes": 1212,
+    "mtime_ns": 1793289103696862117,
+    "sha256": "13f460dc6cc300a56a34c07bcdf11c3f4ff8c3b20c72e7a66634d894b5c8dd12"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/output.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/output.json",
+    "bytes": 351924,
+    "mtime_ns": 1793289100162500467,
+    "sha256": "e7f233c727b1374b4507d9877d3b0bcc9c934ab3d6e910de885daadba3634c28"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/producer.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/producer.json",
+    "bytes": 703,
+    "mtime_ns": 1793289100109980530,
+    "sha256": "8d1296c2d52d05137ba12c60aa4d7ae3aa86d21e4b7b0de98180e8f16e2befa3"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/launch.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/launch.json",
+    "bytes": 668,
+    "mtime_ns": 1793288782606223595,
+    "sha256": "0fddc12f1e7e52f28a0070f8a609c16956e6b3763323b3f6899840c3b08e7247"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/resources.jsonl": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/resources.jsonl",
+    "bytes": 22621,
+    "mtime_ns": 1793289098691015786,
+    "sha256": "e7bd860e7b85067bea0dab9e691b1ded2e6d44617d9fda3069b6f0da60cbd0f9"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/simulator.log": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/simulator.log",
+    "bytes": 81905,
+    "mtime_ns": 1793289100162500467,
+    "sha256": "da049b0fe15822f3c61307bd8ff6493c341e086d8f852571263326ea0ed3a615"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/producer.log": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/producer.log",
+    "bytes": 5575,
+    "mtime_ns": 1793289076578757546,
+    "sha256": "bda247971dd3f20debf2b1ed13708caf09b227582beb3bd8621adc13445864b1"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/config.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/config.json",
+    "bytes": 4182,
+    "mtime_ns": 1793288782577152555,
+    "sha256": "c9c1effcb4c03e07e263384852b63b50eaf7ca2344f0b205d42c37dc7ced33e9"
+  },
+  "runs/smollm17-layer-024-w4-pim_stlb/job.json": {
+    "path": "runs/smollm17-layer-024-w4-pim_stlb/job.json",
+    "bytes": 241,
+    "mtime_ns": 1793288782576983130,
+    "sha256": "ead744050dcf28f6fa77afc8a96b27d0ddd37631d531cc1514a19382d13a2a5e"
+  },
+  "build-runs/prepare-smollm17-head_tail/log.txt": {
+    "path": "build-runs/prepare-smollm17-head_tail/log.txt",
+    "bytes": 5641,
+    "mtime_ns": 1793289515429973777,
+    "sha256": "a8aa553fa82912e25c8ca6d8c3184659b9a44503505304a304d8edef55ff2b8c"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/result.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/result.json",
+    "bytes": 3114,
+    "mtime_ns": 1793289459996652488,
+    "sha256": "6bc0a801e20640e2c4e01394a62d6cd257c7e757b362bd8538e198a95d896550"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/metrics.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/metrics.json",
+    "bytes": 1292,
+    "mtime_ns": 1793289459994555282,
+    "sha256": "31d310b5f83f7733f2c77d6535a8e7bc60452ab7e6e8245583808c35e366db82"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/output.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/output.json",
+    "bytes": 356279,
+    "mtime_ns": 1793289457837601572,
+    "sha256": "639010bb7fc6a25f08aa305d350f6701b4d4eb568af4822013faa806d1d88021"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/producer.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/producer.json",
+    "bytes": 708,
+    "mtime_ns": 1793289457776262011,
+    "sha256": "2e898bb6b83c3a818fb20bca504295192e7d555734f1ce534684431bd91682f4"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/launch.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/launch.json",
+    "bytes": 686,
+    "mtime_ns": 1793289103729352644,
+    "sha256": "963ff40f1f1d5646ee1b674588c0ab38580cb259a0687ec7ac21b47047e95a97"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/resources.jsonl": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/resources.jsonl",
+    "bytes": 25099,
+    "mtime_ns": 1793289454988427646,
+    "sha256": "fab46f136a5a6a7bb8355f59b5920ef0b4abe81dff44d5476e6f36ccedd2052d"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/simulator.log": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/simulator.log",
+    "bytes": 85635,
+    "mtime_ns": 1793289457841601528,
+    "sha256": "1cf27c4014efb17674dbce15743ea72309768f98a1f2573fdef774048518fbb3"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/producer.log": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/producer.log",
+    "bytes": 5574,
+    "mtime_ns": 1793289429429911235,
+    "sha256": "b0c54de084d98048e957992e1727fa161dbabe35751428bb0436f02a91cf775e"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/config.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/config.json",
+    "bytes": 4194,
+    "mtime_ns": 1793289103700817179,
+    "sha256": "09748fb098acb0d7c76eed5c2b8c187cec218ae794ac646793fe1904869a534f"
+  },
+  "runs/smollm17-layer-024-w4-pc_role_stride/job.json": {
+    "path": "runs/smollm17-layer-024-w4-pc_role_stride/job.json",
+    "bytes": 247,
+    "mtime_ns": 1793289103700686240,
+    "sha256": "2ff94085a21f3e35f25b117235e428bce3d7a382e80c71101975cb563c32529c"
+  },
+  "cache/smollm17-head_tail/job.json": {
+    "path": "cache/smollm17-head_tail/job.json",
+    "bytes": 231,
+    "mtime_ns": 1793289460017527661,
+    "sha256": "8420a5899feb55f01ce8a93a3c874cd9909900ab235e8dddb2863929a58e1791"
+  },
+  "build-runs/prepare-smollm17-head_tail/result.json": {
+    "path": "build-runs/prepare-smollm17-head_tail/result.json",
+    "bytes": 559,
+    "mtime_ns": 1793289516344755447,
+    "sha256": "ea5b257a1a5db4e91bd08d01faae9166c8422e1617fa1c136d8feafca8871ffe"
+  },
+  "cache/smollm17-head_tail/producer.json": {
+    "path": "cache/smollm17-head_tail/producer.json",
+    "bytes": 756,
+    "mtime_ns": 1793289515963356969,
+    "sha256": "3e2eba166553521a4a99cffd2d200b5ccf314752b2b776db0d672e276bbe9d2a"
+  },
+  "runs/smollm17-head_tail-w1-baseline/result.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/result.json",
+    "bytes": 3151,
+    "mtime_ns": 1793289656824043253,
+    "sha256": "363c29df1c789f6af196cc54fbf3cdccb958b5047dd73775ed6751c9fd76a57b"
+  },
+  "runs/smollm17-head_tail-w1-baseline/metrics.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/metrics.json",
+    "bytes": 1270,
+    "mtime_ns": 1793289656823031233,
+    "sha256": "67be4ad6bc302a1de09d71cc419aa32c96d522f3657b3f78c83c4ea9393a45d8"
+  },
+  "runs/smollm17-head_tail-w1-baseline/output.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/output.json",
+    "bytes": 353285,
+    "mtime_ns": 1793289653200471986,
+    "sha256": "981636e8f758b38769625e0e51fd24ebee94c0cff5e71127854c8bc80e9d82fc"
+  },
+  "runs/smollm17-head_tail-w1-baseline/producer.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/producer.json",
+    "bytes": 702,
+    "mtime_ns": 1793289653148525386,
+    "sha256": "e497f47d81e9b79546d6b3a6ccf80c780bb45028d5d169b3e78f4628a3e5de6d"
+  },
+  "runs/smollm17-head_tail-w1-baseline/launch.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/launch.json",
+    "bytes": 756,
+    "mtime_ns": 1793289516374386198,
+    "sha256": "57f6462fc858cfc6268f0c285c1eef220c886938032731d790a56dce756c62bb"
+  },
+  "runs/smollm17-head_tail-w1-baseline/resources.jsonl": {
+    "path": "runs/smollm17-head_tail-w1-baseline/resources.jsonl",
+    "bytes": 9906,
+    "mtime_ns": 1793289651817310018,
+    "sha256": "e026259819fb44611c6793dcb3669202efa1eec9175a46216e4867797233e88f"
+  },
+  "runs/smollm17-head_tail-w1-baseline/simulator.log": {
+    "path": "runs/smollm17-head_tail-w1-baseline/simulator.log",
+    "bytes": 83172,
+    "mtime_ns": 1793289653210471877,
+    "sha256": "fb94a9cfa766ffac0a8c096de2b18529ca6b1731e72577be4028ad546a042caf"
+  },
+  "runs/smollm17-head_tail-w1-baseline/producer.log": {
+    "path": "runs/smollm17-head_tail-w1-baseline/producer.log",
+    "bytes": 242,
+    "mtime_ns": 1793289649702510116,
+    "sha256": "c978641933b09a332fafaaa6468f71aee9d1164a0a6a9ed447e1ff182991e77a"
+  },
+  "runs/smollm17-head_tail-w1-baseline/config.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/config.json",
+    "bytes": 4184,
+    "mtime_ns": 1793289516346752597,
+    "sha256": "68ed283693622ea3b204e63d88a433991ae5ee401850bb62d755fbdd7f80e5b7"
+  },
+  "runs/smollm17-head_tail-w1-baseline/job.json": {
+    "path": "runs/smollm17-head_tail-w1-baseline/job.json",
+    "bytes": 242,
+    "mtime_ns": 1793289516346324030,
+    "sha256": "ed106224bee3e7737b6dd4a0e0694f3e448c6d4661c70becb1f188e3349b1ab3"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/result.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/result.json",
+    "bytes": 3038,
+    "mtime_ns": 1793289777237386243,
+    "sha256": "0764eadb60796692c16001ac3c5a0f089532eb4517d43505cd08935ef2c81f57"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/metrics.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/metrics.json",
+    "bytes": 1167,
+    "mtime_ns": 1793289777236192640,
+    "sha256": "10b94a458cf07ddf3eec7f84fdf9ea567201697e9c77a67a992efb0cb6886f85"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/output.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/output.json",
+    "bytes": 349872,
+    "mtime_ns": 1793289773029165774,
+    "sha256": "457cb14e2a0cfe6a32a5cc93f18912f5c0e664e0d034bf91b2d6dfa9c30eb64c"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/producer.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/producer.json",
+    "bytes": 700,
+    "mtime_ns": 1793289772969430274,
+    "sha256": "25dd5ccb2eae3f043f2ce8bcd1648670690c59dbba5801cb0dbc992171dced65"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/launch.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/launch.json",
+    "bytes": 750,
+    "mtime_ns": 1793289656855910014,
+    "sha256": "1e4fbc803389077c2c44d8d8a7adec9be34dc05bd571adce86d56140c6bb24e7"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/resources.jsonl": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/resources.jsonl",
+    "bytes": 8491,
+    "mtime_ns": 1793289772231112877,
+    "sha256": "df1f0c29b38089d819e24cb813f5af19a3a5b1798eb22c00924cb82526594009"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/simulator.log": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/simulator.log",
+    "bytes": 79801,
+    "mtime_ns": 1793289773029165774,
+    "sha256": "9554093e15fe7b1585fc6a72a1f606d0d46d9661b05ee5fac3d02c14f76a1c23"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/producer.log": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/producer.log",
+    "bytes": 244,
+    "mtime_ns": 1793289769584203326,
+    "sha256": "afe020e76183c5c7305c8e7a25a3f2de7b2f47da36e860f8d291396df3911d93"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/config.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/config.json",
+    "bytes": 4182,
+    "mtime_ns": 1793289656825212398,
+    "sha256": "f4bca7abac488201fe5980d4c9f0dc65fe6ce9e3d3cfcfc52e741892c19de996"
+  },
+  "runs/smollm17-head_tail-w1-pim_l1/job.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_l1/job.json",
+    "bytes": 240,
+    "mtime_ns": 1793289656825007896,
+    "sha256": "03605e1ef884dcff99e34a199aa168128f0f28f29c07eb8159be01404612d21d"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/result.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/result.json",
+    "bytes": 3097,
+    "mtime_ns": 1793289902662699851,
+    "sha256": "1adfc03c37a5f8f16e16f03fc02aee3fa5f81db927a03b21352a5df1c07554c3"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/metrics.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/metrics.json",
+    "bytes": 1215,
+    "mtime_ns": 1793289902661149450,
+    "sha256": "c607fac2e4fa5b46ead98f2e351ea4a2ae2790d777df1c90a6e914c839818005"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/output.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/output.json",
+    "bytes": 351568,
+    "mtime_ns": 1793289899586786211,
+    "sha256": "da2f594afafc128e41bd36fd80762214b7353c7135d2d3bcbd8d749745602e80"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/producer.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/producer.json",
+    "bytes": 702,
+    "mtime_ns": 1793289899527465715,
+    "sha256": "86cd67721150484e19e157ab4054524a40c8467ce5d50d3fdd61142f6cb923fe"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/launch.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/launch.json",
+    "bytes": 756,
+    "mtime_ns": 1793289777266730844,
+    "sha256": "26d9f28bff78ffd91e072e6b4d9c07d97a81218585254dab1d8c90aefb34ddfa"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/resources.jsonl": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/resources.jsonl",
+    "bytes": 8845,
+    "mtime_ns": 1793289897655278347,
+    "sha256": "9453c6fc60fd5ebc4893de5df35d7ecb812645158f157831c13c0dde41fd5b44"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/simulator.log": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/simulator.log",
+    "bytes": 81461,
+    "mtime_ns": 1793289899586786211,
+    "sha256": "3ae1604fd068fe3291bcaa8d133923029b2bfaf734cf1cbd11b1417100390415"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/producer.log": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/producer.log",
+    "bytes": 243,
+    "mtime_ns": 1793289896151823655,
+    "sha256": "633d2b89168a97bd5b88ecf90dd335d3dc56710892162d98d5a7a30bdf11a221"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/config.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/config.json",
+    "bytes": 4182,
+    "mtime_ns": 1793289777238767216,
+    "sha256": "c9c1effcb4c03e07e263384852b63b50eaf7ca2344f0b205d42c37dc7ced33e9"
+  },
+  "runs/smollm17-head_tail-w1-pim_stlb/job.json": {
+    "path": "runs/smollm17-head_tail-w1-pim_stlb/job.json",
+    "bytes": 242,
+    "mtime_ns": 1793289777238531275,
+    "sha256": "ed168de77224cb85720b72ac50ee52d95c3611d563b9cd690aeac200893fc09b"
   }
 }
