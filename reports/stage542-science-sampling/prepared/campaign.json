@@ -1,0 +1,30 @@
+{
+  "workloads": [
+    "atax-2048x3072",
+    "bicg-2048x3072",
+    "gesummv-2048",
+    "gesummv-4096"
+  ],
+  "formal_cases": 176,
+  "gates": 4,
+  "workers": 4,
+  "source": "existing validated native scientific captures; no fresh acquisition claimed",
+  "new_work": "fresh full references and complete-iteration sampling comparisons",
+  "limitations": [
+    "Current calibration sizes 2048/4096; not enlarged-matrix results.",
+    "Full captured matrices, CPU code, VAs and global physical layout preserved.",
+    "Same model/unit/warmup baseline only; no average of speedups or walk means."
+  ],
+  "limits": {
+    "science_rss_ram_gib": 2,
+    "combined_with_stage541_gib": 8,
+    "available_memory_gib": 32,
+    "science_ram_mib": 128,
+    "process_as_gib": 4,
+    "process_swap_bytes": 0,
+    "persistent_server_new_bytes": 0,
+    "case_seconds": 7200,
+    "gate_seconds": 900,
+    "queue_hours": 36
+  }
+}

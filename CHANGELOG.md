@@ -2,6 +2,12 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-30 · Stage542科学采样校准四负载并行启动
+
+按用户要求新建科学完整/采样对照：4负载×44正式，共176正式＋4gate；选第1/6/16/26/32轮，前1/4轮连续预热，保留完整矩阵/CPU代码/全局页面。08:48启动，4gate与旧同输入/布局measurement完全等价且已本地复核，四个完整baseline正在CPU4/5/7/8同时运行，输入CPU9～12。沿用2GiB科学/8GiB合计/32GiB系统余量，主Stage541不变；现有监测已扩展到两队列。旧16项属于新硬件回放旧输入，并非万阶矩阵采样完成；本轮先校准已有真实科学捕获，更大新采仍未启动。[报告](reports/stage542-science-sampling/REPORT.md)；[方案](reports/stage542-science-sampling/PLAN.md)；[日志](docs/change-log/2026-10-30-stage542-science-parallel-sampling.md)。
+
+08:55补记：正式3/176，GESUMMV2048/ATAX/BiCG的新完整baseline已通过并自动接续L1，4096 baseline仍运行；88份资源记录通过，未据此提前发布采样代表性或新优化收益。
+
 ## 2026-10-30 · Stage541完成7B完整STLB Oracle配对
 
 08:21轮次冻结63/120项＋2gate。7B完整28层1+1的STLB周期407,091,646，相对同轮448,658,956 baseline减少9.264790%、加速及IPC比1.102108×；有效STLB miss和独立PIM walk归零，自然tag与合并等待另列。10个小文件SHA、原始计数和1,679份资源验收通过，旧进程退出已核验；07:49已自动接续完整步长预取器。7B采样误差尚待56项样本，不改定义或重跑。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-qwen7b-stlb-paired.md)。

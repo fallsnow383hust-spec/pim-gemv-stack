@@ -1,0 +1,506 @@
+{
+  "atax-2048x3072": {
+    "policy_id": "science-edge-plus-three-interior-strata-v1",
+    "full": {
+      "unit": "full",
+      "begin": 1858313,
+      "end": 9291500,
+      "warmup_begin": 0,
+      "expected_pim": 393216,
+      "warmup_layers": null
+    },
+    "units": [
+      {
+        "name": "iteration-01",
+        "iteration": 1,
+        "begin": 1858313,
+        "end": 2090603,
+        "expected_pim": 12288,
+        "represented_instructions": 232290,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          1,
+          1
+        ],
+        "warmup_begin": {
+          "1": 1626026,
+          "4": 929165
+        }
+      },
+      {
+        "name": "iteration-06",
+        "iteration": 6,
+        "begin": 3019751,
+        "end": 3252038,
+        "expected_pim": 12288,
+        "represented_instructions": 2322870,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          2,
+          11
+        ],
+        "warmup_begin": {
+          "1": 2787464,
+          "4": 2090603
+        }
+      },
+      {
+        "name": "iteration-16",
+        "iteration": 16,
+        "begin": 5342621,
+        "end": 5574908,
+        "expected_pim": 12288,
+        "represented_instructions": 2322870,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          12,
+          21
+        ],
+        "warmup_begin": {
+          "1": 5110334,
+          "4": 4413473
+        }
+      },
+      {
+        "name": "iteration-26",
+        "iteration": 26,
+        "begin": 7665491,
+        "end": 7897778,
+        "expected_pim": 12288,
+        "represented_instructions": 2322870,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          22,
+          31
+        ],
+        "warmup_begin": {
+          "1": 7433204,
+          "4": 6736343
+        }
+      },
+      {
+        "name": "iteration-32",
+        "iteration": 32,
+        "begin": 9059213,
+        "end": 9291500,
+        "expected_pim": 12288,
+        "represented_instructions": 232287,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          32,
+          32
+        ],
+        "warmup_begin": {
+          "1": 8826926,
+          "4": 8130065
+        }
+      }
+    ],
+    "selected_iterations_one_based": [
+      1,
+      6,
+      16,
+      26,
+      32
+    ],
+    "measured_iterations": 32,
+    "full_warmup_iterations": 8,
+    "sample_warmup_iterations": [
+      1,
+      4
+    ],
+    "cases": [
+      "baseline",
+      "pim_l1",
+      "pim_stlb",
+      "pc_role_stride"
+    ],
+    "full_retired": 7433187,
+    "formal_cases": 44,
+    "gates": {
+      "cycle_relative_error_max": 0.02,
+      "baseline_mpki_relative_error_max": 0.05,
+      "baseline_walk_latency_relative_error_max": 0.1,
+      "reduction_error": "abs(sample-full)<=min(0.005,max(0.0005,0.2*abs(full)))",
+      "neutral_resolution": 0.001
+    }
+  },
+  "bicg-2048x3072": {
+    "policy_id": "science-edge-plus-three-interior-strata-v1",
+    "full": {
+      "unit": "full",
+      "begin": 2198193,
+      "end": 10990900,
+      "warmup_begin": 0,
+      "expected_pim": 393216,
+      "warmup_layers": null
+    },
+    "units": [
+      {
+        "name": "iteration-01",
+        "iteration": 1,
+        "begin": 2198193,
+        "end": 2472968,
+        "expected_pim": 12288,
+        "represented_instructions": 274775,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          1,
+          1
+        ],
+        "warmup_begin": {
+          "1": 1923421,
+          "4": 1099105
+        }
+      },
+      {
+        "name": "iteration-06",
+        "iteration": 6,
+        "begin": 3572056,
+        "end": 3846828,
+        "expected_pim": 12288,
+        "represented_instructions": 2747720,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          2,
+          11
+        ],
+        "warmup_begin": {
+          "1": 3297284,
+          "4": 2472968
+        }
+      },
+      {
+        "name": "iteration-16",
+        "iteration": 16,
+        "begin": 6319776,
+        "end": 6594548,
+        "expected_pim": 12288,
+        "represented_instructions": 2747720,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          12,
+          21
+        ],
+        "warmup_begin": {
+          "1": 6045004,
+          "4": 5220688
+        }
+      },
+      {
+        "name": "iteration-26",
+        "iteration": 26,
+        "begin": 9067496,
+        "end": 9342268,
+        "expected_pim": 12288,
+        "represented_instructions": 2747720,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          22,
+          31
+        ],
+        "warmup_begin": {
+          "1": 8792724,
+          "4": 7968408
+        }
+      },
+      {
+        "name": "iteration-32",
+        "iteration": 32,
+        "begin": 10716128,
+        "end": 10990900,
+        "expected_pim": 12288,
+        "represented_instructions": 274772,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          32,
+          32
+        ],
+        "warmup_begin": {
+          "1": 10441356,
+          "4": 9617040
+        }
+      }
+    ],
+    "selected_iterations_one_based": [
+      1,
+      6,
+      16,
+      26,
+      32
+    ],
+    "measured_iterations": 32,
+    "full_warmup_iterations": 8,
+    "sample_warmup_iterations": [
+      1,
+      4
+    ],
+    "cases": [
+      "baseline",
+      "pim_l1",
+      "pim_stlb",
+      "pc_role_stride"
+    ],
+    "full_retired": 8792707,
+    "formal_cases": 44,
+    "gates": {
+      "cycle_relative_error_max": 0.02,
+      "baseline_mpki_relative_error_max": 0.05,
+      "baseline_walk_latency_relative_error_max": 0.1,
+      "reduction_error": "abs(sample-full)<=min(0.005,max(0.0005,0.2*abs(full)))",
+      "neutral_resolution": 0.001
+    }
+  },
+  "gesummv-2048": {
+    "policy_id": "science-edge-plus-three-interior-strata-v1",
+    "full": {
+      "unit": "full",
+      "begin": 1346001,
+      "end": 6729940,
+      "warmup_begin": 0,
+      "expected_pim": 262144,
+      "warmup_layers": null
+    },
+    "units": [
+      {
+        "name": "iteration-01",
+        "iteration": 1,
+        "begin": 1346001,
+        "end": 1514252,
+        "expected_pim": 8192,
+        "represented_instructions": 168251,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          1,
+          1
+        ],
+        "warmup_begin": {
+          "1": 1177753,
+          "4": 673009
+        }
+      },
+      {
+        "name": "iteration-06",
+        "iteration": 6,
+        "begin": 2187244,
+        "end": 2355492,
+        "expected_pim": 8192,
+        "represented_instructions": 1682480,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          2,
+          11
+        ],
+        "warmup_begin": {
+          "1": 2018996,
+          "4": 1514252
+        }
+      },
+      {
+        "name": "iteration-16",
+        "iteration": 16,
+        "begin": 3869724,
+        "end": 4037972,
+        "expected_pim": 8192,
+        "represented_instructions": 1682480,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          12,
+          21
+        ],
+        "warmup_begin": {
+          "1": 3701476,
+          "4": 3196732
+        }
+      },
+      {
+        "name": "iteration-26",
+        "iteration": 26,
+        "begin": 5552204,
+        "end": 5720452,
+        "expected_pim": 8192,
+        "represented_instructions": 1682480,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          22,
+          31
+        ],
+        "warmup_begin": {
+          "1": 5383956,
+          "4": 4879212
+        }
+      },
+      {
+        "name": "iteration-32",
+        "iteration": 32,
+        "begin": 6561692,
+        "end": 6729940,
+        "expected_pim": 8192,
+        "represented_instructions": 168248,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          32,
+          32
+        ],
+        "warmup_begin": {
+          "1": 6393444,
+          "4": 5888700
+        }
+      }
+    ],
+    "selected_iterations_one_based": [
+      1,
+      6,
+      16,
+      26,
+      32
+    ],
+    "measured_iterations": 32,
+    "full_warmup_iterations": 8,
+    "sample_warmup_iterations": [
+      1,
+      4
+    ],
+    "cases": [
+      "baseline",
+      "pim_l1",
+      "pim_stlb",
+      "pc_role_stride"
+    ],
+    "full_retired": 5383939,
+    "formal_cases": 44,
+    "gates": {
+      "cycle_relative_error_max": 0.02,
+      "baseline_mpki_relative_error_max": 0.05,
+      "baseline_walk_latency_relative_error_max": 0.1,
+      "reduction_error": "abs(sample-full)<=min(0.005,max(0.0005,0.2*abs(full)))",
+      "neutral_resolution": 0.001
+    }
+  },
+  "gesummv-4096": {
+    "policy_id": "science-edge-plus-three-interior-strata-v1",
+    "full": {
+      "unit": "full",
+      "begin": 4361681,
+      "end": 21808340,
+      "warmup_begin": 0,
+      "expected_pim": 1048576,
+      "warmup_layers": null
+    },
+    "units": [
+      {
+        "name": "iteration-01",
+        "iteration": 1,
+        "begin": 4361681,
+        "end": 4906892,
+        "expected_pim": 32768,
+        "represented_instructions": 545211,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          1,
+          1
+        ],
+        "warmup_begin": {
+          "1": 3816473,
+          "4": 2180849
+        }
+      },
+      {
+        "name": "iteration-06",
+        "iteration": 6,
+        "begin": 7087724,
+        "end": 7632932,
+        "expected_pim": 32768,
+        "represented_instructions": 5452080,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          2,
+          11
+        ],
+        "warmup_begin": {
+          "1": 6542516,
+          "4": 4906892
+        }
+      },
+      {
+        "name": "iteration-16",
+        "iteration": 16,
+        "begin": 12539804,
+        "end": 13085012,
+        "expected_pim": 32768,
+        "represented_instructions": 5452080,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          12,
+          21
+        ],
+        "warmup_begin": {
+          "1": 11994596,
+          "4": 10358972
+        }
+      },
+      {
+        "name": "iteration-26",
+        "iteration": 26,
+        "begin": 17991884,
+        "end": 18537092,
+        "expected_pim": 32768,
+        "represented_instructions": 5452080,
+        "expansion_factor": 10.0,
+        "stratum_iterations": [
+          22,
+          31
+        ],
+        "warmup_begin": {
+          "1": 17446676,
+          "4": 15811052
+        }
+      },
+      {
+        "name": "iteration-32",
+        "iteration": 32,
+        "begin": 21263132,
+        "end": 21808340,
+        "expected_pim": 32768,
+        "represented_instructions": 545208,
+        "expansion_factor": 1.0,
+        "stratum_iterations": [
+          32,
+          32
+        ],
+        "warmup_begin": {
+          "1": 20717924,
+          "4": 19082300
+        }
+      }
+    ],
+    "selected_iterations_one_based": [
+      1,
+      6,
+      16,
+      26,
+      32
+    ],
+    "measured_iterations": 32,
+    "full_warmup_iterations": 8,
+    "sample_warmup_iterations": [
+      1,
+      4
+    ],
+    "cases": [
+      "baseline",
+      "pim_l1",
+      "pim_stlb",
+      "pc_role_stride"
+    ],
+    "full_retired": 17446659,
+    "formal_cases": 44,
+    "gates": {
+      "cycle_relative_error_max": 0.02,
+      "baseline_mpki_relative_error_max": 0.05,
+      "baseline_walk_latency_relative_error_max": 0.1,
+      "reduction_error": "abs(sample-full)<=min(0.005,max(0.0005,0.2*abs(full)))",
+      "neutral_resolution": 0.001
+    }
+  }
+}

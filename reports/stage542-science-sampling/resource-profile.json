@@ -1,0 +1,110 @@
+{
+  "time": "2026-10-30T00:40:50Z",
+  "memory": {
+    "MemTotal": 65817497600,
+    "MemAvailable": 45587353600,
+    "SwapTotal": 8589930496,
+    "SwapFree": 7120855040
+  },
+  "disk_free_bytes": 120194830336,
+  "shm_free_bytes": 32853438464,
+  "main_state": {
+    "status": "running",
+    "current": "qwen7b-full-pc_role_stride",
+    "completed": 65
+  },
+  "physical_cores": 28,
+  "logical_cpus": 56,
+  "selected_cpu_topology": [
+    {
+      "cpu": 2,
+      "package": 0,
+      "core": 2,
+      "siblings": "2,30",
+      "busy": 0.14
+    },
+    {
+      "cpu": 4,
+      "package": 0,
+      "core": 4,
+      "siblings": "4,32",
+      "busy": 0.0
+    },
+    {
+      "cpu": 5,
+      "package": 0,
+      "core": 5,
+      "siblings": "5,33",
+      "busy": 0.0
+    },
+    {
+      "cpu": 6,
+      "package": 0,
+      "core": 6,
+      "siblings": "6,34",
+      "busy": 0.99
+    },
+    {
+      "cpu": 7,
+      "package": 0,
+      "core": 7,
+      "siblings": "7,35",
+      "busy": 0.0
+    },
+    {
+      "cpu": 8,
+      "package": 0,
+      "core": 8,
+      "siblings": "8,36",
+      "busy": 0.00990099009900991
+    },
+    {
+      "cpu": 9,
+      "package": 0,
+      "core": 9,
+      "siblings": "9,37",
+      "busy": 0.0
+    },
+    {
+      "cpu": 10,
+      "package": 0,
+      "core": 10,
+      "siblings": "10,38",
+      "busy": 0.0
+    },
+    {
+      "cpu": 11,
+      "package": 0,
+      "core": 11,
+      "siblings": "11,39",
+      "busy": 0.0
+    },
+    {
+      "cpu": 12,
+      "package": 0,
+      "core": 12,
+      "siblings": "12,40",
+      "busy": 0.010101010101010055
+    },
+    {
+      "cpu": 14,
+      "package": 0,
+      "core": 14,
+      "siblings": "14,42",
+      "busy": 0.0
+    },
+    {
+      "cpu": 15,
+      "package": 0,
+      "core": 15,
+      "siblings": "15,43",
+      "busy": 1.0
+    }
+  ],
+  "other_project_cores_untouched": [
+    14,
+    15,
+    42,
+    43
+  ]
+}
