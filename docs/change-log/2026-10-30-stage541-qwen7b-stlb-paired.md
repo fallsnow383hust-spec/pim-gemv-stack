@@ -29,3 +29,5 @@ output SHA `aab452224cf9df81f85a54736586b5f7bef92f5b49b8ec55b0ce039fdc697524`，
 配对整数、资源极值、原始来源和冻结检查点见milestones/qwen7b-full-stlb-20261030-0821.json。collector继续推进实时CHECKPOINT；本次Git检查点冻结正式63项。7B完整预取器和56样本尚未完成，不发布7B采样误差；32B/72B/405B仍仅有选层规则，无新时序实验。不改参数、窗口、布局、预热阈值或PIM数据/PTE共享流量抽象，不恢复旧Stage536/539。
 
 只提交本轮小文件、报告、日志和CHANGELOG自己的索引段落，不包含PPT/源码等其他工作区改动。GitHub分支读取已恢复并确认远端408a096为本地祖先，拟普通push包含本轮以及此前已授权但网络失败留在本地的科学报告提交；只有推送及远端核验成功才称已同步。
+
+发布补记：结果提交`1d87e0f07617827aff03123b910e5465fa326718`已普通push，独立ls-remote返回同一提交。其祖先包含科学报告`dee199a`与失败记录`bbee817`，这两项也已补同步。回执为`reports/stage541-layer-sampling/milestones/publication-restored-20261030-0821.json`。旧失败证据保留，不再将其当作当前未同步状态。

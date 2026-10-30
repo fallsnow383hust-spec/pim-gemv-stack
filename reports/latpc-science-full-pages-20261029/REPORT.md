@@ -77,3 +77,5 @@ MPKI分母为该ROI全部CPU＋架构PIM退休指令，不能与Xeon退休load/s
 若未来扩大到数万阶矩阵，应先建立可完整回放规模的参照，再验证连续迭代/区间采样的误差及预热充分性；本组完整8+32结果不等于已经完成这种采样验证。本次没有启动扩大尺寸实验或修改Stage541队列。
 
 发布状态：结果已在分支`codex/pim-vecmat-20261028`本地提交`dee199a`。GitHub检查与普通push重试均因网络连接失败，当前**本地已保存、GitHub未同步**；见快照publication.json。
+
+后续更正（同日Stage541 08:21监测轮次）：网络恢复，普通push并独立ls-remote核验到`1d87e0f07617827aff03123b910e5465fa326718`，已包含科学结果`dee199a`和失败记录`bbee817`。因此科学报告现已同步GitHub；上段仅保留初次发布失败的历史。[恢复回执](../stage541-layer-sampling/milestones/publication-restored-20261030-0821.json)。
