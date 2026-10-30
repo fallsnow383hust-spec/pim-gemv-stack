@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-30 · Stage542首批完整Oracle配对已验收
+
+09:02冻结科学7/176正式＋4gate，新增ATAX、BiCG、GESUMMV2048完整L1以及GESUMMV2048完整STLB；各自同轮baseline的周期减少为0.981589%、0.552683%、2.086464%和1.713040%。36个小文件SHA、原始计数、173份资源记录和8个旧子进程退出已复核。09:04现场四科学队列与7B预取器正常推进；采样单元未齐，不发布采样误差。修正一次临时本地检查对状态名称的误读，未改服务器或重跑。主Stage541仍63正式＋2gate，联合监测继续。[科学报告](reports/stage542-science-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage542-first-oracle-pairs.md)。
+
 ## 2026-10-30 · Stage542科学采样校准四负载并行启动
 
 按用户要求新建科学完整/采样对照：4负载×44正式，共176正式＋4gate；选第1/6/16/26/32轮，前1/4轮连续预热，保留完整矩阵/CPU代码/全局页面。08:48启动，4gate与旧同输入/布局measurement完全等价且已本地复核，四个完整baseline正在CPU4/5/7/8同时运行，输入CPU9～12。沿用2GiB科学/8GiB合计/32GiB系统余量，主Stage541不变；现有监测已扩展到两队列。旧16项属于新硬件回放旧输入，并非万阶矩阵采样完成；本轮先校准已有真实科学捕获，更大新采仍未启动。[报告](reports/stage542-science-sampling/REPORT.md)；[方案](reports/stage542-science-sampling/PLAN.md)；[日志](docs/change-log/2026-10-30-stage542-science-parallel-sampling.md)。
