@@ -32,3 +32,7 @@ baseline PIM STLB MPKI分别26.450027、22.363989、24.345001、30.050911，平�
 本组尚未验证科学负载的采样误差、稳态或数万阶矩阵扩展；没有启动新尺寸、扩大资源、恢复旧任务或修改Stage541自动队列。新快照约14.59MiB，最大单文件约1.12MiB，只有配置/小日志/页布局与汇总证据，无大trace或模型。新增.gitattributes保持快照字节，避免Git换行转换破坏来源SHA。
 
 只提交本次新快照、最终报告、日志及CHANGELOG自己的索引段落，不包含其他窗口PPT/代码改动。通过普通commit/push同步并核验远端；网络失败则保留本地记录，不能误报同步。
+
+## 本次发布结果
+
+完整报告和证据已提交为`dee199a33bd34b809a0bbbdd638c0527fc670293`，分支`codex/pim-vecmat-20261028`。远端检查收到`Recv failure: Connection was reset`；随后普通push重试收到`Failed to connect to github.com port 443`。因此本次为**本地已保存、GitHub未同步**，未使用force push或修改默认分支。失败记录在新快照publication.json；后续网络恢复后可普通重试，不需要重新运行实验。

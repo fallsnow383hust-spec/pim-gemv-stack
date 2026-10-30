@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-10-30T00:17:44.599845+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "result_commit": "dee199a33bd34b809a0bbbdd638c0527fc670293",
+  "status": "local_saved_github_not_synchronized",
+  "remote_verified": false,
+  "attempts": [
+    {
+      "operation": "git ls-remote origin refs/heads/codex/pim-vecmat-20261028",
+      "exit_code": 1,
+      "error": "Recv failure: Connection was reset"
+    },
+    {
+      "operation": "ordinary git push of result commit to refs/heads/codex/pim-vecmat-20261028",
+      "exit_code": 1,
+      "error": "Failed to connect to github.com port 443 after 21082 ms: Could not connect to server"
+    }
+  ],
+  "safe_next_action": "Retry ordinary push when network recovers; do not rerun experiments or force push."
+}
