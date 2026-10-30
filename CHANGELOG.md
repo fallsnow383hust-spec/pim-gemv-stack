@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-10-30 · 科学full_pages完整16项结果回收验收
+
+核查独立科学队列已于10月29日21:17完成，回传新快照并验证4gate＋16正式、183个小文件SHA和1,272份正式资源记录，无重跑。ATAX/BiCG/GESUMMV2048/4096的L1周期减少0.9816%/0.5527%/2.0865%/1.7371%；BiCG STLB及两项预取负收益保留。解释科学按完整迭代8+32预热/测量，不混同LLM层或decode；采样误差和更大矩阵仍未验证。原进程退出已现场核验，主Stage541不变。[完整报告](reports/latpc-science-full-pages-20261029/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-science-full-pages-final.md)。
+
 ## 2026-10-30 · Stage541完成7B完整L1 Oracle配对
 
 05:34:55冻结62/120项＋2gate。7B同轮完整28层1+1 decode的baseline/L1为448,658,956/406,006,104周期，周期减少9.506743%、加速比及IPC加速比1.105055×；PIM有效L1 miss与独立walk清零，自然tag观察另列，不能混作实际miss。新增小文件SHA、原始计数与1,619份资源记录验收通过，05:29自动接续STLB；7B采样误差仍待后续样本。未改定义或重跑。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage541-qwen7b-l1-paired.md)。

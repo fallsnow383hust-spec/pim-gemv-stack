@@ -1,0 +1,53 @@
+{
+  "time": "2026-10-29T13:17:36Z",
+  "status": "passed",
+  "formal_planned": 16,
+  "gates_planned": 4,
+  "current": null,
+  "completed_count": 20,
+  "formal_completed": 16,
+  "gate_completed": 4,
+  "recent_completed": [
+    {
+      "label": "gesummv-4096-full-pim_stlb",
+      "status": "passed",
+      "seconds": 803.6274579989258
+    },
+    {
+      "label": "gesummv-4096-full-pc_role_stride",
+      "status": "passed",
+      "seconds": 935.3539489659015
+    }
+  ],
+  "resources": {
+    "time": "2026-10-29T13:17:31Z",
+    "available_memory": 47035801600,
+    "ram_bytes": 14750554,
+    "disk_free": 121834369024,
+    "own_rss": 78901248,
+    "combined_rss_ram": 1189105180
+  },
+  "controller_verified": false,
+  "latest_launches": [
+    {
+      "identity": {
+        "pid": 2385000,
+        "start_ticks": 148972501,
+        "pgid": 2385000,
+        "sid": 2385000,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pc_role_stride/output.json "
+      },
+      "argv": [
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo",
+        "/dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pc_role_stride/config.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/capture/mixed-v12.jsonl.gz",
+        "/dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pc_role_stride/output.json"
+      ],
+      "affinity": [
+        4
+      ]
+    }
+  ],
+  "log_tail": ""
+}

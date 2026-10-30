@@ -1,0 +1,258 @@
+{
+  "observed_utc": "2026-10-30T00:07:09.624775+00:00",
+  "process_checks": [
+    {
+      "label": "controller",
+      "expected": {
+        "pid": 2366565,
+        "start_ticks": 148414988,
+        "pgid": 2366565,
+        "sid": 2366565,
+        "command": "python3 -B /dev/shm/pim-latpc-science-20261029-v1/controller.py "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-4096-full-pc_role_stride",
+      "expected": {
+        "pid": 2385000,
+        "start_ticks": 148972501,
+        "pgid": 2385000,
+        "sid": 2385000,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pc_role_stride/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-4096-full-pim_stlb",
+      "expected": {
+        "pid": 2382934,
+        "start_ticks": 148892138,
+        "pgid": 2382934,
+        "sid": 2382934,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pim_stlb/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-4096-full-pim_l1",
+      "expected": {
+        "pid": 2381626,
+        "start_ticks": 148823422,
+        "pgid": 2381626,
+        "sid": 2381626,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-pim_l1/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-4096-full-baseline",
+      "expected": {
+        "pid": 2376407,
+        "start_ticks": 148741031,
+        "pgid": 2376407,
+        "sid": 2376407,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-full-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-2048-full-pc_role_stride",
+      "expected": {
+        "pid": 2373038,
+        "start_ticks": 148716771,
+        "pgid": 2373038,
+        "sid": 2373038,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-2048/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-pc_role_stride/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-2048-full-pim_stlb",
+      "expected": {
+        "pid": 2372622,
+        "start_ticks": 148696047,
+        "pgid": 2372622,
+        "sid": 2372622,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-2048/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-pim_stlb/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-2048-full-pim_l1",
+      "expected": {
+        "pid": 2372335,
+        "start_ticks": 148676338,
+        "pgid": 2372335,
+        "sid": 2372335,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-2048/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-pim_l1/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-2048-full-baseline",
+      "expected": {
+        "pid": 2371007,
+        "start_ticks": 148654095,
+        "pgid": 2371007,
+        "sid": 2371007,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-2048/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-full-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "bicg-2048x3072-full-pc_role_stride",
+      "expected": {
+        "pid": 2370481,
+        "start_ticks": 148622249,
+        "pgid": 2370481,
+        "sid": 2370481,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/bicg-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-pc_role_stride/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "bicg-2048x3072-full-pim_stlb",
+      "expected": {
+        "pid": 2370000,
+        "start_ticks": 148593450,
+        "pgid": 2370000,
+        "sid": 2370000,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/bicg-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-pim_stlb/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "bicg-2048x3072-full-pim_l1",
+      "expected": {
+        "pid": 2369611,
+        "start_ticks": 148566164,
+        "pgid": 2369611,
+        "sid": 2369611,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/bicg-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-pim_l1/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "bicg-2048x3072-full-baseline",
+      "expected": {
+        "pid": 2369018,
+        "start_ticks": 148536343,
+        "pgid": 2369018,
+        "sid": 2369018,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/bicg-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-full-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "atax-2048x3072-full-pc_role_stride",
+      "expected": {
+        "pid": 2368505,
+        "start_ticks": 148505510,
+        "pgid": 2368505,
+        "sid": 2368505,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pc_role_stride/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "atax-2048x3072-full-pim_stlb",
+      "expected": {
+        "pid": 2367961,
+        "start_ticks": 148477720,
+        "pgid": 2367961,
+        "sid": 2367961,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_stlb/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "atax-2048x3072-full-pim_l1",
+      "expected": {
+        "pid": 2367391,
+        "start_ticks": 148451946,
+        "pgid": 2367391,
+        "sid": 2367391,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-pim_l1/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "atax-2048x3072-full-baseline",
+      "expected": {
+        "pid": 2366723,
+        "start_ticks": 148423150,
+        "pgid": 2366723,
+        "sid": 2366723,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/capture/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-full-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-4096-pilot-baseline",
+      "expected": {
+        "pid": 2366591,
+        "start_ticks": 148418599,
+        "pgid": 2366591,
+        "sid": 2366591,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-pilot-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-4096/pilot/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-4096-pilot-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "gesummv-2048-pilot-baseline",
+      "expected": {
+        "pid": 2366587,
+        "start_ticks": 148417080,
+        "pgid": 2366587,
+        "sid": 2366587,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-pilot-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/gesummv-2048/pilot/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/gesummv-2048-pilot-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "bicg-2048x3072-pilot-baseline",
+      "expected": {
+        "pid": 2366584,
+        "start_ticks": 148415056,
+        "pgid": 2366584,
+        "sid": 2366584,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-pilot-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/bicg-2048x3072/pilot/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/bicg-2048x3072-pilot-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    },
+    {
+      "label": "atax-2048x3072-pilot-baseline",
+      "expected": {
+        "pid": 2366122,
+        "start_ticks": 148397909,
+        "pgid": 2366122,
+        "sid": 2366122,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release/pim_ooo /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-pilot-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg /home/xfy/projects/pim-gemv-stack-stage512-20260927/scientific-stage517-v3/atax-2048x3072/pilot/mixed-v12.jsonl.gz /dev/shm/pim-latpc-science-20261029-v1/runs/atax-2048x3072-pilot-baseline/output.json "
+      },
+      "current": null,
+      "original_live": false
+    }
+  ],
+  "no_original_process_live": true
+}
