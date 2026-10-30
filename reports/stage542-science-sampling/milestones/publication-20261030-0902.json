@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-10-30T01:11:56.517127+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "result_commit": "fe199bf1bd8fc5933652b664911caf5ac185a665",
+  "status": "local_saved_github_not_synced",
+  "ls_remote": {
+    "exit_code": 1,
+    "error": "Operation too slow. Less than 1000 bytes/sec transferred the last 20 seconds"
+  },
+  "push": {
+    "command": "git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 push origin HEAD:refs/heads/codex/pim-vecmat-20261028",
+    "exit_code": 1,
+    "error": "Failed to connect to github.com port 443 after 21083 ms: Could not connect to server"
+  },
+  "next_action": "retry normal push and independently verify remote on a later monitor; no experimental rerun"
+}

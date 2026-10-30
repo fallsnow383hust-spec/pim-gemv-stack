@@ -25,3 +25,5 @@ manage.py collect独立从原始output/producer验证全范围、翻译与data�
 仍等待后续完整参考和5个样本单元，保留负收益，不改选样/预热/阈值。更大矩阵与32B/72B/405B时序尚未启动，本轮不外推。正常接续无需用户处理，不额外发送逐case进度通知。仅暂存本轮小证据、报告、监测说明、日志和CHANGELOG自己的索引，普通commit/push并核验远端。
 
 首次同步前的ls-remote因GitHub链路连续20秒低于1000B/s而失败，保留此网络证据；本地验收不受影响。尚未据此声称同步成功，接下来只尝试普通push，并以实际返回及独立远端查询为准。47个暂存路径经范围复核，38个暂存原始证据blob与来源SHA一致，PPT/旧源码/主收集器实时改动未进入本次索引。
+
+发布追加：本地结果提交`fe199bf`已完成，随后普通push返回`Failed to connect to github.com port 443 after 21083 ms: Could not connect to server`，退出码1。本轮**本地已保存、GitHub未同步**，失败回执在reports/stage542-science-sampling/milestones/publication-20261030-0902.json。后续只普通重试，不强推或据网络错误重跑实验；本轮仍按正常后台推进处理，无需用户介入。

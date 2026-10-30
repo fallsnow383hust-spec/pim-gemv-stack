@@ -39,3 +39,5 @@
 36个新增结果小文件SHA、原始计数和173份资源记录通过；系统MemAvailable最低42.224251GiB，科学RSS＋RAM最高0.257137GiB，与主任务合计最高2.632362GiB，任务进程swap为0。8个已完成子进程现场确认退出。09:04:41核验控制器和当前10个生产者/模拟器的完整命令、启动ticks、PGID/SID及绑定核匹配，输入日志持续增长；Stage541仍63/120正式＋2gate，7B完整预取器推进至约1.06亿条输入。
 
 一次额外本地检查误将结果状态要求为passed，实际冻结格式为validated；已按控制器原结构纠正并保留初次AssertionError说明，退出码、哈希及计数检查没有放宽，没有改服务器或重跑。冻结配对和验收见[milestones/20261030-0902-first-pairs.json](milestones/20261030-0902-first-pairs.json)，现场证据见[milestones/20261030-010438-live.json](milestones/20261030-010438-live.json)。目前五个采样单元未齐，不能给采样误差或扩大矩阵结论；两队列继续自动接续。
+
+本轮发布：验收提交`fe199bf`已保存在本地分支`codex/pim-vecmat-20261028`。ls-remote低速超时后，普通push又因21,083ms内无法连接GitHub:443失败；当前**本地已保存、GitHub未同步**。服务器运行不依赖此次推送，后续监测普通重试；失败回执见[milestones/publication-20261030-0902.json](milestones/publication-20261030-0902.json)。此前启动提交`c6b28a3`的成功同步不等于本轮新提交已同步。
