@@ -1,5 +1,11 @@
 # Stage542接续与监测
 
+## 2026-10-31收尾状态
+
+队列于2026-10-30T02:49:58Z（北京时间10:49:58）完成176正式＋4gate，10月31日全部回收、独立计数/小文件SHA/资源/权重验收完成。科学控制器和360个原子进程均已退出，按本目录命令扫描无残留。两种GESUMMV采样校准通过，ATAX/BiCG共6项收益误差未过阈值；运行完成不能写成全部校准通过。详情见REPORT.md与milestones/audit-20261031.json。
+
+不再collect、prepare、deploy或重跑本队列。Stage541为已保存证据的安全终止状态，当前无实际进程；本轮日志同步核验后结束联合自动监测并保存工具回执。更大矩阵新采与7B剩余48项仍是未完成工作，不能自动扩大或从头重启。下文是原运行规则和历史身份。
+
 服务器ROOT=/dev/shm/pim-stage542-science-20261030-v1，2026-10-30T00:48:36Z启动。当前launch.json记录控制器2495037/start_ticks153212040；PID只用于定位，必须读取/proc完整命令、start_ticks、PGID/SID。禁止再次prepare/deploy，不启动第二个控制器，不重跑已有case。当前版本launch.source_files给出所有服务器源码、配置/布局SHA；后续本地manage导出改进不等于服务器代码变化。
 
 SSH别名pim-server，身份路径C:/Users/feiya/.ssh/id_ed25519_codex_pim_server，不读取密钥。只读执行本地`experiments/stage542-science-sampling/manage.py collect`，使用bundled Python。Stage542没有常驻本地collector，不能两个collect并行；不要混用Stage541的collect_once。collect只读远端小文件、核验SHA/原始计数/来源配对/资源并写本地CHECKPOINT/validation，既不启动也不修改模拟器。

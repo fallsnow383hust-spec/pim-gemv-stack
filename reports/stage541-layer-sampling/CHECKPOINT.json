@@ -1,8 +1,8 @@
 {
-  "time": "2026-10-30T00:24:42Z",
+  "time": "2026-10-31T08:11:24Z",
   "state": {
     "schema": "stage541-controller-v1",
-    "status": "running",
+    "status": "failed",
     "started": "2026-10-29T09:13:18Z",
     "completed": [
       {
@@ -654,100 +654,134 @@
         "seconds": 8422.33399608708,
         "gate": false,
         "result_sha256": "3f5b9daa2814a0a62f8aeb825c46b62ae8e7f27eae79c16d1eae93a1c0afcb25"
+      },
+      {
+        "label": "qwen7b-full-pc_role_stride",
+        "model": "qwen7b",
+        "unit": "full",
+        "case": "pc_role_stride",
+        "warmup_layers": null,
+        "seconds": 11553.828761768993,
+        "gate": false,
+        "result_sha256": "dfb36fb6352466774383dd8c2f850da20f14147cd49bb8ed9cce2f8e85e4f264"
+      },
+      {
+        "label": "qwen7b-entry-w1-baseline",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "baseline",
+        "warmup_layers": 1,
+        "seconds": 551.912291191984,
+        "gate": false,
+        "result_sha256": "ee62a31eb5004040faa4c98e2f409c37a036a87d4e33b69776728b9cd5b87c36"
+      },
+      {
+        "label": "qwen7b-entry-w1-pim_l1",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "pim_l1",
+        "warmup_layers": 1,
+        "seconds": 446.51965719810687,
+        "gate": false,
+        "result_sha256": "33fbb54f8a19e0a747a2f351f820b2ca5750aed77447dc0de5cd1b17ae77af4b"
+      },
+      {
+        "label": "qwen7b-entry-w1-pim_stlb",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "pim_stlb",
+        "warmup_layers": 1,
+        "seconds": 471.6562286990229,
+        "gate": false,
+        "result_sha256": "7eded6ad26a3fc16259256d27b77da32f309d06fd14ad13dbf98b06390ec3f41"
+      },
+      {
+        "label": "qwen7b-entry-w1-pc_role_stride",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "pc_role_stride",
+        "warmup_layers": 1,
+        "seconds": 592.3672697660513,
+        "gate": false,
+        "result_sha256": "19a9a1007176690a9e3d4b60699b1041a6890d379c8b8ce3f7ffbb58425f59ee"
+      },
+      {
+        "label": "qwen7b-entry-w4-baseline",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "baseline",
+        "warmup_layers": 4,
+        "seconds": 1083.7731794500723,
+        "gate": false,
+        "result_sha256": "92e33583d6d9577008c7a65542775a98bb4d86bf5bae35c6a144d47de9fa1778"
+      },
+      {
+        "label": "qwen7b-entry-w4-pim_l1",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "pim_l1",
+        "warmup_layers": 4,
+        "seconds": 898.043938947143,
+        "gate": false,
+        "result_sha256": "41f7af0420c72ce633a9f540821b53f9f9229213c927213fa665aaffbadd56e0"
+      },
+      {
+        "label": "qwen7b-entry-w4-pim_stlb",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "pim_stlb",
+        "warmup_layers": 4,
+        "seconds": 933.1686639138497,
+        "gate": false,
+        "result_sha256": "32773930878be0ee499a466e4dc76b144e8ee67fed0badeed0ec65af979c57e6"
+      },
+      {
+        "label": "qwen7b-entry-w4-pc_role_stride",
+        "model": "qwen7b",
+        "unit": "entry",
+        "case": "pc_role_stride",
+        "warmup_layers": 4,
+        "seconds": 1189.1742167451885,
+        "gate": false,
+        "result_sha256": "6c5081055793c0bd9e0b93f3d24815aeafdc01324bb1ad83d8e50bcfcda053d3"
       }
     ],
     "planned_formal_cases": 120,
     "planned_gates": 2,
-    "current": "qwen7b-full-pc_role_stride"
+    "current": "qwen7b-entry",
+    "error": "RuntimeError('task process swap detected')",
+    "finished": "2026-10-30T10:11:34Z"
   },
   "live": {
-    "controller": {
-      "pid": 2354267,
-      "start_ticks": 147600254,
-      "pgid": 2354267,
-      "sid": 2354267,
-      "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/controller.py "
-    },
-    "simulator": {
-      "identity": {
-        "pid": 2486873,
-        "start_ticks": 152859403,
-        "pgid": 2486873,
-        "sid": 2486873,
-        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/output.json "
-      },
-      "matches": true
-    },
-    "producer": {
-      "identity": {
-        "pid": 2486872,
-        "start_ticks": 152859403,
-        "pgid": 2486872,
-        "sid": 2486872,
-        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/job.json "
-      },
-      "matches": true
-    }
+    "controller": null
   },
-  "controller_identity_matches": true,
+  "controller_identity_matches": false,
   "active": {
-    "label": "qwen7b-full-pc_role_stride",
-    "started": "2026-10-29T23:49:50Z",
-    "job": {
-      "begin": 131395289,
-      "end": 259831602,
-      "warmup_begin": 0,
-      "instructions": 128436313,
-      "expected_pim": 6904576,
-      "model": "qwen7b",
-      "unit": "full",
-      "warmup_layers": null,
-      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/producer.json"
-    },
-    "case": "pc_role_stride",
-    "processes": {
-      "simulator": {
-        "pid": 2486873,
-        "start_ticks": 152859403,
-        "pgid": 2486873,
-        "sid": 2486873,
-        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/output.json "
-      },
-      "producer": {
-        "pid": 2486872,
-        "start_ticks": 152859403,
-        "pgid": 2486872,
-        "sid": 2486872,
-        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-full-pc_role_stride/job.json "
-      }
-    }
+    "status": "validated",
+    "last_label": "qwen7b-entry-w4-pc_role_stride",
+    "time": "2026-10-30T04:47:03Z"
   },
   "resources": {
-    "time": "2026-10-30T00:24:42Z",
-    "disk_free_bytes": 120194949120,
+    "time": "2026-10-30T04:46:58Z",
+    "disk_free_bytes": 118639878144,
     "processes": {
-      "2486872": {
-        "VmSize": 38010880,
-        "VmRSS": 24354816,
-        "VmSwap": 0
-      },
-      "2486873": {
-        "VmSize": 2467213312,
-        "VmRSS": 2463596544,
+      "2531778": {
+        "VmSize": 2467217408,
+        "VmRSS": 2463891456,
         "VmSwap": 0
       },
       "2354267": {
         "VmSize": 37826560,
-        "VmRSS": 24522752,
+        "VmRSS": 24539136,
         "VmSwap": 0
       }
     },
-    "available_memory_bytes": 45561716736,
-    "ram_workspace_bytes": 37691701,
-    "aggregate_rss_bytes": 2512474112
+    "available_memory_bytes": 45137133568,
+    "ram_workspace_bytes": 307885897,
+    "aggregate_rss_bytes": 2488430592
   },
-  "locally_validated": 65,
-  "formal_validated": 63,
+  "locally_validated": 74,
+  "formal_validated": 72,
   "estimates": 8,
   "completed": false,
   "no_large_models_run": true

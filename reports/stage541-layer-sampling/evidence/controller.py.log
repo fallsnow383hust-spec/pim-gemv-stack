@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/dev/shm/pim-stage541-20261029-v1/controller.py", line 104, in <module>
+    try:main()
+        ~~~~^^
+  File "/dev/shm/pim-stage541-20261029-v1/controller.py", line 99, in main
+    wait_archived(cache,request)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/dev/shm/pim-stage541-20261029-v1/controller.py", line 59, in wait_archived
+    guard(snapshot())
+    ~~~~~^^^^^^^^^^^^
+  File "/dev/shm/pim-stage541-20261029-v1/remote_common.py", line 64, in guard
+    if any(p.get('VmSwap',0) for p in s['processes'].values()):raise RuntimeError('task process swap detected')
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: task process swap detected

@@ -151,3 +151,23 @@
 {"time":"2026-10-29T21:29:27Z","event":"CASE_STARTED","label":"qwen7b-full-pim_stlb"}
 {"time":"2026-10-29T23:49:50Z","event":"CASE_VALIDATED","label":"qwen7b-full-pim_stlb","cycles":407091646}
 {"time":"2026-10-29T23:49:50Z","event":"CASE_STARTED","label":"qwen7b-full-pc_role_stride"}
+{"time":"2026-10-30T03:02:24Z","event":"CASE_VALIDATED","label":"qwen7b-full-pc_role_stride","cycles":448403327}
+{"time":"2026-10-30T03:02:24Z","event":"CACHE_STARTED","label":"qwen7b-entry"}
+{"time":"2026-10-30T03:04:16Z","event":"CACHE_READY","label":"qwen7b-entry","relative_path":"cache/qwen7b-entry/trace.jsonl.gz","bytes":265467438,"sha256":"7a8a5c631af5cfb97182f6527da2c1970c5d196bd2f45dbb64e87fcbaa5c5783","metadata_path":"cache/qwen7b-entry/producer.json"}
+{"time":"2026-10-30T03:04:16Z","event":"CASE_STARTED","label":"qwen7b-entry-w1-baseline"}
+{"time":"2026-10-30T03:13:28Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w1-baseline","cycles":1438093}
+{"time":"2026-10-30T03:13:28Z","event":"CASE_STARTED","label":"qwen7b-entry-w1-pim_l1"}
+{"time":"2026-10-30T03:20:55Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w1-pim_l1","cycles":1421818}
+{"time":"2026-10-30T03:20:55Z","event":"CASE_STARTED","label":"qwen7b-entry-w1-pim_stlb"}
+{"time":"2026-10-30T03:28:46Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w1-pim_stlb","cycles":1421826}
+{"time":"2026-10-30T03:28:46Z","event":"CASE_STARTED","label":"qwen7b-entry-w1-pc_role_stride"}
+{"time":"2026-10-30T03:38:39Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w1-pc_role_stride","cycles":1439348}
+{"time":"2026-10-30T03:38:39Z","event":"CASE_STARTED","label":"qwen7b-entry-w4-baseline"}
+{"time":"2026-10-30T03:56:43Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w4-baseline","cycles":1425059}
+{"time":"2026-10-30T03:56:43Z","event":"CASE_STARTED","label":"qwen7b-entry-w4-pim_l1"}
+{"time":"2026-10-30T04:11:41Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w4-pim_l1","cycles":1408230}
+{"time":"2026-10-30T04:11:41Z","event":"CASE_STARTED","label":"qwen7b-entry-w4-pim_stlb"}
+{"time":"2026-10-30T04:27:14Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w4-pim_stlb","cycles":1409932}
+{"time":"2026-10-30T04:27:14Z","event":"CASE_STARTED","label":"qwen7b-entry-w4-pc_role_stride"}
+{"time":"2026-10-30T04:47:03Z","event":"CASE_VALIDATED","label":"qwen7b-entry-w4-pc_role_stride","cycles":1426921}
+{"time":"2026-10-30T10:11:34Z","event":"FAILED","error":"RuntimeError('task process swap detected')"}

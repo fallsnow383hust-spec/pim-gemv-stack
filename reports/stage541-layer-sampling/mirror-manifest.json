@@ -1,21 +1,21 @@
 {
   "resources-current.json": {
     "path": "resources-current.json",
-    "bytes": 356,
-    "mtime_ns": 1793319882417183160,
-    "sha256": "8dd9ff63fed0486a7e8457a2974e1ca6d3aca661cc12e7e23f5efc55550fde60"
+    "bytes": 299,
+    "mtime_ns": 1793335618401816945,
+    "sha256": "7bb0bed703eeebfd79d4937866ae6f7198fa3eda7b16e6258d5fcbd003628789"
   },
   "active.json": {
     "path": "active.json",
-    "bytes": 1021,
-    "mtime_ns": 1793317790240100456,
-    "sha256": "b65942077fe3229faeb7cf69f57b27012bc42de60f3118f81fb90147524b5f25"
+    "bytes": 99,
+    "mtime_ns": 1793335623408760322,
+    "sha256": "23af7ddbc03a191c0faf86673d94b4ca1663c06d10144899d51bfacbd1a272bc"
   },
   "state.json": {
     "path": "state.json",
-    "bytes": 15859,
-    "mtime_ns": 1793317790210833792,
-    "sha256": "87e01dcdd6ad15bc75b677d100299fbff934bfdc0a902e26c45c7aa6577786eb"
+    "bytes": 18020,
+    "mtime_ns": 1793355094209056371,
+    "sha256": "e96fc78b01daadccfa2e91a303f6091562216f89226f9fd7752d05f9fb73e7b0"
   },
   "equivalence.json": {
     "path": "equivalence.json",
@@ -25,9 +25,9 @@
   },
   "events.jsonl": {
     "path": "events.jsonl",
-    "bytes": 18398,
-    "mtime_ns": 1793317790210833792,
-    "sha256": "11acd24910fea7b6caaf6e7a1686d5180103b96d4e04b062e6ee823dfa399615"
+    "bytes": 20574,
+    "mtime_ns": 1793355094210056360,
+    "sha256": "eba89b934152f6bde16cd1d2593a75e7a8e3f0039aec90dd1717e219b959c728"
   },
   "controller.py.launch.json": {
     "path": "controller.py.launch.json",
@@ -37,9 +37,9 @@
   },
   "controller.py.log": {
     "path": "controller.py.log",
-    "bytes": 0,
-    "mtime_ns": 1793265198738524109,
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "bytes": 758,
+    "mtime_ns": 1793355094317055216,
+    "sha256": "0aa9ddc131bb024cc1d9abf14008af5c0e213ef13cb0164cee6e2d34ab0c3bf5"
   },
   "qwen7b-expected.json": {
     "path": "qwen7b-expected.json",
@@ -559,9 +559,9 @@
   },
   "archive-request.json": {
     "path": "archive-request.json",
-    "bytes": 239,
-    "mtime_ns": 1793289516345340150,
-    "sha256": "9928cde34ba6904a1d4d8a54cfdbd8cc725b73c055e27fa8cf9a16237cf68895"
+    "bytes": 222,
+    "mtime_ns": 1793329456731295799,
+    "sha256": "c27aea56dfd5b4cb936e84af30dafefc8b5ebd8ada221c233e177da22d8fc219"
   },
   "build-runs/prepare-smollm17-entry/result.json": {
     "path": "build-runs/prepare-smollm17-entry/result.json",
@@ -578,7 +578,7 @@
   "archive-ack.json": {
     "path": "archive-ack.json",
     "bytes": 229,
-    "mtime_ns": 1793319823868168010,
+    "mtime_ns": 1793322832969316031,
     "sha256": "0095d6ae999b80f52de2e64b1f804bb95d8257f5066b498f87609948e3ae10e5"
   },
   "runs/smollm17-entry-w1-baseline/result.json": {
@@ -4264,5 +4264,569 @@
     "bytes": 247,
     "mtime_ns": 1793309367870342093,
     "sha256": "a111b7566e5dcd876048932a696906f016b6a44650ffb46b4e890f06de8a58a5"
+  },
+  "build-runs/prepare-qwen7b-entry/result.json": {
+    "path": "build-runs/prepare-qwen7b-entry/result.json",
+    "bytes": 546,
+    "mtime_ns": 1793329456730714720,
+    "sha256": "40b27c9955ff690737a350b4c584e6abaca28c72f92d25e5c113ffb958037a18"
+  },
+  "build-runs/prepare-qwen7b-entry/log.txt": {
+    "path": "build-runs/prepare-qwen7b-entry/log.txt",
+    "bytes": 7171,
+    "mtime_ns": 1793329451705560090,
+    "sha256": "0eda089c742d436713f43854c9b143d4bd1f0c4ee2807caa6811cf94092c4e43"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/result.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/result.json",
+    "bytes": 2920,
+    "mtime_ns": 1793335623408694218,
+    "sha256": "6c5081055793c0bd9e0b93f3d24815aeafdc01324bb1ad83d8e50bcfcda053d3"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/metrics.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/metrics.json",
+    "bytes": 1137,
+    "mtime_ns": 1793335623407440802,
+    "sha256": "501c2a8f049bba92c9bc615bb065063b1086f3f2e8ab65da2800bb9075711889"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/output.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/output.json",
+    "bytes": 353957,
+    "mtime_ns": 1793335618618564700,
+    "sha256": "03c0197505377a830f491ac316c8a140ba843574c9edcd8a7db584cde3dc43c0"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/producer.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/producer.json",
+    "bytes": 691,
+    "mtime_ns": 1793335617982565506,
+    "sha256": "e5eae0b9bed4e8ffb08a3259a9431d8b9ab9f3277b91ebc5f6f2a3e912079daf"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/launch.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/launch.json",
+    "bytes": 666,
+    "mtime_ns": 1793334434259933933,
+    "sha256": "f8b7de4bd73f04ffef7c97de4e7ab8e408cd3bb2cdfbebed98dc4ece6ff73ec2"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/resources.jsonl",
+    "bytes": 84487,
+    "mtime_ns": 1793335618401816945,
+    "sha256": "165412a884b2c154b513dc64c051790f85086fd7c7a1e0880d2b0013d48e91d7"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/simulator.log": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/simulator.log",
+    "bytes": 83780,
+    "mtime_ns": 1793335618619564689,
+    "sha256": "68d2f8bb3c4191aefb16d76e1e0b5b5551fe9c2c141cee0e11194a949a0d5fdc"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/producer.log": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/producer.log",
+    "bytes": 7289,
+    "mtime_ns": 1793335592833844033,
+    "sha256": "576e8fd8219744db6c10e94c4486d60e7c4d1c1c31a065cff9d49552e9d13c61"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/config.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/config.json",
+    "bytes": 4075,
+    "mtime_ns": 1793334434229881824,
+    "sha256": "cd912f3e6c81b934b941c445960bdcb7d4e19799299ad5e43f90268346794c17"
+  },
+  "runs/qwen7b-entry-w4-pc_role_stride/job.json": {
+    "path": "runs/qwen7b-entry-w4-pc_role_stride/job.json",
+    "bytes": 232,
+    "mtime_ns": 1793334434229717344,
+    "sha256": "96dae8f7861572e40fc716b8f889584b5454495f76fad0f3e81dd5ce30c5c8d9"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/result.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/result.json",
+    "bytes": 2883,
+    "mtime_ns": 1793334434228522014,
+    "sha256": "32773930878be0ee499a466e4dc76b144e8ee67fed0badeed0ec65af979c57e6"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/metrics.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/metrics.json",
+    "bytes": 1131,
+    "mtime_ns": 1793334434226289938,
+    "sha256": "f9db38d80424baaa0bd0d153cc87c7ff216227fec34ec40e623387d2ed773923"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/output.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/output.json",
+    "bytes": 350925,
+    "mtime_ns": 1793334431300433376,
+    "sha256": "8d77b752f0568ae91da07fce8388da72a94fcec7763f25665054543855dcdef5"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/producer.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/producer.json",
+    "bytes": 684,
+    "mtime_ns": 1793334431133842138,
+    "sha256": "9b8c7db6cf40c7695a7ec8b2b9d04f96d4f674440e6d868c7ae8fa3d3661a534"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/launch.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/launch.json",
+    "bytes": 648,
+    "mtime_ns": 1793333501076605562,
+    "sha256": "5d49f8a74ac53b647360ea4c6e007583d58a374e0b86d9836329c93cc4616187"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/resources.jsonl",
+    "bytes": 66337,
+    "mtime_ns": 1793334429220134221,
+    "sha256": "94acdb9d6d9db96a9e1123441648143b7d80ce3dc987a204698dc9aca25ebacd"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/simulator.log": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/simulator.log",
+    "bytes": 81071,
+    "mtime_ns": 1793334431300433376,
+    "sha256": "4b524493ed28532431b3d43f94adfc89435857ec53624764fd2447cd3071bc38"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/producer.log": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/producer.log",
+    "bytes": 7292,
+    "mtime_ns": 1793334408161684187,
+    "sha256": "f01215f9736b308ed10af471f5af3b3526f1aca3e4d0f5903f3162cf08c7fe30"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/config.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/config.json",
+    "bytes": 4063,
+    "mtime_ns": 1793333501054060252,
+    "sha256": "7e6d63db0c82b7d82fc9748efda01e2edd451232f4ea70b3d67663dd66019105"
+  },
+  "runs/qwen7b-entry-w4-pim_stlb/job.json": {
+    "path": "runs/qwen7b-entry-w4-pim_stlb/job.json",
+    "bytes": 226,
+    "mtime_ns": 1793333501053770872,
+    "sha256": "c8eb77233c06ed8e08efc008e4f96b63556dad7081a6af2319382317022ac5f1"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/result.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/result.json",
+    "bytes": 2870,
+    "mtime_ns": 1793333501052070892,
+    "sha256": "41f7af0420c72ce633a9f540821b53f9f9229213c927213fa665aaffbadd56e0"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/metrics.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/metrics.json",
+    "bytes": 1129,
+    "mtime_ns": 1793333501050064798,
+    "sha256": "478ee8fd7210ff7ad9ec73aaaa1a48394ca6da52f757e93873a43b759a523a18"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/output.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/output.json",
+    "bytes": 349808,
+    "mtime_ns": 1793333497161554132,
+    "sha256": "23049f75e26aa327c2c6527a2a10b582852b2cb6339fa11afc58fb4895e0c14a"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/producer.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/producer.json",
+    "bytes": 682,
+    "mtime_ns": 1793333496995919262,
+    "sha256": "974555b5f97549e69ebde7c01381c9c2fbc3ed96ea20dbb20b4c846aff4a93b7"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/launch.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/launch.json",
+    "bytes": 642,
+    "mtime_ns": 1793332603033563742,
+    "sha256": "dd72a7c16e7127d8ba1d9315e6ef946eb3a74747fa1a03b783310f1d498b8d3a"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/resources.jsonl",
+    "bytes": 63839,
+    "mtime_ns": 1793333496044257959,
+    "sha256": "494a4b25e6812f7fd2ff378ac98810a9c9d6e011c2de7b615455fadcffba0adc"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/simulator.log": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/simulator.log",
+    "bytes": 79990,
+    "mtime_ns": 1793333497161554132,
+    "sha256": "4e573a9656fb5cac5520cd7f86fc394a8c7f140e039bcb577f3c75339a3f58fe"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/producer.log": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/producer.log",
+    "bytes": 7285,
+    "mtime_ns": 1793333474093804049,
+    "sha256": "7bf31572af9356a5cc460b9154b28897f7f229a07ad3c632509dff7cf6bc7b66"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/config.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/config.json",
+    "bytes": 4063,
+    "mtime_ns": 1793332603002737007,
+    "sha256": "62797373cf3225924124c2312f87c2b81523e6fa6ad67bb8a73754837950e75c"
+  },
+  "runs/qwen7b-entry-w4-pim_l1/job.json": {
+    "path": "runs/qwen7b-entry-w4-pim_l1/job.json",
+    "bytes": 224,
+    "mtime_ns": 1793332603002532825,
+    "sha256": "f041d8f12d7578bda1b9f04baaa471a9a8a90ca0db50f397e513358ebca9356f"
+  },
+  "runs/qwen7b-entry-w4-baseline/result.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/result.json",
+    "bytes": 2884,
+    "mtime_ns": 1793332603000619212,
+    "sha256": "92e33583d6d9577008c7a65542775a98bb4d86bf5bae35c6a144d47de9fa1778"
+  },
+  "runs/qwen7b-entry-w4-baseline/metrics.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/metrics.json",
+    "bytes": 1131,
+    "mtime_ns": 1793332602998247379,
+    "sha256": "587fc85978c1b04fbfc86cc9923c9ea1a65a8d99f94d7150fb7db71d9c16841a"
+  },
+  "runs/qwen7b-entry-w4-baseline/output.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/output.json",
+    "bytes": 351958,
+    "mtime_ns": 1793332602870248767,
+    "sha256": "53797fb16fe37f7e1d04c8962da24f2f09f9370748ec2bb2e74e0c7063244ef9"
+  },
+  "runs/qwen7b-entry-w4-baseline/producer.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/producer.json",
+    "bytes": 685,
+    "mtime_ns": 1793332602698381106,
+    "sha256": "878cd4cad3a0ee51daa74e829267f5bdb7c5e0a147a25dc65a796fd0bfbcd626"
+  },
+  "runs/qwen7b-entry-w4-baseline/launch.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/launch.json",
+    "bytes": 648,
+    "mtime_ns": 1793331519253587151,
+    "sha256": "d05e0902459121f21d9a11931c6f8a21a6016cd2a3460f5ec8209cf74803970c"
+  },
+  "runs/qwen7b-entry-w4-baseline/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w4-baseline/resources.jsonl",
+    "bytes": 77048,
+    "mtime_ns": 1793332597992730645,
+    "sha256": "00040ad6b344825ed868148978ab8037325662146cf1d636fe86fa6e3d3ce05f"
+  },
+  "runs/qwen7b-entry-w4-baseline/simulator.log": {
+    "path": "runs/qwen7b-entry-w4-baseline/simulator.log",
+    "bytes": 82080,
+    "mtime_ns": 1793332602870248767,
+    "sha256": "dabbb440c5857abfd081cc549074adecbd8710e8d7541e69deca117ec08ce20f"
+  },
+  "runs/qwen7b-entry-w4-baseline/producer.log": {
+    "path": "runs/qwen7b-entry-w4-baseline/producer.log",
+    "bytes": 7285,
+    "mtime_ns": 1793332579343503840,
+    "sha256": "fe1f8fc781af25762d7cc6d31e02652469c2395d9deeefef1813da0f61bf8d81"
+  },
+  "runs/qwen7b-entry-w4-baseline/config.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/config.json",
+    "bytes": 4065,
+    "mtime_ns": 1793331519222332980,
+    "sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+  },
+  "runs/qwen7b-entry-w4-baseline/job.json": {
+    "path": "runs/qwen7b-entry-w4-baseline/job.json",
+    "bytes": 226,
+    "mtime_ns": 1793331519222156070,
+    "sha256": "27fa6eded9a7db085e0d0f9cf00fec7f01391b1e3b1de17f164592bc44f4a3e0"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/result.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/result.json",
+    "bytes": 3001,
+    "mtime_ns": 1793331519220126785,
+    "sha256": "19a9a1007176690a9e3d4b60699b1041a6890d379c8b8ce3f7ffbb58425f59ee"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/metrics.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/metrics.json",
+    "bytes": 1137,
+    "mtime_ns": 1793331519218114517,
+    "sha256": "c3c9b5b0e43e0dbe493a9b463e598de3c837c32bbf1a77cc819efed6308e7d99"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/output.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/output.json",
+    "bytes": 353608,
+    "mtime_ns": 1793331518785007814,
+    "sha256": "cd10c4cab2e83a762b541208cd9101c3714ee172ce08616cae178664bb0af0b1"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/producer.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/producer.json",
+    "bytes": 689,
+    "mtime_ns": 1793331518358988807,
+    "sha256": "dfd619890bf478a4ddd8653b627736c25493d54f3a4966dd3bef201ec2fa604d"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/launch.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/launch.json",
+    "bytes": 748,
+    "mtime_ns": 1793330926878989655,
+    "sha256": "58ce5237c8ebbe02e668a4e164f08feb2dd4487eb2bb8d54ef00ca26700170d6"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/resources.jsonl",
+    "bytes": 42118,
+    "mtime_ns": 1793331514212173268,
+    "sha256": "77839d31b2f59d2831d8c83c8b7180248eea37728fda0bcbc15ae91fad0047ad"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/simulator.log": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/simulator.log",
+    "bytes": 83371,
+    "mtime_ns": 1793331518866006935,
+    "sha256": "4cedeeb269beb35b24ff47bf9346f3d511bba7cf180102c2014e338b43aadc19"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/producer.log": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/producer.log",
+    "bytes": 741,
+    "mtime_ns": 1793331493580281257,
+    "sha256": "e76684d96afe77a87d0b582c8a6378ba1b9a6824179870a6a3d5787ecf1faf86"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/config.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/config.json",
+    "bytes": 4075,
+    "mtime_ns": 1793330926847835455,
+    "sha256": "cd912f3e6c81b934b941c445960bdcb7d4e19799299ad5e43f90268346794c17"
+  },
+  "runs/qwen7b-entry-w1-pc_role_stride/job.json": {
+    "path": "runs/qwen7b-entry-w1-pc_role_stride/job.json",
+    "bytes": 232,
+    "mtime_ns": 1793330926847427850,
+    "sha256": "d0399a57e1716c1a706ffe5550ca9d1dbc7165b9aa3a68b4f22dae7bf0faca68"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/result.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/result.json",
+    "bytes": 2964,
+    "mtime_ns": 1793330926845339619,
+    "sha256": "7eded6ad26a3fc16259256d27b77da32f309d06fd14ad13dbf98b06390ec3f41"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/metrics.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/metrics.json",
+    "bytes": 1131,
+    "mtime_ns": 1793330926843305841,
+    "sha256": "97ff348fcf80a09e976fe51680be8b526808319829f1fd20cdcd0d06714aa2c2"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/output.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/output.json",
+    "bytes": 350795,
+    "mtime_ns": 1793330922625497573,
+    "sha256": "78c289c42a28d5a2e03c12ccd7dbf2d529fd532307b65d253f227aa2ea3adfad"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/producer.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/producer.json",
+    "bytes": 684,
+    "mtime_ns": 1793330922459623676,
+    "sha256": "3984c7fbb30b53067a88cc076601b63debec2582aa037ce4b9108b92e0bc858a"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/launch.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/launch.json",
+    "bytes": 730,
+    "mtime_ns": 1793330455214445569,
+    "sha256": "1a40ac22e9b3df2032d339196e560244c85fb10a9905dc0a79e187c5dd71bef4"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/resources.jsonl",
+    "bytes": 33550,
+    "mtime_ns": 1793330921837463332,
+    "sha256": "79037c70a0ff459952bc62f5ed47a04bd21a80449c8f4af9772c320e2610c9cf"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/simulator.log": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/simulator.log",
+    "bytes": 80851,
+    "mtime_ns": 1793330922625497573,
+    "sha256": "5046747225386b0280df389e74e8e03649be6b6bca356f462f262c51748af03b"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/producer.log": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/producer.log",
+    "bytes": 740,
+    "mtime_ns": 1793330899398750988,
+    "sha256": "ef3bc64c84c4f6ce60cf6e9974f1a1b00bfd96f65dcc777ef32b535b503c84dd"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/config.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/config.json",
+    "bytes": 4063,
+    "mtime_ns": 1793330455183292719,
+    "sha256": "7e6d63db0c82b7d82fc9748efda01e2edd451232f4ea70b3d67663dd66019105"
+  },
+  "runs/qwen7b-entry-w1-pim_stlb/job.json": {
+    "path": "runs/qwen7b-entry-w1-pim_stlb/job.json",
+    "bytes": 226,
+    "mtime_ns": 1793330455183048203,
+    "sha256": "364f932c49c91ef3edb16c751f0ac8904dddd9ef34c62e51e04d2397875e9471"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/result.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/result.json",
+    "bytes": 2952,
+    "mtime_ns": 1793330455181359111,
+    "sha256": "33fbb54f8a19e0a747a2f351f820b2ca5750aed77447dc0de5cd1b17ae77af4b"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/metrics.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/metrics.json",
+    "bytes": 1128,
+    "mtime_ns": 1793330455179366975,
+    "sha256": "8ca3d32c0dafce365d0f92a83b7d6effddfd6e605171fcdce93b9cfa0735fdb9"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/output.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/output.json",
+    "bytes": 349690,
+    "mtime_ns": 1793330453793612746,
+    "sha256": "e6abd0131552af78b326a3ec480a6cad469e429cca52977d345581091fd6ca90"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/producer.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/producer.json",
+    "bytes": 682,
+    "mtime_ns": 1793330453630346931,
+    "sha256": "283cca27771e920090918677f0f89075a233153caf20c0cab60bbc46626e00ca"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/launch.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/launch.json",
+    "bytes": 724,
+    "mtime_ns": 1793330008687208850,
+    "sha256": "2364eec205079d7424dab882165ad6b8ca24a643bf56df04d08b94c23713427d"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/resources.jsonl",
+    "bytes": 31765,
+    "mtime_ns": 1793330450173633479,
+    "sha256": "e543d1d74d58f9fc497a313417ba371760dd36067f85220a8dc10b8af8554be0"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/simulator.log": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/simulator.log",
+    "bytes": 79782,
+    "mtime_ns": 1793330453794612735,
+    "sha256": "6512886ef665b7b948c3ba07d38cfae9806ffad73eb19ab446653db3a80befe2"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/producer.log": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/producer.log",
+    "bytes": 740,
+    "mtime_ns": 1793330430704864655,
+    "sha256": "3f423b400e27deb4ca68c8c35d8f1374c4e7e9c851026b75865308d8bbb789bd"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/config.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/config.json",
+    "bytes": 4063,
+    "mtime_ns": 1793330008656617765,
+    "sha256": "62797373cf3225924124c2312f87c2b81523e6fa6ad67bb8a73754837950e75c"
+  },
+  "runs/qwen7b-entry-w1-pim_l1/job.json": {
+    "path": "runs/qwen7b-entry-w1-pim_l1/job.json",
+    "bytes": 224,
+    "mtime_ns": 1793330008656360821,
+    "sha256": "0432fe6975c9b5de7a19ee9d4ab2ee46fef1430e7ee0a6967e0b0df2683d0a30"
+  },
+  "runs/qwen7b-entry-w1-baseline/result.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/result.json",
+    "bytes": 2964,
+    "mtime_ns": 1793330008655144417,
+    "sha256": "ee62a31eb5004040faa4c98e2f409c37a036a87d4e33b69776728b9cd5b87c36"
+  },
+  "runs/qwen7b-entry-w1-baseline/metrics.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/metrics.json",
+    "bytes": 1131,
+    "mtime_ns": 1793330008653091162,
+    "sha256": "1a588554e4192871df15c3b39b83c7c2a464b6eaf8cace28a6eebdf41f851b71"
+  },
+  "runs/qwen7b-entry-w1-baseline/output.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/output.json",
+    "bytes": 351800,
+    "mtime_ns": 1793330005621506765,
+    "sha256": "7fbe2af72901c8bcbdad99f06609ae6b8b87f58edc44e7ff9e69b51051d20d42"
+  },
+  "runs/qwen7b-entry-w1-baseline/producer.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/producer.json",
+    "bytes": 683,
+    "mtime_ns": 1793330005450552113,
+    "sha256": "791e557fadf380f8a018134e0deb263a01a05a7b5c58a00abe3cca0e553378e9"
+  },
+  "runs/qwen7b-entry-w1-baseline/launch.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/launch.json",
+    "bytes": 730,
+    "mtime_ns": 1793329456760658844,
+    "sha256": "f34fd5a99f141d0504841fbd1a0b7b6f3547eb76b10f46ef1841c39f0ef92f85"
+  },
+  "runs/qwen7b-entry-w1-baseline/resources.jsonl": {
+    "path": "runs/qwen7b-entry-w1-baseline/resources.jsonl",
+    "bytes": 39261,
+    "mtime_ns": 1793330003647229923,
+    "sha256": "6978c3a3ccd21247376e0084058f9b8cab1916bda72b75131a8fd22253a56b3d"
+  },
+  "runs/qwen7b-entry-w1-baseline/simulator.log": {
+    "path": "runs/qwen7b-entry-w1-baseline/simulator.log",
+    "bytes": 81832,
+    "mtime_ns": 1793330005621506765,
+    "sha256": "7dff8ef0d858895cc3b95b1e5cb46a9221e0995bac44f1e521bd629b0c45a97f"
+  },
+  "runs/qwen7b-entry-w1-baseline/producer.log": {
+    "path": "runs/qwen7b-entry-w1-baseline/producer.log",
+    "bytes": 740,
+    "mtime_ns": 1793329981974765183,
+    "sha256": "668a230219a771db46757348b0a38df72ac91026c2eed7d8a672a8ca595771fb"
+  },
+  "runs/qwen7b-entry-w1-baseline/config.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/config.json",
+    "bytes": 4065,
+    "mtime_ns": 1793329456732801428,
+    "sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+  },
+  "runs/qwen7b-entry-w1-baseline/job.json": {
+    "path": "runs/qwen7b-entry-w1-baseline/job.json",
+    "bytes": 226,
+    "mtime_ns": 1793329456732386487,
+    "sha256": "2c05871a665ef3e4dafbc89b4c4c1d2b82515d53e0abb1b5f37b45cd980d9ace"
+  },
+  "runs/qwen7b-full-pc_role_stride/result.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/result.json",
+    "bytes": 3135,
+    "mtime_ns": 1793329344044267525,
+    "sha256": "dfb36fb6352466774383dd8c2f850da20f14147cd49bb8ed9cce2f8e85e4f264"
+  },
+  "runs/qwen7b-full-pc_role_stride/metrics.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/metrics.json",
+    "bytes": 1343,
+    "mtime_ns": 1793329344042650555,
+    "sha256": "ae01a2b5e5aa1166bd383839744cba02399c374de4954818e25648e6f9d38810"
+  },
+  "runs/qwen7b-full-pc_role_stride/output.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/output.json",
+    "bytes": 360704,
+    "mtime_ns": 1793329342606752348,
+    "sha256": "fefcfb3e92402092669393729f121b823f2f0649080d48762bb2b8dd8bb0c80e"
+  },
+  "runs/qwen7b-full-pc_role_stride/producer.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/producer.json",
+    "bytes": 723,
+    "mtime_ns": 1793329335407778766,
+    "sha256": "0382f92c4cbce2062e13d56339d307b1a4db611eb597e76de1e1a17b1473fbf0"
+  },
+  "runs/qwen7b-full-pc_role_stride/launch.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/launch.json",
+    "bytes": 654,
+    "mtime_ns": 1793317790240057360,
+    "sha256": "f05d844b90297450f3ed40ee141c7d5911583ab2128be3e9b036ea70e4407c34"
+  },
+  "runs/qwen7b-full-pc_role_stride/resources.jsonl": {
+    "path": "runs/qwen7b-full-pc_role_stride/resources.jsonl",
+    "bytes": 819802,
+    "mtime_ns": 1793329339037424405,
+    "sha256": "f37a3c325ce548a25460133f30e89488c92f0322223ac66a876bf92aa85725ee"
+  },
+  "runs/qwen7b-full-pc_role_stride/simulator.log": {
+    "path": "runs/qwen7b-full-pc_role_stride/simulator.log",
+    "bytes": 92293,
+    "mtime_ns": 1793329342609752315,
+    "sha256": "f739352a8ab6656357c0496ed1f6f4327343f03f092ada01749129e335d7ef81"
+  },
+  "runs/qwen7b-full-pc_role_stride/producer.log": {
+    "path": "runs/qwen7b-full-pc_role_stride/producer.log",
+    "bytes": 16640,
+    "mtime_ns": 1793329291415311781,
+    "sha256": "d459c064a57e2aeef05ede91b9d834d63d0afb94933f35f09376e2fa34461205"
+  },
+  "runs/qwen7b-full-pc_role_stride/config.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/config.json",
+    "bytes": 4075,
+    "mtime_ns": 1793317790211105230,
+    "sha256": "cd912f3e6c81b934b941c445960bdcb7d4e19799299ad5e43f90268346794c17"
+  },
+  "runs/qwen7b-full-pc_role_stride/job.json": {
+    "path": "runs/qwen7b-full-pc_role_stride/job.json",
+    "bytes": 253,
+    "mtime_ns": 1793317790210957186,
+    "sha256": "e77ba78d02299e17827d6afa26cc2a93071824ed266cfe643d2de35e8852fb1d"
+  },
+  "cache/qwen7b-entry/producer.json": {
+    "path": "cache/qwen7b-entry/producer.json",
+    "bytes": 740,
+    "mtime_ns": 1793329455875611414,
+    "sha256": "32442eab7cb36b85553b2b7630ad2911fe8aa5ae0213d7c2b8f992cb42c32f76"
+  },
+  "cache/qwen7b-entry/job.json": {
+    "path": "cache/qwen7b-entry/job.json",
+    "bytes": 215,
+    "mtime_ns": 1793329344045375648,
+    "sha256": "edecab22d19971aef4cf0026245e6757d1f50fc2cf041b0124c76f3e080f24eb"
   }
 }
