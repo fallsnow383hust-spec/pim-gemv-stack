@@ -31,3 +31,5 @@ LLM13,945份已完成回放资源记录通过，MemAvailable最低36.338146GiB�
 1.7B及两种GESUMMV的本轮工程校准通过；ATAX/BiCG部分收益精度不足；7B校准未完成。这些不是扩大矩阵新采集，不是32B/72B/405B真实性能，不是稳态、长上下文或实际Xeon PIM硬件实测。CPU普通翻译、共享TLB状态和既有PIM数据/PTE共享流量简化仍沿用，完整周期收益不能机械解释为直接walk关键路径损失。
 
 更新两个REPORT、CHECKPOINT、MONITOR和CHANGELOG，保留所有旧进度为历史。科学队列收尾、LLM安全终止且当前无安全的原控制器自动续跑动作，联合监测应在本次验收和日志同步后结束；实验目标仍有48项及大规模新采等未完成，不把“停止监测”称作全部研究完成。只暂存本轮新增/更新的小证据与文档，排除大样本、PPT与其他源码改动。远端已恢复可读并核验仍在c6b28a3，为本地祖先；本次普通push将包含此前fe199bf/c08540f未同步记录，只有实际推送及远端核验后才确认同步。
+
+发布完成：结果提交417d3fdb2d9445b13cbd320ead8c107302fae0ae已普通push，独立ls-remote返回同一提交；fe199bf/c08540f也已随祖先补同步。1,633个暂存变更严格限本任务，其中1,614个原始证据Git blob再次核对来源SHA，75份资源历史按既有规则不进入Git，大trace/PPT/其他源码未入索引。应用随后返回automationId=stage541、deleteStatus=deleted；联合监测结束，无实验重启。回执见reports/stage541-layer-sampling/milestones/closeout-publication-20261031.json。

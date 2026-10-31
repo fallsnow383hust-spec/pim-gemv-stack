@@ -6,6 +6,8 @@
 
 现场回收并独立验收：Stage542于10月30日10:49:58完成176正式＋4gate，两种GESUMMV采样校准通过；ATAX/BiCG共6项优化收益误差未过预声明阈值，失败和负值保留。Stage541实际72/120正式＋2gate，7B完整stride已完成，周期减少0.056976%；7B入口8项后等待本地归档，10月30日18:11:34因任务进程swap保护终止，剩48项未运行。补回265,467,438B新样本并核验SHA；2,430个小文件和已完成测量资源通过，508个旧子进程及两控制器均无残留，未重启实验。旧本地进度因收集连接超时及助手退出而滞后，当前不能再写“正在运行”。[科学收尾](reports/stage542-science-sampling/REPORT.md)；[大模型状态](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-31-stage541-542-status-reconciled.md)。
 
+发布补记：已普通push并独立ls-remote核验到`417d3fdb2d9445b13cbd320ead8c107302fae0ae`，包含此前未同步的`fe199bf`/`c08540f`；旧失败保留。两队列结束/安全终止、无残留且日志同步后，应用已确认删除联合自动监测`stage541`。剩余48项没有因此变成完成，后续恢复不得从头重复已验收case。[发布与结束回执](reports/stage541-layer-sampling/milestones/closeout-publication-20261031.json)。
+
 ## 2026-10-30 · Stage542首批完整Oracle配对已验收
 
 09:02冻结科学7/176正式＋4gate，新增ATAX、BiCG、GESUMMV2048完整L1以及GESUMMV2048完整STLB；各自同轮baseline的周期减少为0.981589%、0.552683%、2.086464%和1.713040%。36个小文件SHA、原始计数、173份资源记录和8个旧子进程退出已复核。09:04现场四科学队列与7B预取器正常推进；采样单元未齐，不发布采样误差。修正一次临时本地检查对状态名称的误读，未改服务器或重跑。主Stage541仍63正式＋2gate，联合监测继续。[科学报告](reports/stage542-science-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-10-30-stage542-first-oracle-pairs.md)。
