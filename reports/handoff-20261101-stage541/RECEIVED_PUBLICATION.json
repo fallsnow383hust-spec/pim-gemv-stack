@@ -1,15 +1,28 @@
 {
   "schema": "stage541-handoff-received-publication-v1",
-  "time_utc": "2026-11-01T06:36:30.107883+00:00",
-  "status": "pending_ordinary_push",
+  "time_utc": "2026-11-01T06:38:49.458985+00:00",
+  "status": "content_synced_and_remote_verified",
   "branch": "codex/pim-vecmat-20261028",
   "source_head": "da07983f40b5964a83459824c6bf2cc06b026a49",
   "remote_preflight": {
     "exit_code": 1,
     "error": "Failed to connect to github.com port 443 after 21072 ms"
   },
-  "remote_verified": false,
+  "remote_verified": true,
   "automation_verified": true,
   "experiment_changed": false,
-  "archive_unchanged": true
+  "archive_unchanged": true,
+  "local_content_commit": "d87144d663ea35527a174526a4627badf432c989",
+  "staged_task_files": 23,
+  "raw_git_blobs_verified": 9,
+  "unrelated_changes_staged": false,
+  "push": {
+    "mode": "ordinary_no_force",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "To https://github.com/fallsnow383hust-spec/pim-gemv-stack.git\n   a3534a4..d87144d  HEAD -> codex/pim-vecmat-20261028\n"
+  },
+  "remote_head": "d87144d663ea35527a174526a4627badf432c989",
+  "verified_utc": "2026-11-01T06:39:35.046645+00:00",
+  "followup": "Preserve earlier connection failures as history. Existing same-ID heartbeat now belongs to the receiving chat. Continue remaining original sampling without duplication."
 }
