@@ -1,7 +1,7 @@
 {
   "schema": "pim-handoff-publication-v1",
-  "time_utc": "2026-11-01T06:26:33.376730+00:00",
-  "status": "prepared_local_pending_push",
+  "time_utc": "2026-11-01T06:28:53.682749+00:00",
+  "status": "local_saved_github_not_synced",
   "repo": "https://github.com/fallsnow383hust-spec/pim-gemv-stack",
   "branch": "codex/pim-vecmat-20261028",
   "source_head": "a3534a444e5c1c2417ca735fde5c0ca5480e8095",
@@ -18,5 +18,21 @@
   "ordinary_push_authorized": true,
   "archive_in_git": false,
   "publication_external_to_archive": true,
-  "experiment_changed": false
+  "experiment_changed": false,
+  "local_content_commit": "622cf4c69cb5a0bdfd0cef7eb1738962e2d0e48f",
+  "remote_verified": false,
+  "push": {
+    "status": "failed",
+    "mode": "ordinary_no_force",
+    "exit_code": 1,
+    "error": "Failed to connect to github.com port 443 after 21073 ms: Could not connect to server"
+  },
+  "local_git_validation": {
+    "staged_task_files": 56,
+    "source_raw_git_blobs_verified": 36,
+    "unrelated_changes_staged": false,
+    "changelog_unrelated_lines_left_unstaged": 8,
+    "line_ending_note": "Initial generic whitespace check rejected preserved CRLF; directory-scoped cr-at-eol accepted original evidence bytes. No data normalization."
+  },
+  "followup": "Retry ordinary push from the current branch in the next monitoring turn; never claim GitHub synced without remote verification."
 }
