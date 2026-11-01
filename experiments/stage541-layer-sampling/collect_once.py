@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import subprocess
 import time
+import threading
+from contextlib import contextmanager
 from remote_access import call,REPORT
 from summarize import main as summarize
 
@@ -17,7 +19,11 @@ out=dict(files=[],state=None,archive=None,live={})
 for n,k in [('state.json','state'),('archive-request.json','archive'),('active.json','active'),('resources-current.json','resources')]:
  p=ROOT/n
  if p.exists():out[k]=json.loads(p.read_text())
-launch=json.loads((ROOT/'controller.py.launch.json').read_text())
+pointer=ROOT/'controller-current.json'
+launch_file=json.loads(pointer.read_text())['launch_file'] if pointer.exists() else 'controller.py.launch.json'
+assert launch_file in ('controller.py.launch.json','resume-controller.launch.json')
+launch=json.loads((ROOT/launch_file).read_text())
+out['controller_launch_file']=launch_file
 try:out['live']['controller']=identity(launch['pid']);out['controller_identity_matches']=out['live']['controller']==launch
 except FileNotFoundError:out['live']['controller']=None;out['controller_identity_matches']=False
 for role,old in out.get('active',{}).get('processes',{}).items():
@@ -65,10 +71,19 @@ def download(request):
         if total+request['bytes']>8*1024**3:raise RuntimeError('local sample archive 8 GiB cap')
         partial=out/(label+f'.partial-{time.time_ns()}')
         command="python3 -B -c 'exec(bytes.fromhex(\""+ARCHIVE.encode().hex()+"\"))'"
-        argv=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=15','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server',command]
+        argv=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=15',
+              '-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3',
+              '-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server',command]
         h=hashlib.sha256();n=0
         with partial.open('xb') as target:
             p=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            expired=threading.Event()
+            def stop_stalled_transfer():
+                expired.set()
+                try:p.terminate()
+                except OSError:pass
+            watchdog=threading.Timer(900,stop_stalled_transfer)
+            watchdog.daemon=True;watchdog.start()
             p.stdin.write(json.dumps(request).encode());p.stdin.close()
             try:
                 for block in iter(lambda:p.stdout.read(65536),b''):
@@ -76,9 +91,11 @@ def download(request):
                     if n>request['bytes']:raise RuntimeError('archive overflow')
                     target.write(block);h.update(block)
                 stderr=p.stderr.read();rc=p.wait(timeout=30)
+                if expired.is_set():raise TimeoutError('new-sample transfer exceeded 900 seconds; partial retained')
                 if rc:raise RuntimeError(stderr.decode())
             except BaseException:
                 p.terminate();p.wait(timeout=10);raise
+            finally:watchdog.cancel()
         if n!=request['bytes'] or h.hexdigest()!=request['sha256']:raise ValueError('archive SHA mismatch; partial retained')
         if dest.exists():raise ValueError('refusing to overwrite existing archive')
         partial.replace(dest);receipt.write_text(json.dumps(dict(request,verified_locally=True),indent=2)+'\n')
@@ -93,7 +110,27 @@ p=r/'archive-ack.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(x));t
 print(json.dumps(dict(acknowledged=True)))
 """,ack)
 
-def main():
+@contextmanager
+def collection_lock():
+    """OS lock releases on exit/crash; never trust a lock file's stale PID."""
+    path=REPORT/'collector.lock'
+    with path.open('a+b') as f:
+        if path.stat().st_size==0:f.write(b'0');f.flush()
+        f.seek(0)
+        if __import__('os').name=='nt':
+            import msvcrt
+            msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
+            try:yield
+            finally:
+                f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            try:yield
+            finally:fcntl.flock(f,fcntl.LOCK_UN)
+
+
+def _collect():
     evidence=REPORT/'evidence';evidence.mkdir(exist_ok=True)
     manifest=REPORT/'mirror-manifest.json'
     prior=json.loads(manifest.read_text()) if manifest.exists() else {}
@@ -126,9 +163,13 @@ def main():
         active=snap.get('active'),resources=snap.get('resources'),
         locally_validated=validation['validated_cases'],formal_validated=validation['formal_cases'],
         estimates=len(validation['estimates']),completed=validation['all_formal_cases_complete'],
-        no_large_models_run=True)
+        no_large_models_run=True,controller_launch_file=snap.get('controller_launch_file','controller.py.launch.json'))
     p=REPORT/'CHECKPOINT.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(checkpoint,indent=2)+'\n');tmp.replace(p)
     return checkpoint
+
+
+def main():
+    with collection_lock():return _collect()
 
 if __name__=='__main__':
     x=main();print(json.dumps(dict(status=x['state']['status'],current=x['state']['current'],

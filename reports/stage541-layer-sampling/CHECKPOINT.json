@@ -1,8 +1,8 @@
 {
-  "time": "2026-10-31T08:11:24Z",
+  "time": "2026-11-01T03:48:27Z",
   "state": {
     "schema": "stage541-controller-v1",
-    "status": "failed",
+    "status": "running",
     "started": "2026-10-29T09:13:18Z",
     "completed": [
       {
@@ -748,41 +748,110 @@
     ],
     "planned_formal_cases": 120,
     "planned_gates": 2,
-    "current": "qwen7b-entry",
-    "error": "RuntimeError('task process swap detected')",
-    "finished": "2026-10-30T10:11:34Z"
+    "current": "qwen7b-layer-001-w1-baseline",
+    "resume_started": "2026-11-01T03:40:04Z",
+    "resume": {
+      "plan": "resume-plan-20261101.json",
+      "prior_failure": "recovery-20261101/state.json.before",
+      "initial_formal_completed": 72,
+      "planned_remaining": 48,
+      "budget": {
+        "cap_seconds": 259200,
+        "prior_attempt_seconds": 89896.0,
+        "remaining_seconds": 169304.0,
+        "accounting": "sum of controller-attempt wall times, including archive waits; no-process downtime excluded; no reset to a fresh 72 hours"
+      }
+    }
   },
   "live": {
-    "controller": null
+    "controller": {
+      "pid": 2799048,
+      "start_ticks": 171520779,
+      "pgid": 2799048,
+      "sid": 2799048,
+      "command": "/usr/bin/python3 -B /dev/shm/pim-stage541-20261029-v1/resume_controller.py "
+    },
+    "simulator": {
+      "identity": {
+        "pid": 2799472,
+        "start_ticks": 171534609,
+        "pgid": 2799472,
+        "sid": 2799472,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/output.json "
+      },
+      "matches": true
+    },
+    "producer": {
+      "identity": {
+        "pid": 2799471,
+        "start_ticks": 171534609,
+        "pgid": 2799471,
+        "sid": 2799471,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/job.json --cache-input /dev/shm/pim-stage541-20261029-v1/cache/qwen7b-layer-001/trace.jsonl.gz "
+      },
+      "matches": true
+    }
   },
-  "controller_identity_matches": false,
+  "controller_identity_matches": true,
   "active": {
-    "status": "validated",
-    "last_label": "qwen7b-entry-w4-pc_role_stride",
-    "time": "2026-10-30T04:47:03Z"
+    "label": "qwen7b-layer-001-w1-baseline",
+    "started": "2026-11-01T03:42:22Z",
+    "job": {
+      "model": "qwen7b",
+      "unit": "layer-001",
+      "begin": 131655912,
+      "end": 135963671,
+      "warmup_begin": 119529641,
+      "warmup_layers": 1,
+      "expected_pim": 227584,
+      "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/producer.json"
+    },
+    "case": "baseline",
+    "processes": {
+      "simulator": {
+        "pid": 2799472,
+        "start_ticks": 171534609,
+        "pgid": 2799472,
+        "sid": 2799472,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/output.json "
+      },
+      "producer": {
+        "pid": 2799471,
+        "start_ticks": 171534609,
+        "pgid": 2799471,
+        "sid": 2799471,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-001-w1-baseline/job.json --cache-input /dev/shm/pim-stage541-20261029-v1/cache/qwen7b-layer-001/trace.jsonl.gz "
+      }
+    }
   },
   "resources": {
-    "time": "2026-10-30T04:46:58Z",
-    "disk_free_bytes": 118639878144,
+    "time": "2026-11-01T03:48:28Z",
+    "disk_free_bytes": 107761917952,
     "processes": {
-      "2531778": {
-        "VmSize": 2467217408,
-        "VmRSS": 2463891456,
+      "2799048": {
+        "VmSize": 37888000,
+        "VmRSS": 24809472,
         "VmSwap": 0
       },
-      "2354267": {
-        "VmSize": 37826560,
-        "VmRSS": 24539136,
+      "2799472": {
+        "VmSize": 2467217408,
+        "VmRSS": 2463719424,
+        "VmSwap": 0
+      },
+      "2799471": {
+        "VmSize": 35897344,
+        "VmRSS": 22974464,
         "VmSwap": 0
       }
     },
-    "available_memory_bytes": 45137133568,
-    "ram_workspace_bytes": 307885897,
-    "aggregate_rss_bytes": 2488430592
+    "available_memory_bytes": 46707822592,
+    "ram_workspace_bytes": 404874871,
+    "aggregate_rss_bytes": 2511503360
   },
   "locally_validated": 74,
   "formal_validated": 72,
   "estimates": 8,
   "completed": false,
-  "no_large_models_run": true
+  "no_large_models_run": true,
+  "controller_launch_file": "resume-controller.launch.json"
 }

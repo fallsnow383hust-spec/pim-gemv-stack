@@ -1,5 +1,25 @@
 # Stage541运行与交接
 
+## 2026-11-01接续中：以下为当前操作说明
+
+用户要求继续原实验。新控制器`/dev/shm/pim-stage541-20261029-v1/resume_controller.py`于03:40:04Z启动，用户级服务`pim-stage541-resume-20261101.service`。当前身份指针为`controller-current.json`，启动身份为`resume-controller.launch.json`；本地回执`resume-launch-20261101.json`。不能使用旧controller.py.launch.json判断新控制器，也不能再次launch_resume/prepare/build。
+
+应用已确认新的30分钟心跳`stage541-7b`为ACTIVE，回执`milestones/resume-automation-20261101.json`。旧stage541保持历史删除状态；不要同时再建第二个监测。
+
+固定只补原计划48个从未运行case：7B五个代表层及head_tail×前1/4层预热×四配置；之前72正式和2gate不重跑。原失败state、日志保存在`recovery-20261101`；本地原state为`milestones/resume-prior-state-20261101.json`。运行定义、输入、模拟器与评估门槛冻结。
+
+本地新助手身份文件`collector-launch-resume-20261101.json`；日志`collector-resume-20261101.stdout.log`/stderr。常驻助手每60秒收集、验证、归档；collect_once增加OS互斥锁，禁止与助手并发运行。核对实际Windows命令/StartTime后使用其检查点；若助手消失，确认没有同路径collector_loop/collect_once进程后可按后文Hidden方式以新日志名恢复，只恢复收集。禁止将断网误认为模拟器停止。
+
+可独立运行`experiments/stage541-layer-sampling/live_resume_status.py`只读SSH现场：核验新controller完整命令/start_ticks/PGID/SID，子进程、affinity、state和日志推进。prepare期间并无模拟器，必须准确写“生成样本”。不要扫描/hash旧trace/GGUF；本轮新样本的传输SHA按既有合同验证。
+
+独立用户服务只对本任务设置MemorySwapMax=0；读回cgroup的memory.swap.max/current确认均0。仍守RSS＋RAM<8GiB、系统可用≥32GiB、AS12GiB、RAM<512MiB、新单缓存<384MiB、本地样本<8GiB、CPU2/6、每case12h/准备6h，持久服务器新增0。累计控制器运行预算72h：旧尝试89896秒，接续最多169304秒；无进程停止期间排除，含归档等待的实际运行不得排除。不能重置为新的72h。触线证据见recovery-20261101/guard-failure.json和failure.json。
+
+已完成case由常驻助手独立验收，七单元齐全才给7B加权误差；原始计数先加权再求比率，不改选样或门槛追求正收益。记录有意义完成与故障，只暂存本任务小文件；大新样本不进Git。普通commit/push并核验，网络失败如实保留。
+
+本次恢复的自动监测持续到原120正式＋2gate全部验收、最终校准报告与GitHub同步及无残留核验。Stage542已完成，不再启动或重新收集科学队列。普通接续无需再问用户。故障先保存现场、定位原因；可修复不改实验定义的宿主调度/收集问题后仅接续未运行项，禁止盲目重跑有结果/失败目录的case。不要因一次可恢复中断直接结束整个目标；确有原授权范围内无法安全推进的原因时明确报告。
+
+下文为旧控制器历史说明，其旧PID、旧助手、停止/删除监测状态不能覆盖以上接续信息。
+
 ## 2026-10-31终止状态
 
 发布已核验到417d3f；应用工具已确认删除联合自动监测stage541，回执为milestones/closeout-publication-20261031.json。该删除只结束过期队列的轮询，不代表7B剩余48项完成。
