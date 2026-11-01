@@ -1,5 +1,15 @@
 # Stage541运行与交接
 
+## 2026-11-01 21:03：实验与最终验收完成，仅余发布收尾
+
+120正式＋2gate全部完成并独立验收，最终报告为[FINAL_REPORT.md](FINAL_REPORT.md)，[全量审计](milestones/final-audit-20261101.json)及[本轮日志](../../docs/change-log/2026-11-01-stage541-final-calibration.md)已生成。1.7B全通过；7B前1/4层预取的收益/中性校准失败保留，其余条件通过，不为此重跑或改变定义。
+
+控制器于20:49:01完成，collector于20:49:16回收结束并自行退出；21:00后实际/proc与Windows查询均无任务进程。CHECKPOINT的completed=true、formal_validated=120、locally_validated=122；controller_identity_matches=false是已正常退出的预期状态，禁止据此恢复collector或模拟器。瞬态服务已因--collect回收，LoadState=not-found/cgroup不存在；结束后的默认MemorySwapMax=infinity不是运行时改变限制。
+
+当前只需完成普通GitHub同步、独立远端核验及记录发布/删除监测回执。不得launch_resume、prepare、build、启动任何旧/新controller、collect_once或collector_loop；不得重采、重跑、删历史证据、扫描/hash大trace/GGUF。原SSH和资源边界仍适用，但无需恢复任何计算。当前监测继续到最终文档和本轮日志同步，若网络失败则如实保存本地并在后续心跳重试，不能把未同步说成已完成。同步后核对无新残留并删除stage541-7b，不需要等待校准失败变为通过。
+
+下文为历史操作说明，不能覆盖本节的最终状态。
+
 ## 2026-11-01 14:34：监测迁移至接收窗口
 
 同一`stage541-7b`已通过应用工具迁移至聊天`01a195cd-8993-7812-95f5-b3496c2814b6`，读回ACTIVE、每30分钟；原目标version4（`01a14d08-5ee9-7ee1-8f24-12a60f4b1d9f`）不再持有该监测。没有另建自动化，原提示词、服务器控制器及collector不变。迁移前旧轮次已结束；本窗口统一处理后续日志与Git。原HANDOFF中“监测仍在旧窗口”为14:16历史快照，当前以本节和实际应用配置为准。[接收说明](../handoff-20261101-stage541/RECEIVED.md)；[回执](../handoff-20261101-stage541/RECEIVED_AUTOMATION.json)。

@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-11-01T13:02:27Z",
+  "unit": {
+    "returncode": 0,
+    "stdout": "LoadState=not-found\nFragmentPath=\nTransient=no\n",
+    "stderr": ""
+  },
+  "journal": {
+    "returncode": 0,
+    "stdout": "2026-11-01T11:40:03+08:00 server-MW54-HP0-000 systemd[2203993]: Started pim-stage541-resume-20261101.service - [systemd-run] /usr/bin/python3 -B /dev/shm/pim-stage541-20261029-v1/resume_controller.py.\n2026-11-01T20:49:01+08:00 server-MW54-HP0-000 systemd[2203993]: pim-stage541-resume-20261101.service: Consumed 10h 24min 46.813s CPU time over 9h 8min 57.492s wall clock time, 5.1G memory peak.\n",
+    "stderr": ""
+  }
+}

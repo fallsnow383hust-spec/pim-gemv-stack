@@ -1,0 +1,298 @@
+{
+  "time": "2026-11-01T13:00:46Z",
+  "files": {
+    "runs/qwen7b-head_tail-w4-baseline/result.json": {
+      "bytes": 3066,
+      "sha256": "dd8f151d334a24febcfc179739cb50422dc58c9e90d82533691766ec9e4acbca"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/metrics.json": {
+      "bytes": 1284,
+      "sha256": "5d4761f3bdec2966c02b7fb03f60bb0903295139480ff4e41338cfebd113fac2"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/output.json": {
+      "bytes": 354255,
+      "sha256": "f8b6b693677bd5eff25506c5f7969eaab95a8f6679760908af99e15d599e5e81"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/producer.json": {
+      "bytes": 703,
+      "sha256": "7ca237fff3cce115b526c26602558cae4712914a797a812efc821d140edea1ec"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/launch.json": {
+      "bytes": 660,
+      "sha256": "330dd8730aad9e421d559b31cfe2abaebfc4b9cda5c9f63d85c90f3234ec9f61"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/resources.jsonl": {
+      "bytes": 78409,
+      "sha256": "182543eb5cd990cad57d88427a211c5b261da6d2838076f7a36aa21d8ea46150"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/simulator.log": {
+      "bytes": 84376,
+      "sha256": "b39be95bc3fddd432c25d60d940944f724aa1c8fab5dc7d5ccf9624518293e09"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/producer.log": {
+      "bytes": 14312,
+      "sha256": "c03999634eec4af2114d33379921462cb04f7a4cd4d5ad11132970b527f76c6b"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/config.json": {
+      "bytes": 4065,
+      "sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+    },
+    "runs/qwen7b-head_tail-w4-baseline/job.json": {
+      "bytes": 239,
+      "sha256": "d0548f237a02e35ca566c709f7a2bd704494e6bd61fb38e55f543b8d6c4e87c1"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/result.json": {
+      "bytes": 3122,
+      "sha256": "dc0302d5365f393d70c123263bb2a5f8d47e661fb3219bc2e4f148630188b774"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/metrics.json": {
+      "bytes": 1310,
+      "sha256": "8e447aca3e2795328ebda0df8fa3d0e98174da9eae49bc87777eb19a50cde4c1"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/output.json": {
+      "bytes": 358008,
+      "sha256": "649cf8af02802b6f1dd58f8a0d248ead1dc03c1e9b922c4174c1413db3945020"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/producer.json": {
+      "bytes": 709,
+      "sha256": "2e6a19c01a7ea5c4196bc9de11caf56673c9697cc4e53b276c7eebc8a6fc4ddf"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/launch.json": {
+      "bytes": 678,
+      "sha256": "f0af6844beae4cc999f7a828b7c696df04e362bfe8a8fb1ee9cfec4870bc85d5"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/resources.jsonl": {
+      "bytes": 86565,
+      "sha256": "31825c8c184b86edbf77acf1fb4455f10e61c12c102f80f8ccb9a743127d0f34"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/simulator.log": {
+      "bytes": 87526,
+      "sha256": "eea86803e6a4265348fc2005ccc8b24207652236f5c66182a8f5f319e961f806"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/producer.log": {
+      "bytes": 14309,
+      "sha256": "492c8b367cdeed090c37576c522d7eab347f638c8f03425c9ad6d6606ebc88cd"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/config.json": {
+      "bytes": 4075,
+      "sha256": "cd912f3e6c81b934b941c445960bdcb7d4e19799299ad5e43f90268346794c17"
+    },
+    "runs/qwen7b-head_tail-w4-pc_role_stride/job.json": {
+      "bytes": 245,
+      "sha256": "58db86faa4c736364d7fe7bf85721696ef9f1eecff55a66e09b4846996c54013"
+    }
+  },
+  "processes": [
+    {
+      "label": "qwen7b-head_tail-w4-baseline",
+      "role": "simulator",
+      "recorded": {
+        "pid": 2871270,
+        "start_ticks": 174393370,
+        "pgid": 2871270,
+        "sid": 2871270,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-head_tail-w4-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-head_tail-w4-baseline/output.json "
+      },
+      "actual": null,
+      "same_identity": false
+    },
+    {
+      "label": "qwen7b-head_tail-w4-baseline",
+      "role": "producer",
+      "recorded": {
+        "pid": 2871269,
+        "start_ticks": 174393370,
+        "pgid": 2871269,
+        "sid": 2871269,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-head_tail-w4-baseline/job.json "
+      },
+      "actual": null,
+      "same_identity": false
+    },
+    {
+      "label": "qwen7b-head_tail-w4-pc_role_stride",
+      "role": "simulator",
+      "recorded": {
+        "pid": 2880826,
+        "start_ticks": 174692543,
+        "pgid": 2880826,
+        "sid": 2880826,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-head_tail-w4-pc_role_stride/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-head_tail-w4-pc_role_stride/output.json "
+      },
+      "actual": null,
+      "same_identity": false
+    },
+    {
+      "label": "qwen7b-head_tail-w4-pc_role_stride",
+      "role": "producer",
+      "recorded": {
+        "pid": 2880825,
+        "start_ticks": 174692543,
+        "pgid": 2880825,
+        "sid": 2880825,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-head_tail-w4-pc_role_stride/job.json "
+      },
+      "actual": null,
+      "same_identity": false
+    }
+  ],
+  "formal_observed": 120,
+  "completed": {
+    "qwen7b-head_tail-w4-baseline": {
+      "label": "qwen7b-head_tail-w4-baseline",
+      "model": "qwen7b",
+      "unit": "head_tail",
+      "case": "baseline",
+      "warmup_layers": 4,
+      "seconds": 1104.3828088259324,
+      "gate": false,
+      "result_sha256": "dd8f151d334a24febcfc179739cb50422dc58c9e90d82533691766ec9e4acbca"
+    },
+    "qwen7b-head_tail-w4-pc_role_stride": {
+      "label": "qwen7b-head_tail-w4-pc_role_stride",
+      "model": "qwen7b",
+      "unit": "head_tail",
+      "case": "pc_role_stride",
+      "warmup_layers": 4,
+      "seconds": 1219.8270832668059,
+      "gate": false,
+      "result_sha256": "dc0302d5365f393d70c123263bb2a5f8d47e661fb3219bc2e4f148630188b774"
+    }
+  },
+  "settings_sha256": "1472fb0f8c0a6b2d11f29a1e41023fcfbc99a46a3be8eabd81042553b6c3675d",
+  "transport_sha256": "963cbf3ce0720cc421a27b7087087950a583ee879b7c8becdeb0681ba3ef5493",
+  "scope": "Named completed 7B sampled units; own warmup baseline; not whole-model calibration",
+  "labels": [
+    "qwen7b-head_tail-w4-baseline",
+    "qwen7b-head_tail-w4-pc_role_stride"
+  ],
+  "files_verified": 20,
+  "rows": [
+    {
+      "model": "qwen7b",
+      "unit": "head_tail",
+      "warmup_layers": 4,
+      "case": "baseline",
+      "cycles": 37353941,
+      "retired": 7553352,
+      "pim_instructions": 532224,
+      "ipc": 0.20221031028560013,
+      "layout_sha256": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "pim_translation_requests": 17563392,
+      "cpu_translation_requests": 1495601,
+      "independent_pim_walks": 266113,
+      "walk_cycles": 18971147,
+      "mean_walk_cycles": 71.28981673198979,
+      "merged_pim_waiters": 756570,
+      "merged_pim_walk_path": 431961,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 10574677,
+      "pim_l1_tag_misses_mpki": 1399.997908213466,
+      "pim_l1_effective_misses": 10574677,
+      "pim_l1_effective_misses_mpki": 1399.997908213466,
+      "pim_stlb_tag_misses": 266113,
+      "pim_stlb_tag_misses_mpki": 35.23111328586302,
+      "pim_stlb_effective_misses": 266113,
+      "pim_stlb_effective_misses_mpki": 35.23111328586302,
+      "pte_references": {
+        "dram": 132132,
+        "l1d": 135805,
+        "l2": 4,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 33331,
+        "l1d": 129334,
+        "l2": 1,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "normalized_plain_sha256": "f576e0274b248060e476855fa625b7ac4908f775759cc24ef6ae0e04d44f0504",
+      "semantic_input_identity_sha256": "b471a608622bac89a9a415a94964cc5870e1db10c40ded7ff2633b92f90ff699",
+      "instruction_body_bytes": 9030509003,
+      "label": "qwen7b-head_tail-w4-baseline",
+      "cycle_reduction": 0.0,
+      "speedup": 1.0
+    },
+    {
+      "model": "qwen7b",
+      "unit": "head_tail",
+      "warmup_layers": 4,
+      "case": "pc_role_stride",
+      "cycles": 37221195,
+      "retired": 7553352,
+      "pim_instructions": 532224,
+      "ipc": 0.20293147492980815,
+      "layout_sha256": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "pim_translation_requests": 17563392,
+      "cpu_translation_requests": 1495601,
+      "independent_pim_walks": 158007,
+      "walk_cycles": 17332293,
+      "mean_walk_cycles": 109.6931971368357,
+      "merged_pim_waiters": 797588,
+      "merged_pim_walk_path": 385122,
+      "prefetch_issued": 291060,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 182952,
+        "resident": 2,
+        "timely": 108106
+      },
+      "prefetch_completed_walks": 108108,
+      "pim_l1_tag_misses": 10511761,
+      "pim_l1_tag_misses_mpki": 1391.6683612785423,
+      "pim_l1_effective_misses": 10511761,
+      "pim_l1_effective_misses_mpki": 1391.6683612785423,
+      "pim_stlb_tag_misses": 266113,
+      "pim_stlb_tag_misses_mpki": 35.23111328586302,
+      "pim_stlb_effective_misses": 266113,
+      "pim_stlb_effective_misses_mpki": 35.23111328586302,
+      "pte_references": {
+        "dram": 127384,
+        "l1d": 32154,
+        "l2": 4,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 32144,
+        "l1d": 28996,
+        "l2": 1,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "normalized_plain_sha256": "a2ac4229a4a4de4eeeefd762c2c7c019f0f97314f12b36377e12183653161d56",
+      "semantic_input_identity_sha256": "b471a608622bac89a9a415a94964cc5870e1db10c40ded7ff2633b92f90ff699",
+      "instruction_body_bytes": 9030509003,
+      "label": "qwen7b-head_tail-w4-pc_role_stride",
+      "cycle_reduction": 0.003553734798692365,
+      "speedup": 1.00356640887
+    }
+  ],
+  "resource_samples": 463,
+  "min_available_gib": 41.57960510253906,
+  "max_rss_plus_ram_gib": 3.5824001664295793,
+  "max_ram_mib": 311.08576583862305,
+  "experiment_definition_changed": false,
+  "old_large_inputs_rehashed": false
+}
