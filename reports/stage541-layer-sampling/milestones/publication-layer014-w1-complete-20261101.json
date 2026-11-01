@@ -1,0 +1,25 @@
+{
+  "schema": "stage541-publication-v1",
+  "time_utc": "2026-11-01T07:31:59.628975+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "formal_observed": 92,
+  "gates": 2,
+  "remote_preflight_head": "394c649d9f5ad1f1574908e3559b48f2886ffb5a",
+  "local_content_commit": "8525b7d9dac05ff3be515482f7f03c3ddcbc27a5",
+  "raw_git_blobs_verified": 45,
+  "task_files": 51,
+  "experiment_changed": false,
+  "push": {
+    "mode": "ordinary_no_force",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "To https://github.com/fallsnow383hust-spec/pim-gemv-stack.git\n   394c649..8525b7d  HEAD -> codex/pim-vecmat-20261028\n"
+  },
+  "remote_verified": true,
+  "remote_verification": {
+    "exit_code": 0,
+    "stdout": "8525b7d9dac05ff3be515482f7f03c3ddcbc27a5\trefs/heads/codex/pim-vecmat-20261028\n",
+    "stderr": ""
+  },
+  "status": "content_synced_and_remote_verified"
+}

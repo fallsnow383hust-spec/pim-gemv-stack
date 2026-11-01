@@ -15,3 +15,5 @@
 定义未变：原全层1+1 decode、full_pages/2组/96周期/128B、地址布局、ROI、预热、选层、Oracle及阈值不变，旧结果仍按各自同条件baseline比较。RSS＋RAM<8GiB、系统余量≥32GiB、AS12GiB、零swap、RAM<512MiB等和72小时累计预算保持；服务器没有新增持久文件，不影响Virtuoso。未修改代码/配置、重启或重跑；未出现新故障，无需修复。
 
 待办：继续原剩余28项及最终加权校准；科学176项和6项收益误差失败保持历史，不重跑；多case并行、超大模型真实混合trace及时序Oracle/PTW、万阶矩阵新采均未启动。仅暂存本轮小文件与新日志条目，保留工作区其他修改，普通commit/push并独立核验；发布状态见milestones/publication-layer014-w1-complete-20261101.json。
+
+发布补记：普通push与独立ls-remote已核验GitHub到8525b7d9dac05ff3be515482f7f03c3ddcbc27a5。本轮51个任务文件，45个原始Git blob与来源SHA一致；其他任务CHANGELOG的8行与工作区修改保持未暂存。无新故障、无资源触线，原队列正常接续，无需用户操作。
