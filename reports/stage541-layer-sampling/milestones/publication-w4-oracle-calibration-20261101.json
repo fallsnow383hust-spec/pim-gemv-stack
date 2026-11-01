@@ -1,0 +1,27 @@
+{
+  "schema": "stage541-publication-v1",
+  "time_utc": "2026-11-01T12:33:18.977661+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "formal_observed": 119,
+  "gates": 2,
+  "remote_preflight_head": null,
+  "remote_preflight_error": "Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds",
+  "local_content_commit": "36eb2c6da2d000624cb6fa96fb5601e3d15a73a5",
+  "raw_git_blobs_verified": 18,
+  "task_files": 24,
+  "experiment_changed": false,
+  "prior_w1_prefetch_calibration_failure_preserved": true,
+  "push": {
+    "mode": "ordinary_no_force",
+    "exit_code": 128,
+    "stdout": "",
+    "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Failed to connect to github.com port 443 after 21068 ms: Could not connect to server\n"
+  },
+  "remote_verified": false,
+  "remote_verification": {
+    "exit_code": 128,
+    "stdout": "",
+    "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Failed to connect to github.com port 443 after 21089 ms: Could not connect to server\n"
+  },
+  "status": "local_saved_github_not_verified"
+}
