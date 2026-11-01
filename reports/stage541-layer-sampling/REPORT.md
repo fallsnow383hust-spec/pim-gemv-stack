@@ -1,5 +1,11 @@
 # Stage541：统一整层采样与完整decode校准
 
+## 2026-11-01 15:00：第5层前4层STLB配对完成
+
+独立核验**87/120正式＋2gate**，7B27/60，余33项。STLB于14:47:26完成，原控制器自动接续同单元pc_role_stride。15:00现场命令/start_ticks/PGID/SID、CPU2/6及Windows collector命令/StartTime匹配；输入扫描143,000,001至148,000,001前进，服务swap.max/current均0，无OOM。
+
+新增STLB为**13,274,269周期**、IPC0.324519490；相对同单元前4层预热baseline14,651,442周期减少**9.399573%**、加速1.103748×。有效PIM STLB MPKI与独立需求walk为0，walk均值null；有效PIM L1 MPKI1014.402152，自然tag与合并等待另列。20个来源小文件SHA、323份资源及4个旧子进程身份通过；最低MemAvailable43.220539GiB，最高RSS＋RAM3.008022GiB、RAM230.463499MiB，swap0。未改源码、配置、输入、布局、预热或阈值，七单元未齐，不给7B整体采样误差。[审计](milestones/qwen7b-layer005-w4-stlb-20261101-1500.json)；[日志](../../docs/change-log/2026-11-01-stage541-qwen7b-layer005-w4-stlb.md)。
+
 ## 2026-11-01 14:36：交接接收与第5层前4层L1配对完成
 
 本窗口接入旧交接，原stage541-7b监测同一ID已迁移，保持30分钟/ACTIVE；控制器与collector未重启。14:36:18冻结86/120正式＋2gate，7B26/60，余34项；14:36:49实际进程核验当前STLB运行，CPU2/6、零swap和预算正常。
