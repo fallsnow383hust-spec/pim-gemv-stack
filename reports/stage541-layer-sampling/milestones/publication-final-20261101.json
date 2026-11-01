@@ -1,0 +1,32 @@
+{
+  "schema": "stage541-publication-v1",
+  "time_utc": "2026-11-01T13:09:19.522513+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "formal_observed": 120,
+  "equivalence_gates": 2,
+  "remote_preflight_head": "2556ddf3fca8ae43d54f828310fc5dc31d5484d4",
+  "remote_preflight_is_ancestor": true,
+  "local_content_commit": "3deb31a7be3d87d9f23e0aa3c5dc9254567fb0a8",
+  "raw_git_blobs_verified": 9,
+  "task_files": 27,
+  "experiment_changed": false,
+  "final_report": "reports/stage541-layer-sampling/FINAL_REPORT.md",
+  "calibration_failures_preserved": [
+    "qwen7b-w1-pc_role_stride",
+    "qwen7b-w4-pc_role_stride"
+  ],
+  "transport_override": "per-command HTTP/1.1 only; no persistent git config or credential changes",
+  "push": {
+    "mode": "ordinary_no_force",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "error: RPC failed; curl 55 Send failure: Connection was reset\nsend-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\nEverything up-to-date\n"
+  },
+  "remote_verified": false,
+  "remote_verification": {
+    "exit_code": 0,
+    "stdout": "2556ddf3fca8ae43d54f828310fc5dc31d5484d4\trefs/heads/codex/pim-vecmat-20261028\n",
+    "stderr": ""
+  },
+  "status": "local_saved_github_not_verified"
+}

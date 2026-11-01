@@ -17,3 +17,7 @@
 来源：[全量审计](../../reports/stage541-layer-sampling/milestones/final-audit-20261101.json)、[远端小文件/进程](../../reports/stage541-layer-sampling/milestones/final-remote-evidence-20261101.json)、[服务退出](../../reports/stage541-layer-sampling/milestones/final-service-exit-20261101.json)、[样本回执/本地退出](../../reports/stage541-layer-sampling/milestones/final-archive-and-local-exit-20261101.json)、[最后case](../../reports/stage541-layer-sampling/milestones/qwen7b-head-tail-final-stride-20261101-2100.json)。结论只限当前真实全层1+1 decode和当前布局/抽象，不认证长上下文、稳态、多case并行、真实PIM硬件或32B/72B/405B；没有扩大实验范围。
 
 发布：本地起始HEAD 5356309c78cc96cce9870f905173c9caa317d829，分支codex/pim-vecmat-20261028，21:00远端预检仍2556ddf3fca8ae43d54f828310fc5dc31d5484d4，须补齐之前本地日志。仅暂存本任务验证器、最终报告/稳定检查点和小证据，普通commit/push并独立核验；不force，不混入其他工作区及CHANGELOG的8行改动。MONITOR已写明计算完成、禁止恢复进程，若网络失败仅继续发布收尾。全部最终文档同步并核验后才删除stage541-7b；校准失败不妨碍如实完成实验，但不宣称校准全通过。
+
+21:09发布补记：最终内容已提交3deb31a7be3d87d9f23e0aa3c5dc9254567fb0a8，27个任务文件。全部1098个已提交原始证据Git blob与远端来源字节/SHA一致（122份资源长日志不纳入Git，验收摘要与SHA保留）。普通push采用仅此命令HTTP/1.1后仍curl55连接重置退出1，独立ls-remote明确远端仍2556ddf，故**本地已保存、GitHub未同步**；Everything up-to-date错误尾行不作为成功。完整回执见milestones/publication-final-20261101.json，未改永久Git配置或凭据。
+
+21:11监测补记：经应用工具将同一stage541-7b改为“Stage541最终结果同步收尾”，读回ACTIVE、同聊天、每30分钟；提示词明确120＋2已完成、只允许普通发布和结束核验，禁止恢复控制器/collector或重跑，保留两种预取校准失败。回执为milestones/final-automation-publication-only-20261101.json，未新增自动化。继续尝试一次仅当前Git命令的HTTP/1.1及64MiB POST缓冲传输设置，改善连接中断时的上传方式；不改实验、永久网络配置或授权范围。最终以独立远端核验为准。
