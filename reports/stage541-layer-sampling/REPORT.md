@@ -1,5 +1,11 @@
 # Stage541：统一整层采样与完整decode校准
 
+## 2026-11-01 14:36：交接接收与第5层前4层L1配对完成
+
+本窗口接入旧交接，原stage541-7b监测同一ID已迁移，保持30分钟/ACTIVE；控制器与collector未重启。14:36:18冻结86/120正式＋2gate，7B26/60，余34项；14:36:49实际进程核验当前STLB运行，CPU2/6、零swap和预算正常。
+
+新增L1为13,240,501周期、IPC0.325347130，相对同单元前4层预热baseline14,651,442周期减少9.630049%、加速1.106563×。有效PIM L1/STLB miss及独立walk清零，walk均值null，保留自然tag观察。配对20个来源小文件SHA、316份资源及4个旧子进程身份通过，最低系统可用43.113930GiB、最高RSS＋RAM3.105628GiB。七单元未齐，仍不能给7B总体采样误差或超大模型结论。[审计](milestones/qwen7b-layer005-w4-l1-received-20261101.json)；[接收文档](../handoff-20261101-stage541/RECEIVED.md)；[日志](../../docs/change-log/2026-11-01-stage541-handoff-received.md)。
+
 ## 2026-11-01 14:30：第5层前4层预热baseline完成
 
 完成**85/120正式＋2gate**，7B25/60。新增baseline为14,651,442周期、IPC0.294016043；10个来源小文件SHA、172份资源记录与2个旧子进程退出核验通过，14:22:46自动接续同单元L1。14:30实际进程、CPU2/6、收集助手及零swap约束正常，日志前进；没有改变定义或重启实验。该条件Oracle/预取对照尚未完成，不跨预热套用baseline，不给7B整体采样误差。[审计](milestones/qwen7b-layer005-w4-baseline-20261101-1430.json)；[日志](../../docs/change-log/2026-11-01-stage541-qwen7b-layer005-w4-baseline.md)。交接归档仍是下面14:16的冻结快照。

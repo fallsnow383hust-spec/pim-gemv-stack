@@ -1,0 +1,11 @@
+请接续C:/pim_gemv的PIM地址翻译研究。先读reports/handoff-20261101-stage541/RECEIVED.md、HANDOFF.md、SOURCE_INDEX.md、RECEIVED_PUBLICATION.json，然后读AGENTS.md、CHANGELOG.md最上方条目、reports/stage541-layer-sampling/REPORT.md、MONITOR.md、CHECKPOINT.json和milestones/resume-plan-20261101.json。
+
+2026-11-01本次冻结检查点14:36:18为86/120正式＋2gate：1.7B60/60，7B26/60，余34项。14:36:49现场核验正在qwen7b-layer-005-w4-pim_stlb。新完成L1为13,240,501周期，相对同条件baseline减少9.630049%，配对审计通过；尚无7B全模型采样误差。数量会变化，以新检查点和实际进程为准。科学176正式＋4gate完成，GESUMMV通过、ATAX/BiCG共6项收益误差失败保留，不重跑。
+
+原监测stage541-7b已从version4窗口迁移到01a195cd-8993-7812-95f5-b3496c2814b6，仍ACTIVE、30分钟、同一ID。下次迁移先检查现有目标和正在运行轮次，只迁移既有条目，不新建重复监测；避免两窗口写同一报告/Git。不归档关闭旧聊天，不停止实验。
+
+服务器pim-server，身份文件C:/Users/feiya/.ssh/id_ed25519_codex_pim_server（不读取），根/home/xfy/projects/pim-gemv-stack-stage512-20260927，RAM目录/dev/shm/pim-stage541-20261029-v1；原resume_controller.py、pim-stage541-resume-20261101.service继续运行。按controller-current.json/resume-controller.launch.json现场核验/proc命令、start_ticks、PGID/SID和affinity；不盲信PID，不重复launch_resume/prepare/build或旧controller.py。可只读运行live_resume_status.py。本地唯一collector_loop.py身份为collector-launch-resume-20261101.json，核对Windows完整命令/StartTime，禁止并发collect_once。
+
+保持已有全层1+1 decode、full_pages、2组、96周期、128B、冻结binary a35215daf4e58136bfa5f08968cf50f00be48951205af3d109e4c09e188debbe。CPU2输入/CPU6模拟器；RSS+RAM<8GiB、MemAvailable>=32GiB、AS12GiB、swap0、RAM<512MiB、单缓存<384MiB、本地新trace<8GiB、服务器新增持久文件0，每case12h/准备6h。72h累计扣旧89896秒，接续最多169304秒，不重置。不影响Virtuoso，不删除历史，不扫描/hash大trace/GGUF，不重跑已完成/失败目录。
+
+多case并行、32B/72B/405B真实混合采样trace及时序Oracle/PTW、万阶矩阵新采均未启动。当前授权继续原范围，不因交接启动新正式实验。七单元齐全才加权原始计数/周期，配对用各自同输入布局ROI预热baseline，保留负值/失败，不平均speedup或walk均值。按AGENTS新增日志并普通commit/push，只暂存本轮文件，不force；网络失败写明本地已保存、GitHub未同步。请先简短核验实时状态，再继续未完成工作。

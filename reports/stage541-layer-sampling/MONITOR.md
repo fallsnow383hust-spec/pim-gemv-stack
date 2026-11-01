@@ -1,5 +1,9 @@
 # Stage541运行与交接
 
+## 2026-11-01 14:34：监测迁移至接收窗口
+
+同一`stage541-7b`已通过应用工具迁移至聊天`01a195cd-8993-7812-95f5-b3496c2814b6`，读回ACTIVE、每30分钟；原目标version4（`01a14d08-5ee9-7ee1-8f24-12a60f4b1d9f`）不再持有该监测。没有另建自动化，原提示词、服务器控制器及collector不变。迁移前旧轮次已结束；本窗口统一处理后续日志与Git。原HANDOFF中“监测仍在旧窗口”为14:16历史快照，当前以本节和实际应用配置为准。[接收说明](../handoff-20261101-stage541/RECEIVED.md)；[回执](../handoff-20261101-stage541/RECEIVED_AUTOMATION.json)。
+
 ## 2026-11-01接续中：以下为当前操作说明
 
 用户要求继续原实验。新控制器`/dev/shm/pim-stage541-20261029-v1/resume_controller.py`于03:40:04Z启动，用户级服务`pim-stage541-resume-20261101.service`。当前身份指针为`controller-current.json`，启动身份为`resume-controller.launch.json`；本地回执`resume-launch-20261101.json`。不能使用旧controller.py.launch.json判断新控制器，也不能再次launch_resume/prepare/build。
