@@ -1,0 +1,102 @@
+{
+  "schema": "stage541-handoff-v1",
+  "created_utc": "2026-11-01T06:16:54.865314+00:00",
+  "timezone": "Asia/Shanghai",
+  "frozen_checkpoint_time_utc": "2026-11-01T06:16:45Z",
+  "live_verified_time_utc": "2026-11-01T06:13:56Z",
+  "formal": 84,
+  "gates": 2,
+  "smollm17_formal": 60,
+  "qwen7b_formal": 24,
+  "remaining": 36,
+  "current": "qwen7b-layer-005-w4-baseline",
+  "current_phase": "running",
+  "controller": {
+    "pid": 2799048,
+    "start_ticks": 171520779,
+    "pgid": 2799048,
+    "sid": 2799048,
+    "command": "/usr/bin/python3 -B /dev/shm/pim-stage541-20261029-v1/resume_controller.py "
+  },
+  "processes": [
+    {
+      "pid": 2799048,
+      "start_ticks": 171520779,
+      "pgid": 2799048,
+      "sid": 2799048,
+      "command": "/usr/bin/python3 -B /dev/shm/pim-stage541-20261029-v1/resume_controller.py ",
+      "affinity": [
+        2,
+        6
+      ]
+    },
+    {
+      "pid": 2823123,
+      "start_ticks": 172410726,
+      "pgid": 2823123,
+      "sid": 2823123,
+      "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w4-baseline/job.json ",
+      "affinity": [
+        2
+      ]
+    },
+    {
+      "pid": 2823124,
+      "start_ticks": 172410726,
+      "pgid": 2823124,
+      "sid": 2823124,
+      "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w4-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w4-baseline/output.json ",
+      "affinity": [
+        6
+      ]
+    }
+  ],
+  "resources_at_live_check": {
+    "time": "2026-11-01T06:13:56Z",
+    "disk_free_bytes": 107670695936,
+    "processes": {
+      "2799048": {
+        "VmSize": 37888000,
+        "VmRSS": 24944640,
+        "VmSwap": 0
+      },
+      "2823123": {
+        "VmSize": 36892672,
+        "VmRSS": 23584768,
+        "VmSwap": 0
+      },
+      "2823124": {
+        "VmSize": 2467217408,
+        "VmRSS": 2463653888,
+        "VmSwap": 0
+      }
+    },
+    "available_memory_bytes": 46867894272,
+    "ram_workspace_bytes": 240608326,
+    "aggregate_rss_bytes": 2512183296
+  },
+  "private_cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/app.slice/pim-stage541-resume-20261101.service",
+    "values": {
+      "memory.swap.max": "0",
+      "memory.swap.current": "0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    }
+  },
+  "automation": {
+    "id": "stage541-7b",
+    "kind": "heartbeat",
+    "name": "Stage541 7B剩余采样接续",
+    "status": "ACTIVE"
+  },
+  "automation_remains_in_existing_chat": true,
+  "repo": "C:\\pim_gemv",
+  "branch": "codex/pim-vecmat-20261028",
+  "source_git_head": "a3534a444e5c1c2417ca735fde5c0ca5480e8095",
+  "not_started": [
+    "LLM two-case host parallel scheduling",
+    "32B/72B/405B real mixed sampled traces and timed Oracle/prefetch",
+    "new large scientific matrices"
+  ],
+  "experiment_changed": false
+}

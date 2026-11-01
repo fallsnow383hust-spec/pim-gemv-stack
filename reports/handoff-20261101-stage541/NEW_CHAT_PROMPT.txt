@@ -1,0 +1,20 @@
+请接续 C:/pim_gemv 的 PIM 地址翻译研究。先读：
+1. C:/pim_gemv/reports/handoff-20261101-stage541/HANDOFF.md
+2. 同目录 STATUS.json、SOURCE_INDEX.md、PUBLICATION.json
+3. C:/pim_gemv/AGENTS.md、CHANGELOG.md 最上面的条目，以及 reports/stage541-layer-sampling 的 REPORT.md、MONITOR.md、CHECKPOINT.json。
+
+我迁移聊天是因为上下文太长，不是要求停止实验、重跑或归档关闭旧聊天。请先核对实时状态再继续，不要反复询问已经授权的普通接续。
+
+交接数据冻结于2026-11-01 14:16:45北京时间：Stage541完成84/120正式＋2gate；1.7B60/60，7B24/60，余36项。当时qwen7b-layer-005-w4-baseline正在运行。数量会继续变化，以新检查点为准。科学Stage542的176正式＋4gate已完成；GESUMMV两条件校准通过，ATAX/BiCG共6项收益误差失败保留，不重跑。
+
+当前分支 codex/pim-vecmat-20261028。服务器SSH别名pim-server，身份文件C:/Users/feiya/.ssh/id_ed25519_codex_pim_server（不读取密钥），项目根/home/xfy/projects/pim-gemv-stack-stage512-20260927，活动RAM目录/dev/shm/pim-stage541-20261029-v1。resume_controller.py及服务pim-stage541-resume-20261101.service已运行；controller-current.json指向resume-controller.launch.json。PID只能定位，核验/proc命令、start_ticks、PGID/SID、affinity。禁止重复launch_resume/prepare/build或启动原controller.py。
+
+本地collector_loop.py是唯一常驻收集器，身份文件collector-launch-resume-20261101.json。核对Windows实际命令与StartTime后读检查点；不能并发collect_once。助手确实消失才按MONITOR恢复仅收集助手，不因此重启模拟器。
+
+原范围：已有1.7B/7B全层1+1 decode、完整参考和统一整层采样；full_pages、2组、96周期、128B，冻结binary SHA a35215daf4e58136bfa5f08968cf50f00be48951205af3d109e4c09e188debbe。原预算RSS+RAM<8GiB、MemAvailable>=32GiB、AS12GiB、swap0、RAM<512MiB、单缓存<384MiB、本地新trace<8GiB、服务器新持久文件0；累计72h扣除旧89896秒，接续最多169304秒，不重置。每case12h/准备6h。不要影响另一Virtuoso项目、删除历史或扫描/hash大GGUF/trace。
+
+最新关切：为什么LLM没多核并行、为什么超大模型还没跑。此前只解释了两项并行可行，尚未改调度；32B/72B/405B只有功能地址序列和选层规则，真实混合采样trace与时序Oracle/PTW未完成。不要把这两项写成已启动。可并行推进输入设计/预算准备，但新实验须明确真实捕获和结构合成边界，不能用单矩阵重复替代全模型地址工作集。
+
+现有heartbeat stage541-7b仍在旧聊天ACTIVE。本窗口接管时先检查该条目及最新记录，迁移现有监测目标，避免重复监测和同时写Git；不能因此重复启动服务器队列或collector。若应用无法迁移目标，明确说明旧监测仍存在，先保持单一调度所有者。
+
+每个对照用自己的同trace、布局、ROI、预热baseline；七单元齐全才加权原始周期/计数，不平均speedup/walk均值；保留负值与失败。按AGENTS在本地和GitHub追加日志，普通commit/push，仅暂存本任务路径，不force、不混入其他未提交改动。请先给我简短的实时核查结果，再继续处理未完成工作。

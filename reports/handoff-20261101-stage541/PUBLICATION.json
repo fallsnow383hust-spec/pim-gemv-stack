@@ -1,0 +1,22 @@
+{
+  "schema": "pim-handoff-publication-v1",
+  "time_utc": "2026-11-01T06:26:33.376730+00:00",
+  "status": "prepared_local_pending_push",
+  "repo": "https://github.com/fallsnow383hust-spec/pim-gemv-stack",
+  "branch": "codex/pim-vecmat-20261028",
+  "source_head": "a3534a444e5c1c2417ca735fde5c0ca5480e8095",
+  "archive_sha256": "c193b43b29112e92db6b6674044855840eaf2f19f073e9e5ff82be84b6025265",
+  "archive_bytes": 3071993,
+  "payload_files": 812,
+  "formal_as_of": 84,
+  "gates_as_of": 2,
+  "as_of": "2026-11-01T06:16:45Z",
+  "remote_preflight": {
+    "status": "failed",
+    "error": "Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds"
+  },
+  "ordinary_push_authorized": true,
+  "archive_in_git": false,
+  "publication_external_to_archive": true,
+  "experiment_changed": false
+}
