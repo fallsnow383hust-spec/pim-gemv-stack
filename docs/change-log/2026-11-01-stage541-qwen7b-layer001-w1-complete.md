@@ -28,3 +28,5 @@ w4 baseline为14,613,480周期、IPC0.294779820、独立walk113,902、均值56.2
 ## 发布与待办
 
 只提交本任务新代码、记录、冻结检查点和新增两个已完成case的小文件，不包含大trace、忽略的资源历史、运行中的case或其他工作区修改。普通GitHub查询再次出现10秒低速超时，未使用force或改远端配置；本地保存并进行普通push，最终状态另行补记。保持stage541-7b自动监测，继续原43项，不需要用户操作。
+
+发布收尾：分支codex/pim-vecmat-20261028的结果提交e2b8d2653cfbb7a51f121ccc5a2adff4e8aede25已本地完成。25个明确任务路径，18个新原始Git blob均与来源SHA匹配；CHANGELOG中8行其他任务改动仍未暂存。普通push约21.235秒后连接github.com:443失败，本地已保存、GitHub未同步。本轮回执milestones/publication-layer001-w1-complete-20261101.json保留，后续正常重试；未更改实验进程或系统设置。

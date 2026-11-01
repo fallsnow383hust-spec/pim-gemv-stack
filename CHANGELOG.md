@@ -6,6 +6,8 @@
 
 12:49核验77/120正式＋2gate，7B17/60。首层前1层预热步长预取器14,711,598周期，相对自身baseline周期减少−0.051523%，未见明确收益，负值保留；L1/STLB为8.521961%/8.345356%。前4层预热baseline14,613,480周期，已自动进入L1。50个小文件SHA、779份资源及已完成子进程身份核验通过，无新失败或定义变更，仍待七单元齐全。[报告](reports/stage541-layer-sampling/REPORT.md)；[日志](docs/change-log/2026-11-01-stage541-qwen7b-layer001-w1-complete.md)。本轮GitHub查询仍低速超时，普通同步结果待补记。
 
+发布补记：结果提交`e2b8d26`已本地保存，18个新增原始Git blob与来源SHA相等。普通push连接GitHub:443失败，**本地已保存、GitHub未同步**；回执保留，原队列继续推进。
+
 ## 2026-11-01 · Stage541完成7B首层前1层预热Oracle配对
 
 12:15冻结75/120正式＋2gate。新增7B首层baseline/L1/STLB，周期14,704,022/13,450,951/13,476,919，相对该单元baseline减少8.521961%/8.345356%；已自动接续步长预取器。30个小文件SHA、原始计数、378份资源及6个已结束子进程核验通过，资源正常、swap0。七单元未齐，不发布7B整体采样误差；未改定义、重跑或重启。[报告](reports/stage541-layer-sampling/REPORT.md)；[本轮日志](docs/change-log/2026-11-01-stage541-qwen7b-layer001-first-pair.md)。
