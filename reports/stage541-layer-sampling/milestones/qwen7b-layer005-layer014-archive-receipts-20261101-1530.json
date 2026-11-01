@@ -1,0 +1,29 @@
+{
+  "time_utc": "2026-11-01T07:31:16.691302+00:00",
+  "receipts": [
+    {
+      "label": "qwen7b-layer-005",
+      "relative_path": "cache/qwen7b-layer-005/trace.jsonl.gz",
+      "bytes": 191608582,
+      "sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+      "metadata_path": "cache/qwen7b-layer-005/producer.json",
+      "verified_locally": true
+    },
+    {
+      "label": "qwen7b-layer-014",
+      "relative_path": "cache/qwen7b-layer-014/trace.jsonl.gz",
+      "bytes": 192028658,
+      "sha256": "a52d77ff2f6281cb6f8d58bfe8a8ac2e920b21900606ccb51151f93fa6438114",
+      "metadata_path": "cache/qwen7b-layer-014/producer.json",
+      "verified_locally": true
+    }
+  ],
+  "current_server_archive_ack": {
+    "label": "qwen7b-layer-014",
+    "bytes": 192028658,
+    "sha256": "a52d77ff2f6281cb6f8d58bfe8a8ac2e920b21900606ccb51151f93fa6438114",
+    "local_path": "C:\\pim_gemv\\reports\\stage541-layer-sampling\\traces\\qwen7b-layer-014.jsonl.gz"
+  },
+  "sha_source": "existing collector transfer verification; no new trace hashing",
+  "local_sizes_match": true
+}
