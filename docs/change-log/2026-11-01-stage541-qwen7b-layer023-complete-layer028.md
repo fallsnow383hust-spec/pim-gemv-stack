@@ -15,3 +15,5 @@
 源码/配置、原全层1+1输入、full_pages/2组/96周期/128B、布局、ROI、预热、Oracle、选层和阈值未改；旧结果仍只与各自同条件baseline比较。RSS＋RAM<8GiB、系统余量≥32GiB、AS12GiB、swap0、RAM<512MiB等和72小时累计预算保持，服务器新增持久文件0，不影响其他项目。科学176项及6项收益误差失败保持历史；多case并行、超大模型真实混合trace/时序Oracle、万阶矩阵新采仍未启动。
 
 待办：原剩余13项、七单元加权校准及收尾。GitHub本轮预查询低速超时，按普通push重试并保存结果；未核验远端前不能称同步。仅暂存本轮小文件与新日志条目，保留其他修改，不force；发布回执为milestones/publication-layer023-complete-layer028-20261101.json。
+
+发布补记：内容提交7b31adaa226f22a2f7ee1486f16a245e22d6b888已本地保存；42个任务文件、36个原始Git blob与来源SHA一致，其他任务CHANGELOG的8行未暂存。预查询低速超时，普通push在21.094秒后仍无法连接GitHub:443；**本地已保存、GitHub未同步本轮及此前积压**。保留失败回执，下轮普通重试；原队列和collector健康推进，无需用户操作。
