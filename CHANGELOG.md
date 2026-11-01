@@ -6,6 +6,8 @@
 
 13:16独立验收78/120正式＋2gate，7B18/60。新增首层前4层预热L1为13,272,280周期，相对自身14,613,480 baseline减少9.177828%，加速1.101053×；20个来源小文件、453份资源记录及4个已结束子进程通过，已自动接续STLB。最低MemAvailable35.560303GiB、swap0，未改实验定义。七单元尚未齐全；GitHub只读查询已恢复，普通发布另记。[报告](reports/stage541-layer-sampling/REPORT.md)；[日志](docs/change-log/2026-11-01-stage541-qwen7b-layer001-w4-l1.md)。
 
+发布补记：普通push与独立ls-remote已核验到`e2bf8bb4da677082483a9d263f1fc7b26cf17d33`，本轮及此前Nov1接续、首层结果与连接失败记录全部补同步。旧失败证据保留，实验继续自动推进。[同步回执](reports/stage541-layer-sampling/milestones/publication-layer001-w4-l1-20261101.json)。
+
 ## 2026-11-01 · Stage541首层四配置完成并自动接续前4层预热
 
 12:49核验77/120正式＋2gate，7B17/60。首层前1层预热步长预取器14,711,598周期，相对自身baseline周期减少−0.051523%，未见明确收益，负值保留；L1/STLB为8.521961%/8.345356%。前4层预热baseline14,613,480周期，已自动进入L1。50个小文件SHA、779份资源及已完成子进程身份核验通过，无新失败或定义变更，仍待七单元齐全。[报告](reports/stage541-layer-sampling/REPORT.md)；[日志](docs/change-log/2026-11-01-stage541-qwen7b-layer001-w1-complete.md)。本轮GitHub查询仍低速超时，普通同步结果待补记。
