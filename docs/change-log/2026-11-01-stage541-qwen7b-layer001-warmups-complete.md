@@ -23,3 +23,5 @@ binary仍a35215daf4e58136bfa5f08968cf50f00be48951205af3d109e4c09e188debbe；full
 冻结检查点13:46:47为80/120正式＋2gate，7B20/60，余40项；七单元未齐，不发布7B加权采样误差。32B/72B/405B真实混合采样及有时序评估尚未启动，不把当前1.7B/7B结果外推。只提交新增两项完成case的小结果和本轮文档，忽略资源历史和trace；保留其他工作区改动。
 
 GitHub查询返回602c79c8ce031b4ab994eb7703f0e82628a6ea33，检查关系后普通commit/push与独立远端核验，实际发布以补记为准。继续stage541-7b监测，不需要用户操作，不因当前首层完成而停止整个队列。
+
+13:49收尾：确认远端为本地祖先，提交565505850b01ca16f7b18f921dd4aa8d0a98da65并普通push成功，独立ls-remote返回同一SHA。25个明确任务路径，新增18个原始Git blob对来源SHA通过；CHANGELOG其他8行改动保留未暂存。发布回执milestones/publication-layer001-warmups-complete-20261101.json。当前无需干预队列，自动监测保持ACTIVE。

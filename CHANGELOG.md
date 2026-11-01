@@ -6,6 +6,8 @@
 
 13:46独立核验80/120正式＋2gate，7B20/60。首层前4层预热STLB/stride为13,309,575/14,619,619周期，相对自身baseline减少8.922618%/−0.042009%；前1/4层预热的L1收益相差0.655867个百分点、STLB相差0.577262个百分点，仍是局部观察，不能替代七单元校准。80个小文件SHA、1471份资源及16个旧子进程通过；首层样本已确认归档，自动进入第5层样本生成。模型、硬件、资源和串行调度未改。[报告](reports/stage541-layer-sampling/REPORT.md)；[日志](docs/change-log/2026-11-01-stage541-qwen7b-layer001-warmups-complete.md)。
 
+发布补记：普通push和独立ls-remote已核验到`565505850b01ca16f7b18f921dd4aa8d0a98da65`，新增18个原始Git blob与来源SHA一致；没有混入其他任务改动。[回执](reports/stage541-layer-sampling/milestones/publication-layer001-warmups-complete-20261101.json)。
+
 ## 2026-11-01 · Stage541首层前4层预热L1配对通过
 
 13:16独立验收78/120正式＋2gate，7B18/60。新增首层前4层预热L1为13,272,280周期，相对自身14,613,480 baseline减少9.177828%，加速1.101053×；20个来源小文件、453份资源记录及4个已结束子进程通过，已自动接续STLB。最低MemAvailable35.560303GiB、swap0，未改实验定义。七单元尚未齐全；GitHub只读查询已恢复，普通发布另记。[报告](reports/stage541-layer-sampling/REPORT.md)；[日志](docs/change-log/2026-11-01-stage541-qwen7b-layer001-w4-l1.md)。

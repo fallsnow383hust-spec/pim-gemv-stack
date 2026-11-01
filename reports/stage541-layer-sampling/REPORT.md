@@ -17,6 +17,8 @@
 
 八项80个来源小文件SHA、原始计数、1471份资源记录及16个已结束子进程独立复核通过。最低MemAvailable35.560303GiB，最高RSS＋RAM2.951313GiB、RAM389.606919MiB，进程swap0。无新失败、重跑或实验定义变更；仍为CPU2输入、CPU6单模拟器。[完整首层审计](milestones/qwen7b-layer001-warmups-complete-20261101-1345.json)；[本轮日志](../../docs/change-log/2026-11-01-stage541-qwen7b-layer001-warmups-complete.md)。发布结果随后补记。
 
+13:49发布补记：普通push成功，独立ls-remote确认远端为`565505850b01ca16f7b18f921dd4aa8d0a98da65`。新增18个原始Git blob与来源SHA一致，大trace、资源历史和其他任务改动未进入本次提交。[回执](milestones/publication-layer001-warmups-complete-20261101.json)。监测继续。
+
 ## 2026-11-01 13:15轮次：首层前4层预热L1配对完成
 
 13:16复核**78/120正式＋2gate**，7B18/60，余42项。前4层预热的首层L1 Oracle于13:04:44完成并自动进入STLB；当前真实进程、CPU2/6和本地助手身份匹配，日志前进，服务swap.max/current均0、无OOM。
