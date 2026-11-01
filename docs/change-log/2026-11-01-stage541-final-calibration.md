@@ -23,3 +23,7 @@
 21:11监测补记：经应用工具将同一stage541-7b改为“Stage541最终结果同步收尾”，读回ACTIVE、同聊天、每30分钟；提示词明确120＋2已完成、只允许普通发布和结束核验，禁止恢复控制器/collector或重跑，保留两种预取校准失败。回执为milestones/final-automation-publication-only-20261101.json，未新增自动化。继续尝试一次仅当前Git命令的HTTP/1.1及64MiB POST缓冲传输设置，改善连接中断时的上传方式；不改实验、永久网络配置或授权范围。最终以独立远端核验为准。
 
 21:12重试结果：发布与监测回执已提交82780555e7f6f8a52a24259e977e89b85f224804；临时HTTP设置下普通push仍低速超时退出128，后续独立ls-remote又因443连接失败（22434ms）退出128，未确认远端前进。详细回执publication-final-retry-20261101.json保留；**本地已保存、GitHub未同步**。本轮停止重复网络尝试，已有同一30分钟监测仅继续发布收尾，不删监测、不恢复计算；不需要用户重复授权实验或日志同步。
+
+21:30同步完成：先核验远端2556ddf为当前20c3670祖先，再普通push成功；独立ls-remote精确读回20c367072b02bb68cf99407859122759675a01bf。最终报告、全部小结果及先前积压日志已在本地/GitHub两边保存，当前状态不再是未同步。传输只使用单命令HTTP/1.1/64MiB缓冲，未改永久配置、凭据或实验定义。回执milestones/publication-final-20261101-2130.json保留完整返回；历史失败记录不覆盖。
+
+21:31退出复核：服务器actual_controller=null、processes=[]，当前state无活动case；Windows原PID13376不存在且collector_loop/collect_once列表为空。来源为milestones/resume-live-20261101T133140Z.json与final-local-no-residual-20261101-2130.json。没有重启、恢复收集、重跑、删除历史或读取/hash大输入。仅暂存本轮发布说明和小回执，保留CHANGELOG另8行及其他工作区改动；这批回执普通同步并独立核验后按原授权删除stage541-7b，不关闭聊天。

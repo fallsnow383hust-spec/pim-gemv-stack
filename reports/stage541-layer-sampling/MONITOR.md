@@ -1,5 +1,9 @@
 # Stage541运行与交接
 
+## 2026-11-01 21:31：最终成果已同步，进入监测删除收尾
+
+普通push和独立远端核验成功至20c367072b02bb68cf99407859122759675a01bf；120正式＋2gate、最终报告与历史日志均已同步。21:31服务器实际/proc无本任务进程，Windows无collector/collect_once。发布回执publication-final-20261101-2130.json与本轮退出证据同步并核验后，使用应用工具删除同一stage541-7b。不得恢复任何计算/收集，不关闭或归档聊天；两种7B预取校准失败保留。
+
 ## 2026-11-01 21:03：实验与最终验收完成，仅余发布收尾
 
 120正式＋2gate全部完成并独立验收，最终报告为[FINAL_REPORT.md](FINAL_REPORT.md)，[全量审计](milestones/final-audit-20261101.json)及[本轮日志](../../docs/change-log/2026-11-01-stage541-final-calibration.md)已生成。1.7B全通过；7B前1/4层预取的收益/中性校准失败保留，其余条件通过，不为此重跑或改变定义。
