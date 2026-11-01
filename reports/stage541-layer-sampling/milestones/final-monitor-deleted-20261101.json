@@ -1,0 +1,30 @@
+{
+  "schema": "stage541-automation-deletion-v1",
+  "time_utc": "2026-11-01 13:34:03 UTC",
+  "automation_id": "stage541-7b",
+  "status": "deleted",
+  "deleted_via_app_tool": true,
+  "verified_pre_deletion_remote_commit": "e039a8dc4c49fe01de07b5477ba30f2ffc5579d1",
+  "branch": "codex/pim-vecmat-20261028",
+  "formal_cases": 120,
+  "equivalence_gates": 2,
+  "no_residual_evidence": [
+    "milestones/resume-live-20261101T133140Z.json",
+    "milestones/final-local-no-residual-20261101-2130.json"
+  ],
+  "chat_archived": false,
+  "experiment_restarted": false,
+  "app_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Deleted automation in the app."
+      },
+      {
+        "type": "text",
+        "text": "{\"automationId\":\"stage541-7b\",\"mode\":\"delete\",\"deleteStatus\":\"deleted\",\"snapshot\":{\"kind\":\"heartbeat\",\"name\":\"Stage541最终结果同步收尾\",\"rrule\":\"FREQ=MINUTELY;INTERVAL=30\"}}"
+      }
+    ],
+    "isError": false
+  }
+}

@@ -27,3 +27,5 @@
 21:30同步完成：先核验远端2556ddf为当前20c3670祖先，再普通push成功；独立ls-remote精确读回20c367072b02bb68cf99407859122759675a01bf。最终报告、全部小结果及先前积压日志已在本地/GitHub两边保存，当前状态不再是未同步。传输只使用单命令HTTP/1.1/64MiB缓冲，未改永久配置、凭据或实验定义。回执milestones/publication-final-20261101-2130.json保留完整返回；历史失败记录不覆盖。
 
 21:31退出复核：服务器actual_controller=null、processes=[]，当前state无活动case；Windows原PID13376不存在且collector_loop/collect_once列表为空。来源为milestones/resume-live-20261101T133140Z.json与final-local-no-residual-20261101-2130.json。没有重启、恢复收集、重跑、删除历史或读取/hash大输入。仅暂存本轮发布说明和小回执，保留CHANGELOG另8行及其他工作区改动；这批回执普通同步并独立核验后按原授权删除stage541-7b，不关闭聊天。
+
+21:34全部收尾：发布说明与退出证据提交e039a8dc4c49fe01de07b5477ba30f2ffc5579d1普通push成功，独立ls-remote精确匹配，回执publication-final-confirmed-20261101.json。满足全部条件后通过应用automation_update删除stage541-7b，返回deleteStatus=deleted；只读确认其automation.toml不存在。删除回执final-monitor-deleted-20261101.json保留应用返回和前置发布/退出证据。没有关闭/归档聊天、重启实验或改变校准结论。本收尾记录和删除回执再次普通同步并核验，历史网络失败记录保持原样。
