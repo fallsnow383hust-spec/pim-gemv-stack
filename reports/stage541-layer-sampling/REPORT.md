@@ -14,6 +14,8 @@
 
 独立复核30个来源小文件SHA、原始计数和378份资源记录，原6个子进程均已退出。最低MemAvailable43.150246GiB，最高RSS＋RAM2.948838GiB、RAM387.073436MiB；任务swap0。活动服务swap.max/current均0，无OOM。此为单层局部结果，七测量单元尚未齐全，不能发布7B整体采样误差或外推超大模型。没有更改输入、阈值、预热或硬件。[独立审计](milestones/qwen7b-layer001-first-pair-20261101-1215.json)；[本轮记录](../../docs/change-log/2026-11-01-stage541-qwen7b-layer001-first-pair.md)。
 
+本轮提交`6c0bea4`已本地保存；GitHub查询低速超时，普通push随后连接443失败，**GitHub未同步本轮及此前接续提交**。27个原始Git blob与来源SHA一致，未暂存大trace或其他工作区改动；不影响实验自动接续。回执见[milestones/publication-layer001-first-pair-20261101.json](milestones/publication-layer001-first-pair-20261101.json)。
+
 ## 2026-11-01：接续7B未运行的48项
 
 用户追问停止后为何没有继续，明确要求推进原任务。11:40:04（北京时间）已启动独立接续入口，11:42:22开始`qwen7b-layer-001-w1-baseline`；现场核验控制器、生产者与模拟器身份及CPU2/6绑定，日志正在前进。启动时已完成数仍为72/120正式＋2gate，未将新启动算作完成；科学Stage542的176项保持已完成。
