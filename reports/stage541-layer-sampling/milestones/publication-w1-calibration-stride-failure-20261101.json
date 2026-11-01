@@ -1,0 +1,35 @@
+{
+  "schema": "stage541-publication-v1",
+  "time_utc": "2026-11-01T12:04:03.739696+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "formal_observed": 117,
+  "gates": 2,
+  "remote_preflight_head": "2556ddf3fca8ae43d54f828310fc5dc31d5484d4",
+  "remote_preflight_is_ancestor": true,
+  "local_content_commit": "c6b6c01041bf313a0d698a16a76ca07574d1203d",
+  "raw_git_blobs_verified": 18,
+  "task_files": 24,
+  "experiment_changed": false,
+  "scientific_calibration_failure_preserved": {
+    "warmup_layers": 1,
+    "case": "pc_role_stride",
+    "failed_gates": [
+      "reduction_error_gate",
+      "sign_gate"
+    ]
+  },
+  "push": {
+    "mode": "ordinary_no_force",
+    "exit_code": 124,
+    "stdout": "",
+    "stderr": "error: RPC failed; curl 55 Send failure: Connection was aborted\nsend-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\nEverything up-to-date\n\nlocal command timeout after 50 seconds"
+  },
+  "remote_verified": false,
+  "remote_verification": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Failed to connect to github.com port 443 after 21099 ms: Could not connect to server\n",
+    "reason": "Independent read after interrupted push; server acceptance could not be confirmed"
+  },
+  "status": "local_saved_github_not_verified"
+}

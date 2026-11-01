@@ -21,3 +21,5 @@ head_tail前1层预取于19:38:49完成：37,221,021周期、IPC0.202932424，�
 本地起始HEAD a4c8ff98bbd9874c35fdbff59bb4dd2bfc0e8460，分支codex/pim-vecmat-20261028；本轮远端预检恢复，HEAD为2556ddf3fca8ae43d54f828310fc5dc31d5484d4，上轮两项本地提交尚未同步。先核验祖先关系，仅暂存本任务小文件，普通push补齐日志并独立核验；不force、不合并默认分支、不混入其他工作区或CHANGELOG的8行改动。发布回执为milestones/publication-w1-calibration-stride-failure-20261101.json。
 
 待办：原前4层L1/STLB/预取3项、完整误差与收益排序报告、同步和实际无残留核验后才删除监测。校准失败保留到最终报告，普通接续无需用户操作。
+
+20:04发布补记：24个任务文件已提交c6b6c01041bf313a0d698a16a76ca07574d1203d，18个原始Git blob与来源SHA一致，远端预检HEAD确为本地祖先。普通push发生curl55连接中断、sideband断开，50秒上限退出124；输出中的Everything up-to-date不能作为成功证明。随后独立ls-remote又因github.com:443连接失败（21099ms）退出1，无法确认服务端是否接收。故按**本地已保存、GitHub未同步（尚未确认）**记录，不声称双份完成，回执保留完整错误。只追加本日志和回执的本地提交，下轮继续普通同步；原实验及collector健康，科学校准失败证据不删改。
