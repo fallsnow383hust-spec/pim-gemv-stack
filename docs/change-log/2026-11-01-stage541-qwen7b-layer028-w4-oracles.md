@@ -11,3 +11,5 @@ L1/STLB于18:32:46/18:45:59完成，13,462,183/13,504,600周期，IPC0.320367432
 源码/配置、原全层1+1输入、full_pages/2组/96周期/128B、布局、ROI、预热、Oracle及阈值未改，旧结果仅在各自同条件baseline下比较。RSS＋RAM<8GiB、系统余量≥32GiB、AS12GiB、swap0、RAM<512MiB等和72小时累计预算保持，服务器新增持久文件0，不影响其他项目。科学176项及6项收益误差失败保留；多case并行、超大模型真实混合trace/时序Oracle和万阶矩阵新采未启动。
 
 待办：原剩余9项、七单元加权校准及最终收尾。只暂存本轮小文件和日志条目，普通push并核验，不force、不混入其他工作区改动；失败保留并如实标明未同步。发布回执为milestones/publication-layer028-w4-oracles-20261101.json。
+
+发布补记：普通push与独立ls-remote核验GitHub到d019530195f83ba238253acb6aaa70ed7490c253；23个任务文件、18个原始Git blob与来源SHA一致，其他任务CHANGELOG的8行未暂存。队列、collector及唯一监测健康推进，无需用户操作。
