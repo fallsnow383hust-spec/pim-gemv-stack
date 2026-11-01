@@ -13,3 +13,5 @@
 定义与比较边界：full_pages、2组、96周期、128B、原真实全层1+1输入、ROI、布局、预热、Oracle及baseline均未改变，因此仍按同条件配对比较，不跨旧布局/模型混算。RSS＋RAM<8GiB、系统可用≥32GiB、AS12GiB、swap0、RAM<512MiB等原限额与72小时累计预算不变；未扫描/hash旧大trace或GGUF，不影响其他项目。
 
 本轮未发现新验收失败，无修复、重启或重跑。科学176项完成及历史6项收益误差失败保持；多case并行、超大模型真实混合采样/时序Oracle和万阶矩阵新采仍未启动。待办为原剩余33项及最终校准。仅暂存本轮小结果、审计、报告及日志，其他工作区修改保留，普通commit/push；发布结果见milestones/publication-layer005-w4-stlb-20261101.json。
+
+发布补记：普通push与独立ls-remote核验GitHub到8b16e57724526ce4d5ed82f3826c943b0ecc50a3；14个任务文件、9个原始Git blob与来源SHA一致。其他任务CHANGELOG的8行和其余工作区改动未暂存。队列健康推进、无新故障，不需要用户操作。
