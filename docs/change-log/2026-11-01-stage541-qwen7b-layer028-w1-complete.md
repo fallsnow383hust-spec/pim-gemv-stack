@@ -13,3 +13,5 @@
 源码/配置、原全层1+1输入、full_pages/2组/96周期/128B、布局、ROI、预热、Oracle和阈值未改；旧结果仅与各自同条件baseline比较。原RSS＋RAM<8GiB、系统可用≥32GiB、AS12GiB、swap0、RAM<512MiB等限额与72小时累计预算保持，服务器新增持久文件0，不影响其他项目。科学176项及6项收益误差失败保留；多case并行、超大模型真实混合trace/时序Oracle和万阶矩阵新采仍未启动。
 
 待办：原剩余11项、七单元加权校准和最终收尾。保留此前GitHub连接失败证据；只暂存本轮小文件和新日志条目，普通push并独立核验，不force或混入其他改动。发布回执为milestones/publication-layer028-w1-complete-20261101.json。
+
+发布补记：已核验远端cceca1c是本地祖先，无未合并远端更新。普通push与独立ls-remote确认GitHub到11c46e6875d4ede0f31629aab362868b799a575e；17:00、17:30、18:00积压内容及失败回执全部补同步，旧网络失败记录保留。本轮23个任务文件、18个原始Git blob与来源SHA一致，其他任务CHANGELOG的8行未暂存。实验继续健康推进，无需用户操作。
