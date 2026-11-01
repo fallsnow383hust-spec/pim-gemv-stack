@@ -11,3 +11,5 @@
 14:16的交接ZIP保持冻结84项，不因继续运行覆写历史快照；实时状态以最新检查点为准。科学176项已完成且未重启。此次新增的是一个baseline完成，正常接续，无需用户操作或重复提醒。
 
 仅暂存本次新增小结果、审计、报告与日志，普通commit/push；此前交接的GitHub连接失败记录保留，发布结果见本轮publication回执，不将连接尝试写成已同步。
+
+发布补记：内容已本地提交`b576b9fc1dbf2dd7b01c42e29bb8944368a08ae6`，9个原始Git blob与来源SHA相等，未暂存其他任务变更。GitHub只读查询仍低速超时，普通push在21.098秒后无法连接443；**本地已保存、GitHub未同步本轮及此前交接提交**。保留[回执](../../reports/stage541-layer-sampling/milestones/publication-layer005-w4-baseline-20261101.json)，后续普通重试。实验正常自动推进，不需要用户操作。
