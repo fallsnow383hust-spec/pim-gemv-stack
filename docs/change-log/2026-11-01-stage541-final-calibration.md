@@ -21,3 +21,5 @@
 21:09发布补记：最终内容已提交3deb31a7be3d87d9f23e0aa3c5dc9254567fb0a8，27个任务文件。全部1098个已提交原始证据Git blob与远端来源字节/SHA一致（122份资源长日志不纳入Git，验收摘要与SHA保留）。普通push采用仅此命令HTTP/1.1后仍curl55连接重置退出1，独立ls-remote明确远端仍2556ddf，故**本地已保存、GitHub未同步**；Everything up-to-date错误尾行不作为成功。完整回执见milestones/publication-final-20261101.json，未改永久Git配置或凭据。
 
 21:11监测补记：经应用工具将同一stage541-7b改为“Stage541最终结果同步收尾”，读回ACTIVE、同聊天、每30分钟；提示词明确120＋2已完成、只允许普通发布和结束核验，禁止恢复控制器/collector或重跑，保留两种预取校准失败。回执为milestones/final-automation-publication-only-20261101.json，未新增自动化。继续尝试一次仅当前Git命令的HTTP/1.1及64MiB POST缓冲传输设置，改善连接中断时的上传方式；不改实验、永久网络配置或授权范围。最终以独立远端核验为准。
+
+21:12重试结果：发布与监测回执已提交82780555e7f6f8a52a24259e977e89b85f224804；临时HTTP设置下普通push仍低速超时退出128，后续独立ls-remote又因443连接失败（22434ms）退出128，未确认远端前进。详细回执publication-final-retry-20261101.json保留；**本地已保存、GitHub未同步**。本轮停止重复网络尝试，已有同一30分钟监测仅继续发布收尾，不删监测、不恢复计算；不需要用户重复授权实验或日志同步。
