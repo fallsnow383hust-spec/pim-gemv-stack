@@ -25,3 +25,5 @@ baseline加权PIM L1/STLB tag MPKI为1054.087219/26.901060，相对误差+0.3392
 RSS＋RAM<8GiB、MemAvailable≥32GiB、AS12GiB、swap0、RAM<512MiB、单缓存<384MiB、本地新trace<8GiB、服务器新增持久文件0和case12h/准备6h保持。累计72h仍计旧89896秒和本次03:40:04Z起的实际控制器运行（含归档等待），未重新起算。科学Stage542已完成176项及其6项收益误差失败原样保留，不重启；多case并行、超大模型真实混合trace/时序Oracle及新矩阵实验未启动。
 
 待办：剩余5项、前1/4层全部加权误差及收益排序、最终无残留核验和同步后才删除监测。GitHub预检遇到10秒低速超时，本地证据已保存；按原授权只暂存本轮小文件，普通push并独立核验，失败如实记录，不force，不混入其他任务CHANGELOG的8行或其他工作区改动。发布回执为milestones/publication-head-tail-partial-calibration-20261101.json。
+
+19:36发布补记：本轮内容已本地提交48e079e8df1ea85ac2250e78e253c1cb6d4b7636，43个任务文件、36个原始Git blob与来源SHA一致。普通push因github.com:443连接失败（21058ms）退出128，故**本地已保存、GitHub未同步**；回执保留原始错误。上轮已核验的远端为2556ddf，本轮没有声称远端前进。只追加本日志及发布回执的本地提交，下轮普通监测再同步；实验与collector不受影响，不重启或重跑。
