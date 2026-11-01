@@ -1,0 +1,298 @@
+{
+  "time": "2026-11-01T08:00:05Z",
+  "files": {
+    "runs/qwen7b-layer-014-w4-baseline/result.json": {
+      "bytes": 3062,
+      "sha256": "583610543c60ed0eb35bf46a1231ad388e866b25706f28c0dc2675b2fccddfcc"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/metrics.json": {
+      "bytes": 1281,
+      "sha256": "b776475091b6d0cfc6f6818fe140bd9a95911a214775a13f9f61bfd16286bb43"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/output.json": {
+      "bytes": 354311,
+      "sha256": "d4bb11632cc16aefc49834ebb4028421661f5e0101729f536a8f69b8b6cc8632"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/producer.json": {
+      "bytes": 701,
+      "sha256": "a49afe485eda2b8dd094ebcc80eb4ce7a7d29db498cc18fd10eefeac3b825443"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/launch.json": {
+      "bytes": 660,
+      "sha256": "12e0c096eb552bfee2e1b4afd41e329f158ca02edb3855c871e2dec08e29f9ba"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/resources.jsonl": {
+      "bytes": 62379,
+      "sha256": "f7c9f96f054f9e88fc78ade82e25264cdb3285024d9d010e5622b72a9e450524"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/simulator.log": {
+      "bytes": 84432,
+      "sha256": "613ad7b76c8ca88e131ced203f8f8eb72b8c16e6cef42dbc88c9d277c8b866dd"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/producer.log": {
+      "bytes": 10549,
+      "sha256": "00350127b589f40d5f95fd8403ca25c112e5bdd9a0419e4656a2a3217b8f68ee"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/config.json": {
+      "bytes": 4065,
+      "sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226"
+    },
+    "runs/qwen7b-layer-014-w4-baseline/job.json": {
+      "bytes": 239,
+      "sha256": "bbf6a30f808d73852c01f444b9d35cbe15ba29ddbf982a0f8b21f3f0a16053a7"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/result.json": {
+      "bytes": 2935,
+      "sha256": "b7b14f54e23a8c54bcb5cb0d1b053f639880d755b66f9ef4be6c0c8a412b9e5c"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/metrics.json": {
+      "bytes": 1164,
+      "sha256": "5ecc0bf9ac4f36cc017b6ed2cf810a6d86281580d7178988ea047b6b8ae65638"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/output.json": {
+      "bytes": 350184,
+      "sha256": "983a1cc35e04cb9d0981397c788ef9691be2bd878cec5245d40ee49322356445"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/producer.json": {
+      "bytes": 700,
+      "sha256": "27392b172b39359045b68e95aac4610c949e3ac58b8c45cf2e7f8b52563832f4"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/launch.json": {
+      "bytes": 654,
+      "sha256": "e007c145d282173d32d8289c250f62e0d3f0cdb22ba302ca6f06a91a2cd6b61e"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/resources.jsonl": {
+      "bytes": 52026,
+      "sha256": "3878d38824597f8c12140acb6b7d7d3daf1cd22dc399e6fc5cb1c9088692f7ae"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/simulator.log": {
+      "bytes": 80365,
+      "sha256": "dae37542a4da00094826ef6daa07500b464c3bf51c7778afa0bb30d71cee5cf1"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/producer.log": {
+      "bytes": 10551,
+      "sha256": "6f15c4e5a22b906b0ce2e9889768bb7fe1a4b3e84f5a4178e8a2b7c0455fffd2"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/config.json": {
+      "bytes": 4063,
+      "sha256": "62797373cf3225924124c2312f87c2b81523e6fa6ad67bb8a73754837950e75c"
+    },
+    "runs/qwen7b-layer-014-w4-pim_l1/job.json": {
+      "bytes": 237,
+      "sha256": "fa391ebeceaa74490e23fba25f49ac4e7f81c61b87a9ef4c1d9350366334e932"
+    }
+  },
+  "processes": [
+    {
+      "label": "qwen7b-layer-014-w4-baseline",
+      "role": "simulator",
+      "recorded": {
+        "pid": 2833887,
+        "start_ticks": 172877360,
+        "pgid": 2833887,
+        "sid": 2833887,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-014-w4-baseline/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-014-w4-baseline/output.json "
+      },
+      "actual": null,
+      "same_identity": false
+    },
+    {
+      "label": "qwen7b-layer-014-w4-baseline",
+      "role": "producer",
+      "recorded": {
+        "pid": 2833886,
+        "start_ticks": 172877360,
+        "pgid": 2833886,
+        "sid": 2833886,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-014-w4-baseline/job.json "
+      },
+      "actual": null,
+      "same_identity": false
+    },
+    {
+      "label": "qwen7b-layer-014-w4-pim_l1",
+      "role": "simulator",
+      "recorded": {
+        "pid": 2835807,
+        "start_ticks": 172965187,
+        "pgid": 2835807,
+        "sid": 2835807,
+        "command": "/proc/self/fd/3 /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-014-w4-pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-014-w4-pim_l1/output.json "
+      },
+      "actual": null,
+      "same_identity": false
+    },
+    {
+      "label": "qwen7b-layer-014-w4-pim_l1",
+      "role": "producer",
+      "recorded": {
+        "pid": 2835806,
+        "start_ticks": 172965187,
+        "pgid": 2835806,
+        "sid": 2835806,
+        "command": "python3 -B /dev/shm/pim-stage541-20261029-v1/stream_native.py /dev/shm/pim-stage541-20261029-v1/qwen7b-settings.json /dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-014-w4-pim_l1/job.json "
+      },
+      "actual": null,
+      "same_identity": false
+    }
+  ],
+  "formal_observed": 94,
+  "completed": {
+    "qwen7b-layer-014-w4-baseline": {
+      "label": "qwen7b-layer-014-w4-baseline",
+      "model": "qwen7b",
+      "unit": "layer-014",
+      "case": "baseline",
+      "warmup_layers": 4,
+      "seconds": 878.2547712000087,
+      "gate": false,
+      "result_sha256": "583610543c60ed0eb35bf46a1231ad388e866b25706f28c0dc2675b2fccddfcc"
+    },
+    "qwen7b-layer-014-w4-pim_l1": {
+      "label": "qwen7b-layer-014-w4-pim_l1",
+      "model": "qwen7b",
+      "unit": "layer-014",
+      "case": "pim_l1",
+      "warmup_layers": 4,
+      "seconds": 732.7123747759033,
+      "gate": false,
+      "result_sha256": "b7b14f54e23a8c54bcb5cb0d1b053f639880d755b66f9ef4be6c0c8a412b9e5c"
+    }
+  },
+  "settings_sha256": "1472fb0f8c0a6b2d11f29a1e41023fcfbc99a46a3be8eabd81042553b6c3675d",
+  "transport_sha256": "963cbf3ce0720cc421a27b7087087950a583ee879b7c8becdeb0681ba3ef5493",
+  "scope": "Named completed 7B sampled units; own warmup baseline; not whole-model calibration",
+  "labels": [
+    "qwen7b-layer-014-w4-baseline",
+    "qwen7b-layer-014-w4-pim_l1"
+  ],
+  "files_verified": 20,
+  "rows": [
+    {
+      "model": "qwen7b",
+      "unit": "layer-014",
+      "warmup_layers": 4,
+      "case": "baseline",
+      "cycles": 14640725,
+      "retired": 4307759,
+      "pim_instructions": 227584,
+      "ipc": 0.2942312624545574,
+      "layout_sha256": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "pim_translation_requests": 7510272,
+      "cpu_translation_requests": 705767,
+      "independent_pim_walks": 113885,
+      "walk_cycles": 6444473,
+      "mean_walk_cycles": 56.58754884313123,
+      "merged_pim_waiters": 293857,
+      "merged_pim_walk_path": 151591,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 4454824,
+      "pim_l1_tag_misses_mpki": 1034.1395607321579,
+      "pim_l1_effective_misses": 4454824,
+      "pim_l1_effective_misses_mpki": 1034.1395607321579,
+      "pim_stlb_tag_misses": 113885,
+      "pim_stlb_tag_misses_mpki": 26.437179981517072,
+      "pim_stlb_effective_misses": 113885,
+      "pim_stlb_effective_misses_mpki": 26.437179981517072,
+      "pte_references": {
+        "dram": 43817,
+        "l1d": 70640,
+        "l2": 58,
+        "legacy_timer_oracle": 0,
+        "llc": 4,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 14252,
+        "l1d": 68774,
+        "l2": 19,
+        "legacy_timer_oracle": 0,
+        "llc": 1,
+        "unattributed_or_fixed_backing": 0
+      },
+      "normalized_plain_sha256": "7df6ef3e8f4d801c30b6049a9556894ed55a34f60271c8de103065ac5671782b",
+      "semantic_input_identity_sha256": "65b392fe1dc1d1f134d7ea0c907e1716aa303e18fdd7654e75539059afa6a3bc",
+      "instruction_body_bytes": 7802280596,
+      "label": "qwen7b-layer-014-w4-baseline",
+      "cycle_reduction": 0.0,
+      "speedup": 1.0
+    },
+    {
+      "model": "qwen7b",
+      "unit": "layer-014",
+      "warmup_layers": 4,
+      "case": "pim_l1",
+      "cycles": 13242379,
+      "retired": 4307759,
+      "pim_instructions": 227584,
+      "ipc": 0.325300990101552,
+      "layout_sha256": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "pim_translation_requests": 7510272,
+      "cpu_translation_requests": 705767,
+      "independent_pim_walks": 0,
+      "walk_cycles": 0,
+      "mean_walk_cycles": null,
+      "merged_pim_waiters": 0,
+      "merged_pim_walk_path": 0,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 7282688,
+      "pim_l1_tag_misses_mpki": 1690.597825922945,
+      "pim_l1_effective_misses": 0,
+      "pim_l1_effective_misses_mpki": 0.0,
+      "pim_stlb_tag_misses": 0,
+      "pim_stlb_tag_misses_mpki": 0.0,
+      "pim_stlb_effective_misses": 0,
+      "pim_stlb_effective_misses_mpki": 0.0,
+      "pte_references": {
+        "dram": 0,
+        "l1d": 0,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 0,
+        "l1d": 0,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "normalized_plain_sha256": "ae82d144f27532379524f4236659b3a7558facf3d7e3a485f06330f1aec02130",
+      "semantic_input_identity_sha256": "65b392fe1dc1d1f134d7ea0c907e1716aa303e18fdd7654e75539059afa6a3bc",
+      "instruction_body_bytes": 7802280596,
+      "label": "qwen7b-layer-014-w4-pim_l1",
+      "cycle_reduction": 0.09551070729079336,
+      "speedup": 1.1055962829639598
+    }
+  ],
+  "resource_samples": 321,
+  "min_available_gib": 43.0674934387207,
+  "max_rss_plus_ram_gib": 3.0832234527915716,
+  "max_ram_mib": 234.1580057144165,
+  "experiment_definition_changed": false,
+  "old_large_inputs_rehashed": false
+}
