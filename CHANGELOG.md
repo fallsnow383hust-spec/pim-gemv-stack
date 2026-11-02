@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 32B 断点续传获准，本地前缀已校验
+
+服务器准备就绪，需一次终端身份验证；将从 43.47 GB 处补传，不重启旧服务或模型。[实验日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md) · [本地前缀回执](reports/qwen32b-capture-20261102/resume1-local-prefix.json)
+
 ## 2026-11-02 · 32B 上传中断，原接收服务退出
 
 服务器保留 43.47 / 65.54 GB，原服务随用户管理器退出，普通续传条件已不满足。模型参考和采样尚未开始。[现场及恢复条件](reports/qwen32b-capture-20261102/upload-interruption-20261102-1300.json) · [实验日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)

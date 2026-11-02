@@ -32,3 +32,6 @@
 20:04 北京时间。17 个分片、转换和 GGUF 头部均已验收。已首次部署模型服务并开始上传，最新助手为 continue-preparation-header-fix-1203-launch.json。此前下载与转换助手已正常退出。1202 时刻文件长度回执故障已修复，不要重复下载、转换或部署。用 model-upload-state 和服务器 model-receive-state 跟进接收，收满且两端 SHA 通过后才可验收模型传输。参考完成后独立验收，再进行已授权首条采样。原 24h 截止及全部守卫继续生效。
 
 北京时间 21:00 检查。SSH 上传连接重置；20:58 用户管理器停止了唯一接收服务。服务器保留 43,471,839,232 字节，原服务与桥均已退出，无 cgroup。waiting_upload 回执属于原进程。保留 once、模型 partial 及所有失败日志，不启动上传、模型服务、参考或采集。等待最新人类决策或原截止，仅在新情况通知；到期依原合同记录未完成并删除监测。见 upload-interruption-20261102-1300.json。
+
+
+北京时间 21:30 最新：用户“同意续传”，按 resume1-authorization.json、CHECKPOINT 和 resume1-deployment-check.json。新系统级接收器 pim-qwen32b-resume1-20261102.service 以 xfy 身份运行，等待管理员通过 Windows 入口 start-resume32b.cmd 仅启动一次。不要动账号 linger、cron、PAM 或授权规则，不需要再要求实验确认。原 user 服务 / once / 日志 / FIFO 全部保留。Windows 等待助手以 CHECKPOINT.resume_uploader_identity 的完整命令、CreationDate 和 StartTime UTC ticks 及 CPU 2 核验；不得并发发送。已重新验证电脑上 43,471,839,232 字节；这不是服务器新的摘要。等服务独立算出 resume1-prefix-verified.json，核对双方 SHA 与 resume1-prefix-agreement.json 才确认可写。新阶段请看 resume1-model-controller-identity.json、resume1-model-receive-state.json、resume1-model-stage-resources.jsonl、resume1-model-stage-state.json 及 resume1- 前缀的失败。model_resume1.live_state() 只读检查实际服务与进程；从新 once 启动至退出期间按既有约束观察。只有同一服务仍正常等待且两端无传输残留时可按授权用新日志接续发送，不得再次启动服务。原 24h 截止、严格数值失败和全部后续验收边界不变。

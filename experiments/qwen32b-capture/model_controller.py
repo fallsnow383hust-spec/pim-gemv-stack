@@ -20,10 +20,15 @@ PHASE='initializing'
 STOP=threading.Event()
 CG=None
 DEADLINE=0
+RESUME1=Path(__file__).name=='model_controller_resume1.py'
+
+
+def evidence(name):
+    return 'resume1-'+name if RESUME1 and '/' not in name else name
 
 
 def save(name,data):
-    p=ROOT/name;t=p.with_suffix(p.suffix+'.tmp')
+    p=ROOT/evidence(name);t=p.with_suffix(p.suffix+'.tmp')
     t.write_text(json.dumps(data,indent=2)+'\n');t.replace(p)
 
 
@@ -34,7 +39,7 @@ def snapshot(storage=False):
     events=dict(line.split() for line in r['events'].splitlines())
     assert int(events.get('oom',0))==0 and int(events.get('oom_kill',0))==0,'cgroup OOM event'
     r['limits']=limits
-    for p in [ROOT/'upload-bridge-identity.json',ROOT/'qwen32b-first-v1/bridge-identity.json']:
+    for p in [ROOT/evidence('upload-bridge-identity.json'),ROOT/'qwen32b-first-v1/bridge-identity.json']:
         if not p.exists():continue
         identity=json.loads(p.read_text());actual=proc(identity['pid'])
         if actual and actual['start_ticks']==identity['start_ticks'] and actual['pid'] not in seen:
@@ -49,6 +54,9 @@ def snapshot(storage=False):
         s=os.statvfs(ROOT);r['disk_available']=s.f_bavail*s.f_frsize
         assert r['new_persistent_bytes']<64*GIB,'server new persistent file cap'
         assert r['disk_available']>=32*GIB,'server disk free reserve'
+        if RESUME1:
+            from model_resume1 import disk_budget
+            disk_budget(ROOT,r['new_persistent_bytes'])
     assert time.time()<DEADLINE,'original 24h deadline'
     assert r['mem']['MemAvailable']>=32*GIB,'system memory reserve'
     assert r['swap_current']==0 and all(p.get('VmSwap',0)==0 for p in r['processes']),'swap'
@@ -67,7 +75,7 @@ def terminate_active():
 
 def watcher():
     last_storage=0
-    with (ROOT/'model-stage-resources.jsonl').open('x') as audit:
+    with (ROOT/evidence('model-stage-resources.jsonl')).open('x') as audit:
         while not STOP.is_set():
             try:
                 storage=time.time()-last_storage>=15
@@ -140,13 +148,18 @@ def receive(plan):
 def main():
     global CG,DEADLINE,PHASE
     assert ROOT.name=='qwen32b-capture-20261102-v1'
-    with (ROOT/'model-controller.once').open('x') as f:f.write(str(os.getpid()))
     os.sched_setaffinity(0,{2})
     DEADLINE=datetime.fromisoformat(json.loads((ROOT/'AUTHORIZATION.json').read_text())['deadline_utc']).timestamp()
     CG=Path('/sys/fs/cgroup')/next(x[3:].lstrip('/') for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))
-    assert CG.name=='pim-qwen32b-first-20261102.service'
+    if RESUME1:
+        from model_resume1 import preflight,UNIT
+        assert CG==Path('/sys/fs/cgroup/system.slice')/UNIT and os.getuid()==os.geteuid()==1001
+        preflight(ROOT)
+        signal.setitimer(signal.ITIMER_REAL, max(.001, DEADLINE-time.time()))
+    else:assert CG.name=='pim-qwen32b-first-20261102.service'
     assert {n:(CG/n).read_text().strip() for n in ['memory.high','memory.max','memory.swap.max']}=={'memory.high':str(6*GIB),'memory.max':str(7*GIB),'memory.swap.max':'0'}
     assert resource.getrlimit(resource.RLIMIT_AS)==(128*GIB,128*GIB)
+    with (ROOT/evidence('model-controller.once')).open('x') as f:f.write(str(os.getpid()))
     save('model-controller-identity.json',dict(identity=proc(os.getpid()),cgroup=str(CG),deadline_epoch=DEADLINE))
     expected={
         ROOT/'reference-build/stage510-decode':'04cbe439486dbcb660544eabd7a205a7b628564936757765411da41683d52e0f',
@@ -154,7 +167,13 @@ def main():
         ROOT/'source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so':'41fb6faa3851bbf7fd42326b64972ed55478f38ef8de47e7cc2e86ada41219e0'}
     for path,digest in expected.items():assert hashlib.sha256(path.read_bytes()).hexdigest()==digest,('frozen new binary SHA',str(path))
     threading.Thread(target=watcher,daemon=True).start()
-    model=receive(json.loads((ROOT/'model-transfer-plan.json').read_text()))
+    if RESUME1:
+        from model_resume1 import receive_existing
+        def phase(value):
+            global PHASE
+            PHASE=value
+        model=receive_existing(ROOT,save,snapshot,phase)
+    else:model=receive(json.loads((ROOT/'model-transfer-plan.json').read_text()))
     contract=json.loads((ROOT/'qwen32b-input-contract.json').read_text())
     assert contract['layers']==64 and len(contract['prompt_token_ids'])==55 and len(contract['teacher_token_ids'])==2
     (ROOT/'qwen32b-prompt.ids').write_text(' '.join(map(str,contract['prompt_token_ids']))+'\n')

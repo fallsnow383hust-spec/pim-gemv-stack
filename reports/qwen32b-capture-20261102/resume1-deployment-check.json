@@ -1,0 +1,72 @@
+{
+  "check": {
+    "mem_available": 61046665216,
+    "device": 66305,
+    "inode": 17200158,
+    "disk_free": 62973054976,
+    "remaining": 22064129984,
+    "projected_free": 40908924992,
+    "small_file_margin": 67108864,
+    "task_bytes": 43774443655,
+    "unit": "pim-qwen32b-resume1-20261102.service",
+    "user": 1001,
+    "command": [
+      "/usr/bin/systemd-run",
+      "--system",
+      "--unit=pim-qwen32b-resume1-20261102.service",
+      "--collect",
+      "--service-type=exec",
+      "--uid=1001",
+      "--gid=1001",
+      "-p",
+      "NoNewPrivileges=yes",
+      "-p",
+      "MemoryAccounting=yes",
+      "-p",
+      "MemoryHigh=6G",
+      "-p",
+      "MemoryMax=7G",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "CPUAffinity=2",
+      "-p",
+      "LimitAS=137438953472",
+      "-p",
+      "LimitCORE=0",
+      "-p",
+      "TasksMax=64",
+      "-p",
+      "KillMode=control-group",
+      "-p",
+      "TimeoutStopSec=10",
+      "-p",
+      "OOMPolicy=kill",
+      "-p",
+      "Restart=no",
+      "-p",
+      "RuntimeMaxSec=45957",
+      "-p",
+      "WorkingDirectory=/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1",
+      "/usr/bin/python3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller_resume1.py"
+    ],
+    "checked_at": 1793626113.5962884
+  },
+  "live_state": {
+    "status": "awaiting_system_service"
+  },
+  "fixture": [
+    "reject_prefix_mismatch",
+    "reject_wrong_offset_without_write",
+    "append_suffix_and_full_digest"
+  ],
+  "files": {
+    "fifo_upload_bridge_resume1.py": "b2433dd53eec2c5095a930d05fe316437ed8a33a270db309a4f5befdf07df54b",
+    "launch_resume1.py": "1f2519e72e134134e42b84ca66ae67b77ca8c5e75ad613ef3d1094478f15df11",
+    "model_controller_resume1.py": "dd83a55e71b9ee4dd1b23671fa3f46bd024b2c92dfdf538d67d65e6f985b70b7",
+    "model_resume1.py": "7d0ef58ff980afdc390933a73267b54a319d672309c14fc9520d5af957a1896a",
+    "resume1-authorization.json": "8035ea1a0f36bad7424b1874bc6fc0cc4d1c35e1483f1876466e021b2a19703e"
+  }
+}
