@@ -1,0 +1,1473 @@
+{
+  "status": "passed",
+  "limits": {
+    "memory.max": "67108864",
+    "memory.high": "50331648",
+    "memory.swap.max": "0"
+  },
+  "scope": "New synthetic 128 MiB file, whole-word and strided-page correctness under 64 MiB cgroup; not 32B residency certification",
+  "counts": {
+    "file_bytes": 134217728,
+    "all_words_checked": 16777216,
+    "strided_pages_checked": 32768,
+    "maxrss_kib": 42192,
+    "major_faults": 63216,
+    "minor_faults": 95
+  },
+  "before": {
+    "time": 1793586306.8525877,
+    "processes": [
+      {
+        "pid": 2899023,
+        "start_ticks": 179711060,
+        "pgid": 2899023,
+        "sid": 2899023,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+        "VmPeak": 32759808,
+        "VmSize": 32694272,
+        "VmRSS": 19075072,
+        "VmSwap": 0
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 49347182592
+    },
+    "memory_current": 7983104,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  },
+  "after": {
+    "time": 1793586310.0684226,
+    "processes": [
+      {
+        "pid": 2899023,
+        "start_ticks": 179711060,
+        "pgid": 2899023,
+        "sid": 2899023,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+        "VmPeak": 33128448,
+        "VmSize": 32632832,
+        "VmRSS": 19226624,
+        "VmSwap": 0
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 49366061056
+    },
+    "memory_current": 49549312,
+    "swap_current": 0,
+    "events": "low 0\nhigh 1132\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  },
+  "run": {
+    "command": [
+      "/usr/bin/time",
+      "-v",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin"
+    ],
+    "identity": {
+      "pid": 2899029,
+      "start_ticks": 179711076,
+      "pgid": 2899029,
+      "sid": 2899029,
+      "command": "",
+      "VmPeak": 167936,
+      "VmSize": 167936,
+      "VmRSS": 4096,
+      "VmSwap": 0
+    },
+    "started": 1793586306.9575093,
+    "samples": [
+      {
+        "time": 1793586306.9580233,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19128320,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "",
+            "VmPeak": 167936,
+            "VmSize": 167936,
+            "VmRSS": 4096,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49346772992
+        },
+        "memory_current": 8212480,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.0586846,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19124224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 4698112,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49349455872
+        },
+        "memory_current": 50003968,
+        "swap_current": 0,
+        "events": "low 0\nhigh 308\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.1589985,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19124224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 17186816,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49362509824
+        },
+        "memory_current": 50008064,
+        "swap_current": 0,
+        "events": "low 0\nhigh 339\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.2593071,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19136512,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 29855744,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365360640
+        },
+        "memory_current": 50012160,
+        "swap_current": 0,
+        "events": "low 0\nhigh 370\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.359798,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19140608,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42721280,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 49946624,
+        "swap_current": 0,
+        "events": "low 0\nhigh 403\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.4601653,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19144704,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 43061248,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50270208,
+        "swap_current": 0,
+        "events": "low 0\nhigh 445\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.5604644,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19148800,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 43139072,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50294784,
+        "swap_current": 0,
+        "events": "low 0\nhigh 487\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.6607692,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19148800,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 43229184,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50319360,
+        "swap_current": 0,
+        "events": "low 0\nhigh 529\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.761068,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19152896,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42934272,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50307072,
+        "swap_current": 0,
+        "events": "low 0\nhigh 572\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.8613706,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19156992,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42835968,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50065408,
+        "swap_current": 0,
+        "events": "low 0\nhigh 614\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586307.9616783,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19161088,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42852352,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50089984,
+        "swap_current": 0,
+        "events": "low 0\nhigh 656\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.0620933,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19161088,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42639360,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365733376
+        },
+        "memory_current": 50077696,
+        "swap_current": 0,
+        "events": "low 0\nhigh 699\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.1623874,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19165184,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 43028480,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365159936
+        },
+        "memory_current": 50319360,
+        "swap_current": 0,
+        "events": "low 0\nhigh 728\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.2626915,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19169280,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42860544,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365655552
+        },
+        "memory_current": 50294784,
+        "swap_current": 0,
+        "events": "low 0\nhigh 750\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.362978,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19177472,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42983424,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365159936
+        },
+        "memory_current": 50307072,
+        "swap_current": 0,
+        "events": "low 0\nhigh 771\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.4633029,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19177472,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42811392,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365159936
+        },
+        "memory_current": 50282496,
+        "swap_current": 0,
+        "events": "low 0\nhigh 793\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.5636032,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19177472,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42913792,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365655552
+        },
+        "memory_current": 50294784,
+        "swap_current": 0,
+        "events": "low 0\nhigh 814\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.6639025,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19181568,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 43016192,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365159936
+        },
+        "memory_current": 50307072,
+        "swap_current": 0,
+        "events": "low 0\nhigh 835\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.7642233,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19185664,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42831872,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365655552
+        },
+        "memory_current": 50282496,
+        "swap_current": 0,
+        "events": "low 0\nhigh 857\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.8645382,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19202048,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42962944,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365655552
+        },
+        "memory_current": 50294784,
+        "swap_current": 0,
+        "events": "low 0\nhigh 878\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586308.9648614,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19206144,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42766336,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365159936
+        },
+        "memory_current": 50266112,
+        "swap_current": 0,
+        "events": "low 0\nhigh 900\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.0651445,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19206144,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42885120,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365786624
+        },
+        "memory_current": 50278400,
+        "swap_current": 0,
+        "events": "low 0\nhigh 921\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.1654153,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19206144,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42991616,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49365786624
+        },
+        "memory_current": 50290688,
+        "swap_current": 0,
+        "events": "low 0\nhigh 942\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.2656908,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19210240,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42790912,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50266112,
+        "swap_current": 0,
+        "events": "low 0\nhigh 964\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.3659894,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19214336,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42909696,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50278400,
+        "swap_current": 0,
+        "events": "low 0\nhigh 985\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.466276,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19218432,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 43003904,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50290688,
+        "swap_current": 0,
+        "events": "low 0\nhigh 1006\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.5665963,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19218432,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42823680,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50266112,
+        "swap_current": 0,
+        "events": "low 0\nhigh 1028\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.6668856,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19222528,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42926080,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50278400,
+        "swap_current": 0,
+        "events": "low 0\nhigh 1049\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.7671955,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19226624,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42733568,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50253824,
+        "swap_current": 0,
+        "events": "low 0\nhigh 1071\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.8674731,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19230720,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42852352,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50266112,
+        "swap_current": 0,
+        "events": "low 0\nhigh 1092\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793586309.967765,
+        "processes": [
+          {
+            "pid": 2899023,
+            "start_ticks": 179711060,
+            "pgid": 2899023,
+            "sid": 2899023,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager_gate.py ",
+            "VmPeak": 32894976,
+            "VmSize": 32894976,
+            "VmRSS": 19230720,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899029,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/usr/bin/time -v /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 2846720,
+            "VmSize": 2846720,
+            "VmRSS": 1716224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2899030,
+            "start_ticks": 179711076,
+            "pgid": 2899029,
+            "sid": 2899029,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin ",
+            "VmPeak": 136916992,
+            "VmSize": 136916992,
+            "VmRSS": 42967040,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49366061056
+        },
+        "memory_current": 50278400,
+        "swap_current": 0,
+        "events": "low 0\nhigh 1113\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      }
+    ],
+    "returncode": 0,
+    "ended": 1793586310.0678828,
+    "stdout": "{\"file_bytes\":134217728,\"all_words_checked\":16777216,\"strided_pages_checked\":32768,\"maxrss_kib\":42192,\"major_faults\":63216,\"minor_faults\":95}\n",
+    "stderr": "\tCommand being timed: \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-probe /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/pager-fixture.bin\"\n\tUser time (seconds): 0.07\n\tSystem time (seconds): 0.63\n\tPercent of CPU this job got: 22%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:03.09\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 42192\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 63216\n\tMinor (reclaiming a frame) page faults: 104\n\tVoluntary context switches: 63373\n\tInvoluntary context switches: 106\n\tSwaps: 0\n\tFile system inputs: 505728\n\tFile system outputs: 262152\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+  }
+}

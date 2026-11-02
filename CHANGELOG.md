@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 32B采集准备已授权，Pin与限驻留微型gate通过
+
+用户确认24h输入准备/首条采样范围及新增模型存储额度，实际RAM与零swap不放宽。Pin在AS128 GiB和64 GiB虚拟预留下通过；128 MiB合成文件在64 MiB cgroup下全数据校验通过，均非32B模型验收。官方固定版本分片开始顺序下载与SHA校验；转换、采集兼容和数值gate待完成，不启动正式时序矩阵。[检查点](reports/qwen32b-capture-20261102/CHECKPOINT.json)；[日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)。
+
 ## 2026-11-02 · 32B限驻留加载与在线采样去重方案
 
 形成首选路线：单份磁盘BF16模型、完整VA映射但关闭全文件预取、cgroup限实际内存、全模型执行而只保存样本/连续预热并集。原选层不变，离线并集为25个层区间＋两个head/tail及入口，压缩trace约2.669 GiB仅为外推。提议服务器模型及工具64 GiB、磁盘保留32 GiB、采集AS候选128 GiB、本地模型准备136 GiB；实际RAM8 GiB/系统余量32 GiB/swap0保持，新增额度未批准。已形成改动点、转换/Pin/数值/流式校验gate及24h准备采集预算，不启动正式实验。内容提交9e867045，普通push网络失败，本地已保存、GitHub未同步。[方案](reports/qwen32b-capture-solution-20261102/SOLUTION.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-solution.md)。

@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "binaries": {
+    "capture-build/stage513-decode": {
+      "bytes": 6533720,
+      "sha256": "a120c9b22f096770f1e1814b47faff17eb1e55d1bf6708e954ad5a0915c7adb1"
+    },
+    "reference-build/stage510-decode": {
+      "bytes": 6133016,
+      "sha256": "04cbe439486dbcb660544eabd7a205a7b628564936757765411da41683d52e0f"
+    },
+    "source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so": {
+      "bytes": 2116712,
+      "sha256": "41fb6faa3851bbf7fd42326b64972ed55478f38ef8de47e7cc2e86ada41219e0"
+    }
+  },
+  "resource": {
+    "time": 1793587765.8591993,
+    "processes": [
+      {
+        "pid": 2899586,
+        "start_ticks": 179832801,
+        "pgid": 2899586,
+        "sid": 2899586,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/build_isolated.py ",
+        "VmPeak": 45875200,
+        "VmSize": 42221568,
+        "VmRSS": 29372416,
+        "VmSwap": 0
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 49277661184
+    },
+    "memory_current": 312098816,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  }
+}

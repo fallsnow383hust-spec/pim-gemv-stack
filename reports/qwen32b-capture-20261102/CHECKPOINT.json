@@ -1,0 +1,22 @@
+{
+  "status": "preparing",
+  "authorization": "AUTHORIZATION.json",
+  "model_download_started": true,
+  "capture_started": false,
+  "formal_timing_started": false,
+  "gates": {
+    "pin_finite_128g": "passed",
+    "pin_plus_64g_va": "passed",
+    "pager_128m_under_64m": "passed",
+    "conversion": "passed synthetic primitive + pinned tokenizer",
+    "small_capture_compatibility": "v1 rejected before ROI due missing enable environment; v2 running within original deadline",
+    "numeric_32b": "pending",
+    "isolated_build": "passed",
+    "loader_small_reference": "passed 147456 logits bytewise"
+  },
+  "download_checkpoint": "download-state.json",
+  "deadline_utc": "2026-11-03T02:14:30.601063+00:00",
+  "updated": 1793589110.3390193,
+  "model_download_checkpoint": "download-state.json",
+  "collector_checkpoint": "small-compat-v2-transport.json"
+}

@@ -1,0 +1,5 @@
+{
+  "at": 1793587078.0900393,
+  "failure": "Overstrict added-token assumption: tool_call tokens are USER_DEFINED; FIM tokens are control by pinned heuristic. Primitive BF16 and exact GGUF fixture already passed.",
+  "correction": "Execute pinned does_token_look_special and preserve pinned USER_DEFINED normalization; fresh fixture directory; no model conversion attempted."
+}

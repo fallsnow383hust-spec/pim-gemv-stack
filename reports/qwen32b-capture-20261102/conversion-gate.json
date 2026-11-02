@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "at": 1793587079.1462357,
+  "finite_bf16_values_checked": 65280,
+  "byte_equal_gguf": true,
+  "tokenizer": {
+    "pre": "qwen2",
+    "vocab_size": 152064,
+    "normal_tokens": 151643,
+    "special_ids": {
+      "eos": 151645,
+      "pad": 151643,
+      "bos": 151643
+    }
+  },
+  "resource": {
+    "at": 1793587079.1477356,
+    "pid": 45468,
+    "available": 8603820032,
+    "rss": 120487936,
+    "peak_rss": 157249536,
+    "disk_free": 821180203008
+  },
+  "scope": "bounded conversion primitive and pinned writer/tokenizer compatibility; actual 771 tensor conversion still pending"
+}

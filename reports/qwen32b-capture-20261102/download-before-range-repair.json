@@ -1,0 +1,87 @@
+{
+  "started": 1793586750.3160877,
+  "completed": {
+    "model-00001-of-00017.safetensors": {
+      "bytes": 3916539832,
+      "sha256": "fa006a0382517a4e9a8781d8e7d3405cd6bdd1b9100fb344d73f925b7da9341c",
+      "verified_at": 1793587860.3438277
+    },
+    "model-00002-of-00017.safetensors": {
+      "bytes": 3900847496,
+      "sha256": "0d7f28a4ba7135c2c8365016170cfa25723f65ec41e32ec9a3c81746e4395615",
+      "verified_at": 1793588931.5918171
+    }
+  },
+  "events": [
+    {
+      "at": 1793586920.2321615,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1627389952
+    },
+    {
+      "at": 1793586992.9648964,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1937768448
+    },
+    {
+      "at": 1793587112.0941665,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2290089984
+    },
+    {
+      "at": 1793587401.1819682,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2606091547
+    },
+    {
+      "at": 1793587502.9924757,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2842336677
+    },
+    {
+      "at": 1793587811.618117,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 3295094376
+    },
+    {
+      "at": 1793588585.9198546,
+      "file": "model-00002-of-00017.safetensors",
+      "error": "OSError: HTTP body ended early; retain partial and resume",
+      "bytes": 518887418
+    },
+    {
+      "at": 1793588652.779808,
+      "file": "model-00002-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 793632399
+    },
+    {
+      "at": 1793588759.3044286,
+      "file": "model-00002-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1417064358
+    }
+  ],
+  "status": "running",
+  "pid": 6520,
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "current": "model-00003-of-00017.safetensors",
+  "current_bytes": 1302761772,
+  "current_size": 3900847480,
+  "attempt": 1,
+  "resource": {
+    "at": 1793589020.9859936,
+    "pid": 6520,
+    "available": 10438426624,
+    "rss": 30130176,
+    "peak_rss": 46923776,
+    "disk_free": 813221101568
+  },
+  "updated": 1793589020.9859936
+}

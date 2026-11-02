@@ -1,0 +1,43 @@
+{
+  "schema": "qwen32b-capture-authorization-v1",
+  "authorized": true,
+  "user_reply": "确认",
+  "authorization_context": "Accepted table and 24h scope in preceding assistant proposal: compatibility gates and first 32B sampled input; no formal timing matrix.",
+  "recorded_at_utc": "2026-11-02T02:14:30.601063+00:00",
+  "deadline_utc": "2026-11-03T02:14:30.601063+00:00",
+  "start_head": "16ecf9c115bbbd5c079845292984b218c5d3bdc8",
+  "limits": {
+    "local_model_preparation_cap_gib": 136,
+    "local_conversion_tree_rss_target_gib": 1,
+    "local_available_physical_min_gib": 8,
+    "server_model_storage_cap_gib": 64,
+    "server_min_free_disk_gib": 32,
+    "capture_address_space_candidate_gib": 128,
+    "address_space_gate": "First a tiny Pin program under this finite cap. If insufficient, reject; do not silently remove the limit.",
+    "task_rss_plus_ram_cap_gib": 8,
+    "cgroup_memory_high_gib": 6,
+    "cgroup_memory_max_gib": 7,
+    "cgroup_memory_swap_max_bytes": 0,
+    "mem_available_min_gib": 32,
+    "ram_workspace_max_mib": 512,
+    "single_trace_cache_max_mib": 384,
+    "local_trace_cap_gib": 8,
+    "input_cpu": 2,
+    "replay_cpu": 6,
+    "tiny_pin_probe_seconds": 30,
+    "small_compatibility_gate_minutes": 30,
+    "model_conversion_hours": 6,
+    "reference_32b_hours": 2,
+    "capture_hours": 6,
+    "preparation_and_first_capture_total_hours": 24,
+    "resource_microbenchmark_not_run": true
+  },
+  "model_revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "prohibitions": [
+    "No Stage541/542 restart",
+    "No quantization/GPU/model/window/layer expansion",
+    "No old model/trace payload scan or hash",
+    "No historical deletion",
+    "No automatic limit raise; failed Pin128GiB gate blocks dependent capture"
+  ]
+}

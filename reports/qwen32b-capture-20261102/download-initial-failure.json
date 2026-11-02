@@ -1,0 +1,42 @@
+{
+  "started": 1793586750.3160877,
+  "completed": {},
+  "events": [
+    {
+      "at": 1793586920.2321615,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1627389952
+    },
+    {
+      "at": 1793586992.9648964,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1937768448
+    },
+    {
+      "at": 1793587112.0941665,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2290089984
+    }
+  ],
+  "status": "failed",
+  "pid": 33060,
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "current": "model-00001-of-00017.safetensors",
+  "current_bytes": 2264924160,
+  "current_size": 3916539832,
+  "attempt": 3,
+  "resource": {
+    "at": 1793587065.5178742,
+    "pid": 33060,
+    "available": 9260326912,
+    "rss": 38232064,
+    "peak_rss": 46624768,
+    "disk_free": 821189079040
+  },
+  "updated": 1793587065.5178742,
+  "failure": "TimeoutError('The read operation timed out')",
+  "ended": 1793587112.0969145
+}

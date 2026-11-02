@@ -1,0 +1,35 @@
+{
+  "old-symbols": [
+    "000000000072b380 T pim_native_gemv",
+    "000000000072b9a0 T pim_native_register_emulator",
+    "000000000072aa60 T stage512_native_gemv_calls",
+    "000000000072a6e0 T stage512_native_gemv_enabled",
+    "00000000004bbc4a t stage512_native_gemv_enabled.cold",
+    "000000000072a7d0 T stage512_native_gemv_execute",
+    "000000000072aa70 T stage512_native_gemv_markers",
+    "000000000072a630 T stage512_native_gemv_requested",
+    "00000000004bbc33 t stage512_native_gemv_requested.cold",
+    "000000000097def0 b guard variable for stage512_native_gemv_requested::enabled",
+    "000000000097dee8 b stage512_native_gemv_enabled::registered",
+    "000000000097def8 b stage512_native_gemv_requested::enabled"
+  ],
+  "old-register-asm": "\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-build-v1/llama-build/stage513-decode\uff1a     \u6587\u4ef6\u683c\u5f0f elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .plt.got:\n\nDisassembly of section .text:\n\n000000000072b9a0 <pim_native_register_emulator>:\n  72b9a0:\tc3                   \tret\n\nDisassembly of section .fini:\n",
+  "new-symbols": [
+    "000000000072b600 T pim_native_gemv",
+    "000000000072bc20 T pim_native_register_emulator",
+    "000000000072ace0 T stage512_native_gemv_calls",
+    "000000000072a960 T stage512_native_gemv_enabled",
+    "00000000004bbcfe t stage512_native_gemv_enabled.cold",
+    "000000000072aa50 T stage512_native_gemv_execute",
+    "000000000072acf0 T stage512_native_gemv_markers",
+    "000000000072a8b0 T stage512_native_gemv_requested",
+    "00000000004bbce7 t stage512_native_gemv_requested.cold",
+    "000000000097def0 b guard variable for stage512_native_gemv_requested::enabled",
+    "000000000097dee8 b stage512_native_gemv_enabled::registered",
+    "000000000097def8 b stage512_native_gemv_requested::enabled"
+  ],
+  "new-register-asm": "\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode\uff1a     \u6587\u4ef6\u683c\u5f0f elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .plt.got:\n\nDisassembly of section .text:\n\n000000000072bc20 <pim_native_register_emulator>:\n  72bc20:\tc3                   \tret\n\nDisassembly of section .fini:\n",
+  "source/integrations/llama_cpp/stage512/stage512_native.cpp": "#include \"stage512_native.h\"\n#include \"pim_native.h\"\n\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n\nextern \"C\" {\nuint64_t pim_native_emulation_count = 0;\nuint64_t pim_native_emulation_ready = 0;\n}\n\nnamespace {\nuint64_t completed_calls = 0;\nuint64_t completed_markers = 0;\n\n[[noreturn]] void fail(const char *reason) {\n    std::fprintf(stderr, \"Stage 5.12 native GEMV refused execution: %s\\n\", reason);\n    std::abort();\n}\n\nint requested() {\n    const char *value = std::getenv(\"PIM_STAGE512_NATIVE_GEMV\");\n    if (!value || std::strcmp(value, \"0\") == 0) return 0;\n    if (std::strcmp(value, \"1\") == 0) return 1;\n    fail(\"PIM_STAGE512_NATIVE_GEMV must be absent, 0, or 1\");\n}\n}\n\nextern \"C\" int stage512_native_gemv_requested(void) {\n    static const int enabled = requested();\n    return enabled;\n}\n\nextern \"C\" int stage512_native_gemv_enabled(void) {\n    if (!stage512_native_gemv_requested()) return 0;\n    static bool registered = false;\n    if (!registered) {\n        pim_native_register_emulator(&pim_native_emulation_count, &pim_native_emulation_ready);\n        registered = true;\n    }\n    if (pim_native_emulation_ready != STAGE512_EMULATION_READY)\n        fail(\"the v12 native-PIM DBI functional emulator did not establish its ready handshake; bare marker NOPs are not GEMV\");\n    return 1;\n}\n\nextern \"C\" void stage512_native_gemv_execute(const pim_trace_gemv_descriptor *d) {\n    if (!stage512_native_gemv_enabled()) fail(\"native GEMV called while the optional path is disabled\");\n    if (!d || d->abi_version != PIM_TRACE_ABI_VERSION || d->struct_bytes != sizeof(*d))\n        fail(\"invalid whole-GEMV descriptor ABI\");\n    if (!d->matrix_va || !d->vector_va || !d->result_va || !d->m || !d->k ||\n        d->beta != 0 || d->result_storage != PIM_TRACE_RESULT_FP32 || d->accumulator_pairs != 4)\n        fail(\"initial LLM native route requires beta=0, FP32 output and four ZMM accumulator pairs\");\n    if (d->ldm_elements < d->m || d->ldm_elements % 32 || d->m % 32)\n        fail(\"LLM native route requires M and LDM divisible by 32; arbitrary-M scratch padding is not established\");\n    const PimNativeArgs args{\n        reinterpret_cast<const uint16_t *>(static_cast<uintptr_t>(d->matrix_va)),\n        reinterpret_cast<const uint16_t *>(static_cast<uintptr_t>(d->vector_va)),\n        reinterpret_cast<float *>(static_cast<uintptr_t>(d->result_va)),\n        d->m, d->k, d->ldm_elements, d->accumulator_pairs};\n    const uint64_t expected = (static_cast<uint64_t>(d->m) + 31) / 32 *\n                              ((static_cast<uint64_t>(d->k) + 31) / 32);\n    const uint64_t before = pim_native_emulation_count;\n    if (pim_native_gemv(&args) != 0) fail(\"native assembly rejected validated arguments\");\n    if (pim_native_emulation_count < before || pim_native_emulation_count - before != expected)\n        fail(\"per-GEMV functional-emulation count mismatch; output is not allowed to reach the model\");\n    ++completed_calls;\n    completed_markers += expected;\n}\n\nextern \"C\" uint64_t stage512_native_gemv_calls(void) { return completed_calls; }\nextern \"C\" uint64_t stage512_native_gemv_markers(void) { return completed_markers; }\n",
+  "source/integrations/llama_cpp/stage512/stage512_native.h": "#ifndef STAGE512_NATIVE_H\n#define STAGE512_NATIVE_H\n\n#include \"pim_trace_marker.h\"\n#include <stdint.h>\n\n#define STAGE512_EMULATION_READY UINT64_C(0x50494d4e41543132)\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\nextern uint64_t pim_native_emulation_ready;\n/* Default off; explicit PIM_STAGE512_NATIVE_GEMV=1 requires the DBI handshake.\n * An invalid environment value aborts rather than silently selecting a path. */\nint stage512_native_gemv_requested(void);\nint stage512_native_gemv_enabled(void);\nvoid stage512_native_gemv_execute(const pim_trace_gemv_descriptor *descriptor);\nuint64_t stage512_native_gemv_calls(void);\nuint64_t stage512_native_gemv_markers(void);\n#ifdef __cplusplus\n}\n#endif\n#endif\n",
+  "source/integrations/champsim/pim_mix_tracer_v12.cpp": "// Opt-in native PIM frontend. The original v10 collector retains its ABI and\n// whole-GEMV suppression behavior; only this separate tool enables per-op PIM.\n#define PIM_NATIVE_STAGE512 1\n#include \"../pim_native/emulation.cpp\"\n#include \"pim_mix_tracer_v10.cpp\"\n"
+}

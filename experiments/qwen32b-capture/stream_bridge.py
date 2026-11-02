@@ -1,0 +1,53 @@
+"""Remote bounded FIFO -> framed gzip transport. No trace disk files."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import resource
+import struct
+import sys
+import threading
+import zlib
+
+FRAME=struct.Struct('!BII32s')
+
+
+def main():
+    root=Path(sys.argv[1]).resolve();names=sys.argv[2:]
+    assert root.parent.name=='qwen32b-capture-20261102-v1'
+    assert 1<=len(names)<=2 and all(n in ('selected','full') for n in names)
+    resource.setrlimit(resource.RLIMIT_AS,(1024**3,1024**3));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    os.sched_setaffinity(0,{2})
+    q=queue.Queue(maxsize=128) # each item <=128 KiB: <=16 MiB queue
+    results={};errors=[]
+    def reader(sid,name):
+        try:
+            plain=hashlib.sha256();compressed=hashlib.sha256();raw_bytes=0;gzip_bytes=0;seq=0
+            zipper=zlib.compressobj(1,zlib.DEFLATED,31)
+            with (root/(name+'.fifo')).open('rb',buffering=0) as f:
+                while b:=f.read(64*1024):
+                    plain.update(b);raw_bytes+=len(b);out=zipper.compress(b)
+                    if out:
+                        assert len(out)<=128*1024
+                        compressed.update(out);gzip_bytes+=len(out);q.put((sid,seq,out));seq+=1
+            out=zipper.flush();assert len(out)<=128*1024
+            if out:compressed.update(out);gzip_bytes+=len(out);q.put((sid,seq,out));seq+=1
+            results[name]=dict(frames=seq,plain_bytes=raw_bytes,plain_sha256=plain.hexdigest(),gzip_bytes=gzip_bytes,gzip_sha256=compressed.hexdigest())
+        except BaseException as e:errors.append(dict(stream=name,error=repr(e)))
+        finally:q.put((sid,-1,b''))
+    for sid,name in enumerate(names):threading.Thread(target=reader,args=(sid,name),daemon=True).start()
+    def emit(sid,seq,data):
+        sys.stdout.buffer.write(FRAME.pack(sid,seq,len(data),hashlib.sha256(data).digest()))
+        sys.stdout.buffer.write(data);sys.stdout.buffer.flush()
+    emit(254,0,json.dumps(dict(protocol='qwen32b-gzip-frames-v1',streams=names,queue_max_bytes=16*1024*1024)).encode())
+    ended=0
+    while ended<len(names):
+        sid,seq,data=q.get()
+        if seq==-1:ended+=1;continue
+        emit(sid,seq,data)
+    emit(255,0,json.dumps(dict(status='failed' if errors else 'complete',streams=results,errors=errors)).encode())
+    if errors:raise SystemExit(2)
+
+
+if __name__=='__main__':main()

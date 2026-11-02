@@ -1,0 +1,3905 @@
+{
+  "status": "passed",
+  "tool_hashes": {
+    "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin": "ad8d05780cbd77bd1fee2503c6797c78193a79f37f5dd6ec386804c5fffec323",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so": "742e9a1daa986d58799476a2854603286e8a38795ff02915cc3ec95814bb1616"
+  },
+  "scope": "Pin startup plus 64 GiB PROT_NONE address reservation only; no model, residency or numeric certification",
+  "startup": {
+    "command": [
+      "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin",
+      "-t",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so",
+      "-native_boundaries",
+      "1",
+      "-t",
+      "1000000",
+      "-o",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl",
+      "-marker_output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl",
+      "--",
+      "/bin/sleep",
+      "2"
+    ],
+    "identity": {
+      "pid": 2898794,
+      "start_ticks": 179679247,
+      "pgid": 2898794,
+      "sid": 2898794,
+      "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+      "VmPeak": 110788608,
+      "VmSize": 110788608,
+      "VmRSS": 6782976,
+      "VmSwap": 0
+    },
+    "started": 1793585988.6727483,
+    "samples": [
+      {
+        "time": 1793585988.6729488,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19398656,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 110788608,
+            "VmSize": 110788608,
+            "VmRSS": 6782976,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49404059648
+        },
+        "memory_current": 13864960,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585988.7733333,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19398656,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1284116480,
+            "VmSize": 1284116480,
+            "VmRSS": 96534528,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49309794304
+        },
+        "memory_current": 123736064,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585988.8737118,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19402752,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1298796544,
+            "VmSize": 1298796544,
+            "VmRSS": 108167168,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49297899520
+        },
+        "memory_current": 135327744,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585988.9740787,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19402752,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1298796544,
+            "VmSize": 1298796544,
+            "VmRSS": 110829568,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49295421440
+        },
+        "memory_current": 137768960,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.0744503,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19402752,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1298804736,
+            "VmSize": 1298804736,
+            "VmRSS": 111857664,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49294430208
+        },
+        "memory_current": 138944512,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.174824,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19402752,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1298898944,
+            "VmSize": 1298898944,
+            "VmRSS": 113475584,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49292943360
+        },
+        "memory_current": 140386304,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.2753003,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19410944,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1311825920,
+            "VmSize": 1311825920,
+            "VmRSS": 116936704,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49289605120
+        },
+        "memory_current": 143536128,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.3757546,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19410944,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1311846400,
+            "VmSize": 1311846400,
+            "VmRSS": 117829632,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49288613888
+        },
+        "memory_current": 144502784,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.477041,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19415040,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1311846400,
+            "VmSize": 1311846400,
+            "VmRSS": 118865920,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49287622656
+        },
+        "memory_current": 145018880,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.577418,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19419136,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1311846400,
+            "VmSize": 1311846400,
+            "VmRSS": 123731968,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49284153344
+        },
+        "memory_current": 148885504,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.6777554,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19427328,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1317171200,
+            "VmSize": 1316175872,
+            "VmRSS": 127180800,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49280614400
+        },
+        "memory_current": 153407488,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.7797496,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19431424,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1329983488,
+            "VmSize": 1329983488,
+            "VmRSS": 131571712,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49277067264
+        },
+        "memory_current": 162000896,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.88012,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19431424,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1330118656,
+            "VmSize": 1330118656,
+            "VmRSS": 133222400,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49275580416
+        },
+        "memory_current": 163676160,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585989.9804916,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19435520,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1330118656,
+            "VmSize": 1330118656,
+            "VmRSS": 136704000,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49272111104
+        },
+        "memory_current": 166297600,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.0808556,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19435520,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1330118656,
+            "VmSize": 1330118656,
+            "VmRSS": 138305536,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49271119872
+        },
+        "memory_current": 167874560,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.1815398,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19439616,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1330135040,
+            "VmSize": 1330135040,
+            "VmRSS": 140607488,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49268641792
+        },
+        "memory_current": 169697280,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.282418,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19443712,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1330135040,
+            "VmSize": 1330135040,
+            "VmRSS": 141864960,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49269456896
+        },
+        "memory_current": 170582016,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.3827517,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19447808,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1330135040,
+            "VmSize": 1330135040,
+            "VmRSS": 143605760,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49267499008
+        },
+        "memory_current": 172134400,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.4837456,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19447808,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 147177472,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49264029696
+        },
+        "memory_current": 175697920,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.5841067,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19447808,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 149336064,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49262202880
+        },
+        "memory_current": 177725440,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.6844728,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19456000,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 151097344,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49258733568
+        },
+        "memory_current": 179474432,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.7877562,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19460096,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 153636864,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49258237952
+        },
+        "memory_current": 181891072,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.8881192,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19460096,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 155471872,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49256255488
+        },
+        "memory_current": 183656448,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585990.9884849,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19460096,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 157319168,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49254768640
+        },
+        "memory_current": 185683968,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.0888438,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19464192,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 160567296,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49250803712
+        },
+        "memory_current": 188829696,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.1892116,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19468288,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1346912256,
+            "VmSize": 1346912256,
+            "VmRSS": 163508224,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49248735232
+        },
+        "memory_current": 191393792,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.2904186,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19472384,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 165318656,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49244770304
+        },
+        "memory_current": 193155072,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.390752,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19476480,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 169701376,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49242292224
+        },
+        "memory_current": 197476352,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.4911137,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19476480,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 171290624,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49240805376
+        },
+        "memory_current": 199090176,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.5937543,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19480576,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 173477888,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49238327296
+        },
+        "memory_current": 201240576,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.6941223,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19484672,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 176001024,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49236840448
+        },
+        "memory_current": 203599872,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.7944965,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19484672,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 177897472,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49234857984
+        },
+        "memory_current": 205320192,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.8948696,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19488768,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585991.9958248,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19488768,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.0968456,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19501056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.1978521,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19509248,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.2988331,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19509248,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.39981,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19509248,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.5007951,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19509248,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.601782,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19517440,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.7027686,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19521536,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.803737,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19529728,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585992.9046972,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19533824,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.0056376,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19533824,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.1065805,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19537920,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.2075272,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19542016,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231704064
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.3084826,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19546112,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.4094102,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19546112,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.5103462,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19550208,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.6112792,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19554304,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.7122097,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19558400,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.813145,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19558400,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180121600,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585993.9147675,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19558400,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363689472,
+            "VmRSS": 180187136,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49231720448
+        },
+        "memory_current": 207626240,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.0151434,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33288192,
+            "VmRSS": 19562496,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898794,
+            "start_ticks": 179679247,
+            "pgid": 2898794,
+            "sid": 2898794,
+            "command": "/bin/sleep 2 ",
+            "VmPeak": 1363689472,
+            "VmSize": 1363673088,
+            "VmRSS": 182259712,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898796,
+            "start_ticks": 179679250,
+            "pgid": 2898796,
+            "sid": 2898794,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898794 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/probe-markers.jsonl -- /bin/sleep 2 ",
+            "VmPeak": 288718848,
+            "VmSize": 288718848,
+            "VmRSS": 24363008,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49230233600
+        },
+        "memory_current": 209723392,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      }
+    ],
+    "returncode": 0,
+    "ended": 1793585994.1152837,
+    "stdout": "",
+    "stderr": ""
+  },
+  "reservation": {
+    "command": [
+      "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin",
+      "-t",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so",
+      "-native_boundaries",
+      "1",
+      "-t",
+      "1000000",
+      "-o",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl",
+      "-marker_output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl",
+      "--",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe"
+    ],
+    "identity": {
+      "pid": 2898806,
+      "start_ticks": 179679802,
+      "pgid": 2898806,
+      "sid": 2898806,
+      "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+      "VmPeak": 110788608,
+      "VmSize": 110788608,
+      "VmRSS": 2465792,
+      "VmSwap": 0
+    },
+    "started": 1793585994.2228305,
+    "samples": [
+      {
+        "time": 1793585994.2234206,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19886080,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 110788608,
+            "VmSize": 110788608,
+            "VmRSS": 2465792,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49316032512
+        },
+        "memory_current": 29356032,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.323886,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19890176,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1244696576,
+            "VmSize": 1244696576,
+            "VmRSS": 100171776,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49304633344
+        },
+        "memory_current": 135254016,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.4245267,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19890176,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1255182336,
+            "VmSize": 1255182336,
+            "VmRSS": 108859392,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49296703488
+        },
+        "memory_current": 143745024,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.5254076,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19894272,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1255182336,
+            "VmSize": 1255182336,
+            "VmRSS": 110665728,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49295437824
+        },
+        "memory_current": 145317888,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.6257615,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19902464,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1255190528,
+            "VmSize": 1255190528,
+            "VmRSS": 111800320,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49293455360
+        },
+        "memory_current": 146501632,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.7267554,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19906560,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1265905664,
+            "VmSize": 1265905664,
+            "VmRSS": 113922048,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49291472896
+        },
+        "memory_current": 148656128,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.8271182,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19910656,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1265905664,
+            "VmSize": 1265905664,
+            "VmRSS": 117108736,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49288998912
+        },
+        "memory_current": 151699456,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585994.9289496,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19910656,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1265917952,
+            "VmSize": 1265917952,
+            "VmRSS": 117686272,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49288503296
+        },
+        "memory_current": 152039424,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.029315,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19914752,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1265917952,
+            "VmSize": 1265917952,
+            "VmRSS": 118358016,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49288007680
+        },
+        "memory_current": 152469504,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.1296864,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19922944,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 1276227584,
+            "VmSize": 1271541760,
+            "VmRSS": 122884096,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49284042752
+        },
+        "memory_current": 156176384,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.230054,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19922944,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124588032,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282199552
+        },
+        "memory_current": 157810688,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.331365,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19927040,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 157806592,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.4324713,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19931136,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 157806592,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.533511,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19935232,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158068736,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.634516,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19943424,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.7354994,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19943424,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.8364608,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19947520,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585995.937428,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19947520,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.0384295,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19955712,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.1394289,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19963904,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.2403965,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19963904,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.34135,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19968000,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.4422827,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19972096,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.5432117,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19972096,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.6441543,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19976192,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.7451127,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19980288,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.8460684,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19984384,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585996.9470174,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19988480,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585997.0479956,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 19992576,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585997.148935,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 20000768,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      },
+      {
+        "time": 1793585997.2499065,
+        "processes": [
+          {
+            "pid": 2898793,
+            "start_ticks": 179679241,
+            "pgid": 2898793,
+            "sid": 2898793,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+            "VmPeak": 35123200,
+            "VmSize": 33480704,
+            "VmRSS": 20000768,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898806,
+            "start_ticks": 179679802,
+            "pgid": 2898806,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 69991157760,
+            "VmSize": 69991157760,
+            "VmRSS": 124973056,
+            "VmSwap": 0
+          },
+          {
+            "pid": 2898808,
+            "start_ticks": 179679805,
+            "pgid": 2898808,
+            "sid": 2898806,
+            "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 2898806 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -t 1000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-native.jsonl -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reserve-probe ",
+            "VmPeak": 288649216,
+            "VmSize": 288649216,
+            "VmRSS": 24383488,
+            "VmSwap": 0
+          }
+        ],
+        "mem": {
+          "MemTotal": 65817497600,
+          "MemAvailable": 49282162688
+        },
+        "memory_current": 158064640,
+        "swap_current": 0,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+      }
+    ],
+    "returncode": 0,
+    "ended": 1793585997.3501577,
+    "stdout": "reserved_bytes=68719476736 address=0x74b02d000000\n",
+    "stderr": ""
+  },
+  "after": {
+    "time": 1793585997.3506436,
+    "processes": [
+      {
+        "pid": 2898793,
+        "start_ticks": 179679241,
+        "pgid": 2898793,
+        "sid": 2898793,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/gate_probe.py ",
+        "VmPeak": 35123200,
+        "VmSize": 33480704,
+        "VmRSS": 20004864,
+        "VmSwap": 0
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 49330733056
+    },
+    "memory_current": 27676672,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  }
+}

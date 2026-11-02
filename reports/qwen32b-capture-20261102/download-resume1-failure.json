@@ -1,0 +1,54 @@
+{
+  "started": 1793586750.3160877,
+  "completed": {},
+  "events": [
+    {
+      "at": 1793586920.2321615,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1627389952
+    },
+    {
+      "at": 1793586992.9648964,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1937768448
+    },
+    {
+      "at": 1793587112.0941665,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2290089984
+    },
+    {
+      "at": 1793587401.1819682,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2606091547
+    },
+    {
+      "at": 1793587502.9924757,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2842336677
+    }
+  ],
+  "status": "failed",
+  "pid": 23556,
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "current": "model-00001-of-00017.safetensors",
+  "current_bytes": 2992964409,
+  "current_size": 3916539832,
+  "attempt": 3,
+  "resource": {
+    "at": 1793587550.5892806,
+    "pid": 23556,
+    "available": 9527209984,
+    "rss": 29982720,
+    "peak_rss": 46751744,
+    "disk_free": 820519120896
+  },
+  "updated": 1793587550.5892806,
+  "failure": "AssertionError('truncated shard')",
+  "ended": 1793587555.3227851
+}
