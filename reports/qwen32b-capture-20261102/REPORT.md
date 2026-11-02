@@ -45,3 +45,9 @@ Hidden接续助手等转换完成，独立解析771 tensor的形状、BF16/F32�
 
 
 11:48Z（北京时间 19:48）接续记录。Windows 可用内存以 10 秒间隔连续实测 8.599、8.686、8.674 GiB，启动前为 8.941 GiB。旧三个助手均已退出，本地无转换或上传启动记录，服务器无模型启动标记和进程。以新的 1147 身份恢复三个隐藏助手，复核完整命令、创建及启动时间和 CPU 2，下载第 16 个分片从 335,547,766 字节推进至 814,294,774 字节。此前 15/17 个官方分片已验收。转换、CPU 参考和首条采样等待下载完成，原截止时间为 11 月 3 日北京时间 10:14。内存核验见 memory-recovery-20261102-114725.json，进程及断点见 resume-process-check-20261102-1147.json。
+
+北京时间 11 月 2 日 20:04，17/17 份官方 BF16 分片（65,527,841,856 字节）的下载 SHA256 与固定 revision 的 LFS OID、文件大小全部相符。转换完成，用时 220.4 秒，以 8 MiB 分块处理，进程峰值 RSS 为 153.8 MiB。新 GGUF 为 65,535,969,216 字节，转换时计算的 SHA256 为 15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132。独立头部审计核对了全部 771 个张量的名称、形状、类型、位置与边界。本地模型准备文件占用 122.07 GiB。
+
+第一次头部审计在写回执时把文件长度整数 st_size 当作函数调用而退出。已保留 traceback 和带时间的失败回执，仅将 st_size() 改为 st_size。现场核验本地旧助手已退出，服务器一次性启动标志、模型服务和进程均不存在。用新身份只恢复转换后的验收和上传助手，复用同一个 GGUF。修复通过真实入口验证。首次启动的服务器控制器和上传桥的完整命令、start_ticks、PGID/SID 与回执一致，均绑定 CPU 2。服务 memory.high/max 为 6/7 GiB、swap.max/current 均为 0。已观测服务器接收字节增长，整文件和逐张量的传输验收尚待收齐。CPU 参考和首条 trace 尚未开始，小模型严格数值失败仍保留。
+
+本次证据见 official-shards-accepted-20261102.json、conversion-state.json、gguf-independent-header.json、continue-preparation-header-typeerror-1202.json、model-upload-local-audit-20261102-1204.json 和 model-upload-server-audit-20261102-1204.json。

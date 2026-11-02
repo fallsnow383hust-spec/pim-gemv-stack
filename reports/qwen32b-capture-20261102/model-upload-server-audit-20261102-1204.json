@@ -1,0 +1,126 @@
+{
+  "before_helper_restart": {
+    "at": 1793621005.3951333,
+    "once": false,
+    "controller": null,
+    "bridge": null,
+    "limits": null,
+    "receive": null,
+    "state": null,
+    "resource": null,
+    "controller_failure": null,
+    "guard_failure": null,
+    "capture_requested": false,
+    "reference_started": false,
+    "task_processes": [],
+    "load_state": "not-found",
+    "launch_exists": false
+  },
+  "after_upload_started": {
+    "at": 1793621041.665748,
+    "once": true,
+    "controller": {
+      "pid": 2933112,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller.py ",
+      "start_ticks": 183183048,
+      "pgid": 2933112,
+      "sid": 2933112,
+      "cpu": [
+        2
+      ],
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-first-20261102.service",
+      "limits": [
+        "Max address space         137438953472         137438953472         bytes     "
+      ],
+      "VmSwap": [
+        "VmSwap:\t       0 kB"
+      ],
+      "matches": true
+    },
+    "bridge": {
+      "pid": 2933229,
+      "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge.py ",
+      "start_ticks": 183183139,
+      "pgid": 2933229,
+      "sid": 2933229,
+      "cpu": [
+        2
+      ],
+      "cgroup": "0::/user.slice/user-1001.slice/session-7407.scope",
+      "limits": [
+        "Max address space         134217728            134217728            bytes     "
+      ],
+      "VmSwap": [
+        "VmSwap:\t       0 kB"
+      ],
+      "matches": true
+    },
+    "limits": {
+      "memory.current": "328699904",
+      "memory.high": "6442450944",
+      "memory.max": "7516192768",
+      "memory.swap.current": "0",
+      "memory.swap.max": "0",
+      "cgroup.procs": "2933112",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "receive": {
+      "status": "receiving_model",
+      "bytes_received": 227606512,
+      "total_bytes": 65535969216,
+      "prefix_sha256": "f70b433a78a550d9cdfcb79458d3b8e7f2cd305877889d4e76efb195b649caf3",
+      "at": 1793621038.1677365
+    },
+    "state": null,
+    "resource": {
+      "time": 1793621040.7774053,
+      "processes": [
+        {
+          "pid": 2933112,
+          "start_ticks": 183183048,
+          "pgid": 2933112,
+          "sid": 2933112,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller.py ",
+          "VmPeak": 178401280,
+          "VmSize": 111308800,
+          "VmRSS": 23068672,
+          "VmSwap": 0,
+          "affinity": [
+            2
+          ]
+        },
+        {
+          "pid": 2933229,
+          "start_ticks": 183183139,
+          "pgid": 2933229,
+          "sid": 2933229,
+          "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge.py ",
+          "VmPeak": 34664448,
+          "VmSize": 34656256,
+          "VmRSS": 21209088,
+          "VmSwap": 0,
+          "affinity": [
+            2
+          ]
+        }
+      ],
+      "mem": {
+        "MemTotal": 65817497600,
+        "MemAvailable": 48281583616
+      },
+      "memory_current": 309043200,
+      "swap_current": 0,
+      "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+      "limits": {
+        "memory.high": "6442450944",
+        "memory.max": "7516192768",
+        "memory.swap.max": "0"
+      },
+      "phase": "receiving_model"
+    },
+    "controller_failure": null,
+    "guard_failure": null,
+    "capture_requested": false,
+    "reference_started": false
+  }
+}

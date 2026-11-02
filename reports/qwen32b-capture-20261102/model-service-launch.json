@@ -1,0 +1,71 @@
+{
+  "remaining_seconds": 51043,
+  "preflight": {
+    "free_bytes": 106447368192,
+    "new_persistent_bytes": 301065719,
+    "mem": {
+      "MemAvailable": 48362074112
+    }
+  },
+  "files": {
+    "model_controller.py": {
+      "bytes": 11110,
+      "sha256": "b2ef1ad5142f1932610098ed093cc4cc0e9eeaed2f4b68e3f804cf3a89a663b0"
+    },
+    "model_transfer_protocol.py": {
+      "bytes": 731,
+      "sha256": "7be2e9ea1a69620012b0a4140d71974e8bf85fef0be746b295ffd8f3c8d88491"
+    },
+    "fifo_upload_bridge.py": {
+      "bytes": 937,
+      "sha256": "9328fd15d2f312d6d19f022beeffd76280f9dc3df90c8152f8d0167cd9040d11"
+    },
+    "stream_bridge.py": {
+      "bytes": 2677,
+      "sha256": "dc8294cd163f48d37c870a23986671f56b27d520186933a56297f470b72d8e3d"
+    }
+  },
+  "command": [
+    "systemd-run",
+    "--user",
+    "--unit=pim-qwen32b-first-20261102.service",
+    "--collect",
+    "-p",
+    "MemoryAccounting=yes",
+    "-p",
+    "MemoryHigh=6G",
+    "-p",
+    "MemoryMax=7G",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "LimitAS=137438953472",
+    "-p",
+    "LimitCORE=0",
+    "-p",
+    "CPUAffinity=2",
+    "-p",
+    "TasksMax=64",
+    "-p",
+    "KillMode=control-group",
+    "-p",
+    "TimeoutStopSec=10",
+    "-p",
+    "OOMPolicy=kill",
+    "-p",
+    "RuntimeMaxSec=51043",
+    "-p",
+    "WorkingDirectory=/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1",
+    "-p",
+    "StandardOutput=append:/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model-service.log",
+    "-p",
+    "StandardError=append:/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model-service.log",
+    "/usr/bin/python3",
+    "-B",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller.py"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pim-qwen32b-first-20261102.service; invocation ID: beb03fca5a904d3a83093a7b65ffa6c7\n",
+  "at": 1793621026.6797593
+}

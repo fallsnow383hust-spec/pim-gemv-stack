@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-02T12:04:31.1123365Z",
+  "uploader": {
+    "pid": 60116,
+    "start_time_utc": "2026-11-02T12:03:44.8727705Z",
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 -B C:/pim_gemv/experiments/qwen32b-capture/continue_preparation.py",
+    "creation_date": "2026-11-02T12:03:44.87277Z",
+    "reason": "Only resume post-conversion verification, deployment and upload after repairing size attribute; previous run failed before model deployment",
+    "stdout": "continue-preparation-header-fix-1203.stdout.log",
+    "stderr": "continue-preparation-header-fix-1203.stderr.log"
+  },
+  "affinity": 4,
+  "rss": 39759872,
+  "ssh": {
+    "pid": 42804,
+    "parent": 60116,
+    "command": "ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server \"python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge.py\"",
+    "creation_utc": "2026-11-02T12:03:46.5403210Z",
+    "start_time_utc": "2026-11-02T12:03:46.5403213Z",
+    "affinity": 4,
+    "rss": 13512704
+  },
+  "offset": 763363328,
+  "total": 65535969216
+}

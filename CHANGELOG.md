@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 32B 官方权重与 771 个张量头部验收完成，开始上传服务器
+
+17 个分片共 65.53 GB 已校验，BF16 GGUF 转换完成。修复写头部验收回执时读取文件长度的异常后，已核验服务器正在接收同一模型。[实验日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md) · [服务器回执](reports/qwen32b-capture-20261102/model-upload-server-audit-20261102-1204.json)
+
 ## 2026-11-02 · 32B 第 16 分片恢复下载
 
 北京时间 19:48，内存连续三次达到恢复线。已核验三名助手的身份及下载断点增长，15/17 个官方分片已校验。[现场回执](reports/qwen32b-capture-20261102/resume-process-check-20261102-1147.json) · [实验日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)

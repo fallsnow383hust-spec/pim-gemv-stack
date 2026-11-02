@@ -94,7 +94,7 @@ def main():
         assert t['bytes']==p['output_bytes'];t['expected_payload_sha256']=p['output_sha256']
     assert sum(len(t['shape'])==2 for t in tensors)==450 # embedding plus 449 GEMV matrices
     result=dict(status='passed',at=time.time(),metadata=expected,tensors=tensors,header_bytes=base,header_sha256=header_sha,
-        model_bytes=path.stat().st_size(),model_sha256=state['gguf_sha256'],gemv_per_token=449,
+        model_bytes=path.stat().st_size,model_sha256=state['gguf_sha256'],gemv_per_token=449,
         scope='independent binary header, fixed architecture/precision/shapes/offsets; payload SHAs checked during transfer',resource=guard())
     save('gguf-independent-header.json',result)
     print(json.dumps({k:result[k] for k in ['status','model_bytes','model_sha256','gemv_per_token','header_bytes']}))
