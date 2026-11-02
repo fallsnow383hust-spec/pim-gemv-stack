@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\pim_gemv\experiments\qwen32b-capture\continue_preparation.py", line 44, in <module>
+    try:main()
+        ^^^^^^
+  File "C:\pim_gemv\experiments\qwen32b-capture\continue_preparation.py", line 39, in main
+    upload_model.main()
+  File "C:\pim_gemv\experiments\qwen32b-capture\upload_model.py", line 50, in main
+    b=source.read(min(8*1024*1024,total-offset));assert b;payload_audit.feed(b);p.stdin.write(b);digest.update(b);offset+=len(b)
+                                                                                ^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

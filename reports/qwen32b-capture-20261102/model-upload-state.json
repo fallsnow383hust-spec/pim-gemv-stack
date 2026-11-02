@@ -1,0 +1,34 @@
+{
+  "status": "interrupted",
+  "started": 1793621026.5375755,
+  "offset": 43469766656,
+  "total": 65535969216,
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "pim-server",
+    "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge.py"
+  ],
+  "ssh_pid": 42804,
+  "resource": {
+    "at": 1793623330.9667335,
+    "pid": 60116,
+    "available": 10978115584,
+    "rss": 39788544,
+    "peak_rss": 56057856,
+    "disk_free": 693570445312
+  },
+  "updated": 1793623330.9677358,
+  "error": "BrokenPipeError(32, 'Broken pipe')",
+  "ended": 1793623353.9955974
+}
