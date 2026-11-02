@@ -101,3 +101,5 @@ AS128 GiB是有限候选值，尚未证明Pin可在此限额下工作。旧驱�
 ## 本轮验证与文件
 
 [PLAN.json](PLAN.json)给出所有整数、区间、候选额度和未测量标记；[design_solution.py](../../experiments/qwen32b-capture-readiness/design_solution.py)只做离线计算，导入冻结策略、检查前1层为前4层子集、跨token边界及25个层区间并集。抽象segment坐标不是实际seq；正式边界必须从新捕获生成。资源只读证据见[host-storage.json](host-storage.json)，来源/旧工具SHA继承前轮报告。未更改任何冻结二进制、硬件定义、旧baseline或失败结论。
+
+发布：内容提交 `9e8670457039164c46217de44ac5c4c7afcf2998`，分支 `codex/pim-vecmat-20261028`。远端预检与普通push均因网络失败，本地已保存、GitHub未同步；详见[本轮日志](../../docs/change-log/2026-11-02-qwen32b-capture-solution.md)。

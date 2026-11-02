@@ -4,7 +4,7 @@
 
 ## 2026-11-02 · 32B限驻留加载与在线采样去重方案
 
-形成首选路线：单份磁盘BF16模型、完整VA映射但关闭全文件预取、cgroup限实际内存、全模型执行而只保存样本/连续预热并集。原选层不变，离线并集为25个层区间＋两个head/tail及入口，压缩trace约2.669 GiB仅为外推。提议服务器模型及工具64 GiB、磁盘保留32 GiB、采集AS候选128 GiB、本地模型准备136 GiB；实际RAM8 GiB/系统余量32 GiB/swap0保持，新增额度未批准。已形成改动点、转换/Pin/数值/流式校验gate及24h准备采集预算，不启动正式实验。[方案](reports/qwen32b-capture-solution-20261102/SOLUTION.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-solution.md)。
+形成首选路线：单份磁盘BF16模型、完整VA映射但关闭全文件预取、cgroup限实际内存、全模型执行而只保存样本/连续预热并集。原选层不变，离线并集为25个层区间＋两个head/tail及入口，压缩trace约2.669 GiB仅为外推。提议服务器模型及工具64 GiB、磁盘保留32 GiB、采集AS候选128 GiB、本地模型准备136 GiB；实际RAM8 GiB/系统余量32 GiB/swap0保持，新增额度未批准。已形成改动点、转换/Pin/数值/流式校验gate及24h准备采集预算，不启动正式实验。内容提交9e867045，普通push网络失败，本地已保存、GitHub未同步。[方案](reports/qwen32b-capture-solution-20261102/SOLUTION.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-solution.md)。
 
 ## 2026-11-02 · 32B混合trace来源确定，当前采集资源不准入
 
