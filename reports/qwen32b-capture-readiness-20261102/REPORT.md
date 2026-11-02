@@ -72,3 +72,7 @@ GGUF候选转换器为上述基底的 `convert_hf_to_gguf.py --outtype bf16`，�
 源码检索初次因服务器没有rg而失败，改用限定目录/后缀/小文件大小的Python只读检查；预算脚本初次指向未生成的experiments合同路径，改为已验收reports/evidence路径后通过。没有因此安装软件、改变实验定义或尝试启动模型。原始重复源码摘录留在本地忽略文件中，Git只保存紧凑证据、脚本、报告和日志。
 
 复现命令：`python -B experiments/qwen32b-capture-readiness/assess.py`。这不会连接服务器、下载权重或启动任何实验。主机快照会随时间变化；任何未来准入前必须重新只读核验。当前决策为 `DO_NOT_LAUNCH`。
+
+## 发布状态
+
+2026-11-02：内容已本地提交 `2fb0f217858c87b3f68c5fb0fde60a41a6bf1b59`，分支 `codex/pim-vecmat-20261028`。两次普通push分别遇到HTTP低速超时和GitHub 443连接失败，随后独立ls-remote也连接失败。最后一次成功远端核验为本轮提交之前的 `70c3d0b269313d40f09318148dc8e946aac15377`。**本地已保存、GitHub未同步**；本次发布失败回执另作本地追加提交，不把缓存远端引用当作当前现场证明。

@@ -4,7 +4,7 @@
 
 ## 2026-11-02 · 32B混合trace来源确定，当前采集资源不准入
 
-核验官方Qwen2.5-32B-Instruct固定版本、17分片公开标识及既有6项采集工具SHA，形成可追溯生成路线；尚无已验收32B混合trace。BF16载荷61.0275 GiB，现有完整映射不满足AS12 GiB，RSS8 GiB限驻留未实现；现场MemAvailable约46 GiB、磁盘99.91 GiB，模型缺失且服务器新增持久文件上限为0。完整trace约12.42 GiB仅为外推，在线筛选尚未实现。准入结论DO_NOT_LAUNCH；未下载权重、启动实验或提高限额，保留旧校准失败。[报告](reports/qwen32b-capture-readiness-20261102/REPORT.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-readiness.md)。
+核验官方Qwen2.5-32B-Instruct固定版本、17分片公开标识及既有6项采集工具SHA，形成可追溯生成路线；尚无已验收32B混合trace。BF16载荷61.0275 GiB，现有完整映射不满足AS12 GiB，RSS8 GiB限驻留未实现；现场MemAvailable约46 GiB、磁盘99.91 GiB，模型缺失且服务器新增持久文件上限为0。完整trace约12.42 GiB仅为外推，在线筛选尚未实现。准入结论DO_NOT_LAUNCH；未下载权重、启动实验或提高限额，保留旧校准失败。内容已本地提交2fb0f217；普通push及独立远端核验均网络失败，本地已保存、GitHub未同步。[报告](reports/qwen32b-capture-readiness-20261102/REPORT.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-readiness.md)。
 
 ## 2026-11-01 · Stage541最终结果与日志同步完成
 
