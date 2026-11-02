@@ -1,0 +1,2336 @@
+{
+  "window_inclusive": [
+    4307760,
+    4324143
+  ],
+  "warmup_layers": 1,
+  "baseline_control_exact": true,
+  "script_sha256": {
+    "analyze.py": "6db13c9eae761bb83fd057ef36ab54e4935c155f7d0f358e26b127b66d8692b0",
+    "measure.py": "6234cef5642dd4a41830519ca9d604d1c71fae779a4986d9a89cfc64f941e387",
+    "observe.py": "44a2cbdf5085cd80b28e80645255bebeebb8bebac5f10ae643a708576e52934e"
+  },
+  "observer_16_control_exact": true,
+  "observer_build": {
+    "sha256": "6a8aac99d261f35c2e17ea5900228a82f97fa2e5aee4c98df5434ef59914bb79",
+    "original_mmu_sha256": "ddcb3d17deaa1536edca1b1197f3f024c8a44cc2aa32a0439faf0cf8fe93eebe",
+    "changed_mmu_sha256": "abebcfca15d39a0a73f68abbe2b4e51b4fc926f606d3b7ada3b77bb7ab542148",
+    "runner_object_sha256": "72c864f23fa03f0b01f1e73c2bdde7fcdfa93065126fb294f3f8b76754a9cfaa",
+    "window": [
+      4307760,
+      4324143
+    ]
+  },
+  "rows": {
+    "4": {
+      "cycles": 14651900,
+      "cycles_saved_pct": 0.0,
+      "retired": 4307759,
+      "pim": 227584,
+      "translation_requests": 8216039,
+      "whole_run_peak_l1_mshr": 4,
+      "roi_translation_cycles": 1461731,
+      "l1_full_cycles": 9570781,
+      "stlb_full_cycles": 0,
+      "ptw_queue_full_cycles": 0,
+      "pim_walks": 113893,
+      "pim_l1_misses": 4373088,
+      "layout": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "sampled_pim_instructions": 1258,
+      "sampled_requests": 41514,
+      "matrix_l1_misses": 24458,
+      "merged_matrix_misses": 1442,
+      "matrix_walk_owners": 673,
+      "neighboring_matrix_walks": 672,
+      "next_walk_started_before_previous_return": 428,
+      "walk_instruction_and_vpn_sequence_equals_4": true,
+      "first_walk_vpns_relative": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        16,
+        18,
+        19,
+        21,
+        23,
+        25,
+        26,
+        28,
+        30,
+        32,
+        33,
+        35,
+        37,
+        39,
+        40,
+        42,
+        44,
+        46,
+        47,
+        49,
+        51,
+        53,
+        54
+      ],
+      "mean_wait_to_acquire_or_merge": 175.1374601357429,
+      "mean_capacity_wait": 174.9347861640363,
+      "l1_stride": {
+        "all": {
+          "trained_delta_pages": 2,
+          "correct": 7447,
+          "tested": 12228,
+          "top_test_deltas": [
+            [
+              2,
+              7447
+            ],
+            [
+              1,
+              2427
+            ],
+            [
+              7,
+              614
+            ],
+            [
+              5,
+              363
+            ],
+            [
+              3,
+              350
+            ]
+          ]
+        },
+        "within_instruction": {
+          "trained_delta_pages": 2,
+          "correct": 7284,
+          "tested": 11601,
+          "top_test_deltas": [
+            [
+              2,
+              7284
+            ],
+            [
+              1,
+              2354
+            ],
+            [
+              7,
+              605
+            ],
+            [
+              5,
+              337
+            ],
+            [
+              3,
+              337
+            ]
+          ]
+        },
+        "between_instructions": {
+          "trained_delta_pages": 2,
+          "correct": 163,
+          "tested": 627,
+          "top_test_deltas": [
+            [
+              2,
+              163
+            ],
+            [
+              1,
+              73
+            ],
+            [
+              -222,
+              43
+            ],
+            [
+              -221,
+              31
+            ],
+            [
+              6,
+              29
+            ]
+          ]
+        },
+        "given_previous_delta": {
+          "correct": 7736,
+          "tested": 12228,
+          "training_states": 67,
+          "common_rules": [
+            {
+              "previous": 2,
+              "prediction": 2,
+              "training_votes": 4425,
+              "training_total": 7471
+            },
+            {
+              "previous": 1,
+              "prediction": 2,
+              "training_votes": 2128,
+              "training_total": 2447
+            },
+            {
+              "previous": 7,
+              "prediction": 7,
+              "training_votes": 236,
+              "training_total": 543
+            },
+            {
+              "previous": 3,
+              "prediction": 2,
+              "training_votes": 296,
+              "training_total": 405
+            },
+            {
+              "previous": 5,
+              "prediction": 2,
+              "training_votes": 249,
+              "training_total": 324
+            }
+          ]
+        }
+      },
+      "walk_stride": {
+        "all": {
+          "trained_delta_pages": 2,
+          "correct": 106,
+          "tested": 336,
+          "top_test_deltas": [
+            [
+              7,
+              186
+            ],
+            [
+              2,
+              106
+            ],
+            [
+              1,
+              36
+            ],
+            [
+              -216,
+              2
+            ],
+            [
+              -222,
+              2
+            ]
+          ]
+        },
+        "within_instruction": {
+          "trained_delta_pages": 2,
+          "correct": 102,
+          "tested": 306,
+          "top_test_deltas": [
+            [
+              7,
+              168
+            ],
+            [
+              2,
+              102
+            ],
+            [
+              1,
+              36
+            ]
+          ]
+        },
+        "between_instructions": {
+          "trained_delta_pages": 7,
+          "correct": 18,
+          "tested": 30,
+          "top_test_deltas": [
+            [
+              7,
+              18
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              -216,
+              2
+            ],
+            [
+              -222,
+              2
+            ],
+            [
+              -215,
+              2
+            ]
+          ]
+        },
+        "given_previous_delta": {
+          "correct": 292,
+          "tested": 336,
+          "training_states": 7,
+          "common_rules": [
+            {
+              "previous": 2,
+              "prediction": 2,
+              "training_votes": 118,
+              "training_total": 178
+            },
+            {
+              "previous": 7,
+              "prediction": 7,
+              "training_votes": 90,
+              "training_total": 93
+            },
+            {
+              "previous": 1,
+              "prediction": 2,
+              "training_votes": 58,
+              "training_total": 59
+            },
+            {
+              "previous": -216,
+              "prediction": 7,
+              "training_votes": 1,
+              "training_total": 1
+            },
+            {
+              "previous": -222,
+              "prediction": 7,
+              "training_votes": 1,
+              "training_total": 1
+            }
+          ]
+        }
+      },
+      "example": [
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 0,
+          "miss_at": 14815584,
+          "acquired_or_merged_at": 14815584,
+          "returned_at": 14815862,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216062
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 2,
+          "miss_at": 14815584,
+          "acquired_or_merged_at": 14815585,
+          "returned_at": 14815863,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216063
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 4,
+          "miss_at": 14815584,
+          "acquired_or_merged_at": 14815586,
+          "returned_at": 14815864,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216064
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 5,
+          "miss_at": 14815584,
+          "acquired_or_merged_at": 14815587,
+          "returned_at": 14815865,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216065
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 7,
+          "miss_at": 14815585,
+          "acquired_or_merged_at": 14815862,
+          "returned_at": 14815879,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216066
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 9,
+          "miss_at": 14815585,
+          "acquired_or_merged_at": 14815863,
+          "returned_at": 14815880,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216067
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 11,
+          "miss_at": 14815585,
+          "acquired_or_merged_at": 14815864,
+          "returned_at": 14816009,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216068
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 12,
+          "miss_at": 14815585,
+          "acquired_or_merged_at": 14815865,
+          "returned_at": 14816010,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216069
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 14,
+          "miss_at": 14815586,
+          "acquired_or_merged_at": 14815879,
+          "returned_at": 14816011,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216070
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 16,
+          "miss_at": 14815586,
+          "acquired_or_merged_at": 14815880,
+          "returned_at": 14816012,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216071
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 18,
+          "miss_at": 14815586,
+          "acquired_or_merged_at": 14816009,
+          "returned_at": 14816154,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216072
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 19,
+          "miss_at": 14815586,
+          "acquired_or_merged_at": 14816010,
+          "returned_at": 14816155,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216073
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 21,
+          "miss_at": 14815587,
+          "acquired_or_merged_at": 14816011,
+          "returned_at": 14816156,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216074
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 23,
+          "miss_at": 14815587,
+          "acquired_or_merged_at": 14816012,
+          "returned_at": 14816157,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216075
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 25,
+          "miss_at": 14815587,
+          "acquired_or_merged_at": 14816154,
+          "returned_at": 14816171,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216076
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 26,
+          "miss_at": 14815587,
+          "acquired_or_merged_at": 14816155,
+          "returned_at": 14816305,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216077
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 28,
+          "miss_at": 14815588,
+          "acquired_or_merged_at": 14816156,
+          "returned_at": 14816306,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216078
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 30,
+          "miss_at": 14815588,
+          "acquired_or_merged_at": 14816157,
+          "returned_at": 14816307,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216079
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 32,
+          "miss_at": 14815588,
+          "acquired_or_merged_at": 14816171,
+          "returned_at": 14816308,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216080
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 33,
+          "miss_at": 14815588,
+          "acquired_or_merged_at": 14816305,
+          "returned_at": 14816322,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216081
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 35,
+          "miss_at": 14815589,
+          "acquired_or_merged_at": 14816306,
+          "returned_at": 14816451,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216082
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 37,
+          "miss_at": 14815589,
+          "acquired_or_merged_at": 14816307,
+          "returned_at": 14816452,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216083
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 39,
+          "miss_at": 14815589,
+          "acquired_or_merged_at": 14816308,
+          "returned_at": 14816453,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216084
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 40,
+          "miss_at": 14815589,
+          "acquired_or_merged_at": 14816322,
+          "returned_at": 14816454,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216085
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 42,
+          "miss_at": 14815590,
+          "acquired_or_merged_at": 14816451,
+          "returned_at": 14816596,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216086
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 44,
+          "miss_at": 14815590,
+          "acquired_or_merged_at": 14816452,
+          "returned_at": 14816597,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216087
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 46,
+          "miss_at": 14815590,
+          "acquired_or_merged_at": 14816453,
+          "returned_at": 14816598,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216088
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 47,
+          "miss_at": 14815590,
+          "acquired_or_merged_at": 14816454,
+          "returned_at": 14816599,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216089
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 49,
+          "miss_at": 14815591,
+          "acquired_or_merged_at": 14816596,
+          "returned_at": 14816613,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216090
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 51,
+          "miss_at": 14815591,
+          "acquired_or_merged_at": 14816597,
+          "returned_at": 14816742,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216091
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 53,
+          "miss_at": 14815591,
+          "acquired_or_merged_at": 14816598,
+          "returned_at": 14816743,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216092
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 54,
+          "miss_at": 14815591,
+          "acquired_or_merged_at": 14816599,
+          "returned_at": 14816744,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216093
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 56,
+          "miss_at": 14815592,
+          "acquired_or_merged_at": 14816613,
+          "returned_at": 14816745,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216095
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 58,
+          "miss_at": 14815592,
+          "acquired_or_merged_at": 14816742,
+          "returned_at": 14816887,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216096
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 60,
+          "miss_at": 14815592,
+          "acquired_or_merged_at": 14816743,
+          "returned_at": 14816888,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216097
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 61,
+          "miss_at": 14815593,
+          "acquired_or_merged_at": 14816744,
+          "returned_at": 14816889,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216098
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 63,
+          "miss_at": 14815593,
+          "acquired_or_merged_at": 14816745,
+          "returned_at": 14816890,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216099
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 65,
+          "miss_at": 14815593,
+          "acquired_or_merged_at": 14816887,
+          "returned_at": 14816904,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216100
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 67,
+          "miss_at": 14815593,
+          "acquired_or_merged_at": 14816888,
+          "returned_at": 14817033,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216101
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 68,
+          "miss_at": 14815594,
+          "acquired_or_merged_at": 14816889,
+          "returned_at": 14817034,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216102
+        }
+      ],
+      "full_run_receipt": {
+        "slots": 4,
+        "mode": "observer",
+        "started_utc": "2026-11-02T11:28:30Z",
+        "binary_sha256": "6a8aac99d261f35c2e17ea5900228a82f97fa2e5aee4c98df5434ef59914bb79",
+        "original_config_sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226",
+        "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+        "archived_input_sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+        "job": {
+          "model": "qwen7b",
+          "unit": "layer-005",
+          "begin": 148886948,
+          "end": 153194707,
+          "warmup_begin": 144579189,
+          "warmup_layers": 1,
+          "expected_pim": 227584,
+          "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w1-baseline/producer.json"
+        },
+        "status": "passed",
+        "cycles": 14651900,
+        "full_cycles": 9570781,
+        "stlb_full_cycles": 0,
+        "ptw_full_cycles": 0,
+        "warmup": 4307759,
+        "retired": 4307759,
+        "pim": 227584,
+        "walks": 114474,
+        "output_sha256": "ba97461e0d2b3a27c657ac3ed8933110d17b9c1279d0464a237aaf7e826793f4",
+        "resources": {
+          "samples": 166,
+          "min_available": 41182568448,
+          "peak_service_memory": 3135496192,
+          "peak_ram": 199546228
+        },
+        "elapsed": 332.2
+      },
+      "raw_log_sha256": "46a8cb463ee297a0fd062025a208e5ecf0034db9325714d68aa291e82beac8ac"
+    },
+    "16": {
+      "cycles": 14493093,
+      "cycles_saved_pct": 1.0838662562534518,
+      "retired": 4307759,
+      "pim": 227584,
+      "translation_requests": 8216039,
+      "whole_run_peak_l1_mshr": 16,
+      "roi_translation_cycles": 1322757,
+      "l1_full_cycles": 1377167,
+      "stlb_full_cycles": 1488511,
+      "ptw_queue_full_cycles": 0,
+      "pim_walks": 113894,
+      "pim_l1_misses": 6433154,
+      "layout": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "sampled_pim_instructions": 1258,
+      "sampled_requests": 41514,
+      "matrix_l1_misses": 39120,
+      "merged_matrix_misses": 1108,
+      "matrix_walk_owners": 673,
+      "neighboring_matrix_walks": 672,
+      "next_walk_started_before_previous_return": 641,
+      "walk_instruction_and_vpn_sequence_equals_4": true,
+      "first_walk_vpns_relative": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        16,
+        18,
+        19,
+        21,
+        23,
+        25,
+        26,
+        28,
+        30,
+        32,
+        33,
+        35,
+        37,
+        39,
+        40,
+        42,
+        44,
+        46,
+        47,
+        49,
+        51,
+        53,
+        54
+      ],
+      "mean_wait_to_acquire_or_merge": 77.937091002045,
+      "mean_capacity_wait": 56.143430470347646,
+      "l1_stride": {
+        "all": {
+          "trained_delta_pages": 2,
+          "correct": 14471,
+          "tested": 19559,
+          "top_test_deltas": [
+            [
+              2,
+              14471
+            ],
+            [
+              1,
+              4809
+            ],
+            [
+              -222,
+              106
+            ],
+            [
+              -223,
+              44
+            ],
+            [
+              7,
+              29
+            ]
+          ]
+        },
+        "within_instruction": {
+          "trained_delta_pages": 2,
+          "correct": 14154,
+          "tested": 18936,
+          "top_test_deltas": [
+            [
+              2,
+              14154
+            ],
+            [
+              1,
+              4670
+            ],
+            [
+              7,
+              25
+            ],
+            [
+              3,
+              24
+            ],
+            [
+              5,
+              19
+            ]
+          ]
+        },
+        "between_instructions": {
+          "trained_delta_pages": 2,
+          "correct": 317,
+          "tested": 623,
+          "top_test_deltas": [
+            [
+              2,
+              317
+            ],
+            [
+              1,
+              139
+            ],
+            [
+              -222,
+              106
+            ],
+            [
+              -223,
+              44
+            ],
+            [
+              7,
+              4
+            ]
+          ]
+        },
+        "given_previous_delta": {
+          "correct": 14496,
+          "tested": 19559,
+          "training_states": 24,
+          "common_rules": [
+            {
+              "previous": 2,
+              "prediction": 2,
+              "training_votes": 9454,
+              "training_total": 14378
+            },
+            {
+              "previous": 1,
+              "prediction": 2,
+              "training_votes": 4705,
+              "training_total": 4775
+            },
+            {
+              "previous": -222,
+              "prediction": 2,
+              "training_votes": 58,
+              "training_total": 107
+            },
+            {
+              "previous": 7,
+              "prediction": 7,
+              "training_votes": 28,
+              "training_total": 58
+            },
+            {
+              "previous": 3,
+              "prediction": 2,
+              "training_votes": 44,
+              "training_total": 50
+            }
+          ]
+        }
+      },
+      "walk_stride": {
+        "all": {
+          "trained_delta_pages": 2,
+          "correct": 106,
+          "tested": 336,
+          "top_test_deltas": [
+            [
+              7,
+              186
+            ],
+            [
+              2,
+              106
+            ],
+            [
+              1,
+              36
+            ],
+            [
+              -216,
+              2
+            ],
+            [
+              -222,
+              2
+            ]
+          ]
+        },
+        "within_instruction": {
+          "trained_delta_pages": 2,
+          "correct": 102,
+          "tested": 306,
+          "top_test_deltas": [
+            [
+              7,
+              168
+            ],
+            [
+              2,
+              102
+            ],
+            [
+              1,
+              36
+            ]
+          ]
+        },
+        "between_instructions": {
+          "trained_delta_pages": 7,
+          "correct": 18,
+          "tested": 30,
+          "top_test_deltas": [
+            [
+              7,
+              18
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              -216,
+              2
+            ],
+            [
+              -222,
+              2
+            ],
+            [
+              -215,
+              2
+            ]
+          ]
+        },
+        "given_previous_delta": {
+          "correct": 292,
+          "tested": 336,
+          "training_states": 7,
+          "common_rules": [
+            {
+              "previous": 2,
+              "prediction": 2,
+              "training_votes": 118,
+              "training_total": 178
+            },
+            {
+              "previous": 7,
+              "prediction": 7,
+              "training_votes": 90,
+              "training_total": 93
+            },
+            {
+              "previous": 1,
+              "prediction": 2,
+              "training_votes": 58,
+              "training_total": 59
+            },
+            {
+              "previous": -216,
+              "prediction": 7,
+              "training_votes": 1,
+              "training_total": 1
+            },
+            {
+              "previous": -222,
+              "prediction": 7,
+              "training_votes": 1,
+              "training_total": 1
+            }
+          ]
+        }
+      },
+      "example": [
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 0,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678259,
+          "returned_at": 14678537,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216062
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 2,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678260,
+          "returned_at": 14678538,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216063
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 4,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678261,
+          "returned_at": 14678539,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216064
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 5,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678262,
+          "returned_at": 14678540,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216065
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 7,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678263,
+          "returned_at": 14678544,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216066
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 9,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678264,
+          "returned_at": 14678545,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216067
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 11,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678265,
+          "returned_at": 14678674,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216068
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 12,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678266,
+          "returned_at": 14678675,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216069
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 14,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678267,
+          "returned_at": 14678676,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216070
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 16,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678268,
+          "returned_at": 14678677,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216071
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 18,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678269,
+          "returned_at": 14678809,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216072
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 19,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678270,
+          "returned_at": 14678810,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216073
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 21,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678271,
+          "returned_at": 14678811,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216074
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 23,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678272,
+          "returned_at": 14678812,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216075
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 25,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678273,
+          "returned_at": 14678816,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216076
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 26,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678274,
+          "returned_at": 14678950,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216077
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 28,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678537,
+          "returned_at": 14678951,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216078
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 30,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678538,
+          "returned_at": 14678952,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216079
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 32,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678539,
+          "returned_at": 14678953,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216080
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 33,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678540,
+          "returned_at": 14678957,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216081
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 35,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678544,
+          "returned_at": 14679086,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216082
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 37,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678545,
+          "returned_at": 14679087,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216083
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 39,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678674,
+          "returned_at": 14679088,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216084
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 40,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678675,
+          "returned_at": 14679089,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216085
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 42,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678676,
+          "returned_at": 14679221,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216086
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 44,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678677,
+          "returned_at": 14679222,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216087
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 46,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678809,
+          "returned_at": 14679223,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216088
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 47,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678810,
+          "returned_at": 14679224,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216089
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 49,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678811,
+          "returned_at": 14679228,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216090
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 51,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678812,
+          "returned_at": 14679357,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216091
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 53,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678816,
+          "returned_at": 14679358,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216092
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 54,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678950,
+          "returned_at": 14679359,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216093
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 56,
+          "miss_at": 14678267,
+          "acquired_or_merged_at": 14678951,
+          "returned_at": 14679360,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216095
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 58,
+          "miss_at": 14678267,
+          "acquired_or_merged_at": 14678952,
+          "returned_at": 14679492,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216096
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 60,
+          "miss_at": 14678267,
+          "acquired_or_merged_at": 14678953,
+          "returned_at": 14679493,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216097
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 61,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14678957,
+          "returned_at": 14679494,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216098
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 63,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14679086,
+          "returned_at": 14679495,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216099
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 65,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14679087,
+          "returned_at": 14679499,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216100
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 67,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14679088,
+          "returned_at": 14679628,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216101
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 68,
+          "miss_at": 14678269,
+          "acquired_or_merged_at": 14679089,
+          "returned_at": 14679629,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216102
+        }
+      ],
+      "full_run_receipt": {
+        "slots": 16,
+        "mode": "observer",
+        "started_utc": "2026-11-02T11:39:23Z",
+        "binary_sha256": "6a8aac99d261f35c2e17ea5900228a82f97fa2e5aee4c98df5434ef59914bb79",
+        "original_config_sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226",
+        "mmu_sha256": "80df498ab2c4f3b2d3c8e39da5fddb9eefbb92e459246f308eadf27913c344bc",
+        "archived_input_sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+        "job": {
+          "model": "qwen7b",
+          "unit": "layer-005",
+          "begin": 148886948,
+          "end": 153194707,
+          "warmup_begin": 144579189,
+          "warmup_layers": 1,
+          "expected_pim": 227584,
+          "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w1-baseline/producer.json"
+        },
+        "status": "passed",
+        "cycles": 14493093,
+        "full_cycles": 1377167,
+        "stlb_full_cycles": 1488511,
+        "ptw_full_cycles": 0,
+        "warmup": 4307759,
+        "retired": 4307759,
+        "pim": 227584,
+        "walks": 114475,
+        "output_sha256": "b56609fe99975f7ef35629f1e048bb935d99d15bce05d18e809ea9ea76d72fe0",
+        "resources": {
+          "samples": 166,
+          "min_available": 40280625152,
+          "peak_service_memory": 3138162688,
+          "peak_ram": 209426360
+        },
+        "elapsed": 332.22
+      },
+      "raw_log_sha256": "db633b32f61f745d509ffe79e54cae8d5c7add691321eca1f28ec6712e7387ec"
+    },
+    "1088": {
+      "cycles": 14493093,
+      "cycles_saved_pct": 1.0838662562534518,
+      "retired": 4307759,
+      "pim": 227584,
+      "translation_requests": 8216039,
+      "whole_run_peak_l1_mshr": 129,
+      "roi_translation_cycles": 1323542,
+      "l1_full_cycles": 0,
+      "stlb_full_cycles": 1489025,
+      "ptw_queue_full_cycles": 0,
+      "pim_walks": 113894,
+      "pim_l1_misses": 6390567,
+      "layout": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f",
+      "sampled_pim_instructions": 1258,
+      "sampled_requests": 41514,
+      "matrix_l1_misses": 39117,
+      "merged_matrix_misses": 1108,
+      "matrix_walk_owners": 673,
+      "neighboring_matrix_walks": 672,
+      "next_walk_started_before_previous_return": 637,
+      "walk_instruction_and_vpn_sequence_equals_4": true,
+      "first_walk_vpns_relative": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        16,
+        18,
+        19,
+        21,
+        23,
+        25,
+        26,
+        28,
+        30,
+        32,
+        33,
+        35,
+        37,
+        39,
+        40,
+        42,
+        44,
+        46,
+        47,
+        49,
+        51,
+        53,
+        54
+      ],
+      "mean_wait_to_acquire_or_merge": 22.575836592785745,
+      "mean_capacity_wait": 0.0,
+      "l1_stride": {
+        "all": {
+          "trained_delta_pages": 2,
+          "correct": 14466,
+          "tested": 19558,
+          "top_test_deltas": [
+            [
+              2,
+              14466
+            ],
+            [
+              1,
+              4811
+            ],
+            [
+              -222,
+              106
+            ],
+            [
+              -223,
+              44
+            ],
+            [
+              7,
+              38
+            ]
+          ]
+        },
+        "within_instruction": {
+          "trained_delta_pages": 2,
+          "correct": 14149,
+          "tested": 18935,
+          "top_test_deltas": [
+            [
+              2,
+              14149
+            ],
+            [
+              1,
+              4672
+            ],
+            [
+              7,
+              33
+            ],
+            [
+              3,
+              26
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        "between_instructions": {
+          "trained_delta_pages": 2,
+          "correct": 317,
+          "tested": 623,
+          "top_test_deltas": [
+            [
+              2,
+              317
+            ],
+            [
+              1,
+              139
+            ],
+            [
+              -222,
+              106
+            ],
+            [
+              -223,
+              44
+            ],
+            [
+              7,
+              5
+            ]
+          ]
+        },
+        "given_previous_delta": {
+          "correct": 14495,
+          "tested": 19558,
+          "training_states": 21,
+          "common_rules": [
+            {
+              "previous": 2,
+              "prediction": 2,
+              "training_votes": 9450,
+              "training_total": 14368
+            },
+            {
+              "previous": 1,
+              "prediction": 2,
+              "training_votes": 4703,
+              "training_total": 4779
+            },
+            {
+              "previous": -222,
+              "prediction": 2,
+              "training_votes": 58,
+              "training_total": 107
+            },
+            {
+              "previous": 7,
+              "prediction": 7,
+              "training_votes": 38,
+              "training_total": 76
+            },
+            {
+              "previous": 3,
+              "prediction": 2,
+              "training_votes": 48,
+              "training_total": 54
+            }
+          ]
+        }
+      },
+      "walk_stride": {
+        "all": {
+          "trained_delta_pages": 2,
+          "correct": 106,
+          "tested": 336,
+          "top_test_deltas": [
+            [
+              7,
+              186
+            ],
+            [
+              2,
+              106
+            ],
+            [
+              1,
+              36
+            ],
+            [
+              -216,
+              2
+            ],
+            [
+              -222,
+              2
+            ]
+          ]
+        },
+        "within_instruction": {
+          "trained_delta_pages": 2,
+          "correct": 102,
+          "tested": 306,
+          "top_test_deltas": [
+            [
+              7,
+              168
+            ],
+            [
+              2,
+              102
+            ],
+            [
+              1,
+              36
+            ]
+          ]
+        },
+        "between_instructions": {
+          "trained_delta_pages": 7,
+          "correct": 18,
+          "tested": 30,
+          "top_test_deltas": [
+            [
+              7,
+              18
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              -216,
+              2
+            ],
+            [
+              -222,
+              2
+            ],
+            [
+              -215,
+              2
+            ]
+          ]
+        },
+        "given_previous_delta": {
+          "correct": 292,
+          "tested": 336,
+          "training_states": 7,
+          "common_rules": [
+            {
+              "previous": 2,
+              "prediction": 2,
+              "training_votes": 118,
+              "training_total": 178
+            },
+            {
+              "previous": 7,
+              "prediction": 7,
+              "training_votes": 90,
+              "training_total": 93
+            },
+            {
+              "previous": 1,
+              "prediction": 2,
+              "training_votes": 58,
+              "training_total": 59
+            },
+            {
+              "previous": -216,
+              "prediction": 7,
+              "training_votes": 1,
+              "training_total": 1
+            },
+            {
+              "previous": -222,
+              "prediction": 7,
+              "training_votes": 1,
+              "training_total": 1
+            }
+          ]
+        }
+      },
+      "example": [
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 0,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678259,
+          "returned_at": 14678537,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216062
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 2,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678260,
+          "returned_at": 14678538,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216063
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 4,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678261,
+          "returned_at": 14678539,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216064
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 5,
+          "miss_at": 14678259,
+          "acquired_or_merged_at": 14678262,
+          "returned_at": 14678540,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216065
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 7,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678263,
+          "returned_at": 14678544,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216066
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 9,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678264,
+          "returned_at": 14678545,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216067
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 11,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678265,
+          "returned_at": 14678674,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216068
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 12,
+          "miss_at": 14678260,
+          "acquired_or_merged_at": 14678266,
+          "returned_at": 14678675,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216069
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 14,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678267,
+          "returned_at": 14678676,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216070
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 16,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678268,
+          "returned_at": 14678677,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216071
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 18,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678269,
+          "returned_at": 14678809,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216072
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 19,
+          "miss_at": 14678261,
+          "acquired_or_merged_at": 14678270,
+          "returned_at": 14678810,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216073
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 21,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678271,
+          "returned_at": 14678811,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216074
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 23,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678272,
+          "returned_at": 14678812,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216075
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 25,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678273,
+          "returned_at": 14678816,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216076
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 26,
+          "miss_at": 14678262,
+          "acquired_or_merged_at": 14678274,
+          "returned_at": 14678950,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216077
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 28,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678275,
+          "returned_at": 14678951,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216078
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 30,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678276,
+          "returned_at": 14678952,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216079
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 32,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678277,
+          "returned_at": 14678953,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216080
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 33,
+          "miss_at": 14678263,
+          "acquired_or_merged_at": 14678278,
+          "returned_at": 14678957,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216081
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 35,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678279,
+          "returned_at": 14679086,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216082
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 37,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678280,
+          "returned_at": 14679087,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216083
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 39,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678281,
+          "returned_at": 14679088,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216084
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 40,
+          "miss_at": 14678264,
+          "acquired_or_merged_at": 14678282,
+          "returned_at": 14679089,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216085
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 42,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678283,
+          "returned_at": 14679221,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216086
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 44,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678284,
+          "returned_at": 14679222,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216087
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 46,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678285,
+          "returned_at": 14679223,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216088
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 47,
+          "miss_at": 14678265,
+          "acquired_or_merged_at": 14678286,
+          "returned_at": 14679224,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216089
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 49,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678287,
+          "returned_at": 14679228,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216090
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 51,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678288,
+          "returned_at": 14679357,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216091
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 53,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678289,
+          "returned_at": 14679358,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216092
+        },
+        {
+          "insn": 4307846,
+          "pc": 7517491,
+          "vpn_relative": 54,
+          "miss_at": 14678266,
+          "acquired_or_merged_at": 14678290,
+          "returned_at": 14679359,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216093
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 56,
+          "miss_at": 14678267,
+          "acquired_or_merged_at": 14678291,
+          "returned_at": 14679360,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216095
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 58,
+          "miss_at": 14678267,
+          "acquired_or_merged_at": 14678292,
+          "returned_at": 14679492,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216096
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 60,
+          "miss_at": 14678267,
+          "acquired_or_merged_at": 14678293,
+          "returned_at": 14679493,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216097
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 61,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14678294,
+          "returned_at": 14679494,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216098
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 63,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14678295,
+          "returned_at": 14679495,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216099
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 65,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14678296,
+          "returned_at": 14679499,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216100
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 67,
+          "miss_at": 14678268,
+          "acquired_or_merged_at": 14678297,
+          "returned_at": 14679628,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216101
+        },
+        {
+          "insn": 4307856,
+          "pc": 7517538,
+          "vpn_relative": 68,
+          "miss_at": 14678269,
+          "acquired_or_merged_at": 14678298,
+          "returned_at": 14679629,
+          "path": "walk",
+          "merged": false,
+          "owner": 8216102
+        }
+      ],
+      "full_run_receipt": {
+        "slots": 1088,
+        "mode": "observer",
+        "started_utc": "2026-11-02T11:34:03Z",
+        "binary_sha256": "6a8aac99d261f35c2e17ea5900228a82f97fa2e5aee4c98df5434ef59914bb79",
+        "original_config_sha256": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226",
+        "mmu_sha256": "5fcaa1e233a97618547e04dcfcd91912c9591594c1b3be93451eda3fc1073353",
+        "archived_input_sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+        "job": {
+          "model": "qwen7b",
+          "unit": "layer-005",
+          "begin": 148886948,
+          "end": 153194707,
+          "warmup_begin": 144579189,
+          "warmup_layers": 1,
+          "expected_pim": 227584,
+          "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w1-baseline/producer.json"
+        },
+        "status": "passed",
+        "cycles": 14493093,
+        "full_cycles": 0,
+        "stlb_full_cycles": 1489025,
+        "ptw_full_cycles": 0,
+        "warmup": 4307759,
+        "retired": 4307759,
+        "pim": 227584,
+        "walks": 114475,
+        "output_sha256": "edbf6af524873a6feffcbc4c5318a41b0b910e4302a3662e152a2075a3dc2335",
+        "resources": {
+          "samples": 160,
+          "min_available": 43024916480,
+          "peak_service_memory": 3146842112,
+          "peak_ram": 204266190
+        },
+        "elapsed": 320.2
+      },
+      "raw_log_sha256": "0d92d4bac32bd2dad2715a809ba74d18c6700994b8c610a2de0ed01aff1072e5"
+    }
+  }
+}
