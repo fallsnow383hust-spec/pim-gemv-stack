@@ -17,3 +17,5 @@
 本聊天已建立30分钟接续监测，应用ID `32b`，状态ACTIVE。接续参考/采样检查按上述条件执行；只有阶段完成、新故障、同步完成或需用户操作才通知。第一次创建因缺少destination字段未生效，补destination=thread后应用确认成功；没有重复监测。原24h预算到期须保存终止结论并删除该监测，不延长计算预算。
 
 04:32Z最新状态更正：三个本地助手均因Windows可用物理内存<8 GiB守卫退出，CIM确认无本任务Python残留。8/17分片官方SHA通过，第9分片partial约1.61GB；转换、模型服务、参考、采样均从未启动。先等待可用≥8.5 GiB连续3次（间隔10秒）且原24h预算仍有效，再核验无残留、无conversion-state/model-service-launch/服务器once后，以新日志和launch文件Hidden恢复download_weights.py、prepare_after_download.py、continue_preparation.py。这是仅恢复准备助手，不能重跑任何模型。保存旧失败和身份；不关闭其它程序、不下调8 GiB实际守卫、不延长24h。更新CHECKPOINT当前身份和监测prompt。监测32b已纳入这次状态，正常等待不重复通知。
+
+05:04Z内存恢复接续：三次间隔10秒实测可用内存9,246,617,600 / 9,249,193,984 / 9,226,604,544 bytes，均≥8.5 GiB。CIM核验无本任务Python残留，SSH核验新32B目录无进程及model-controller.once/model-service-launch。确认转换和模型服务从未运行后，05:02:31Z起以Hidden恢复原第9分片partial及两个准备等待助手；新身份见download-resume5-memory-0500-launch.json、preparation-watcher-resume-memory-0500-launch.json、continue-preparation-resume-memory-0500-launch.json。8/17已校验分片复用记录与size检查，不重复hash完整已验收文件；只对本轮新partial重新校验前缀。已见传输从约1.61GB推进超过1.94GB，两个助手分别等待下载/转换。旧内存失败及preserved-0430副本保留，不能把早于新启动的failure文件误判为新故障。实际运行8 GiB门槛、原24h截止、BF16/选层/预热均不变；未启动32B参考/采样/正式时序，未触碰其他程序。监测32b已更新最新身份。

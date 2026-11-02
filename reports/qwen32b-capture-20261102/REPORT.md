@@ -32,3 +32,5 @@ Hidden接续助手等转换完成，独立解析771 tensor的形状、BF16/F32�
 04:32Z最新状态：8/17官方分片已校验，下载第9片期间Windows可用内存降至8 GiB以下，三准备助手均自行退出，实际CIM确认无本任务残留。现场可用7.30 GiB；新失败和partial保留。转换/服务器模型接收/CPU参考/采样仍从未开始。监测等待系统自然恢复到≥8.5 GiB并稳定3次后再恢复准备助手，运行门槛仍8 GiB，原24h截止不变。详见memory-guard-evidence.json。此前“正在下载/等待转换”状态已被本条取代。
 
 04:35Z发布更正：普通push已成功，独立ls-remote核验6d2cedef759c59348a4301865f12174c2fb582a9，以上内容已同步GitHub。内存仍低于门槛，准备等待状态不变。
+
+05:04Z内存恢复接续：三次间隔10秒实测可用内存9,246,617,600 / 9,249,193,984 / 9,226,604,544 bytes，均≥8.5 GiB。CIM核验无本任务Python残留，SSH核验新32B目录无进程及model-controller.once/model-service-launch。确认转换和模型服务从未运行后，05:02:31Z起以Hidden恢复原第9分片partial及两个准备等待助手；新身份见download-resume5-memory-0500-launch.json、preparation-watcher-resume-memory-0500-launch.json、continue-preparation-resume-memory-0500-launch.json。8/17已校验分片复用记录与size检查，不重复hash完整已验收文件；只对本轮新partial重新校验前缀。已见传输从约1.61GB推进超过1.94GB，两个助手分别等待下载/转换。旧内存失败及preserved-0430副本保留，不能把早于新启动的failure文件误判为新故障。实际运行8 GiB门槛、原24h截止、BF16/选层/预热均不变；未启动32B参考/采样/正式时序，未触碰其他程序。监测32b已更新最新身份。
