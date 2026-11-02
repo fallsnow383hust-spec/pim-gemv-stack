@@ -1,0 +1,75 @@
+{
+  "schema": "qwen32b-capture-admission-v1",
+  "status": "NOT_ADMITTED_CURRENT_CAPTURE_ROUTE",
+  "scope": "source and resource feasibility only; no model execution or new performance result",
+  "limits_basis": "Conservative carry-forward of latest Stage541 boundaries; NOT a new capture authorization. Stage536 approvals were model-specific.",
+  "limits": {
+    "process_tree_rss_plus_ram_gib": 8,
+    "address_space_gib": 12,
+    "mem_available_reserve_gib": 32,
+    "task_swap_bytes": 0,
+    "ram_workspace_mib": 512,
+    "new_single_trace_cache_mib": 384,
+    "local_new_trace_gib": 8,
+    "server_new_persistent_bytes": 0,
+    "server_disk_reserve_gib": 115
+  },
+  "model_revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "arithmetic": {
+    "official_tensor_bytes": 65527752704,
+    "official_tensor_gib": 61.027475357055664,
+    "official_shard_file_bytes": 65527841856,
+    "official_shard_file_gib": 61.027558386325836,
+    "active_projection_bytes": 63968378880,
+    "active_projection_gib": 59.5751953125,
+    "embedding_bytes": 1557135360,
+    "embedding_gib": 1.4501953125,
+    "other_tensor_bytes": 2238464,
+    "gemv_calls_per_token": 449,
+    "pim_tiles_per_token": 31234560,
+    "pim_tiles_for_1_plus_1": 62469120,
+    "kv_f32_context256_bytes": 134217728,
+    "largest_amx_panel_and_activation_scratch_bytes": 4424704,
+    "full_resident_payload_plus_kv_and_reserve_lower_bound_gib": 93.15247535705566,
+    "conventional_keep_safetensors_and_bf16_gguf_lower_bound_gib": 122.05294901132584
+  },
+  "host": {
+    "snapshot_utc": "2026-11-02T01:01:05Z",
+    "total_memory_gib": 61.29732131958008,
+    "mem_available_gib": 45.99995422363281,
+    "memory_headroom_above_reserve_gib": 13.999954223632812,
+    "free_disk_gib": 99.90994644165039,
+    "scope": "point-in-time observation, not reservation; unrelated host swap is not task swap"
+  },
+  "capture_estimates_NOT_MEASURED": {
+    "method": "7B same 1+1 native capture scaled only by PIM tile count; excludes model acquisition and conversion",
+    "tile_ratio_32b_to_7b": 4.523747729042305,
+    "native_gzip_bytes": 13333457115.066183,
+    "native_gzip_gib": 12.417749608928508,
+    "capture_seconds": 7530.818556968597,
+    "capture_hours": 2.091894043602388,
+    "limitations": "No confidence bound. CPU work, paging, compression and Pin overhead can change. Selected-window sizes and runtime are unverified."
+  },
+  "admission": {
+    "official_pinned_metadata": "PASS",
+    "historical_capture_tool_identity": "PASS_6_OF_6",
+    "compatible_32b_trace_available": "NOT_FOUND_IN_PROJECT_EVIDENCE",
+    "32b_weights_in_registered_server_model_root": "NOT_FOUND_BOUNDED_INVENTORY",
+    "address_space_existing_full_mapping": "FAIL: model mapping alone exceeds 12 GiB, independent of RSS",
+    "memory_existing_prefetch_full_run": "NOT_CERTIFIED: no bounded-residency implementation; full-resident working set exceeds cap/headroom",
+    "server_storage_acquisition": "FAIL: model absent, new persistent allocation is zero; free disk already below inherited reserve",
+    "whole_capture_local_trace": "NOT_ADMITTED: estimate exceeds 8 GiB; actual 32B size not measured",
+    "streaming_selected_capture": "UNIMPLEMENTED_UNVALIDATED: cannot infer savings in model execution memory",
+    "strict_32b_numeric_equivalence": "NOT_RUN",
+    "32b_sampling_representativeness": "NOT_RUN",
+    "decision": "DO_NOT_LAUNCH"
+  },
+  "metadata_checks": {
+    "official_shard_count": 17,
+    "public_lfs_oids_present": true,
+    "shape_contract_crosscheck": true,
+    "model_payload_read": false,
+    "old_trace_read": false
+  },
+  "estimator_sha256": "08d8c2304edcca4cbee2813453dbec2cf22c4c95614bfa8bc13ecdd57ba4c5cd"
+}

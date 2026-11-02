@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 32B混合trace来源确定，当前采集资源不准入
+
+核验官方Qwen2.5-32B-Instruct固定版本、17分片公开标识及既有6项采集工具SHA，形成可追溯生成路线；尚无已验收32B混合trace。BF16载荷61.0275 GiB，现有完整映射不满足AS12 GiB，RSS8 GiB限驻留未实现；现场MemAvailable约46 GiB、磁盘99.91 GiB，模型缺失且服务器新增持久文件上限为0。完整trace约12.42 GiB仅为外推，在线筛选尚未实现。准入结论DO_NOT_LAUNCH；未下载权重、启动实验或提高限额，保留旧校准失败。[报告](reports/qwen32b-capture-readiness-20261102/REPORT.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-readiness.md)。
+
 ## 2026-11-01 · Stage541最终结果与日志同步完成
 
 21:30普通push已将最终报告、120正式＋2gate证据及此前积压日志同步至GitHub，独立ls-remote精确核验20c367072b02bb68cf99407859122759675a01bf。21:31再次确认服务器与本地均无任务进程残留。保留7B两种预热的预取收益/中性校准失败；当前只需发布收尾回执并按授权删除监测，不再启动实验。[日志](docs/change-log/2026-11-01-stage541-final-calibration.md)；[最终报告](reports/stage541-layer-sampling/FINAL_REPORT.md)。

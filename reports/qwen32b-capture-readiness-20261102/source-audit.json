@@ -1,0 +1,943 @@
+{
+  "scope": "Read-only source inspection and small executable identity checks; no build or capture.",
+  "llama_cpp": {
+    "base_commit": "930e2fa5995789efbf249a8bf61325bb626e417b",
+    "local_patches": [
+      "examples/simple/simple.cpp",
+      "ggml/src/ggml-cpu/ggml-cpu.c",
+      "src/llama-context.cpp"
+    ],
+    "note": "Snapshot source hashes are not a new reproducible-build certificate."
+  },
+  "tools": {
+    "capture": {
+      "path": "stage513-build-v1/llama-build/stage513-decode",
+      "bytes": 6533720,
+      "mtime_ns": 1790505522329075514,
+      "sha256": "f65e3713440196eb6d494bc6522824b57cc132ea7425f57d98d1876e46ee191a"
+    },
+    "reference": {
+      "path": "stage513-build-v1/stage513-reference",
+      "bytes": 6533704,
+      "mtime_ns": 1790505464519682106,
+      "sha256": "0760b74cc4cbf45de967e2e71c26451da12d5a0d6f1e3e3f1ca0e25977337097"
+    },
+    "pin": {
+      "path": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin",
+      "bytes": 1433096,
+      "mtime_ns": 1788253710000000000,
+      "sha256": "ad8d05780cbd77bd1fee2503c6797c78193a79f37f5dd6ec386804c5fffec323"
+    },
+    "pin_tool": {
+      "path": "stage513-source-v1/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so",
+      "bytes": 2096576,
+      "mtime_ns": 1790504509865653159,
+      "sha256": "742e9a1daa986d58799476a2854603286e8a38795ff02915cc3ec95814bb1616"
+    },
+    "normalizer": {
+      "path": "stage513-source-v1/pimstack/native_pim_trace.py",
+      "bytes": 25478,
+      "mtime_ns": 1790504898323600320,
+      "sha256": "8682095d8194bc42ce73660d58a7d46559914a0aecb2931a7555a303619111e0"
+    },
+    "checker": {
+      "path": "stage513-source-v1/scripts/check_stage513_capture.py",
+      "bytes": 4051,
+      "mtime_ns": 1790505880113321725,
+      "sha256": "d3c46b162fd32a4b27283727d1a2ec62c28427babf8ea631c5f0e7d1cf1a7ed9"
+    },
+    "emulator": {
+      "path": "stage513-source-v1/integrations/champsim/native_pim_pin.inc",
+      "bytes": 10697,
+      "mtime_ns": 1790504458877185128,
+      "sha256": "dc894f8a9a2d99581bde70ba00e9e650d893b170060dfc5b318891c859cfe5e0"
+    },
+    "amx": {
+      "path": "stage513-source-v1/integrations/llama_cpp/stage510_amx/stage510_amx_bf16.cpp",
+      "bytes": 8600,
+      "mtime_ns": 1790076226000000000,
+      "sha256": "4e313843a5c0e7cfa5ccfcb568bef8690a8347155692c63c924e999fd5048e38"
+    }
+  },
+  "findings": [
+    "Existing loader maps complete GGUF files and enables prefetch; virtual address use remains large even if pages are reclaimed.",
+    "Driver runs CPU-only full-model prefill before starting capture ROI, then fixed teacher-forced decode.",
+    "PIM GEMV uses original tensor VA, not a second complete transposed weight copy.",
+    "AMX packs one output panel and activations; Pin reads real BF16 tile data and emulates results.",
+    "Existing Stage536 capture explicitly used as_gib=None for Pin, unlike replay; do not assume Pin works under RLIMIT_AS=12 GiB."
+  ],
+  "source_files": [
+    {
+      "path": "stage513-source-v1/integrations/llama_cpp/stage510_decode.cpp",
+      "sha256": "d8e7f1ecb69a7ec1be864fe7e35c12e67195b85902e15318f72c67cacbb3e1c0",
+      "bytes": 15458,
+      "lines": [
+        {
+          "n": 119,
+          "text": "        ggml_backend_load_all();"
+        },
+        {
+          "n": 120,
+          "text": "        llama_model_params mp = llama_model_default_params();"
+        },
+        {
+          "n": 121,
+          "text": "        mp.n_gpu_layers = 0;"
+        },
+        {
+          "n": 122,
+          "text": "        std::unique_ptr<llama_model, decltype(&llama_model_free)> model("
+        },
+        {
+          "n": 123,
+          "text": "            llama_model_load_from_file(o.model.c_str(), mp), llama_model_free);"
+        },
+        {
+          "n": 124,
+          "text": "        if (!model) throw std::runtime_error(\"model load failed\");"
+        },
+        {
+          "n": 152,
+          "text": "        llama_context_params cp = llama_context_default_params();"
+        },
+        {
+          "n": 153,
+          "text": "        cp.n_threads = 1; cp.n_threads_batch = 1;"
+        },
+        {
+          "n": 154,
+          "text": "        cp.n_ctx = prompt.size() + total + 1;"
+        },
+        {
+          "n": 155,
+          "text": "        cp.n_batch = prompt.size(); cp.n_ubatch = prompt.size();"
+        },
+        {
+          "n": 156,
+          "text": "        cp.n_seq_max = 1; cp.no_perf = false;"
+        },
+        {
+          "n": 157,
+          "text": "#ifdef PIM_TRACE_STAGE513"
+        },
+        {
+          "n": 158,
+          "text": "        cp.no_perf = true;"
+        },
+        {
+          "n": 159,
+          "text": "#endif"
+        },
+        {
+          "n": 160,
+          "text": "        // Keep attention's explicit MUL_MAT calls visible to coverage accounting."
+        },
+        {
+          "n": 161,
+          "text": "        cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_DISABLED;"
+        },
+        {
+          "n": 162,
+          "text": "        if (o.kv_f32) cp.type_k = cp.type_v = GGML_TYPE_F32;"
+        },
+        {
+          "n": 163,
+          "text": "        std::unique_ptr<llama_context, decltype(&llama_free)> ctx("
+        },
+        {
+          "n": 164,
+          "text": "            llama_init_from_model(model.get(), cp), llama_free);"
+        },
+        {
+          "n": 165,
+          "text": "        if (!ctx || llama_n_ctx(ctx.get()) < cp.n_ctx) throw std::runtime_error(\"insufficient context capacity\");"
+        },
+        {
+          "n": 166,
+          "text": "        stage510_route_init(o.reference_gemm, !o.traced, o.validate_amx);"
+        },
+        {
+          "n": 167,
+          "text": "#ifdef PIM_TRACE_STAGE513"
+        },
+        {
+          "n": 168,
+          "text": "        // Fail closed before any emulated GEMV or ROI. No per-call handshake"
+        },
+        {
+          "n": 169,
+          "text": "        // reads, descriptor counters or wrapper validation enter the trace."
+        },
+        {
+          "n": 170,
+          "text": "        if (!stage512_native_gemv_enabled()) throw std::runtime_error(\"native Pin handshake required\");"
+        },
+        {
+          "n": 171,
+          "text": "#endif"
+        },
+        {
+          "n": 172,
+          "text": "        stage510_route_set_phase(STAGE510_PREFILL);"
+        },
+        {
+          "n": 173,
+          "text": "        const uint64_t prefill_start = stage510_route_clock_us();"
+        },
+        {
+          "n": 174,
+          "text": "        if (llama_decode(ctx.get(), llama_batch_get_one(prompt.data(), prompt.size())) != 0)"
+        },
+        {
+          "n": 175,
+          "text": "            throw std::runtime_error(\"prefill failed\");"
+        },
+        {
+          "n": 191,
+          "text": "        pim_trace_roi_begin();"
+        },
+        {
+          "n": 192,
+          "text": "        for (unsigned i = 0; i < total; ++i) {"
+        },
+        {
+          "n": 193,
+          "text": "            if (teacher.empty() && llama_vocab_is_eog(vocab, next)) { eos_early = true; break; }"
+        },
+        {
+          "n": 194,
+          "text": "            llama_token input = teacher.empty() ? next : teacher[i];"
+        },
+        {
+          "n": 195,
+          "text": "#ifndef PIM_TRACE_STAGE513"
+        },
+        {
+          "n": 196,
+          "text": "            stage510_route_set_phase(i < o.warmup ? STAGE510_WARMUP : STAGE510_MEASURED);"
+        },
+        {
+          "n": 197,
+          "text": "#endif"
+        },
+        {
+          "n": 198,
+          "text": "            if (i == o.warmup) {"
+        },
+        {
+          "n": 199,
+          "text": "                measured_start = stage510_route_clock_us();"
+        },
+        {
+          "n": 200,
+          "text": "                warmup_us = measured_start - warmup_start;"
+        },
+        {
+          "n": 201,
+          "text": "                pim_trace_measure_begin(i);"
+        },
+        {
+          "n": 202,
+          "text": "            }"
+        },
+        {
+          "n": 203,
+          "text": "            pim_trace_decode_begin(i);"
+        },
+        {
+          "n": 204,
+          "text": "            const int rc = llama_decode(ctx.get(), llama_batch_get_one(&input, 1));"
+        },
+        {
+          "n": 205,
+          "text": "            llama_synchronize(ctx.get());"
+        },
+        {
+          "n": 206,
+          "text": "            pim_trace_decode_end(i);"
+        },
+        {
+          "n": 207,
+          "text": "            if (rc != 0) throw std::runtime_error(\"single-token decode failed\");"
+        },
+        {
+          "n": 218,
+          "text": "#ifdef PIM_TRACE_STAGE513"
+        },
+        {
+          "n": 219,
+          "text": "        // Validate final functional output outside the measured instruction"
+        },
+        {
+          "n": 220,
+          "text": "        // stream. This is a finite-output guard, not a model equivalence gate."
+        },
+        {
+          "n": 221,
+          "text": "        predictions.push_back(greedy(ctx.get(), vocab_size));"
+        }
+      ]
+    },
+    {
+      "path": "stage513-build-v1/llama.cpp-stage512-clean/src/llama-model-loader.cpp",
+      "sha256": "5ef07476310d4678df18a61a6ec0a1ebcbb58c7534ac3c624b9fe0f315a4ab01",
+      "bytes": 77881,
+      "lines": [
+        {
+          "n": 557,
+          "text": "    tensor_buft_overrides = param_tensor_buft_overrides_p;"
+        },
+        {
+          "n": 558,
+          "text": ""
+        },
+        {
+          "n": 559,
+          "text": "    this->use_mmap      = load_mode == LLAMA_LOAD_MODE_MMAP || load_mode == LLAMA_LOAD_MODE_MMAP_MLOCK || load_mode == LLAMA_LOAD_MODE_AUTO;"
+        },
+        {
+          "n": 560,
+          "text": "    this->use_direct_io = load_mode == LLAMA_LOAD_MODE_DIRECT_IO;"
+        },
+        {
+          "n": 1403,
+          "text": "void llama_model_loader::init_mappings(bool prefetch, llama_mlocks * mlock_mmaps) {"
+        },
+        {
+          "n": 1404,
+          "text": "    // note: read_lazy also requires mmap; this condition make sure it's usable even when --load-mode is not set to mmap"
+        },
+        {
+          "n": 1405,
+          "text": "    if (use_mmap || lazy.any()) {"
+        },
+        {
+          "n": 1406,
+          "text": "        mappings.reserve(files.size());"
+        },
+        {
+          "n": 1407,
+          "text": "        mmaps_used.reserve(files.size());"
+        },
+        {
+          "n": 1408,
+          "text": "        for (uint32_t idx = 0; idx < files.size(); idx++) {"
+        },
+        {
+          "n": 1409,
+          "text": "            const auto & file = files[idx];"
+        },
+        {
+          "n": 1410,
+          "text": ""
+        },
+        {
+          "n": 1420,
+          "text": "            }"
+        },
+        {
+          "n": 1421,
+          "text": ""
+        },
+        {
+          "n": 1422,
+          "text": "            const size_t prefetch_size = prefetch && use_mmap ? -1 : 0;"
+        },
+        {
+          "n": 1423,
+          "text": ""
+        },
+        {
+          "n": 1424,
+          "text": "            std::unique_ptr<llama_mmap> mapping = std::make_unique<llama_mmap>(file.get(), prefetch_size, is_numa,"
+        },
+        {
+          "n": 1425,
+          "text": "                    lazy.for_file(idx));"
+        },
+        {
+          "n": 1426,
+          "text": "            mmaps_used.emplace_back(mapping->size(), 0);"
+        },
+        {
+          "n": 1427,
+          "text": "            if (mlock_mmaps) {"
+        },
+        {
+          "n": 1428,
+          "text": "                std::unique_ptr<llama_mlock> mlock_mmap(new llama_mlock());"
+        },
+        {
+          "n": 1429,
+          "text": "                mlock_mmap->init(mapping->addr());"
+        },
+        {
+          "n": 1430,
+          "text": "                mlock_mmaps->emplace_back(std::move(mlock_mmap));"
+        },
+        {
+          "n": 1431,
+          "text": "            }"
+        },
+        {
+          "n": 1432,
+          "text": "            mappings.emplace_back(std::move(mapping));"
+        },
+        {
+          "n": 1433,
+          "text": "        }"
+        }
+      ]
+    },
+    {
+      "path": "stage513-build-v1/llama.cpp-stage512-clean/src/llama-model.cpp",
+      "sha256": "dc852c79709927631135ff9482e7fa7597d9b975a1867eb49003c14f93594ad3",
+      "bytes": 153436,
+      "lines": [
+        {
+          "n": 1407,
+          "text": "bool llama_model_base::load_tensors(llama_model_loader & ml) {"
+        },
+        {
+          "n": 1408,
+          "text": "    const auto & split_mode   = params.split_mode;"
+        },
+        {
+          "n": 1409,
+          "text": "    const bool use_mlock      = params.load_mode == LLAMA_LOAD_MODE_MLOCK || params.load_mode == LLAMA_LOAD_MODE_MMAP_MLOCK;"
+        },
+        {
+          "n": 1410,
+          "text": "    const auto & tensor_split = params.tensor_split;"
+        },
+        {
+          "n": 1411,
+          "text": ""
+        },
+        {
+          "n": 1412,
+          "text": "    const int n_layer_all = hparams.n_layer_all;"
+        },
+        {
+          "n": 1413,
+          "text": "    const int n_gpu_layers = this->n_gpu_layers();"
+        },
+        {
+          "n": 1414,
+          "text": ""
+        },
+        {
+          "n": 1415,
+          "text": "    const bool use_mmap_buffer = true;"
+        },
+        {
+          "n": 1416,
+          "text": ""
+        },
+        {
+          "n": 1417,
+          "text": "    this->ml = &ml; // to be used by create_tensor() and load_arch_tensors()"
+        },
+        {
+          "n": 1418,
+          "text": ""
+        },
+        {
+          "n": 1419,
+          "text": "    if (ml.use_mmap && params.load_mode == LLAMA_LOAD_MODE_AUTO) {"
+        },
+        {
+          "n": 1420,
+          "text": "        for (const auto & dev : devices) {"
+        },
+        {
+          "n": 1421,
+          "text": "            ggml_backend_dev_props props;"
+        },
+        {
+          "n": 1422,
+          "text": "            ggml_backend_dev_get_props(dev.dev, &props);"
+        },
+        {
+          "n": 1423,
+          "text": "            if (!props.caps.mmap_support) {"
+        },
+        {
+          "n": 1424,
+          "text": "                ml.use_mmap = false;"
+        },
+        {
+          "n": 1425,
+          "text": "                break;"
+        },
+        {
+          "n": 1426,
+          "text": "            }"
+        },
+        {
+          "n": 1707,
+          "text": "    }"
+        },
+        {
+          "n": 1708,
+          "text": ""
+        },
+        {
+          "n": 1709,
+          "text": "    ml.init_mappings(true, use_mlock ? &pimpl->mlock_mmaps : nullptr);"
+        },
+        {
+          "n": 1710,
+          "text": "    pimpl->mappings.reserve(ml.mappings.size());"
+        },
+        {
+          "n": 1711,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "stage513-build-v1/llama.cpp-stage512-clean/src/llama-mmap.cpp",
+      "sha256": "3ca6869dfccbdbbafad0802e1a3d7db52174347d36174a982c1a662d7034b9c6",
+      "bytes": 27187,
+      "lines": [
+        {
+          "n": 469,
+          "text": "    impl(struct llama_file * file, size_t prefetch, bool numa, const llama_mmap::ranges & lazy_ranges) {"
+        },
+        {
+          "n": 470,
+          "text": "        size = file->size();"
+        },
+        {
+          "n": 471,
+          "text": "        int fd = file->file_id();"
+        },
+        {
+          "n": 472,
+          "text": "        int flags = MAP_SHARED;"
+        },
+        {
+          "n": 473,
+          "text": "        if (numa) { prefetch = 0; }"
+        },
+        {
+          "n": 474,
+          "text": "#ifdef __linux__"
+        },
+        {
+          "n": 475,
+          "text": "        if (posix_fadvise(fd, 0, 0, POSIX_FADV_SEQUENTIAL)) {"
+        },
+        {
+          "n": 477,
+          "text": "                    strerror(errno));"
+        },
+        {
+          "n": 478,
+          "text": "        }"
+        },
+        {
+          "n": 479,
+          "text": "        // MAP_POPULATE would fault in the lazy ranges too"
+        },
+        {
+          "n": 480,
+          "text": "        if (prefetch && lazy_ranges.empty()) { flags |= MAP_POPULATE; }"
+        },
+        {
+          "n": 481,
+          "text": "#endif"
+        },
+        {
+          "n": 482,
+          "text": "        addr = mmap(NULL, file->size(), PROT_READ, flags, fd, 0);"
+        },
+        {
+          "n": 483,
+          "text": "        if (addr == MAP_FAILED) {"
+        },
+        {
+          "n": 484,
+          "text": "            throw std::runtime_error(format(\"mmap failed: %s\", strerror(errno)));"
+        },
+        {
+          "n": 500,
+          "text": "        if (prefetch > 0) {"
+        },
+        {
+          "n": 501,
+          "text": "            for (const auto & range : ranges_complement(lazy_ranges, std::min(file->size(), prefetch))) {"
+        },
+        {
+          "n": 502,
+          "text": "                advise(range.first, range.second, POSIX_MADV_WILLNEED, \"POSIX_MADV_WILLNEED\");"
+        },
+        {
+          "n": 503,
+          "text": "            }"
+        }
+      ]
+    },
+    {
+      "path": "stage513-build-v1/llama.cpp-stage512-clean/convert_hf_to_gguf.py",
+      "sha256": "e9a1da876330bbce9687541ab31736542a01b4ac43c6686126514a50f122fb7f",
+      "bytes": 13012,
+      "lines": [
+        {
+          "n": 59,
+          "text": "    parser.add_argument("
+        },
+        {
+          "n": 60,
+          "text": "        \"--outtype\", type=str, choices=[\"f32\", \"f16\", \"bf16\", \"q8_0\", \"tq1_0\", \"tq2_0\", \"auto\"], default=\"auto\","
+        },
+        {
+          "n": 61,
+          "text": "        help=\"output format - use f32 for float32, f16 for float16, bf16 for bfloat16, q8_0 for Q8_0, tq1_0 or tq2_0 for ternary, and auto for the highest-fidelity 16-bit float type\","
+        },
+        {
+          "n": 213,
+          "text": "        \"f32\": gguf.LlamaFileType.ALL_F32,"
+        },
+        {
+          "n": 214,
+          "text": "        \"f16\": gguf.LlamaFileType.MOSTLY_F16,"
+        },
+        {
+          "n": 215,
+          "text": "        \"bf16\": gguf.LlamaFileType.MOSTLY_BF16,"
+        },
+        {
+          "n": 216,
+          "text": "        \"q8_0\": gguf.LlamaFileType.MOSTLY_Q8_0,"
+        }
+      ]
+    },
+    {
+      "path": "stage513-build-v1/llama.cpp-stage512-clean/ggml/src/ggml-cpu/ggml-cpu.c",
+      "sha256": "87363fed798ea299905e0b5bd15848b9b04aa1154f98f055397c1db43de29e10",
+      "bytes": 138637,
+      "lines": [
+        {
+          "n": 1470,
+          "text": "        (nb01 / sizeof(ggml_bf16_t)) % 32 == 0;"
+        },
+        {
+          "n": 1471,
+          "text": "#ifdef PIM_TRACE_STAGE513"
+        },
+        {
+          "n": 1472,
+          "text": "    // Real input conversion has completed above. Keep Args stores and all"
+        },
+        {
+          "n": 1473,
+          "text": "    // assembly loads/branches/address producers in the captured program."
+        },
+        {
+          "n": 1474,
+          "text": "    if (stage5_pim_gemv) {"
+        },
+        {
+          "n": 1475,
+          "text": "        GGML_ASSERT(ne00 % 32 == 0 && nb00 == sizeof(ggml_bf16_t));"
+        },
+        {
+          "n": 1476,
+          "text": "        GGML_ASSERT(dst->type == GGML_TYPE_F32 && nb0 == sizeof(float));"
+        },
+        {
+          "n": 1477,
+          "text": "        GGML_ASSERT(src1->type != vec_dot_type || nb10 == sizeof(ggml_bf16_t));"
+        },
+        {
+          "n": 1481,
+          "text": "            (float *)dst->data, (uint64_t)ne00, (uint64_t)ne01,"
+        },
+        {
+          "n": 1482,
+          "text": "            nb01 / sizeof(ggml_bf16_t), 4};"
+        },
+        {
+          "n": 1483,
+          "text": "        GGML_ASSERT(pim_native_gemv(&args) == 0);"
+        },
+        {
+          "n": 1484,
+          "text": "        return;"
+        },
+        {
+          "n": 1485,
+          "text": "    }"
+        },
+        {
+          "n": 1486,
+          "text": "    // Never silently leave a BF16 weight GEMV on the old CPU dot path."
+        },
+        {
+          "n": 1487,
+          "text": "    GGML_ASSERT(src0->type != GGML_TYPE_BF16);"
+        },
+        {
+          "n": 1488,
+          "text": "#else"
+        },
+        {
+          "n": 1489,
+          "text": "    pim_trace_gemv_descriptor stage5_descriptor = {0};"
+        },
+        {
+          "n": 1490,
+          "text": "    if (stage5_pim_gemv) {"
+        },
+        {
+          "n": 1491,
+          "text": "        const void * stage5_vector = src1->type == vec_dot_type ? src1->data : params->wdata;"
+        },
+        {
+          "n": 1492,
+          "text": "        stage5_descriptor.abi_version = PIM_TRACE_ABI_VERSION;"
+        },
+        {
+          "n": 1493,
+          "text": "        stage5_descriptor.struct_bytes = sizeof(stage5_descriptor);"
+        },
+        {
+          "n": 1494,
+          "text": "        stage5_descriptor.invocation_id = atomic_fetch_add_explicit("
+        },
+        {
+          "n": 1495,
+          "text": "            &stage5_invocation, 1, memory_order_relaxed);"
+        }
+      ]
+    },
+    {
+      "path": "stage513-source-v1/integrations/llama_cpp/stage510_amx/stage510_amx_bf16.cpp",
+      "sha256": "4e313843a5c0e7cfa5ccfcb568bef8690a8347155692c63c924e999fd5048e38",
+      "bytes": 8600,
+      "lines": [
+        {
+          "n": 124,
+          "text": "    const size_t padded_reduction = (reduction + 31) / 32 * 32;"
+        },
+        {
+          "n": 125,
+          "text": "    const size_t padded_tokens = (tokens + 15) / 16 * 16;"
+        },
+        {
+          "n": 126,
+          "text": "    size_t activation_elements, activation_bytes, panel_elements, panel_bytes;"
+        },
+        {
+          "n": 127,
+          "text": "    if (!product(padded_reduction, padded_tokens, activation_elements) ||"
+        },
+        {
+          "n": 128,
+          "text": "        !product(activation_elements, sizeof(uint16_t), activation_bytes) ||"
+        },
+        {
+          "n": 129,
+          "text": "        !product(padded_reduction, 16, panel_elements) ||"
+        },
+        {
+          "n": 130,
+          "text": "        !product(panel_elements, sizeof(uint16_t), panel_bytes) ||"
+        },
+        {
+          "n": 131,
+          "text": "        panel_bytes > std::numeric_limits<size_t>::max() - 1024 ||"
+        },
+        {
+          "n": 132,
+          "text": "        activation_bytes > std::numeric_limits<size_t>::max() - panel_bytes - 1024)"
+        },
+        {
+          "n": 133,
+          "text": "        return STAGE510_AMX_INVALID;"
+        },
+        {
+          "n": 134,
+          "text": "    auto activations = allocate(activation_bytes);"
+        },
+        {
+          "n": 135,
+          "text": "    auto panel = allocate(panel_bytes);"
+        },
+        {
+          "n": 136,
+          "text": "    if (!activations || !panel) return STAGE510_AMX_ALLOCATION;"
+        },
+        {
+          "n": 137,
+          "text": "    std::memset(activations.get(), 0, activation_bytes);"
+        },
+        {
+          "n": 138,
+          "text": "    for (size_t token = 0; token < tokens; ++token) {"
+        },
+        {
+          "n": 139,
+          "text": "        const auto * row = reinterpret_cast<const float *>(reinterpret_cast<const uint8_t *>(x) + token * x_stride);"
+        },
+        {
+          "n": 140,
+          "text": "        for (size_t i = 0; i < reduction; ++i) activations.get()[token * padded_reduction + i] = to_bf16(row[i]);"
+        },
+        {
+          "n": 141,
+          "text": "    }"
+        },
+        {
+          "n": 146,
+          "text": "    // B[16 reduction pairs,16 adjacent BF16 pairs for outputs]."
+        },
+        {
+          "n": 147,
+          "text": "    for (unsigned tile = 0; tile < 3; ++tile) { config.rows[tile] = 16; config.colsb[tile] = 64; }"
+        },
+        {
+          "n": 148,
+          "text": "    alignas(64) float output_tile[16][16];"
+        },
+        {
+          "n": 149,
+          "text": "    for (size_t output0 = 0; output0 < outputs; output0 += 16) {"
+        },
+        {
+          "n": 150,
+          "text": "        // Only one output-panel copy is live. Original PIM weights never move."
+        },
+        {
+          "n": 151,
+          "text": "        std::memset(panel.get(), 0, panel_bytes);"
+        },
+        {
+          "n": 183,
+          "text": "    last_stats.activation_bf16_elements = reduction * tokens;"
+        },
+        {
+          "n": 184,
+          "text": "    last_stats.weight_panel_bf16_elements = reduction * outputs;"
+        },
+        {
+          "n": 185,
+          "text": "    last_stats.peak_scratch_bytes = activation_bytes + panel_bytes + sizeof(output_tile);"
+        }
+      ]
+    },
+    {
+      "path": "stage513-source-v1/integrations/champsim/native_pim_pin.inc",
+      "sha256": "dc894f8a9a2d99581bde70ba00e9e650d893b170060dfc5b318891c859cfe5e0",
+      "bytes": 10697,
+      "lines": [
+        {
+          "n": 105,
+          "text": "      vector > std::numeric_limits<ADDRINT>::max() - 64 ||"
+        },
+        {
+          "n": 106,
+          "text": "      stride > (std::numeric_limits<ADDRINT>::max() - matrix - 64) / 31)"
+        },
+        {
+          "n": 107,
+          "text": "    fail(\"invalid native PIM register operands\");"
+        },
+        {
+          "n": 108,
+          "text": "  alignas(64) std::uint16_t local_matrix[32 * 32]{};"
+        },
+        {
+          "n": 109,
+          "text": "  alignas(64) std::uint16_t local_vector[32]{};"
+        },
+        {
+          "n": 110,
+          "text": "  alignas(64) float accumulator[32]{};"
+        },
+        {
+          "n": 111,
+          "text": "  if (PIN_SafeCopy(local_vector, reinterpret_cast<const void*>(vector), 64) != 64)"
+        },
+        {
+          "n": 112,
+          "text": "    fail(\"native PIM padded vector is not readable\");"
+        },
+        {
+          "n": 113,
+          "text": "  for (UINT32 column = 0; column < valid_k; ++column) {"
+        },
+        {
+          "n": 114,
+          "text": "    if (PIN_SafeCopy(local_matrix + column * 32,"
+        },
+        {
+          "n": 115,
+          "text": "                     reinterpret_cast<const void*>(matrix + column * stride), 64) != 64)"
+        },
+        {
+          "n": 116,
+          "text": "      fail(\"native PIM padded matrix column is not readable\");"
+        },
+        {
+          "n": 117,
+          "text": "  }"
+        },
+        {
+          "n": 118,
+          "text": "  const auto low = static_cast<REG>(static_cast<unsigned>(REG_ZMM0) + slot * 2);"
+        },
+        {
+          "n": 120,
+          "text": "  PIN_GetContextRegval(context, low, reinterpret_cast<UINT8*>(accumulator));"
+        },
+        {
+          "n": 121,
+          "text": "  PIN_GetContextRegval(context, high, reinterpret_cast<UINT8*>(accumulator + 16));"
+        },
+        {
+          "n": 122,
+          "text": "  if (!pim_native_emulate_tile(local_matrix, local_vector, 64,"
+        },
+        {
+          "n": 123,
+          "text": "                                static_cast<UINT32>(valid_m), static_cast<UINT32>(valid_k), accumulator))"
+        },
+        {
+          "n": 124,
+          "text": "    fail(\"native PIM functional emulation rejected operands\");"
+        },
+        {
+          "n": 125,
+          "text": "  PIN_SetContextRegval(context, low, reinterpret_cast<const UINT8*>(accumulator));"
+        },
+        {
+          "n": 126,
+          "text": "  PIN_SetContextRegval(context, high, reinterpret_cast<const UINT8*>(accumulator + 16));"
+        },
+        {
+          "n": 127,
+          "text": "  std::uint64_t count = 0;"
+        },
+        {
+          "n": 128,
+          "text": "  if (PIN_SafeCopy(&count, reinterpret_cast<const void*>(native_emulation_counter), sizeof(count)) != sizeof(count))"
+        },
+        {
+          "n": 129,
+          "text": "    fail(\"native PIM handshake counter is not readable\");"
+        },
+        {
+          "n": 130,
+          "text": "  ++count;"
+        },
+        {
+          "n": 131,
+          "text": "  if (PIN_SafeCopy(reinterpret_cast<void*>(native_emulation_counter), &count, sizeof(count)) != sizeof(count))"
+        }
+      ]
+    }
+  ]
+}

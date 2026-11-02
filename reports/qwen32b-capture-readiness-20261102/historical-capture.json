@@ -1,0 +1,60 @@
+{
+  "qwen7b": {
+    "pim_tiles_per_token": 6904576,
+    "native_gzip_bytes": 2947436045,
+    "capture_wall_seconds": 1664.73,
+    "max_rss_kib": 15249288,
+    "max_rss_gib": 14.542854309082031,
+    "full_numeric_equivalence": "not independently certified"
+  },
+  "tool_identity_result": "PASS_6_OF_6",
+  "tool_checks": [
+    {
+      "tool": "capture",
+      "sha256": "f65e3713440196eb6d494bc6522824b57cc132ea7425f57d98d1876e46ee191a",
+      "matches_historical": true
+    },
+    {
+      "tool": "reference",
+      "sha256": "0760b74cc4cbf45de967e2e71c26451da12d5a0d6f1e3e3f1ca0e25977337097",
+      "matches_historical": true
+    },
+    {
+      "tool": "pin",
+      "sha256": "ad8d05780cbd77bd1fee2503c6797c78193a79f37f5dd6ec386804c5fffec323",
+      "matches_historical": true
+    },
+    {
+      "tool": "pin_tool",
+      "sha256": "742e9a1daa986d58799476a2854603286e8a38795ff02915cc3ec95814bb1616",
+      "matches_historical": true
+    },
+    {
+      "tool": "normalizer",
+      "sha256": "8682095d8194bc42ce73660d58a7d46559914a0aecb2931a7555a303619111e0",
+      "matches_historical": true
+    },
+    {
+      "tool": "checker",
+      "sha256": "d3c46b162fd32a4b27283727d1a2ec62c28427babf8ea631c5f0e7d1cf1a7ed9",
+      "matches_historical": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "reports/stage536-multimodel/qwen7-start-evidence-20261026-2213/manifest.json",
+      "sha256": "b263a43c2c45c92236c68c97a78266f543d06c5edf523b2a51e5761c7a29ec37",
+      "bytes": 10332
+    },
+    {
+      "path": "reports/stage536-multimodel/QWEN7_CAPTURE_20261026.json",
+      "sha256": "612b7ef1213274e1296a740528bb3893e67c73bf0606b79cee3d2c43cfead40a",
+      "bytes": 1566
+    },
+    {
+      "path": "reports/stage536-multimodel/qwen7-capture-evidence-20261026-2224/capture/capture-resources.txt",
+      "sha256": "c6698d80d07f564a8ca016d254b25bc5b37c1a46cc90814ea99b98f8ba3ae948",
+      "bytes": 1991
+    }
+  ]
+}

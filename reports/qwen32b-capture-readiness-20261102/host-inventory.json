@@ -1,0 +1,99 @@
+{
+  "utc": "2026-11-02T01:01:05Z",
+  "mem": {
+    "MemTotal": 65817497600,
+    "MemAvailable": 49392074752,
+    "SwapTotal": 8589930496,
+    "SwapFree": 7101272064
+  },
+  "disk": {
+    "total": 495145377792,
+    "used": 362640674816,
+    "free": 107277488128
+  },
+  "models_root_entries": [
+    {
+      "directory": "xeon-perf-14b-20261021",
+      "files": [
+        {
+          "name": "Qwen2.5-14B-Instruct-bf16.gguf",
+          "bytes": 29547716352,
+          "mtime_ns": 1792567867444458644
+        },
+        {
+          "name": "acquisition.json",
+          "bytes": 1275,
+          "mtime_ns": 1792567868347246293
+        }
+      ]
+    },
+    {
+      "directory": "xeon-perf-additional-20261020",
+      "files": [
+        {
+          "name": "acquisition.json",
+          "bytes": 1150,
+          "mtime_ns": 1792482343251359455
+        },
+        {
+          "name": "Qwen2.5-0.5B-Instruct-bf16.gguf",
+          "bytes": 994156832,
+          "mtime_ns": 1792482151922344239
+        },
+        {
+          "name": "SmolLM2-1.7B-Instruct-bf16.gguf",
+          "bytes": 3424736480,
+          "mtime_ns": 1792482342934239219
+        }
+      ]
+    },
+    {
+      "directory": "xeon-perf-7b-20261021",
+      "files": [
+        {
+          "name": "acquisition.json",
+          "bytes": 1276,
+          "mtime_ns": 1792561662057557448
+        },
+        {
+          "name": "Qwen2.5-7B-Instruct-bf16.gguf",
+          "bytes": 15237853696,
+          "mtime_ns": 1792561660806708431
+        }
+      ]
+    },
+    {
+      "name": "SmolLM2-135M-BF16.gguf",
+      "directory": false
+    }
+  ],
+  "stage513_roots": [
+    "stage513-prefetch-check-v1",
+    "stage513-prefetch-source-v1",
+    "stage513-source-inputs.sha256",
+    "stage513-build-v1-final.log",
+    "stage513-followup-v2",
+    "stage513-followup-v2.tar.gz",
+    "stage513-followup-v1",
+    "stage513-source-v1",
+    "stage532-champsim-layout-v1-driver-source",
+    "stage513-fastmap-source-v1",
+    "deepseek15-long-w8-m32-v1",
+    "stage513-fastmap-source-v1.tar.gz",
+    "stage513-build-v1",
+    "stage513-fastmap-validation-v1.log",
+    "stage513-source-final-20260927.tar.gz",
+    "stage513-results.json",
+    "stage513-source-final-inputs.sha256",
+    "stage513-source-v1.tar.gz",
+    "stage513-prefetch-check-v1.tar.gz",
+    "stage513-fastmap-validation-v1",
+    "stage513-prefetch-source-v1.tar.gz",
+    "stage532-champsim-layout-v1",
+    "stage513-followup-v1.tar.gz",
+    "stage513-build-v1.log",
+    "stage513-prefetch-integration-v1",
+    "stage513-prefetch-snapshot-v1.tar.gz",
+    "stage532-champsim-layout-v1-source"
+  ]
+}
