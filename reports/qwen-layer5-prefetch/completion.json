@@ -1,0 +1,36 @@
+{
+  "cases": 131,
+  "audited_output_ledger_sha256": "f4cc006653d6406d91d9fefa7fa284123224043c6c7cdfe2937db20e094d85b5",
+  "units": {
+    "pim-prefetch-build-20261102": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "MainPID": "0"
+    },
+    "pim-prefetch-eval-20261102-v2": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "MainPID": "0"
+    },
+    "pim-prefetch-eval-20261102-r2": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "MainPID": "0"
+    },
+    "pim-prefetch-ablate-20261102": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "MainPID": "0"
+    }
+  },
+  "released_input_bytes": 200330642,
+  "fresh_compilation": "first temporary build lost after logout, then rebuilt",
+  "original_plan_sha256": "79f23e56a2de357e9eb810a2cf52df97e269f6dd13a7ce44a849293c37e63a22",
+  "additional_plan_sha256": "6b842e9cc1c4f7aed76c4f694c9614d2e3a03ed86d84bc5cf3482eb97d400376",
+  "primary_plan_utc": "2026-11-02T13:33:35.722170+00:00",
+  "first_primary_config_utc": "2026-11-02T13:34:27.152156+00:00",
+  "ablation_plan_utc": "2026-11-02T14:01:27.161477+00:00",
+  "first_ablation_config_utc": "2026-11-02T14:20:17.682420+00:00",
+  "result_utc": "2026-11-02T14:25:45.095461+00:00",
+  "keepalive_returncode": 0
+}

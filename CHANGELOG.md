@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 层 5 翻译预取：步长预测、提前量与共享槽位
+
+八种启用策略完成 108 个短窗对照。需求查表触发、向前推四次的策略在完整 7B 第 5 层分别减少 1.18%、1.33%、1.33% 周期（L1 MSHR 4/16/1088）。保留变慢配置和实际发出/及时/冗余计数。[报告](reports/qwen-layer5-prefetch/REPORT.md) · [实验日志](docs/change-log/2026-11-02-layer5-translation-prefetch.md)
+
 ## 2026-11-02 · 32B 断点续传获准，本地前缀已校验
 
 服务器准备就绪，需一次终端身份验证；将从 43.47 GB 处补传，不重启旧服务或模型。[实验日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md) · [本地前缀回执](reports/qwen32b-capture-20261102/resume1-local-prefix.json)
