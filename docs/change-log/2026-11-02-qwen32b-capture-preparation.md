@@ -35,3 +35,5 @@
 04:30Z发布/接续追加：内容提交e87360ef1811f8c542ce65ccd2d37b76a8b48884已本地保存。独立ls-remote先低速超时、后GitHub443连接失败，未能核验当前远端祖先，因此本次不冒险push；GitHub未同步，回执publication-milestone-e87360ef.json。新建本聊天30分钟接续监测32b，遵守原24h截止和首条输入范围，正常无变化保持安静；参考完成后由后续助手独立核验再启动已授权首条采样，不启动正式时序矩阵。首次应用创建缺destination参数被拒绝且未创建，补thread目标后确认成功。
 
 04:32Z资源守卫失败追加：第9分片下载约1,610,620,942 bytes时，本地可用物理内存跌破8 GiB，下载/转换等待/准备接续三个助手依次自行退出；8/17已校验分片及partial保留。之后CIM实际核验无本任务Python进程，现场可用7,834,132,480 bytes（约7.30 GiB），未关闭任何其他程序。转换及服务器模型服务均未开始，不存在需要重跑的模型。保存download-resume4-memory-failure、preparation-watcher-failure、continue-preparation-failure及memory-guard-evidence。应用监测32b已更新：等待系统自然恢复至≥8.5 GiB连续3次间隔10秒、无残留、无转换/模型once后，以新日志身份恢复准备助手；实际8 GiB守卫和原24h截止不变。若预算到期仍不足，保存未完成结论并结束监测，不能自动提额。
+
+04:35Z发布更正：GitHub连接恢复。先确认远端70c3d0b为本地祖先，普通push成功；独立ls-remote精确核验6d2cedef759c59348a4301865f12174c2fb582a9，准备方案、代码、兼容性/失败证据及内存等待记录均已同步。此前“未同步”是当时真实状态，保留历史；本发布回执见publication-milestone-6d2cedef.json。当前内存约7.24 GiB，助手仍未恢复，监测32b保持ACTIVE，原截止不变。

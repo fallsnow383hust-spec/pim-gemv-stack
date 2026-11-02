@@ -4,7 +4,7 @@
 
 ## 2026-11-02 · 32B准备因本地内存守卫等待，8/17分片已校验
 
-Windows可用内存跌破8 GiB，三个准备助手安全退出；现场约7.30 GiB且无本任务残留，第9分片断点保留。转换、32B参考和采样均未开始。监测32b只在内存稳定恢复后继续，原24h截止与8 GiB门槛不变，不影响其他项目。兼容性通过及严格数值失败证据均保留；本地已保存，GitHub未同步。[检查点](reports/qwen32b-capture-20261102/CHECKPOINT.json)；[日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)。
+Windows可用内存跌破8 GiB，三个准备助手安全退出；现场约7.30 GiB且无本任务残留，第9分片断点保留。转换、32B参考和采样均未开始。监测32b只在内存稳定恢复后继续，原24h截止与8 GiB门槛不变，不影响其他项目。兼容性通过及严格数值失败证据均保留；内容已普通同步GitHub并独立核验6d2cedef。[检查点](reports/qwen32b-capture-20261102/CHECKPOINT.json)；[日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)。
 
 ## 2026-11-02 · 32B采集兼容性通过，既有严格数值失败保留
 
