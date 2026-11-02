@@ -1,0 +1,53 @@
+{
+  "phase": "waiting_for_windows_memory_reserve",
+  "samples": [
+    {
+      "utc": "2026-11-02T06:31:20.364424+00:00",
+      "available_bytes": 8686084096
+    },
+    {
+      "utc": "2026-11-02T06:31:30.364713+00:00",
+      "available_bytes": 8790020096
+    },
+    {
+      "utc": "2026-11-02T06:31:40.365578+00:00",
+      "available_bytes": 8807714816
+    }
+  ],
+  "met_restart_reserve": false,
+  "verified_shards": 14,
+  "partial": "model-00015-of-00017.safetensors",
+  "checkpoint_bytes": 3825221584,
+  "retained_bytes": 3858053807,
+  "stopped_utc": "2026-11-02T06:12:24.357074+00:00",
+  "conversion_files": [],
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "branch": "codex/pim-vecmat-20261028",
+  "staged": [],
+  "process_check": {
+    "sampled_utc": "2026-11-02T06:31:26.2045533Z",
+    "previous": [
+      {
+        "receipt": "download-resume6-memory-0600-launch.json",
+        "pid": 30064,
+        "pid_in_use": false,
+        "identity_matches": false
+      },
+      {
+        "receipt": "preparation-watcher-resume-memory-0600-launch.json",
+        "pid": 59400,
+        "pid_in_use": false,
+        "identity_matches": false
+      },
+      {
+        "receipt": "continue-preparation-resume-memory-0600-launch.json",
+        "pid": 42508,
+        "pid_in_use": false,
+        "identity_matches": false
+      }
+    ],
+    "task_processes": []
+  },
+  "run_guard_gib": 8,
+  "restart_guard_gib": 8.5
+}
