@@ -13,3 +13,7 @@
 参考完成后独立检查workload/token contract、logits有限、771tensor/449GEMV形状及资源；核验可用预算后准备selected-only传输，才可写单次capture-request。冻结层1/11/32/53/64、entry/head_tail、前1/4连续预热、BF16/F32KV/context256/55+1+1。所有正式配置未来必须使用自身同布局baseline；保留7B预取校准失败。不能把输入准备当作32B性能已验证。
 
 普通commit/push只收本任务明确小文件；CHANGELOG另有8行无关改动，必须以index-only patch隔离。远端精确提交独立ls-remote确认才算同步；禁止force/默认分支合并。大模型和trace不进Git，不扫描历史载荷。
+
+本聊天已建立30分钟接续监测，应用ID `32b`，状态ACTIVE。接续参考/采样检查按上述条件执行；只有阶段完成、新故障、同步完成或需用户操作才通知。第一次创建因缺少destination字段未生效，补destination=thread后应用确认成功；没有重复监测。原24h预算到期须保存终止结论并删除该监测，不延长计算预算。
+
+04:32Z最新状态更正：三个本地助手均因Windows可用物理内存<8 GiB守卫退出，CIM确认无本任务Python残留。8/17分片官方SHA通过，第9分片partial约1.61GB；转换、模型服务、参考、采样均从未启动。先等待可用≥8.5 GiB连续3次（间隔10秒）且原24h预算仍有效，再核验无残留、无conversion-state/model-service-launch/服务器once后，以新日志和launch文件Hidden恢复download_weights.py、prepare_after_download.py、continue_preparation.py。这是仅恢复准备助手，不能重跑任何模型。保存旧失败和身份；不关闭其它程序、不下调8 GiB实际守卫、不延长24h。更新CHECKPOINT当前身份和监测prompt。监测32b已纳入这次状态，正常等待不重复通知。

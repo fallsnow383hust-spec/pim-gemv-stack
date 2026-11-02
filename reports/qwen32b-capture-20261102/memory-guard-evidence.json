@@ -1,0 +1,34 @@
+{
+  "status": "waiting_for_memory_reserve",
+  "at": 1793594030.4732037,
+  "actual_local_qwen32b_processes": [],
+  "process_inventory_checked_at": 1793593917.634815,
+  "resource_at_inventory": {
+    "available": 7834132480
+  },
+  "current_resource": {
+    "at": 1793594030.4732037,
+    "pid": 29892,
+    "available": 7846719488,
+    "rss": 19038208,
+    "peak_rss": 19038208,
+    "disk_free": 787086934016
+  },
+  "failed_helpers": [
+    "download_weights.py",
+    "prepare_after_download.py",
+    "continue_preparation.py"
+  ],
+  "failure_files": [
+    "download-resume4-memory-failure.json",
+    "preparation-watcher-failure.json",
+    "continue-preparation-failure.json"
+  ],
+  "completed_official_shards": 8,
+  "partial_file": "model-00009-of-00017.safetensors",
+  "partial_bytes": 1610620942,
+  "conversion_started": false,
+  "model_service_started": false,
+  "resume_requires": "available >=8.5GiB for three checks 10s apart; original 24h deadline; no actual helper residual; preserve old failure/launch and use new log names",
+  "other_projects_untouched": true
+}

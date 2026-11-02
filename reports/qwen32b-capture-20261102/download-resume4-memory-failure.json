@@ -1,0 +1,149 @@
+{
+  "started": 1793586750.3160877,
+  "completed": {
+    "model-00001-of-00017.safetensors": {
+      "bytes": 3916539832,
+      "sha256": "fa006a0382517a4e9a8781d8e7d3405cd6bdd1b9100fb344d73f925b7da9341c",
+      "verified_at": 1793587860.3438277
+    },
+    "model-00002-of-00017.safetensors": {
+      "bytes": 3900847496,
+      "sha256": "0d7f28a4ba7135c2c8365016170cfa25723f65ec41e32ec9a3c81746e4395615",
+      "verified_at": 1793588931.5918171
+    },
+    "model-00003-of-00017.safetensors": {
+      "bytes": 3900847480,
+      "sha256": "8f4b7b811a7ecf117c179ac9413b7a746f2fc0707a41ae4b2efd0282e73bed85",
+      "verified_at": 1793589304.0155222
+    },
+    "model-00004-of-00017.safetensors": {
+      "bytes": 3900847544,
+      "sha256": "de8ab9cb81e6798031d2cf9ef6d15a0034b77fceeba3d4e011647943c8b99afb",
+      "verified_at": 1793589716.5660598
+    },
+    "model-00005-of-00017.safetensors": {
+      "bytes": 3900847544,
+      "sha256": "fa86494f0074cc36c610aa54e7bde03edefc57a9be7636216277bd5ed8b8bfda",
+      "verified_at": 1793592408.61778
+    },
+    "model-00006-of-00017.safetensors": {
+      "bytes": 3900847544,
+      "sha256": "c8fa152bd8a23bab2c0cfca43ff9f586bccd82b1cb67f2f84231f31d0f3cab47",
+      "verified_at": 1793592809.8185966
+    },
+    "model-00007-of-00017.safetensors": {
+      "bytes": 3900847544,
+      "sha256": "5e33e16319d18d1e180187d9f858deddbbaf06d950abc88941bf027d1439c7bc",
+      "verified_at": 1793593214.5319457
+    },
+    "model-00008-of-00017.safetensors": {
+      "bytes": 3900847544,
+      "sha256": "8561b86737884397772bb990b38c0efe896f66ed27815ca207ddc8ec7965ffe4",
+      "verified_at": 1793593634.4490871
+    }
+  },
+  "events": [
+    {
+      "at": 1793586920.2321615,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1627389952
+    },
+    {
+      "at": 1793586992.9648964,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1937768448
+    },
+    {
+      "at": 1793587112.0941665,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2290089984
+    },
+    {
+      "at": 1793587401.1819682,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2606091547
+    },
+    {
+      "at": 1793587502.9924757,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 2842336677
+    },
+    {
+      "at": 1793587811.618117,
+      "file": "model-00001-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 3295094376
+    },
+    {
+      "at": 1793588585.9198546,
+      "file": "model-00002-of-00017.safetensors",
+      "error": "OSError: HTTP body ended early; retain partial and resume",
+      "bytes": 518887418
+    },
+    {
+      "at": 1793588652.779808,
+      "file": "model-00002-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 793632399
+    },
+    {
+      "at": 1793588759.3044286,
+      "file": "model-00002-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 1417064358
+    },
+    {
+      "at": 1793589701.271062,
+      "file": "model-00004-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 3862581405
+    },
+    {
+      "at": 1793589836.4763834,
+      "file": "model-00005-of-00017.safetensors",
+      "error": "TimeoutError: The read operation timed out",
+      "bytes": 773121238
+    },
+    {
+      "at": 1793589845.1230786,
+      "file": "model-00005-of-00017.safetensors",
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "bytes": 773121238
+    },
+    {
+      "at": 1793589853.8512387,
+      "file": "model-00005-of-00017.safetensors",
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "bytes": 773121238
+    },
+    {
+      "at": 1793589862.517378,
+      "file": "model-00005-of-00017.safetensors",
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "bytes": 773121238
+    }
+  ],
+  "status": "failed",
+  "pid": 7380,
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "current": "model-00009-of-00017.safetensors",
+  "current_bytes": 1610620942,
+  "current_size": 3900847544,
+  "attempt": 1,
+  "resource": {
+    "at": 1793593789.550738,
+    "pid": 7380,
+    "available": 9123213312,
+    "rss": 30531584,
+    "peak_rss": 40984576,
+    "disk_free": 787169206272
+  },
+  "updated": 1793593789.550738,
+  "failure": "AssertionError('Windows available physical memory below 8 GiB')",
+  "ended": 1793593795.9039981
+}

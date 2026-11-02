@@ -1,5 +1,5 @@
 {
-  "status": "downloading_weights_compatibility_preservation_passed_strict_numeric_failed",
+  "status": "waiting_for_windows_memory_reserve",
   "authorization": "AUTHORIZATION.json",
   "model_download_started": true,
   "capture_started": false,
@@ -20,12 +20,20 @@
   },
   "download_checkpoint": "download-state.json",
   "deadline_utc": "2026-11-03T02:14:30.601063+00:00",
-  "updated": 1793593373.8748405,
+  "updated": 1793594030.4742036,
   "model_download_checkpoint": "download-state.json",
   "collector_checkpoint": "small-compat-v2-transport.json",
   "download_identity": "download-resume4-launch.json",
   "conversion_watcher_identity": "preparation-watcher-launch.json",
   "preparation_continuation_identity": "continue-preparation-launch.json",
   "preparation_continuation_scope": "independent GGUF header check, one upload and bounded CPU reference; no capture request",
-  "strict_numeric_failure_preserved": true
+  "strict_numeric_failure_preserved": true,
+  "local_helpers_running": false,
+  "completed_official_shards": 8,
+  "model_download_currently_running": false,
+  "model_conversion_started": false,
+  "server_model_service_started": false,
+  "memory_guard_evidence": "memory-guard-evidence.json",
+  "automation_id": "32b",
+  "resume_requires": "available >=8.5GiB for three checks 10s apart; original 24h deadline; no actual helper residual; preserve old failure/launch and use new log names"
 }
