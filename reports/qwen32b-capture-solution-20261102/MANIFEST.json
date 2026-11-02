@@ -1,0 +1,47 @@
+{
+  "scope": "Design and offline arithmetic only; no executable loader/tracer change or formal experiment",
+  "validation": {
+    "deterministic_plan": true,
+    "policy_selection_unchanged": true,
+    "cross_token_warmup_union": true,
+    "all_document_links_exist": true,
+    "actual_resource_limits_changed": false
+  },
+  "files": [
+    {
+      "path": "reports/qwen32b-capture-solution-20261102/.gitignore",
+      "bytes": 39,
+      "sha256": "b59afbf708b1527fc6d8901d6d99a4fcb9d5bcc96b576bc40fb88fda5204a393"
+    },
+    {
+      "path": "reports/qwen32b-capture-solution-20261102/.gitattributes",
+      "bytes": 36,
+      "sha256": "3f142fa4d164c2efd7c4a473db4bd894756df2063a4a721687383359130579de"
+    },
+    {
+      "path": "reports/qwen32b-capture-solution-20261102/SOLUTION.md",
+      "bytes": 13818,
+      "sha256": "9ef650eedb20b2c32805c43bedf7806d526b784930bd70dea9ae2eb54a30b6cc"
+    },
+    {
+      "path": "reports/qwen32b-capture-solution-20261102/PLAN.json",
+      "bytes": 5821,
+      "sha256": "03f71088c158e1a9c9819472bc31ea215645ba8dd39140d2289a1159e86c2543"
+    },
+    {
+      "path": "reports/qwen32b-capture-solution-20261102/host-storage.json",
+      "bytes": 988,
+      "sha256": "2ffb918955e75bcc86b3e1a2e9fd3b5374399ce3fe6f5b34c20b2caa11a168bb"
+    },
+    {
+      "path": "experiments/qwen32b-capture-readiness/design_solution.py",
+      "bytes": 6720,
+      "sha256": "8a8610da806b35f3b6965b717de02470989ffc3225961ff2558517ff025e4793"
+    },
+    {
+      "path": "docs/change-log/2026-11-02-qwen32b-capture-solution.md",
+      "bytes": 3401,
+      "sha256": "de27047001be3262dc2a0d78340b3c9a01811240ef0aad38d564771d4bb21dd7"
+    }
+  ]
+}

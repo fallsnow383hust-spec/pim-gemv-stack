@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-02T01:29:27Z",
+  "mem": {
+    "MemTotal": 65817497600,
+    "MemAvailable": 49420984320,
+    "SwapTotal": 8589930496,
+    "SwapFree": 7101370368
+  },
+  "project_disk_free": 107277504512,
+  "persistent_mounts": [
+    {
+      "mount": "/",
+      "type": "ext4",
+      "total": 495145377792,
+      "free": 107277504512
+    }
+  ],
+  "fuse_device_present": true,
+  "sshfs_installed": false,
+  "user_cgroup": {
+    "cgroup.controllers": "cpu memory pids",
+    "cgroup.subtree_control": "cpu memory pids",
+    "memory.max": "max",
+    "memory.high": "max",
+    "memory.swap.max": "max"
+  },
+  "probe_scope": "read-only filesystem/resource inventory; no benchmark, capture, mount, service or model read",
+  "local_windows": {
+    "utc": "2026-11-02T01:36:28.509158+00:00",
+    "total_physical_bytes": 34007588864,
+    "available_physical_bytes": 10657054720,
+    "disk_free_bytes": 824495345664,
+    "scope": "read-only GlobalMemoryStatusEx and disk_usage; no load test"
+  }
+}

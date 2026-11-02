@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 32B限驻留加载与在线采样去重方案
+
+形成首选路线：单份磁盘BF16模型、完整VA映射但关闭全文件预取、cgroup限实际内存、全模型执行而只保存样本/连续预热并集。原选层不变，离线并集为25个层区间＋两个head/tail及入口，压缩trace约2.669 GiB仅为外推。提议服务器模型及工具64 GiB、磁盘保留32 GiB、采集AS候选128 GiB、本地模型准备136 GiB；实际RAM8 GiB/系统余量32 GiB/swap0保持，新增额度未批准。已形成改动点、转换/Pin/数值/流式校验gate及24h准备采集预算，不启动正式实验。[方案](reports/qwen32b-capture-solution-20261102/SOLUTION.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-solution.md)。
+
 ## 2026-11-02 · 32B混合trace来源确定，当前采集资源不准入
 
 核验官方Qwen2.5-32B-Instruct固定版本、17分片公开标识及既有6项采集工具SHA，形成可追溯生成路线；尚无已验收32B混合trace。BF16载荷61.0275 GiB，现有完整映射不满足AS12 GiB，RSS8 GiB限驻留未实现；现场MemAvailable约46 GiB、磁盘99.91 GiB，模型缺失且服务器新增持久文件上限为0。完整trace约12.42 GiB仅为外推，在线筛选尚未实现。准入结论DO_NOT_LAUNCH；未下载权重、启动实验或提高限额，保留旧校准失败。内容已本地提交2fb0f217；普通push及独立远端核验均网络失败，本地已保存、GitHub未同步。[报告](reports/qwen32b-capture-readiness-20261102/REPORT.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-readiness.md)。

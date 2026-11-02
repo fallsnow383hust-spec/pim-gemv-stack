@@ -1,0 +1,269 @@
+{
+  "status": "DESIGN_ONLY_NOT_APPROVED_NOT_CAPTURED",
+  "recommended_route": "one read-only BF16 GGUF on server; demand-paged full VA; bounded cgroup; online union capture",
+  "arithmetic_only": true,
+  "warmup1": {
+    "selected_layers": [
+      1,
+      11,
+      32,
+      53,
+      64
+    ],
+    "windows": [
+      {
+        "unit": "entry",
+        "warmup_begin": 64,
+        "measure_begin": 66,
+        "end": 67
+      },
+      {
+        "unit": "layer-001",
+        "warmup_begin": 64,
+        "measure_begin": 67,
+        "end": 68
+      },
+      {
+        "unit": "layer-011",
+        "warmup_begin": 76,
+        "measure_begin": 77,
+        "end": 78
+      },
+      {
+        "unit": "layer-032",
+        "warmup_begin": 97,
+        "measure_begin": 98,
+        "end": 99
+      },
+      {
+        "unit": "layer-053",
+        "warmup_begin": 118,
+        "measure_begin": 119,
+        "end": 120
+      },
+      {
+        "unit": "layer-064",
+        "warmup_begin": 129,
+        "measure_begin": 130,
+        "end": 131
+      },
+      {
+        "unit": "head_tail",
+        "warmup_begin": 130,
+        "measure_begin": 131,
+        "end": 132
+      }
+    ],
+    "union_segments": [
+      [
+        64,
+        68
+      ],
+      [
+        76,
+        78
+      ],
+      [
+        97,
+        99
+      ],
+      [
+        118,
+        120
+      ],
+      [
+        129,
+        132
+      ]
+    ],
+    "kept_layer_ids_by_token": [
+      [
+        64
+      ],
+      [
+        1,
+        10,
+        11,
+        31,
+        32,
+        52,
+        53,
+        63,
+        64
+      ]
+    ],
+    "kept_heads": 2,
+    "kept_layer_intervals": 10
+  },
+  "warmup4": {
+    "selected_layers": [
+      1,
+      11,
+      32,
+      53,
+      64
+    ],
+    "windows": [
+      {
+        "unit": "entry",
+        "warmup_begin": 61,
+        "measure_begin": 66,
+        "end": 67
+      },
+      {
+        "unit": "layer-001",
+        "warmup_begin": 61,
+        "measure_begin": 67,
+        "end": 68
+      },
+      {
+        "unit": "layer-011",
+        "warmup_begin": 73,
+        "measure_begin": 77,
+        "end": 78
+      },
+      {
+        "unit": "layer-032",
+        "warmup_begin": 94,
+        "measure_begin": 98,
+        "end": 99
+      },
+      {
+        "unit": "layer-053",
+        "warmup_begin": 115,
+        "measure_begin": 119,
+        "end": 120
+      },
+      {
+        "unit": "layer-064",
+        "warmup_begin": 126,
+        "measure_begin": 130,
+        "end": 131
+      },
+      {
+        "unit": "head_tail",
+        "warmup_begin": 127,
+        "measure_begin": 131,
+        "end": 132
+      }
+    ],
+    "union_segments": [
+      [
+        61,
+        68
+      ],
+      [
+        73,
+        78
+      ],
+      [
+        94,
+        99
+      ],
+      [
+        115,
+        120
+      ],
+      [
+        126,
+        132
+      ]
+    ],
+    "kept_layer_ids_by_token": [
+      [
+        61,
+        62,
+        63,
+        64
+      ],
+      [
+        1,
+        7,
+        8,
+        9,
+        10,
+        11,
+        28,
+        29,
+        30,
+        31,
+        32,
+        49,
+        50,
+        51,
+        52,
+        53,
+        60,
+        61,
+        62,
+        63,
+        64
+      ]
+    ],
+    "kept_heads": 2,
+    "kept_layer_intervals": 25
+  },
+  "storage_estimates_not_measured": {
+    "full_native_gzip_gib": 12.417749608928508,
+    "union_pim_instructions": 13424640,
+    "full_pim_instructions": 62469120,
+    "union_pim_fraction": 0.21490041799852472,
+    "union_native_gzip_gib": 2.668579581559753,
+    "chunk_mib": 128,
+    "queue_mib": 16,
+    "total_trace_cap_gib": 8,
+    "note": "PIM-count scaling is not a bound on CPU bytes or compression. Stop at capacity, never shrink the frozen windows."
+  },
+  "proposal_needs_authorization": {
+    "local_model_preparation_cap_gib": 136,
+    "local_conversion_tree_rss_target_gib": 1,
+    "local_available_physical_min_gib": 8,
+    "server_model_storage_cap_gib": 64,
+    "server_min_free_disk_gib": 32,
+    "capture_address_space_candidate_gib": 128,
+    "address_space_gate": "First a tiny Pin program under this finite cap. If insufficient, reject; do not silently remove the limit."
+  },
+  "unchanged_or_stricter_runtime_limits": {
+    "task_rss_plus_ram_cap_gib": 8,
+    "cgroup_memory_high_gib": 6,
+    "cgroup_memory_max_gib": 7,
+    "cgroup_memory_swap_max_bytes": 0,
+    "mem_available_min_gib": 32,
+    "ram_workspace_max_mib": 512,
+    "single_trace_cache_max_mib": 384,
+    "local_trace_cap_gib": 8,
+    "input_cpu": 2,
+    "replay_cpu": 6
+  },
+  "proposed_time_caps_not_existing_authorization": {
+    "tiny_pin_probe_seconds": 30,
+    "small_compatibility_gate_minutes": 30,
+    "model_conversion_hours": 6,
+    "reference_32b_hours": 2,
+    "capture_hours": 6,
+    "preparation_and_first_capture_total_hours": 24,
+    "resource_microbenchmark_not_run": true
+  },
+  "resource_arithmetic": {
+    "host_free_disk_gib": 99.90996170043945,
+    "remaining_disk_after_full_64gib_allowance": 35.90996170043945,
+    "min_start_disk_gib": 96,
+    "host_memory_available_gib": 46.026878356933594,
+    "remaining_available_if_8gib_consumed": 38.026878356933594,
+    "projection_payload_three_passes_gib": 178.7255859375,
+    "minimum_seconds_for_payload_three_passes_at_mib_s": {
+      "50": 3660.3,
+      "100": 1830.15,
+      "200": 915.075
+    },
+    "note": "Read-time arithmetic is neither a disk benchmark nor a total-time prediction; repeated faults, prefill traversal, reference gate and compression add cost."
+  },
+  "validation": {
+    "w1_is_subset_of_w4": true,
+    "predeclared_selected_layers_unchanged": true,
+    "token_boundary_history_kept": true,
+    "no_layer_aliasing": true,
+    "capture_or_model_executed": false,
+    "policy_sha256": "aaaaba530e76e32ba1080ecb3de1812edb29f4042bb05c6bccb4dfbd54acfac6"
+  }
+}
