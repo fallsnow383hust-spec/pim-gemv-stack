@@ -1,0 +1,270 @@
+{
+  "schema": "stage541-layer-plan-v1",
+  "policy_id": "edge-plus-three-interior-strata-v1",
+  "model": "smollm2-17b-new-compatibility-gate",
+  "layers": 24,
+  "core": 2,
+  "thread": 0,
+  "units": [
+    {
+      "name": "entry",
+      "begin": 53172783,
+      "end": 53402510,
+      "represented_instructions": 229727,
+      "layer": null,
+      "instructions": 229727,
+      "instruction_weight": 0.004518701902970147,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 49621141,
+        "4": 43483258
+      },
+      "expected_pim": 0,
+      "invocations": []
+    },
+    {
+      "name": "layer-001",
+      "begin": 53402510,
+      "end": 55448471,
+      "represented_instructions": 2045961,
+      "layer": 0,
+      "stratum": {
+        "begin_layer": 0,
+        "end_layer": 1,
+        "selected_layer": 0,
+        "represented_layers": 1
+      },
+      "instructions": 2045961,
+      "instruction_weight": 0.04024380183479829,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 49621141,
+        "4": 43483258
+      },
+      "expected_pim": 65536,
+      "invocations": [
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ]
+    },
+    {
+      "name": "layer-005",
+      "begin": 61586354,
+      "end": 63632315,
+      "represented_instructions": 14321727,
+      "layer": 4,
+      "stratum": {
+        "begin_layer": 1,
+        "end_layer": 8,
+        "selected_layer": 4,
+        "represented_layers": 7
+      },
+      "instructions": 2045961,
+      "instruction_weight": 0.281706612843588,
+      "expansion_factor": 7.0,
+      "warmup_begins": {
+        "1": 59540393,
+        "4": 53402510
+      },
+      "expected_pim": 65536,
+      "invocations": [
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208
+      ]
+    },
+    {
+      "name": "layer-012",
+      "begin": 75908081,
+      "end": 77954042,
+      "represented_instructions": 14321727,
+      "layer": 11,
+      "stratum": {
+        "begin_layer": 8,
+        "end_layer": 15,
+        "selected_layer": 11,
+        "represented_layers": 7
+      },
+      "instructions": 2045961,
+      "instruction_weight": 0.281706612843588,
+      "expansion_factor": 7.0,
+      "warmup_begins": {
+        "1": 73862120,
+        "4": 67724237
+      },
+      "expected_pim": 65536,
+      "invocations": [
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257
+      ]
+    },
+    {
+      "name": "layer-019",
+      "begin": 90229808,
+      "end": 92275769,
+      "represented_instructions": 16367688,
+      "layer": 18,
+      "stratum": {
+        "begin_layer": 15,
+        "end_layer": 23,
+        "selected_layer": 18,
+        "represented_layers": 8
+      },
+      "instructions": 2045961,
+      "instruction_weight": 0.3219504146783863,
+      "expansion_factor": 8.0,
+      "warmup_begins": {
+        "1": 88183847,
+        "4": 82045964
+      },
+      "expected_pim": 65536,
+      "invocations": [
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ]
+    },
+    {
+      "name": "layer-024",
+      "begin": 100459613,
+      "end": 102508740,
+      "represented_instructions": 2049127,
+      "layer": 23,
+      "stratum": {
+        "begin_layer": 23,
+        "end_layer": 24,
+        "selected_layer": 23,
+        "represented_layers": 1
+      },
+      "instructions": 2049127,
+      "instruction_weight": 0.04030607666633661,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 98413652,
+        "4": 92275769
+      },
+      "expected_pim": 65536,
+      "invocations": [
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341
+      ]
+    },
+    {
+      "name": "head_tail",
+      "begin": 102508740,
+      "end": 104011941,
+      "represented_instructions": 1503201,
+      "layer": null,
+      "instructions": 1503201,
+      "instruction_weight": 0.02956777923033265,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 100459613,
+        "4": 94321730
+      },
+      "expected_pim": 98304,
+      "invocations": [
+        342
+      ]
+    }
+  ],
+  "full": {
+    "begin": 53172783,
+    "end": 104011941,
+    "warmup_begin": 0,
+    "instructions": 50839158,
+    "expected_pim": 1671168
+  },
+  "source_total": 104011941,
+  "register_names": {
+    "zmm0": 219,
+    "zmm1": 220,
+    "zmm2": 221,
+    "zmm3": 222,
+    "zmm4": 223,
+    "zmm5": 224,
+    "zmm6": 225,
+    "zmm7": 226,
+    "zmm8": 227,
+    "zmm9": 228,
+    "zmm10": 229,
+    "zmm11": 230,
+    "zmm12": 231,
+    "zmm13": 232,
+    "zmm14": 233,
+    "zmm15": 234,
+    "zmm16": 235,
+    "zmm17": 236,
+    "zmm18": 237,
+    "zmm19": 238,
+    "zmm20": 239,
+    "zmm21": 240,
+    "zmm22": 241,
+    "zmm23": 242,
+    "zmm24": 243,
+    "zmm25": 244,
+    "zmm26": 245,
+    "zmm27": 246,
+    "zmm28": 247,
+    "zmm29": 248,
+    "zmm30": 249,
+    "zmm31": 250,
+    "r8": 11,
+    "r9": 12,
+    "r10": 13,
+    "r11": 14,
+    "rax": 10,
+    "rcx": 9,
+    "rsp": 6,
+    "rip": 42,
+    "rflags": 41,
+    "tilecfg": 267,
+    "tmm0": 259,
+    "tmm1": 260,
+    "tmm2": 261,
+    "tmm3": 262,
+    "tmm4": 263,
+    "tmm5": 264,
+    "tmm6": 265,
+    "tmm7": 266
+  },
+  "cases": [
+    "baseline",
+    "pim_l1",
+    "pim_stlb",
+    "pc_role_stride"
+  ],
+  "warmup_layers": [
+    1,
+    4
+  ],
+  "boundary_definition": "Q invocation begin to next Q begin; last layer ends at lm_head begin; all intervening CPU/attention/KV retained",
+  "entry_and_head": "always included without extrapolation",
+  "estimator": "instruction-weighted CPI and event PKI; walk latency from weighted walk-cycle sums divided by weighted completed walks",
+  "history": "contiguous prior one or four layer intervals, crossing the token boundary where necessary; no per-layer state reset",
+  "selection_uses_performance_results": false,
+  "scope": "same-input all-layer 1+1 captured decode; not long-context, steady-state, or large-model numeric certification"
+}

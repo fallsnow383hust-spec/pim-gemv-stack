@@ -9,6 +9,7 @@ import struct
 import sys
 import threading
 import zlib
+from gate_probe import proc
 
 FRAME=struct.Struct('!BII32s')
 
@@ -19,6 +20,9 @@ def main():
     assert 1<=len(names)<=2 and all(n in ('selected','full') for n in names)
     resource.setrlimit(resource.RLIMIT_AS,(1024**3,1024**3));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     os.sched_setaffinity(0,{2})
+    identity=proc(os.getpid());identity['affinity']=sorted(os.sched_getaffinity(0))
+    identity_path=root/'bridge-identity.json';temporary=root/'bridge-identity.json.tmp'
+    temporary.write_text(json.dumps(identity,indent=2)+'\n');temporary.replace(identity_path)
     q=queue.Queue(maxsize=128) # each item <=128 KiB: <=16 MiB queue
     results={};errors=[]
     def reader(sid,name):

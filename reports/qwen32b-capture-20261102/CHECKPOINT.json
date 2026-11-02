@@ -1,5 +1,5 @@
 {
-  "status": "preparing",
+  "status": "downloading_weights_compatibility_preservation_passed_strict_numeric_failed",
   "authorization": "AUTHORIZATION.json",
   "model_download_started": true,
   "capture_started": false,
@@ -9,14 +9,23 @@
     "pin_plus_64g_va": "passed",
     "pager_128m_under_64m": "passed",
     "conversion": "passed synthetic primitive + pinned tokenizer",
-    "small_capture_compatibility": "v1 rejected before ROI due missing enable environment; v2 running within original deadline",
+    "small_capture_compatibility": "passed preservation and frozen online/offline stream audit; strict CPU/native numeric failed and inherited",
     "numeric_32b": "pending",
     "isolated_build": "passed",
-    "loader_small_reference": "passed 147456 logits bytewise"
+    "loader_small_reference": "passed 147456 logits bytewise",
+    "strict_small_cpu_pim_numeric": "failed preserved: max absolute 0.07525146007537842, 3630/49152 outside unchanged tolerance",
+    "native_old_new_final": "49152 logits byte-identical",
+    "small_resource_audit": "795 samples passed",
+    "gguf_header_and_transfer_fixture": "passed; actual 32B pending"
   },
   "download_checkpoint": "download-state.json",
   "deadline_utc": "2026-11-03T02:14:30.601063+00:00",
-  "updated": 1793589110.3390193,
+  "updated": 1793593373.8748405,
   "model_download_checkpoint": "download-state.json",
-  "collector_checkpoint": "small-compat-v2-transport.json"
+  "collector_checkpoint": "small-compat-v2-transport.json",
+  "download_identity": "download-resume4-launch.json",
+  "conversion_watcher_identity": "preparation-watcher-launch.json",
+  "preparation_continuation_identity": "continue-preparation-launch.json",
+  "preparation_continuation_scope": "independent GGUF header check, one upload and bounded CPU reference; no capture request",
+  "strict_numeric_failure_preserved": true
 }

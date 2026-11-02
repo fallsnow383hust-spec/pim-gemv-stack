@@ -1,0 +1,392 @@
+{
+  "schema": "qwen32b-compatibility-milestone-v1",
+  "at": 1793593536.5626688,
+  "scope": "small gate evidence and future input preparation code; not completed 32B capture",
+  "files": [
+    {
+      "path": "docs/change-log/2026-11-02-qwen32b-capture-preparation.md",
+      "bytes": 7801,
+      "sha256": "0b6faa576b1e8b47c4bfdff1681096f9f69244124d8909f0dd6cbb900ae3c20d"
+    },
+    {
+      "path": "experiments/qwen32b-capture/audit_first_capture.py",
+      "bytes": 8488,
+      "sha256": "83ad518d818ab1014d80669f699d8d79174678839749ce1afcee36612a8a292e"
+    },
+    {
+      "path": "experiments/qwen32b-capture/audit_small_stream.py",
+      "bytes": 6500,
+      "sha256": "e9dca96c3fb6e960b6a4706f94ebf065838deafdb9d8fb2b18c933c6159233f5"
+    },
+    {
+      "path": "experiments/qwen32b-capture/build_isolated.py",
+      "bytes": 6833,
+      "sha256": "ebc6165266c30e6df0b8ea0bca57a1fdc5099d8eaf440bf1948106e89a665338"
+    },
+    {
+      "path": "experiments/qwen32b-capture/continue_preparation.py",
+      "bytes": 2362,
+      "sha256": "4829102d6b39cfd01d2eaf21a41f7110f4131b0a702206d25f5a6aa5e8dde1d3"
+    },
+    {
+      "path": "experiments/qwen32b-capture/convert_bounded.py",
+      "bytes": 11185,
+      "sha256": "4b2019ad4883ebfd99796ffd70c647d329b98a72b6e33d4d76c3bcd5d1591f92"
+    },
+    {
+      "path": "experiments/qwen32b-capture/download_weights.py",
+      "bytes": 6075,
+      "sha256": "68db6df7183d0806007cc2462f19a61fd1cb410a19ca1b3fe4d8f14d7079dfd8"
+    },
+    {
+      "path": "experiments/qwen32b-capture/fifo_upload_bridge.py",
+      "bytes": 937,
+      "sha256": "9328fd15d2f312d6d19f022beeffd76280f9dc3df90c8152f8d0167cd9040d11"
+    },
+    {
+      "path": "experiments/qwen32b-capture/finish_small_gate.py",
+      "bytes": 3130,
+      "sha256": "89129f5bae1bbd60ea682474d00b312fcf73b47727e048ced9ce8ba2e3edb6f5"
+    },
+    {
+      "path": "experiments/qwen32b-capture/gate_probe.py",
+      "bytes": 6590,
+      "sha256": "281ab4d1b1e5c03a790303d0e5729d6e9f6763b868bd4a2963ed7d6cb9cd3815"
+    },
+    {
+      "path": "experiments/qwen32b-capture/local_common.py",
+      "bytes": 2642,
+      "sha256": "a7281e97ad0c29244aafa58945b5e3c255d0cfc6827a008237991dd53df7ef62"
+    },
+    {
+      "path": "experiments/qwen32b-capture/model_controller.py",
+      "bytes": 11110,
+      "sha256": "b2ef1ad5142f1932610098ed093cc4cc0e9eeaed2f4b68e3f804cf3a89a663b0"
+    },
+    {
+      "path": "experiments/qwen32b-capture/model_transfer_protocol.py",
+      "bytes": 731,
+      "sha256": "7be2e9ea1a69620012b0a4140d71974e8bf85fef0be746b295ffd8f3c8d88491"
+    },
+    {
+      "path": "experiments/qwen32b-capture/numeric_origin_gate.py",
+      "bytes": 3161,
+      "sha256": "6a89d6ee02aadd11d5288e61614a53b1af5d79ee6b454f675620ab853e4e35e3"
+    },
+    {
+      "path": "experiments/qwen32b-capture/pager_gate.py",
+      "bytes": 1722,
+      "sha256": "00b2bfd309face049b54242027a59d3af8f09e422fcc2771070f3ed2a84a4931"
+    },
+    {
+      "path": "experiments/qwen32b-capture/pager_probe.c",
+      "bytes": 1667,
+      "sha256": "57e700eea1b23403f0b3480e411c598e15f145eae590cffddb2fec62f9816ce3"
+    },
+    {
+      "path": "experiments/qwen32b-capture/patch_sources.py",
+      "bytes": 3674,
+      "sha256": "c22bd1b704a578583e440a78b465e14f123e9322535107bd2007462b4cb234ff"
+    },
+    {
+      "path": "experiments/qwen32b-capture/prepare_after_download.py",
+      "bytes": 2650,
+      "sha256": "f671bebceadbe5bb48e94fffd1cad3dd9f3a2e20cf6e9dea270fb6563c8bf8ee"
+    },
+    {
+      "path": "experiments/qwen32b-capture/prepare_model_service.py",
+      "bytes": 4980,
+      "sha256": "4a69f0d65ba4e432085e45b9bfe5fad66683a3f36db736f881b5745ac3f3a59c"
+    },
+    {
+      "path": "experiments/qwen32b-capture/receive_stream.py",
+      "bytes": 6406,
+      "sha256": "97509b725ea51c378a936c5ef2c79cbc1d6926b45260b05cc5caf6990e4880d7"
+    },
+    {
+      "path": "experiments/qwen32b-capture/resume_small_gate.py",
+      "bytes": 2899,
+      "sha256": "e56ed166724c1334aca75ba4b2e930a6e85161eca70e23fbfb807f3fb381611f"
+    },
+    {
+      "path": "experiments/qwen32b-capture/sample_inventory.inc",
+      "bytes": 5538,
+      "sha256": "915dd895dbc6bb9b5332153b7f1479d3af9887a46ef5fb880855cb3abc032d44"
+    },
+    {
+      "path": "experiments/qwen32b-capture/sample_output.h",
+      "bytes": 1383,
+      "sha256": "e3d8d2241e2e4c4479205bf7efd22b346ab2beabff9a7d47dc41d12a8c4c9a2c"
+    },
+    {
+      "path": "experiments/qwen32b-capture/small_gate.py",
+      "bytes": 4024,
+      "sha256": "39b7b6d07ba7f508626cae530e9917c53665424b0ddbea1b702df3e4c188392e"
+    },
+    {
+      "path": "experiments/qwen32b-capture/stream_bridge.py",
+      "bytes": 2677,
+      "sha256": "dc8294cd163f48d37c870a23986671f56b27d520186933a56297f470b72d8e3d"
+    },
+    {
+      "path": "experiments/qwen32b-capture/upload_model.py",
+      "bytes": 4173,
+      "sha256": "37a3c3655fa69f9541694603b1b984e87039fdae68ac99032547ed334282a2c5"
+    },
+    {
+      "path": "experiments/qwen32b-capture/validate_gguf.py",
+      "bytes": 5818,
+      "sha256": "11e91bdd7ccec1d3ea0a4889f85d5e987b8735409802eba4e7939d305cc55694"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/.gitignore",
+      "bytes": 140,
+      "sha256": "3868512d333b34e4fd729a939262b8cbfc6840e57b13ebf6301dcf8baa16c319"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/CHECKPOINT.json",
+      "bytes": 1647,
+      "sha256": "72e6a79d48c9ab5c20733ca3f954c36985afa88a7db077d90d61f7ebe6aeac5b"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/MONITOR.md",
+      "bytes": 2657,
+      "sha256": "6060282aadbadc2b83d77142372106812d4fa8229e1a04e362659e7cebafc5cb"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/REPORT.md",
+      "bytes": 3325,
+      "sha256": "bafd0b106de7e3898fa5097009728462e95a7a2a54da81eac2e46a474c21f56c"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/continue-preparation-launch.json",
+      "bytes": 448,
+      "sha256": "106a7680de72f3deb9e72d835ed1d3452ff8f674814858ec65046e625db34d6b"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/download-connectivity-probe.json",
+      "bytes": 97,
+      "sha256": "b5796463554caeda73f989a51e181ea1a746e6e4068411013d22adc645d1ac8f"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/download-milestone-20261102-0425.json",
+      "bytes": 4855,
+      "sha256": "73a718573071eafa4412fb86a694c5141840a32c60df308a697f1e9306b7919f"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/download-resume3-failure.json",
+      "bytes": 4231,
+      "sha256": "679843099bb3b9e365d02104e0ff5c9da861ad36240f84e1e9a532151f15fcfc"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/download-resume4-launch.json",
+      "bytes": 396,
+      "sha256": "4d5910cedb80435509f39c4e56c86745a1059e5ada6a989da5b23ba73c2a32a2"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/first-capture-auditor-gate.json",
+      "bytes": 287,
+      "sha256": "c6accd48ed8edda877521846ce37e5827c1cac7dfbd1ead431f6af964103b771"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/gguf-reader-transfer-gate.json",
+      "bytes": 283,
+      "sha256": "b1749af0bccdbeb24951a1dbb101af408e5318fcb914476f742d65a7f64e045b"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/model-transfer-protocol-gate.json",
+      "bytes": 271,
+      "sha256": "5fc025708bcb1d4630304667c47bdae48dc48d365120f6983295d9624eaeec9e"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-evidence/numeric-origin-result.json",
+      "bytes": 3356,
+      "sha256": "eb133e55c730f2d17e790e26e3b9b72a1e3df2ac13cf3cd75e555b2f8309b5c5"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-evidence/numeric-origin-v1/logits.f32",
+      "bytes": 589824,
+      "sha256": "a2560e5232dd0574f80ba1fba7b731f1cfef5b5ef251a37b99afc702fbe1656c"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-evidence/numeric-origin-v1/result.json",
+      "bytes": 1260,
+      "sha256": "dcb4befa95aa134faf3ad56b5e7f068eac4bc86c6a9597fedfef4503238e2240"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-evidence/numeric-origin-v1/routing.json",
+      "bytes": 174,
+      "sha256": "bc80517c931e2220dd123cb0934cbeb99e9354f3244a6fd3d508fb92052a210c"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-evidence/numeric-origin-v1/workload.json",
+      "bytes": 1018,
+      "sha256": "27bc51f0b638659b2143047a5b90bf0a013e50e6133ae6284a9af4953a029358"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-launch.json",
+      "bytes": 165,
+      "sha256": "dcdff81a9a73430a6b31a5fcf48b7754917a06d4751d493442e7a69cb2f1152a"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-origin-tool.json",
+      "bytes": 2701,
+      "sha256": "5dd83aa61bf8fc74fa7c6a5f7dd44f46fbfa966a846ea83aa7e06aa3a83cb871"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/numeric-reference-inventory.json",
+      "bytes": 137,
+      "sha256": "a061d61a12250e0b014fb7eaf437a7fa257d3eb47b0e22a34a973ed847b3b64d"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/pre-model-server-inventory.json",
+      "bytes": 6853,
+      "sha256": "c5e4edd395cf7a1863b19e9de77f8d8ac50f2e22c6e6c3ef6a647efd44c5c698"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/preparation-watcher-launch.json",
+      "bytes": 327,
+      "sha256": "63e37796230896f28aa1b587f23c02f93afbbf7de334c3aa642adfc9e83aa5ab"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-audit-launch.json",
+      "bytes": 321,
+      "sha256": "c885d38da0c33c630dda0ae1e470a63ac0a1f38b243397db61c966c7a9cde156"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v1-transport.json",
+      "bytes": 2362,
+      "sha256": "979f3a36bc0d0c2c8e078ae295fbe13a3f7a6315183f8a9f4e961c2c0a3ef4de"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2-transport.json",
+      "bytes": 6166,
+      "sha256": "618d04fbaab0aa1fb2da82881e885ae5b8f9354736797d542dd230a037051101"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/environment.json",
+      "bytes": 177,
+      "sha256": "168b369078c07c3c6e0724910906dcd6dac1dccbc06bdf5931104312a335cf20"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/inventory.json",
+      "bytes": 190572,
+      "sha256": "367d583a8f67babb1ab00c008402c550b57924b581b90bf9176e3699fced6cf3"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/loader-comparison.json",
+      "bytes": 168,
+      "sha256": "884719273edb0f67b414e9fcf0e5037ea9a5c2c5b3080c8d11aef342d3ea5f2d"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/markers.jsonl",
+      "bytes": 140298,
+      "sha256": "2dcb7c2d337dc7d85f98a5783eacce3d04f59efb1e6ac65fafb465060c3ad04d"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/native-final-logits.f32",
+      "bytes": 196608,
+      "sha256": "6f85f083e306d3bb48d4109df354565cdd232a06ce45606ead151c3596e3f5c6"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/new-reference-logits.f32",
+      "bytes": 589824,
+      "sha256": "d3ed020d8eeae0d87c9a2780b0a3174c2ce80a77388404ea024c4a494762f4ff"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/old-reference-logits.f32",
+      "bytes": 589824,
+      "sha256": "d3ed020d8eeae0d87c9a2780b0a3174c2ce80a77388404ea024c4a494762f4ff"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/result.json",
+      "bytes": 1014,
+      "sha256": "9a0c6c26ff01712ddb0d33644cc8f2e8709ef7eae8aaaf95e12ce12ae9ab8a17"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/small-native-capture-v2.stderr.log",
+      "bytes": 2500,
+      "sha256": "fc711d5fc730230ddfeb518a492e3e83ae7d736800288347e5ec010302b6e32b"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/small-native-capture-v2.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compat-v2/workload.json",
+      "bytes": 926,
+      "sha256": "0b2d12f9433b596b047e1b27056bc3f0aa812e24c44f274ecfcba13f979db6c7"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compatibility-failure.json",
+      "bytes": 100,
+      "sha256": "6693fdd3530918562b248ec9e1bd1b7dc2a866e5190e00e2c85362305f92b4bd"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-compatibility-preservation.json",
+      "bytes": 611,
+      "sha256": "7cc975fa9060b153574e9524f924755a829e927892f7c294c08c372300ec007f"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-frozen-plan.json",
+      "bytes": 5978,
+      "sha256": "d60946e46433bce085061877a3bd3c4234a8856420700c950e8b957173b63f48"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-independent-numeric.json",
+      "bytes": 239,
+      "sha256": "80295617a4c7ec07cc73ed9bb4d8409e71640cd439e39ef83e284aa75a899326"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-independent-resources.json",
+      "bytes": 1418,
+      "sha256": "dddb3b1de4cb669cbe35a860fa1f9d462846767779665102c12879717e5190ce"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-resource-evidence/numeric-origin-resources.jsonl.gz",
+      "bytes": 1346,
+      "sha256": "57ab9eec96c489b1d33b447b2e0bad56d4d4e4339d3ac7660738273c737be7ba"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-resource-evidence/small-native-capture-v2-launch.json",
+      "bytes": 4004,
+      "sha256": "58444dfc192883d334b6993853db311f9815f62b25cd5b4372605ce6e2d8b043"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-resource-evidence/small-native-capture-v2-resources.jsonl.gz",
+      "bytes": 28492,
+      "sha256": "0f315fcc17c511e509dcecf2f4b84381ba928f52a25d121ecebad9467fdfe57a"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-resource-evidence/small-native-capture-v2-result.json",
+      "bytes": 4076,
+      "sha256": "7faaf08b236b4f042c83dbc528d671f1f0ab961d03ca033ff94360ac19abb22d"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-resource-evidence/small-new-reference-resources.jsonl.gz",
+      "bytes": 729,
+      "sha256": "1d6a5852de79716284d0ea525f9fa7b5730f490116aeb9a3890468770615de1c"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-resource-evidence/small-old-reference-resources.jsonl.gz",
+      "bytes": 770,
+      "sha256": "6a92a8b234b8c43acfbd2da718d32b9ba891f26f45181f8d36751cd8f0077d68"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-stream-audit.json",
+      "bytes": 638,
+      "sha256": "83fa7fe289ad1ffcbc3a6ae02b528e8dc0bb1ac5f3e03321915960bf942a6f6b"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-transport-launch.json",
+      "bytes": 349,
+      "sha256": "719695516393705cea5b32440484dff308dbc1a55d1ea5c8d48773f1f649de8e"
+    },
+    {
+      "path": "reports/qwen32b-capture-20261102/small-v2-transport-launch.json",
+      "bytes": 349,
+      "sha256": "a782d538b3c9fbf8de2710293ad0a58a386f364de827a1cc1cc579f11d6acf4b"
+    }
+  ]
+}

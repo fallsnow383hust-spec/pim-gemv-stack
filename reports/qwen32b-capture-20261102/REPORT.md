@@ -1,0 +1,28 @@
+# 32B 输入准备进展（2026-11-02）
+
+范围为已批准的24小时输入准备、兼容性验证、CPU参考与首条采样输入；正式时序矩阵未启动。截止2026-11-03T02:14:30.601063Z，下载、等待、传输和验收均计入；不重置预算。
+
+## 已验证的范围
+
+- 固定Pin在AS128 GiB及额外64 GiB虚拟预留下通过；128 MiB合成文件在64 MiB cgroup下正确读出。这是工具/文件回收机制测试。
+- 分块转换原语对65,280种有限BF16编码通过；新小型GGUF与固定writer逐字节一致，分词器为qwen2/vocab152064。
+- 新旧CPU参考的147,456个logits逐字节一致。新采集最终49,152个logits与未修改旧原生诊断程序逐字节一致。
+- 同次1.7B采集全流104,011,941条指令，其中CPU100,669,605、PIM3,342,336。在线筛选52,344,841条与冻结Stage541离线规则逐字节一致；52个边界帧、全局页/寄存器/PC清单及每个PIM tile一次覆盖通过。验收在原30分钟截止前完成。
+- 新小模型及数值定位任务795份资源快照复核：最小MemAvailable47,835,312,128 bytes，最大进程树RSS3,887,521,792 bytes，cgroup最大3,570,487,296 bytes，swap和OOM均为0。
+- 独立GGUF头解析与逐tensor上传校验已用小fixture验证。模型接收协议的短读、断点、错误offset/total及额外字节拒绝验证通过。
+
+## 保留的数值失败
+
+严格门槛仍为abs(error)≤0.02+0.002×abs(reference)。新采集最终行有3,630/49,152项超限，最大绝对误差0.07525146007537842，argmax相同。旧原生诊断对CPU三行有39,957/147,456项超限，最大绝对误差0.12261605262756348；旧原生最终行与新采集逐字节一致。因此加载/输出筛选兼容性成立，严格CPU/PIM数值认证失败，不能合并为“所有gate通过”。未修改算术、门槛、模型、窗口或选层。参见small-independent-numeric.json、small-compatibility-failure.json和small-compatibility-preservation.json。
+
+## 正在执行和接续边界
+
+17个官方BF16分片按固定revision顺序下载，每片与公开LFS SHA匹配；实时状态见download-state.json。Hidden转换助手在17/17通过且本地可用≥8.5 GiB后，只启动一次≤8 MiB块的转换；实际本地可用≥8 GiB、RSS≤1 GiB守卫保持。
+
+Hidden接续助手等转换完成，独立解析771 tensor的形状、BF16/F32类型和偏移；校验通过后才启动单一服务器服务接收模型并运行CPU参考。模型写入/页缓存/reference共用cgroup high6 GiB/max7 GiB/swap0，AS128 GiB、CPU2；服务器新持久文件总额<64 GiB、保留磁盘≥32 GiB、RSS+传输余量<8 GiB、MemAvailable≥32 GiB。最终模型传输同时核对全文件和每个tensor SHA，断线保留本轮新partial。接续助手不写capture-request；参考和资源独立检查之后再进入已授权首条采样。
+
+服务器32B模型接收、参考与采样目前均未开始；以实际model-service-launch/receive/state与进程身份为准，不能凭旧PID恢复。现有Stage541/542不动。尚无32B采样可靠性或性能结论。
+
+## 发布
+
+分支codex/pim-vecmat-20261028。先前内容提交be7092bc已本地保存，普通push网络失败，GitHub未同步；最新提交及独立远端核验以publication.json和日志追加为准。

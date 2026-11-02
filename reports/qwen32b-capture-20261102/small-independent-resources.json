@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "at": 1793593283.1332724,
+  "samples": 795,
+  "minimum_available": 47835312128,
+  "maximum_tree_rss": 3887521792,
+  "maximum_cgroup_current": 3570487296,
+  "swap_zero": true,
+  "oom_zero": true,
+  "manifest": [
+    {
+      "file": "small-native-capture-v2-resources.jsonl",
+      "bytes": 2735971,
+      "sha256": "eeacee1243c1662fdcf347d4fbb4a32b1c1f926dfc4cc2be3cbaf5ea5cb65ce3"
+    },
+    {
+      "file": "numeric-origin-resources.jsonl",
+      "bytes": 33350,
+      "sha256": "61c9e55c1bb4c63f919cb6906c06d5851c1aa1d7af9f6634fc1491c858e8ea71"
+    },
+    {
+      "file": "small-old-reference-resources.jsonl",
+      "bytes": 6249,
+      "sha256": "6b6c4aa3a9d36a823468a3213cd9295722a629df01351ac663e7ae44dc974786"
+    },
+    {
+      "file": "small-new-reference-resources.jsonl",
+      "bytes": 4756,
+      "sha256": "fec33784ec857d6bec52244d028c07e3a10b3f119474d6b0bc197fc67e32a529"
+    },
+    {
+      "file": "small-native-capture-v2-launch.json",
+      "bytes": 4004,
+      "sha256": "58444dfc192883d334b6993853db311f9815f62b25cd5b4372605ce6e2d8b043"
+    },
+    {
+      "file": "small-native-capture-v2-result.json",
+      "bytes": 4076,
+      "sha256": "7faaf08b236b4f042c83dbc528d671f1f0ab961d03ca033ff94360ac19abb22d"
+    }
+  ],
+  "scope": "new small reference/native compatibility and numeric-origin processes; not a 32B resource proof"
+}

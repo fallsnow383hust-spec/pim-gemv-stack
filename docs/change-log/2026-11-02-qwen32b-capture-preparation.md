@@ -19,3 +19,15 @@
 小模型新旧CPU/AMX参考的三行147,456个logits逐字节一致、误差0、argmax一致。第一次native gate因启动命令漏PIM_STAGE512_NATIVE_GEMV=1，在ROI前主动拒绝，marker为空；符号/反汇编及源代码定位确认，原参考不重跑。恢复原必要环境设置后在small-compat-v2继续采集检查，原30分钟截止按v1收集启动时间计算，不重置。完整与筛选流正在传输，尚未宣称通过。其全流离线筛选比较、全局页/依赖和逐tile唯一覆盖验收代码已实现，待实际结果。
 
 权重首分片已与官方LFS SHA匹配；网络超时、短HTTP响应及低速连接有失败快照。仅本任务partial断点接续，完整SHA门槛不变；读取改为64 MiB精确Range、低速窗口重连，三次连续零进展才退出。Windows身份核验曾因JSON日期自动转型安全拒绝，随后用UTC ticks＋完整命令核验后仅替换下载助手。最新身份download-resume3-launch.json，24h截止未变。以上尚不构成32B模型加载/数值/采样验收。
+
+04:22Z追加：小模型同次全流104,011,941条指令已独立审计，在线筛选52,344,841条、52边界帧与冻结Stage541离线策略逐字节一致；全局页/寄存器/PC清单及所有PIM tile唯一覆盖通过，审计在原30分钟截止前结束。795份新资源快照通过，最小MemAvailable47,835,312,128 bytes，最大进程树RSS3,887,521,792 bytes，swap/OOM均0。服务器实际进程检查确认小模型任务全部退出。
+
+严格数值gate失败并保留：新采集最终行3,630/49,152项超过atol0.02/rtol0.002，最大绝对误差0.07525146007537842，argmax相同。另运行未修改的旧native诊断程序（无时序trace、无重跑旧正式矩阵）定位：旧native对CPU三行39,957/147,456超限、最大0.12261605262756348；旧native最终行与新采集逐字节相同，SHA6f85f083e306d3bb48d4109df354565cdd232a06ce45606ead151c3596e3f5c6。新旧CPU三行此前也逐字节相同。因此只验收加载/筛选对既有语义的保持，严格CPU/PIM认证仍失败；未修改算术或门槛。原失败文件不覆盖，新增small-compatibility-preservation.json限定结论。首次本地取证用错已归档文件名导致FileNotFoundError，改用实际native-final-logits.f32后独立核验通过；未重跑模型。
+
+新增准备服务实现：转换后独立GGUF头验证771 tensor固定形状/精度/偏移，上传读取同时检查各tensor及整文件SHA；模型写入及页缓存/reference共用high6/max7 GiB零swap cgroup，AS128 GiB/CPU2。上传协议短读/断点/错误offset/total/多余字节拒绝、GGUF小fixture及故意损坏拒绝测试通过。trace 8 GiB上限改为写入前检查；传输桥保存可核验身份。新model_controller及接收服务尚未运行，不将代码通过当作32B资源通过。
+
+下载TLS失败证据保留；64 KiB精确Range探测恢复后仅重启下载助手，身份download-resume4-launch.json。04:07隐藏转换等待助手启动；04:20隐藏接续助手启动（continue-preparation-launch.json），自动范围为下载/转换后独立检查、一次模型上传和CPU参考，不写capture-request。所有等待仍计原24h；32B capture/正式时序均未启动。原BF16/选层/预热/地址模型定义不变，旧布局baseline不能用于未来新trace收益。
+
+此前be7092bc普通push低速超时，独立远端核验亦连接失败：本地已保存、GitHub未同步。本次新增证据及源代码清单随后提交，发布状态以独立远端核验追加。
+
+04:25Z追加：首条32B输入的独立验收器已实现冻结区间/顺序/跨token预热、898 GEMV形状、全局矩阵/向量页清单、压缩块SHA、逐PIM tile唯一覆盖和最终行数值分别报告。只用本轮新小模型流的前10,000条作有界读取器验证，未重新执行模型或完整gate。实际32B验收仍待采集，不以小fixture替代。

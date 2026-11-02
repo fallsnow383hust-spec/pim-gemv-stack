@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-02 · 32B采集兼容性通过，既有严格数值失败保留
+
+新小模型104,011,941条全流与冻结策略筛选逐字节核对通过；795份资源快照通过，新旧CPU参考及旧native/新capture分别字节一致。严格CPU/native门槛仍失败（最终行3630/49152超限），定位为旧路径已有偏差，未放宽门槛。已启动等待转换后的独立GGUF检查/一次上传/受限CPU参考助手，32B采样及正式时序未启动，原24h截止不变。[报告](reports/qwen32b-capture-20261102/REPORT.md)；[日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)。
+
 ## 2026-11-02 · 32B采集准备已授权，Pin与限驻留微型gate通过
 
 用户确认24h输入准备/首条采样范围及新增模型存储额度，实际RAM与零swap不放宽。Pin在AS128 GiB和64 GiB虚拟预留下通过；128 MiB合成文件在64 MiB cgroup下全数据校验通过，均非32B模型验收。官方固定版本分片开始顺序下载与SHA校验；转换、采集兼容和数值gate待完成，不启动正式时序矩阵。[检查点](reports/qwen32b-capture-20261102/CHECKPOINT.json)；[日志](docs/change-log/2026-11-02-qwen32b-capture-preparation.md)。

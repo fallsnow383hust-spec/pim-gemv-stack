@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "started": 1793588245.2342556,
+  "local_pid": 16744,
+  "label": "small-compat-v1",
+  "streams": {
+    "selected": {
+      "bytes": 20,
+      "sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf",
+      "parts": [
+        {
+          "file": "selected-0000.gzpart",
+          "bytes": 20,
+          "sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf"
+        }
+      ],
+      "frames": 1
+    },
+    "full": {
+      "bytes": 20,
+      "sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf",
+      "parts": [
+        {
+          "file": "full-0000.gzpart",
+          "bytes": 20,
+          "sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf"
+        }
+      ],
+      "frames": 1
+    }
+  },
+  "ssh_pid": 37852,
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "pim-server",
+    "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/small-compat-v1 selected full"
+  ],
+  "handshake": {
+    "protocol": "qwen32b-gzip-frames-v1",
+    "streams": [
+      "selected",
+      "full"
+    ],
+    "queue_max_bytes": 16777216
+  },
+  "resource": {
+    "at": 1793588305.74776,
+    "pid": 16744,
+    "available": 10324234240,
+    "rss": 21569536,
+    "peak_rss": 21598208,
+    "disk_free": 818771914752
+  },
+  "updated": 1793588305.7488139,
+  "ended": 1793588305.7637875,
+  "footer": {
+    "status": "complete",
+    "streams": {
+      "selected": {
+        "frames": 1,
+        "plain_bytes": 0,
+        "plain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gzip_bytes": 20,
+        "gzip_sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf"
+      },
+      "full": {
+        "frames": 1,
+        "plain_bytes": 0,
+        "plain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gzip_bytes": 20,
+        "gzip_sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf"
+      }
+    },
+    "errors": []
+  }
+}

@@ -61,6 +61,8 @@ def main():
     single_cpu();guard()
     label=sys.argv[1];names=sys.argv[2:];assert label.replace('-','').isalnum() and names in [['selected'],['selected','full']]
     root=REPORT/'traces'/label;root.mkdir(parents=True,exist_ok=False)
+    initial_bytes=sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
+    assert initial_bytes<8*GIB,'new local trace storage cap'
     base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1'
     command='python3 -B '+base+'/stream_bridge.py '+base+'/'+label+' '+' '.join(names)
     argv=['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server',command]
@@ -97,7 +99,9 @@ def main():
                     assert p.wait(timeout=30)==0
                     state.update(status='complete',ended=time.time(),footer=footer);break
                 assert sid in sinks
-                sink=sinks[sid];assert seq==sink.next,'frame missing/reordered';sink.next+=1;sink.write(data)
+                sink=sinks[sid];assert seq==sink.next,'frame missing/reordered'
+                assert initial_bytes+sum(s.bytes for s in sinks.values())+len(data)<8*GIB,'new local trace storage cap before write'
+                sink.next+=1;sink.write(data)
                 if time.time()-last>=5:
                     resource=guard();used=sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
                     assert used<8*GIB,'new local trace storage cap'

@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "started": 1793589659.215842,
+  "ended": 1793589997.6341875,
+  "counts": {
+    "cpu": 100669605,
+    "pim": 3342336,
+    "selected": 52344841,
+    "controls": 52
+  },
+  "source_total": 104011941,
+  "full_plain_sha256": "31aea461f589185b81472bd2c25ac1ccd3ef2b6393c8db5542350d63a79071aa",
+  "selected_plain_sha256": "5a59dedd1182c02b792c3bdedc94c508b55a5754cdd62b3cff51e3c4dc014c2f",
+  "online_equals_offline_bytewise": true,
+  "full_global_inventory_equal": true,
+  "all_pim_tiles_once": true,
+  "policy": "edge-plus-three-interior-strata-v1",
+  "scope": "new 1.7B compatibility gate; not a 32B capture result"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "diagnosis_complete",
+  "old_native_vs_new_capture_final": {
+    "logits": 49152,
+    "outside_tolerance": 0,
+    "max_abs": 0.0,
+    "all_argmax_equal": true,
+    "atol": 0.02,
+    "rtol": 0.002,
+    "byte_equal": true,
+    "passed": true
+  },
+  "old_native_vs_cpu_three_rows": {
+    "logits": 147456,
+    "outside_tolerance": 39957,
+    "max_abs": 0.12261605262756348,
+    "all_argmax_equal": true,
+    "atol": 0.02,
+    "rtol": 0.002,
+    "byte_equal": false,
+    "passed": false
+  },
+  "strict_numeric_failure_preserved": true,
+  "performance_claim": false,
+  "resource": {
+    "time": 1793592104.46265,
+    "processes": [
+      {
+        "pid": 2905871,
+        "start_ticks": 180289714,
+        "pgid": 2905871,
+        "sid": 2905871,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/numeric_origin_gate.py ",
+        "VmPeak": 41316352,
+        "VmSize": 37744640,
+        "VmRSS": 24039424,
+        "VmSwap": 0
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 48373936128
+    },
+    "memory_current": 12693504,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  }
+}

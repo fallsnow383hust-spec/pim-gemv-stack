@@ -11,6 +11,8 @@ from local_common import ROOT,REPORT,guard,save,single_cpu
 from receive_stream import ChunkReader
 sys.path.insert(0,str(ROOT/'experiments/stage541-layer-sampling'))
 from policy import build_plan
+sys.path.insert(0,str(REPORT/'source/python-deps'))
+import orjson
 
 
 class Intervals:
@@ -49,22 +51,29 @@ def main():
         assert c['m']==c['ldm_elements'] and c['m']%32==0 and c['k']%32==0
         n=(c['m']//32)*(c['k']//32);slots[c['invocation_id']]=bytearray((n+7)//8);pim_per_call[c['invocation_id']]=0
         matrix.bytes(c['matrix_va'],c['m']*c['k']*2);vector.bytes(c['vector_va'],c['m']*2)
-    code=Intervals();cpu=Intervals();regs=set();pcs=set();counts=dict(cpu=0,pim=0,selected=0,controls=0)
+    code=Intervals();cpu=Intervals();cpu_pages=set();regs=set();pcs=set();dependencies={};counts=dict(cpu=0,pim=0,selected=0,controls=0)
     full_hash=hashlib.sha256();selected_hash=hashlib.sha256();seq=0
     with opened(label,'full',transport) as full,opened(label,'selected',transport) as selected:
         for raw in full:
-            full_hash.update(raw);row=json.loads(raw);event=row['event']
+            full_hash.update(raw);row=orjson.loads(raw);event=row['event']
             if event=='SAMPLE_SEGMENT':
                 counts['controls']+=1;chosen=next(selected);assert chosen==raw,'ordered boundary frame mismatch';selected_hash.update(chosen);continue
             assert row['seq']==seq,'full instruction sequence gap'
             if keep.has(seq):
                 chosen=next(selected);assert chosen==raw,'online filter differs bytewise from frozen offline policy'
                 selected_hash.update(chosen);counts['selected']+=1
-            pc=row['pc'];pcs.add(pc);code.bytes(pc,1)
-            for name in ['source_registers','destination_registers','address_source_registers']:regs.update(row[name])
+            pc=row['pc']
+            if pc not in pcs:pcs.add(pc);code.bytes(pc,1)
+            signature=(row['source_registers'],row['destination_registers'],row['address_source_registers'])
+            if dependencies.get(pc)!=signature:
+                dependencies[pc]=signature
+                for values in signature:regs.update(values)
             if event=='CPU_INSTR':
                 counts['cpu']+=1
-                for access in row['memory_accesses']:cpu.bytes(access['va'],access['bytes'])
+                for access in row['memory_accesses']:
+                    a=access['va']//4096;b=(access['va']+access['bytes']-1)//4096
+                    if a==b:cpu_pages.add(a)
+                    else:cpu_pages.update(range(a,b+1))
             else:
                 assert event=='PIM_OP';counts['pim']+=1;c=call_by_id[row['invocation_id']]
                 assert row['matrix_column_stride_bytes']==c['m']*2 and row['valid_m']==row['valid_outputs']==32
@@ -83,6 +92,7 @@ def main():
     assert seq==plan['source_total']
     assert counts['cpu']==inventory['cpu_instructions'] and counts['pim']==inventory['pim_instructions']
     assert counts['selected']==inventory['kept_records']
+    for page in sorted(cpu_pages):cpu.add(page,page+1)
     for c in calls:assert pim_per_call[c['invocation_id']]==(c['m']//32)*(c['k']//32)
     for key,actual in [('code_page_ranges',code.rows()),('cpu_page_ranges',cpu.rows()),('matrix_page_ranges',matrix.rows()),('vector_page_ranges',vector.rows()),('registers',sorted(regs)),('pcs',sorted(pcs))]:assert inventory[key]==actual,key+' full inventory mismatch'
     assert full_hash.hexdigest()==transport['footer']['streams']['full']['plain_sha256']
