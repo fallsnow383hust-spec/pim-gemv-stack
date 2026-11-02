@@ -35,3 +35,7 @@
 
 
 北京时间 21:30 最新：用户“同意续传”，按 resume1-authorization.json、CHECKPOINT 和 resume1-deployment-check.json。新系统级接收器 pim-qwen32b-resume1-20261102.service 以 xfy 身份运行，等待管理员通过 Windows 入口 start-resume32b.cmd 仅启动一次。不要动账号 linger、cron、PAM 或授权规则，不需要再要求实验确认。原 user 服务 / once / 日志 / FIFO 全部保留。Windows 等待助手以 CHECKPOINT.resume_uploader_identity 的完整命令、CreationDate 和 StartTime UTC ticks 及 CPU 2 核验；不得并发发送。已重新验证电脑上 43,471,839,232 字节；这不是服务器新的摘要。等服务独立算出 resume1-prefix-verified.json，核对双方 SHA 与 resume1-prefix-agreement.json 才确认可写。新阶段请看 resume1-model-controller-identity.json、resume1-model-receive-state.json、resume1-model-stage-resources.jsonl、resume1-model-stage-state.json 及 resume1- 前缀的失败。model_resume1.live_state() 只读检查实际服务与进程；从新 once 启动至退出期间按既有约束观察。只有同一服务仍正常等待且两端无传输残留时可按授权用新日志接续发送，不得再次启动服务。原 24h 截止、严格数值失败和全部后续验收边界不变。
+
+11 月 3 日北京时间 01:12:59，Windows 发送程序等待服务器身份验证期间，可用内存跌破 8 GiB，程序按原保护规则退出。01:34 复核时，双方均无发送、接收或桥接进程，新系统服务尚未启动。服务器仍保留 43,471,839,232 字节，本轮补传 0 字节。电脑已完成的前缀校验仍有回执，服务器端独立校验、32B 参考与采样均待执行。
+
+管理员仍使用已经部署的 start-resume32b.cmd 完成一次终端验证。以 CHECKPOINT 及 resume1-uploader-memory-stop-20261103-0112.json 为准：旧 Windows 身份已退出。先等唯一获准的系统接收器进入 waiting_upload 并核对其进程、cgroup 和前缀。再排除两端 SSH、桥、发送进程残留，确认 Windows 连续三次间隔 10 秒可用内存至少 8.5 GiB、原预算内，才以全新日志和身份 Hidden 接续发送助手。保留旧回执，8 GiB 运行下限和北京时间 10:14 原截止不变。相同等待不重复通知。

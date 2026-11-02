@@ -1,0 +1,33 @@
+{
+  "failure": "resume1-uploader-failure-1793639579134481600.json",
+  "stderr": "resume1-uploader-1328.stderr.log",
+  "failed_at_utc": "2026-11-02T17:12:59.134482+00:00",
+  "phase": "waiting_for_system_receiver_before_any_upload",
+  "runtime_guard_minimum_gib": 8,
+  "physical_available_at_failure_bytes": null,
+  "windows_observation": {
+    "at_utc": "2026-11-02T17:34:29.3429908Z",
+    "launch": "resume1-uploader-1328-launch.json",
+    "matched_identity": false,
+    "related_python_ssh_processes": [],
+    "after_exit_available_kib": 9821592,
+    "local_prefix_receipt": "resume1-local-prefix.json",
+    "prefix_agreement": false,
+    "upload_started": false
+  },
+  "server_observation": {
+    "at_epoch": 1793640870.4699852,
+    "unit": "pim-qwen32b-resume1-20261102.service",
+    "load_state": "not-found",
+    "sub_state": "dead",
+    "main_pid": 0,
+    "status": "awaiting_system_service",
+    "physical_partial_bytes": 43471839232,
+    "actual_task_processes": [],
+    "recovery_once": false,
+    "new_bridge": false,
+    "reference": false,
+    "capture": false
+  },
+  "recovery": "First wait for the one authorized system receiver to verify its prefix and wait for upload. Then verify the original deadline, three available-memory readings >=8.5 GiB spaced 10 seconds apart, no live sender/SSH/bridge and all original limits. Start only the sender, with new logs and identity."
+}

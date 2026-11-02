@@ -1,5 +1,5 @@
 {
-  "status": "authorized_resume_waiting_for_interactive_system_service",
+  "status": "authorized_resume_waiting_for_system_service_uploader_exited_memory_guard",
   "authorization": "AUTHORIZATION.json",
   "model_download_started": true,
   "capture_started": false,
@@ -20,7 +20,7 @@
   },
   "download_checkpoint": "download-state.json",
   "deadline_utc": "2026-11-03T02:14:30.601063+00:00",
-  "updated": 1793626304.216818,
+  "updated": 1793640933.6807153,
   "model_download_checkpoint": "download-state.json",
   "collector_checkpoint": "small-compat-v2-transport.json",
   "download_identity": "download-resume8-memory-1147-launch.json",
@@ -28,14 +28,14 @@
   "preparation_continuation_identity": "continue-preparation-header-fix-1203-launch.json",
   "preparation_continuation_scope": "independent GGUF header check, one upload and bounded CPU reference; no capture request",
   "strict_numeric_failure_preserved": true,
-  "local_helpers_running": true,
+  "local_helpers_running": false,
   "completed_official_shards": 17,
   "model_download_currently_running": false,
   "model_conversion_started": true,
   "server_model_service_started": true,
   "memory_guard_evidence": "memory-guard-after-0635-launch.json",
   "automation_id": "32b",
-  "resume_requires": "One system unit as uid 1001; no repeat receiver. Retain 32 GiB after remainder plus 64 MiB margin. Same live receiver, matching fresh prefixes and original limits required for append.",
+  "resume_requires": "Do not start the sender while system service is absent. Once that same authorized system receiver verifies its prefix and is waiting_upload, verify no sender/SSH/bridge, available Windows RAM >=8.5 GiB three times 10s apart, deadline and budgets, then resume sender only with new logs and identity.",
   "memory_recovery_evidence": "memory-recovery-20261102-114725.json",
   "last_memory_failure_evidence": "memory-guard-after-0635-launch.json",
   "remote_preflight_evidence": "resume-server-preflight-20261102-1147.json",
@@ -70,5 +70,8 @@
   "resume_service_manager": "system",
   "resume_fixtures": "resume1-fixture-and-status.json",
   "resumed_payload_bytes_confirmed": 0,
-  "server_prefix_freshly_verified": false
+  "server_prefix_freshly_verified": false,
+  "resume_uploader_running": false,
+  "resume_uploader_failure": "resume1-uploader-failure-1793639579134481600.json",
+  "resume_uploader_failure_scene": "resume1-uploader-memory-stop-20261103-0112.json"
 }

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\pim_gemv\experiments\qwen32b-capture\upload_model.py", line 97, in <module>
+    try:main(True)
+        ^^^^^^^^^^
+  File "C:\pim_gemv\experiments\qwen32b-capture\upload_model.py", line 60, in main
+    for _ in range(10):time.sleep(2);guard()
+                                     ^^^^^^^
+  File "C:\pim_gemv\experiments\qwen32b-capture\local_common.py", line 45, in guard
+    assert r['available'] >= 8*GIB, 'Windows available physical memory below 8 GiB'
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Windows available physical memory below 8 GiB
