@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-11-02T11:48:54.9466212Z",
+  "active": [
+    {
+      "receipt": "download-resume8-memory-1147-launch.json",
+      "pid": 49120,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 -B C:/pim_gemv/experiments/qwen32b-capture/download_weights.py",
+      "creation_ticks": "639292168871815450",
+      "start_ticks": "639292168871815452",
+      "cpu_affinity_mask": 4
+    },
+    {
+      "receipt": "preparation-watcher-resume-memory-1147-launch.json",
+      "pid": 45336,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 -B C:/pim_gemv/experiments/qwen32b-capture/prepare_after_download.py",
+      "creation_ticks": "639292168875453050",
+      "start_ticks": "639292168875453058",
+      "cpu_affinity_mask": 4
+    },
+    {
+      "receipt": "continue-preparation-resume-memory-1147-launch.json",
+      "pid": 20404,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 -B C:/pim_gemv/experiments/qwen32b-capture/continue_preparation.py",
+      "creation_ticks": "639292168878844900",
+      "start_ticks": "639292168878844908",
+      "cpu_affinity_mask": 4
+    }
+  ],
+  "active_count": 3,
+  "old_helpers_present": false,
+  "old_part_bytes": 335547766,
+  "observed_part_bytes": 814294774,
+  "download_status": "running",
+  "verified_shards": 15
+}
