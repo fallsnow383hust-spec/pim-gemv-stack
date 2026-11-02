@@ -1,0 +1,233 @@
+{
+  "at": 1793601564.0409043,
+  "stopped_utc": "2026-11-02T06:37:50.456028+00:00",
+  "download_state": {
+    "started": 1793586750.3160877,
+    "completed": {
+      "model-00001-of-00017.safetensors": {
+        "bytes": 3916539832,
+        "sha256": "fa006a0382517a4e9a8781d8e7d3405cd6bdd1b9100fb344d73f925b7da9341c",
+        "verified_at": 1793587860.3438277
+      },
+      "model-00002-of-00017.safetensors": {
+        "bytes": 3900847496,
+        "sha256": "0d7f28a4ba7135c2c8365016170cfa25723f65ec41e32ec9a3c81746e4395615",
+        "verified_at": 1793588931.5918171
+      },
+      "model-00003-of-00017.safetensors": {
+        "bytes": 3900847480,
+        "sha256": "8f4b7b811a7ecf117c179ac9413b7a746f2fc0707a41ae4b2efd0282e73bed85",
+        "verified_at": 1793589304.0155222
+      },
+      "model-00004-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "de8ab9cb81e6798031d2cf9ef6d15a0034b77fceeba3d4e011647943c8b99afb",
+        "verified_at": 1793589716.5660598
+      },
+      "model-00005-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "fa86494f0074cc36c610aa54e7bde03edefc57a9be7636216277bd5ed8b8bfda",
+        "verified_at": 1793592408.61778
+      },
+      "model-00006-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "c8fa152bd8a23bab2c0cfca43ff9f586bccd82b1cb67f2f84231f31d0f3cab47",
+        "verified_at": 1793592809.8185966
+      },
+      "model-00007-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "5e33e16319d18d1e180187d9f858deddbbaf06d950abc88941bf027d1439c7bc",
+        "verified_at": 1793593214.5319457
+      },
+      "model-00008-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "8561b86737884397772bb990b38c0efe896f66ed27815ca207ddc8ec7965ffe4",
+        "verified_at": 1793593634.4490871
+      },
+      "model-00009-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "47f562bf77d986b53c5390b01a30a77576c3eed69191b484cf88b53bb64bce19",
+        "verified_at": 1793595966.418374
+      },
+      "model-00010-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "359450e2c9e261751b5803fcdd1d0a040029a6119a271dd8592d7bb37fa722b5",
+        "verified_at": 1793596385.7376523
+      },
+      "model-00011-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "836f0570f5694ce1d55f505064190e2688926dad4f033384ae519d96faaad670",
+        "verified_at": 1793596760.0508728
+      },
+      "model-00012-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "5307431e385a177375a5aa887eb1c546f3413dd2e2269c291672f11f752842b4",
+        "verified_at": 1793597130.9037101
+      },
+      "model-00013-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "9b2657db02572dd4370186b35c0e0fa70218d7e2ec1190e4dc4a755c5cbd430e",
+        "verified_at": 1793597502.1149857
+      },
+      "model-00014-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "b5f1f8af3b6bbf734790985590752fb815dd69566cf05ee578d70af74ace1d4c",
+        "verified_at": 1793599531.1649392
+      },
+      "model-00015-of-00017.safetensors": {
+        "bytes": 3900847544,
+        "sha256": "8cdfcbf8913e10056c981db2db817f92c8601998deb9eabcae14fade98d76c14",
+        "verified_at": 1793601435.7300305
+      }
+    },
+    "events": [
+      {
+        "at": 1793586920.2321615,
+        "file": "model-00001-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 1627389952
+      },
+      {
+        "at": 1793586992.9648964,
+        "file": "model-00001-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 1937768448
+      },
+      {
+        "at": 1793587112.0941665,
+        "file": "model-00001-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 2290089984
+      },
+      {
+        "at": 1793587401.1819682,
+        "file": "model-00001-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 2606091547
+      },
+      {
+        "at": 1793587502.9924757,
+        "file": "model-00001-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 2842336677
+      },
+      {
+        "at": 1793587811.618117,
+        "file": "model-00001-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 3295094376
+      },
+      {
+        "at": 1793588585.9198546,
+        "file": "model-00002-of-00017.safetensors",
+        "error": "OSError: HTTP body ended early; retain partial and resume",
+        "bytes": 518887418
+      },
+      {
+        "at": 1793588652.779808,
+        "file": "model-00002-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 793632399
+      },
+      {
+        "at": 1793588759.3044286,
+        "file": "model-00002-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 1417064358
+      },
+      {
+        "at": 1793589701.271062,
+        "file": "model-00004-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 3862581405
+      },
+      {
+        "at": 1793589836.4763834,
+        "file": "model-00005-of-00017.safetensors",
+        "error": "TimeoutError: The read operation timed out",
+        "bytes": 773121238
+      },
+      {
+        "at": 1793589845.1230786,
+        "file": "model-00005-of-00017.safetensors",
+        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+        "bytes": 773121238
+      },
+      {
+        "at": 1793589853.8512387,
+        "file": "model-00005-of-00017.safetensors",
+        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+        "bytes": 773121238
+      },
+      {
+        "at": 1793589862.517378,
+        "file": "model-00005-of-00017.safetensors",
+        "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+        "bytes": 773121238
+      }
+    ],
+    "status": "failed",
+    "pid": 52748,
+    "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+    "current": "model-00016-of-00017.safetensors",
+    "current_bytes": 268451792,
+    "current_size": 3900847544,
+    "attempt": 1,
+    "resource": {
+      "at": 1793601463.4155216,
+      "pid": 52748,
+      "available": 8626778112,
+      "rss": 30191616,
+      "peak_rss": 41197568,
+      "disk_free": 767098007552
+    },
+    "updated": 1793601463.4155216,
+    "failure": "AssertionError('Windows available physical memory below 8 GiB')",
+    "ended": 1793601470.4560282
+  },
+  "watcher_failure": {
+    "error": "AssertionError('Windows available physical memory below 8 GiB')",
+    "at": 1793601468.2589903
+  },
+  "continuation_failure": {
+    "error": "AssertionError('Windows available physical memory below 8 GiB')",
+    "at": 1793601468.663551
+  },
+  "observed_resource": {
+    "at": 1793601564.0414417,
+    "pid": 45272,
+    "available": 7550177280,
+    "rss": 18952192,
+    "peak_rss": 18952192,
+    "disk_free": 767028502528
+  },
+  "partial_file": "model-00016-of-00017.safetensors",
+  "partial_bytes_on_disk": 335547766,
+  "official_sha_and_size_receipts_verified": 15,
+  "conversion_started": false,
+  "model_service_started": false,
+  "process_check": {
+    "sampled_utc": "2026-11-02T06:39:23.9527486Z",
+    "receipts": [
+      {
+        "receipt": "download-resume7-memory-0635-launch.json",
+        "pid": 52748,
+        "pid_in_use": false,
+        "identity_matches": false
+      },
+      {
+        "receipt": "preparation-watcher-resume-memory-0635-launch.json",
+        "pid": 38740,
+        "pid_in_use": false,
+        "identity_matches": false
+      },
+      {
+        "receipt": "continue-preparation-resume-memory-0635-launch.json",
+        "pid": 58988,
+        "pid_in_use": false,
+        "identity_matches": false
+      }
+    ],
+    "live_task_processes": []
+  }
+}

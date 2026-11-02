@@ -23,3 +23,5 @@
 06:04Z第二次内存波动接续：05:34:52Z下载第14分片约1,946,173,392 bytes时，同一Windows可用内存<8 GiB守卫使三个助手自行退出；13/17官方SHA回执及size再次与固定元数据比对通过，未重扫已完成大文件。06:01连续三次间隔10秒可用内存9,838,903,296 / 9,795,428,352 / 9,785,188,352 bytes（均≥8.5 GiB），CIM确认无残留，SSH确认服务器无model-controller.once/模型服务文件或本任务进程。确认转换/模型从未运行后，06:02:09Z以Hidden和全新0600日志恢复原partial及等待助手，已核验实际命令/CreationDate/StartTime/CPU2且传输前进。身份为download-resume6-memory-0600-launch.json、preparation-watcher-resume-memory-0600-launch.json、continue-preparation-resume-memory-0600-launch.json；第二次失败保留download-resume5-memory-failure-0534和两个preserved-0534副本，首次失败仍保留。未修改代码、实际8 GiB守卫、原24h截止、模型/选层/预热或任何旧实验。转换/32B参考/采样仍未开始；监测已更新身份，同一可恢复原因不重复打扰用户。
 
 06:32Z 当前状态为等待 Windows 可用内存。0600 三份 launch 记录对应的进程均已退出，最新现场见 memory-guard-20261102-0630.json。恢复前重新进行三次间隔 10 秒的 ≥8.5 GiB 检查，并核对本地真实进程、转换/服务记录和远端 once。条件齐备时用新日志名恢复第 15 分片及两名准备助手。原全局截止为 2026-11-03T02:14:30.601063Z。
+
+06:39Z 等待内存恢复。0635 三份 launch 回执对应的原助手均已退出，15/17 已校验，第 16 分片断点见 memory-guard-after-0635-launch.json。以 CHECKPOINT 最新状态和现场身份为准执行下次准入检查。
