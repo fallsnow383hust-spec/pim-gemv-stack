@@ -1,0 +1,99 @@
+{
+  "server": {
+    "at": 1793667179.2199197,
+    "state": {
+      "status": "waiting_upload",
+      "bytes_received": 43471839232,
+      "total_bytes": 65535969216,
+      "prefix_sha256": "440ba3a784657246eeb60a69fa392533c6740ad04f51af81a09b3bb8be31f3c3",
+      "controller_ticks": 187788739,
+      "at": 1793667115.1223073
+    },
+    "identity": {
+      "identity": {
+        "pid": 3161063,
+        "start_ticks": 187788739,
+        "pgid": 3161063,
+        "sid": 3161063,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller_resume1.py ",
+        "VmPeak": 33886208,
+        "VmSize": 33857536,
+        "VmRSS": 21204992,
+        "VmSwap": 0
+      },
+      "cgroup": "/sys/fs/cgroup/system.slice/pim-qwen32b-resume1-20261102.service",
+      "deadline_epoch": 1793672070.601063
+    },
+    "actual": {
+      "pid": 3161063,
+      "start_ticks": 187788739,
+      "pgid": 3161063,
+      "sid": 3161063,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller_resume1.py ",
+      "VmPeak": 178524160,
+      "VmSize": 110362624,
+      "VmRSS": 21475328,
+      "VmSwap": 0
+    },
+    "affinity": [
+      2
+    ],
+    "unit": [
+      "ActiveState=active",
+      "ActiveEnterTimestamp=Tue 2026-11-03 08:51:23 CST",
+      "RuntimeMaxUSec=1h 23min 29s",
+      "MainPID=3161063",
+      "ControlGroup=/system.slice/pim-qwen32b-resume1-20261102.service",
+      "LimitAS=137438953472"
+    ],
+    "cgroup": {
+      "memory.high": 6442450944,
+      "memory.max": 7516192768,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0,
+      "memory.current": 6424428544
+    },
+    "related": [
+      {
+        "pid": 3161063,
+        "start_ticks": 187788739,
+        "pgid": 3161063,
+        "sid": 3161063,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller_resume1.py ",
+        "VmPeak": 178524160,
+        "VmSize": 110362624,
+        "VmRSS": 21475328,
+        "VmSwap": 0
+      }
+    ],
+    "mem_available_bytes": 60537581568,
+    "prefix": {
+      "bytes": 43471839232,
+      "sha256": "440ba3a784657246eeb60a69fa392533c6740ad04f51af81a09b3bb8be31f3c3",
+      "inode": 17200158,
+      "at": 1793667115.1035433
+    },
+    "retained_size": 43471839232,
+    "inode": 17200158,
+    "reference_started": false,
+    "capture_requested": false,
+    "failures": []
+  },
+  "prior_windows_prefix": {
+    "bytes": 43471839232,
+    "sha256": "440ba3a784657246eeb60a69fa392533c6740ad04f51af81a09b3bb8be31f3c3",
+    "tensor_payloads_verified": 516,
+    "at": 1793626189.3534906,
+    "status": "local_prefix_verified",
+    "resource": {
+      "at": 1793626189.3534906,
+      "pid": 17984,
+      "available": 11195547648,
+      "rss": 25907200,
+      "peak_rss": 40615936,
+      "disk_free": 692798803968
+    }
+  },
+  "local_prefix_receipt": "resume1-local-prefix.json",
+  "observed_both_prefixes_equal": true
+}
