@@ -1,0 +1,47 @@
+{
+  "samples": [
+    {
+      "at": 1793668153.843067,
+      "pid": 5940,
+      "available": 10975203328,
+      "rss": 23400448,
+      "peak_rss": 23482368,
+      "disk_free": 691330732032
+    },
+    {
+      "at": 1793668163.844414,
+      "pid": 5940,
+      "available": 10728525824,
+      "rss": 23400448,
+      "peak_rss": 23482368,
+      "disk_free": 691330273280
+    },
+    {
+      "at": 1793668173.8452914,
+      "pid": 5940,
+      "available": 10782896128,
+      "rss": 23429120,
+      "peak_rss": 23482368,
+      "disk_free": 691327565824
+    }
+  ],
+  "policy": {
+    "user_reply": "按 6.5/6 续传",
+    "scope": "Windows sender only, for the existing resume1 receiver and converted BF16 model. Available physical RAM in GiB; keep all other guards and prior evidence.",
+    "start_min_gib": 6.5,
+    "start_samples": 3,
+    "interval_seconds": 10,
+    "runtime_min_gib": 6,
+    "service": "pim-qwen32b-resume1-20261102.service",
+    "model_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+    "deadline_utc": "2026-11-03T02:14:30.601063+00:00"
+  },
+  "receiver": {
+    "status": "waiting_upload",
+    "bytes_received": 43471839232,
+    "total_bytes": 65535969216,
+    "prefix_sha256": "440ba3a784657246eeb60a69fa392533c6740ad04f51af81a09b3bb8be31f3c3",
+    "controller_ticks": 187788739,
+    "at": 1793667115.1223073
+  }
+}

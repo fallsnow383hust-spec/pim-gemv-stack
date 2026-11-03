@@ -1,0 +1,126 @@
+{
+  "at": 1793668252,
+  "server": {
+    "at": 1793668254.6513116,
+    "state": {
+      "status": "receiving_model",
+      "bytes_received": 44069593072,
+      "total_bytes": 65535969216,
+      "prefix_sha256": "fc1e62ceba2c171b06cb07fcded4a21492b204ea590429a86cde0dac18ec1ff9",
+      "controller_ticks": 187788739,
+      "at": 1793668253.8584738
+    },
+    "stage": null,
+    "failures": [],
+    "actual": {
+      "pid": 3161063,
+      "start_ticks": 187788739,
+      "pgid": 3161063,
+      "sid": 3161063,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller_resume1.py ",
+      "VmPeak": 178524160,
+      "VmSize": 112394240,
+      "VmRSS": 22622208,
+      "VmSwap": 0
+    },
+    "related": [
+      {
+        "pid": 3161063,
+        "start_ticks": 187788739,
+        "pgid": 3161063,
+        "sid": 3161063,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/model_controller_resume1.py ",
+        "VmPeak": 178524160,
+        "VmSize": 112394240,
+        "VmRSS": 22622208,
+        "VmSwap": 0
+      },
+      {
+        "pid": 3163373,
+        "start_ticks": 187903248,
+        "pgid": 3163373,
+        "sid": 3163373,
+        "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge_resume1.py ",
+        "VmPeak": 35446784,
+        "VmSize": 35307520,
+        "VmRSS": 22351872,
+        "VmSwap": 0
+      }
+    ],
+    "prefix": {
+      "bytes": 43471839232,
+      "sha256": "440ba3a784657246eeb60a69fa392533c6740ad04f51af81a09b3bb8be31f3c3",
+      "inode": 17200158,
+      "at": 1793667115.1035433
+    },
+    "retained": 44089450480,
+    "inode": 17200158,
+    "mem_available": 60328476672,
+    "disk_free": 61537304576,
+    "affinity": [
+      2
+    ],
+    "cgroup": {
+      "memory.current": 6440828928,
+      "memory.high": 6442450944,
+      "memory.max": 7516192768,
+      "memory.swap.max": 0,
+      "memory.swap.current": 0
+    }
+  },
+  "local_state": {
+    "status": "uploading",
+    "started": 1793668225.2725892,
+    "offset": 43966767104,
+    "total": 65535969216,
+    "command": [
+      "ssh",
+      "-T",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "-o",
+      "ServerAliveInterval=15",
+      "-o",
+      "ServerAliveCountMax=3",
+      "-i",
+      "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+      "pim-server",
+      "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge_resume1.py"
+    ],
+    "ssh_pid": 57644,
+    "resource": {
+      "at": 1793668246.563039,
+      "pid": 5940,
+      "available": 10478731264,
+      "rss": 32260096,
+      "peak_rss": 40689664,
+      "disk_free": 691338461184
+    },
+    "updated": 1793668246.563039
+  },
+  "sender": {
+    "pid": 5940,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -X utf8 -B C:\\pim_gemv\\experiments\\qwen32b-capture\\upload_model.py --resume1",
+    "creation_date_utc": "2026-11-03T01:09:13.160055Z",
+    "creation_utc_ticks": "639292649531600550",
+    "start_time_utc": "2026-11-03T01:09:13.1600554Z",
+    "start_utc_ticks": "639292649531600554",
+    "affinity_mask": 4,
+    "stdout": "resume1-uploader-m65a.stdout.log",
+    "stderr": "resume1-uploader-m65a.stderr.log",
+    "admission": "resume1-preflight-m65a.json",
+    "old_pid_observations": [],
+    "prior_transfer_helpers": 0,
+    "sender_sha256": "415b18957cb181f361cbabc2a9fab083d58189fb0f3cfdc0b2aabaf634db5c9b"
+  },
+  "ssh": {
+    "pid": 57644,
+    "parent": 5940,
+    "command": "ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server \"python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge_resume1.py\"",
+    "creation_utc_ticks": "639292650252747190",
+    "start_utc_ticks": "639292650252747191"
+  },
+  "resumed_bytes": 597753840
+}

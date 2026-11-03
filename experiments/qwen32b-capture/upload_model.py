@@ -6,7 +6,8 @@ import subprocess
 import sys
 import time
 import threading
-from local_common import ROOT,REPORT,guard,save,single_cpu
+from functools import partial
+from local_common import ROOT,REPORT,guard as preparation_guard,save,single_cpu
 from validate_gguf import PayloadAudit
 sys.path.insert(0,str(ROOT/'experiments/stage541-layer-sampling'))
 import remote_access
@@ -24,7 +25,15 @@ def main(resume=False):
     import msvcrt
     lock=(REPORT/'model-upload.lock').open('a+b');lock.seek(0);lock.write(b'0');lock.flush();lock.seek(0)
     msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-    single_cpu();guard()
+    single_cpu()
+    guard=preparation_guard
+    if resume:
+        policy=json.loads((REPORT/'resume1-windows-upload-authorization-20261103.json').read_text(encoding='utf8'))
+        assert policy['user_reply']=='按 6.5/6 续传' and (policy['start_min_gib'],policy['start_samples'],policy['interval_seconds'],policy['runtime_min_gib'])==(6.5,3,10,6)
+        baseline=json.loads((REPORT/'AUTHORIZATION.json').read_text(encoding='utf8'))
+        assert policy['deadline_utc']==baseline['deadline_utc']
+        guard=partial(preparation_guard,min_available_gib=policy['runtime_min_gib'])
+    guard()
     conversion=json.loads((REPORT/'conversion-state.json').read_text());assert conversion['status']=='complete'
     model=REPORT/'inputs/Qwen2.5-32B-Instruct-bf16.gguf';assert model.stat().st_size==conversion['gguf_bytes']
     header=json.loads((REPORT/'gguf-independent-header.json').read_text())
@@ -36,9 +45,16 @@ def main(resume=False):
         assert auth['user_reply']=='同意续传' and auth['sha256']==header['model_sha256']
         checkpoint=json.loads((REPORT/'upload-interruption-20261102-1300.json').read_text())['observed']['receive']
         current=recovery_state()
-        assert current['status'] in ('awaiting_system_service','checking_retained_prefix','waiting_upload'),current
-        remote=current if current['status']=='waiting_upload' else checkpoint
+        assert policy['model_sha256']==header['model_sha256'] and current['status']=='waiting_upload',current
+        ready=json.loads((REPORT/'resume1-receiver-ready-20261103-0852.json').read_text(encoding='utf8'))['server']
+        assert current['controller_ticks']==ready['actual']['start_ticks']
+        remote=current
         assert checkpoint['bytes_received']<=remote['bytes_received'] and len(header['tensors'])==771
+        admitted=[]
+        for i in range(policy['start_samples']):
+            if i:time.sleep(policy['interval_seconds'])
+            admitted.append(preparation_guard(min_available_gib=policy['start_min_gib']))
+        save('resume1-sender-admitted-'+str(time.time_ns())+'.json',dict(samples=admitted,policy=policy,receiver=remote))
     else:
         remote=remote_access.call("import json;from pathlib import Path;print((Path("+repr(BASE)+")/'model-receive-state.json').read_text())")
     assert remote['status']=='waiting_upload';offset=remote['bytes_received'];total=conversion['gguf_bytes']
@@ -52,12 +68,9 @@ def main(resume=False):
         if resume:
             save('resume1-local-prefix.json',dict(bytes=offset,sha256=digest.hexdigest(),tensor_payloads_verified=payload_audit.index,
                  at=time.time(),status='local_prefix_verified',resource=guard()))
-            while True:
-                guard()
-                current=recovery_state()
-                if current['status']=='waiting_upload':break
-                assert current['status'] in ('awaiting_system_service','checking_retained_prefix'),current
-                for _ in range(10):time.sleep(2);guard()
+            guard()
+            current=recovery_state()
+            assert current['status']=='waiting_upload' and current['controller_ticks']==remote['controller_ticks'],current
             assert (current['bytes_received'],current['total_bytes'],current['prefix_sha256'])==(offset,total,digest.hexdigest())
             save('resume1-prefix-agreement.json',dict(bytes=offset,sha256=digest.hexdigest(),server=current,at=time.time()))
         bridge='fifo_upload_bridge_resume1.py' if resume else 'fifo_upload_bridge.py'
