@@ -7,3 +7,5 @@
 28 项新输出均通过本地原始 SHA/远端清单、输入布局、配置差分、计数守恒和资源校验，4 个 baseline 重现完整测量 SHA。二进制 SHA256 为 `81c60cc92dbb226b4ffe709aa3872ab5fc1d598bd658f27442872603e0e70203`，原 MMU 配置为 `2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2`。服务器 MemAvailable 最低 52.45 GiB，单 case 服务与 RAM 峰值相加最高 3.30 GiB 以下，运行时 swap 为 0。服务已 not-found/inactive/MainPID=0，任务 RAM 目录已释放。无仿真失败或重跑。
 
 28 项净运行合计 5 分 11 秒。7B 的两个短窗，L1 翻倍分别省 0.342% / 0.772% 周期，单独扩大 STLB 到 4 倍均为零；1.7B 前段双扩省 1.037%。保留 7B 前段 L1 从 128 增至 256 项多 1 周期，以及共享 TLB 对 CPU 的影响。原整模型 baseline 实耗为 1.7B 53 分 49 秒、7B 2 小时 43 分 53 秒，六个新配置的预计预算不等于本轮实测整模型结果。旧发布的采样误差结论不自动适用于新容量。[逐项计数](../../reports/qwen-layer5-tlb-capacity/TABLES.md) · [SHA 与实际秒数](../../reports/qwen-layer5-tlb-capacity/results.json)
+
+首次发布记录：内容已本地提交 `a5d7d665fde207320d2889fc6f55b7d948784f40`。普通 HTTP/1.1 push 因连接被重置而退出，随后的独立 ls-remote 连接 GitHub:443 超时。该次尝试状态为本地已保存、GitHub 未同步确认；以之后对精确提交的远端核对为准。
