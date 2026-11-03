@@ -11,7 +11,7 @@ REPO = HERE.parents[1]
 BASE = HERE.parent/'qwen-layer5-prefetch'
 HIST = REPO/'reports/stage541-layer-sampling'
 REPORT = REPO/'reports/llm-seven-tlb-capacity'
-sys.path[:0] = [str(BASE), str(HERE.parent/'stage541-layer-sampling'), str(HERE.parent/'qwen-layer5-tlb-capacity')]
+sys.path.extend([str(BASE), str(HERE.parent/'stage541-layer-sampling'), str(HERE.parent/'qwen-layer5-tlb-capacity')])
 from jobs import digest, read
 from run import GEOMETRIES
 from validate_case import validate
@@ -82,12 +82,30 @@ def audit_case(blob, m, unit, tag):
     assert v['prefetch_issued'] == 0 and raw['prefetch']['policy'] == 'none'
     assert r['min_available'] >= 32*2**30 and r['peak_ram'] < 512*2**20
     assert r['peak_service_memory']+r['peak_ram'] < 8*2**30
+    return dict(counts=raw_counts(raw,v),seconds=r['wall_seconds'],output_sha256=r['output_sha256'],
+                measurement_sha256=r['measurement_sha256'],min_available=r['min_available'],
+                peak_ram=r['peak_ram'],peak_service_memory=r['peak_service_memory'])
+
+
+def raw_counts(raw,v):
     owners = raw['translation_accounting']['by_owner']
     keys = ('cycles','retired','pim_instructions','pim_translation_requests','cpu_translation_requests',
             'pim_l1_tag_misses','pim_stlb_tag_misses','independent_pim_walks','walk_cycles')
     counts = {k:v[k] for k in keys}
     counts.update(pim_stlb_lookups=sum(owners[k]['stlb']['tag_lookups'] for k in ('pim_matrix','pim_vector','pim_other')),
                   cpu_walks=owners['cpu']['completed_walks'],translation_cycles=raw['cycle_partition']['translation'])
-    return dict(counts=counts,seconds=r['wall_seconds'],output_sha256=r['output_sha256'],
-                measurement_sha256=r['measurement_sha256'],min_available=r['min_available'],
-                peak_ram=r['peak_ram'],peak_service_memory=r['peak_service_memory'])
+    return counts
+
+
+def archived_baseline(m,unit):
+    spec = m['cases'][unit]
+    model = spec['model']
+    ref = HIST/'evidence/runs'/(unit+'-w1-baseline')
+    raw = (ref/'output.json').read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    assert sha == read(ref/'result.json')['output_sha256']
+    result = json.loads(raw)
+    metrics = validate(result, dict(model=model,page_count=m['controls'][model]['pages']),read(ref/'job.json'),'baseline')
+    measurement = result['summary']['measurement']
+    assert digest(measurement) == spec['baseline'] and metrics['layout_sha256'] == m['controls'][model]['layout']
+    return dict(counts=raw_counts(measurement,metrics),output_sha256=sha,measurement_sha256=spec['baseline'],source=str(ref.relative_to(REPO).as_posix()))

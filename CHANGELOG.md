@@ -12,7 +12,7 @@
 
 ## 2026-11-03 · 两个 LLM 的完整第 5 层及七单元 TLB 扩容
 
-按前一层预热，在两个模型各七个原样本上串行测普通 TLB 容量。每单元复现原 baseline 后再跑六个扩容配置。12:29 已启动第一项。[实验日志](docs/change-log/2026-11-03-llm-seven-tlb-capacity.md) · [方案](reports/llm-seven-tlb-capacity/PLAN.md)
+两个模型完整第 5 层的十二项扩容均已验收。L1 翻倍分别省 0.7547% 和 0.3452% 周期，单独扩 STLB 均未加速。7B 复用历史基线，两路并行。用户先审阅整层结果，再选七单元配置。[逐项结果](reports/llm-seven-tlb-capacity/LAYER5.md) · [实验日志](docs/change-log/2026-11-03-llm-seven-tlb-capacity.md)
 
 ## 2026-11-03 · 32B 参考与首条采样获准新开 8 小时
 

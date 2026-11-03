@@ -1,0 +1,81 @@
+{
+ "utc": "2026-11-03T04:51:38.650642+00:00",
+ "workers": {
+  "l1x2": {
+   "memory": {
+    "memory.current": "2478723072",
+    "memory.peak": "3762540544",
+    "memory.max": "5368709120",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+   },
+   "slice": {
+    "memory.current": "4960649216",
+    "memory.peak": "6244052992",
+    "memory.max": "7784628224",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+   },
+   "processes": [
+    {
+     "pid": 3197022,
+     "comm": "python3",
+     "cpu": "10-11"
+    },
+    {
+     "pid": 3197023,
+     "comm": "gzip",
+     "cpu": "11"
+    },
+    {
+     "pid": 3197024,
+     "comm": "3",
+     "cpu": "10"
+    }
+   ]
+  },
+  "stlbx2": {
+   "memory": {
+    "memory.current": "2478964736",
+    "memory.peak": "3762266112",
+    "memory.max": "5368709120",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+   },
+   "slice": {
+    "memory.current": "4960649216",
+    "memory.peak": "6244052992",
+    "memory.max": "7784628224",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+   },
+   "processes": [
+    {
+     "pid": 3197049,
+     "comm": "python3",
+     "cpu": "14-15"
+    },
+    {
+     "pid": 3197050,
+     "comm": "gzip",
+     "cpu": "15"
+    },
+    {
+     "pid": 3197051,
+     "comm": "3",
+     "cpu": "14"
+    }
+   ]
+  }
+ },
+ "oom_journal": [
+  "11\u6708 03 12:48:28 server-MW54-HP0-000 systemd[3194659]: Started pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-l1x2.service - [systemd-run] /usr/bin/taskset -c 11,10 python3 -Bu /dev/shm/pim-llm-parallel-layer5-20261103-v2/parallel_worker.py 0 qwen7b-layer-005 l1x2.",
+  "11\u6708 03 12:48:28 server-MW54-HP0-000 systemd[3194659]: Started pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-stlbx2.service - [systemd-run] /usr/bin/taskset -c 15,14 python3 -Bu /dev/shm/pim-llm-parallel-layer5-20261103-v2/parallel_worker.py 1 qwen7b-layer-005 stlbx2.",
+  "11\u6708 03 12:48:34 server-MW54-HP0-000 systemd[3194659]: pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-stlbx2.service: The kernel OOM killer killed some processes in this unit.",
+  "11\u6708 03 12:48:34 server-MW54-HP0-000 systemd[3194659]: pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-stlbx2.service: Failed with result 'oom-kill'.",
+  "11\u6708 03 12:48:34 server-MW54-HP0-000 systemd[3194659]: pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-stlbx2.service: Consumed 6.733s CPU time over 6.725s wall clock time, 3.5G memory peak.",
+  "11\u6708 03 12:48:34 server-MW54-HP0-000 systemd[3194659]: pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-l1x2.service: The kernel OOM killer killed some processes in this unit.",
+  "11\u6708 03 12:48:34 server-MW54-HP0-000 systemd[3194659]: pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-l1x2.service: Failed with result 'oom-kill'.",
+  "11\u6708 03 12:48:34 server-MW54-HP0-000 systemd[3194659]: pim-llm-parallel-layer5-20261103-v2-qwen7b-layer-005-l1x2.service: Consumed 6.763s CPU time over 6.752s wall clock time, 3.5G memory peak."
+ ]
+}

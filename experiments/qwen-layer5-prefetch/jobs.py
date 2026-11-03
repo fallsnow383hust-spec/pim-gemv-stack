@@ -49,7 +49,8 @@ def collect_row(stats,metrics):
                 warmup_first_use=pf['warmup_trigger_first_used_during_measurement'])
 
 
-def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=None,area='runs',tlb_entries=None):
+def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=None,area='runs',tlb_entries=None,
+             producer_cpu=2,simulator_cpu=6):
     ident='-'.join(filter(None,[gate,window,str(slots),label])); dst=ROOT/area/ident
     # A finished case can be re-used after an SSH interruption. A partial case
     # requires manual examination and is never overwritten.
@@ -80,8 +81,8 @@ def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=N
     try:
         snapshot()
         with (dst/'sim.log').open('wb') as log,(dst/'audit.log').open('wb') as diag,(dst/'gzip.log').open('wb') as gz:
-            producer=subprocess.Popen(['taskset','-c','2','gzip','-dc',str(trace)],stdout=subprocess.PIPE,stderr=gz)
-            sim=subprocess.Popen(['taskset','-c','6',f'/proc/self/fd/{fd}',str(dst/'config.json'),str(dst/'mmu.cfg'),'-',str(destination)],
+            producer=subprocess.Popen(['taskset','-c',str(producer_cpu),'gzip','-dc',str(trace)],stdout=subprocess.PIPE,stderr=gz)
+            sim=subprocess.Popen(['taskset','-c',str(simulator_cpu),f'/proc/self/fd/{fd}',str(dst/'config.json'),str(dst/'mmu.cfg'),'-',str(destination)],
                                  stdin=producer.stdout,stdout=log,stderr=diag,env=env,pass_fds=(fd,))
             producer.stdout.close()
             while sim.poll() is None or producer.poll() is None:
