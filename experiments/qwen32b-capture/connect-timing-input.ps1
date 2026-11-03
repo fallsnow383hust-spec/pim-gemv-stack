@@ -1,0 +1,69 @@
+# One foreground run, following a successful interactive systemd start.
+$ErrorActionPreference = 'Stop'
+$project = 'C:\pim_gemv'
+$out = Join-Path $project 'reports\qwen32b-timing-input-v1'
+$python = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+$profileScript = 'C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py'
+$serverRoot = '/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1'
+$sshOptions = @('-T','-o','BatchMode=yes','-o','ConnectTimeout=12','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server')
+$transport = Join-Path $out 'qwen32b-first-v1-transport.json'
+$utf8 = [Text.UTF8Encoding]::new($false)
+function Save-NewJson($name, $obj) {
+    $path = Join-Path $out $name
+    $stream = [IO.File]::Open($path, 'CreateNew', 'Write', 'None')
+    try {
+        $data = $utf8.GetBytes(($obj | ConvertTo-Json -Depth 12) + [Environment]::NewLine)
+        $stream.Write($data, 0, $data.Length)
+    } finally { $stream.Dispose() }
+}
+function Remote-State([string]$operation) {
+    $answer = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'timing_service_check.py') | & ssh @sshOptions "python3 -B - $operation"
+    if ($LASTEXITCODE -ne 0) { throw "Server identity check failed ($operation)" }
+    return ($answer | ConvertFrom-Json)
+}
+function Identity([int]$processId, [string]$expected) {
+    $w = Get-CimInstance Win32_Process -Filter "ProcessId=$processId"
+    $p = Get-Process -Id $processId
+    if ($w.CommandLine -cne $expected) { throw "Unexpected command for $processId" }
+    $cim = $w.CreationDate.ToUniversalTime().Ticks
+    $start = $p.StartTime.ToUniversalTime().Ticks
+    if ([Math]::Abs($start - $cim) -ge 10 -or $p.ProcessorAffinity.ToInt64() -ne 4) { throw "Unexpected start time or CPU for $processId" }
+    return [ordered]@{pid=$processId; parent=$w.ParentProcessId; command=$w.CommandLine; cim_utc_ticks="$cim"; start_utc_ticks="$start"; affinity=4}
+}
+if ((Get-Date).ToUniversalTime() -ge [DateTime]::Parse('2026-11-03T12:23:00Z').ToUniversalTime()) { throw 'Capture deadline expired' }
+$state = Remote-State 'state'
+if ($state.unit.ActiveState -ne 'active' -or $state.requested -or $state.failures.Count) { throw 'Unit is not fresh and active' }
+$initEnd = [DateTime]::UtcNow.AddSeconds(30)
+while (-not $state.once -and [DateTime]::UtcNow -lt $initEnd) {
+    Start-Sleep -Seconds 1
+    $state = Remote-State 'state'
+    if ($state.unit.ActiveState -ne 'active' -or $state.failures.Count) { throw 'Controller initialization failed' }
+}
+$ready = Remote-State 'ready'
+if ($ready.unit.InvocationID -notmatch '^[0-9a-f]{32}$') { throw 'Missing system invocation' }
+$prior = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='ssh.exe'" |
+    Where-Object { $_.CommandLine -match 'timing_profile\.py.*(receive|audit)|round2_capture_io\.py.*(receive|audit)|qwen32b-[^ ]+/stream_bridge\.py' })
+if ($prior.Count -or (Test-Path -LiteralPath $transport)) { throw 'Inspect existing receiver or transport receipt' }
+$memory = & $python -B -c "import sys;sys.path.insert(0,'C:/pim_gemv/experiments/qwen32b-capture');from timing_profile import authorized_root;authorized_root();from local_common import guard;print(guard()['available'])"
+if ($LASTEXITCODE -ne 0) { throw 'Windows resource preflight failed before receiver launch' }
+Save-NewJson 'receiver-admission.json' @{server=$ready;windows_available_bytes=[long]$memory}
+$receiverArgs = "-B -X utf8 $profileScript receive"
+$p = Start-Process -FilePath $python -ArgumentList $receiverArgs -PassThru -WindowStyle Hidden -WorkingDirectory $project -RedirectStandardOutput (Join-Path $out 'receiver-stdout.log') -RedirectStandardError (Join-Path $out 'receiver-stderr.log')
+$end = [DateTime]::UtcNow.AddSeconds(35)
+do {
+    Start-Sleep -Milliseconds 300
+    if ($p.HasExited) { throw 'Receiver exited before handshake; see receiver-stderr.log' }
+    if (Test-Path -LiteralPath $transport) { $t = Get-Content -Raw -LiteralPath $transport | ConvertFrom-Json }
+} until ($t.status -eq 'receiving' -or [DateTime]::UtcNow -ge $end)
+if ($t.status -ne 'receiving' -or $t.local_pid -ne $p.Id -or $t.handshake.protocol -ne 'qwen32b-gzip-frames-v1' -or ($t.handshake.streams -join ',') -ne 'selected' -or $t.handshake.queue_max_bytes -ne 16777216) { throw 'Selected-only handshake failed' }
+$r = Identity $p.Id ('"' + $python + '" ' + $receiverArgs)
+$cmd = 'ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server "python3 -B ' + $serverRoot + '/stream_bridge.py ' + $serverRoot + '/qwen32b-first-v1 selected"'
+$s = Identity $t.ssh_pid $cmd
+if ($s.parent -ne $r.pid) { throw 'SSH parent mismatch' }
+Save-NewJson 'handshake-verified.json' @{receiver=$r;ssh=$s;handshake=$t.handshake;invocation=$ready.unit.InvocationID}
+$ack = Remote-State ('request ' + $ready.unit.InvocationID)
+Save-NewJson 'capture-request-receipt.json' $ack
+Write-Output 'Capture requested. This window will wait for the single receiver and audit the result.'
+$p.WaitForExit()
+& $python -B -X utf8 (Join-Path $PSScriptRoot 'finish-timing-input.py')
+exit $LASTEXITCODE

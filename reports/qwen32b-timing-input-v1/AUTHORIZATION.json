@@ -1,0 +1,16 @@
+{
+  "profile": "timing-input-v1",
+  "run_name": "qwen32b-timing-input-v1",
+  "scope": "One real selected 32B CPU/PIM timing-input capture and independent input audit, reusing the verified BF16 GGUF.",
+  "authorization_basis": "On 2026-11-03 the user instructed us to run the experiment after the proposed single timing-only capture and original deadline were explained.",
+  "max_capture_attempts": 1,
+  "deadline_utc": "2026-11-03T12:23:00Z",
+  "system_unit": "pim-qwen32b-timing-input-v1.service",
+  "server_gguf_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+  "server_gguf_bytes": 65535969216,
+  "server_gguf_inode": 17200158,
+  "design_commit": "02184b9efe26ddfda941f6c5abb722c73a266e93",
+  "capture_seconds_max": 21600,
+  "resource_contract": "../qwen32b-capture-20261102/AUTHORIZATION.json",
+  "windows_receiver_available_min_gib": 8
+}

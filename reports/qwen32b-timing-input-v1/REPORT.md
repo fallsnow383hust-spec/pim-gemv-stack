@@ -1,0 +1,15 @@
+# 32B 实际混合轨迹单次采集
+
+2026-11-03 北京时间 15:10，按用户指令执行 `timing-input-v1`。目标是从真实 Qwen2.5-32B-Instruct BF16 运行中取得固定窗口内交织的 x86 和 PIM 指令、虚拟地址和依赖，供后续地址翻译时序回放使用。输入、窗口及预热依据[单次授权](AUTHORIZATION.json)和[采集参数](../qwen32b-timing-design-20261103/capture-plan.json)。本次沿用 20:23 截止。
+
+已部署到服务器独立目录 `qwen32b-timing-input-v1`。本地逐项比对了服务器上的九份小文件摘要。启动器复核了原模型接收回执、文件身份、65,535,969,216 字节大小、冻结采集程序和 Pin 工具摘要。现场检查未发现模型持有者或本轮旧进程。Windows 可用物理内存约 9.45 GiB，服务器可用内存约 55.81 GiB，磁盘可用约 37.40 GiB。[部署及资源限制](deployment-check.json)
+
+北京时间 15:16，非交互启动已返回 `sudo: interactive authentication is required`，复核系统服务为 inactive，MainPID 为 0，尚无 once 或采集请求。此时真实运行仍等待管理员终端认证。[服务回执](service-observation.json)
+
+操作员在 Windows PowerShell 运行以下命令一次并在终端输入 sudo 密码。服务启动后，同一前台命令会核对系统服务的 InvocationID、控制器及传输桥的真实身份、Windows 接收器和 SSH 身份、CPU 2 和内存限制，再原子提交单次采集请求。保持终端打开直到显示验收结果。
+
+```powershell
+C:\pim_gemv\experiments\qwen32b-capture\start-timing-input.cmd
+```
+
+采集沿用 55 个提示 token、1 个预热和 1 个测量 token，按冻结窗口传 selected 流，独立 CPU 数值参考和 logits 导出已从本轮去除。接收端退出后，前台程序限量取回该轮的小文件，复核 SHA 和服务器退出状态。成功流交给独立结构审计，失败流保留现场。本次部署预检及本地七项回归已通过；真实帧、结构验收及周期结果尚待实际运行。
