@@ -23,3 +23,11 @@ C:\pim_gemv\experiments\qwen32b-capture\start-timing-input-windows.cmd
 ## 16:53 · 真实采集启动
 
 服务器在北京时间 16:53:34.766 启动了实际解码。16:55:34 独立核对了唯一请求、实参、CPU 2、控制器、解码进程、Pin 辅助进程及传输桥，并比对了 Windows 接收器和 SSH 的完整命令及启动时间。两端对应同一次运行 `1ba45b0046f14a008dd650c779470ccf`。服务器当时 RSS 含 32 MiB 预留为 2.30 GiB，未使用交换空间。Windows 已完成选中流握手，当时 0 帧、0 字节、0 个磁盘分块。前台程序将在收齐后校验分块和实验窗口，并将结果写入本目录。[独立核对](capture-live.json) · [接收握手](handshake-verified.json) · [唯一请求](capture-request-receipt.json)
+
+## 17:18 · 服务器内存保护终止本轮采集
+
+北京时间 17:18:56.005，实际解码运行 25 分 21 秒后，控制器以 `RSS plus transport reserve` 结束采集。这个检查要求解码、Pin 辅助进程、控制器、传输桥的常驻内存之和再加 32 MiB 后严格低于 8 GiB。760 个成功的定期样本中，最后一次为 8,578,138,112 字节，约 7.99 GiB。另存的故障快照中，解码进程占约 7.92 GiB，主机仍有约 54.17 GiB 可用，交换用量及内核 OOM 计数均为零。故障快照只列服务组内进程，缺少外部传输桥，无法据此还原触发瞬间的精确总量。[故障现场](qwen32b-capture/failure.json) · [最后一次成功的资源采样](model-stage-resource-current.json)
+
+Windows 正常收到了传输结束帧。磁盘上唯一的 gzip 分块共 20 字节，独立校验了摘要并解压为 0 字节。服务器的边界日志为空，清单记录 0 条 CPU 指令、0 条 PIM 指令。此次单次采集没有产生可重放输入，未执行结构审计或时序回放。北京时间 18:48 再次核对了八份服务器新证据与本地副本的 SHA，以及两端实际进程，确认本轮均已退出。[传输回执](receiver-result.json) · [采集清单](qwen32b-first-v1/inventory.json) · [收尾核验](capture-closeout.json) · [退出与文件摘要](exit-verification.json)
+
+代码检查发现，之前通过的 CPU 参考会在运行前请求系统回收这个模型文件的缓存页，并记录权重映射页和匿名内存。这次专用采集路径跳过了这两步。后续可把它们接入采集路径，并在内存保护触发时保存含传输桥的同一次快照。本轮没有该内存分类数据，尚不能确定哪类内存增长导致超限，也没有实测这一改动的效果。[控制器源码](../../experiments/qwen32b-capture/reference_round2.py) · [CPU 参考的实测记录](../qwen32b-rss-20261103/REPORT.md)

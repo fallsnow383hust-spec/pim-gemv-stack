@@ -1,0 +1,67 @@
+{
+  "status": "complete",
+  "started": 1793696012.6630118,
+  "local_pid": 23060,
+  "label": "qwen32b-first-v1",
+  "streams": {
+    "selected": {
+      "bytes": 20,
+      "sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf",
+      "parts": [
+        {
+          "file": "selected-0000.gzpart",
+          "bytes": 20,
+          "sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf"
+        }
+      ],
+      "frames": 1
+    }
+  },
+  "ssh_pid": 52200,
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "pim-server",
+    "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1 selected"
+  ],
+  "handshake": {
+    "protocol": "qwen32b-gzip-frames-v1",
+    "streams": [
+      "selected"
+    ],
+    "queue_max_bytes": 16777216
+  },
+  "resource": {
+    "at": 1793697535.3895025,
+    "pid": 23060,
+    "available": 9906888704,
+    "rss": 21823488,
+    "peak_rss": 21852160,
+    "disk_free": 689708511232
+  },
+  "updated": 1793697535.3917618,
+  "ended": 1793697535.5472157,
+  "footer": {
+    "status": "complete",
+    "streams": {
+      "selected": {
+        "frames": 1,
+        "plain_bytes": 0,
+        "plain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gzip_bytes": 20,
+        "gzip_sha256": "d1111b245f685176180e6f1631e6dc49badf6672368e9ce260c71355165effdf"
+      }
+    },
+    "errors": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "error": "AssertionError('RSS plus transport reserve')",
+  "at": 1793697536.0058393,
+  "identity": {
+    "pid": 3217810,
+    "start_ticks": 190681857,
+    "pgid": 3217810,
+    "sid": 3217810,
+    "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -sample_layers 64 -inventory_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/inventory.json -t 4000000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/selected.fifo -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/routing.json ",
+    "VmPeak": 110788608,
+    "VmSize": 110788608,
+    "VmRSS": 1716224,
+    "VmSwap": 0
+  },
+  "scene": {
+    "time": 1793697536.0059845,
+    "processes": [
+      {
+        "pid": 3217641,
+        "start_ticks": 190681548,
+        "pgid": 3217641,
+        "sid": 3217641,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py --service ",
+        "VmPeak": 179744768,
+        "VmSize": 112652288,
+        "VmRSS": 23867392,
+        "VmSwap": 0
+      },
+      {
+        "pid": 3217810,
+        "start_ticks": 190681857,
+        "pgid": 3217810,
+        "sid": 3217810,
+        "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/routing.json ",
+        "VmPeak": 67377991680,
+        "VmSize": 67377991680,
+        "VmRSS": 8502849536,
+        "VmSwap": 0
+      },
+      {
+        "pid": 3217812,
+        "start_ticks": 190681860,
+        "pgid": 3217812,
+        "sid": 3217810,
+        "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 3217810 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -sample_layers 64 -inventory_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/inventory.json -t 4000000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/selected.fifo -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1/routing.json ",
+        "VmPeak": 288657408,
+        "VmSize": 288657408,
+        "VmRSS": 24408064,
+        "VmSwap": 0
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 58163589120
+    },
+    "memory_current": 6441807872,
+    "swap_current": 0,
+    "events": "low 0\nhigh 9906\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
+  }
+}

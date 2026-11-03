@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "pid": 3217641,
+    "start_ticks": 190681548,
+    "pgid": 3217641,
+    "sid": 3217641,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py --service ",
+    "VmPeak": 41644032,
+    "VmSize": 37134336,
+    "VmRSS": 23711744,
+    "VmSwap": 0
+  },
+  "cgroup": "/system.slice/pim-qwen32b-timing-input-v2.service",
+  "before": {
+    "time": 1793696011.7610197,
+    "processes": [
+      {
+        "pid": 3217641,
+        "start_ticks": 190681548,
+        "pgid": 3217641,
+        "sid": 3217641,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py --service ",
+        "VmPeak": 41644032,
+        "VmSize": 37134336,
+        "VmRSS": 23711744,
+        "VmSwap": 0,
+        "affinity": [
+          2
+        ]
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 58678349824
+    },
+    "memory_current": 12050432,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "limits": {
+      "memory.high": "6442450944",
+      "memory.max": "7516192768",
+      "memory.swap.max": "0"
+    },
+    "new_persistent_bytes": 56473,
+    "disk_available": 40132538368
+  }
+}

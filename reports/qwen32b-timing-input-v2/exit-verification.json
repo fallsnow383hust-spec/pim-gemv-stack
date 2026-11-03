@@ -1,0 +1,69 @@
+{
+  "server": {
+    "at": "2026-11-03T10:48:04.536052+00:00",
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "cgroup_exists": false,
+    "task_processes": [],
+    "registered_identities": {
+      "3217641": {
+        "recorded_start_ticks": 190681548,
+        "same_identity_live": false
+      },
+      "3217768": {
+        "recorded_start_ticks": 190681740,
+        "same_identity_live": false
+      },
+      "3217810": {
+        "recorded_start_ticks": 190681857,
+        "same_identity_live": false
+      },
+      "3217812": {
+        "recorded_start_ticks": 190681860,
+        "same_identity_live": false
+      }
+    },
+    "sha256": {
+      "controller-identity.json": "f4d8db984e96c183592faa56c942e76c9f3e722be625c83d6dedc681f1650342",
+      "model-stage-resource-current.json": "33cb7350775893d35677b4297e6ab94054d6b4a3f7e0b7a37c86a33128033708",
+      "model-stage-resources.jsonl": "627cbdc0303a6909f744200d80253878e5513595259d9577f424742f356e393a",
+      "qwen32b-capture/launch.json": "52019014ab8a9dd14c63955e52b5a6c865596077792f13faa79ec5fc354782a3",
+      "qwen32b-capture/failure.json": "6652e0568954960847fc1a8677cf45d0e3d0b014cc24fed4d636ea3151256e5b",
+      "qwen32b-first-v1/markers.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qwen32b-first-v1/inventory.json": "0375743d9ea6209881476a24cd850217f41dc09bb81c017a72c7f17e5b387524",
+      "failure-1793697536173722327.json": "50a731c28a5c4557718f079e98b0fee026125182d58e0b2e365896bb80e03c6c"
+    },
+    "request_sha256": "36c4c8270d966546a1331b0ddf4e2ae92b74018796923309c71543c33478a188",
+    "once_present": true,
+    "capture_success_receipt": false,
+    "absent_outputs": [
+      "qwen32b-capture/process-result.json",
+      "qwen32b-first-v1/workload.json",
+      "qwen32b-first-v1/routing.json"
+    ]
+  },
+  "windows": {
+    "at": "2026-11-03T10:48:04.1634546Z",
+    "known": {
+      "receiver": {
+        "recorded_pid": 23060,
+        "documented_cim_ticks": "639292928125872670",
+        "documented_start_ticks": "639292928125872672",
+        "same_identity_live": false
+      },
+      "ssh": {
+        "recorded_pid": 52200,
+        "documented_cim_ticks": "639292928126661010",
+        "documented_start_ticks": "639292928126661010",
+        "same_identity_live": false
+      }
+    },
+    "task_processes": []
+  }
+}
