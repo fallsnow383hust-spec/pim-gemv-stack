@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-03 · 32B CPU 参考超限后的离线排查
+
+复核了 16 个定期样本与失败快照。新增只读工具区分模型映射页和匿名内存，三组离线测试通过。原始 32B 峰值的组成仍待实测。[诊断记录](docs/change-log/2026-11-03-qwen32b-reference-memory-probe.md)
+
 ## 2026-11-03 · LLM 的 L1 TLB、STLB 扩容与单配置回放耗时
 
 28 项短窗回放用时合计 5 分 11 秒。7B 两短窗中 L1 从 64 增至 128 项分别省 0.342%/0.772% 周期，单独将 STLB 扩到 4 倍均无收益。历史完整 baseline 的 1.7B/7B 实耗约 54 分钟/2 小时 44 分钟。[报告](reports/qwen-layer5-tlb-capacity/REPORT.md) · [实验日志](docs/change-log/2026-11-03-qwen-layer5-tlb-capacity.md)
