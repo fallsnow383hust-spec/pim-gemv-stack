@@ -1,0 +1,39 @@
+{
+  "status": "exited_zero",
+  "returncode": 0,
+  "started": 1793680683.7538717,
+  "ended": 1793680793.8457334,
+  "resource": {
+    "time": 1793680793.8462117,
+    "processes": [
+      {
+        "pid": 3195721,
+        "start_ticks": 189148719,
+        "pgid": 3195721,
+        "sid": 3195721,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/reference_round2.py --service ",
+        "VmPeak": 255135744,
+        "VmSize": 188043264,
+        "VmRSS": 24023040,
+        "VmSwap": 0,
+        "affinity": [
+          2
+        ]
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 58964598784
+    },
+    "memory_current": 6099374080,
+    "swap_current": 0,
+    "events": "low 0\nhigh 115750\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "limits": {
+      "memory.high": "6442450944",
+      "memory.max": "7516192768",
+      "memory.swap.max": "0"
+    },
+    "new_persistent_bytes": 2126156,
+    "disk_available": 40160894976
+  }
+}

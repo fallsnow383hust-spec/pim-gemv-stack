@@ -1,0 +1,31 @@
+{
+  "status": "accepted_cpu_reference",
+  "seconds": 110.09186172485352,
+  "at": 1793680861.0198812,
+  "model_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+  "reference_sha256": {
+    "workload.json": "f0f46b40297f0b208d3beaa0f93f7947e04307cbf75c3fa23cc9891fd567f6d2",
+    "routing.json": "e8ce74ef7faaa09bb0cac1d4cb0ed9cd7efaeb88cfed0a26c1c213156a820c60",
+    "logits.f32": "78d05bfc4f17a0e1d8bb3b99d7788fbbfb2c56f4b82649b907aa5086c76a1a3c"
+  },
+  "rows": 3,
+  "vocab_size": 152064,
+  "finite_logits": 456192,
+  "greedy_tokens": [
+    4621,
+    4621,
+    4938
+  ],
+  "gemv_per_decode": 449,
+  "resource_snapshots": 55,
+  "memory_samples": 193,
+  "probe_errors": [
+    {
+      "at": 1793680793.7353911,
+      "probe_error": "reference identity mismatch"
+    }
+  ],
+  "observed_peak_rss_plus_reserve": 6478434304,
+  "max_model_mapping_rss": 6236962816,
+  "min_memavailable": 58581016576
+}

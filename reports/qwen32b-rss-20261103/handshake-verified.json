@@ -1,0 +1,22 @@
+{
+  "receiver": {
+    "pid": 8968,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/experiments/qwen32b-capture/round2_capture_io.py receive",
+    "cim_utc_ticks": "639292776881548910",
+    "start_utc_ticks": "639292776881548918",
+    "affinity": 4,
+    "created_utc": "2026-11-03T04:41:28.1548918Z"
+  },
+  "ssh_pid": 54148,
+  "ssh_command": "ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server \"python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/qwen32b-first-v1 selected\"",
+  "ssh_parent": 8968,
+  "ssh_cim_utc_ticks": "639292776882508140",
+  "ssh_start_utc_ticks": "639292776882508142",
+  "handshake": {
+    "protocol": "qwen32b-gzip-frames-v1",
+    "streams": [
+      "selected"
+    ],
+    "queue_max_bytes": 16777216
+  }
+}

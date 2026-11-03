@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-03 · 32B CPU 参考验收通过，首条采样已启动
+
+110.09 秒完成 CPU 参考，三行共 456,192 个有限输出，资源样本最高 6.03 GiB。北京时间 12:42 启动首条采样。[实验记录](docs/change-log/2026-11-03-qwen32b-reference-accepted-first-capture.md)
+
 ## 2026-11-03 · 两个 LLM 的完整第 5 层及七单元 TLB 扩容
 
 按前一层预热，在两个模型各七个原样本上串行测普通 TLB 容量。每单元复现原 baseline 后再跑六个扩容配置。12:29 已启动第一项。[实验日志](docs/change-log/2026-11-03-llm-seven-tlb-capacity.md) · [方案](reports/llm-seven-tlb-capacity/PLAN.md)

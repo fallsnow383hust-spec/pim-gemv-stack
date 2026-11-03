@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "pid": 3195721,
+    "start_ticks": 189148719,
+    "pgid": 3195721,
+    "sid": 3195721,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/reference_round2.py --service ",
+    "VmPeak": 41517056,
+    "VmSize": 37007360,
+    "VmRSS": 23511040,
+    "VmSwap": 0
+  },
+  "cgroup": "/system.slice/pim-qwen32b-rss-20261103.service",
+  "before": {
+    "time": 1793680683.4920273,
+    "processes": [
+      {
+        "pid": 3195721,
+        "start_ticks": 189148719,
+        "pgid": 3195721,
+        "sid": 3195721,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/reference_round2.py --service ",
+        "VmPeak": 41517056,
+        "VmSize": 37007360,
+        "VmRSS": 23511040,
+        "VmSwap": 0,
+        "affinity": [
+          2
+        ]
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 58944716800
+    },
+    "memory_current": 11583488,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "limits": {
+      "memory.high": "6442450944",
+      "memory.max": "7516192768",
+      "memory.swap.max": "0"
+    },
+    "new_persistent_bytes": 35996,
+    "disk_available": 40163033088
+  }
+}

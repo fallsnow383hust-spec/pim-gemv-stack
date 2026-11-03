@@ -1,0 +1,73 @@
+{
+  "at": 1793680787.5106695,
+  "unit": {
+    "ActiveState": "active",
+    "InvocationID": "74871b99a9e3404793d31d4863264d0d",
+    "MainPID": "3195721",
+    "ControlGroup": "/system.slice/pim-qwen32b-rss-20261103.service"
+  },
+  "processes": [
+    {
+      "pid": 3195721,
+      "start_ticks": 189148719,
+      "pgid": 3195721,
+      "sid": 3195721,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/reference_round2.py --service ",
+      "VmPeak": 255135744,
+      "VmSize": 188043264,
+      "VmRSS": 24023040,
+      "VmSwap": 0,
+      "affinity": [
+        2
+      ],
+      "AS": [
+        137438953472,
+        137438953472
+      ]
+    },
+    {
+      "pid": 3195726,
+      "start_ticks": 189148755,
+      "pgid": 3195726,
+      "sid": 3195726,
+      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reference-build/stage510-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/qwen32b-reference/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/qwen32b-reference/routing.json --logits-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/qwen32b-reference/logits.f32 ",
+      "VmPeak": 65903489024,
+      "VmSize": 65903489024,
+      "VmRSS": 6308737024,
+      "VmSwap": 0,
+      "affinity": [
+        2
+      ],
+      "AS": [
+        137438953472,
+        137438953472
+      ]
+    }
+  ],
+  "controller_limits": {
+    "memory.high": 6442450944,
+    "memory.max": 7516192768,
+    "memory.swap.max": 0,
+    "memory.swap.current": 0
+  },
+  "cache_advice": {
+    "at": 1793680683.7530127,
+    "inode": 17200158,
+    "advice": "POSIX_FADV_DONTNEED"
+  },
+  "breakdown": {
+    "at": 1793680787.5743518,
+    "pid": 3195726,
+    "start_ticks": 189148755,
+    "status_bytes": {
+      "VmRSS": 6309785600,
+      "RssAnon": 216104960,
+      "RssFile": 6093680640,
+      "RssShmem": 0,
+      "VmSwap": 0
+    },
+    "model_mappings": 1,
+    "model_rss_bytes": 6112804864,
+    "other_rss_bytes": 224768000
+  }
+}

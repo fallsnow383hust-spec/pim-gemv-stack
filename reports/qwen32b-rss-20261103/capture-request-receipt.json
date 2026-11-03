@@ -1,0 +1,36 @@
+{
+  "request": {
+    "scope": "first_sampled_input_no_formal_timing_matrix",
+    "compatibility_preservation_passed": true,
+    "strict_cpu_pim_numeric_failure_preserved": true,
+    "model_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+    "reference_sha256": {
+      "workload.json": "f0f46b40297f0b208d3beaa0f93f7947e04307cbf75c3fa23cc9891fd567f6d2",
+      "routing.json": "e8ce74ef7faaa09bb0cac1d4cb0ed9cd7efaeb88cfed0a26c1c213156a820c60",
+      "logits.f32": "78d05bfc4f17a0e1d8bb3b99d7788fbbfb2c56f4b82649b907aa5086c76a1a3c"
+    },
+    "at": 1793680934.394798,
+    "unit_invocation": "74871b99a9e3404793d31d4863264d0d"
+  },
+  "unit": {
+    "ActiveState": "active",
+    "InvocationID": "74871b99a9e3404793d31d4863264d0d",
+    "MainPID": "3195721",
+    "ControlGroup": "/system.slice/pim-qwen32b-rss-20261103.service"
+  },
+  "bridge": {
+    "pid": 3196121,
+    "start_ticks": 189169610,
+    "pgid": 3196121,
+    "sid": 3196121,
+    "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1/qwen32b-first-v1 selected ",
+    "VmPeak": 33210368,
+    "VmSize": 33210368,
+    "VmRSS": 19677184,
+    "VmSwap": 0,
+    "affinity": [
+      2
+    ]
+  },
+  "at": 1793680938.518966
+}
