@@ -80,7 +80,7 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
                     if label.startswith('small') and (REPORT/'small-gate-deadline.json').exists():
                         assert time.time()<json.loads((REPORT/'small-gate-deadline.json').read_text())['deadline_epoch'], 'original small gate deadline'
                 except BaseException as e:
-                    save(label+'-transport-guard.json',dict(error=repr(e),at=time.time()))
+                    save(label+'-transport-guard.json',dict(error=repr(e),at=time.time(),resource=getattr(e,'snapshot',None)))
                     p.terminate();return
         threading.Thread(target=watchdog,daemon=True).start()
         try:
@@ -108,6 +108,8 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
                     save(label+'-transport.json',state);last=time.time()
             state['streams']={names[i]:s.receipt() for i,s in sinks.items()};save(label+'-transport.json',state)
         except BaseException as e:
+            if hasattr(e,'snapshot'):
+                save(label+'-transport-guard.json',dict(error=repr(e),at=time.time(),resource=e.snapshot))
             state.update(status='failed',error=repr(e),ended=time.time())
             for s in sinks.values():s.close_part()
             state['streams']={names[i]:s.receipt() for i,s in sinks.items()};save(label+'-transport.json',state)

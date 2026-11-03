@@ -1,0 +1,93 @@
+{
+  "schema": "qwen32b-pim-structure-v1",
+  "status": "passed_schedule_preflight",
+  "evidence": "counts from saved routing; tile order derived from x86 gemv.S",
+  "input_sha256": "973b3d28c22c5c41d052e876410e0b559cfd8f35b67002d00168a4878e4348c9",
+  "routing_and_workload_sha256": {
+    "workload.json": "f0f46b40297f0b208d3beaa0f93f7947e04307cbf75c3fa23cc9891fd567f6d2",
+    "routing.json": "e8ce74ef7faaa09bb0cac1d4cb0ed9cd7efaeb88cfed0a26c1c213156a820c60"
+  },
+  "schedule": {
+    "warmup_decode": {
+      "total_gemv": 449,
+      "full_tiles": 31234560,
+      "union_layers": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "head_included": true,
+      "union_tiles": 2664960
+    },
+    "measured_decode": {
+      "total_gemv": 449,
+      "full_tiles": 31234560,
+      "union_layers": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        11,
+        28,
+        29,
+        30,
+        31,
+        32,
+        49,
+        50,
+        51,
+        52,
+        53,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "head_included": true,
+      "union_tiles": 10759680
+    }
+  },
+  "full_gemv": 898,
+  "full_pim": 62469120,
+  "selected_pim": 13424640,
+  "expected_control_frames": 132,
+  "numeric_check": "not_required",
+  "actual_trace_verified": false,
+  "cycles_measured": false,
+  "shape_exercises": [
+    {
+      "m": 5120,
+      "k": 1024,
+      "unique_tiles": 5120,
+      "slot_and_offsets_sha256": "f41a749c2722e87d717fb63b510af9ce673c161baa858622fdbf6e9f39ae3cfb"
+    },
+    {
+      "m": 5120,
+      "k": 5120,
+      "unique_tiles": 25600,
+      "slot_and_offsets_sha256": "1d1863ce074b7f63951f36604f58dd1fdee5d7379c6bae3542c246ef8133197d"
+    },
+    {
+      "m": 5120,
+      "k": 27648,
+      "unique_tiles": 138240,
+      "slot_and_offsets_sha256": "240d363718469933def3d84c4b4cca5ff09c9c1ee3c378990aed403649441f39"
+    },
+    {
+      "m": 5120,
+      "k": 152064,
+      "unique_tiles": 760320,
+      "slot_and_offsets_sha256": "3cce9869e7b1c42ed25d332f900c727d81affa18f44730eb7e9bda0f8501a201"
+    },
+    {
+      "m": 27648,
+      "k": 5120,
+      "unique_tiles": 138240,
+      "slot_and_offsets_sha256": "1206b4cd5a16089b2d922d925a97759ebec0b18d25a1d3d8728582160e056969"
+    }
+  ],
+  "digest_encoding": "per issue: little-endian u8 slot, u64 matrix byte offset, u64 vector byte offset"
+}

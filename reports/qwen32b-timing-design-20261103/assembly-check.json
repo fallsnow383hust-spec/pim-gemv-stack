@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "scope": "gemv.S interpreter; address callbacks only, no tile MACs or timing",
+  "assembly_sha256": "e324dfe37356d975601e3e5d33e991dc5452ebb2f8fd2b30e22467cde6299fb4",
+  "interpreter_sha256": "3bc998525a88f9bce78bd707e871c09f3419bc364becf3313f0221418632065f",
+  "cases": [
+    {
+      "m": 64,
+      "k": 64,
+      "markers": 4,
+      "output_lanes_written": 64
+    },
+    {
+      "m": 96,
+      "k": 160,
+      "markers": 15,
+      "output_lanes_written": 160
+    },
+    {
+      "m": 32,
+      "k": 256,
+      "markers": 8,
+      "output_lanes_written": 256
+    }
+  ]
+}

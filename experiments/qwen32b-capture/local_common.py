@@ -13,6 +13,12 @@ REPORT = ROOT/'reports/qwen32b-capture-20261102'
 GIB = 2**30
 
 
+class AvailableMemoryLow(AssertionError):
+    def __init__(self, snapshot, floor):
+        super().__init__(f'Windows available physical memory below {floor} GiB')
+        self.snapshot = snapshot
+
+
 def save(name, data):
     p = REPORT/name
     tmp = p.with_suffix(p.suffix+'.tmp')
@@ -42,7 +48,8 @@ def guard(*, min_available_gib=8):
     auth = json.loads((REPORT/'AUTHORIZATION.json').read_text(encoding='utf-8'))
     assert time.time() < datetime.fromisoformat(auth['deadline_utc']).timestamp(), '24h total deadline'
     r = resource_snapshot()
-    assert r['available'] >= min_available_gib*GIB, f'Windows available physical memory below {min_available_gib} GiB'
+    if r['available'] < min_available_gib*GIB:
+        raise AvailableMemoryLow(r, min_available_gib)
     assert r['rss'] <= GIB, 'local preparation RSS above 1 GiB'
     # Reserve sufficient space for all approved new model preparation data.
     assert r['disk_free'] >= 32*GIB, 'local disk reserve'

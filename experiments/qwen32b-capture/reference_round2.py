@@ -19,6 +19,11 @@ from reference_memory_probe import MODEL, REFERENCE, ROOT as OLD, sample
 RUN = OLD.parent / "qwen32b-rss-20261103-v1"
 UNIT = "pim-qwen32b-rss-20261103.service"
 END = datetime.fromisoformat("2026-11-03T12:23:00+00:00").timestamp()
+TIMING_ONLY = Path(__file__).resolve().parent == OLD.parent / "qwen32b-timing-input-v1"
+if TIMING_ONLY:
+    from timing_profile import MODEL_SHA, PROFILE, RUN_NAME, capture_plan
+    RUN = OLD.parent / RUN_NAME
+    UNIT = "pim-qwen32b-timing-input-v1.service"
 GIB = 1 << 30
 RECEIPT = "resume1-model-receive-state.json"
 HASHES = {
@@ -38,10 +43,21 @@ def size_used(path):
 
 def preflight():
     assert Path(__file__).resolve().parent == RUN and os.getuid() == os.geteuid() == 1001
-    assert time.time() < END and not (RUN / "reference.once").exists()
+    assert time.time() < END and not (RUN / ("capture.once" if TIMING_ONLY else "reference.once")).exists()
     auth = json.loads((RUN / "AUTHORIZATION.json").read_text())
-    assert auth["user_reply"] == "同意新开 8 小时" and auth["deadline_utc"] == "2026-11-03T12:23:00Z"
+    assert auth["deadline_utc"] == "2026-11-03T12:23:00Z"
+    if TIMING_ONLY:
+        assert auth["profile"] == PROFILE and auth["run_name"] == RUN_NAME and auth["max_capture_attempts"] == 1
+        assert auth["server_gguf_sha256"] == MODEL_SHA and auth["system_unit"] == UNIT
+        assert auth["server_gguf_inode"] == 17200158 and auth["server_gguf_bytes"] == 65535969216
+        prior_unit = subprocess.check_output(["systemctl", "show", "pim-qwen32b-rss-20261103.service",
+                                              "-p", "ActiveState", "--value"], text=True).strip()
+        assert prior_unit == "inactive", "previous capture service not closed"
+    else:
+        assert auth["user_reply"] == "同意新开 8 小时"
     for name, digest in HASHES.items():
+        if TIMING_ONLY and name == "reference-build/stage510-decode":
+            continue
         assert hashlib.sha256((OLD / name).read_bytes()).hexdigest() == digest, name
     received = json.loads((OLD / RECEIPT).read_text())
     assert received["status"] == "verified" and received["path"] == str(MODEL)
@@ -52,6 +68,8 @@ def preflight():
     holders = subprocess.run(["/usr/bin/fuser", str(MODEL)], capture_output=True, timeout=12)
     assert holders.returncode == 1 and not holders.stdout.strip() and not holders.stderr.strip(), "model in use or fuser unavailable"
     old_bytes = size_used(OLD)
+    if TIMING_ONLY:
+        old_bytes += size_used(OLD.parent / "qwen32b-rss-20261103-v1")
     disk = os.statvfs(RUN)
     assert old_bytes + size_used(RUN) + (64 << 20) < 64 * GIB
     assert disk.f_bavail * disk.f_frsize >= 32 * GIB + (64 << 20)
@@ -84,33 +102,45 @@ def diagnose(done, launch):
 
 
 def await_capture(common):
-    guard.PHASE = "waiting_independent_reference_acceptance"
+    guard.PHASE = "waiting_selected_receiver" if TIMING_ONLY else "waiting_independent_reference_acceptance"
     request_path = RUN / "capture-request.json"
     while not request_path.exists():
         guard.snapshot()
         time.sleep(1)
     request = json.loads(request_path.read_text())
-    assert request["scope"] == "first_sampled_input_no_formal_timing_matrix"
+    assert request["scope"] == (PROFILE if TIMING_ONLY else "first_sampled_input_no_formal_timing_matrix")
     assert request["model_sha256"] == json.loads((RUN / "AUTHORIZATION.json").read_text())["server_gguf_sha256"]
-    assert request["compatibility_preservation_passed"] is True and request["strict_cpu_pim_numeric_failure_preserved"] is True
-    for n in ("workload.json", "routing.json", "logits.f32"):
-        p = RUN / "qwen32b-reference" / n
-        assert p.is_file() and 0 < p.stat().st_size < 64 << 20
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == request["reference_sha256"][n]
+    assert request["compatibility_preservation_passed"] is True
+    if TIMING_ONLY:
+        assert request["invocation_id"] == os.environ["INVOCATION_ID"] and request["run_name"] == RUN_NAME
+    else:
+        assert request["strict_cpu_pim_numeric_failure_preserved"] is True
+        for n in ("workload.json", "routing.json", "logits.f32"):
+            p = RUN / "qwen32b-reference" / n
+            assert p.is_file() and 0 < p.stat().st_size < 64 << 20
+            assert hashlib.sha256(p.read_bytes()).hexdigest() == request["reference_sha256"][n]
     dest = RUN / "qwen32b-first-v1"
     bridge = json.loads((dest / "bridge-identity.json").read_text())
     actual = guard.proc(bridge["pid"])
     assert actual and all(actual[k] == bridge[k] for k in ("pid", "sid", "pgid", "start_ticks", "command"))
     assert os.sched_getaffinity(bridge["pid"]) == {2} and str(dest) in actual["command"]
     assert stat.S_ISFIFO((dest / "selected.fifo").lstat().st_mode)
-    pin = "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin"
-    tool = OLD / "source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so"
-    argv = [pin, "-t", tool, "-native_boundaries", "1", "-sample_layers", "64", "-inventory_output",
-            dest / "inventory.json", "-t", "4000000000", "-o", dest / "selected.fifo", "-marker_output",
-            dest / "markers.jsonl", "--", OLD / "capture-build/stage513-decode", *common, "--traced",
-            "--output", dest / "workload.json", "--routing-output", dest / "routing.json",
-            "--final-logits-output", dest / "final-logits.f32"]
     os.environ["PIM_STAGE512_NATIVE_GEMV"] = "1"
+    if TIMING_ONLY:
+        plan = capture_plan()
+        # This is the actual exec argv; the reviewable plan and dispatched
+        # command share one definition. Keep the real host control flow.
+        argv = plan["capture_argv"]
+        for name in plan["unset_env"]:
+            os.environ.pop(name, None)
+    else:
+        pin = "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin"
+        tool = OLD / "source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so"
+        argv = [pin, "-t", tool, "-native_boundaries", "1", "-sample_layers", "64", "-inventory_output",
+                dest / "inventory.json", "-t", "4000000000", "-o", dest / "selected.fifo", "-marker_output",
+                dest / "markers.jsonl", "--", OLD / "capture-build/stage513-decode", *common, "--traced",
+                "--output", dest / "workload.json", "--routing-output", dest / "routing.json",
+                "--final-logits-output", dest / "final-logits.f32"]
     guard.run("qwen32b-capture", argv, min(21600, END - time.time()))
     guard.save("capture-exit.json", dict(status="exited_zero_pending_independent_acceptance", at=time.time()))
 
@@ -131,9 +161,16 @@ def run_reference(old_bytes):
     guard.snapshot = snapshot
     initial = snapshot(True)
     signal.setitimer(signal.ITIMER_REAL, max(0.001, END - time.time()))
-    with (RUN / "reference.once").open("x") as lock:
+    with (RUN / ("capture.once" if TIMING_ONLY else "reference.once")).open("x") as lock:
         lock.write(str(os.getpid()))
     guard.save("controller-identity.json", dict(identity=guard.proc(os.getpid()), cgroup=cgpath, before=initial))
+    if TIMING_ONLY:
+        threading.Thread(target=guard.watcher, daemon=True).start()
+        try:
+            await_capture([])
+        finally:
+            guard.STOP.set()
+        return
     # Advise only the retained file. Do not touch global caches or read GGUF payload.
     with MODEL.open("rb", buffering=0) as model:
         assert os.fstat(model.fileno()).st_ino == 17200158
