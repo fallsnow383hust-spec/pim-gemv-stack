@@ -1,0 +1,68 @@
+{
+  "status": "terminated_windows_receiver_memory_guard",
+  "request_invocation": "349050c49ec847148ed6eb9b94d1a2ed",
+  "requested_beijing": "2026-11-03T15:24:54.496+08:00",
+  "capture_started_beijing": "2026-11-03T15:24:55.344+08:00",
+  "receiver_guard_beijing": "2026-11-03T15:50:27.202+08:00",
+  "exit_verified_beijing": "2026-11-03T15:50:33.203+08:00",
+  "capture_seconds_to_receiver_guard": 1531.858,
+  "windows_available_at_admission": 9356398592,
+  "windows_available_at_guard": 8409874432,
+  "windows_required_available": 8589934592,
+  "bytes_below_floor": 180060160,
+  "windows_receiver_rss_at_guard": 21950464,
+  "frame_count": 0,
+  "compressed_trace_bytes": 0,
+  "chunk_count": 0,
+  "received_footer": false,
+  "server_capture_samples": 766,
+  "server_sampled_max_rss_including_32mib": 4522713088,
+  "server_sampled_min_mem_available": 56700686336,
+  "server_sampled_swap_zero": true,
+  "server_sampled_oom_kill_zero": true,
+  "source_evidence_digests_verified": 6,
+  "server_after": {
+    "checked_at": "2026-11-03T07:53:41.674790+00:00",
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "live_task_processes": [],
+    "files": {
+      "capture.once": 7,
+      "capture-request.json": 273,
+      "qwen32b-capture/launch.json": 3389,
+      "capture-exit.json": null,
+      "qwen32b-capture/process-result.json": null,
+      "model-stage-guard-failure.json": null,
+      "qwen32b-capture/failure.json": null,
+      "qwen32b-first-v1/markers.jsonl": 0,
+      "qwen32b-first-v1/workload.json": null,
+      "qwen32b-first-v1/routing.json": null
+    },
+    "cgroup_exists": false
+  },
+  "windows_after": {
+    "checked_at": "2026-11-03T07:53:41.6873399+00:00",
+    "live_task_processes": [],
+    "historical_identities": [
+      {
+        "recorded_pid": 37644,
+        "matching_historical_command_and_ticks": false
+      },
+      {
+        "recorded_pid": 42368,
+        "matching_historical_command_and_ticks": false
+      }
+    ]
+  },
+  "receiver_receipt_sha256": "b9281270368d5ef7cd40f8dce8ea834d2252b3238850be43b82b15a0f93ac760",
+  "input_acceptance": "unavailable",
+  "address_translation_cycles": "unmeasured",
+  "numeric": "outside_profile",
+  "repeat_attempts": 0
+}

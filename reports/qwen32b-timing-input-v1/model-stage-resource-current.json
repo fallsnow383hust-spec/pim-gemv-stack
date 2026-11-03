@@ -1,0 +1,74 @@
+{
+  "time": 1793692227.1547117,
+  "processes": [
+    {
+      "pid": 3204970,
+      "start_ticks": 190134788,
+      "pgid": 3204970,
+      "sid": 3204970,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/reference_round2.py --service ",
+      "VmPeak": 179707904,
+      "VmSize": 112615424,
+      "VmRSS": 23986176,
+      "VmSwap": 0,
+      "affinity": [
+        2
+      ]
+    },
+    {
+      "pid": 3205753,
+      "start_ticks": 190149915,
+      "pgid": 3205753,
+      "sid": 3205753,
+      "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/routing.json ",
+      "VmPeak": 67377991680,
+      "VmSize": 67377991680,
+      "VmRSS": 2525421568,
+      "VmSwap": 0,
+      "affinity": [
+        2
+      ]
+    },
+    {
+      "pid": 3205755,
+      "start_ticks": 190149918,
+      "pgid": 3205755,
+      "sid": 3205753,
+      "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 3205753 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -sample_layers 64 -inventory_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/inventory.json -t 4000000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/selected.fifo -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1/routing.json ",
+      "VmPeak": 288657408,
+      "VmSize": 288657408,
+      "VmRSS": 24408064,
+      "VmSwap": 0,
+      "affinity": [
+        2
+      ]
+    },
+    {
+      "pid": 3205711,
+      "start_ticks": 190149708,
+      "pgid": 3205711,
+      "sid": 3205711,
+      "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1 selected ",
+      "VmPeak": 175820800,
+      "VmSize": 108728320,
+      "VmRSS": 20062208,
+      "VmSwap": 0,
+      "affinity": [
+        2
+      ]
+    }
+  ],
+  "mem": {
+    "MemTotal": 65817497600,
+    "MemAvailable": 59388776448
+  },
+  "memory_current": 6441697280,
+  "swap_current": 0,
+  "events": "low 0\nhigh 13808\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+  "limits": {
+    "memory.high": "6442450944",
+    "memory.max": "7516192768",
+    "memory.swap.max": "0"
+  },
+  "phase": "qwen32b-capture"
+}

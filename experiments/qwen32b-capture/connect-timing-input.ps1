@@ -35,9 +35,19 @@ function Identity([int]$processId, [string]$expected) {
 $state = Remote-State 'state'
 if ($state.failures.Count) { throw "Capture failure recorded: $($state.failures -join ', ')" }
 if ($state.requested) {
-    $status = if (Test-Path -LiteralPath $transport) { (Get-Content -Raw -LiteralPath $transport | ConvertFrom-Json).status } else { 'unknown' }
+    $result = if (Test-Path -LiteralPath $transport) { Get-Content -Raw -LiteralPath $transport | ConvertFrom-Json }
+    $status = if ($result) { $result.status } else { 'unknown' }
     Write-Output "Capture request already exists. Server: $($state.unit.ActiveState). Windows transport: $status."
-    if ($status -eq 'failed') { exit 1 }
+    if ($status -eq 'failed') {
+        $guardPath = Join-Path $out 'qwen32b-first-v1-transport-guard.json'
+        if (Test-Path -LiteralPath $guardPath) {
+            $guard = Get-Content -Raw -LiteralPath $guardPath | ConvertFrom-Json
+            Write-Output $guard.error
+            if ($null -ne $guard.resource.available) { Write-Output ('Windows available memory at stop: {0:F2} GiB.' -f ($guard.resource.available / 1GB)) }
+        }
+        Write-Output "Selected frames received: $($result.streams.selected.frames). $($result.error)"
+        exit 1
+    }
     exit 0
 }
 if ($state.expired -or [DateTime]::UtcNow -ge [DateTimeOffset]::Parse('2026-11-03T12:23:00Z').UtcDateTime) { throw 'Capture deadline expired (20:23 Beijing time)' }
