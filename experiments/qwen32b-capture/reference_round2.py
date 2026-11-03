@@ -20,7 +20,8 @@ RUN = OLD.parent / "qwen32b-rss-20261103-v1"
 UNIT = "pim-qwen32b-rss-20261103.service"
 END = datetime.fromisoformat("2026-11-03T12:23:00+00:00").timestamp()
 SCRIPT_DIR = Path(__file__).resolve().parent
-TIMING_ONLY = SCRIPT_DIR in (OLD.parent / "qwen32b-timing-input-v1", OLD.parent / "qwen32b-timing-input-v2")
+OBSERVE_TASK_RAM = SCRIPT_DIR == OLD.parent / "qwen32b-timing-input-v3"
+TIMING_ONLY = OBSERVE_TASK_RAM or SCRIPT_DIR in (OLD.parent / "qwen32b-timing-input-v1", OLD.parent / "qwen32b-timing-input-v2")
 if TIMING_ONLY:
     from timing_profile import MODEL_SHA, PROFILE, RUN_NAME as PRIOR_TIMING_RUN, WINDOWS_RUN, capture_plan
     RUN = SCRIPT_DIR
@@ -54,10 +55,17 @@ def preflight():
         prior_unit = subprocess.check_output(["systemctl", "show", "pim-qwen32b-rss-20261103.service",
                                               "-p", "ActiveState", "--value"], text=True).strip()
         assert prior_unit == "inactive", "previous capture service not closed"
-        if RUN.name == WINDOWS_RUN:
+        if RUN.name == WINDOWS_RUN or OBSERVE_TASK_RAM:
             assert auth["windows_receiver_ram_policy"] == "observe_only" and auth["selected_only"] is True
             assert subprocess.check_output(["systemctl", "show", "pim-" + PRIOR_TIMING_RUN + ".service",
                                             "-p", "ActiveState", "--value"], text=True).strip() == "inactive"
+        if OBSERVE_TASK_RAM:
+            assert auth["server_task_ram_policy"] == "observe_only" and auth["host_available_min_gib"] == 32
+            assert (auth["server_memory_high"], auth["server_memory_max"], auth["server_swap_max_bytes"]) == ("max", "max", 0)
+            assert subprocess.check_output(["systemctl", "show", "pim-" + WINDOWS_RUN + ".service",
+                                            "-p", "ActiveState", "--value"], text=True).strip() == "inactive"
+            previous_failure = OLD.parent / WINDOWS_RUN / "qwen32b-capture/failure.json"
+            assert hashlib.sha256(previous_failure.read_bytes()).hexdigest() == auth["previous_capture_failure_sha256"]
     else:
         assert auth["user_reply"] == "同意新开 8 小时"
     for name, digest in HASHES.items():
@@ -72,11 +80,13 @@ def preflight():
     assert received["sha256"] == auth["server_gguf_sha256"]
     holders = subprocess.run(["/usr/bin/fuser", str(MODEL)], capture_output=True, timeout=12)
     assert holders.returncode == 1 and not holders.stdout.strip() and not holders.stderr.strip(), "model in use or fuser unavailable"
-    if TIMING_ONLY and RUN.name == WINDOWS_RUN:
+    if TIMING_ONLY and (RUN.name == WINDOWS_RUN or OBSERVE_TASK_RAM):
         # The closed model and reference roots were accounted for at the v1 preflight.
         # Use that receipt and stat only v1's small sidecars; it held no model or trace.
         assert auth["closed_model_reference_bytes"] == 65847703797
         old_bytes = auth["closed_model_reference_bytes"] + size_used(OLD.parent / PRIOR_TIMING_RUN)
+        if OBSERVE_TASK_RAM:
+            old_bytes += size_used(OLD.parent / WINDOWS_RUN)
     else:
         old_bytes = size_used(OLD)
         if TIMING_ONLY:
@@ -90,7 +100,9 @@ def preflight():
 def command():
     lifetime = int(END - time.time())
     assert lifetime > 0
-    properties = ["NoNewPrivileges=yes", "MemoryAccounting=yes", "MemoryHigh=6G", "MemoryMax=7G",
+    properties = ["NoNewPrivileges=yes", "MemoryAccounting=yes",
+                  "MemoryHigh=infinity" if OBSERVE_TASK_RAM else "MemoryHigh=6G",
+                  "MemoryMax=infinity" if OBSERVE_TASK_RAM else "MemoryMax=7G",
                   "MemorySwapMax=0", "CPUAffinity=2", "LimitAS=137438953472", "LimitCORE=0",
                   "TasksMax=64", "KillMode=control-group", "TimeoutStopSec=4", "OOMPolicy=kill",
                   "Restart=no", f"RuntimeMaxSec={lifetime}", f"WorkingDirectory={RUN}"]
@@ -164,7 +176,7 @@ def run_reference(old_bytes):
     base_snapshot = guard.snapshot
 
     def snapshot(storage=False):
-        result = base_snapshot(storage)
+        result = base_snapshot(storage, observe_task_ram=True) if OBSERVE_TASK_RAM else base_snapshot(storage)
         if storage:
             assert result["new_persistent_bytes"] + old_bytes < 64 * GIB
         return result

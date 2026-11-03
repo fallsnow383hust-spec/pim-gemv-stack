@@ -33,9 +33,9 @@ def contract(markers,layers,model):
     return plan,base,keep,calls,controls
 
 
-def main(*, timing_only=False, label='qwen32b-first-v1'):
+def main(*, timing_only=False, label='qwen32b-first-v1', resource_guard=guard):
     if not __debug__: raise RuntimeError('audit requires Python assertions')
-    single_cpu();guard();started=time.time();d=REPORT/label
+    single_cpu();resource_guard();started=time.time();d=REPORT/label
     transport=json.loads((REPORT/(label+'-transport.json')).read_text())
     require(transport['status']=='complete', 'no complete trace: '+transport['status'])
     if timing_only:
@@ -78,7 +78,7 @@ def main(*, timing_only=False, label='qwen32b-first-v1'):
         h=hashlib.sha256();size=0
         with path.open('rb') as f:
             while b:=f.read(8*1024*1024):
-                h.update(b);size+=len(b);guard()
+                h.update(b);size+=len(b);resource_guard()
                 if gzip_hash is not None:gzip_hash.update(b)
         assert size==part['bytes'] and h.hexdigest()==part['sha256'],'stored compressed chunk SHA'
     if gzip_hash is not None:require(gzip_hash.hexdigest()==transport['streams']['selected']['sha256'],'gzip SHA')
@@ -121,7 +121,7 @@ def main(*, timing_only=False, label='qwen32b-first-v1'):
                 tile=ki*(c['m']//32)+mi;byte,bit=divmod(tile,8);seen=bits[row['invocation_id']]
                 assert not seen[byte]&(1<<bit),'duplicate tile';seen[byte]|=1<<bit;pim_counts[row['invocation_id']]+=1
             count+=1
-            if count%100000==0:save('timing-input-progress.json' if timing_only else 'first-capture-audit-progress.json',dict(records=count,expected=inv['kept_records'],at=time.time(),resource=guard()))
+            if count%100000==0:save('timing-input-progress.json' if timing_only else 'first-capture-audit-progress.json',dict(records=count,expected=inv['kept_records'],at=time.time(),resource=resource_guard()))
     assert interval==len(ranges) and control_index==132 and count==inv['kept_records']==sum(b-a for a,b in ranges)
     assert counts['pim']==expected_pim
     for n,value in pim_counts.items():assert value==(byid[n]['m']//32)*(byid[n]['k']//32)
@@ -132,7 +132,7 @@ def main(*, timing_only=False, label='qwen32b-first-v1'):
         full_gemv_matrix_vector_inventory_equal=True,selected_cpu_inventory_contained=True,
         independent_full_cpu_inventory_for_32b=False,scope='input/selected stream integrity; full CPU inventory implementation separately validated on small model; no sampling representative-error or performance certification')
     if timing_only:
-        guard()
+        resource_guard()
         result.update(profile='timing-input-v1',strict_numeric='not_required_not_evaluated',performance_measured=False)
         save('timing-input-frozen-plan.json',plan)
         save('timing-input-acceptance.json',result)

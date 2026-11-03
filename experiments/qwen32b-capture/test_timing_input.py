@@ -14,7 +14,7 @@ import receive_stream
 
 from timing_input import (FIRST, ROUND2, check_cpu_row, check_pim_row, check_transport,
                           check_workload, preflight, tile_at)
-from timing_profile import capture_plan, receiver_guard, RUN_NAME, WINDOWS_RUN
+from timing_profile import capture_plan, receiver_guard, RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN
 
 
 class TimingInputTests(unittest.TestCase):
@@ -87,6 +87,8 @@ class TimingInputTests(unittest.TestCase):
         self.assertFalse(plan["reference_run_required"])
         self.assertEqual(capture_plan(WINDOWS_RUN)["capture_argv"],
                          [s.replace(RUN_NAME + "/", WINDOWS_RUN + "/") for s in plan["capture_argv"]])
+        self.assertEqual(capture_plan(SERVER_RAM_RUN)["capture_argv"],
+                         [s.replace(RUN_NAME + "/", SERVER_RAM_RUN + "/") for s in plan["capture_argv"]])
 
     def test_windows_archive_keeps_disk_and_deadline_checks(self):
         snapshot = dict(available=1<<30, rss=2<<30, disk_free=31<<30)
@@ -95,6 +97,7 @@ class TimingInputTests(unittest.TestCase):
                 receiver_guard(WINDOWS_RUN)()
             snapshot["disk_free"] = 32<<30
             self.assertIs(receiver_guard(WINDOWS_RUN)(), snapshot)
+            self.assertIs(receiver_guard(SERVER_RAM_RUN)(), snapshot)
             with self.assertRaises(local_common.AvailableMemoryLow):
                 receiver_guard(RUN_NAME)()
         with patch("time.time", return_value=4102444800):

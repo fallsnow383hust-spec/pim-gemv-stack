@@ -14,13 +14,15 @@ LABEL = "qwen32b-first-v1"
 PROFILE = "timing-input-v1"
 RUN_NAME = "qwen32b-timing-input-v1"
 WINDOWS_RUN = "qwen32b-timing-input-v2"
+SERVER_RAM_RUN = "qwen32b-timing-input-v3"
+TIMING_RUNS = (RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN)
 MODEL_SHA = "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132"
 STACK = PurePosixPath("/home/xfy/projects/pim-gemv-stack-stage512-20260927")
 INPUTS = STACK / "qwen32b-capture-20261102-v1"
 
 
 def capture_plan(run_name=RUN_NAME):
-    require(run_name in (RUN_NAME, WINDOWS_RUN), "unknown timing capture")
+    require(run_name in TIMING_RUNS, "unknown timing capture")
     dest = STACK / run_name / LABEL
     pin = "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin"
     argv = [pin, "-t", INPUTS / "source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so",
@@ -41,24 +43,27 @@ def capture_plan(run_name=RUN_NAME):
 
 def receiver_guard(run_name):
     import local_common as common
-    return common.check_deadline_and_disk if run_name == WINDOWS_RUN else common.guard
+    return common.check_deadline_and_disk if run_name in (WINDOWS_RUN, SERVER_RAM_RUN) else common.guard
 
 
 def authorized_root(run_name=RUN_NAME, *, receiving=False):
     import local_common as common
     if not __debug__:
         raise RuntimeError("resource and evidence checks require Python assertions")
-    require(run_name in (RUN_NAME, WINDOWS_RUN), "unknown timing capture")
+    require(run_name in TIMING_RUNS, "unknown timing capture")
     root = FIRST.parent / run_name
     common.REPORT = root
     auth = json.loads((root / "AUTHORIZATION.json").read_bytes())
     require(auth["profile"] == PROFILE and auth["server_gguf_sha256"] == MODEL_SHA
             and auth["run_name"] == run_name and auth["max_capture_attempts"] == 1
             and auth["deadline_utc"] == "2026-11-03T12:23:00Z", "fresh timing-input scope")
-    if run_name == WINDOWS_RUN:
+    if run_name in (WINDOWS_RUN, SERVER_RAM_RUN):
         require(auth["windows_receiver_ram_policy"] == "observe_only" and auth["selected_only"] is True,
                 "Windows selected-stream authorization")
-    (receiver_guard(run_name) if receiving else common.guard)()
+    if run_name == SERVER_RAM_RUN:
+        require(auth["server_task_ram_policy"] == "observe_only" and auth["windows_audit_ram_policy"] == "observe_only",
+                "capture RAM authorization")
+    (receiver_guard(run_name) if receiving or run_name == SERVER_RAM_RUN else common.guard)()
     return root
 
 
@@ -70,8 +75,10 @@ def receive(run_name=RUN_NAME):
     previous = 0
     receipts = [FIRST / "small-compat-v1-transport.json", FIRST / "small-compat-v2-transport.json",
                 ROUND2 / "capture-failure-evidence/receiver-result.json"]
-    if run_name == WINDOWS_RUN:
+    if run_name in (WINDOWS_RUN, SERVER_RAM_RUN):
         receipts.append(FIRST.parent / RUN_NAME / "receiver-result.json")
+    if run_name == SERVER_RAM_RUN:
+        receipts.append(FIRST.parent / WINDOWS_RUN / "receiver-result.json")
     for path in receipts:
         streams = json.loads(path.read_bytes())["streams"]
         for stream in streams.values():
@@ -110,7 +117,8 @@ def audit(run_name=RUN_NAME):
     with (root / "timing-input-audit.once").open("x") as lock:
         lock.write(PROFILE + "\n")
     try:
-        verify(timing_only=True, label=LABEL)
+        verify(timing_only=True, label=LABEL,
+               resource_guard=common.check_deadline_and_disk if run_name == SERVER_RAM_RUN else common.guard)
     except Exception as exc:
         common.save("timing-input-audit-failure.json", {"error": repr(exc)})
         raise
@@ -119,9 +127,12 @@ def audit(run_name=RUN_NAME):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("plan", "admit", "receive", "audit"))
-    parser.add_argument("--windows-archive", action="store_true")
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--windows-archive", dest="run_name", action="store_const", const=WINDOWS_RUN)
+    profiles.add_argument("--server-ram", dest="run_name", action="store_const", const=SERVER_RAM_RUN)
+    parser.set_defaults(run_name=RUN_NAME)
     args = parser.parse_args()
-    run_name = WINDOWS_RUN if args.windows_archive else RUN_NAME
+    run_name = args.run_name
     if args.mode == "plan":
         print(json.dumps(capture_plan(run_name), indent=2))
     elif args.mode == "admit":

@@ -9,7 +9,8 @@ import subprocess
 import sys
 import time
 
-RUN_NAME = "qwen32b-timing-input-v2" if sys.argv[-1:] == ["--windows-archive"] else "qwen32b-timing-input-v1"
+SERVER_RAM = sys.argv[-1:] == ["--server-ram"]
+RUN_NAME = {"--server-ram": "qwen32b-timing-input-v3", "--windows-archive": "qwen32b-timing-input-v2"}.get(sys.argv[-1], "qwen32b-timing-input-v1")
 RUN = Path("/home/xfy/projects/pim-gemv-stack-stage512-20260927") / RUN_NAME
 UNIT = "pim-" + RUN_NAME + ".service"
 DEST = RUN / "qwen32b-first-v1"
@@ -60,7 +61,15 @@ def main():
     assert Path(f"/proc/{pid}").stat().st_uid==1001
     cg=Path("/sys/fs/cgroup"+cgpath)
     limits={k:(cg/k).read_text().strip() for k in ("memory.high","memory.max","memory.swap.max","memory.swap.current")}
-    assert list(limits.values())==[str(6<<30),str(7<<30),"0","0"]
+    assert list(limits.values())==(["max","max","0","0"] if SERVER_RAM else [str(6<<30),str(7<<30),"0","0"])
+    if SERVER_RAM:
+        for parent in cg.parents:
+            if parent==Path("/sys/fs/cgroup").parent:
+                break
+            for name in ("memory.high","memory.max"):
+                path=parent/name
+                if path.exists():
+                    assert path.read_text().strip()=="max", "a parent cgroup caps capture RAM: "+str(path)
     ev=dict(line.split() for line in (cg/"memory.events").read_text().splitlines())
     assert ev["oom"]==ev["oom_kill"]=="0"
     available=next(int(line.split()[1])*1024 for line in Path("/proc/meminfo").read_text().splitlines()
@@ -72,6 +81,8 @@ def main():
     auth=read(RUN/"AUTHORIZATION.json")
     assert auth["max_capture_attempts"]==1 and auth["server_gguf_sha256"]==MODEL_SHA
     assert auth["run_name"] == RUN.name and auth["system_unit"] == UNIT
+    if SERVER_RAM:
+        assert auth["server_task_ram_policy"]=="observe_only" and auth["host_available_min_gib"]==32
     bargv=["python3","-B",str(RUN/"stream_bridge.py"),str(DEST),"selected"]
     matches=[]
     for p in Path("/proc").glob("[0-9]*/cmdline"):
@@ -87,7 +98,8 @@ def main():
         assert unit["InvocationID"]==sys.argv[2]
         bridge=live(read(DEST/"bridge-identity.json"),bargv)
         assert matches==[bridge["pid"]]
-        assert controller["VmRSS"] + bridge["VmRSS"] + (32<<20) < 8<<30
+        if not SERVER_RAM:
+            assert controller["VmRSS"] + bridge["VmRSS"] + (32<<20) < 8<<30
         request=dict(scope="timing-input-v1",run_name=RUN.name,invocation_id=unit["InvocationID"],
                      model_sha256=MODEL_SHA,compatibility_preservation_passed=True,at=time.time())
         # The controller sees either a fully written request or no request.

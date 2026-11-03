@@ -32,10 +32,14 @@ def save(name,data):
     t.write_text(json.dumps(data,indent=2)+'\n');t.replace(p)
 
 
-def snapshot(storage=False):
+def snapshot(storage=False, *, observe_task_ram=False):
     r=resources(CG);seen={p['pid'] for p in r['processes']}
     limits={n:(CG/n).read_text().strip() for n in ['memory.high','memory.max','memory.swap.max']}
-    assert limits=={'memory.high':str(6*GIB),'memory.max':str(7*GIB),'memory.swap.max':'0'},'cgroup limits changed'
+    if observe_task_ram:
+        assert ROOT.name=='qwen32b-timing-input-v3' and CG.name=='pim-qwen32b-timing-input-v3.service'
+    expected={'memory.high':'max' if observe_task_ram else str(6*GIB),
+              'memory.max':'max' if observe_task_ram else str(7*GIB),'memory.swap.max':'0'}
+    assert limits==expected,'cgroup limits changed'
     events=dict(line.split() for line in r['events'].splitlines())
     assert int(events.get('oom',0))==0 and int(events.get('oom_kill',0))==0,'cgroup OOM event'
     r['limits']=limits
@@ -58,10 +62,17 @@ def snapshot(storage=False):
             from model_resume1 import disk_budget
             disk_budget(ROOT,r['new_persistent_bytes'])
     assert time.time()<DEADLINE,'original 24h deadline'
+    rss_with_reserve=sum(p.get('VmRSS',0) for p in r['processes'])+32*1024**2
+    if observe_task_ram:
+        r['task_rss_plus_reserve_bytes']=rss_with_reserve
+        r['task_ram_policy']='observe_only'
+        if r['mem']['MemAvailable']<32*GIB:
+            save('host-memory-stop.json',r)
     assert r['mem']['MemAvailable']>=32*GIB,'system memory reserve'
     assert r['swap_current']==0 and all(p.get('VmSwap',0)==0 for p in r['processes']),'swap'
     # No RAM trace files. Reserve 32MiB for bounded pipes/queues in addition to process RSS.
-    assert sum(p.get('VmRSS',0) for p in r['processes'])+32*1024**2<8*GIB,'RSS plus transport reserve'
+    if not observe_task_ram:
+        assert rss_with_reserve<8*GIB,'RSS plus transport reserve'
     return r
 
 

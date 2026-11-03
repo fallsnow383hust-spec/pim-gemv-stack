@@ -1,11 +1,13 @@
 # Attach to the existing system unit. The operator entry point can also start it once.
-param([switch]$StartIfAbsent, [switch]$WindowsArchive)
+param([switch]$StartIfAbsent, [switch]$WindowsArchive, [switch]$ServerRam)
 
 $ErrorActionPreference = 'Stop'
 $project = 'C:\pim_gemv'
-$runName = if ($WindowsArchive) { 'qwen32b-timing-input-v2' } else { 'qwen32b-timing-input-v1' }
+if ($WindowsArchive -and $ServerRam) { throw 'Choose one capture run' }
+$runName = if ($ServerRam) { 'qwen32b-timing-input-v3' } elseif ($WindowsArchive) { 'qwen32b-timing-input-v2' } else { 'qwen32b-timing-input-v1' }
 $profileOptions = @()
 if ($WindowsArchive) { $profileOptions = @('--windows-archive') }
+if ($ServerRam) { $profileOptions = @('--server-ram') }
 $out = Join-Path $project "reports\$runName"
 $python = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
 $profileScript = 'C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py'

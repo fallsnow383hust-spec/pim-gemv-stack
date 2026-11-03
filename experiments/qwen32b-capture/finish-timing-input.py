@@ -6,10 +6,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from timing_profile import LABEL, RUN_NAME, WINDOWS_RUN, audit
+from timing_profile import LABEL, RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN, audit
 from timing_input import FIRST
 
-RUN = WINDOWS_RUN if sys.argv[1:] == ["--windows-archive"] else RUN_NAME
+RUN = {(): RUN_NAME, ("--windows-archive",): WINDOWS_RUN, ("--server-ram",): SERVER_RAM_RUN}[tuple(sys.argv[1:])]
 ROOT = FIRST.parent / RUN
 SSH = ["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=12","-i",
        "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server","pim-server","python3 -B -"]
@@ -18,7 +18,7 @@ SSH = ["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=12","-i",
 REMOTE = """
 import base64,hashlib,json,os,signal,subprocess,time
 from pathlib import Path
-assert run in ('qwen32b-timing-input-v1','qwen32b-timing-input-v2')
+assert run in ('qwen32b-timing-input-v1','qwen32b-timing-input-v2','qwen32b-timing-input-v3')
 r=Path('/home/xfy/projects/pim-gemv-stack-stage512-20260927')/run
 u='pim-'+run+'.service'
 def read(p):return json.loads((r/p).read_bytes())
@@ -60,6 +60,8 @@ names=['controller-identity.json','capture-exit.json','model-stage-resource-curr
        'qwen32b-capture/failure.json','qwen32b-first-v1/markers.jsonl','qwen32b-first-v1/inventory.json',
        'qwen32b-first-v1/workload.json','qwen32b-first-v1/routing.json']
 names += [p.name for p in r.glob('failure-*.json')]
+if run=='qwen32b-timing-input-v3':
+    names.append('host-memory-stop.json')
 total=0
 for n in names:
     p=r/n
@@ -93,7 +95,7 @@ def main():
         raise RuntimeError("evidence checks require assertions")
     receipt=json.loads((ROOT/(LABEL+"-transport.json")).read_bytes())
     request=json.loads((ROOT/"capture-request-receipt.json").read_bytes())
-    assert sys.argv[1:] in ([], ["--windows-archive"]) and request["request"]["run_name"] == RUN
+    assert request["request"]["run_name"] == RUN
     assert receipt["status"] in ("failed","complete")
     failed=receipt["status"]=="failed"
     wanted=request["request"]["invocation_id"]
@@ -113,7 +115,8 @@ def main():
         raise RuntimeError("inspect outstanding task processes before closing")
     if failed:
         raise RuntimeError("transport failed; partial input and server evidence preserved")
-    if "capture-exit.json" not in digests or any("failure" in name for name in digests):
+    if ("capture-exit.json" not in digests or "host-memory-stop.json" in digests
+            or any("failure" in name for name in digests)):
         raise RuntimeError("server did not record a clean capture exit; evidence preserved")
     audit(RUN)
     print("Independent timing-input audit complete.")
