@@ -1,0 +1,54 @@
+{
+  "unit": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "1ba45b0046f14a008dd650c779470ccf",
+    "MainPID": "3217641",
+    "ControlGroup": "/system.slice/pim-qwen32b-timing-input-v2.service"
+  },
+  "at": 1793696014.6413443,
+  "once": true,
+  "controller_recorded": true,
+  "expired": false,
+  "failures": [],
+  "requested": true,
+  "controller": {
+    "pid": 3217641,
+    "start_ticks": 190681548,
+    "pgid": 3217641,
+    "sid": 3217641,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py --service ",
+    "VmPeak": 179744768,
+    "VmSize": 112652288,
+    "VmRSS": 23777280,
+    "VmSwap": 0
+  },
+  "limits": {
+    "memory.high": "6442450944",
+    "memory.max": "7516192768",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  },
+  "mem_available": 58654306304,
+  "bridge": {
+    "pid": 3217768,
+    "start_ticks": 190681740,
+    "pgid": 3217768,
+    "sid": 3217768,
+    "command": "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/qwen32b-first-v1 selected ",
+    "VmPeak": 175820800,
+    "VmSize": 108728320,
+    "VmRSS": 19931136,
+    "VmSwap": 0
+  },
+  "request": {
+    "scope": "timing-input-v1",
+    "run_name": "qwen32b-timing-input-v2",
+    "invocation_id": "1ba45b0046f14a008dd650c779470ccf",
+    "model_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+    "compatibility_preservation_passed": true,
+    "at": 1793696014.6512055
+  },
+  "request_sha256": "36c4c8270d966546a1331b0ddf4e2ae92b74018796923309c71543c33478a188"
+}
