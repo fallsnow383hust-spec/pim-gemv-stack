@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-03 · 经典预取器的 LLM 页翻译短窗对照
+
+PC 步长、Markov 和 GHB 完成 36 个配置及 2 个等价对照。16 槽时，普通步长和 GHB 在 7B 两个窗口各省约 0.46%/0.49% 周期，在 1.7B 前段均省 1.53%；Markov 在三者中均无及时使用。保留全部负值和 4 槽例外。[报告](reports/qwen-layer5-classics/REPORT.md) · [实验日志](docs/change-log/2026-11-03-qwen-layer5-classic-prefetch.md)
+
 ## 2026-11-03 · 32B 实验到期，模型已验收，首条采样未完成
 
 原 24 小时已结束。CPU 参考触发服务器内存上限，截止后复核两端无本任务进程。[最终记录](docs/change-log/2026-11-03-qwen32b-deadline-closeout.md)

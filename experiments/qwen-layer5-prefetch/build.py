@@ -20,7 +20,7 @@ def replace_once(text,old,new):
     return text.replace(old,new)
 
 
-def build():
+def build(extra_prefetch=None):
     cmds=subprocess.check_output(['ninja','-C',str(RELEASE),'-t','commands','pim_ooo'],text=True).splitlines()
     env=dict(os.environ,TMPDIR=str(ROOT)); receipt={}
     def compile_unit(name, transform, expected):
@@ -41,7 +41,7 @@ def build():
         s=src.decode(); name='(policy == "walk_delta" || policy == "walk_delta_guard")'
         s=replace_once(s,'if (policy != "none" && policy != "next_page"',f'if (!{name} && policy != "none" && policy != "next_page"')
         s=replace_once(s,'void Model::observe_demand(const Request& r) {','void Model::observe_demand(const Request& r) {\n  if (prefetch_.policy == "walk_delta" || prefetch_.policy == "walk_delta_guard") return;')
-        return s.encode()
+        return (extra_prefetch(s) if extra_prefetch else s).encode()
     def patch_mmu(src):
         anchor='    const auto& origin = op->waiters.front().request;\n    const unsigned origin_index'
         hook='''    if ((prefetch_.policy == "walk_delta" || prefetch_.policy == "walk_delta_guard") &&
