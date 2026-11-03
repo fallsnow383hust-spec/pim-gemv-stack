@@ -8,7 +8,7 @@
 
 ## 2026-11-03 · 完整 1.7B、7B 的配对大页与 STLB 提前放回
 
-两模型完整 decode 共 8 项，第五层 2 MiB 另有 4 项。四路正式模拟已启动，使用同一数据物理布局；开跑前的 1,238 条 PIM 指令中，4 KiB / 2 MiB 基线分别走页表 643 / 14 次。[实验报告](reports/llm-paired-pages/REPORT.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
+两个模型的完整 decode 正在四核并行。第 5 层 2 MiB 的 4 项均已验收，STLB 提前放回在 1.7B / 7B 分别节省 0 / 26 周期，各自的 249 / 877 次原始 PIM 遍历全部保留。[实验结果](reports/llm-paired-pages/RESULTS.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
 
 ## 2026-11-03 · 32B 时序输入采集在首帧前结束
 
