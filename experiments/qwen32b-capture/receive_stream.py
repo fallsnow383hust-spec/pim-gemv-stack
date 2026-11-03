@@ -57,13 +57,12 @@ def read_exact(f,n):
     return bytes(out)
 
 
-def main():
+def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1', previous_trace_bytes=0):
     single_cpu();guard()
     label=sys.argv[1];names=sys.argv[2:];assert label.replace('-','').isalnum() and names in [['selected'],['selected','full']]
     root=REPORT/'traces'/label;root.mkdir(parents=True,exist_ok=False)
-    initial_bytes=sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
+    initial_bytes=previous_trace_bytes+sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
     assert initial_bytes<8*GIB,'new local trace storage cap'
-    base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1'
     command='python3 -B '+base+'/stream_bridge.py '+base+'/'+label+' '+' '.join(names)
     argv=['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server',command]
     sinks={i:Sink(root,n) for i,n in enumerate(names)};started=time.time();last=0
@@ -103,7 +102,7 @@ def main():
                 assert initial_bytes+sum(s.bytes for s in sinks.values())+len(data)<8*GIB,'new local trace storage cap before write'
                 sink.next+=1;sink.write(data)
                 if time.time()-last>=5:
-                    resource=guard();used=sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
+                    resource=guard();used=previous_trace_bytes+sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
                     assert used<8*GIB,'new local trace storage cap'
                     state.update(resource=resource,streams={names[i]:s.receipt() for i,s in sinks.items()},updated=time.time())
                     save(label+'-transport.json',state);last=time.time()

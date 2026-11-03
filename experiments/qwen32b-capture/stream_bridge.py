@@ -16,7 +16,10 @@ FRAME=struct.Struct('!BII32s')
 
 def main():
     root=Path(sys.argv[1]).resolve();names=sys.argv[2:]
-    assert root.parent.name=='qwen32b-capture-20261102-v1'
+    if root.parent.name=='qwen32b-rss-20261103-v1':
+        assert root.parent==Path(__file__).resolve().parent and root.name=='qwen32b-first-v1' and names==['selected']
+    else:
+        assert root.parent.name=='qwen32b-capture-20261102-v1'
     assert 1<=len(names)<=2 and all(n in ('selected','full') for n in names)
     resource.setrlimit(resource.RLIMIT_AS,(1024**3,1024**3));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     os.sched_setaffinity(0,{2})

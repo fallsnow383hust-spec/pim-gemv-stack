@@ -1,0 +1,15 @@
+{
+  "user_reply": "同意新开 8 小时",
+  "budget_start_utc": "2026-11-03T04:23:00Z",
+  "deadline_utc": "2026-11-03T12:23:00Z",
+  "time_basis": "Conservative start at beginning of confirmation minute; all waiting and verification included.",
+  "reference_seconds_max": 7200,
+  "capture_seconds_max": 21600,
+  "scope": "Reuse verified BF16 GGUF, diagnose and reduce reference RSS under original limits, one capture only after independent CPU reference acceptance.",
+  "original_authorization": "../qwen32b-capture-20261102/AUTHORIZATION.json",
+  "old_run_closed": true,
+  "server_gguf_bytes": 65535969216,
+  "server_gguf_inode": 17200158,
+  "server_gguf_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+  "system_unit": "pim-qwen32b-rss-20261103.service"
+}
