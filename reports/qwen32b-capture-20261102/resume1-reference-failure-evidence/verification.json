@@ -1,0 +1,130 @@
+{
+  "logs": {
+    "resume1-model-stage-resources.jsonl": {
+      "bytes": 898313,
+      "sha256": "0ea7e2b527074492592d5c4d612794116adcb10f7ea3ed0376a5375851d06f47",
+      "local_file": "resume1-reference-failure-evidence/resume1-model-stage-resources.jsonl.gz"
+    },
+    "qwen32b-reference/stderr.log": {
+      "bytes": 107791,
+      "sha256": "576aab5c86f84c2df4c668b517e3f23920e09d91e260b0f3f20e153ca286cc6f",
+      "local_file": "resume1-reference-failure-evidence/qwen32b-reference--stderr.log.gz"
+    },
+    "qwen32b-reference/launch.json": {
+      "bytes": 2260,
+      "sha256": "60c768c698ae3868660b125bda03f7991d23429409224d5fecd4e57b0a97c25f",
+      "local_file": "resume1-reference-failure-evidence/qwen32b-reference--launch.json"
+    },
+    "qwen32b-reference/failure.json": {
+      "bytes": 3085,
+      "sha256": "e93bced90f64eff28fdd07bafb4c25dced72eb3cb340952321433019fecd21db",
+      "local_file": "resume1-reference-failure-evidence/qwen32b-reference--failure.json"
+    },
+    "resume1-model-controller-failure.json": {
+      "bytes": 140,
+      "sha256": "f5e2084e010cad7ae2c4c6522c6845d3536b8448e10d9243b43541c757002dfb",
+      "local_file": "resume1-reference-failure-evidence/resume1-model-controller-failure.json"
+    },
+    "resume1-model-receive-state.json": {
+      "bytes": 322,
+      "sha256": "ae57dc205e89a529b3834a247e493c5af732a3ebf6e99f414a48c5f14f4c5df8",
+      "local_file": "resume1-reference-failure-evidence/resume1-model-receive-state.json"
+    }
+  },
+  "final_stat": {
+    "inode": 17200158,
+    "bytes": 65535969216
+  },
+  "binary_sha": {
+    "reference-build/stage510-decode": "04cbe439486dbcb660544eabd7a205a7b628564936757765411da41683d52e0f",
+    "capture-build/stage513-decode": "a120c9b22f096770f1e1814b47faff17eb1e55d1bf6708e954ad5a0915c7adb1",
+    "source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so": "41fb6faa3851bbf7fd42326b64972ed55478f38ef8de47e7cc2e86ada41219e0",
+    "model_controller_resume1.py": "dd83a55e71b9ee4dd1b23671fa3f46bd024b2c92dfdf538d67d65e6f985b70b7"
+  },
+  "related": [],
+  "model_once": "3161063",
+  "controller_proc": null,
+  "reference_proc": null,
+  "prompt": [
+    840,
+    20772,
+    1246,
+    264,
+    6366,
+    46918,
+    4108,
+    4938,
+    14230,
+    1119,
+    6961,
+    4938,
+    14230,
+    13,
+    60785,
+    279,
+    3476,
+    315,
+    279,
+    14468,
+    1401,
+    28512,
+    4147,
+    11,
+    279,
+    2150,
+    1965,
+    11,
+    323,
+    279,
+    2150,
+    62524,
+    13,
+    5443,
+    4285,
+    4128,
+    323,
+    32037,
+    264,
+    11773,
+    14468,
+    3116,
+    504,
+    458,
+    10350,
+    1849,
+    2150,
+    14527,
+    13,
+    5005,
+    4263,
+    3170,
+    11504,
+    6172,
+    323
+  ],
+  "teacher": [
+    32,
+    4108
+  ],
+  "status": "verified_transfer_reference_resource_guard_failed",
+  "received_bytes": 65535969216,
+  "sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+  "sent_tensors_checked": 771,
+  "remaining_model_bytes": 0,
+  "reference_started": 1793669308.4340744,
+  "reference_failed": 1793669339.467867,
+  "seconds": 31.03379249572754,
+  "rss_bytes": 8886784000,
+  "reserve_bytes": 33554432,
+  "rss_plus_reserve": 8920338432,
+  "rss_limit_exclusive_bytes": 8589934592,
+  "failure_cgroup_bytes": 6441226240,
+  "swap_bytes": 0,
+  "min_server_available_in_samples": 60229738496,
+  "resource_samples": 1126,
+  "reference_resource_samples": 16,
+  "reference_accepted": false,
+  "capture_requested": false,
+  "trace_accepted": false,
+  "verified_at": 1793670256.6846468
+}

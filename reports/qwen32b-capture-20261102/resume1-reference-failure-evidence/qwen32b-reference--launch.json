@@ -1,0 +1,37 @@
+{
+  "identity": {
+    "pid": 3164212,
+    "start_ticks": 188011223,
+    "pgid": 3164212,
+    "sid": 3164212,
+    "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reference-build/stage510-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-reference/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-reference/routing.json --logits-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-reference/logits.f32 ",
+    "VmPeak": 13492224,
+    "VmSize": 13492224,
+    "VmRSS": 1155072,
+    "VmSwap": 0
+  },
+  "argv": [
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/reference-build/stage510-decode",
+    "--model",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf",
+    "--prompt-token-ids",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids",
+    "--teacher-forcing-file",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids",
+    "--expected-prompt-tokens",
+    "55",
+    "--warmup",
+    "1",
+    "--measured",
+    "1",
+    "--kv-cache-f32",
+    "--output",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-reference/workload.json",
+    "--routing-output",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-reference/routing.json",
+    "--logits-output",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-reference/logits.f32"
+  ],
+  "started": 1793669308.4340744,
+  "limit_seconds": 7200
+}

@@ -1,0 +1,35 @@
+{
+  "status": "sent_pending_receiver_verification",
+  "started": 1793668225.2725892,
+  "offset": 65535969216,
+  "total": 65535969216,
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "pim-server",
+    "python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/fifo_upload_bridge_resume1.py"
+  ],
+  "ssh_pid": 57644,
+  "resource": {
+    "at": 1793669300.2923565,
+    "pid": 5940,
+    "available": 11370496000,
+    "rss": 32706560,
+    "peak_rss": 41119744,
+    "disk_free": 690950164480
+  },
+  "updated": 1793669300.2923565,
+  "sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+  "tensor_payloads_verified": 771,
+  "ended": 1793669305.1625695
+}
