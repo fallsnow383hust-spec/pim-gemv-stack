@@ -1,0 +1,26 @@
+{
+  "invocation": "349050c49ec847148ed6eb9b94d1a2ed",
+  "ssh": {
+    "pid": 42368,
+    "parent": 37644,
+    "command": "ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server \"python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/stream_bridge.py /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1/qwen32b-first-v1 selected\"",
+    "cim_utc_ticks": "639292874926618690",
+    "start_utc_ticks": "639292874926618699",
+    "affinity": 4
+  },
+  "receiver": {
+    "pid": 37644,
+    "parent": 35164,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py receive",
+    "cim_utc_ticks": "639292874925197120",
+    "start_utc_ticks": "639292874925197129",
+    "affinity": 4
+  },
+  "handshake": {
+    "protocol": "qwen32b-gzip-frames-v1",
+    "streams": [
+      "selected"
+    ],
+    "queue_max_bytes": 16777216
+  }
+}

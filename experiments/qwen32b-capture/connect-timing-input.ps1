@@ -1,4 +1,6 @@
-# One foreground run, following a successful interactive systemd start.
+# Attach to the existing system unit. The operator entry point can also start it once.
+param([switch]$StartIfAbsent)
+
 $ErrorActionPreference = 'Stop'
 $project = 'C:\pim_gemv'
 $out = Join-Path $project 'reports\qwen32b-timing-input-v1'
@@ -30,11 +32,26 @@ function Identity([int]$processId, [string]$expected) {
     if ([Math]::Abs($start - $cim) -ge 10 -or $p.ProcessorAffinity.ToInt64() -ne 4) { throw "Unexpected start time or CPU for $processId" }
     return [ordered]@{pid=$processId; parent=$w.ParentProcessId; command=$w.CommandLine; cim_utc_ticks="$cim"; start_utc_ticks="$start"; affinity=4}
 }
-if ((Get-Date).ToUniversalTime() -ge [DateTime]::Parse('2026-11-03T12:23:00Z').ToUniversalTime()) { throw 'Capture deadline expired' }
 $state = Remote-State 'state'
-if ($state.unit.ActiveState -ne 'active' -or $state.requested -or $state.failures.Count) { throw 'Unit is not fresh and active' }
+if ($state.failures.Count) { throw "Capture failure recorded: $($state.failures -join ', ')" }
+if ($state.requested) {
+    $status = if (Test-Path -LiteralPath $transport) { (Get-Content -Raw -LiteralPath $transport | ConvertFrom-Json).status } else { 'unknown' }
+    Write-Output "Capture request already exists. Server: $($state.unit.ActiveState). Windows transport: $status."
+    if ($status -eq 'failed') { exit 1 }
+    exit 0
+}
+if ($state.expired -or [DateTime]::UtcNow -ge [DateTimeOffset]::Parse('2026-11-03T12:23:00Z').UtcDateTime) { throw 'Capture deadline expired (20:23 Beijing time)' }
+if ((Test-Path -LiteralPath (Join-Path $out 'receiver-admission.json')) -or (Test-Path -LiteralPath $transport)) {
+    throw 'A receiver was already admitted. Inspect its handshake and request before continuing.'
+}
+if ($StartIfAbsent -and $state.unit.LoadState -eq 'not-found' -and $state.unit.ActiveState -eq 'inactive' -and -not $state.once) {
+    & ssh -t -o BatchMode=yes -o ConnectTimeout=12 -i 'C:/Users/feiya/.ssh/id_ed25519_codex_pim_server' pim-server "python3 -B $serverRoot/reference_round2.py --start"
+    if ($LASTEXITCODE -ne 0) { throw 'System service start did not complete. Check the server message above.' }
+    $state = Remote-State 'state'
+}
+if ($state.unit.ActiveState -ne 'active') { throw "Cannot attach: server is $($state.unit.ActiveState), once marker=$($state.once)." }
 $initEnd = [DateTime]::UtcNow.AddSeconds(30)
-while (-not $state.once -and [DateTime]::UtcNow -lt $initEnd) {
+while ((-not $state.once -or -not $state.controller_recorded) -and [DateTime]::UtcNow -lt $initEnd) {
     Start-Sleep -Seconds 1
     $state = Remote-State 'state'
     if ($state.unit.ActiveState -ne 'active' -or $state.failures.Count) { throw 'Controller initialization failed' }

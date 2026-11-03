@@ -30,18 +30,22 @@ def live(identity, argv):
 
 
 def main():
-    assert __debug__ and time.time() < 1793708580
+    assert __debug__
     sys.path.insert(0, str(RUN))
     mode = sys.argv[1]
     fields = "LoadState,ActiveState,SubState,MainPID,InvocationID,ControlGroup"
     out = subprocess.check_output(["systemctl","show",UNIT,"-p",fields],text=True)
     unit = dict(line.split("=",1) for line in out.splitlines())
+    failures = sorted(p.name for p in RUN.glob("failure-*.json"))
+    failures += [n for n in ("model-stage-guard-failure.json", "qwen32b-capture/failure.json") if (RUN/n).exists()]
     report = {"unit":unit, "at":time.time(), "once":(RUN/"capture.once").exists(),
-              "failures":[p.name for p in RUN.glob("failure-*.json")],
+              "controller_recorded":(RUN/"controller-identity.json").is_file(),
+              "expired":time.time() >= 1793708580, "failures":failures,
               "requested":(RUN/"capture-request.json").exists()}
     if mode == "state":
         print(json.dumps(report))
         return
+    assert not report["expired"], "capture deadline expired"
     assert mode in ("ready","request") and not report["requested"] and not report["failures"]
     assert report["once"] and unit["ActiveState"]=="active" and unit["SubState"]=="running"
     cgpath="/system.slice/"+UNIT
@@ -88,7 +92,9 @@ def main():
         tmp=RUN/"capture-request.prepared.json"
         with tmp.open("x") as f:
             json.dump(request,f);f.flush();os.fsync(f.fileno())
+        assert time.time() < 1793708580, "capture deadline expired"
         os.link(tmp,RUN/"capture-request.json")
+        report["requested"] = True
         report.update(bridge=bridge,request=request,request_sha256=hashlib.sha256(tmp.read_bytes()).hexdigest())
     print(json.dumps(report))
 

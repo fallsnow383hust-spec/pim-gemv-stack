@@ -53,7 +53,7 @@ for p in Path('/proc').glob('[0-9]*/cmdline'):
     except OSError:continue
     if str(r) in c:processes.append([p.parent.name,c])
 files={}
-names=['controller-identity.json','capture-exit.json','model-stage-resource-current.json',
+names=['controller-identity.json','capture-exit.json','model-stage-resource-current.json','model-stage-guard-failure.json',
        'model-stage-resources.jsonl','qwen32b-capture/launch.json','qwen32b-capture/process-result.json',
        'qwen32b-capture/failure.json','qwen32b-first-v1/markers.jsonl','qwen32b-first-v1/inventory.json',
        'qwen32b-first-v1/workload.json','qwen32b-first-v1/routing.json']
@@ -110,6 +110,8 @@ def main():
         raise RuntimeError("inspect outstanding task processes before closing")
     if failed:
         raise RuntimeError("transport failed; partial input and server evidence preserved")
+    if "capture-exit.json" not in digests or any("failure" in name for name in digests):
+        raise RuntimeError("server did not record a clean capture exit; evidence preserved")
     audit()
     print("Independent timing-input audit complete.")
 

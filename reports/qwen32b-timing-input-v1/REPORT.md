@@ -13,3 +13,9 @@ C:\pim_gemv\experiments\qwen32b-capture\start-timing-input.cmd
 ```
 
 采集沿用 55 个提示 token、1 个预热和 1 个测量 token，按冻结窗口传 selected 流，独立 CPU 数值参考和 logits 导出已从本轮去除。接收端退出后，前台程序限量取回该轮的小文件，复核 SHA 和服务器退出状态。成功流交给独立结构审计，失败流保留现场。本次部署预检及本地七项回归已通过；真实帧、结构验收及周期结果尚待实际运行。
+
+## 2026-11-03 北京时间 15:25 · 实际采集已启动
+
+15:22:24 服务已启动。重复运行此前的入口时，服务器发现启动标记，因而拒绝第二次启动。15:23:31 实时检查时控制器在等待接收器，尚无采集请求。使用本机 PowerShell 7 接入后，Windows 接收器和 SSH 子进程已按命令、创建时间和 CPU 亲和性匹配，[握手](handshake-verified.json)仅包含 selected 流、队列 16 MiB。
+
+15:24:54 向同一服务提交[唯一请求](capture-request-receipt.json)，15:24:55 启动采集。15:25:26 核实实际解码进程、Pin 辅助进程和资源守卫。固定输入及同一窗口来自 `timing-input-v1`，收尾以 Windows 完整传输和独立输入审计为准。[接入前后服务器记录](capture-live.json) · [故障原因和入口修正](../../docs/change-log/2026-11-03-qwen32b-timing-input-attach.md)
