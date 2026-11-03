@@ -1,0 +1,50 @@
+{
+  "at": 1793683974.970938,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0",
+    "Result": "success",
+    "ControlGroup": ""
+  },
+  "prior": [
+    {
+      "prior_pid": 3195721,
+      "prior_ticks": 189148719,
+      "actual": null
+    },
+    {
+      "prior_pid": 3196210,
+      "prior_ticks": 189174280,
+      "actual": null
+    },
+    {
+      "prior_pid": 3196212,
+      "prior_ticks": 189174282,
+      "actual": null
+    },
+    {
+      "prior_pid": 3196121,
+      "prior_ticks": 189169610,
+      "actual": null
+    }
+  ],
+  "other_task_processes": [],
+  "cgroup_procs": [],
+  "cgroup_present": false,
+  "receipts": {
+    "failure-1793683948403567497.json": 89,
+    "reference.once": 7,
+    "capture-request.json": 618,
+    "qwen32b-capture/stderr.log": 107794,
+    "qwen32b-capture/launch.json": 3654,
+    "qwen32b-capture/stdout.log": 0,
+    "qwen32b-capture/failure.json": 2558,
+    "qwen32b-first-v1/inventory.json": 279,
+    "qwen32b-first-v1/selected.fifo": 0,
+    "qwen32b-first-v1/markers.jsonl": 0,
+    "qwen32b-first-v1/bridge-identity.json": 416
+  }
+}

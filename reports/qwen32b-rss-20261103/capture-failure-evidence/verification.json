@@ -1,0 +1,110 @@
+{
+  "status": "capture_terminal_failed_windows_available_memory_below_8_gib",
+  "reference_status": "accepted_cpu_reference",
+  "guard_utc": "2026-11-03T05:30:10.524120+00:00",
+  "windows_available_at_trigger_exact_bytes": null,
+  "selected_frames": 0,
+  "selected_bytes": 0,
+  "stream_eof_verified": false,
+  "first_input_complete": false,
+  "strict_32b_numeric": "not_evaluated",
+  "strict_small_numeric": "failure_preserved",
+  "recapture": false,
+  "audit_started": false,
+  "resource_observations": {
+    "count": 1504,
+    "peak_rss_plus_32mib": 6519742464,
+    "min_memavailable": 52813766656,
+    "max_swap_current": 0,
+    "max_vmswap": 0,
+    "max_oom": 0,
+    "resource_sample_phases": {
+      "initializing": 1,
+      "qwen32b-reference": 55,
+      "waiting_independent_reference_acceptance": 72,
+      "qwen32b-capture": 1504
+    }
+  },
+  "remote_files_verified": [
+    {
+      "source": "qwen32b-capture/launch.json",
+      "local": "capture-launch.json",
+      "raw_bytes": 3654,
+      "raw_sha256": "31a81f46885e702be7a5c3ae00e1e88e19d2eea976159d747bed93bb56c7e07c",
+      "file_bytes": 3654,
+      "file_sha256": "31a81f46885e702be7a5c3ae00e1e88e19d2eea976159d747bed93bb56c7e07c"
+    },
+    {
+      "source": "qwen32b-capture/stderr.log",
+      "local": "capture-stderr.txt.gz",
+      "raw_bytes": 107794,
+      "raw_sha256": "7655cdf372ee07c29df438c807c9802d2ec065444fcc3bb47242e4539893698b",
+      "file_bytes": 8295,
+      "file_sha256": "69f469680f5d744c0c98672650b49223228577d266127533c7e955f4b3a3714b"
+    },
+    {
+      "source": "qwen32b-capture/stdout.log",
+      "local": "capture-stdout.txt",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file_bytes": 0,
+      "file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "qwen32b-capture/failure.json",
+      "local": "capture-program-failure.json",
+      "raw_bytes": 2558,
+      "raw_sha256": "7ca79ea6d1139abcd4b9b71a0332b5b74071334baaea59cee08ac4eda1baf0bd",
+      "file_bytes": 2558,
+      "file_sha256": "7ca79ea6d1139abcd4b9b71a0332b5b74071334baaea59cee08ac4eda1baf0bd"
+    },
+    {
+      "source": "qwen32b-first-v1/inventory.json",
+      "local": "capture-inventory.json",
+      "raw_bytes": 279,
+      "raw_sha256": "0375743d9ea6209881476a24cd850217f41dc09bb81c017a72c7f17e5b387524",
+      "file_bytes": 279,
+      "file_sha256": "0375743d9ea6209881476a24cd850217f41dc09bb81c017a72c7f17e5b387524"
+    },
+    {
+      "source": "qwen32b-first-v1/markers.jsonl",
+      "local": "capture-markers.jsonl",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file_bytes": 0,
+      "file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "qwen32b-first-v1/bridge-identity.json",
+      "local": "bridge-identity.json",
+      "raw_bytes": 416,
+      "raw_sha256": "fba126b026fd3820fcc662f030760f4498c0738dcd887f36e2222a16649f9688",
+      "file_bytes": 416,
+      "file_sha256": "fba126b026fd3820fcc662f030760f4498c0738dcd887f36e2222a16649f9688"
+    },
+    {
+      "source": "model-stage-resource-current.json",
+      "local": "last-resource.json",
+      "raw_bytes": 4353,
+      "raw_sha256": "91b9f506dae6da472b5c78705d2a063da5c5715e5dffd6fada8c6df486a4f330",
+      "file_bytes": 4353,
+      "file_sha256": "91b9f506dae6da472b5c78705d2a063da5c5715e5dffd6fada8c6df486a4f330"
+    },
+    {
+      "source": "model-stage-resources.jsonl",
+      "local": "resources.jsonl.gz",
+      "raw_bytes": 5962710,
+      "raw_sha256": "0be0208d26b70e59f262c3f1e976f74360079fd31999d6e6aa90ec2aec2d96e5",
+      "file_bytes": 90856,
+      "file_sha256": "fd884290f7bd776f93322268d18ef10a3db84092e8d2e898ff13bdbebe99631f"
+    },
+    {
+      "source": "failure-1793683948403567497.json",
+      "local": "controller-failure.json",
+      "raw_bytes": 89,
+      "raw_sha256": "4196b28cd07d90f0a1488a7b0a9f4a231e76db7a49323f50e8b3a25aeac084ee",
+      "file_bytes": 89,
+      "file_sha256": "4196b28cd07d90f0a1488a7b0a9f4a231e76db7a49323f50e8b3a25aeac084ee"
+    }
+  ]
+}

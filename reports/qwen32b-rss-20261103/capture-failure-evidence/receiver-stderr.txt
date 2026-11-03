@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\pim_gemv\experiments\qwen32b-capture\round2_capture_io.py", line 24, in <module>
+    main(sys.argv[1])
+  File "C:\pim_gemv\experiments\qwen32b-capture\round2_capture_io.py", line 15, in main
+    receive("/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-rss-20261103-v1", previous)
+  File "C:\pim_gemv\experiments\qwen32b-capture\receive_stream.py", line 88, in main
+    sid,seq,n,digest=FRAME.unpack(read_exact(p.stdout,FRAME.size));assert n<=128*1024
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\pim_gemv\experiments\qwen32b-capture\receive_stream.py", line 55, in read_exact
+    if not b:raise EOFError('transport closed before complete frame/footer')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: transport closed before complete frame/footer

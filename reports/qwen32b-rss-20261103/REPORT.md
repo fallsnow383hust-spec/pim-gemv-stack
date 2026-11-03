@@ -8,8 +8,14 @@
 
 55 个定期资源样本中，任务 RSS 加 32 MiB 预留的最大观测值为 6,478,434,304 字节（6.03 GiB），低于 8 GiB 上限。有效映射样本 193 个，其中模型权重的最大常驻量为 6,236,962,816 字节（5.81 GiB）。服务器可用内存最低 54.56 GiB，交换用量和 OOM 计数均为零。另有一次诊断在参考进程退出时无法匹配身份，单独保留。上一轮曾触及 8.31 GiB；旧轮缺少映射明细，无法只凭两次运行断定缓存建议造成了全部差异。[内存明细](reference-memory.jsonl.gz) · [资源记录](model-stage-resources.jsonl.gz)
 
-## 首条采样进行中
+## 首条采样的启动记录
 
 12:41:28 启动了唯一的 Windows 接收器，握手确认只接收 selected 流，队列上限 16 MiB。12:42:18 写入一次采样请求。现场核对了 Pin 的原始启动命令、执行后实际的采样程序、插桩进程、传输进程的命令与启动身份、CPU 绑定和资源组。原系统服务在 SSH 终端关闭后继续运行。[握手](handshake-verified.json) · [采样请求](capture-request-receipt.json) · [实际运行身份](capture-live.json)
 
-尚待采样完成后，独立验收所选窗口、分块 SHA、CRC、EOF、132 个控制帧、898 次 GEMV、PIM 指令数、tile 覆盖及矩阵和向量清单，再比较最终一行 logits。当前的 CPU 参考通过只说明本轮基准输入与输出可用。小模型的严格 CPU/PIM 数值失败继续保留，32B 尚无采样完整性或数值结论。
+## 首条采样因 Windows 接收端内存不足而终止
+
+北京时间 13:30:10，Windows 接收器检测到可用物理内存低于 8 GiB，随即结束子 SSH 连接。握手已经完成，所选数据流收到 0 帧、0 字节，落盘 0 块。接收器报告在读到帧或结束标记前遇到 EOF。守卫只记录了触发条件，缺少触发瞬间的确切剩余字节数。[内存守卫](capture-failure-evidence/receiver-guard.json) · [接收回执](capture-failure-evidence/receiver-result.json)
+
+服务器采样阶段的 1,504 个资源样本中，任务 RSS 加 32 MiB 预留最高 6.07 GiB，交换用量及 cgroup OOM 计数均为零。链路关闭后，服务器采样进程仍在执行。保存现场并复核服务及进程身份后，于 13:32:27 向该采样进程发出 SIGTERM，控制器记录返回码 −15。随后控制器、采样程序、Pin 辅助进程、传输桥全部退出，服务为 inactive，资源组已释放。Windows 接收器和 SSH 均已退出。[处置前现场](capture-failure-evidence/before-stop.json) · [停止回执](capture-failure-evidence/stop-receipt.json) · [服务器退出核验](capture-failure-evidence/server-exit-check.json) · [Windows 退出核验](capture-failure-evidence/windows-exit-check.json)
+
+**最终结果：CPU 参考通过，首条采样输入未取得，32B 数值一致性未评估。** 标记文件为空，采样清单记录 0 条保留记录，未生成本次采样的 workload、routing 或最终 logits。缺少完整数据流，未运行块与窗口审计，也未重新采样。已核对 10 份服务器小文件的两端 SHA256。小模型筛选保持测试通过，严格数值对比失败，既有结论保留。[证据摘要和文件校验](capture-failure-evidence/verification.json)
