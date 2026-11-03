@@ -1,0 +1,99 @@
+{
+  "checked_utc": "2026-11-03T12:48:50.8047889Z",
+  "run": "qwen32b-timing-input-v3",
+  "server": {
+    "at_utc": "2026-11-03T12:48:51.014352+00:00",
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "cgroup_exists": false,
+    "task_processes": [],
+    "registered_identities": {
+      "controller": {
+        "pid": 3235594,
+        "recorded_start_ticks": 191497189,
+        "current_start_ticks": null,
+        "same_identity_live": false
+      },
+      "bridge": {
+        "pid": 3235720,
+        "recorded_start_ticks": 191497337,
+        "current_start_ticks": null,
+        "same_identity_live": false
+      },
+      "decode": {
+        "pid": 3235764,
+        "recorded_start_ticks": 191497499,
+        "current_start_ticks": null,
+        "same_identity_live": false
+      },
+      "pind": {
+        "pid": 3235766,
+        "recorded_start_ticks": 191497502,
+        "current_start_ticks": null,
+        "same_identity_live": false
+      }
+    },
+    "request_sha256": "e2de4decb8e528d5688481d5d696da89070f1b886a3c50b4cf9b69efb60c3584",
+    "server_evidence_sha256": {
+      "controller-identity.json": "4fb961ff125fc301f655cc4f13ad6704bc62d63d96ad1438522726b3facc8b25",
+      "model-stage-resource-current.json": "cbeaa42457463d6a9c82ce97f944d717b3fc1fea1fabe7f3f71b1ab3cf35b97b",
+      "model-stage-resources.jsonl": "1976bd39d9ae30636846a19ba4c2bdcd9c6f83aab0a30d3df95e5a90edb752d5",
+      "qwen32b-capture/launch.json": "ac303a10158a9adbd720ca84c10790d5b95cfc5d6dc38c6e0463aab71e245ad1",
+      "qwen32b-capture/failure.json": "b2fdcaca2353389623ccd33cd19d9690c04ac2ac998c636de719d936dd4fce36",
+      "qwen32b-first-v1/markers.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qwen32b-first-v1/inventory.json": "0375743d9ea6209881476a24cd850217f41dc09bb81c017a72c7f17e5b387524",
+      "failure-1793707510040945598.json": "640786d7d03a49532631abdfd4f3439c5e535ea780166ec33b0ca62944d7640f"
+    },
+    "server_files_present": {
+      "capture.once": true,
+      "capture-request.json": true,
+      "capture-exit.json": false,
+      "qwen32b-capture/process-result.json": false,
+      "qwen32b-first-v1/workload.json": false,
+      "qwen32b-first-v1/routing.json": false,
+      "host-memory-stop.json": false,
+      "model-stage-guard-failure.json": false
+    },
+    "capture_log_tail": {
+      "qwen32b-capture/stdout.log": {
+        "bytes": 0,
+        "tail": ""
+      },
+      "qwen32b-capture/stderr.log": {
+        "bytes": 107794,
+        "tail": "e: layer  63: dev = CPU\nllama_kv_cache:        CPU KV buffer size =   128.00 MiB\nllama_kv_cache: size =  128.00 MiB (   256 cells,  64 layers,  1/1 seqs), K (f32):   64.00 MiB, V (f32):   64.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nllama_context: enumerating backends\nllama_context: backend_ptrs.size() = 1\nsched_reserve: reserving ...\nsched_reserve: max_nodes = 6168\nsched_reserve: reserving full memory module\nsched_reserve: worst-case: n_tokens = 55, n_seqs = 1, n_outputs = 1\nresolve_fused_ops: resolving fused DeepSeek V4 HC support:\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\nresolve_fused_ops: fused DeepSeek V4 HC pre enabled\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\nresolve_fused_ops: fused DeepSeek V4 HC comb enabled\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\nresolve_fused_ops: fused DeepSeek V4 HC post enabled\ngraph_reserve: reserving a graph for ubatch with n_tokens =   55, n_seqs =  1, n_outputs =   55\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\ngraph_reserve: reserving a graph for ubatch with n_tokens =   55, n_seqs =  1, n_outputs =   55\nsched_reserve:        CPU compute buffer size =    34.05 MiB\nsched_reserve: graph nodes  = 2502\nsched_reserve: graph splits = 1\nsched_reserve: reserve took 1137.16 ms, sched copies = 1\n"
+      }
+    },
+    "invocation_journal_matching_lines": [
+      "    snapshot();assert time.time()-started<limit,'phase time limit';time.sleep(1)",
+      "    assert r['swap_current']==0 and all(p.get('VmSwap',0)==0 for p in r['processes']),'swap'",
+      "AssertionError: swap"
+    ],
+    "journal_returncode": 0
+  },
+  "windows": {
+    "ssh": {
+      "pid": 4212,
+      "expected_cim_utc_ticks": "639293009683220040",
+      "expected_start_utc_ticks": "639293009683220046",
+      "current_cim_utc_ticks": null,
+      "same_identity_live": false
+    },
+    "receiver": {
+      "pid": 5528,
+      "expected_cim_utc_ticks": "639293009682340390",
+      "expected_start_utc_ticks": "639293009682340396",
+      "current_cim_utc_ticks": null,
+      "same_identity_live": false
+    }
+  },
+  "other_windows_capture_processes": [],
+  "matching_small_file_hashes": 8,
+  "asserted_absent_both_sides": true
+}
