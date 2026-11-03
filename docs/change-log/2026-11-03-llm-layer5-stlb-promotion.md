@@ -11,3 +11,5 @@
 [结果、判据与解释](../../reports/llm-layer5-promotion/REPORT.md) · [预先定义与补充](../../reports/llm-layer5-promotion/PLAN.md) · [采集与本机独立校验代码](../../experiments/llm-layer5-promotion/)。源、输入、模拟配置、二进制及回执哈希见各模型 manifest 和结果 JSON。两组都是完整的**单层**实验；不推为整模型、下一 token、多核共享设计或可实现预测器的收益。
 
 6 次回放均已结束。每个模型单模拟器，1.7B / 7B 服务分别限制 2304 MiB / 5 GiB，交换上限与用量均为零，宿主采样最低可用内存 51.10 GiB。所有新服务已退出（MainPID=0、unit 已释放），本次 4 个 tmpfs 目录均核验不存在，回执附于各模型 raw 目录。完整 walker 身份表只留本机，Git 内为小型结果、校验值和新增遍历例子。
+
+发布记录（北京时间 15:34）：实验内容已本地提交为 `ec1c79d39eb513f0baa5ade8e09d1a897bd41b9e`。GitHub 443 连续连接超时，普通推送及独立远端查询未成功；当时状态为**本地已保存、GitHub 未同步**。后续以独立读取的远端精确提交为准。
