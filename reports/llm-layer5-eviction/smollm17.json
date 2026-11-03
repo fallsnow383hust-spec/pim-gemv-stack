@@ -1,0 +1,91 @@
+{
+ "unit": "smollm17-layer-005",
+ "rows": {
+  "pim_matrix_L1": {
+   "requests": 2106112,
+   "pages": 32770,
+   "evictions": 1208794,
+   "later_demand": 1175735,
+   "no_later_demand": 33059,
+   "distinct_evicted_pages": 32770,
+   "distinct_pages_reaccessed": 32770
+  },
+  "pim_matrix_STLB": {
+   "requests": 2106112,
+   "pages": 32770,
+   "evictions": 31277,
+   "later_demand": 2,
+   "no_later_demand": 31275,
+   "distinct_evicted_pages": 31275,
+   "distinct_pages_reaccessed": 2
+  },
+  "pim_vector_L1": {
+   "requests": 66560,
+   "pages": 5,
+   "evictions": 6332,
+   "later_demand": 6328,
+   "no_later_demand": 4,
+   "distinct_evicted_pages": 5,
+   "distinct_pages_reaccessed": 5
+  },
+  "pim_vector_STLB": {
+   "requests": 66560,
+   "pages": 5,
+   "evictions": 0,
+   "later_demand": 0,
+   "no_later_demand": 0,
+   "distinct_evicted_pages": 0,
+   "distinct_pages_reaccessed": 0
+  }
+ },
+ "examples": {
+  "pim_matrix_L1": {
+   "vpn": 33282966015,
+   "eviction_cycle": 6881421,
+   "next_demand_cycle": 6881537
+  },
+  "pim_vector_L1": {
+   "vpn": 48738,
+   "eviction_cycle": 6881241,
+   "next_demand_cycle": 6881545
+  },
+  "pim_matrix_STLB": {
+   "vpn": 33282966015,
+   "eviction_cycle": 7047452,
+   "next_demand_cycle": 10753718
+  }
+ },
+ "binaries": {
+  "runner.cc": {
+   "original": "e30a3743c062cc0d3b1c701d4bec0c98f131a739ef7a05912f98ac82a4147c27",
+   "variant": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704"
+  },
+  "mmu.cc": {
+   "original": "ddcb3d17deaa1536edca1b1197f3f024c8a44cc2aa32a0439faf0cf8fe93eebe",
+   "variant": "61b6e886fe4d2c46b25728f72efafb06006ee45981d918782b1838e488d6bd04"
+  },
+  "stock": "81c60cc92dbb226b4ffe709aa3872ab5fc1d598bd658f27442872603e0e70203",
+  "experiment": "bc0fc3691554f7ef7d5fbbc96dcceb1f9e7c12404d1ed380850131572a025514",
+  "walk_delta.h": "0da678f98e3eb0de9298d694e956de23bf276182f4100121f4de75248a264213"
+ },
+ "source_sha256": {
+  "jobs.py": "029ecc4ff9edef1759cf97e035f1487ec1532999fa155bc0308bbcf65f5e6931",
+  "build.py": "76ff2ae4bafd9d19b09566be85d6afed7fd6aab72cddcbcb9adaf6af1ff77ce4",
+  "source-mmu.cfg": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "runner.cc": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704",
+  "walk_delta.h": "0da678f98e3eb0de9298d694e956de23bf276182f4100121f4de75248a264213",
+  "validate_case.py": "f18a7280d14f1476847412dc995c14c48c83f7793154decee336c0c55cb51eaa",
+  "smollm17-config.json": "68ed283693622ea3b204e63d88a433991ae5ee401850bb62d755fbdd7f80e5b7",
+  "eviction.h": "505cc5cda9e15804d3792da9882c012c7279435fa69f6ecf7b6fc7bfc6bff2df",
+  "observe.py": "bbfcc904f9b382b7632a342731bd6eb9669fdb2342b70786b0140657ec219b64"
+ },
+ "audit_log_sha256": "ac6c194b1689e54eb311d63e5617b0fb3e83a69c2cf13ac0247664b2f4bd21c5",
+ "archive_sha256": "73f081a6876ecd85b275169073262ac0efdbf1623a5bbe61db14905c2483bf78",
+ "output_sha256": "ca0bd176b25f4a1d7a0071864478db3bf8e6138ec324522533500e4c9ada8f42",
+ "measurement_sha256": "933e934fec449fb250cdf66d0b1f43099cf96a8217093ca7525463f89447b866",
+ "sample_sha256": "549eb14a6e96047a9951695e3e9f5013dce178b55ef3fbdc8804a97fdb4a0ea1",
+ "cycles": 6684664,
+ "seconds": 132.66,
+ "peak_service_memory": 1051643904,
+ "min_available": 54931247104
+}

@@ -1,0 +1,40 @@
+{
+ "order": [
+  "qwen7b-layer-005"
+ ],
+ "cases": {
+  "qwen7b-layer-005": {
+   "model": "qwen7b",
+   "file": "qwen7b-layer-005.jsonl.gz",
+   "bytes": 191608582,
+   "sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+   "warmup": 4307759,
+   "count": 4307759,
+   "expected_pim": 227584,
+   "represented": 34462072,
+   "baseline": "01671a2bcd70d8a33502197425f0c48d1fec44e0cce3941064b261d7aa387105"
+  }
+ },
+ "controls": {
+  "qwen7b": {
+   "pages": 3460895,
+   "layout": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f"
+  }
+ },
+ "cpus": [
+  11,
+  10
+ ],
+ "stock": "81c60cc92dbb226b4ffe709aa3872ab5fc1d598bd658f27442872603e0e70203",
+ "files": {
+  "jobs.py": "029ecc4ff9edef1759cf97e035f1487ec1532999fa155bc0308bbcf65f5e6931",
+  "build.py": "76ff2ae4bafd9d19b09566be85d6afed7fd6aab72cddcbcb9adaf6af1ff77ce4",
+  "source-mmu.cfg": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "runner.cc": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704",
+  "walk_delta.h": "0da678f98e3eb0de9298d694e956de23bf276182f4100121f4de75248a264213",
+  "validate_case.py": "f18a7280d14f1476847412dc995c14c48c83f7793154decee336c0c55cb51eaa",
+  "qwen7b-config.json": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226",
+  "eviction.h": "505cc5cda9e15804d3792da9882c012c7279435fa69f6ecf7b6fc7bfc6bff2df",
+  "observe.py": "bbfcc904f9b382b7632a342731bd6eb9669fdb2342b70786b0140657ec219b64"
+ }
+}

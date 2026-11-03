@@ -20,7 +20,7 @@ def replace_once(text,old,new):
     return text.replace(old,new)
 
 
-def build(extra_prefetch=None):
+def build(extra_prefetch=None, mmu_observer=None):
     cmds=subprocess.check_output(['ninja','-C',str(RELEASE),'-t','commands','pim_ooo'],text=True).splitlines()
     env=dict(os.environ,TMPDIR=str(ROOT)); receipt={}
     def compile_unit(name, transform, expected):
@@ -53,10 +53,12 @@ def build(extra_prefetch=None):
     }
 '''
         return ('#include "walk_delta.h"\n'+replace_once(src.decode(),anchor,anchor.replace('    const unsigned origin_index',hook+'    const unsigned origin_index'))).encode()
-    mmu=compile_unit('mmu.cc',patch_mmu,'ddcb3d17deaa1536edca1b1197f3f024c8a44cc2aa32a0439faf0cf8fe93eebe')
-    prefetch=compile_unit('translation_prefetch.cc',patch_pf,'66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85')
+    mmu=compile_unit('mmu.cc',mmu_observer or patch_mmu,'ddcb3d17deaa1536edca1b1197f3f024c8a44cc2aa32a0439faf0cf8fe93eebe')
+    variant=[reader,mmu]
+    if mmu_observer is None:
+        variant.append(compile_unit('translation_prefetch.cc',patch_pf,'66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85'))
     line,=[s for s in cmds if ' -o pim_ooo ' in s]; assert line.startswith(': && ') and line.endswith(' && :')
-    for label,changes in [('stock',[reader]),('experiment',[reader,mmu,prefetch])]:
+    for label,changes in [('stock',[reader]),('experiment',variant)]:
         args=shlex.split(line[5:-5]); exe=ROOT/label
         for key,val in changes: args[args.index(key)]=val
         for i,arg in enumerate(args):
