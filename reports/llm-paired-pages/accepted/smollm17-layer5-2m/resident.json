@@ -1,0 +1,645 @@
+{
+  "metrics": {
+    "model": "smollm17",
+    "unit": "layer-005",
+    "warmup_layers": 1,
+    "case": "resident",
+    "cycles": 6192178,
+    "retired": 2045961,
+    "pim_instructions": 65536,
+    "ipc": 0.33041055990315527,
+    "layout_sha256": "4a4ad33ecab8d013f154f5d24e77fd670fcd3cc8bdcf04348557c78ca9960ff7",
+    "pim_translation_requests": 2172672,
+    "cpu_translation_requests": 534747,
+    "independent_pim_walks": 249,
+    "walk_cycles": 6423,
+    "mean_walk_cycles": 25.795180722891565,
+    "merged_pim_waiters": 853,
+    "merged_pim_walk_path": 46,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 5486,
+    "pim_l1_tag_misses_mpki": 2.6813805346240716,
+    "pim_l1_effective_misses": 5481,
+    "pim_l1_effective_misses_mpki": 2.67893669527425,
+    "pim_stlb_tag_misses": 249,
+    "pim_stlb_tag_misses_mpki": 0.12170319962110715,
+    "pim_stlb_effective_misses": 249,
+    "pim_stlb_effective_misses_mpki": 0.12170319962110715,
+    "pte_references": {
+      "dram": 32,
+      "l1d": 209,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 8,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 8,
+      "l1d": 54,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 2,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "retired_total": 4091922,
+  "whole_cycles": 12564151,
+  "data_and_table_sha256": "a927e4ef6a43adc880facab664202b3ae4ba2ec8cef40797d99550e7b0b49fa6",
+  "layout": {
+    "data_and_table_sha256": "a927e4ef6a43adc880facab664202b3ae4ba2ec8cef40797d99550e7b0b49fa6",
+    "data_pages": 861008,
+    "dram_bytes": 34359738368,
+    "large_leaves": 1680,
+    "layout_sha256": "4a4ad33ecab8d013f154f5d24e77fd670fcd3cc8bdcf04348557c78ca9960ff7",
+    "page_size_mode": "2m",
+    "reserved_table_frames": 1717,
+    "schema": "paired-v1",
+    "small_leaves": 848
+  },
+  "witness": {
+    "actual": 249,
+    "protected": 249,
+    "additional": 0,
+    "sha256": "bac4e0bc47c30c06a560450589608b2793b3906cf2bb365da5395a80b125727c",
+    "baseline_sha256": "bac4e0bc47c30c06a560450589608b2793b3906cf2bb365da5395a80b125727c"
+  },
+  "fast": 5,
+  "physical_order": 2015354422079952771,
+  "returns_2m": 2106112,
+  "returns_4k": 66560,
+  "ptw_terminal_l2": 513,
+  "forced_l1": 0,
+  "forced_stlb": 0,
+  "avoided_merge": 0,
+  "timing": {
+    "all_translation_cycles": {
+      "avg": 13.591537475585938,
+      "count": 65536,
+      "max": 431,
+      "p50": 10,
+      "p95": 25,
+      "sum": 890735
+    },
+    "instructions": 65536,
+    "path_counts": {
+      "l1": 65327,
+      "stlb": 209,
+      "walk": 0
+    },
+    "service_cycles": {
+      "avg": 2.465179443359375,
+      "count": 65536,
+      "max": 404,
+      "p50": 2,
+      "p95": 2,
+      "sum": 161558
+    },
+    "slowest_only_tail_cycles": {
+      "avg": 0.5623016357421875,
+      "count": 65536,
+      "max": 185,
+      "p50": 1,
+      "p95": 1,
+      "sum": 36851
+    },
+    "submission_wait_cycles": {
+      "avg": 11.126358032226562,
+      "count": 65536,
+      "max": 55,
+      "p50": 8,
+      "p95": 22,
+      "sum": 729177
+    }
+  },
+  "evidence": {
+    "output.json": "4fb90ef34d050b708fb012b7a9ca4d6ed43291e930e8f61c3851a0d48d371b18",
+    "observer.json": "2a77ec5698df362d58a32967c938efd5e90a77bd10f5f40edad436d11f6cceb0",
+    "walks.bin": "bac4e0bc47c30c06a560450589608b2793b3906cf2bb365da5395a80b125727c"
+  },
+  "seconds": 110.02117560920306,
+  "case": "smollm17-layer5-2m/resident",
+  "utc": 1793694372.9054263,
+  "counters_guard": {
+    "peak_rss": 769667072,
+    "peak_tmpfs": 302175643,
+    "peak_cgroup": 727990272,
+    "min_host_available": 58645377024,
+    "samples": 58
+  },
+  "binary_sha256": "f53dd7cf87bfce9a73918b3a2d3080b4c995bf1d2ad0702fee6281eccd4f9f2c",
+  "input_sha256": "549eb14a6e96047a9951695e3e9f5013dce178b55ef3fbdc8804a97fdb4a0ea1",
+  "strides": [
+    {
+      "pc": 7517491,
+      "role": 1,
+      "independent": 0,
+      "hist": {
+        "events": 2119,
+        "delta_4k": [
+          [
+            0,
+            -23579,
+            1
+          ],
+          [
+            0,
+            -19489,
+            1
+          ],
+          [
+            0,
+            -7711,
+            1
+          ],
+          [
+            0,
+            -120,
+            1
+          ],
+          [
+            0,
+            -31,
+            6
+          ],
+          [
+            0,
+            -30,
+            2
+          ],
+          [
+            0,
+            392,
+            14
+          ],
+          [
+            0,
+            482,
+            13
+          ],
+          [
+            0,
+            484,
+            30
+          ],
+          [
+            1,
+            1,
+            1569
+          ],
+          [
+            1,
+            4,
+            480
+          ]
+        ],
+        "delta_2m_between_large_leaves": [
+          [
+            0,
+            -46,
+            1
+          ],
+          [
+            0,
+            -39,
+            1
+          ],
+          [
+            0,
+            -16,
+            1
+          ],
+          [
+            0,
+            -1,
+            6
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            57
+          ],
+          [
+            1,
+            0,
+            2040
+          ],
+          [
+            1,
+            1,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "pc": 7517491,
+      "role": 1,
+      "independent": 1,
+      "hist": {
+        "events": 249,
+        "delta_4k": [
+          [
+            0,
+            -23554,
+            1
+          ],
+          [
+            0,
+            -19462,
+            1
+          ],
+          [
+            0,
+            -7684,
+            1
+          ],
+          [
+            0,
+            500,
+            14
+          ],
+          [
+            0,
+            509,
+            43
+          ],
+          [
+            1,
+            1,
+            143
+          ],
+          [
+            1,
+            4,
+            45
+          ]
+        ],
+        "delta_2m_between_large_leaves": [
+          [
+            0,
+            -46,
+            1
+          ],
+          [
+            0,
+            -39,
+            1
+          ],
+          [
+            0,
+            -16,
+            1
+          ],
+          [
+            0,
+            1,
+            57
+          ],
+          [
+            1,
+            0,
+            185
+          ],
+          [
+            1,
+            1,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "pc": 7517538,
+      "role": 1,
+      "independent": 0,
+      "hist": {
+        "events": 2166,
+        "delta_4k": [
+          [
+            0,
+            -23487,
+            1
+          ],
+          [
+            0,
+            -19489,
+            1
+          ],
+          [
+            0,
+            -7711,
+            1
+          ],
+          [
+            0,
+            -124,
+            1
+          ],
+          [
+            0,
+            -31,
+            7
+          ],
+          [
+            0,
+            388,
+            11
+          ],
+          [
+            0,
+            408,
+            1
+          ],
+          [
+            0,
+            481,
+            42
+          ],
+          [
+            0,
+            486,
+            1
+          ],
+          [
+            0,
+            900,
+            1
+          ],
+          [
+            1,
+            1,
+            1638
+          ],
+          [
+            1,
+            4,
+            460
+          ]
+        ],
+        "delta_2m_between_large_leaves": [
+          [
+            0,
+            -46,
+            1
+          ],
+          [
+            0,
+            -38,
+            1
+          ],
+          [
+            0,
+            -15,
+            1
+          ],
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            1,
+            55
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2098
+          ]
+        ]
+      }
+    },
+    {
+      "pc": 7517585,
+      "role": 1,
+      "independent": 0,
+      "hist": {
+        "events": 746,
+        "delta_4k": [
+          [
+            0,
+            -23365,
+            1
+          ],
+          [
+            0,
+            -19463,
+            1
+          ],
+          [
+            0,
+            -7711,
+            1
+          ],
+          [
+            0,
+            -31,
+            6
+          ],
+          [
+            0,
+            481,
+            7
+          ],
+          [
+            0,
+            507,
+            36
+          ],
+          [
+            0,
+            900,
+            1
+          ],
+          [
+            0,
+            3460,
+            1
+          ],
+          [
+            1,
+            1,
+            624
+          ],
+          [
+            1,
+            4,
+            67
+          ]
+        ],
+        "delta_2m_between_large_leaves": [
+          [
+            0,
+            -46,
+            1
+          ],
+          [
+            0,
+            -38,
+            1
+          ],
+          [
+            0,
+            -15,
+            1
+          ],
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            1,
+            43
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            7,
+            1
+          ],
+          [
+            1,
+            0,
+            691
+          ]
+        ]
+      }
+    },
+    {
+      "pc": 7517632,
+      "role": 1,
+      "independent": 0,
+      "hist": {
+        "events": 450,
+        "delta_4k": [
+          [
+            0,
+            -19711,
+            1
+          ],
+          [
+            0,
+            -18465,
+            1
+          ],
+          [
+            0,
+            -7711,
+            1
+          ],
+          [
+            0,
+            -31,
+            6
+          ],
+          [
+            0,
+            2048,
+            1
+          ],
+          [
+            0,
+            3460,
+            1
+          ],
+          [
+            0,
+            3553,
+            1
+          ],
+          [
+            0,
+            3584,
+            1
+          ],
+          [
+            0,
+            4065,
+            2
+          ],
+          [
+            1,
+            1,
+            372
+          ],
+          [
+            1,
+            4,
+            62
+          ]
+        ],
+        "delta_2m_between_large_leaves": [
+          [
+            0,
+            -39,
+            1
+          ],
+          [
+            0,
+            -36,
+            1
+          ],
+          [
+            0,
+            -15,
+            1
+          ],
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            7,
+            3
+          ],
+          [
+            0,
+            8,
+            2
+          ],
+          [
+            1,
+            0,
+            434
+          ]
+        ]
+      }
+    }
+  ],
+  "windows_local_verification": true
+}

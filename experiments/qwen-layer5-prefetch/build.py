@@ -20,7 +20,7 @@ def replace_once(text,old,new):
     return text.replace(old,new)
 
 
-def build(extra_prefetch=None, mmu_observer=None, pipeline_observer=None):
+def build(extra_prefetch=None, mmu_observer=None, pipeline_observer=None, runner_observer=None):
     cmds=subprocess.check_output(['ninja','-C',str(RELEASE),'-t','commands','pim_ooo'],text=True).splitlines()
     env=dict(os.environ,TMPDIR=str(ROOT)); receipt={}
     def compile_unit(name, transform, expected):
@@ -36,7 +36,7 @@ def build(extra_prefetch=None, mmu_observer=None, pipeline_observer=None):
         return oldobj,str(obj)
 
     runner=ROOT/'runner.cc'; assert sha(runner)=='226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704'
-    reader=compile_unit('runner.cc',lambda _:runner.read_bytes(),'e30a3743c062cc0d3b1c701d4bec0c98f131a739ef7a05912f98ac82a4147c27')
+    reader=compile_unit('runner.cc',lambda _:runner_observer(runner.read_bytes()) if runner_observer else runner.read_bytes(),'e30a3743c062cc0d3b1c701d4bec0c98f131a739ef7a05912f98ac82a4147c27')
     def patch_pf(src):
         s=src.decode(); name='(policy == "walk_delta" || policy == "walk_delta_guard")'
         s=replace_once(s,'if (policy != "none" && policy != "next_page"',f'if (!{name} && policy != "none" && policy != "next_page"')

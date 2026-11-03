@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-03 · 完整 1.7B、7B 的配对大页与 STLB 提前放回
+
+两模型完整 decode 共 8 项，第五层 2 MiB 另有 4 项。四路正式模拟已启动，使用同一数据物理布局；开跑前的 1,238 条 PIM 指令中，4 KiB / 2 MiB 基线分别走页表 643 / 14 次。[实验报告](reports/llm-paired-pages/REPORT.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
+
 ## 2026-11-03 · 32B 时序输入采集在首帧前结束
 
 采集实际运行 25 分 32 秒。15:50:27 Windows 可用内存降至 7.83 GiB，触发接收端 8 GiB 下限。已核对两端退出，收到 0 帧，本轮没有 32B 轨迹或地址翻译周期结果。[终止记录和回执](docs/change-log/2026-11-03-qwen32b-timing-input-memory-stop.md)

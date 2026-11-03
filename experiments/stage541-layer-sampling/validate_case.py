@@ -14,7 +14,9 @@ def validate(output,settings,job,case):
     need(m['pim_instructions']==m['pim_isa']['completed']==p,'PIM instruction count mismatch')
     need(m['cpu_instructions']==n-p,'CPU instruction count mismatch')
     need(s['physical_layout']['data_pages']==settings['page_count'],'global page inventory mismatch')
-    if settings['model']=='smollm17':
+    if 'expected_layout_sha256' in settings:
+        need(s['physical_layout']['layout_sha256']==settings['expected_layout_sha256'],'changed paired layout')
+    elif settings['model']=='smollm17':
         need(s['physical_layout']['layout_sha256']=='29682c7622c728647cd38318c57dc043607e32b19eccb969d21777acf33a67f8','changed 1.7B layout')
     for part in (s,m):
         need(part['translation_requests']==part['translation_responses'],'unbalanced translations')
