@@ -1,0 +1,70 @@
+{
+  "qwen7b": {
+    "full": {
+      "4k": {
+        "baseline": 447905974,
+        "resident": 446696202,
+        "reduction_percent": 0.27009508026789586,
+        "baseline_walks": 3455216,
+        "resident_walks": 3455864,
+        "physical_order": 11543914628677201795,
+        "placement": "f879db1dadd2243c3ca48f181f1bb9a00aabb1aa67db5800696af286b5af6008"
+      },
+      "2m": {
+        "baseline": 405793888,
+        "resident": 405793888,
+        "reduction_percent": 0.0,
+        "baseline_walks": 26606,
+        "resident_walks": 26606,
+        "physical_order": 11543914628677201795,
+        "placement": "f879db1dadd2243c3ca48f181f1bb9a00aabb1aa67db5800696af286b5af6008"
+      },
+      "page_reduction_percent": 9.401992481573817
+    },
+    "layer5": {
+      "2m": {
+        "baseline": 13234118,
+        "resident": 13234092,
+        "reduction_percent": 0.00019646190249078543,
+        "baseline_walks": 877,
+        "resident_walks": 877,
+        "physical_order": 8622184587359733635,
+        "placement": "f879db1dadd2243c3ca48f181f1bb9a00aabb1aa67db5800696af286b5af6008"
+      }
+    }
+  },
+  "smollm17": {
+    "full": {
+      "4k": {
+        "baseline": 170041214,
+        "resident": 168522396,
+        "reduction_percent": 0.8932058083283234,
+        "baseline_walks": 835681,
+        "resident_walks": 835681,
+        "physical_order": 16193743972550710147,
+        "placement": "a927e4ef6a43adc880facab664202b3ae4ba2ec8cef40797d99550e7b0b49fa6"
+      },
+      "2m": {
+        "baseline": 157264799,
+        "resident": 157264799,
+        "reduction_percent": 0.0,
+        "baseline_walks": 5070,
+        "resident_walks": 5070,
+        "physical_order": 16193743972550710147,
+        "placement": "a927e4ef6a43adc880facab664202b3ae4ba2ec8cef40797d99550e7b0b49fa6"
+      },
+      "page_reduction_percent": 7.513716645189328
+    },
+    "layer5": {
+      "2m": {
+        "baseline": 6192178,
+        "resident": 6192178,
+        "reduction_percent": 0.0,
+        "baseline_walks": 249,
+        "resident_walks": 249,
+        "physical_order": 2015354422079952771,
+        "placement": "a927e4ef6a43adc880facab664202b3ae4ba2ec8cef40797d99550e7b0b49fa6"
+      }
+    }
+  }
+}

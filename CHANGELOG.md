@@ -24,7 +24,7 @@
 
 ## 2026-11-03 · 完整 1.7B、7B 的配对大页与 STLB 提前放回
 
-1.7B 完整 decode 改用大页节省 7.5137% 周期，4 KiB / 2 MiB 下 STLB 提前放回分别再省 0.8932% / 0%，原遍历逐项保留。两模型第 5 层 2 MiB 的 4 项已完成，7B 完整 decode 仍在测量。[实验结果](reports/llm-paired-pages/RESULTS.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
+完整 decode 和第 5 层共 12/12 项已独立验收。1.7B / 7B 改用 2 MiB 页分别加速 1.0812× / 1.1038×；4 KiB 下提前放回分别省 0.8932% / 0.2701% 周期，2 MiB 下均省 0 周期。7B 完整 4 KiB 保留全部原始遍历，另增 648 次向量遍历。[实验结果](reports/llm-paired-pages/RESULTS.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
 
 ## 2026-11-03 · 32B 时序输入采集在首帧前结束
 

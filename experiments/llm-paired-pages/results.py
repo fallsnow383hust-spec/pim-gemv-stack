@@ -37,7 +37,8 @@ def write():
         assert a['physical_order']==b['physical_order'] and a['data_and_table_sha256']==b['data_and_table_sha256'] and a['input_sha256']==b['input_sha256']
         total=100*(1-b['metrics']['cycles']/a['metrics']['cycles'])
         walk=100*(1-b['witness']['actual']/a['witness']['actual'])
-        text.append(f"- {NAMES[model]} 从 4 KiB 改为 2 MiB 后，完整 decode 周期节省 {total:+.4f}%，独立 PIM 遍历减少 {walk:.3f}%。")
+        speedup=a['metrics']['cycles']/b['metrics']['cycles']
+        text.append(f"- {NAMES[model]} 从 4 KiB 改为 2 MiB 后，完整 decode 加速 {speedup:.4f}×，周期节省 {total:.4f}%，独立 PIM 遍历减少 {walk:.3f}%。")
     text+=['','## 同一 PIM PC 的权重页遍历步长','',
            '每个 PC 单独构造前后两次独立权重遍历，再汇总次数。每个步长后的分数是该步长次数除以该行该列所有步长数。4 KiB 子页栏用同一虚拟地址刻度；2 MiB 页号栏只计前后两次都以大页完成的遍历。', '',
            '| 模型与基线窗口 | 同一条指令内，按 4 KiB 子页 | 跨指令，按 4 KiB 子页 | 同一条指令内，按 2 MiB 页号 |',
