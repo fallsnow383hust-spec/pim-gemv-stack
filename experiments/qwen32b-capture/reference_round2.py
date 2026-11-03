@@ -19,11 +19,12 @@ from reference_memory_probe import MODEL, REFERENCE, ROOT as OLD, sample
 RUN = OLD.parent / "qwen32b-rss-20261103-v1"
 UNIT = "pim-qwen32b-rss-20261103.service"
 END = datetime.fromisoformat("2026-11-03T12:23:00+00:00").timestamp()
-TIMING_ONLY = Path(__file__).resolve().parent == OLD.parent / "qwen32b-timing-input-v1"
+SCRIPT_DIR = Path(__file__).resolve().parent
+TIMING_ONLY = SCRIPT_DIR in (OLD.parent / "qwen32b-timing-input-v1", OLD.parent / "qwen32b-timing-input-v2")
 if TIMING_ONLY:
-    from timing_profile import MODEL_SHA, PROFILE, RUN_NAME, capture_plan
-    RUN = OLD.parent / RUN_NAME
-    UNIT = "pim-qwen32b-timing-input-v1.service"
+    from timing_profile import MODEL_SHA, PROFILE, RUN_NAME as PRIOR_TIMING_RUN, WINDOWS_RUN, capture_plan
+    RUN = SCRIPT_DIR
+    UNIT = "pim-" + RUN.name + ".service"
 GIB = 1 << 30
 RECEIPT = "resume1-model-receive-state.json"
 HASHES = {
@@ -47,12 +48,16 @@ def preflight():
     auth = json.loads((RUN / "AUTHORIZATION.json").read_text())
     assert auth["deadline_utc"] == "2026-11-03T12:23:00Z"
     if TIMING_ONLY:
-        assert auth["profile"] == PROFILE and auth["run_name"] == RUN_NAME and auth["max_capture_attempts"] == 1
+        assert auth["profile"] == PROFILE and auth["run_name"] == RUN.name and auth["max_capture_attempts"] == 1
         assert auth["server_gguf_sha256"] == MODEL_SHA and auth["system_unit"] == UNIT
         assert auth["server_gguf_inode"] == 17200158 and auth["server_gguf_bytes"] == 65535969216
         prior_unit = subprocess.check_output(["systemctl", "show", "pim-qwen32b-rss-20261103.service",
                                               "-p", "ActiveState", "--value"], text=True).strip()
         assert prior_unit == "inactive", "previous capture service not closed"
+        if RUN.name == WINDOWS_RUN:
+            assert auth["windows_receiver_ram_policy"] == "observe_only" and auth["selected_only"] is True
+            assert subprocess.check_output(["systemctl", "show", "pim-" + PRIOR_TIMING_RUN + ".service",
+                                            "-p", "ActiveState", "--value"], text=True).strip() == "inactive"
     else:
         assert auth["user_reply"] == "同意新开 8 小时"
     for name, digest in HASHES.items():
@@ -67,9 +72,15 @@ def preflight():
     assert received["sha256"] == auth["server_gguf_sha256"]
     holders = subprocess.run(["/usr/bin/fuser", str(MODEL)], capture_output=True, timeout=12)
     assert holders.returncode == 1 and not holders.stdout.strip() and not holders.stderr.strip(), "model in use or fuser unavailable"
-    old_bytes = size_used(OLD)
-    if TIMING_ONLY:
-        old_bytes += size_used(OLD.parent / "qwen32b-rss-20261103-v1")
+    if TIMING_ONLY and RUN.name == WINDOWS_RUN:
+        # The closed model and reference roots were accounted for at the v1 preflight.
+        # Use that receipt and stat only v1's small sidecars; it held no model or trace.
+        assert auth["closed_model_reference_bytes"] == 65847703797
+        old_bytes = auth["closed_model_reference_bytes"] + size_used(OLD.parent / PRIOR_TIMING_RUN)
+    else:
+        old_bytes = size_used(OLD)
+        if TIMING_ONLY:
+            old_bytes += size_used(OLD.parent / "qwen32b-rss-20261103-v1")
     disk = os.statvfs(RUN)
     assert old_bytes + size_used(RUN) + (64 << 20) < 64 * GIB
     assert disk.f_bavail * disk.f_frsize >= 32 * GIB + (64 << 20)
@@ -112,7 +123,7 @@ def await_capture(common):
     assert request["model_sha256"] == json.loads((RUN / "AUTHORIZATION.json").read_text())["server_gguf_sha256"]
     assert request["compatibility_preservation_passed"] is True
     if TIMING_ONLY:
-        assert request["invocation_id"] == os.environ["INVOCATION_ID"] and request["run_name"] == RUN_NAME
+        assert request["invocation_id"] == os.environ["INVOCATION_ID"] and request["run_name"] == RUN.name
     else:
         assert request["strict_cpu_pim_numeric_failure_preserved"] is True
         for n in ("workload.json", "routing.json", "logits.f32"):
@@ -127,7 +138,7 @@ def await_capture(common):
     assert stat.S_ISFIFO((dest / "selected.fifo").lstat().st_mode)
     os.environ["PIM_STAGE512_NATIVE_GEMV"] = "1"
     if TIMING_ONLY:
-        plan = capture_plan()
+        plan = capture_plan(RUN.name)
         # This is the actual exec argv; the reviewable plan and dispatched
         # command share one definition. Keep the real host control flow.
         argv = plan["capture_argv"]

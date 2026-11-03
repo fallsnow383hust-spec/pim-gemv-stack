@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-03 · 32B 选中窗口轨迹流式写入 Windows
+
+本次接收器解除固定 RAM 停机条件。12 项回归通过，服务器预检和九份部署文件 SHA 已核对。16:30 等待终端 sudo 认证。[部署记录与启动入口](docs/change-log/2026-11-03-qwen32b-windows-trace.md)
+
 ## 2026-11-03 · 完整 1.7B、7B 的配对大页与 STLB 提前放回
 
 两模型完整 decode 共 8 项，第五层 2 MiB 另有 4 项。四路正式模拟已启动，使用同一数据物理布局；开跑前的 1,238 条 PIM 指令中，4 KiB / 2 MiB 基线分别走页表 643 / 14 次。[实验报告](reports/llm-paired-pages/REPORT.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)

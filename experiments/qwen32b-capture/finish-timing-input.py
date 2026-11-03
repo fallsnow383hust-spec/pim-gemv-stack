@@ -6,10 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from timing_profile import LABEL, RUN_NAME, audit
+from timing_profile import LABEL, RUN_NAME, WINDOWS_RUN, audit
 from timing_input import FIRST
 
-ROOT = FIRST.parent / RUN_NAME
+RUN = WINDOWS_RUN if sys.argv[1:] == ["--windows-archive"] else RUN_NAME
+ROOT = FIRST.parent / RUN
 SSH = ["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=12","-i",
        "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server","pim-server","python3 -B -"]
 
@@ -17,8 +18,9 @@ SSH = ["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=12","-i",
 REMOTE = """
 import base64,hashlib,json,os,signal,subprocess,time
 from pathlib import Path
-r=Path('/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1')
-u='pim-qwen32b-timing-input-v1.service'
+assert run in ('qwen32b-timing-input-v1','qwen32b-timing-input-v2')
+r=Path('/home/xfy/projects/pim-gemv-stack-stage512-20260927')/run
+u='pim-'+run+'.service'
 def read(p):return json.loads((r/p).read_bytes())
 def unit():
     out=subprocess.check_output(['systemctl','show',u,'-p','ActiveState,MainPID,InvocationID,ControlGroup'],text=True)
@@ -91,10 +93,11 @@ def main():
         raise RuntimeError("evidence checks require assertions")
     receipt=json.loads((ROOT/(LABEL+"-transport.json")).read_bytes())
     request=json.loads((ROOT/"capture-request-receipt.json").read_bytes())
+    assert sys.argv[1:] in ([], ["--windows-archive"]) and request["request"]["run_name"] == RUN
     assert receipt["status"] in ("failed","complete")
     failed=receipt["status"]=="failed"
     wanted=request["request"]["invocation_id"]
-    cmd=f"wanted={wanted!r}\nfailed={failed!r}\n"+REMOTE
+    cmd=f"wanted={wanted!r}\nfailed={failed!r}\nrun={RUN!r}\n"+REMOTE
     result=json.loads(subprocess.check_output(SSH,input=cmd.encode(),timeout=130))
     digests={}
     for name,(digest,encoded) in result.pop("files").items():
@@ -105,14 +108,14 @@ def main():
         save_new(path,data)
         digests[name]=digest
     save_json("server-finish.json",result)
-    save_json("capture-evidence-sha.json",dict(run=RUN_NAME,sha256=digests))
+    save_json("capture-evidence-sha.json",dict(run=RUN,sha256=digests))
     if result["processes"] or result["after"]["ActiveState"] not in ("inactive","failed"):
         raise RuntimeError("inspect outstanding task processes before closing")
     if failed:
         raise RuntimeError("transport failed; partial input and server evidence preserved")
     if "capture-exit.json" not in digests or any("failure" in name for name in digests):
         raise RuntimeError("server did not record a clean capture exit; evidence preserved")
-    audit()
+    audit(RUN)
     print("Independent timing-input audit complete.")
 
 

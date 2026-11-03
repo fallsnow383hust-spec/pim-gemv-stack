@@ -44,15 +44,19 @@ def resource_snapshot():
                 peak_rss=c.peak_rss, disk_free=shutil.disk_usage(REPORT).free)
 
 
-def guard(*, min_available_gib=8):
+def check_deadline_and_disk():
     auth = json.loads((REPORT/'AUTHORIZATION.json').read_text(encoding='utf-8'))
     assert time.time() < datetime.fromisoformat(auth['deadline_utc']).timestamp(), '24h total deadline'
     r = resource_snapshot()
+    assert r['disk_free'] >= 32*GIB, 'local disk reserve'
+    return r
+
+
+def guard(*, min_available_gib=8):
+    r = check_deadline_and_disk()
     if r['available'] < min_available_gib*GIB:
         raise AvailableMemoryLow(r, min_available_gib)
     assert r['rss'] <= GIB, 'local preparation RSS above 1 GiB'
-    # Reserve sufficient space for all approved new model preparation data.
-    assert r['disk_free'] >= 32*GIB, 'local disk reserve'
     return r
 
 

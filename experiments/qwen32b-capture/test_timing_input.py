@@ -1,12 +1,20 @@
+import gzip
+import hashlib
+import io
 import json
+from pathlib import Path
+import sys
+import tempfile
+import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import local_common
+import receive_stream
 
 from timing_input import (FIRST, ROUND2, check_cpu_row, check_pim_row, check_transport,
                           check_workload, preflight, tile_at)
-from timing_profile import capture_plan
+from timing_profile import capture_plan, receiver_guard, RUN_NAME, WINDOWS_RUN
 
 
 class TimingInputTests(unittest.TestCase):
@@ -77,6 +85,58 @@ class TimingInputTests(unittest.TestCase):
         self.assertEqual(expected[-2],"--final-logits-output")
         self.assertEqual(plan["capture_argv"],expected[:-2])
         self.assertFalse(plan["reference_run_required"])
+        self.assertEqual(capture_plan(WINDOWS_RUN)["capture_argv"],
+                         [s.replace(RUN_NAME + "/", WINDOWS_RUN + "/") for s in plan["capture_argv"]])
+
+    def test_windows_archive_keeps_disk_and_deadline_checks(self):
+        snapshot = dict(available=1<<30, rss=2<<30, disk_free=31<<30)
+        with patch.object(local_common, "resource_snapshot", return_value=snapshot), patch("time.time", return_value=0):
+            with self.assertRaisesRegex(AssertionError, "disk reserve"):
+                receiver_guard(WINDOWS_RUN)()
+            snapshot["disk_free"] = 32<<30
+            self.assertIs(receiver_guard(WINDOWS_RUN)(), snapshot)
+            with self.assertRaises(local_common.AvailableMemoryLow):
+                receiver_guard(RUN_NAME)()
+        with patch("time.time", return_value=4102444800):
+            with self.assertRaisesRegex(AssertionError, "deadline"):
+                receiver_guard(WINDOWS_RUN)()
+
+    def test_windows_receiver_waits_below_old_floor_and_persists_frames(self):
+        label = "qwen32b-first-v1"
+        payload = gzip.compress(b"test trace")
+        digest = hashlib.sha256(payload)
+        def frame(stream, data):
+            return receive_stream.FRAME.pack(stream, 0, len(data), hashlib.sha256(data).digest()) + data
+        handshake = json.dumps({"streams": ["selected"]}).encode()
+        footer = json.dumps({"status": "complete", "streams": {"selected": {
+            "gzip_bytes": len(payload), "gzip_sha256": digest.hexdigest(), "frames": 1}}}).encode()
+        checked_while_idle = threading.Event()
+        class Pipe(io.BytesIO):
+            def read(self, n):
+                if self.tell() == 0 and not checked_while_idle.wait(5):
+                    raise TimeoutError("idle receiver watchdog did not check resources")
+                return super().read(n)
+        pipe = Pipe(frame(254, handshake) + frame(0, payload) + frame(255, footer))
+        def snapshot():
+            if threading.current_thread() is not threading.main_thread():
+                checked_while_idle.set()
+            return dict(available=8409874432, rss=21950464, disk_free=100<<30)
+        bridge = Mock(pid=12345, stdout=pipe)
+        bridge.wait.return_value = 0
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"AUTHORIZATION.json").write_text('{"deadline_utc":"2100-01-01T00:00:00Z"}')
+            with patch.object(local_common, "REPORT", root), patch.object(receive_stream, "REPORT", root), \
+                    patch.object(local_common, "resource_snapshot", side_effect=snapshot), \
+                    patch.object(receive_stream, "single_cpu"), patch.object(sys, "argv", ["receive", label, "selected"]), \
+                    patch.object(receive_stream.subprocess, "Popen", return_value=bridge):
+                receive_stream.main(resource_guard=receiver_guard(WINDOWS_RUN))
+            receipt = json.loads((root/(label+"-transport.json")).read_bytes())
+            self.assertEqual(receipt["status"], "complete")
+            part = receipt["streams"]["selected"]["parts"][0]
+            self.assertEqual((root/"traces"/label/part["file"]).read_bytes(), payload)
+            self.assertEqual(part["sha256"], digest.hexdigest())
+            bridge.terminate.assert_not_called()
 
 
 if __name__ == "__main__":

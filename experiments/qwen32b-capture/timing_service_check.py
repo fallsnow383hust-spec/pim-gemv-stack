@@ -9,8 +9,9 @@ import subprocess
 import sys
 import time
 
-RUN = Path("/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1")
-UNIT = "pim-qwen32b-timing-input-v1.service"
+RUN_NAME = "qwen32b-timing-input-v2" if sys.argv[-1:] == ["--windows-archive"] else "qwen32b-timing-input-v1"
+RUN = Path("/home/xfy/projects/pim-gemv-stack-stage512-20260927") / RUN_NAME
+UNIT = "pim-" + RUN_NAME + ".service"
 DEST = RUN / "qwen32b-first-v1"
 MODEL_SHA = "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132"
 
@@ -70,6 +71,7 @@ def main():
     report.update(controller=controller, limits=limits, mem_available=available)
     auth=read(RUN/"AUTHORIZATION.json")
     assert auth["max_capture_attempts"]==1 and auth["server_gguf_sha256"]==MODEL_SHA
+    assert auth["run_name"] == RUN.name and auth["system_unit"] == UNIT
     bargv=["python3","-B",str(RUN/"stream_bridge.py"),str(DEST),"selected"]
     matches=[]
     for p in Path("/proc").glob("[0-9]*/cmdline"):

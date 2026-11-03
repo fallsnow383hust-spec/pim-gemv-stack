@@ -1,12 +1,15 @@
 # Attach to the existing system unit. The operator entry point can also start it once.
-param([switch]$StartIfAbsent)
+param([switch]$StartIfAbsent, [switch]$WindowsArchive)
 
 $ErrorActionPreference = 'Stop'
 $project = 'C:\pim_gemv'
-$out = Join-Path $project 'reports\qwen32b-timing-input-v1'
+$runName = if ($WindowsArchive) { 'qwen32b-timing-input-v2' } else { 'qwen32b-timing-input-v1' }
+$profileOptions = @()
+if ($WindowsArchive) { $profileOptions = @('--windows-archive') }
+$out = Join-Path $project "reports\$runName"
 $python = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
 $profileScript = 'C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py'
-$serverRoot = '/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v1'
+$serverRoot = "/home/xfy/projects/pim-gemv-stack-stage512-20260927/$runName"
 $sshOptions = @('-T','-o','BatchMode=yes','-o','ConnectTimeout=12','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server')
 $transport = Join-Path $out 'qwen32b-first-v1-transport.json'
 $utf8 = [Text.UTF8Encoding]::new($false)
@@ -19,7 +22,8 @@ function Save-NewJson($name, $obj) {
     } finally { $stream.Dispose() }
 }
 function Remote-State([string]$operation) {
-    $answer = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'timing_service_check.py') | & ssh @sshOptions "python3 -B - $operation"
+    $remoteCommand = (@('python3 -B -', $operation) + $profileOptions) -join ' '
+    $answer = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'timing_service_check.py') | & ssh @sshOptions $remoteCommand
     if ($LASTEXITCODE -ne 0) { throw "Server identity check failed ($operation)" }
     return ($answer | ConvertFrom-Json)
 }
@@ -71,10 +75,10 @@ if ($ready.unit.InvocationID -notmatch '^[0-9a-f]{32}$') { throw 'Missing system
 $prior = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='ssh.exe'" |
     Where-Object { $_.CommandLine -match 'timing_profile\.py.*(receive|audit)|round2_capture_io\.py.*(receive|audit)|qwen32b-[^ ]+/stream_bridge\.py' })
 if ($prior.Count -or (Test-Path -LiteralPath $transport)) { throw 'Inspect existing receiver or transport receipt' }
-$memory = & $python -B -c "import sys;sys.path.insert(0,'C:/pim_gemv/experiments/qwen32b-capture');from timing_profile import authorized_root;authorized_root();from local_common import guard;print(guard()['available'])"
+$memory = & $python -B -X utf8 $profileScript admit @profileOptions
 if ($LASTEXITCODE -ne 0) { throw 'Windows resource preflight failed before receiver launch' }
 Save-NewJson 'receiver-admission.json' @{server=$ready;windows_available_bytes=[long]$memory}
-$receiverArgs = "-B -X utf8 $profileScript receive"
+$receiverArgs = (@('-B','-X','utf8',$profileScript,'receive') + $profileOptions) -join ' '
 $p = Start-Process -FilePath $python -ArgumentList $receiverArgs -PassThru -WindowStyle Hidden -WorkingDirectory $project -RedirectStandardOutput (Join-Path $out 'receiver-stdout.log') -RedirectStandardError (Join-Path $out 'receiver-stderr.log')
 $end = [DateTime]::UtcNow.AddSeconds(35)
 do {
@@ -92,5 +96,5 @@ $ack = Remote-State ('request ' + $ready.unit.InvocationID)
 Save-NewJson 'capture-request-receipt.json' $ack
 Write-Output 'Capture requested. This window will wait for the single receiver and audit the result.'
 $p.WaitForExit()
-& $python -B -X utf8 (Join-Path $PSScriptRoot 'finish-timing-input.py')
+& $python -B -X utf8 (Join-Path $PSScriptRoot 'finish-timing-input.py') @profileOptions
 exit $LASTEXITCODE

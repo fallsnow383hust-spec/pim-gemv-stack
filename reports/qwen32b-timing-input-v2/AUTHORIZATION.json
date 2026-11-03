@@ -1,0 +1,21 @@
+{
+  "profile": "timing-input-v1",
+  "run_name": "qwen32b-timing-input-v2",
+  "scope": "One selected timing-input capture to Windows under the revised receiver memory policy, followed by structural input checks.",
+  "authorization_basis": "2026-11-03 user chose streaming the selected trace to Windows and asked to remove the receiver memory cutoff.",
+  "max_capture_attempts": 1,
+  "deadline_utc": "2026-11-03T12:23:00Z",
+  "capture_seconds_max": 21600,
+  "system_unit": "pim-qwen32b-timing-input-v2.service",
+  "server_gguf_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+  "server_gguf_bytes": 65535969216,
+  "server_gguf_inode": 17200158,
+  "design_commit": "02184b9efe26ddfda941f6c5abb722c73a266e93",
+  "previous_closeout_commit": "647ccbd809c562e6a94f4b728e8689a2eae32452",
+  "closed_model_reference_bytes": 65847703797,
+  "resource_contract": "../qwen32b-capture-20261102/AUTHORIZATION.json",
+  "windows_receiver_ram_policy": "observe_only",
+  "windows_trace_budget_bytes_including_retained": 8589934592,
+  "windows_disk_reserve_bytes": 34359738368,
+  "selected_only": true
+}

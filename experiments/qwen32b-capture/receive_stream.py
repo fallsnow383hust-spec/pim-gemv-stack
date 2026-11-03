@@ -57,8 +57,8 @@ def read_exact(f,n):
     return bytes(out)
 
 
-def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1', previous_trace_bytes=0):
-    single_cpu();guard()
+def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1', previous_trace_bytes=0, *, resource_guard=guard):
+    single_cpu();resource_guard()
     label=sys.argv[1];names=sys.argv[2:];assert label.replace('-','').isalnum() and names in [['selected'],['selected','full']]
     root=REPORT/'traces'/label;root.mkdir(parents=True,exist_ok=False)
     initial_bytes=previous_trace_bytes+sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
@@ -75,7 +75,7 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
         def watchdog():
             while not watch_done.wait(2):
                 try:
-                    guard()
+                    resource_guard()
                     assert time.time()-started < (1800 if label.startswith('small') else 6*3600), 'transport deadline'
                     if label.startswith('small') and (REPORT/'small-gate-deadline.json').exists():
                         assert time.time()<json.loads((REPORT/'small-gate-deadline.json').read_text())['deadline_epoch'], 'original small gate deadline'
@@ -102,7 +102,7 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
                 assert initial_bytes+sum(s.bytes for s in sinks.values())+len(data)<8*GIB,'new local trace storage cap before write'
                 sink.next+=1;sink.write(data)
                 if time.time()-last>=5:
-                    resource=guard();used=previous_trace_bytes+sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
+                    resource=resource_guard();used=previous_trace_bytes+sum(q.stat().st_size for q in (REPORT/'traces').rglob('*') if q.is_file())
                     assert used<8*GIB,'new local trace storage cap'
                     state.update(resource=resource,streams={names[i]:s.receipt() for i,s in sinks.items()},updated=time.time())
                     save(label+'-transport.json',state);last=time.time()

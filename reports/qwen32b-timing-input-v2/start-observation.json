@@ -1,0 +1,34 @@
+{
+  "at_utc": "2026-11-03T08:30:29.8586911Z",
+  "start_returncode": 1,
+  "start_output": [
+    "sudo: interactive authentication is required",
+    "Traceback (most recent call last):",
+    "  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py\", line 233, in <module>",
+    "    main(sys.argv[1])",
+    "    ~~~~^^^^^^^^^^^^^",
+    "  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py\", line 227, in main",
+    "    subprocess.run([*sudo, \"--\", *args], check=True)",
+    "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run",
+    "    raise CalledProcessError(retcode, process.args,",
+    "                             output=stdout, stderr=stderr)",
+    "subprocess.CalledProcessError: Command '['/usr/bin/sudo', '-n', '--', '/usr/bin/systemd-run', '--system', '--unit=pim-qwen32b-timing-input-v2.service', '--collect', '--service-type=exec', '--uid=1001', '--gid=1001', '-p', 'NoNewPrivileges=yes', '-p', 'MemoryAccounting=yes', '-p', 'MemoryHigh=6G', '-p', 'MemoryMax=7G', '-p', 'MemorySwapMax=0', '-p', 'CPUAffinity=2', '-p', 'LimitAS=137438953472', '-p', 'LimitCORE=0', '-p', 'TasksMax=64', '-p', 'KillMode=control-group', '-p', 'TimeoutStopSec=4', '-p', 'OOMPolicy=kill', '-p', 'Restart=no', '-p', 'RuntimeMaxSec=13950', '-p', 'WorkingDirectory=/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2', '/usr/bin/python3', '-B', '/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v2/reference_round2.py', '--service']' returned non-zero exit status 1."
+  ],
+  "state": {
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "at": 1793694630.349616,
+    "once": false,
+    "controller_recorded": false,
+    "expired": false,
+    "failures": [],
+    "requested": false
+  }
+}
