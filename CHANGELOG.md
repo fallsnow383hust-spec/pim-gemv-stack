@@ -12,7 +12,7 @@
 
 ## 2026-11-03 · 完整 1.7B、7B 的配对大页与 STLB 提前放回
 
-两个模型的完整 decode 正在四核并行。第 5 层 2 MiB 的 4 项均已验收，STLB 提前放回在 1.7B / 7B 分别节省 0 / 26 周期，各自的 249 / 877 次原始 PIM 遍历全部保留。[实验结果](reports/llm-paired-pages/RESULTS.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
+1.7B 完整 decode 改用大页节省 7.5137% 周期，4 KiB / 2 MiB 下 STLB 提前放回分别再省 0.8932% / 0%，原遍历逐项保留。两模型第 5 层 2 MiB 的 4 项已完成，7B 完整 decode 仍在测量。[实验结果](reports/llm-paired-pages/RESULTS.md) · [运行日志](docs/change-log/2026-11-03-llm-paired-pages.md)
 
 ## 2026-11-03 · 32B 时序输入采集在首帧前结束
 
