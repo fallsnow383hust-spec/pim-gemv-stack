@@ -67,24 +67,24 @@ def verify(blob,model,plan):
                 seconds=rec['wall_seconds'],peak_service_memory=rec['peak_service_memory'],min_available=rec['min_available'])
 
 
-def replay(model):
+def replay(model, *, report=REPORT, extra=None, prefix='pim-evict', check=verify, version='v1', entry='observe.py'):
     m,files=manifest()
     unit=model+'-layer-005'
     spec=m['cases'][unit]
     cpus=[11,10] if model=='qwen7b' else [15,14]
     limit='5G' if model=='qwen7b' else '2304M'
     files={n:files[n] for n in ('jobs.py','build.py','source-mmu.cfg','runner.cc','walk_delta.h','validate_case.py',model+'-config.json')}
-    files.update({p.name:p for p in [HERE/'eviction.h',HERE/'observe.py']})
+    files.update({p.name:p for p in (extra or [HERE/'eviction.h',HERE/'observe.py'])})
     plan=dict(order=[unit],cases={unit:spec},controls={model:m['controls'][model]},cpus=cpus,stock=m['stock'],
               files={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in files.items()})
-    dest=RAW/model
+    dest=report/'raw'/model
     dest.mkdir(parents=True,exist_ok=False)
     save(dest/'manifest.json',plan)
     container=io.BytesIO()
     with tarfile.open(fileobj=container,mode='w:gz') as tar:
         for n,p in {**files,'manifest.json':dest/'manifest.json'}.items(): tar.add(p,arcname=n)
     bundle=container.getvalue()
-    name=f'pim-evict-{model}-layer5-20261103-v1'
+    name=f'{prefix}-{model}-layer5-20261103-{version}'
     root='/dev/shm/'+name
     assert spec['bytes'] < 384*2**20
     affinity=','.join(map(str,cpus))
@@ -95,7 +95,7 @@ mkdir {root}
 cd {root}
 head -c {len(bundle)} | tar xzf -
 head -c {spec['bytes']} > {spec['file']}
-systemd-run --user --unit={name} --quiet --wait --pipe --collect -p MemoryMax={limit} -p MemorySwapMax=0 -p LimitAS=12G -p Nice=15 -p RuntimeMaxSec=1800 -p AllowedCPUs={affinity} taskset -c {affinity} python3 -Bu {root}/observe.py </dev/null 1>&2
+systemd-run --user --unit={name} --quiet --wait --pipe --collect -p MemoryMax={limit} -p MemorySwapMax=0 -p LimitAS=12G -p Nice=15 -p RuntimeMaxSec=1800 -p AllowedCPUs={affinity} taskset -c {affinity} python3 -Bu {root}/{entry} </dev/null 1>&2
 tar czf evidence.tgz runs build.json complete.json
 stat -c %s evidence.tgz
 cat evidence.tgz
@@ -113,8 +113,8 @@ unlink {spec['file']}
             blob=proc.stdout.read(n)
             assert len(blob)==n
             (dest/'evidence.tgz').write_bytes(blob)
-            result=verify(blob,model,plan)
-            save(REPORT/(model+'.json'),result)
+            result=check(blob,model,plan)
+            save(report/(model+'.json'),result)
             proc.stdin.write(b'verified\n')
             proc.stdin.close()
             assert proc.wait(timeout=60)==0

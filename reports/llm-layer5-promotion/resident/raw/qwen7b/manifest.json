@@ -1,0 +1,44 @@
+{
+ "order": [
+  "qwen7b-layer-005"
+ ],
+ "cases": {
+  "qwen7b-layer-005": {
+   "model": "qwen7b",
+   "file": "qwen7b-layer-005.jsonl.gz",
+   "bytes": 191608582,
+   "sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+   "warmup": 4307759,
+   "count": 4307759,
+   "expected_pim": 227584,
+   "represented": 34462072,
+   "baseline": "01671a2bcd70d8a33502197425f0c48d1fec44e0cce3941064b261d7aa387105"
+  }
+ },
+ "controls": {
+  "qwen7b": {
+   "pages": 3460895,
+   "layout": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f"
+  }
+ },
+ "cpus": [
+  11,
+  10
+ ],
+ "stock": "81c60cc92dbb226b4ffe709aa3872ab5fc1d598bd658f27442872603e0e70203",
+ "files": {
+  "jobs.py": "029ecc4ff9edef1759cf97e035f1487ec1532999fa155bc0308bbcf65f5e6931",
+  "build.py": "5e853a9e47b3c3e07ea6ffe4af096afc5d64644bf6d518cbdf1d6252473f4673",
+  "source-mmu.cfg": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "runner.cc": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704",
+  "walk_delta.h": "0da678f98e3eb0de9298d694e956de23bf276182f4100121f4de75248a264213",
+  "validate_case.py": "f18a7280d14f1476847412dc995c14c48c83f7793154decee336c0c55cb51eaa",
+  "qwen7b-config.json": "e6e69be0bdc67b17f1f74cf0ca1eb4caf08ca58e857623a095a43f4524c24226",
+  "resident.py": "7b646caf4623f5ba9b4d31c886e3eb95b6fddcea30aecb7fc039a9ebbd25bcd2",
+  "resident.h": "f0aba5f59777059246b27290c775b25ac57cc6f99b2348a64678dd6fc2c1eab2",
+  "observe.py": "693eb587f5ffd4c39e040d67184942264ed9ae31d806135227cde48cb38d8d5c",
+  "timing.h": "a7074d70870a5aec2c6f734e1da1d2b649369d9265cce3eddc6aeca343dac3a1",
+  "reference.json": "dbc4d4c12ecc89f21e447978719433e7510ab5c0435e76e082201d9f5b1c9e05",
+  "walks.local.z": "1edbc65b9fd88d0db8df11c9123627bb8e0039e212cf649cc2fd0d138ecc260b"
+ }
+}
