@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-03 · LLM 的 L1 TLB、STLB 扩容与单配置回放耗时
+
+28 项短窗回放用时合计 5 分 11 秒。7B 两短窗中 L1 从 64 增至 128 项分别省 0.342%/0.772% 周期，单独将 STLB 扩到 4 倍均无收益。历史完整 baseline 的 1.7B/7B 实耗约 54 分钟/2 小时 44 分钟。[报告](reports/qwen-layer5-tlb-capacity/REPORT.md) · [实验日志](docs/change-log/2026-11-03-qwen-layer5-tlb-capacity.md)
+
 ## 2026-11-03 · 经典预取器的 LLM 页翻译短窗对照
 
 PC 步长、Markov 和 GHB 完成 36 个配置及 2 个等价对照。16 槽时，普通步长和 GHB 在 7B 两个窗口各省约 0.46%/0.49% 周期，在 1.7B 前段均省 1.53%；Markov 在三者中均无及时使用。保留全部负值和 4 槽例外。[报告](reports/qwen-layer5-classics/REPORT.md) · [实验日志](docs/change-log/2026-11-03-qwen-layer5-classic-prefetch.md)

@@ -49,7 +49,7 @@ def collect_row(stats,metrics):
                 warmup_first_use=pf['warmup_trigger_first_used_during_measurement'])
 
 
-def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=None,area='runs'):
+def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=None,area='runs',tlb_entries=None):
     ident='-'.join(filter(None,[gate,window,str(slots),label])); dst=ROOT/area/ident
     # A finished case can be re-used after an SSH interruption. A partial case
     # requires manual examination and is never overwritten.
@@ -64,7 +64,14 @@ def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=N
     assert prefetch['scope']=='pim' and prefetch['suppress_known_pim_pages'] and prefetch['outstanding']==4 and prefetch['queue']==64 and prefetch['issue_ports']==1
     save(dst/'config.json',config)
     raw=(ROOT/'source-mmu.cfg').read_text();assert raw.splitlines().count('l1_mshrs 4')==1
-    (dst/'mmu.cfg').write_text(raw.replace('l1_mshrs 4\n',f'l1_mshrs {slots}\n'))
+    mmu_config=raw.replace('l1_mshrs 4\n',f'l1_mshrs {slots}\n')
+    if tlb_entries is not None:
+        for level,entries,original,ways in zip(('l1','stlb'),tlb_entries,(64,1536),(4,6),strict=True):
+            assert entries>0 and entries%ways==0
+            key=f'{level}_entries {original}\n'
+            assert mmu_config.count(key)==1
+            mmu_config=mmu_config.replace(key,f'{level}_entries {entries}\n')
+    (dst/'mmu.cfg').write_text(mmu_config)
     trace=ROOT/spec['file'];assert trace.stat().st_size==spec['bytes']; destination=dst/'output.json'
     fd=os.memfd_create('pim-prefetch-replay');os.fchmod(fd,0o700)
     with (ROOT/binary).open('rb') as src,os.fdopen(os.dup(fd),'wb') as dest:shutil.copyfileobj(src,dest)
@@ -88,7 +95,7 @@ def run_case(manifest,window,slots,label,binary='experiment',gate='',overrides=N
         metrics=validate(out,dict(model=model,page_count=ctrl['pages']),job,policy)
         assert metrics['layout_sha256']==ctrl['layout'] and m['prefetch']['policy']==policy
         if slots==1088: assert m['mmu']['l1_mshr_full_cycles']==0
-        if window=='q7_full' and label=='off':
+        if window=='q7_full' and label=='off' and tlb_entries in (None,(64,1536)):
             expected=manifest['controls']['full_off'][str(slots)]
             assert digest(m)==expected['measurement_sha256'] and s['cycles']==expected['whole'],'full control mismatch'
         row=collect_row(s,metrics); row.update(id=ident,status='passed',window=window,slots=slots,policy=label,binary=binary,
