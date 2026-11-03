@@ -1,0 +1,63 @@
+{
+  "deadline_utc": "2026-11-03T02:14:30.6010630+00:00",
+  "observed_at_utc": "2026-11-03T02:14:31.6194101+00:00",
+  "windows": {
+    "uploader_identity": "resume1-uploader-m65a-launch.json",
+    "matched_uploader": 0,
+    "task_processes": 0
+  },
+  "server": {
+    "observed_utc": "2026-11-03T10:14:35.90915+08:00",
+    "unit": {
+      "fields": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "MainPID": "0",
+        "ControlGroup": ""
+      },
+      "exit_code": 0,
+      "diagnostic": ""
+    },
+    "prior_unit": {
+      "fields": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "MainPID": "0",
+        "ControlGroup": ""
+      },
+      "exit_code": 0,
+      "diagnostic": ""
+    },
+    "matched_processes": [],
+    "reference_identity_alive": false,
+    "controller_identity_alive": false,
+    "cgroup_exists": false,
+    "present": {
+      "qwen32b-reference/workload.json": false,
+      "qwen32b-reference/routing.json": false,
+      "qwen32b-reference/logits.f32": false,
+      "qwen32b-reference/process-result.json": false,
+      "capture-request.json": false,
+      "qwen32b-capture": false,
+      "qwen32b-first-v1": false
+    },
+    "retained_once": {
+      "model-controller.once": true,
+      "resume1-model-controller.once": true
+    },
+    "model_stat_bytes": 65535969216,
+    "model_inode": 17200158,
+    "verified_receive_receipt": {
+      "status": "verified",
+      "bytes_received": 65535969216,
+      "total_bytes": 65535969216,
+      "sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+      "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf",
+      "at": 1793669308.4338365
+    },
+    "reference_failure": "AssertionError('RSS plus transport reserve')",
+    "controller_failure": "AssertionError('RSS plus transport reserve')"
+  },
+  "result": "incomplete_reference_resource_failure_no_first_sample",
+  "model_verification": "resume1-reference-failure-evidence/verification.json"
+}

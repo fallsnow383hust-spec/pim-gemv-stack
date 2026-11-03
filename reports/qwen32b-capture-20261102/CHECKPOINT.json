@@ -1,5 +1,5 @@
 {
-  "status": "transfer_verified_reference_failed_server_rss_no_capture",
+  "status": "deadline_expired_incomplete_reference_failed_no_capture",
   "authorization": "AUTHORIZATION.json",
   "model_download_started": true,
   "capture_started": false,
@@ -22,7 +22,7 @@
   },
   "download_checkpoint": "download-state.json",
   "deadline_utc": "2026-11-03T02:14:30.601063+00:00",
-  "updated": 1793670313.4608824,
+  "updated": 1793672081.9789407,
   "model_download_checkpoint": "download-state.json",
   "collector_checkpoint": "small-compat-v2-transport.json",
   "download_identity": "download-resume8-memory-1147-launch.json",
@@ -37,7 +37,7 @@
   "server_model_service_started": true,
   "memory_guard_evidence": "memory-guard-after-0635-launch.json",
   "automation_id": "32b",
-  "resume_requires": "本轮计算已停止；保留整模型和失败现场。原截止北京时间 10:14:30.601063（02:14:30.601063Z），只跟进记录和同步。到期保存最终未完成结论并删除监测 32b，聊天保留。",
+  "resume_requires": "原 24 小时已到期，本次运行终止。",
   "memory_recovery_evidence": "memory-recovery-20261102-114725.json",
   "last_memory_failure_evidence": "memory-guard-after-0635-launch.json",
   "remote_preflight_evidence": "resume-server-preflight-20261102-1147.json",
@@ -95,5 +95,9 @@
   "capture_requested": false,
   "capture_input_accepted": false,
   "any_running_task_process_observed": false,
-  "actual_tensor_payloads_verified": 771
+  "actual_tensor_payloads_verified": 771,
+  "terminal": true,
+  "deadline_closeout_receipt": "deadline-closeout-20261103.json",
+  "deadline_closeout_observed_utc": "2026-11-03T02:14:31.6194101+00:00",
+  "automation_delete_status": "deleted"
 }
