@@ -1,6 +1,6 @@
 {
-  "status": "capture_running_before_first_marker",
-  "updated_utc": "2026-11-04T02:08:42.485934+00:00",
+  "status": "capture_running_with_markers",
+  "updated_utc": "2026-11-04T02:53:05.771486+00:00",
   "deadline_utc": "2026-11-04T09:32:00Z",
   "run_name": "qwen32b-timing-input-v4",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4",
@@ -30,11 +30,17 @@
   "latest_server_identity": "capture-live-latest.json",
   "latest_windows_identity": "windows-live-latest.json",
   "latest_summary": {
-    "status": "running_before_first_marker",
-    "available_gib": 56.77272033691406,
-    "rss_gib": 6.802127838134766,
+    "status": "emitting_markers",
+    "available_gib": 57.76785659790039,
+    "rss_gib": 51.04122543334961,
     "swap_bytes": 0,
-    "marker_bytes": 0,
-    "failure_count": 0
+    "marker_bytes": 203090,
+    "failure_count": 0,
+    "elapsed_capture_seconds": 3774.0546593666077,
+    "host_cpu_ticks": {
+      "3284080": 4489,
+      "3284248": 370217,
+      "3284250": 282
+    }
   }
 }

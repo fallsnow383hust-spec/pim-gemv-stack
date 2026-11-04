@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-04T02:08:39.5543517Z",
+  "at": "2026-11-04T02:53:02.6582405Z",
   "invocation": "73f43b3bb5634308988a78056e37a4f3",
   "processes": [
     {
@@ -10,7 +10,7 @@
       "start_utc_ticks": "639293538062311054",
       "parent": 11488,
       "affinity": 4,
-      "rss": 23326720
+      "rss": 17747968
     },
     {
       "role": "ssh",
@@ -20,7 +20,7 @@
       "start_utc_ticks": "639293538063290242",
       "parent": 10376,
       "affinity": 4,
-      "rss": 13123584
+      "rss": 12427264
     }
   ],
   "frontend_identity_verified": true,
@@ -31,5 +31,43 @@
     }
   ],
   "transport_status": "receiving",
-  "streams": {}
+  "streams": {
+    "selected": {
+      "bytes": 838350871,
+      "sha256": "04193fc97e272ee5fdebe9788eb7f2fadf4b2442d1c417b77e9fbce1156c15e7",
+      "parts": [
+        {
+          "file": "selected-0000.gzpart",
+          "bytes": 134217728,
+          "sha256": "5a5e2bc39b418808f8f1b22b77861f0ebc9171f4ec7d49e16c26365ef38daf03"
+        },
+        {
+          "file": "selected-0001.gzpart",
+          "bytes": 134217728,
+          "sha256": "675c3bba4a2b703b2962e70e5e5ff221a788c5b65b08b0042235f458cd965b9e"
+        },
+        {
+          "file": "selected-0002.gzpart",
+          "bytes": 134217728,
+          "sha256": "f74186b2f6eea9824c959593660a5574380f329e9700ed4e320150b6cfb9a754"
+        },
+        {
+          "file": "selected-0003.gzpart",
+          "bytes": 134217728,
+          "sha256": "030ffc33736ca01d00cc3df18747f8a44ff5057237e048268f2e75a3ab248618"
+        },
+        {
+          "file": "selected-0004.gzpart",
+          "bytes": 134217728,
+          "sha256": "9d9a5378da78dbbf45863c681801f6204db7f1adacca6dd94be78018c151b829"
+        },
+        {
+          "file": "selected-0005.gzpart",
+          "bytes": 134217728,
+          "sha256": "599b4d11bb9375ce1f49cab3a11fc1813138594a201a7fc690e54e6d03f034e9"
+        }
+      ],
+      "frames": 23627
+    }
+  }
 }

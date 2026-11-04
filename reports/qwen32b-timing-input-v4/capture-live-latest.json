@@ -1,5 +1,5 @@
 {
-  "at": 1793758122.4859345,
+  "at": 1793760785.771486,
   "unit": {
     "LoadState": "loaded",
     "ActiveState": "active",
@@ -69,7 +69,7 @@
       "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/reference_round2.py --service ",
       "VmPeak": 264007680,
       "VmSize": 264007680,
-      "VmRSS": 24612864,
+      "VmRSS": 21667840,
       "VmSwap": 0,
       "affinity": [
         2
@@ -89,7 +89,7 @@
         ]
       },
       "cgroup": "/system.slice/pim-qwen32b-timing-input-v4.service",
-      "cpu_ticks": 75,
+      "cpu_ticks": 4489,
       "limits_as": [
         137438953472,
         137438953472
@@ -103,7 +103,7 @@
       "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/routing.json ",
       "VmPeak": 67377991680,
       "VmSize": 67377991680,
-      "VmRSS": 7254740992,
+      "VmRSS": 54761172992,
       "VmSwap": 0,
       "affinity": [
         2
@@ -114,7 +114,7 @@
         ]
       },
       "cgroup": "/system.slice/pim-qwen32b-timing-input-v4.service",
-      "cpu_ticks": 110872,
+      "cpu_ticks": 370217,
       "limits_as": [
         137438953472,
         137438953472
@@ -128,7 +128,7 @@
       "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 3284248 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -sample_layers 64 -inventory_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/inventory.json -t 4000000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/selected.fifo -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/routing.json ",
       "VmPeak": 288657408,
       "VmSize": 288657408,
-      "VmRSS": 24375296,
+      "VmRSS": 22257664,
       "VmSwap": 0,
       "affinity": [
         2
@@ -148,7 +148,7 @@
         ]
       },
       "cgroup": "/system.slice/pim-qwen32b-timing-input-v4.service",
-      "cpu_ticks": 81,
+      "cpu_ticks": 282,
       "limits_as": [
         137438953472,
         137438953472
@@ -162,7 +162,7 @@
     "memory.swap.current": "0"
   },
   "resources": {
-    "time": 1793758122.4760215,
+    "time": 1793760785.761765,
     "processes": [
       {
         "pid": 3284080,
@@ -172,7 +172,7 @@
         "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/reference_round2.py --service ",
         "VmPeak": 264007680,
         "VmSize": 264007680,
-        "VmRSS": 24612864,
+        "VmRSS": 21667840,
         "VmSwap": 0
       },
       {
@@ -183,7 +183,7 @@
         "command": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/routing.json ",
         "VmPeak": 67377991680,
         "VmSize": 67377991680,
-        "VmRSS": 7254740992,
+        "VmRSS": 54761172992,
         "VmSwap": 0
       },
       {
@@ -194,15 +194,15 @@
         "command": "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/intel64/pinrt/bin/pind -pid 3284248 -injection_mode 0 -t /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so -native_boundaries 1 -sample_layers 64 -inventory_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/inventory.json -t 4000000000 -o /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/selected.fifo -marker_output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/markers.jsonl -- /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode --model /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf --prompt-token-ids /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids --teacher-forcing-file /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids --expected-prompt-tokens 55 --warmup 1 --measured 1 --kv-cache-f32 --traced --output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/workload.json --routing-output /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/routing.json ",
         "VmPeak": 288657408,
         "VmSize": 288657408,
-        "VmRSS": 24375296,
+        "VmRSS": 22257664,
         "VmSwap": 0
       }
     ],
     "mem": {
       "MemTotal": 65817497600,
-      "MemAvailable": 60959244288
+      "MemAvailable": 62027763712
     },
-    "memory_current": 18550800384,
+    "memory_current": 60675932160,
     "swap_current": 0,
     "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n"
   },
@@ -213,10 +213,10 @@
       "tail": "tputs_max_per_seq = 1\nllama_context: n_ctx_seq (256) < n_ctx_train (32768) -- the full capacity of the model will not be utilized\nset_abort_callback: call\nllama_context:        CPU  output buffer size =     0.58 MiB\nllama_kv_cache: layer   0: dev = CPU\nllama_kv_cache: layer   1: dev = CPU\nllama_kv_cache: layer   2: dev = CPU\nllama_kv_cache: layer   3: dev = CPU\nllama_kv_cache: layer   4: dev = CPU\nllama_kv_cache: layer   5: dev = CPU\nllama_kv_cache: layer   6: dev = CPU\nllama_kv_cache: layer   7: dev = CPU\nllama_kv_cache: layer   8: dev = CPU\nllama_kv_cache: layer   9: dev = CPU\nllama_kv_cache: layer  10: dev = CPU\nllama_kv_cache: layer  11: dev = CPU\nllama_kv_cache: layer  12: dev = CPU\nllama_kv_cache: layer  13: dev = CPU\nllama_kv_cache: layer  14: dev = CPU\nllama_kv_cache: layer  15: dev = CPU\nllama_kv_cache: layer  16: dev = CPU\nllama_kv_cache: layer  17: dev = CPU\nllama_kv_cache: layer  18: dev = CPU\nllama_kv_cache: layer  19: dev = CPU\nllama_kv_cache: layer  20: dev = CPU\nllama_kv_cache: layer  21: dev = CPU\nllama_kv_cache: layer  22: dev = CPU\nllama_kv_cache: layer  23: dev = CPU\nllama_kv_cache: layer  24: dev = CPU\nllama_kv_cache: layer  25: dev = CPU\nllama_kv_cache: layer  26: dev = CPU\nllama_kv_cache: layer  27: dev = CPU\nllama_kv_cache: layer  28: dev = CPU\nllama_kv_cache: layer  29: dev = CPU\nllama_kv_cache: layer  30: dev = CPU\nllama_kv_cache: layer  31: dev = CPU\nllama_kv_cache: layer  32: dev = CPU\nllama_kv_cache: layer  33: dev = CPU\nllama_kv_cache: layer  34: dev = CPU\nllama_kv_cache: layer  35: dev = CPU\nllama_kv_cache: layer  36: dev = CPU\nllama_kv_cache: layer  37: dev = CPU\nllama_kv_cache: layer  38: dev = CPU\nllama_kv_cache: layer  39: dev = CPU\nllama_kv_cache: layer  40: dev = CPU\nllama_kv_cache: layer  41: dev = CPU\nllama_kv_cache: layer  42: dev = CPU\nllama_kv_cache: layer  43: dev = CPU\nllama_kv_cache: layer  44: dev = CPU\nllama_kv_cache: layer  45: dev = CPU\nllama_kv_cache: layer  46: dev = CPU\nllama_kv_cache: layer  47: dev = CPU\nllama_kv_cache: layer  48: dev = CPU\nllama_kv_cache: layer  49: dev = CPU\nllama_kv_cache: layer  50: dev = CPU\nllama_kv_cache: layer  51: dev = CPU\nllama_kv_cache: layer  52: dev = CPU\nllama_kv_cache: layer  53: dev = CPU\nllama_kv_cache: layer  54: dev = CPU\nllama_kv_cache: layer  55: dev = CPU\nllama_kv_cache: layer  56: dev = CPU\nllama_kv_cache: layer  57: dev = CPU\nllama_kv_cache: layer  58: dev = CPU\nllama_kv_cache: layer  59: dev = CPU\nllama_kv_cache: layer  60: dev = CPU\nllama_kv_cache: layer  61: dev = CPU\nllama_kv_cache: layer  62: dev = CPU\nllama_kv_cache: layer  63: dev = CPU\nllama_kv_cache:        CPU KV buffer size =   128.00 MiB\nllama_kv_cache: size =  128.00 MiB (   256 cells,  64 layers,  1/1 seqs), K (f32):   64.00 MiB, V (f32):   64.00 MiB\nllama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128\nllama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128\nllama_context: enumerating backends\nllama_context: backend_ptrs.size() = 1\nsched_reserve: reserving ...\nsched_reserve: max_nodes = 6168\nsched_reserve: reserving full memory module\nsched_reserve: worst-case: n_tokens = 55, n_seqs = 1, n_outputs = 1\nresolve_fused_ops: resolving fused DeepSeek V4 HC support:\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\nresolve_fused_ops: fused DeepSeek V4 HC pre enabled\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\nresolve_fused_ops: fused DeepSeek V4 HC comb enabled\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\nresolve_fused_ops: fused DeepSeek V4 HC post enabled\ngraph_reserve: reserving a graph for ubatch with n_tokens =   55, n_seqs =  1, n_outputs =   55\ngraph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1\ngraph_reserve: reserving a graph for ubatch with n_tokens =   55, n_seqs =  1, n_outputs =   55\nsched_reserve:        CPU compute buffer size =    34.05 MiB\nsched_reserve: graph nodes  = 2502\nsched_reserve: graph splits = 1\nsched_reserve: reserve took 1145.91 ms, sched copies = 1\n"
     },
     "qwen32b-first-v1/markers.jsonl": {
-      "bytes": 0,
-      "tail": ""
+      "bytes": 203090,
+      "tail": ",\"cpu_instruction_index\":535580053,\"core_id\":2,\"thread_id\":0,\"invocation_id\":483}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":568760199,\"cpu_instruction_index\":535590279,\"core_id\":2,\"thread_id\":0,\"invocation_id\":484,\"matrix_va\":133364664248256,\"vector_va\":932163056,\"result_va\":133358066274464,\"m\":5120,\"k\":1024,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":568826585,\"cpu_instruction_index\":535651545,\"core_id\":2,\"thread_id\":0,\"invocation_id\":484}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":570568677,\"cpu_instruction_index\":537393637,\"core_id\":2,\"thread_id\":0,\"invocation_id\":485,\"matrix_va\":133364674734016,\"vector_va\":932163056,\"result_va\":133358066049184,\"m\":5120,\"k\":5120,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":570900407,\"cpu_instruction_index\":537699767,\"core_id\":2,\"thread_id\":0,\"invocation_id\":485}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":570932679,\"cpu_instruction_index\":537732039,\"core_id\":2,\"thread_id\":0,\"invocation_id\":486,\"matrix_va\":133364097992640,\"vector_va\":932163056,\"result_va\":133358067175584,\"m\":5120,\"k\":27648,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":572723801,\"cpu_instruction_index\":539384921,\"core_id\":2,\"thread_id\":0,\"invocation_id\":486}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":572732730,\"cpu_instruction_index\":539393850,\"core_id\":2,\"thread_id\":0,\"invocation_id\":487,\"matrix_va\":133364381108160,\"vector_va\":932163056,\"result_va\":133358073258144,\"m\":5120,\"k\":27648,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":574523852,\"cpu_instruction_index\":541046732,\"core_id\":2,\"thread_id\":0,\"invocation_id\":487}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":574618172,\"cpu_instruction_index\":541141052,\"core_id\":2,\"thread_id\":0,\"invocation_id\":488,\"matrix_va\":133363814877120,\"vector_va\":932163056,\"result_va\":133358063796384,\"m\":27648,\"k\":5120,\"ldm_elements\":27648,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":576386062,\"cpu_instruction_index\":542770702,\"core_id\":2,\"thread_id\":0,\"invocation_id\":488}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":576418334,\"cpu_instruction_index\":542802974,\"core_id\":2,\"thread_id\":0,\"invocation_id\":489,\"matrix_va\":133365702428608,\"vector_va\":932163056,\"result_va\":133358066049184,\"m\":5120,\"k\":5120,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":576750064,\"cpu_instruction_index\":543109104,\"core_id\":2,\"thread_id\":0,\"invocation_id\":489}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":576777958,\"cpu_instruction_index\":543136998,\"core_id\":2,\"thread_id\":0,\"invocation_id\":490,\"matrix_va\":133365754861504,\"vector_va\":932163056,\"result_va\":133358066049184,\"m\":5120,\"k\":1024,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":576844344,\"cpu_instruction_index\":543198264,\"core_id\":2,\"thread_id\":0,\"invocation_id\":490}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":576854570,\"cpu_instruction_index\":543208490,\"core_id\":2,\"thread_id\":0,\"invocation_id\":491,\"matrix_va\":133365639493568,\"vector_va\":932163056,\"result_va\":133358066274464,\"m\":5120,\"k\":1024,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":576920956,\"cpu_instruction_index\":543269756,\"core_id\":2,\"thread_id\":0,\"invocation_id\":491}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":578663048,\"cpu_instruction_index\":545011848,\"core_id\":2,\"thread_id\":0,\"invocation_id\":492,\"matrix_va\":133365649979328,\"vector_va\":932163056,\"result_va\":133358066049184,\"m\":5120,\"k\":5120,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n{\"event\":\"PIM_GEMV_END\",\"seq\":578994778,\"cpu_instruction_index\":545317978,\"core_id\":2,\"thread_id\":0,\"invocation_id\":492}\n{\"event\":\"PIM_GEMV_BEGIN\",\"seq\":579027050,\"cpu_instruction_index\":545350250,\"core_id\":2,\"thread_id\":0,\"invocation_id\":493,\"matrix_va\":133365073237952,\"vector_va\":932163056,\"result_va\":133358067175584,\"m\":5120,\"k\":27648,\"ldm_elements\":5120,\"accumulator_pairs\":4,\"beta\":0,\"result_dtype\":\"fp32\"}\n"
     }
   },
   "external_python_bridges": [],
-  "stage": "running_before_first_marker"
+  "stage": "emitting_markers"
 }

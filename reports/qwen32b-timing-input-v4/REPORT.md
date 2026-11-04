@@ -2,6 +2,12 @@
 
 用户于 11 月 4 日北京时间 09:32 授权“同意新开 8 小时，先排障再采集”。保守按该分钟起计，截止 **17:32**，准备、短测试、认证、等待、采集和验收均计入。[授权](AUTHORIZATION.json)
 
+最新阶段（10:48–10:49）：已监测到真实 `ROI_BEGIN`、`DECODE_BEGIN(decode_index=0)` 和持续产生的 PIM GEMV 调用标记，进入预热解码采集。10:49 的小 marker 文件快照有 425 次 begin、424 次 end；采集正在写入，不能按完整结果解释这些中间计数。[首次 marker 现场](first-markers-observed.json)
+
+原 Linux/Windows 身份均匹配，无交换或新失败。10:48 服务器任务 RSS 39.16 GiB、整机可用 57.40 GiB，无固定任务 RAM 配额；这些是主机资源读数，不是 PIM 性能数据。Windows 该时刻只收到 gzip 头部 10 字节，尚无完整轨迹、输入审计或重放结论。未重启任何采集进程。
+
+10:53 补充：Windows 传输状态仍为 `receiving`，已累计接收 **838,350,871 字节**压缩流，6 个已封存块均为 128 MiB，另有正在写入的块；数据已经实际传回。相同时段服务身份不变，marker 文件为 203,090 字节，任务 RSS 51.04 GiB、整机可用 57.77 GiB，交换为 0、无失败。尚未收到完整流结束标记或启动输入审计。[最新服务器现场](capture-live-latest.json) · [最新 Windows 现场](windows-live-latest.json)
+
 北京时间 **09:50:11 已启动唯一真实采集**。交互 sudo 认证完成，接收器与服务握手、唯一请求均已核验。09:52–09:53 独立检查实际 Linux `/proc` 和 Windows CIM 身份：控制器、解码与 Pin 辅助进程都在本轮系统 cgroup、CPU 2；Windows 接收器及 SSH 的完整命令、创建 ticks、StartTime ticks 和亲和性与握手回执相符。没有服务外 Python 传输桥。[服务器现场](capture-live.json) · [Windows 现场](windows-live.json) · [唯一请求](capture-request-receipt.json)
 
 该现场服务器可用内存 56.34 GiB，任务 RSS 合计 2.51 GiB，交换为 0、无失败记录。仍在首个采集标记之前，markers 为 0 字节；接收器已连接但尚无轨迹数据帧。不能据此称为输入已完整。采集本身最多到 15:50:11，全部工作的原截止仍为 17:32。
