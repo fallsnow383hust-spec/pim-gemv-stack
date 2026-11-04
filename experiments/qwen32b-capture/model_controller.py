@@ -52,7 +52,7 @@ def snapshot(storage=False, *, observe_task_ram=False):
     r=resources(CG);seen={p['pid'] for p in r['processes']}
     limits={n:(CG/n).read_text().strip() for n in ['memory.high','memory.max','memory.swap.max']}
     if observe_task_ram:
-        assert ROOT.name=='qwen32b-timing-input-v3' and CG.name=='pim-qwen32b-timing-input-v3.service'
+        assert ROOT.name in ('qwen32b-timing-input-v3','qwen32b-timing-input-v4') and CG.name=='pim-'+ROOT.name+'.service'
     expected={'memory.high':'max' if observe_task_ram else str(6*GIB),
               'memory.max':'max' if observe_task_ram else str(7*GIB),'memory.swap.max':'0'}
     assert limits==expected,'cgroup limits changed'

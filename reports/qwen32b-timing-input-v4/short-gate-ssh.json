@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "fixture_only": true,
+  "loads_model": false,
+  "at": 1793756744.33257,
+  "plaintext_bytes": 262144,
+  "compressed_bytes": 2349,
+  "ssh_exit": 0,
+  "receiver_ssh_pid": 58728,
+  "server": {
+    "result": {
+      "status": "complete",
+      "at": 1793756747.9328606,
+      "streams": {
+        "selected": {
+          "frames": 2,
+          "plain_bytes": 262144,
+          "plain_sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9",
+          "gzip_bytes": 2349,
+          "gzip_sha256": "07a7345fa8c60dcc5a71f4627ca6cf25d3c63f8c897464e88860cf7e6bc57b9b"
+        }
+      }
+    },
+    "identity": {
+      "pid": 3281828,
+      "start_ticks": 196755142,
+      "pgid": 3281828,
+      "sid": 3281828,
+      "command": "python3 -B - ",
+      "VmPeak": 253333504,
+      "VmSize": 186208256,
+      "VmRSS": 22118400,
+      "VmSwap": 0
+    },
+    "plain_sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9"
+  },
+  "admission": {
+    "endpoint": {
+      "controller_pid": 3281828,
+      "invocation_id": "ssh-short-gate",
+      "transport": "service-loopback-v1",
+      "token_sha256": "a7ac0c835d589cca3a124c3450cec7cb91b783525904d3d67a5cb83a700cd719",
+      "address": "127.0.0.1",
+      "port": 35755,
+      "deadline": 1793756833.455104,
+      "created": 1793756747.6551938
+    },
+    "identity": {
+      "pid": 3281828,
+      "start_ticks": 196755142,
+      "pgid": 3281828,
+      "sid": 3281828,
+      "command": "python3 -B - ",
+      "VmPeak": 177815552,
+      "VmSize": 110723072,
+      "VmRSS": 21876736,
+      "VmSwap": 0
+    }
+  },
+  "receiver_status": "complete",
+  "source_sha256": {
+    "stream_bridge": "131d9a71f5464def9206e3a57a4521ebaa6a69c874f75be05aff5811971d281e",
+    "service_transport": "a08531fc6bc7eba6167d62a1e713c6fec7faba44a1fc12faa21c93d1fed311c9",
+    "receive_stream": "a8a5faa0dc118ecadfbfacba56de58c058e8909483163bd78e542470c3386974",
+    "gate_service_transport": "b6afc115ba40b076202830885053aaae60cdefd4b9772f335e42486b584189d5"
+  }
+}

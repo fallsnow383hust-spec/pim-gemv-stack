@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "started": 1793756744.0377629,
+  "local_pid": 15792,
+  "label": "small-service-stream",
+  "streams": {
+    "selected": {
+      "bytes": 2349,
+      "sha256": "07a7345fa8c60dcc5a71f4627ca6cf25d3c63f8c897464e88860cf7e6bc57b9b",
+      "parts": [
+        {
+          "file": "selected-0000.gzpart",
+          "bytes": 2349,
+          "sha256": "07a7345fa8c60dcc5a71f4627ca6cf25d3c63f8c897464e88860cf7e6bc57b9b"
+        }
+      ],
+      "frames": 2
+    }
+  },
+  "ssh_pid": 58728,
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "-o",
+    "ExitOnForwardFailure=yes",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "-W",
+    "127.0.0.1:35755",
+    "pim-server"
+  ],
+  "handshake": {
+    "protocol": "qwen32b-gzip-frames-v1",
+    "streams": [
+      "selected"
+    ],
+    "queue_max_bytes": 16777216,
+    "controller_pid": 3281828,
+    "invocation_id": "ssh-short-gate",
+    "transport": "service-loopback-v1",
+    "token_sha256": "a7ac0c835d589cca3a124c3450cec7cb91b783525904d3d67a5cb83a700cd719"
+  },
+  "resource": {
+    "at": 1793756744.3101969,
+    "pid": 15792,
+    "available": 7766806528,
+    "rss": 22552576,
+    "peak_rss": 22634496,
+    "disk_free": 685962936320
+  },
+  "updated": 1793756744.310729,
+  "ended": 1793756744.3269477,
+  "footer": {
+    "status": "complete",
+    "streams": {
+      "selected": {
+        "frames": 2,
+        "plain_bytes": 262144,
+        "plain_sha256": "2312394bd99545d9de131c24efb781e765ac1aec243f2ed9347597a793a415e9",
+        "gzip_bytes": 2349,
+        "gzip_sha256": "07a7345fa8c60dcc5a71f4627ca6cf25d3c63f8c897464e88860cf7e6bc57b9b"
+      }
+    },
+    "errors": []
+  }
+}

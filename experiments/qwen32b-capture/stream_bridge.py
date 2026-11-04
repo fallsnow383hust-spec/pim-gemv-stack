@@ -26,6 +26,11 @@ def main():
     identity=proc(os.getpid());identity['affinity']=sorted(os.sched_getaffinity(0))
     identity_path=root/'bridge-identity.json';temporary=root/'bridge-identity.json.tmp'
     temporary.write_text(json.dumps(identity,indent=2)+'\n');temporary.replace(identity_path)
+    stream_to(root,names,sys.stdout.buffer)
+
+
+def stream_to(root,names,output,*,handshake_context=None):
+    """The same frame stream, optionally hosted by the controller itself."""
     q=queue.Queue(maxsize=128) # each item <=128 KiB: <=16 MiB queue
     results={};errors=[]
     def reader(sid,name):
@@ -45,9 +50,11 @@ def main():
         finally:q.put((sid,-1,b''))
     for sid,name in enumerate(names):threading.Thread(target=reader,args=(sid,name),daemon=True).start()
     def emit(sid,seq,data):
-        sys.stdout.buffer.write(FRAME.pack(sid,seq,len(data),hashlib.sha256(data).digest()))
-        sys.stdout.buffer.write(data);sys.stdout.buffer.flush()
-    emit(254,0,json.dumps(dict(protocol='qwen32b-gzip-frames-v1',streams=names,queue_max_bytes=16*1024*1024)).encode())
+        output.write(FRAME.pack(sid,seq,len(data),hashlib.sha256(data).digest()))
+        output.write(data);output.flush()
+    handshake=dict(protocol='qwen32b-gzip-frames-v1',streams=names,queue_max_bytes=16*1024*1024)
+    if handshake_context:handshake.update(handshake_context)
+    emit(254,0,json.dumps(handshake).encode())
     ended=0
     while ended<len(names):
         sid,seq,data=q.get()
@@ -55,6 +62,7 @@ def main():
         emit(sid,seq,data)
     emit(255,0,json.dumps(dict(status='failed' if errors else 'complete',streams=results,errors=errors)).encode())
     if errors:raise SystemExit(2)
+    return results
 
 
 if __name__=='__main__':main()

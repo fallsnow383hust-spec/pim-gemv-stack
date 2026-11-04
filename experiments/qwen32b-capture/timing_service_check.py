@@ -9,8 +9,9 @@ import subprocess
 import sys
 import time
 
-SERVER_RAM = sys.argv[-1:] == ["--server-ram"]
-RUN_NAME = {"--server-ram": "qwen32b-timing-input-v3", "--windows-archive": "qwen32b-timing-input-v2"}.get(sys.argv[-1], "qwen32b-timing-input-v1")
+SERVICE_STREAM = sys.argv[-1:] == ["--service-stream"]
+SERVER_RAM = SERVICE_STREAM or sys.argv[-1:] == ["--server-ram"]
+RUN_NAME = {"--service-stream":"qwen32b-timing-input-v4","--server-ram": "qwen32b-timing-input-v3", "--windows-archive": "qwen32b-timing-input-v2"}.get(sys.argv[-1], "qwen32b-timing-input-v1")
 RUN = Path("/home/xfy/projects/pim-gemv-stack-stage512-20260927") / RUN_NAME
 UNIT = "pim-" + RUN_NAME + ".service"
 DEST = RUN / "qwen32b-first-v1"
@@ -34,6 +35,9 @@ def live(identity, argv):
 def main():
     assert __debug__
     sys.path.insert(0, str(RUN))
+    from datetime import datetime
+    from timing_profile import deadline_for
+    deadline=datetime.fromisoformat(deadline_for(RUN_NAME)).timestamp()
     mode = sys.argv[1]
     fields = "LoadState,ActiveState,SubState,MainPID,InvocationID,ControlGroup"
     out = subprocess.check_output(["systemctl","show",UNIT,"-p",fields],text=True)
@@ -42,7 +46,8 @@ def main():
     failures += [n for n in ("model-stage-guard-failure.json", "qwen32b-capture/failure.json") if (RUN/n).exists()]
     report = {"unit":unit, "at":time.time(), "once":(RUN/"capture.once").exists(),
               "controller_recorded":(RUN/"controller-identity.json").is_file(),
-              "expired":time.time() >= 1793708580, "failures":failures,
+              "expired":time.time() >= deadline, "failures":failures,
+              "listener_ready":(RUN/"transport-listener.json").exists(),
               "requested":(RUN/"capture-request.json").exists()}
     if mode == "state":
         print(json.dumps(report))
@@ -83,6 +88,14 @@ def main():
     assert auth["run_name"] == RUN.name and auth["system_unit"] == UNIT
     if SERVER_RAM:
         assert auth["server_task_ram_policy"]=="observe_only" and auth["host_available_min_gib"]==32
+    if SERVICE_STREAM:
+        listener=read(RUN/"transport-listener.json")
+        assert listener["address"]=="127.0.0.1" and 1024<=listener["port"]<=65535
+        assert listener["controller_pid"]==pid and listener["invocation_id"]==unit["InvocationID"]
+        assert listener["deadline"]==deadline and listener["token_sha256"]==auth["transport_token_sha256"]
+        assert listener["transport"]==auth["transport_mode"]=="service-loopback-v1"
+        assert not (DEST/"bridge-identity.json").exists()
+        report["listener"]=listener
     bargv=["python3","-B",str(RUN/"stream_bridge.py"),str(DEST),"selected"]
     matches=[]
     for p in Path("/proc").glob("[0-9]*/cmdline"):
@@ -94,10 +107,18 @@ def main():
             matches.append(int(p.parent.name))
     if mode == "ready":
         assert not matches and not (DEST/"bridge-identity.json").exists()
+        if SERVICE_STREAM:assert not (RUN/"transport-connected.json").exists()
     else:
         assert unit["InvocationID"]==sys.argv[2]
-        bridge=live(read(DEST/"bridge-identity.json"),bargv)
-        assert matches==[bridge["pid"]]
+        if SERVICE_STREAM:
+            connected=read(RUN/"transport-connected.json")
+            assert all(connected[k]==listener[k] for k in listener)
+            assert not matches and not (RUN/"transport-result.json").exists()
+            bridge=controller
+            report["connected"]=connected
+        else:
+            bridge=live(read(DEST/"bridge-identity.json"),bargv)
+            assert matches==[bridge["pid"]]
         if not SERVER_RAM:
             assert controller["VmRSS"] + bridge["VmRSS"] + (32<<20) < 8<<30
         request=dict(scope="timing-input-v1",run_name=RUN.name,invocation_id=unit["InvocationID"],
@@ -106,7 +127,7 @@ def main():
         tmp=RUN/"capture-request.prepared.json"
         with tmp.open("x") as f:
             json.dump(request,f);f.flush();os.fsync(f.fileno())
-        assert time.time() < 1793708580, "capture deadline expired"
+        assert time.time() < deadline, "capture deadline expired"
         os.link(tmp,RUN/"capture-request.json")
         report["requested"] = True
         report.update(bridge=bridge,request=request,request_sha256=hashlib.sha256(tmp.read_bytes()).hexdigest())

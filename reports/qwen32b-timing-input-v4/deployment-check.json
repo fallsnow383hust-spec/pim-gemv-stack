@@ -1,0 +1,99 @@
+{
+  "at": 1793756875.5568416,
+  "remote_sha256": {
+    "reference_round2.py": "095e110db7c379566c71b172224aa63db7f1c242503f7c85352bca83cd46c191",
+    "model_controller.py": "23fce9b6c92040120f5d5b7df606f42ea01a8b8dce7e0c3e3b6bda20183833cb",
+    "reference_memory_probe.py": "5ec5d655cd0c0bc0c9df78e6e983389a19c319c4e47af900379f5e6492e4b3a5",
+    "timing_profile.py": "7373f7ebb97b0509231a132fcb3a17160b024bc3dc55a0b2c214af4e9e748d6c",
+    "timing_input.py": "51a440322300020db5e2d28f46d3a05810d978dafb9b4806a87b028af60a71ec",
+    "stream_bridge.py": "131d9a71f5464def9206e3a57a4521ebaa6a69c874f75be05aff5811971d281e",
+    "service_transport.py": "a08531fc6bc7eba6167d62a1e713c6fec7faba44a1fc12faa21c93d1fed311c9",
+    "gate_probe.py": "281ab4d1b1e5c03a790303d0e5729d6e9f6763b868bd4a2963ed7d6cb9cd3815",
+    "model_transfer_protocol.py": "7be2e9ea1a69620012b0a4140d71974e8bf85fef0be746b295ffd8f3c8d88491",
+    "AUTHORIZATION.json": "a13cac4c6cdc6bc411f0796195c8942ac71574ec69c3d3565194f5a43d44f229",
+    "transport-secret.bin": "b04a80ca695a079f77896570a0f010f4d41146f494e9aa3ef4bd6864a39b06d5"
+  },
+  "check": 0,
+  "output": {
+    "unit": "pim-qwen32b-timing-input-v4.service",
+    "used_bytes_old": 65859878785,
+    "deadline": 1793784720.0,
+    "args": [
+      "/usr/bin/systemd-run",
+      "--system",
+      "--unit=pim-qwen32b-timing-input-v4.service",
+      "--collect",
+      "--service-type=exec",
+      "--uid=1001",
+      "--gid=1001",
+      "-p",
+      "NoNewPrivileges=yes",
+      "-p",
+      "MemoryAccounting=yes",
+      "-p",
+      "MemoryHigh=infinity",
+      "-p",
+      "MemoryMax=infinity",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "CPUAffinity=2",
+      "-p",
+      "LimitAS=137438953472",
+      "-p",
+      "LimitCORE=0",
+      "-p",
+      "TasksMax=64",
+      "-p",
+      "KillMode=control-group",
+      "-p",
+      "TimeoutStopSec=4",
+      "-p",
+      "OOMPolicy=kill",
+      "-p",
+      "Restart=no",
+      "-p",
+      "RuntimeMaxSec=27844",
+      "-p",
+      "WorkingDirectory=/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4",
+      "/usr/bin/python3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/reference_round2.py",
+      "--service"
+    ]
+  },
+  "stderr": "",
+  "prior_units": {
+    "pim-qwen32b-rss-20261103.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    },
+    "pim-qwen32b-timing-input-v1.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    },
+    "pim-qwen32b-timing-input-v2.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    },
+    "pim-qwen32b-timing-input-v3.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    },
+    "pim-qwen32b-timing-input-v4.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0"
+    }
+  },
+  "prior_processes": []
+}

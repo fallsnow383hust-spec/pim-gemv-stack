@@ -1,13 +1,14 @@
 # Attach to the existing system unit. The operator entry point can also start it once.
-param([switch]$StartIfAbsent, [switch]$WindowsArchive, [switch]$ServerRam)
+param([switch]$StartIfAbsent, [switch]$WindowsArchive, [switch]$ServerRam, [switch]$ServiceStream)
 
 $ErrorActionPreference = 'Stop'
 $project = 'C:\pim_gemv'
-if ($WindowsArchive -and $ServerRam) { throw 'Choose one capture run' }
-$runName = if ($ServerRam) { 'qwen32b-timing-input-v3' } elseif ($WindowsArchive) { 'qwen32b-timing-input-v2' } else { 'qwen32b-timing-input-v1' }
+if (@(@($WindowsArchive,$ServerRam,$ServiceStream) | Where-Object { $_ }).Count -gt 1) { throw 'Choose one capture run' }
+$runName = if ($ServiceStream) { 'qwen32b-timing-input-v4' } elseif ($ServerRam) { 'qwen32b-timing-input-v3' } elseif ($WindowsArchive) { 'qwen32b-timing-input-v2' } else { 'qwen32b-timing-input-v1' }
 $profileOptions = @()
 if ($WindowsArchive) { $profileOptions = @('--windows-archive') }
 if ($ServerRam) { $profileOptions = @('--server-ram') }
+if ($ServiceStream) { $profileOptions = @('--service-stream') }
 $out = Join-Path $project "reports\$runName"
 $python = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
 $profileScript = 'C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py'
@@ -56,7 +57,8 @@ if ($state.requested) {
     }
     exit 0
 }
-if ($state.expired -or [DateTime]::UtcNow -ge [DateTimeOffset]::Parse('2026-11-03T12:23:00Z').UtcDateTime) { throw 'Capture deadline expired (20:23 Beijing time)' }
+$deadline = if ($ServiceStream) { '2026-11-04T09:32:00Z' } else { '2026-11-03T12:23:00Z' }
+if ($state.expired -or [DateTime]::UtcNow -ge [DateTimeOffset]::Parse($deadline).UtcDateTime) { throw "Capture deadline expired ($deadline)" }
 if ((Test-Path -LiteralPath (Join-Path $out 'receiver-admission.json')) -or (Test-Path -LiteralPath $transport)) {
     throw 'A receiver was already admitted. Inspect its handshake and request before continuing.'
 }
@@ -67,7 +69,7 @@ if ($StartIfAbsent -and $state.unit.LoadState -eq 'not-found' -and $state.unit.A
 }
 if ($state.unit.ActiveState -ne 'active') { throw "Cannot attach: server is $($state.unit.ActiveState), once marker=$($state.once)." }
 $initEnd = [DateTime]::UtcNow.AddSeconds(30)
-while ((-not $state.once -or -not $state.controller_recorded) -and [DateTime]::UtcNow -lt $initEnd) {
+while ((-not $state.once -or -not $state.controller_recorded -or ($ServiceStream -and -not $state.listener_ready)) -and [DateTime]::UtcNow -lt $initEnd) {
     Start-Sleep -Seconds 1
     $state = Remote-State 'state'
     if ($state.unit.ActiveState -ne 'active' -or $state.failures.Count) { throw 'Controller initialization failed' }
@@ -91,9 +93,13 @@ do {
 if ($t.status -ne 'receiving' -or $t.local_pid -ne $p.Id -or $t.handshake.protocol -ne 'qwen32b-gzip-frames-v1' -or ($t.handshake.streams -join ',') -ne 'selected' -or $t.handshake.queue_max_bytes -ne 16777216) { throw 'Selected-only handshake failed' }
 $r = Identity $p.Id ('"' + $python + '" ' + $receiverArgs)
 $cmd = 'ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server "python3 -B ' + $serverRoot + '/stream_bridge.py ' + $serverRoot + '/qwen32b-first-v1 selected"'
+if ($ServiceStream) {
+    $cmd = 'ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -W 127.0.0.1:' + $ready.listener.port + ' pim-server'
+}
 $s = Identity $t.ssh_pid $cmd
 if ($s.parent -ne $r.pid) { throw 'SSH parent mismatch' }
 Save-NewJson 'handshake-verified.json' @{receiver=$r;ssh=$s;handshake=$t.handshake;invocation=$ready.unit.InvocationID}
+if ($ServiceStream -and ($t.handshake.invocation_id -cne $ready.unit.InvocationID -or $t.handshake.token_sha256 -cne $ready.listener.token_sha256)) { throw 'Wrong service stream identity' }
 $ack = Remote-State ('request ' + $ready.unit.InvocationID)
 Save-NewJson 'capture-request-receipt.json' $ack
 Write-Output 'Capture requested. This window will wait for the single receiver and audit the result.'

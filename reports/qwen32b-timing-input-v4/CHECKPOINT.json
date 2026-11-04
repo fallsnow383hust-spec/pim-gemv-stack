@@ -1,0 +1,28 @@
+{
+  "status": "capture_running_before_first_marker",
+  "updated_utc": "2026-11-04T01:53:04Z",
+  "deadline_utc": "2026-11-04T09:32:00Z",
+  "run_name": "qwen32b-timing-input-v4",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4",
+  "system_unit": "pim-qwen32b-timing-input-v4.service",
+  "invocation": "73f43b3bb5634308988a78056e37a4f3",
+  "capture_started": 1793757011.7168267,
+  "capture_deadline_epoch": 1793778611.7168267,
+  "server_identity": "capture-live.json",
+  "windows_identity": "handshake-verified.json",
+  "current_receiver": "qwen32b-first-v1-transport.json",
+  "operator_frontend": "frontend-reopen1.json",
+  "ram_policy": "observe_only; no fixed task/Windows memory quota",
+  "numeric_gate_required": false,
+  "real_capture_attempts": 1,
+  "trace_accepted": false,
+  "replay_started": false,
+  "prohibited": [
+    "restarting service/model/receiver/capture",
+    "reading transport-secret.bin into logs",
+    "scanning old model or trace",
+    "formal timing matrix",
+    "extending deadline automatically"
+  ],
+  "next_action": "Monitor existing identities. After completed transport and clean native exit, existing frontend collects bounded evidence and audits once; preserve any failure without recapture."
+}

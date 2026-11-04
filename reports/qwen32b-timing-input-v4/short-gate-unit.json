@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "tests": 8,
+  "skips": 0,
+  "output": "test_cgroup_swap_is_retained_even_without_swapped_live_process (test_capture_task_ram.CaptureMemoryTests.test_cgroup_swap_is_retained_even_without_swapped_live_process) ... ok\ntest_corrected_capture_observes_task_rss_and_retains_host_reserve (test_capture_task_ram.CaptureMemoryTests.test_corrected_capture_observes_task_rss_and_retains_host_reserve) ... ok\ntest_external_bridge_trigger_is_kept_when_later_read_is_clean (test_capture_task_ram.CaptureMemoryTests.test_external_bridge_trigger_is_kept_when_later_read_is_clean) ... ok\ntest_separate_guard_failures_do_not_overwrite_receipts (test_capture_task_ram.CaptureMemoryTests.test_separate_guard_failures_do_not_overwrite_receipts) ... ok\ntest_authenticated_stream_matches_payload_and_preserves_limits (test_service_transport.ServiceTransportTests.test_authenticated_stream_matches_payload_and_preserves_limits) ... ok\ntest_disconnect_is_detected_while_capture_has_not_written (test_service_transport.ServiceTransportTests.test_disconnect_is_detected_while_capture_has_not_written) ... ok\ntest_no_second_reader_after_authentication (test_service_transport.ServiceTransportTests.test_no_second_reader_after_authentication) ... ok\ntest_wrong_token_does_not_consume_the_single_stream (test_service_transport.ServiceTransportTests.test_wrong_token_does_not_consume_the_single_stream) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.009s\n\nOK\n",
+  "at": 1793756668.2138138,
+  "loads_model": false,
+  "changes_server_service": false,
+  "source_sha256": {
+    "local_common.py": "0153b83692350de0037672e3eccc640e8b9b3f5e6741d4135c3d1606bcd226e0",
+    "receive_stream.py": "a8a5faa0dc118ecadfbfacba56de58c058e8909483163bd78e542470c3386974",
+    "stream_bridge.py": "131d9a71f5464def9206e3a57a4521ebaa6a69c874f75be05aff5811971d281e",
+    "service_transport.py": "a08531fc6bc7eba6167d62a1e713c6fec7faba44a1fc12faa21c93d1fed311c9",
+    "model_controller.py": "23fce9b6c92040120f5d5b7df606f42ea01a8b8dce7e0c3e3b6bda20183833cb",
+    "test_capture_task_ram.py": "5fd58996c505fa191cb8aa0d08296b1381ee2e20f4d0ae719701e36f87f1f83e",
+    "test_service_transport.py": "22c5c917673b655ff83f61e7bf569b3e42ea98f704a119730a3a47520daedf20"
+  }
+}

@@ -1,0 +1,19 @@
+# 在新 8 小时窗口内验证并使用服务内传输
+
+用户要求获得真实 32B GEMV 指令和访存地址，作为抽象 PIM 时序重放的输入；本轮不要求 logits 数值认证，也不新增正式时序矩阵。11 月 4 日北京时间 09:32 用户确认“同意新开 8 小时，先排障再采集”。保守从该分钟起计，到 **17:32** 截止，准备、认证、等待、真实采集和验收均计入；仅允许一次真实采集，单次最多 6 小时。[本轮授权](../../reports/qwen32b-timing-input-v4/AUTHORIZATION.json)
+
+此前 v3 的服务器传输桥由 SSH 单独启动，位于登录会话的 cgroup；解码和控制器位于系统服务。资源检查汇总两者，但服务的禁止交换约束只覆盖服务内进程。旧失败没有保存实际触发样本，因此无法追溯认定是哪一个进程发生了交换，不能把本次结构调整说成已证明的旧故障根因修复。v3 的失败、空轨迹和 once 均保留。
+
+本次将原来的 FIFO 读取、gzip 和带摘要的分帧发送放入系统服务控制器的线程，队列仍最多 16 MiB。Windows 使用 SSH 的 TCP 转发连接服务的本机回环端口，服务器不再额外启动服务外的 Python 传输桥。连接要通过本轮随机令牌、服务 invocation 和控制器 PID 核验，只接受一个读取者；令牌文件不提交 Git。保持原有数据帧、选层与连续窗口；每块最多 128 MiB，历史保留数据与新 trace 合计仍小于 8 GiB。小链路测试的 2,349 字节也计入该总量。
+
+服务器任务与 Windows 接收、审计均沿用用户已批准的无固定 RAM 配额，任务 RSS 只观察；没有恢复原来的 8 GiB 内存停机条件。服务的 memory.high/max 为 max，memory.swap.max 为 0，AS 128 GiB、CPU 2、整机可用内存至少 32 GiB，磁盘保留至少 32 GiB。仅对本轮系统服务施加约束，不改账号、其他项目、全局缓存或旧实验。
+
+候选 Linux 代码的 8 项测试通过，覆盖完整分帧/摘要/解压、错误令牌、空闲阶段断线、拒绝第二个读取者和保留交换触发样本；Windows 的 12 项现有检查通过。第一次 Windows 测试因沙箱临时目录不可写报错，改用仓库内隔离临时目录后通过，未更改被测行为。真实 SSH 通道还完成了一次 262,144 字节测试数据的 Windows 接收：压缩后 2,349 字节，逐字节、SHA、EOF、结束回执及 SSH 正常退出均通过。这些是小数据链路测试，没有加载模型、没有真实 GEMV 轨迹，不能作为 32B 输入完整性或时序结果。[Linux 测试](../../reports/qwen32b-timing-input-v4/short-gate-unit.json) · [Windows 检查](../../reports/qwen32b-timing-input-v4/local-tests.json) · [真实 SSH 小传输](../../reports/qwen32b-timing-input-v4/short-gate-ssh.json)
+
+已部署至独立目录 `qwen32b-timing-input-v4`，11 份小文件两端 SHA 一致，服务器预检通过，旧服务和旧任务进程均已退出。模型复用已经验收的官方 Qwen2.5-32B-Instruct revision `5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd` BF16，65,535,969,216 字节，SHA256 `15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132`；只核对既有验收回执和 inode/大小，没有重新读取模型做摘要。采集 binary、pintool、prompt/teacher 输入均使用冻结版本。源码与部署摘要、服务参数见[部署回执](../../reports/qwen32b-timing-input-v4/deployment-check.json)。未改变 Oracle、页表布局、地址模型、预热/测量窗口或性能基线。
+
+09:48 无交互启动被服务器 sudo 要求本人认证而拒绝，服务未启动、没有 once 或采集请求。已打开交互窗口；第一次窗口退出后，按用户“再打开一次”的要求核对无残留，于 09:50 重新打开。后续以本轮报告和实时身份回执为准，不能把这次认证等待称为采集已开始。[本轮报告](../../reports/qwen32b-timing-input-v4/REPORT.md)
+
+09:50:11 追加：用户完成交互认证，唯一采集已启动，InvocationID `73f43b3bb5634308988a78056e37a4f3`。09:52–09:53 已独立核对实际服务器命令、start_ticks、PGID/SID、cgroup/线程 CPU 亲和性及 Windows 完整命令、CreationDate/StartTime ticks。服务器无固定任务 RAM 配额，交换为 0，可用内存 56.34 GiB，任务 RSS 2.51 GiB；没有服务外 Python 传输桥。当前在首个采集标记之前，尚无轨迹帧；不是输入验收通过。[真实启动现场](../../reports/qwen32b-timing-input-v4/capture-live.json) · [接收身份](../../reports/qwen32b-timing-input-v4/windows-live.json)
+
+待办：完整接收与正常退出后执行独立结构审计，再报告是否获得可重放输入。空轨迹、断流或任何本轮失败均保留，不重采求通过。小模型筛选保持通过、严格数值失败的旧结论仍保留；不得扩展为 32B 全 CPU 清单已独立全流验证。单次采集最多到 15:50:11，整个窗口仍到 17:32，不重置。

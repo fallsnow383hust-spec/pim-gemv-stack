@@ -1,0 +1,48 @@
+{
+  "windows_available_bytes": 7514509312,
+  "server": {
+    "unit": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "73f43b3bb5634308988a78056e37a4f3",
+      "MainPID": "3284080",
+      "ControlGroup": "/system.slice/pim-qwen32b-timing-input-v4.service"
+    },
+    "at": 1793757009.376499,
+    "once": true,
+    "controller_recorded": true,
+    "expired": false,
+    "failures": [],
+    "listener_ready": true,
+    "requested": false,
+    "controller": {
+      "pid": 3284080,
+      "start_ticks": 196781240,
+      "pgid": 3284080,
+      "sid": 3284080,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/reference_round2.py --service ",
+      "VmPeak": 255582208,
+      "VmSize": 188489728,
+      "VmRSS": 24330240,
+      "VmSwap": 0
+    },
+    "limits": {
+      "memory.high": "max",
+      "memory.max": "max",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0"
+    },
+    "mem_available": 62213718016,
+    "listener": {
+      "controller_pid": 3284080,
+      "invocation_id": "73f43b3bb5634308988a78056e37a4f3",
+      "transport": "service-loopback-v1",
+      "token_sha256": "b04a80ca695a079f77896570a0f010f4d41146f494e9aa3ef4bd6864a39b06d5",
+      "address": "127.0.0.1",
+      "port": 32837,
+      "deadline": 1793784720.0,
+      "created": 1793757008.7117505
+    }
+  }
+}

@@ -57,7 +57,8 @@ def read_exact(f,n):
     return bytes(out)
 
 
-def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1', previous_trace_bytes=0, *, resource_guard=guard):
+def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1', previous_trace_bytes=0, *,
+         resource_guard=guard,ssh_argv=None,auth_bytes=None,expected_handshake=None):
     single_cpu();resource_guard()
     label=sys.argv[1];names=sys.argv[2:];assert label.replace('-','').isalnum() and names in [['selected'],['selected','full']]
     root=REPORT/'traces'/label;root.mkdir(parents=True,exist_ok=False)
@@ -65,11 +66,14 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
     assert initial_bytes<8*GIB,'new local trace storage cap'
     command='python3 -B '+base+'/stream_bridge.py '+base+'/'+label+' '+' '.join(names)
     argv=['ssh','-T','-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','pim-server',command]
+    if ssh_argv is not None:
+        assert auth_bytes is not None and len(auth_bytes)==37 and expected_handshake
+        argv=ssh_argv
     sinks={i:Sink(root,n) for i,n in enumerate(names)};started=time.time();last=0
     state=dict(status='starting',started=started,local_pid=os.getpid(),label=label,streams={})
     save(label+'-transport.json',state)
     with (REPORT/(label+'-ssh.stderr.log')).open('xb') as err:
-        p=subprocess.Popen(argv,stdout=subprocess.PIPE,stdin=subprocess.DEVNULL,stderr=err)
+        p=subprocess.Popen(argv,stdout=subprocess.PIPE,stdin=subprocess.PIPE if auth_bytes else subprocess.DEVNULL,stderr=err)
         state['ssh_pid']=p.pid;state['command']=argv;save(label+'-transport.json',state)
         watch_done=threading.Event()
         def watchdog():
@@ -84,11 +88,15 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
                     p.terminate();return
         threading.Thread(target=watchdog,daemon=True).start()
         try:
+            if auth_bytes:
+                p.stdin.write(auth_bytes);p.stdin.flush()
             while True:
                 sid,seq,n,digest=FRAME.unpack(read_exact(p.stdout,FRAME.size));assert n<=128*1024
                 data=read_exact(p.stdout,n);assert hashlib.sha256(data).digest()==digest,'frame SHA mismatch'
                 if sid==254:
                     assert seq==0 and json.loads(data)['streams']==names
+                    if expected_handshake:
+                        assert state['status']=='starting' and all(json.loads(data).get(k)==v for k,v in expected_handshake.items()), 'service handshake identity'
                     state.update(status='receiving',handshake=json.loads(data));save(label+'-transport.json',state);continue
                 if sid==255:
                     footer=json.loads(data);assert footer['status']=='complete'
@@ -117,7 +125,9 @@ def main(base='/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-captu
             try:p.wait(timeout=3)
             except subprocess.TimeoutExpired:p.kill();p.wait(timeout=3)
             raise
-        finally:watch_done.set()
+        finally:
+            watch_done.set()
+            if auth_bytes:p.stdin.close()
 
 
 if __name__=='__main__':main()

@@ -6,10 +6,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-from timing_profile import LABEL, RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN, audit
+from timing_profile import LABEL, RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN, SERVICE_STREAM_RUN, audit
 from timing_input import FIRST
 
-RUN = {(): RUN_NAME, ("--windows-archive",): WINDOWS_RUN, ("--server-ram",): SERVER_RAM_RUN}[tuple(sys.argv[1:])]
+RUN = {(): RUN_NAME, ("--windows-archive",): WINDOWS_RUN, ("--server-ram",): SERVER_RAM_RUN, ("--service-stream",):SERVICE_STREAM_RUN}[tuple(sys.argv[1:])]
 ROOT = FIRST.parent / RUN
 SSH = ["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=12","-i",
        "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server","pim-server","python3 -B -"]
@@ -18,7 +18,7 @@ SSH = ["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=12","-i",
 REMOTE = """
 import base64,hashlib,json,os,signal,subprocess,time
 from pathlib import Path
-assert run in ('qwen32b-timing-input-v1','qwen32b-timing-input-v2','qwen32b-timing-input-v3')
+assert run in ('qwen32b-timing-input-v1','qwen32b-timing-input-v2','qwen32b-timing-input-v3','qwen32b-timing-input-v4')
 r=Path('/home/xfy/projects/pim-gemv-stack-stage512-20260927')/run
 u='pim-'+run+'.service'
 def read(p):return json.loads((r/p).read_bytes())
@@ -61,8 +61,10 @@ names=['controller-identity.json','capture-exit.json','model-stage-resource-curr
        'qwen32b-first-v1/workload.json','qwen32b-first-v1/routing.json']
 names += [p.name for p in r.glob('failure-*.json')]
 names += [p.name for p in r.glob('swap-trigger-*.json')]
-if run=='qwen32b-timing-input-v3':
+if run in ('qwen32b-timing-input-v3','qwen32b-timing-input-v4'):
     names.append('host-memory-stop.json')
+if run=='qwen32b-timing-input-v4':
+    names += ['transport-listener.json','transport-connected.json','transport-result.json']
 total=0
 for n in names:
     p=r/n
@@ -120,6 +122,9 @@ def main():
             or any(name.startswith('swap-trigger-') for name in digests)
             or any("failure" in name for name in digests)):
         raise RuntimeError("server did not record a clean capture exit; evidence preserved")
+    if RUN==SERVICE_STREAM_RUN:
+        state=json.loads((ROOT/"transport-result.json").read_bytes())
+        if state["status"]!="complete":raise RuntimeError("service stream failed; evidence preserved")
     audit(RUN)
     print("Independent timing-input audit complete.")
 

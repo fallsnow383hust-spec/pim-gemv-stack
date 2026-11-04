@@ -20,12 +20,14 @@ RUN = OLD.parent / "qwen32b-rss-20261103-v1"
 UNIT = "pim-qwen32b-rss-20261103.service"
 END = datetime.fromisoformat("2026-11-03T12:23:00+00:00").timestamp()
 SCRIPT_DIR = Path(__file__).resolve().parent
-OBSERVE_TASK_RAM = SCRIPT_DIR == OLD.parent / "qwen32b-timing-input-v3"
+SERVICE_STREAM = SCRIPT_DIR == OLD.parent / "qwen32b-timing-input-v4"
+OBSERVE_TASK_RAM = SERVICE_STREAM or SCRIPT_DIR == OLD.parent / "qwen32b-timing-input-v3"
 TIMING_ONLY = OBSERVE_TASK_RAM or SCRIPT_DIR in (OLD.parent / "qwen32b-timing-input-v1", OLD.parent / "qwen32b-timing-input-v2")
 if TIMING_ONLY:
-    from timing_profile import MODEL_SHA, PROFILE, RUN_NAME as PRIOR_TIMING_RUN, WINDOWS_RUN, capture_plan
+    from timing_profile import MODEL_SHA, PROFILE, RUN_NAME as PRIOR_TIMING_RUN, WINDOWS_RUN, SERVER_RAM_RUN, capture_plan, deadline_for
     RUN = SCRIPT_DIR
     UNIT = "pim-" + RUN.name + ".service"
+    END = datetime.fromisoformat(deadline_for(RUN.name)).timestamp()
 GIB = 1 << 30
 RECEIPT = "resume1-model-receive-state.json"
 HASHES = {
@@ -47,7 +49,7 @@ def preflight():
     assert Path(__file__).resolve().parent == RUN and os.getuid() == os.geteuid() == 1001
     assert time.time() < END and not (RUN / ("capture.once" if TIMING_ONLY else "reference.once")).exists()
     auth = json.loads((RUN / "AUTHORIZATION.json").read_text())
-    assert auth["deadline_utc"] == "2026-11-03T12:23:00Z"
+    assert datetime.fromisoformat(auth["deadline_utc"]).timestamp()==END
     if TIMING_ONLY:
         assert auth["profile"] == PROFILE and auth["run_name"] == RUN.name and auth["max_capture_attempts"] == 1
         assert auth["server_gguf_sha256"] == MODEL_SHA and auth["system_unit"] == UNIT
@@ -64,8 +66,14 @@ def preflight():
             assert (auth["server_memory_high"], auth["server_memory_max"], auth["server_swap_max_bytes"]) == ("max", "max", 0)
             assert subprocess.check_output(["systemctl", "show", "pim-" + WINDOWS_RUN + ".service",
                                             "-p", "ActiveState", "--value"], text=True).strip() == "inactive"
-            previous_failure = OLD.parent / WINDOWS_RUN / "qwen32b-capture/failure.json"
-            assert hashlib.sha256(previous_failure.read_bytes()).hexdigest() == auth["previous_capture_failure_sha256"]
+            previous_failure = OLD.parent / (SERVER_RAM_RUN if SERVICE_STREAM else WINDOWS_RUN) / "qwen32b-capture/failure.json"
+            assert hashlib.sha256(previous_failure.read_bytes()).hexdigest() == auth["prior_failure_sha256" if SERVICE_STREAM else "previous_capture_failure_sha256"]
+        if SERVICE_STREAM:
+            assert auth["user_reply"]=="同意新开 8 小时，先排障再采集" and auth["transport_mode"]=="service-loopback-v1"
+            assert subprocess.check_output(["systemctl","show","pim-"+SERVER_RAM_RUN+".service",
+                                            "-p","ActiveState","--value"],text=True).strip()=="inactive"
+            secret=(RUN/"transport-secret.bin").read_bytes()
+            assert len(secret)==32 and hashlib.sha256(secret).hexdigest()==auth["transport_token_sha256"]
     else:
         assert auth["user_reply"] == "同意新开 8 小时"
     for name, digest in HASHES.items():
@@ -87,6 +95,8 @@ def preflight():
         old_bytes = auth["closed_model_reference_bytes"] + size_used(OLD.parent / PRIOR_TIMING_RUN)
         if OBSERVE_TASK_RAM:
             old_bytes += size_used(OLD.parent / WINDOWS_RUN)
+        if SERVICE_STREAM:
+            old_bytes += size_used(OLD.parent / SERVER_RAM_RUN)
     else:
         old_bytes = size_used(OLD)
         if TIMING_ONLY:
@@ -143,10 +153,14 @@ def await_capture(common):
             assert p.is_file() and 0 < p.stat().st_size < 64 << 20
             assert hashlib.sha256(p.read_bytes()).hexdigest() == request["reference_sha256"][n]
     dest = RUN / "qwen32b-first-v1"
-    bridge = json.loads((dest / "bridge-identity.json").read_text())
-    actual = guard.proc(bridge["pid"])
-    assert actual and all(actual[k] == bridge[k] for k in ("pid", "sid", "pgid", "start_ticks", "command"))
-    assert os.sched_getaffinity(bridge["pid"]) == {2} and str(dest) in actual["command"]
+    if SERVICE_STREAM:
+        connected=json.loads((RUN/"transport-connected.json").read_bytes())
+        assert connected["controller_pid"]==os.getpid() and connected["invocation_id"]==os.environ["INVOCATION_ID"]
+    else:
+        bridge = json.loads((dest / "bridge-identity.json").read_text())
+        actual = guard.proc(bridge["pid"])
+        assert actual and all(actual[k] == bridge[k] for k in ("pid", "sid", "pgid", "start_ticks", "command"))
+        assert os.sched_getaffinity(bridge["pid"]) == {2} and str(dest) in actual["command"]
     assert stat.S_ISFIFO((dest / "selected.fifo").lstat().st_mode)
     os.environ["PIM_STAGE512_NATIVE_GEMV"] = "1"
     if TIMING_ONLY:
@@ -174,9 +188,11 @@ def run_reference(old_bytes):
     assert os.sched_getaffinity(0) == {2} and resource.getrlimit(resource.RLIMIT_AS) == (128 * GIB, 128 * GIB)
     guard.ROOT, guard.CG, guard.DEADLINE = RUN, Path("/sys/fs/cgroup" + cgpath), END
     base_snapshot = guard.snapshot
+    transport=None
 
     def snapshot(storage=False):
         result = base_snapshot(storage, observe_task_ram=True) if OBSERVE_TASK_RAM else base_snapshot(storage)
+        if transport is not None:transport.check()
         if storage:
             assert result["new_persistent_bytes"] + old_bytes < 64 * GIB
         return result
@@ -188,11 +204,17 @@ def run_reference(old_bytes):
         lock.write(str(os.getpid()))
     guard.save("controller-identity.json", dict(identity=guard.proc(os.getpid()), cgroup=cgpath, before=initial))
     if TIMING_ONLY:
+        if SERVICE_STREAM:
+            from service_transport import ServiceTransport
+            transport=ServiceTransport(RUN/"qwen32b-first-v1",END,(RUN/"transport-secret.bin").read_bytes(),
+                                       dict(controller_pid=os.getpid(),invocation_id=os.environ["INVOCATION_ID"]))
         threading.Thread(target=guard.watcher, daemon=True).start()
         try:
             await_capture([])
+            if transport is not None:transport.finish()
         finally:
             guard.STOP.set()
+            if transport is not None:transport.close()
         return
     # Advise only the retained file. Do not touch global caches or read GGUF payload.
     with MODEL.open("rb", buffering=0) as model:

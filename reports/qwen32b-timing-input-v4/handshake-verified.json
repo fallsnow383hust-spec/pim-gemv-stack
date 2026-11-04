@@ -1,0 +1,30 @@
+{
+  "handshake": {
+    "protocol": "qwen32b-gzip-frames-v1",
+    "streams": [
+      "selected"
+    ],
+    "queue_max_bytes": 16777216,
+    "controller_pid": 3284080,
+    "invocation_id": "73f43b3bb5634308988a78056e37a4f3",
+    "transport": "service-loopback-v1",
+    "token_sha256": "b04a80ca695a079f77896570a0f010f4d41146f494e9aa3ef4bd6864a39b06d5"
+  },
+  "receiver": {
+    "pid": 10376,
+    "parent": 11488,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py receive --service-stream",
+    "cim_utc_ticks": "639293538062311050",
+    "start_utc_ticks": "639293538062311054",
+    "affinity": 4
+  },
+  "ssh": {
+    "pid": 44116,
+    "parent": 10376,
+    "command": "ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -W 127.0.0.1:32837 pim-server",
+    "cim_utc_ticks": "639293538063290240",
+    "start_utc_ticks": "639293538063290242",
+    "affinity": 4
+  },
+  "invocation": "73f43b3bb5634308988a78056e37a4f3"
+}

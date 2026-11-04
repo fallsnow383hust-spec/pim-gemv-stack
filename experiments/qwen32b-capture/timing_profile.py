@@ -15,10 +15,15 @@ PROFILE = "timing-input-v1"
 RUN_NAME = "qwen32b-timing-input-v1"
 WINDOWS_RUN = "qwen32b-timing-input-v2"
 SERVER_RAM_RUN = "qwen32b-timing-input-v3"
-TIMING_RUNS = (RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN)
+SERVICE_STREAM_RUN = "qwen32b-timing-input-v4"
+TIMING_RUNS = (RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN, SERVICE_STREAM_RUN)
 MODEL_SHA = "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132"
 STACK = PurePosixPath("/home/xfy/projects/pim-gemv-stack-stage512-20260927")
 INPUTS = STACK / "qwen32b-capture-20261102-v1"
+
+def deadline_for(run_name):
+    require(run_name in TIMING_RUNS, "unknown timing capture")
+    return "2026-11-04T09:32:00Z" if run_name==SERVICE_STREAM_RUN else "2026-11-03T12:23:00Z"
 
 
 def capture_plan(run_name=RUN_NAME):
@@ -43,7 +48,7 @@ def capture_plan(run_name=RUN_NAME):
 
 def receiver_guard(run_name):
     import local_common as common
-    return common.check_deadline_and_disk if run_name in (WINDOWS_RUN, SERVER_RAM_RUN) else common.guard
+    return common.check_deadline_and_disk if run_name in (WINDOWS_RUN, SERVER_RAM_RUN, SERVICE_STREAM_RUN) else common.guard
 
 
 def authorized_root(run_name=RUN_NAME, *, receiving=False):
@@ -56,29 +61,32 @@ def authorized_root(run_name=RUN_NAME, *, receiving=False):
     auth = json.loads((root / "AUTHORIZATION.json").read_bytes())
     require(auth["profile"] == PROFILE and auth["server_gguf_sha256"] == MODEL_SHA
             and auth["run_name"] == run_name and auth["max_capture_attempts"] == 1
-            and auth["deadline_utc"] == "2026-11-03T12:23:00Z", "fresh timing-input scope")
-    if run_name in (WINDOWS_RUN, SERVER_RAM_RUN):
+            and auth["deadline_utc"] == deadline_for(run_name), "fresh timing-input scope")
+    if run_name in (WINDOWS_RUN, SERVER_RAM_RUN, SERVICE_STREAM_RUN):
         require(auth["windows_receiver_ram_policy"] == "observe_only" and auth["selected_only"] is True,
                 "Windows selected-stream authorization")
-    if run_name == SERVER_RAM_RUN:
+    if run_name in (SERVER_RAM_RUN, SERVICE_STREAM_RUN):
         require(auth["server_task_ram_policy"] == "observe_only" and auth["windows_audit_ram_policy"] == "observe_only",
                 "capture RAM authorization")
-    (receiver_guard(run_name) if receiving or run_name == SERVER_RAM_RUN else common.guard)()
+    (receiver_guard(run_name) if receiving or run_name in (SERVER_RAM_RUN,SERVICE_STREAM_RUN) else common.guard)()
     return root
 
 
 def receive(run_name=RUN_NAME):
     import sys
-    authorized_root(run_name, receiving=True)
+    root=authorized_root(run_name, receiving=True)
     # Account for the retained chunks from both small gates and the failed
     # receiver using existing receipts. Never walk or hash historical traces.
     previous = 0
     receipts = [FIRST / "small-compat-v1-transport.json", FIRST / "small-compat-v2-transport.json",
                 ROUND2 / "capture-failure-evidence/receiver-result.json"]
-    if run_name in (WINDOWS_RUN, SERVER_RAM_RUN):
+    if run_name in (WINDOWS_RUN, SERVER_RAM_RUN, SERVICE_STREAM_RUN):
         receipts.append(FIRST.parent / RUN_NAME / "receiver-result.json")
-    if run_name == SERVER_RAM_RUN:
+    if run_name in (SERVER_RAM_RUN, SERVICE_STREAM_RUN):
         receipts.append(FIRST.parent / WINDOWS_RUN / "receiver-result.json")
+    if run_name == SERVICE_STREAM_RUN:
+        receipts.append(FIRST.parent / SERVER_RAM_RUN / "receiver-result.json")
+        receipts.append(root / "transport-gate/small-service-stream-transport.json")
     for path in receipts:
         streams = json.loads(path.read_bytes())["streams"]
         for stream in streams.values():
@@ -86,7 +94,18 @@ def receive(run_name=RUN_NAME):
             previous += stream["bytes"]
     from receive_stream import main
     sys.argv[1:] = [LABEL, "selected"]
-    main(str(STACK / run_name), previous, resource_guard=receiver_guard(run_name))
+    extra={}
+    if run_name==SERVICE_STREAM_RUN:
+        from hashlib import sha256
+        from service_transport import MAGIC,ssh_forward_command
+        ready=json.loads((root/"receiver-admission.json").read_bytes())["server"]
+        endpoint=ready["listener"]
+        secret=(root/"transport-secret.bin").read_bytes()
+        require(len(secret)==32 and sha256(secret).hexdigest()==endpoint["token_sha256"],"transport token identity")
+        require(endpoint["invocation_id"]==ready["unit"]["InvocationID"] and endpoint["address"]=="127.0.0.1","service endpoint identity")
+        extra=dict(ssh_argv=ssh_forward_command(endpoint["port"]),auth_bytes=MAGIC+secret,
+                   expected_handshake={k:endpoint[k] for k in ("transport","token_sha256","invocation_id","controller_pid")})
+    main(str(STACK / run_name), previous, resource_guard=receiver_guard(run_name),**extra)
 
 
 def audit(run_name=RUN_NAME):
@@ -105,7 +124,7 @@ def audit(run_name=RUN_NAME):
     result = read_verified(root / "qwen32b-capture/process-result.json", proof["sha256"]["qwen32b-capture/process-result.json"])
     require(result["status"] == "exited_zero" and result["returncode"] == 0, "capture did not finish")
     require(launch["started"] == result["started"] and 0 < result["ended"] - result["started"] <= 21600
-            and result["ended"] < datetime.fromisoformat("2026-11-03T12:23:00+00:00").timestamp(), "capture budget")
+            and result["ended"] < datetime.fromisoformat(deadline_for(run_name)).timestamp(), "capture budget")
     from hashlib import sha256
     for name in ("workload.json", "routing.json", "markers.jsonl", "inventory.json"):
         key = LABEL + "/" + name
@@ -118,7 +137,7 @@ def audit(run_name=RUN_NAME):
         lock.write(PROFILE + "\n")
     try:
         verify(timing_only=True, label=LABEL,
-               resource_guard=common.check_deadline_and_disk if run_name == SERVER_RAM_RUN else common.guard)
+               resource_guard=common.check_deadline_and_disk if run_name in (SERVER_RAM_RUN,SERVICE_STREAM_RUN) else common.guard)
     except Exception as exc:
         common.save("timing-input-audit-failure.json", {"error": repr(exc)})
         raise
@@ -130,6 +149,7 @@ if __name__ == "__main__":
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--windows-archive", dest="run_name", action="store_const", const=WINDOWS_RUN)
     profiles.add_argument("--server-ram", dest="run_name", action="store_const", const=SERVER_RAM_RUN)
+    profiles.add_argument("--service-stream", dest="run_name", action="store_const", const=SERVICE_STREAM_RUN)
     parser.set_defaults(run_name=RUN_NAME)
     args = parser.parse_args()
     run_name = args.run_name
