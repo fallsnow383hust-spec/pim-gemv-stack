@@ -2,8 +2,30 @@
   "branch": "codex/pim-vecmat-20261028",
   "artifact": "output/PIM地址翻译_实验结果与miss规律_汇报版_20261104.pptx",
   "artifact_sha256": "af8671774054b3b5e455bf7e587f8d3cd9cf12a6d1b0f89e598c0e99f0d813d5",
-  "publication_state": "local_saved_pending_push",
+  "publication_state": "local_saved_github_not_synced",
   "preflight_local_head": "4fc7f11222e4979816c9a68afb494836718267d9",
   "preflight_remote_head": "4fc7f11222e4979816c9a68afb494836718267d9",
-  "scope": "Only this PPT, its small source-derived data and code, this task log, and the new CHANGELOG section. No experiment mutations."
+  "scope": "Only this PPT, its small source-derived data and code, this task log, and the new CHANGELOG section. No experiment mutations.",
+  "recorded_at": "2026-11-04T12:14:29.891212+00:00",
+  "content_commit": "0675557269f6a0641bb6bb8f3fd4593da269ecd0",
+  "artifact_identical_to_content_commit": true,
+  "remote_after_upload": "not independently verified; connection unavailable",
+  "attempts": [
+    {
+      "operation": "ordinary push content commit",
+      "result": "failed",
+      "reason": "Operation too slow; less than 1 byte/sec for 20 seconds"
+    },
+    {
+      "operation": "independent ls-remote after push",
+      "result": "failed",
+      "reason": "Could not connect to github.com:443 after 21120 ms"
+    },
+    {
+      "operation": "ordinary push content commit retry",
+      "result": "failed",
+      "reason": "Could not connect to github.com:443 after 21050 ms"
+    }
+  ],
+  "next_action": "Retry ordinary push when connectivity returns; independently verify exact remote head. No force push."
 }
