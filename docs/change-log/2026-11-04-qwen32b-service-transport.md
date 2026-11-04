@@ -17,3 +17,5 @@
 09:50:11 追加：用户完成交互认证，唯一采集已启动，InvocationID `73f43b3bb5634308988a78056e37a4f3`。09:52–09:53 已独立核对实际服务器命令、start_ticks、PGID/SID、cgroup/线程 CPU 亲和性及 Windows 完整命令、CreationDate/StartTime ticks。服务器无固定任务 RAM 配额，交换为 0，可用内存 56.34 GiB，任务 RSS 2.51 GiB；没有服务外 Python 传输桥。当前在首个采集标记之前，尚无轨迹帧；不是输入验收通过。[真实启动现场](../../reports/qwen32b-timing-input-v4/capture-live.json) · [接收身份](../../reports/qwen32b-timing-input-v4/windows-live.json)
 
 待办：完整接收与正常退出后执行独立结构审计，再报告是否获得可重放输入。空轨迹、断流或任何本轮失败均保留，不重采求通过。小模型筛选保持通过、严格数值失败的旧结论仍保留；不得扩展为 32B 全 CPU 清单已独立全流验证。单次采集最多到 15:50:11，整个窗口仍到 17:32，不重置。
+
+09:58 同步补记：本地源码、测试和启动证据提交为 `c9451f3e4ed6cd03d59528eebf7815f90f7e4d60`，分支 `codex/pim-vecmat-20261028`。本轮多次远端读取因连接重置或 GitHub 443 不可达失败，未获得远端祖先核验，未进行推送；本地已保存、GitHub 未同步。诊断提交 `1ba4815c` 亦在待同步链中。后续以本轮 publication.json、当前 HEAD 和独立 ls-remote 结果为准。
