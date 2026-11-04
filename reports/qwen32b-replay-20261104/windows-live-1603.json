@@ -1,0 +1,22 @@
+[
+  {
+    "pid": 20264,
+    "parent": 27548,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/experiments/qwen32b-replay/send.py",
+    "creation_utc": "2026-11-04T05:53:18.8958650Z",
+    "creation_ticks": "639293683988958650",
+    "start_utc": "2026-11-04T05:53:18.8958652Z",
+    "start_ticks": "639293683988958652",
+    "affinity": 4
+  },
+  {
+    "pid": 47100,
+    "parent": 20264,
+    "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17736 pim-server",
+    "creation_utc": "2026-11-04T07:48:12.1241310Z",
+    "creation_ticks": "639293752921241310",
+    "start_utc": "2026-11-04T07:48:12.1241316Z",
+    "start_ticks": "639293752921241316",
+    "affinity": 4
+  }
+]

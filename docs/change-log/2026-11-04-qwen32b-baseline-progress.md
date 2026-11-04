@@ -13,6 +13,7 @@
 | layer-053-warm1 | 8,094,371 | 476,160 | 29,564,090 | 870.83秒 | 独立通过 |
 | layer-064-warm1 | 8,101,377 | 476,160 | 29,696,445 | 894.79秒 | 独立通过 |
 | head_tail-warm1 | 10,462,237 | 760,320 | 48,109,201 | 1094.85秒 | 独立通过 |
+| entry-warm4 | 464,252 | 0 | 1,943,051 | 2059.06秒 | 独立通过 |
 
 14:32第二项entry-warm1完成，14:34现场确认旧模拟器退出，原控制器自动开始layer-011-warm1。Windows仍为同一发送器，其当前SSH子进程的完整命令、CreationDate/StartTime分别核对；服务InvocationID仍为fb7afab869b94e8894f37414ec39e4c6，system.slice与CPU2/6、memory.high/max=max、swap.max/current=0均符合冻结合同。没有新运行故障。
 
@@ -83,3 +84,11 @@ head_tail/1层预热于15:48:16完成10,462,237条测量指令、760,320条PIM�
 15:55第七项内容提交00a977c710a278ae86363a0ed3358daa1c57aae0的同步检查遇到GitHub HTTPS低速超时，尚未执行推送；本地已保存、GitHub未同步。此前独立验证的远端HEAD仍为ff600f2fb06cc745003d874687d17e8a0fd0b686。失败回执见publication-seventh-case.json；该网络问题不影响正在运行的entry-warm4。后续若连接恢复，仍须重新核祖先、普通推送并独立ls-remote精确核验。
 
 16:00一次有界补同步仍未连通GitHub 443端口，未执行推送。内容00a977c7与失败回执29d44b3c本地保留，GitHub尚未同步；独立远端确认仍停留在ff600f2f。第二次连接失败现场保存于head-verification-seventh-receipt.json；不循环重试，不影响实验服务。
+
+## 16:26第八项独立验收通过
+
+entry/4层预热于16:22:36完成464,252条CPU测量指令、0条PIM，测量1,943,051周期，宿主耗时2059.06秒。两端producer与退出0、SHA、1行CPU分组计数、11组直方图、405条walker及2057份资源样本通过一次独立核验；14,815原始字段和56派生比率完整导出。最大任务RSS14.65GiB、最小整机可用43.35GiB、磁盘51.97GiB，swap=0；不声称覆盖资源样本间隙。输出SHA为0114727fd0b2331a174583c2e2ccbf41e9d1199d75faa3ee5efb93aef0a31947。
+
+入口的1层/4层预热首次形成匹配对照：测量指令、binary、config、MMU及64GiB布局一致，4层预热比1层少7,552周期（0.3872%）。这里只是CPU入口的预热敏感性，不能解释为PIM优化收益、整模型speedup，其他6组预热对照仍未完成。新walker为51,840字节，收回前保守预算7,251,772,353字节，小于8GiB，未扫描旧trace/GGUF。第9项layer-001-warm4已由同一控制器和发送器自动开始，旧entry-warm4进程退出，实际完整身份、cgroup/CPU及Windows双时间戳现场核验通过。
+
+[第八项独立审核](../../reports/qwen32b-replay-20261104/accepted/entry-warm4/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/entry-warm4/export/all-counters.csv) · [入口预热对照](../../reports/qwen32b-replay-20261104/warmup-comparison-entry.json)。

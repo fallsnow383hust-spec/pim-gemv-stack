@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-04T08:07:35.376541+00:00",
+  "server_receipt": "live-check-1603.json",
+  "windows_receipt": "windows-live-1603.json",
+  "job": "entry-warm4",
+  "completed": [
+    "layer-001-warm1",
+    "entry-warm1",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "head_tail-warm1"
+  ],
+  "no_audit_process": true,
+  "scope": "live full-command/start-ticks/PGID/SID/affinity/cgroup and separately matched Windows CIM/StartTime ticks; no run restart",
+  "note": "Collector field aliases corrected locally before validation; no experiment failure or restart."
+}

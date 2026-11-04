@@ -1,0 +1,348 @@
+{
+  "status": "validated",
+  "job": {
+    "name": "entry-warm4",
+    "unit": "entry",
+    "case": "baseline",
+    "begin": 535482227,
+    "end": 535946479,
+    "warmup_begin": 492636170,
+    "warmup_layers": 4,
+    "expected_pim": 0,
+    "producer_result": "producer.json",
+    "bands": [
+      {
+        "begin": 1,
+        "end": 331731,
+        "base": 133419340920768,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 425
+      },
+      {
+        "begin": 359625,
+        "end": 426011,
+        "base": 133419393353664,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 426
+      },
+      {
+        "begin": 436237,
+        "end": 502623,
+        "base": 133419277985728,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 427
+      },
+      {
+        "begin": 2244715,
+        "end": 2576445,
+        "base": 133419288471488,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 428
+      },
+      {
+        "begin": 2608717,
+        "end": 4399839,
+        "base": 133418711730112,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 429
+      },
+      {
+        "begin": 4408768,
+        "end": 6199890,
+        "base": 133418994845632,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 430
+      },
+      {
+        "begin": 6294210,
+        "end": 8062100,
+        "base": 133418428614592,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 431
+      },
+      {
+        "begin": 8094372,
+        "end": 8426102,
+        "base": 133420316166080,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 432
+      },
+      {
+        "begin": 8453996,
+        "end": 8520382,
+        "base": 133420368598976,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 433
+      },
+      {
+        "begin": 8530608,
+        "end": 8596994,
+        "base": 133420253231040,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 434
+      },
+      {
+        "begin": 10339086,
+        "end": 10670816,
+        "base": 133420263716800,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 435
+      },
+      {
+        "begin": 10703088,
+        "end": 12494210,
+        "base": 133419686975424,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 436
+      },
+      {
+        "begin": 12503139,
+        "end": 14294261,
+        "base": 133419970090944,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 437
+      },
+      {
+        "begin": 14388581,
+        "end": 16156471,
+        "base": 133419403859904,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 438
+      },
+      {
+        "begin": 16188743,
+        "end": 16520473,
+        "base": 133420725180352,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 439
+      },
+      {
+        "begin": 16548367,
+        "end": 16614753,
+        "base": 133420777613248,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 440
+      },
+      {
+        "begin": 16624979,
+        "end": 16691365,
+        "base": 133420662245312,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 441
+      },
+      {
+        "begin": 18433457,
+        "end": 18765187,
+        "base": 133420672731072,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 442
+      },
+      {
+        "begin": 18797459,
+        "end": 20588581,
+        "base": 133422628349888,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 443
+      },
+      {
+        "begin": 20597510,
+        "end": 22388632,
+        "base": 133420379105216,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 444
+      },
+      {
+        "begin": 22482952,
+        "end": 24250842,
+        "base": 133422345234368,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 445
+      },
+      {
+        "begin": 24283114,
+        "end": 24614844,
+        "base": 133423823792064,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 446
+      },
+      {
+        "begin": 24642738,
+        "end": 24709124,
+        "base": 133423876224960,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 447
+      },
+      {
+        "begin": 24719350,
+        "end": 24785736,
+        "base": 133423760857024,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 448
+      },
+      {
+        "begin": 26527828,
+        "end": 26859558,
+        "base": 133423771342784,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 449
+      },
+      {
+        "begin": 26898836,
+        "end": 28689958,
+        "base": 133423194601408,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 450
+      },
+      {
+        "begin": 28698887,
+        "end": 30490009,
+        "base": 133423477716928,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 451
+      },
+      {
+        "begin": 30584329,
+        "end": 32352219,
+        "base": 133422911485888,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 452
+      },
+      {
+        "begin": 32384491,
+        "end": 42235437,
+        "base": 133420788099008,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 152064,
+        "id": 453
+      }
+    ]
+  },
+  "started_utc": 1793778497.1873965,
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "config_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "metrics": {
+    "model": "qwen32b",
+    "unit": "entry",
+    "warmup_layers": 4,
+    "case": "baseline",
+    "cycles": 1943051,
+    "retired": 464252,
+    "pim_instructions": 0,
+    "ipc": 0.2389293950596253,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "pim_translation_requests": 0,
+    "cpu_translation_requests": 243922,
+    "independent_pim_walks": 0,
+    "walk_cycles": 0,
+    "mean_walk_cycles": null,
+    "merged_pim_waiters": 0,
+    "merged_pim_walk_path": 0,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 0,
+    "pim_l1_tag_misses_mpki": 0.0,
+    "pim_l1_effective_misses": 0,
+    "pim_l1_effective_misses_mpki": 0.0,
+    "pim_stlb_tag_misses": 0,
+    "pim_stlb_tag_misses_mpki": 0.0,
+    "pim_stlb_effective_misses": 0,
+    "pim_stlb_effective_misses_mpki": 0.0,
+    "pte_references": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "hashes": {
+    "job.json": "2a590e491a836e5226b88047c0f1c041088e5abbd1fc6a0676f231fabe0e5a6a",
+    "config.json": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+    "producer.json": "824a2b559750678250eec9f6fdcfa1d60e5780e786b48319197e2ac0189d88d8",
+    "output.json": "0114727fd0b2331a174583c2e2ccbf41e9d1199d75faa3ee5efb93aef0a31947",
+    "observer.json": "58963556636c3bd36a4e461dd4c4669a4e01eca8517b634227bcc2f6d5b427ed",
+    "walk-events.bin": "5bc1368cf9f901027806e5e087bd831af2e88b11cbb68c43074ab537bf63fe11",
+    "metrics.json": "20e5d11a5f069a5a7a358858fd9dda3a1449a342e3c10ee7f5778b7291f360c3",
+    "launch.json": "b1c4d5246c990728517fa6228305baec3a6fac7047a15dbb64344042b40fe030"
+  },
+  "seconds": 2059.0627227299847,
+  "simulator_returncode": 0,
+  "ended_utc": 1793780556.2477698
+}
