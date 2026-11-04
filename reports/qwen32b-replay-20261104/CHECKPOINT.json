@@ -11,51 +11,52 @@
   "simulator_binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
   "stock_binary_sha256": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4",
   "live_identity_receipt": "launch-evidence/live-identity.json",
-  "windows_identity_receipt": "windows-live-1503.json",
+  "windows_identity_receipt": "windows-live-1520.json",
   "last_resource": {
-    "at": 1793775656.563613,
-    "available": 62466801664,
-    "rss": 72720384,
+    "at": 1793776909.372656,
+    "available": 51718610944,
+    "rss": 10744344576,
     "swap": 0,
-    "cgroup_current": 163590144,
-    "disk_free": 55921598464,
+    "cgroup_current": 10890018816,
+    "disk_free": 55888584704,
     "pids": [
       3329412,
-      3334345
+      3335085
     ],
-    "active": "layer-053-warm1"
+    "active": "layer-064-warm1"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "result_content_synced",
+  "publication_status": "new_fifth_case_local_saved_pending_publication",
   "layout_ready": true,
   "last_progress": {
-    "job": "layer-053-warm1",
-    "emitted": 3000000,
-    "expected": 16188743,
-    "seconds": 211.01500000013039,
-    "plain_bytes": 1090743965,
-    "wire_bytes": 71496036,
-    "at": 1793775841.7894006
+    "job": "layer-064-warm1",
+    "emitted": 7900000,
+    "expected": 16195749,
+    "seconds": 495.32800000021234,
+    "plain_bytes": 2863124305,
+    "wire_bytes": 174739478,
+    "at": 1793776997.2949362
   },
   "monitor": "32b-replay-11-4",
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T07:06:00.377680+00:00",
-  "latest_live_check": "live-check-1501.json",
+  "updated_utc": "2026-11-04T07:23:17.695097+00:00",
+  "latest_live_check": "live-check-1521.json",
   "publication_content_commit": "c1ce9a1bbfe7763d60f20abff5ebf634a2385585",
   "publication_receipt": "publication.json",
-  "performance_result_scope": "four independently accepted ROI baselines; not whole model",
+  "performance_result_scope": "five independently accepted ROI baselines; not whole model",
   "completed": [
     "layer-001-warm1",
     "entry-warm1",
     "layer-011-warm1",
-    "layer-032-warm1"
+    "layer-032-warm1",
+    "layer-053-warm1"
   ],
-  "completed_count": 4,
-  "current_job": "layer-053-warm1",
+  "completed_count": 5,
+  "current_job": "layer-064-warm1",
   "first_case_audit": "accepted/layer-001-warm1/independent-audit.json",
   "publication_verified_content_commit": "c1ce9a1bbfe7763d60f20abff5ebf634a2385585",
-  "publication_verified_head": "c9680efb736a61a85af6cd8c5149398daa23c0a2",
-  "publication_head_receipt": "head-verification-third-receipt.json"
+  "publication_verified_head": "15c7c67b44d3430370fd6ae66570b166e7b5b6e6",
+  "publication_head_receipt": "head-verification-fourth-receipt.json"
 }

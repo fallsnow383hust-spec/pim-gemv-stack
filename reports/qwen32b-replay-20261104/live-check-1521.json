@@ -1,0 +1,101 @@
+{
+  "listener.json": {
+    "port": 17736,
+    "controller": {
+      "pid": 3329412,
+      "start_ticks": 198228629,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    },
+    "deadline": 1793784720.0,
+    "at": 1793771482.5569997
+  },
+  "active.json": {
+    "status": "running",
+    "job": "layer-064-warm1",
+    "started": 1793776506.8856251,
+    "simulator": {
+      "pid": 3335085,
+      "start_ticks": 198731069,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-064-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-064-warm1/output.json ",
+      "pgid": 3335085,
+      "sid": 3335085,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    }
+  },
+  "completed.json": {
+    "jobs": [
+      "layer-001-warm1",
+      "entry-warm1",
+      "layer-011-warm1",
+      "layer-032-warm1",
+      "layer-053-warm1"
+    ],
+    "total": 14,
+    "at": 1793776506.5786972
+  },
+  "failure.json": null,
+  "guard-failure.json": null,
+  "result.json": null,
+  "resources-current.json": {
+    "at": 1793776909.372656,
+    "available": 51718610944,
+    "rss": 10744344576,
+    "swap": 0,
+    "cgroup_current": 10890018816,
+    "disk_free": 55888584704,
+    "pids": [
+      3329412,
+      3335085
+    ],
+    "active": "layer-064-warm1"
+  },
+  "at": 1793776909.9048553,
+  "processes": [
+    {
+      "pid": 3329412,
+      "start_ticks": 198228629,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n",
+      "status": [
+        "VmRSS:\t   66768 kB",
+        "VmSwap:\t       0 kB"
+      ]
+    },
+    {
+      "pid": 3335085,
+      "start_ticks": 198731069,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-064-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-064-warm1/output.json ",
+      "pgid": 3335085,
+      "sid": 3335085,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n",
+      "status": [
+        "VmRSS:\t10425756 kB",
+        "VmSwap:\t       0 kB"
+      ]
+    }
+  ],
+  "limits": {
+    "memory.high": "max",
+    "memory.max": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  },
+  "unit": "ActiveState=active\nInvocationID=fb7afab869b94e8894f37414ec39e4c6\nLimitAS=137438953472\n"
+}

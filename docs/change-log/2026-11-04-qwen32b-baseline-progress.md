@@ -10,6 +10,7 @@
 | entry-warm1 | 464,252 | 0 | 1,950,603 | 994.77秒 | 独立通过 |
 | layer-011-warm1 | 8,094,371 | 476,160 | 29,559,280 | 824.78秒 | 独立通过 |
 | layer-032-warm1 | 8,094,371 | 476,160 | 29,556,527 | 840.31秒 | 独立通过 |
+| layer-053-warm1 | 8,094,371 | 476,160 | 29,564,090 | 870.83秒 | 独立通过 |
 
 14:32第二项entry-warm1完成，14:34现场确认旧模拟器退出，原控制器自动开始layer-011-warm1。Windows仍为同一发送器，其当前SSH子进程的完整命令、CreationDate/StartTime分别核对；服务InvocationID仍为fb7afab869b94e8894f37414ec39e4c6，system.slice与CPU2/6、memory.high/max=max、swap.max/current=0均符合冻结合同。没有新运行故障。
 
@@ -48,3 +49,11 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 [第四项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/resource-audit.json)。角色/请求累计延迟与全球周期分解分开，缺独立output-group聚合、驱逐唯一页/按角色再访及全部资源占用者因果边；没有通过重放补不存在的证据。旧小模型严格数值失败和32B全CPU流比较边界保留，不与旧32GiB布局配对算speedup。
 
 15:05第四项验收内容已同步至codex/pim-vecmat-20261028，普通推送前核对远端祖先，推送后独立ls-remote精确匹配c1ce9a1bbfe7763d60f20abff5ebf634a2385585。回执见publication-fourth-case.json。
+
+## 15:23第五项独立验收通过
+
+第53层/1层预热于15:15:06完成8,094,371条测量指令、476,160条PIM指令，测量29,564,090周期，宿主耗时870.83秒。两端producer和退出0、SHA、5480行分组计数、45组直方图、243,773条walker事件及870资源样本均通过独立核验；14,815原始字段与56派生比率完整导出。最大RSS15.48GiB、最小整机可用42.71GiB、磁盘52.05GiB，swap为0。输出SHA为6460920213503ac158532c1df0ed7636bae20e89c10e141b4be31bb5b01c9627，固定输入、binary/MMU/64GiB布局和窗口未变。新walker为31,202,944字节；收回前按既有trace回执、256MiB小门禁余量和两端新walker实有尺寸计7,091,818,945字节，小于8GiB，没有扫描旧GGUF/trace。
+
+第六项layer-064-warm1由原控制器自动运行；核验完整Linux /proc命令、start_ticks、PGID/SID、cgroup、CPU2/6以及原服务InvocationID、AS128GiB、无固定RAM上限和swap0。Windows原发送器双时间戳与第六项SSH身份匹配；第五项旧模拟器确已退出，现场无failure或guard-failure。离线审核与导出各执行一次，已完成项未重跑。5/14独立验收，原14项baseline、21:00授权和现有服务17:32硬截止不变。
+
+[第五项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/resource-audit.json)。继续保留部分覆盖说明：缺独立output-group聚合、驱逐唯一页/按角色再访、全部资源占用者因果边。请求/分组累计延迟不是净全局损失；本轮不含优化配对、旧32GiB加速比或数值认证，32B全CPU清单无独立全流比较。
