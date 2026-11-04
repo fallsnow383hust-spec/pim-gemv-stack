@@ -145,3 +145,9 @@ layer-011-warm4于19:01:31正常完成，宿主耗时1903.59秒。模拟器与�
 
 
 21:04收尾同步预检连接GitHub 443失败，本地已保存、GitHub未同步核验；publication-final-precheck.json保留错误。此前第13项push曾超时，不能仅凭历史回执判断远端当前HEAD。最终提交及独立精确HEAD结果另存publication.json，不覆盖失败记录。
+
+
+最终本地提交为cfa01e8d91d57dcee03bf13e7171c81a433bdd34（codex/pim-vecmat-20261028），只含52份本任务小日志/回执，共691,172字节；CHANGELOG其他8行未暂存。21:08独立远端预检仍无法连接GitHub 443，未执行最终push，本地已保存、GitHub未同步。完整回执publication-final-local.json保留；不得将其他聊天的同步说明或旧提交回执当作本提交的精确远端核验。已明确到期终止、两端无任务残留，报告和同步状态均已保存，按授权删除监测，保留聊天与历史文件。
+
+
+2026-11-04 21:26新指令接续：用户要求“继续实验”，仅补原head_tail-warm4。旧21:00到期结论、13项验收与once/partial保持；新独立cont2的准备、准入和状态见../qwen32b-replay-finalcase-20261104/MONITOR.md。不得启动本目录旧程序。

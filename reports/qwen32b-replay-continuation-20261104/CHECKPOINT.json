@@ -37,7 +37,7 @@
   "new_service_state": "exited_collected_inactive_no_residue",
   "original_stop_evidence": "../qwen32b-replay-20261104/deadline-evidence/collection.json",
   "clock_freshness_validation": "../qwen32b-replay-20261104/continuation-freshness-validation.json",
-  "publication_status": "final_local_saved_github_sync_unverified",
+  "publication_status": "local_saved_github_sync_unverified",
   "monitor": "32b-replay-11-4",
   "do_not_repeat": [
     "prepare_continuation",
@@ -46,14 +46,14 @@
     "existing_independent_audit",
     "old_gate"
   ],
-  "publication_content_commit": "61ccf9dc7663a2e4c01702c4f9c1653a7a9be615",
-  "publication_receipt": "publication-after-push-timeout-2051.json",
+  "publication_content_commit": "cfa01e8d91d57dcee03bf13e7171c81a433bdd34",
+  "publication_receipt": "publication-final-local.json",
   "authentication_status": "completed_observed_new_system_service_running",
   "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
   "continuation_latest_identity": "final-exit-verification.json",
   "latest_windows_check": "windows-live-2100.json",
   "latest_monitor_observation": "authorized_deadline_stopped_both_ends_no_residue",
-  "latest_publication_check": "publication-final-precheck.json",
+  "latest_publication_check": "publication-final-local.json",
   "current_job_started_utc": "2026-11-04T12:37:55.334132+00:00",
   "last_progress": {
     "job": "head_tail-warm4",
@@ -94,6 +94,13 @@
     "ordinary_git_sync"
   ],
   "resume_authorized": false,
-  "monitor_removal": "ready_after_final_local_commit_and_sync_status",
-  "final_report": "../../docs/change-log/2026-11-04-qwen32b-final-deadline-13-of-14.md"
+  "monitor_removal": "deleted",
+  "final_report": "../../docs/change-log/2026-11-04-qwen32b-final-deadline-13-of-14.md",
+  "monitor_removal_receipt": "monitor-removed.json",
+  "monitor_removed_utc": "2026-11-04T13:10:17.480302+00:00",
+  "new_human_continuation": {
+    "instruction": "继续实验",
+    "report": "../qwen32b-replay-finalcase-20261104",
+    "old_terminal_status_preserved": true
+  }
 }

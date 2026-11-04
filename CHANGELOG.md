@@ -2,6 +2,12 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-04 — 32B最后一项按新指令接续
+
+- 用户要求“继续实验”，只补head_tail-warm4；原13项及deadline失败保留，使用相同64GiB配置与轨迹，不重采。
+- 独立cont2部署和12份小文件/冻结binary SHA核对通过，9项离线准入检查通过；唯一Hidden waiter等待本人sudo认证，尚无新正式结果。
+- [范围、资源与接续记录](docs/change-log/2026-11-04-qwen32b-finalcase-continuation.md) · [本轮报告](reports/qwen32b-replay-finalcase-20261104/REPORT.md)
+
 ## 2026-11-04 — 32B到期收尾：13/14完整验收，最后一项未完成
 
 - 北京时间21:00原截止触发，head_tail-warm4未完成；服务端与Windows任务进程及监听均退出，触发样本内存/磁盘/swap合规，无8GiB RAM停机。

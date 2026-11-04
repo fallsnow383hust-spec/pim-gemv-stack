@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "at": 1793799472.2087014,
+  "server": {
+    "sha256": {
+      "controller.py": "77955c2642bbe31678ddca7007f3efde9d9264a2ac43b008d62652d17fbbbc5c",
+      "send.py": "be006f9c7079a1374dcd8f046a915ca00bb40aa83d2b9df000699df6851a5ad5",
+      "start_service.py": "b52dc8d5e3471124ea823b28ace2c1360144a3cddaa6aab40b6a8116c20d5b63",
+      "wait_service.py": "5dbf2059e5ff5bc0fb6fd1eac908f7ae8b13c40622c31fd5cb30f82aad085395",
+      "continuation_contract.py": "3e3c20de93c88b41e3ea74a7fa96ca2bcb71c4e35abb2aacb6450612b25121fc",
+      "prior_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff",
+      "settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482",
+      "jobs.json": "1eaa326fb3f762eedfc12d8917d3bf12cdad88a88d920ac02b00892d7072514b",
+      "continuation.json": "bdff7e2ddfae483b7c57152e7352c3cc1c92fcda2d688bde2757e6e0df697ba7",
+      "gate-verification.json": "f42784be78a877d381cb9f674d68d8ce6af8ba8ff570db6d8d4c0cbc27ce77b4",
+      "build.json": "eab69b4794396d912bf62e306a926df85167eeae2d2e491facf2875a401ea634",
+      "validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372"
+    },
+    "binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+    "walkers": {
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm1/walk-events.bin": 51840,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm4/walk-events.bin": 51840,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm1/walk-events.bin": 31199488,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm4/walk-events.bin": 31199488,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-011-warm1/walk-events.bin": 31200768,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-011-warm4/walk-events.bin": 15867904,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-032-warm1/walk-events.bin": 31197056,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-053-warm1/walk-events.bin": 31202944,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-064-warm1/walk-events.bin": 31201664,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/head_tail-warm1/walk-events.bin": 48723200,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-011-warm4/walk-events.bin": 31200768,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-032-warm4/walk-events.bin": 31197056,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-053-warm4/walk-events.bin": 31202944,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-064-warm4/walk-events.bin": 31201664,
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/head_tail-warm4/walk-events.bin": 0
+    },
+    "unit": "LoadState=not-found\nActiveState=inactive\nMainPID=0\n",
+    "available": 55203930112,
+    "disk_free": 55203627008,
+    "once": false,
+    "failure": false
+  },
+  "local_sha256": {
+    "controller.py": "77955c2642bbe31678ddca7007f3efde9d9264a2ac43b008d62652d17fbbbc5c",
+    "send.py": "be006f9c7079a1374dcd8f046a915ca00bb40aa83d2b9df000699df6851a5ad5",
+    "start_service.py": "b52dc8d5e3471124ea823b28ace2c1360144a3cddaa6aab40b6a8116c20d5b63",
+    "wait_service.py": "5dbf2059e5ff5bc0fb6fd1eac908f7ae8b13c40622c31fd5cb30f82aad085395",
+    "continuation_contract.py": "3e3c20de93c88b41e3ea74a7fa96ca2bcb71c4e35abb2aacb6450612b25121fc",
+    "prior_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff",
+    "settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482",
+    "jobs.json": "1eaa326fb3f762eedfc12d8917d3bf12cdad88a88d920ac02b00892d7072514b",
+    "continuation.json": "bdff7e2ddfae483b7c57152e7352c3cc1c92fcda2d688bde2757e6e0df697ba7"
+  },
+  "windows": {
+    "at": 1793799472.2087014,
+    "processes": []
+  }
+}

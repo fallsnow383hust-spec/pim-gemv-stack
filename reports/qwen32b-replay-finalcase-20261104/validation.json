@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "test_methods": 9,
+  "subcase_assertions": "old residuals/identity/resources/deadlines/freshness/frozen subset/no repeat/runtime-only namespace diff/unique sender and waiter",
+  "first_attempt": "Eight methods passed; temporary directory creation denied in sandbox user temp. Test scratch moved inside repository .tmp, then all nine passed. No runtime attempt in this test.",
+  "first_ssh_probe": "Sandbox network denied; explicit authorized escalation allowed read-only SSH probe. No deployment on that failed call.",
+  "tests": "experiments/qwen32b-replay/test_finalcase.py",
+  "at": 1793799578.5747445
+}

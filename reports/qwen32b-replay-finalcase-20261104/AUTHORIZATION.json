@@ -1,0 +1,49 @@
+{
+  "user_instruction": "继续实验",
+  "scope": "Only original head_tail-warm4 baseline; replay from unchanged warmup boundary because no simulator checkpoint exists",
+  "preserved_completed": [
+    "entry-warm1",
+    "entry-warm4",
+    "layer-001-warm1",
+    "layer-001-warm4",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "head_tail-warm1",
+    "layer-011-warm4",
+    "layer-032-warm4",
+    "layer-053-warm4",
+    "layer-064-warm4"
+  ],
+  "remaining": [
+    "head_tail-warm4"
+  ],
+  "deadline_utc": "2026-11-04T15:26:00Z",
+  "deadline_basis": "agent-selected two-hour protective window for this one-case continuation; not a user-quoted duration",
+  "old_deadline_utc": "2026-11-04T13:00:00Z",
+  "old_runs_immutable": true,
+  "task_ram": "observe_only_no_fixed_cap",
+  "input_cpu": 2,
+  "replay_cpu": 6,
+  "swap_max_bytes": 0,
+  "address_space_gib": 128,
+  "host_available_min_gib": 32,
+  "disk_free_min_gib": 32,
+  "retained_trace_limit_gib": 8,
+  "chunk_max_mib": 128,
+  "queue_max_mib": 16,
+  "system_unit": "pim-qwen32b-replay-cont2-20261104.service",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont2",
+  "runtime_sha256": {
+    "controller.py": "77955c2642bbe31678ddca7007f3efde9d9264a2ac43b008d62652d17fbbbc5c",
+    "send.py": "be006f9c7079a1374dcd8f046a915ca00bb40aa83d2b9df000699df6851a5ad5",
+    "start_service.py": "b52dc8d5e3471124ea823b28ace2c1360144a3cddaa6aab40b6a8116c20d5b63",
+    "wait_service.py": "5dbf2059e5ff5bc0fb6fd1eac908f7ae8b13c40622c31fd5cb30f82aad085395",
+    "continuation_contract.py": "3e3c20de93c88b41e3ea74a7fa96ca2bcb71c4e35abb2aacb6450612b25121fc",
+    "prior_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff"
+  },
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "no_model_reference_capture_oracle_optimization_or_hardware_change": true,
+  "recorded_utc": "2026-11-04T13:39:38.573744+00:00"
+}

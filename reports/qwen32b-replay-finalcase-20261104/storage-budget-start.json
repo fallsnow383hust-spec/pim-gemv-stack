@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "at": 1793799472.2097018,
+  "retained_input_receipt_bytes": 6573679297,
+  "server_old_walkers": {
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm1/walk-events.bin": 51840,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm4/walk-events.bin": 51840,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm1/walk-events.bin": 31199488,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm4/walk-events.bin": 31199488,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-011-warm1/walk-events.bin": 31200768,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-011-warm4/walk-events.bin": 15867904,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-032-warm1/walk-events.bin": 31197056,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-053-warm1/walk-events.bin": 31202944,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-064-warm1/walk-events.bin": 31201664,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/head_tail-warm1/walk-events.bin": 48723200,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-011-warm4/walk-events.bin": 31200768,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-032-warm4/walk-events.bin": 31197056,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-053-warm4/walk-events.bin": 31202944,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-064-warm4/walk-events.bin": 31201664,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/head_tail-warm4/walk-events.bin": 0
+  },
+  "local_old_walkers": {
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\entry-warm1\\walk-events.bin": 51840,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\entry-warm4\\walk-events.bin": 51840,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\layer-001-warm1\\walk-events.bin": 31199488,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\layer-001-warm4\\walk-events.bin": 31199488,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\layer-011-warm1\\walk-events.bin": 31200768,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\layer-032-warm1\\walk-events.bin": 31197056,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\layer-053-warm1\\walk-events.bin": 31202944,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\layer-064-warm1\\walk-events.bin": 31201664,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-20261104\\accepted\\head_tail-warm1\\walk-events.bin": 48723200,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\accepted\\layer-011-warm4\\walk-events.bin": 31200768,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\accepted\\layer-032-warm4\\walk-events.bin": 31197056,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\accepted\\layer-053-warm4\\walk-events.bin": 31202944,
+    "C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\accepted\\layer-064-warm4\\walk-events.bin": 31201664
+  },
+  "new_server_and_local_walker_allowance_bytes": 268435456,
+  "reserve_bytes": 268435456,
+  "total_charge_bytes": 7848079553,
+  "limit_bytes": 8589934592,
+  "no_old_trace_or_model_read": true
+}

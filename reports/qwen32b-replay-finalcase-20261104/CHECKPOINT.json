@@ -1,0 +1,20 @@
+{
+  "status": "prepared_waiting_personal_sudo_authentication",
+  "completed_total": 13,
+  "remaining": [
+    "head_tail-warm4"
+  ],
+  "deadline_utc": "2026-11-04T15:26:00Z",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont2",
+  "unit": "pim-qwen32b-replay-cont2-20261104.service",
+  "at": 1793799578.5737443,
+  "deployed_once": true,
+  "independent_deployment": "deployment-independent-check.json",
+  "admin_noninteractive": "sudo: interactive authentication is required",
+  "waiter_identity": "identity-waiting-2146.json",
+  "waiter_launch": "waiter-launch.json",
+  "auth_window": "auth-window.json",
+  "monitor_status": "separate_user_confirmation_pending",
+  "latest_live": "live-check-2146.json",
+  "latest_windows": "windows-live-2146e.json"
+}
