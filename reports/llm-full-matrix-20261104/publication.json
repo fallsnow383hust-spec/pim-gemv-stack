@@ -2,15 +2,19 @@
  "utc": "2026-11-04T14:06:53.249074+00:00",
  "branch": "codex/pim-vecmat-20261028",
  "parent": "482f4524576fae9c5c0d1630d424172a3eb48d2d",
- "status": "local_saved_github_not_synchronized",
+ "status": "local_committed_github_sync_unconfirmed",
  "remote_verified": false,
  "attempts": [
   "HTTP/1.1 OpenSSL ls-remote: connection reset",
-  "HTTP/1.1 OpenSSL ls-remote: GitHub 443 connection failure"
+  "HTTP/1.1 OpenSSL ls-remote: GitHub 443 connection failure",
+  "Final HTTP/1.1 OpenSSL ls-remote: GitHub 443 connection failure",
+  "Ordinary non-force push: receive failure / connection reset; remote exact HEAD not verified"
  ],
  "formal_cases": 54,
  "short_gates": 29,
  "running": 5,
  "accepted": 0,
- "unrelated_changelog_lines_excluded": 8
+ "unrelated_changelog_lines_excluded": 8,
+ "content_commit": "c068b23997c5d14807323e71063fd92ec5b38add",
+ "updated_utc": "2026-11-04T14:11:14.876715+00:00"
 }
