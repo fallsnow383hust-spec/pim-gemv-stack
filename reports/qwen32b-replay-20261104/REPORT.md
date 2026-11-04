@@ -53,3 +53,5 @@
 ## 14:16首项完成，离线核验通过
 
 详见[首项验收日志](../../docs/change-log/2026-11-04-qwen32b-first-replay-accepted.md)。完整原始计数、5480行分组统计、45组精确直方图和243746条walker事件已独立交叉检查；1369资源样本与两端退出/接续身份核验通过。覆盖缺口见accepted/layer-001-warm1/observer-coverage.json；不把请求延迟和当全局损失，不将1个ROI当整模型结果。
+
+首项验收内容已同步（1d23f19d），具体独立回执见first-case-publication.json。附加的局部Git属性修正保留源码/小证据原始字节，避免克隆时换行变化造成SHA不符；模拟器与已接受结果不变。

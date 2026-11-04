@@ -23,3 +23,5 @@
 这是1/14已独立验收的结果，完整基线组仍预计约6小时；剩余13项继续原计划。observer-coverage.json明确记录部分覆盖：驱逐再访仅按level汇总全部角色，没有唯一被驱逐页及按角色再访分布；GEMV/round统计没有单独output-group聚合；post-eviction标志在首次后续demand清除；没有全部资源占用者因果边。此前准备清单中pending标签是历史状态，实际覆盖以该文件为准，不能称全部27类目标完全具备。无Oracle/优化配对，无数值认证；32B全CPU库存仍无独立全流比较，旧小模型数值失败保留。
 
 [本轮报告](../../reports/qwen32b-replay-20261104/REPORT.md) · [独立核验](../../reports/qwen32b-replay-20261104/accepted/layer-001-warm1/independent-audit.json) · [实际覆盖及缺口](../../reports/qwen32b-replay-20261104/accepted/layer-001-warm1/observer-coverage.json)。
+
+同步回执：首项验收内容提交1d23f19d1dc89bd22b2f6d1a32541fd973d6405a已普通推送并独立核对精确远端HEAD。随后字节检查发现Git文本换行规范化使1份源文件和8份小证据的仓库blob与原始文件SHA不同；本地原件和服务器收回SHA始终相同。已在本任务源码/报告目录加入局部.gitattributes禁用文本转换，逐文件核验暂存blob与原摘要一致，保留此修正记录；未修改运行二进制或重放配置。

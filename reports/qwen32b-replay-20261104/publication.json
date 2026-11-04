@@ -1,5 +1,5 @@
 {
-  "status": "content_commit_synced_exact_head",
+  "status": "first_case_content_synced_exact_head",
   "checked_utc": "2026-11-04T06:14:05.849697+00:00",
   "branch": "codex/pim-vecmat-20261028",
   "content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
@@ -51,5 +51,57 @@
       "stdout": "ecbbd3654a1bb998420153618e60379541b29ad9\trefs/heads/codex/pim-vecmat-20261028\n",
       "stderr": ""
     }
-  ]
+  ],
+  "first_case_publication": {
+    "status": "synced_exact_head",
+    "target": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
+    "checked_utc": "2026-11-04T06:27:12.622554+00:00",
+    "events": [
+      {
+        "args": [
+          "ls-remote",
+          "--heads",
+          "origin",
+          "refs/heads/codex/pim-vecmat-20261028"
+        ],
+        "returncode": 0,
+        "stdout": "5fa58f881b52c38422f8c178cd149ff83559796a\trefs/heads/codex/pim-vecmat-20261028\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "merge-base",
+          "--is-ancestor",
+          "5fa58f881b52c38422f8c178cd149ff83559796a",
+          "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "push",
+          "origin",
+          "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a:refs/heads/codex/pim-vecmat-20261028"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "To https://github.com/fallsnow383hust-spec/pim-gemv-stack.git\n   5fa58f88..1d23f19d  1d23f19d1dc89bd22b2f6d1a32541fd973d6405a -> codex/pim-vecmat-20261028\n"
+      },
+      {
+        "args": [
+          "ls-remote",
+          "--heads",
+          "origin",
+          "refs/heads/codex/pim-vecmat-20261028"
+        ],
+        "returncode": 0,
+        "stdout": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a\trefs/heads/codex/pim-vecmat-20261028\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "latest_verified_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
+  "note": "A following receipt commit also preserves exact source/evidence bytes against Git newline normalization."
 }

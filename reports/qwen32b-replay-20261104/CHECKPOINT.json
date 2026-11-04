@@ -26,16 +26,16 @@
     "active": "entry-warm1"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "first_case_saved_pending_sync",
+  "publication_status": "first_case_content_synced_exact_head",
   "layout_ready": true,
   "last_progress": {
     "job": "entry-warm1",
-    "emitted": 8300000,
+    "emitted": 15100000,
     "expected": 19027197,
-    "seconds": 425.0789999999106,
-    "plain_bytes": 2999592310,
-    "wire_bytes": 183342230,
-    "at": 1793773394.9384303
+    "seconds": 783.9379999998491,
+    "plain_bytes": 5453745614,
+    "wire_bytes": 327001878,
+    "at": 1793773753.8012297
   },
   "monitor": "32b-replay-11-4",
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
@@ -43,7 +43,7 @@
   "continuation_authorization": "continuation-authorization.json",
   "updated_utc": "2026-11-04T06:23:15.978317+00:00",
   "latest_live_check": "live-check-after-first.json",
-  "publication_content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
+  "publication_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
   "publication_receipt": "publication.json",
   "performance_result_scope": "one independently accepted ROI baseline only; not whole model",
   "completed": [
