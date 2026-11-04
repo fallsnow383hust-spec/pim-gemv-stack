@@ -24,3 +24,7 @@
 ## 同步
 
 仅提交本轮academic目录、本文、上级README新增推荐链接及CHANGELOG新增段落。其他任务改动与CHANGELOG已有8行不纳入提交。分支`codex/pim-vecmat-20261028`，使用普通commit/push，独立核验远端精确提交后才声明同步。发布回执见本轮`academic/publication.json`，当前本地已保存，待同步确认。
+
+### 同步回执
+
+发布前ls-remote曾因GitHub 443连接失败（21090ms）退出，现场保留该失败。随后网络恢复，内容提交`ba949c9bf5bc5aa4956007bd400f02959447b7c3`通过普通push同步，独立ls-remote精确匹配该提交。上一版PPT与日志也在其祖先链内一并到达远端。本回执另行普通提交/同步，最终远端精确核验保存在本任务忽略的`publication-head-check.local.json`。没有force、合并默认分支或提交其他工作区改动。
