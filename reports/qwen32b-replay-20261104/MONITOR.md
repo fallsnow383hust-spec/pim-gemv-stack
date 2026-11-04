@@ -35,3 +35,5 @@
 15:33接续：6/14独立验收通过（另加layer-064-warm1），第7项head_tail-warm1由原服务自动运行。已验收6项及各independent-audit不得重跑；第64层冻结测量指令数8,101,377，不套用其他层。最新身份见live-check-1532.json/windows-live-1530.json/identity-verification-1532.json，第六项完整统计和新证据在accepted/layer-064-warm1。15:24/15:26 GitHub连接失败回执保留，当前同步看publication/HEAD，恢复后需普通补推并独立核验。17:32旧运行截止和21:00最终授权不变。
 
 15:34同步补充：第五项及先前失败回执已随第六项结果普通补推，独立ls-remote精确核验内容ea9e3661通过；旧“GitHub未同步”仅指15:24/15:26当时状态。最新HEAD同步另看publication和head-verification-sixth-receipt.json，保持已完成项不重跑。
+
+15:53接续：7/14独立验收通过，所有warm1完成，当前entry-warm4自动运行；已验收7项及各independent-audit不得重跑。最新身份见live-check-1552.json/windows-live-1550.json/identity-verification-1552.json；head_tail-warm1有10,462,237测量指令、760,320 PIM、482分组行、40直方图和380,650 walker，按本项冻结规则通过，不能套用层窗口计数。剩余原7项warm4输入更长，阶段数量不等于耗时比例。最新同步看publication/HEAD，17:32旧运行截止、21:00最终授权和其他合同不变。
