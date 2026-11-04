@@ -11,41 +11,41 @@
   "simulator_binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
   "stock_binary_sha256": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4",
   "live_identity_receipt": "launch-evidence/live-identity.json",
-  "windows_identity_receipt": "windows-live-1650.json",
+  "windows_identity_receipt": "windows-live-1705.json",
   "last_resource": {
-    "at": 1793782268.035543,
-    "available": 50823245824,
-    "rss": 10744057856,
+    "at": 1793783053.2698512,
+    "available": 42782126080,
+    "rss": 15734394880,
     "swap": 0,
-    "cgroup_current": 10976043008,
-    "disk_free": 55545561088,
+    "cgroup_current": 16009760768,
+    "disk_free": 54639448064,
     "pids": [
       3329412,
-      3338053
+      3358306
     ],
-    "active": "layer-001-warm4"
+    "active": "layer-011-warm4"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
   "publication_status": "synced_exact_head",
   "layout_ready": true,
   "last_progress": {
-    "job": "layer-001-warm4",
-    "emitted": 38500000,
-    "expected": 51404681,
-    "seconds": 1802.2340000001714,
-    "plain_bytes": 13939220570,
-    "wire_bytes": 844923735,
-    "at": 1793782358.3911936
+    "job": "layer-011-warm4",
+    "emitted": 3100000,
+    "expected": 40471856,
+    "seconds": 172.23400000017136,
+    "plain_bytes": 1126407072,
+    "wire_bytes": 74080491,
+    "at": 1793783165.3376043
   },
   "monitor": "32b-replay-11-4",
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T08:52:43.801063+00:00",
-  "latest_live_check": "live-check-1650.json",
+  "updated_utc": "2026-11-04T09:06:06.094133+00:00",
+  "latest_live_check": "live-check-1704.json",
   "publication_content_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
   "publication_receipt": "publication.json",
-  "performance_result_scope": "eight ROI baselines independently accepted, entry warmup pair matched; remaining six warm4 cases pending; not whole model",
+  "performance_result_scope": "nine ROI baselines independently accepted; entry and layer-001 warmup pairs matched; remaining five warm4 cases pending; not whole model",
   "completed": [
     "layer-001-warm1",
     "entry-warm1",
@@ -54,14 +54,15 @@
     "layer-053-warm1",
     "layer-064-warm1",
     "head_tail-warm1",
-    "entry-warm4"
+    "entry-warm4",
+    "layer-001-warm4"
   ],
-  "completed_count": 8,
-  "current_job": "layer-001-warm4",
+  "completed_count": 9,
+  "current_job": "layer-011-warm4",
   "first_case_audit": "accepted/layer-001-warm1/independent-audit.json",
   "publication_verified_content_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
-  "publication_verified_head": "7d20016ea8b893417640ec5d6897602e7c2f80ac",
-  "publication_head_receipt": "remote-check-1650.json",
+  "publication_verified_head": "304a5183748be55602e5d00b1220104264019db2",
+  "publication_head_receipt": "publication-restored-receipt.json",
   "publication_attempt_receipt": "publication-eighth-case-independent-head.json",
   "publication_attempt_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
   "continuation_preparation": {
@@ -72,6 +73,6 @@
     "prepare_script": "experiments/qwen32b-replay/prepare_continuation.py",
     "start_only_after_original_deadline_and_verified_exit": true
   },
-  "publication_push_outcome": "prior_pending_confirmed_in_remote_1651",
-  "latest_publication_check": "remote-check-1650.json"
+  "publication_push_outcome": "ordinary_push_success_independent_exact_head_verified",
+  "latest_publication_check": "publication-restored-receipt.json"
 }

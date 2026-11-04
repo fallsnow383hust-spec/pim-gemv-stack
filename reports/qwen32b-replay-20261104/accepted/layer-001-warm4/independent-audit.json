@@ -1,0 +1,643 @@
+{
+  "status": "passed",
+  "job": "layer-001-warm4",
+  "simulated_again": false,
+  "metrics": {
+    "model": "qwen32b",
+    "unit": "layer-001",
+    "warmup_layers": 4,
+    "case": "baseline",
+    "cycles": 29554000,
+    "retired": 8094371,
+    "pim_instructions": 476160,
+    "ipc": 0.273884110441903,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "pim_translation_requests": 15721856,
+    "cpu_translation_requests": 1095389,
+    "independent_pim_walks": 242741,
+    "walk_cycles": 9185675,
+    "mean_walk_cycles": 37.84146477109347,
+    "merged_pim_waiters": 634433,
+    "merged_pim_walk_path": 244796,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 9756214,
+    "pim_l1_tag_misses_mpki": 1205.308479188809,
+    "pim_l1_effective_misses": 9756214,
+    "pim_l1_effective_misses_mpki": 1205.308479188809,
+    "pim_stlb_tag_misses": 242741,
+    "pim_stlb_tag_misses_mpki": 29.98886510143901,
+    "pim_stlb_effective_misses": 242741,
+    "pim_stlb_effective_misses_mpki": 29.98886510143901,
+    "pte_references": {
+      "dram": 66592,
+      "l1d": 176860,
+      "l2": 22,
+      "legacy_timer_oracle": 0,
+      "llc": 19,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 29818,
+      "l1d": 151577,
+      "l2": 9,
+      "legacy_timer_oracle": 0,
+      "llc": 8,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "observer_rows": 5480,
+  "histogram_families": 45,
+  "walk_rows": 243746,
+  "histograms": {
+    "accepted_to_walker": {
+      "count": 243746,
+      "sum": 267402719,
+      "mean": 1097.0547988479811,
+      "maximum": 5700,
+      "p50_nearest_rank": 253,
+      "p95_nearest_rank": 3456,
+      "p99_nearest_rank": 4960
+    },
+    "after_issue_to_complete": {
+      "count": 476160,
+      "sum": 266337536,
+      "mean": 559.344623655914,
+      "maximum": 750,
+      "p50_nearest_rank": 588,
+      "p95_nearest_rank": 668,
+      "p99_nearest_rank": 690
+    },
+    "after_translations_to_issue": {
+      "count": 476160,
+      "sum": 490068,
+      "mean": 1.0292086693548388,
+      "maximum": 4,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 2
+    },
+    "before_first_submit": {
+      "count": 476160,
+      "sum": 2420778,
+      "mean": 5.083959173387097,
+      "maximum": 95,
+      "p50_nearest_rank": 4,
+      "p95_nearest_rank": 21,
+      "p99_nearest_rank": 35
+    },
+    "eviction_revisit_level0": {
+      "count": 8885718,
+      "sum": 6011845497,
+      "mean": 676.5739692616849,
+      "maximum": 27806555,
+      "p50_nearest_rank": 93,
+      "p95_nearest_rank": 204,
+      "p99_nearest_rank": 475
+    },
+    "eviction_revisit_level1": {
+      "count": 5022,
+      "sum": 1811479011,
+      "mean": 360708.6839904421,
+      "maximum": 27704654,
+      "p50_nearest_rank": 6006,
+      "p95_nearest_rank": 772885,
+      "p99_nearest_rank": 8111086
+    },
+    "last_tied_l1_role1_accepted_to_finish": {
+      "count": 355,
+      "sum": 355,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_l1_role1_before_accept": {
+      "count": 355,
+      "sum": 4074,
+      "mean": 11.476056338028169,
+      "maximum": 13,
+      "p50_nearest_rank": 12,
+      "p95_nearest_rank": 13,
+      "p99_nearest_rank": 13
+    },
+    "last_tied_l1_role1_mmu_to_core_handoff": {
+      "count": 355,
+      "sum": 355,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_l1_role2_accepted_to_finish": {
+      "count": 1267,
+      "sum": 1267,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_l1_role2_before_accept": {
+      "count": 1267,
+      "sum": 11370,
+      "mean": 8.973954222573006,
+      "maximum": 13,
+      "p50_nearest_rank": 8,
+      "p95_nearest_rank": 13,
+      "p99_nearest_rank": 13
+    },
+    "last_tied_l1_role2_mmu_to_core_handoff": {
+      "count": 1267,
+      "sum": 1267,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_stlb_role1_accepted_to_finish": {
+      "count": 400920,
+      "sum": 38845330,
+      "mean": 96.89047690312282,
+      "maximum": 5634,
+      "p50_nearest_rank": 99,
+      "p95_nearest_rank": 131,
+      "p99_nearest_rank": 156
+    },
+    "last_tied_stlb_role1_before_accept": {
+      "count": 400920,
+      "sum": 4940141,
+      "mean": 12.322011872692807,
+      "maximum": 102,
+      "p50_nearest_rank": 11,
+      "p95_nearest_rank": 29,
+      "p99_nearest_rank": 40
+    },
+    "last_tied_stlb_role1_mmu_to_core_handoff": {
+      "count": 400920,
+      "sum": 400920,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_stlb_role2_accepted_to_finish": {
+      "count": 54447,
+      "sum": 3062158,
+      "mean": 56.24107847998972,
+      "maximum": 3062,
+      "p50_nearest_rank": 60,
+      "p95_nearest_rank": 100,
+      "p99_nearest_rank": 194
+    },
+    "last_tied_stlb_role2_before_accept": {
+      "count": 54447,
+      "sum": 526063,
+      "mean": 9.661928113578343,
+      "maximum": 92,
+      "p50_nearest_rank": 8,
+      "p95_nearest_rank": 12,
+      "p99_nearest_rank": 69
+    },
+    "last_tied_stlb_role2_mmu_to_core_handoff": {
+      "count": 54447,
+      "sum": 54447,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_walk_role1_accepted_before_walk": {
+      "count": 19046,
+      "sum": 30414533,
+      "mean": 1596.8987188911058,
+      "maximum": 5692,
+      "p50_nearest_rank": 523,
+      "p95_nearest_rank": 3567,
+      "p99_nearest_rank": 5291
+    },
+    "last_tied_walk_role1_accepted_to_finish": {
+      "count": 19046,
+      "sum": 31045546,
+      "mean": 1630.0297175259898,
+      "maximum": 5827,
+      "p50_nearest_rank": 704,
+      "p95_nearest_rank": 3578,
+      "p99_nearest_rank": 5452
+    },
+    "last_tied_walk_role1_before_accept": {
+      "count": 19046,
+      "sum": 229967,
+      "mean": 12.074293814974272,
+      "maximum": 65,
+      "p50_nearest_rank": 10,
+      "p95_nearest_rank": 24,
+      "p99_nearest_rank": 41
+    },
+    "last_tied_walk_role1_mmu_to_core_handoff": {
+      "count": 19046,
+      "sum": 19046,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_walk_role1_remaining_walk": {
+      "count": 19046,
+      "sum": 631013,
+      "mean": 33.130998634883966,
+      "maximum": 387,
+      "p50_nearest_rank": 7,
+      "p95_nearest_rank": 140,
+      "p99_nearest_rank": 165
+    },
+    "last_tied_walk_role2_accepted_before_walk": {
+      "count": 545,
+      "sum": 42896,
+      "mean": 78.70825688073394,
+      "maximum": 130,
+      "p50_nearest_rank": 68,
+      "p95_nearest_rank": 130,
+      "p99_nearest_rank": 130
+    },
+    "last_tied_walk_role2_accepted_to_finish": {
+      "count": 545,
+      "sum": 46727,
+      "mean": 85.73761467889908,
+      "maximum": 137,
+      "p50_nearest_rank": 75,
+      "p95_nearest_rank": 137,
+      "p99_nearest_rank": 137
+    },
+    "last_tied_walk_role2_before_accept": {
+      "count": 545,
+      "sum": 12552,
+      "mean": 23.03119266055046,
+      "maximum": 86,
+      "p50_nearest_rank": 8,
+      "p95_nearest_rank": 86,
+      "p99_nearest_rank": 86
+    },
+    "last_tied_walk_role2_mmu_to_core_handoff": {
+      "count": 545,
+      "sum": 545,
+      "mean": 1.0,
+      "maximum": 1,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "last_tied_walk_role2_remaining_walk": {
+      "count": 545,
+      "sum": 3831,
+      "mean": 7.029357798165138,
+      "maximum": 23,
+      "p50_nearest_rank": 7,
+      "p95_nearest_rank": 7,
+      "p99_nearest_rank": 7
+    },
+    "number_of_last_tied_pages": {
+      "count": 476160,
+      "sum": 476580,
+      "mean": 1.000882056451613,
+      "maximum": 2,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "occupancy_postdispatch_0": {
+      "count": 29554000,
+      "sum": 83237427,
+      "mean": 2.8164521553765987,
+      "maximum": 4,
+      "p50_nearest_rank": 4,
+      "p95_nearest_rank": 4,
+      "p99_nearest_rank": 4
+    },
+    "occupancy_postdispatch_1": {
+      "count": 29554000,
+      "sum": 9210999,
+      "mean": 0.3116667456181904,
+      "maximum": 4,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 4,
+      "p99_nearest_rank": 4
+    },
+    "occupancy_postdispatch_2": {
+      "count": 29554000,
+      "sum": 0,
+      "mean": 0.0,
+      "maximum": 0,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "occupancy_postdispatch_3": {
+      "count": 29554000,
+      "sum": 9210999,
+      "mean": 0.3116667456181904,
+      "maximum": 4,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 4,
+      "p99_nearest_rank": 4
+    },
+    "occupancy_postdispatch_4": {
+      "count": 29554000,
+      "sum": 4925833,
+      "mean": 0.16667229478243215,
+      "maximum": 4,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 2,
+      "p99_nearest_rank": 3
+    },
+    "ptw_admission": {
+      "count": 243746,
+      "sum": 0,
+      "mean": 0.0,
+      "maximum": 0,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "ptw_queue": {
+      "count": 243746,
+      "sum": 0,
+      "mean": 0.0,
+      "maximum": 0,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "request_service_role0": {
+      "count": 1095389,
+      "sum": 18428739,
+      "mean": 16.82392191267212,
+      "maximum": 661,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 121,
+      "p99_nearest_rank": 130
+    },
+    "request_service_role1": {
+      "count": 15237120,
+      "sum": 1331516748,
+      "mean": 87.38637931577621,
+      "maximum": 5827,
+      "p50_nearest_rank": 32,
+      "p95_nearest_rank": 125,
+      "p99_nearest_rank": 2465
+    },
+    "request_service_role2": {
+      "count": 484736,
+      "sum": 12382475,
+      "mean": 25.544781076709796,
+      "maximum": 3062,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 65,
+      "p99_nearest_rank": 454
+    },
+    "translation_and_raw_entry_cycles": {
+      "count": 476160,
+      "sum": 11420835,
+      "mean": 23.98528855846774,
+      "maximum": 591,
+      "p50_nearest_rank": 3,
+      "p95_nearest_rank": 126,
+      "p99_nearest_rank": 156
+    },
+    "translation_injection": {
+      "count": 476160,
+      "sum": 3809280,
+      "mean": 8.0,
+      "maximum": 8,
+      "p50_nearest_rank": 8,
+      "p95_nearest_rank": 8,
+      "p99_nearest_rank": 8
+    },
+    "translation_only_entry_cycles": {
+      "count": 476160,
+      "sum": 79185873,
+      "mean": 166.3009765625,
+      "maximum": 5860,
+      "p50_nearest_rank": 107,
+      "p95_nearest_rank": 181,
+      "p99_nearest_rank": 3226
+    },
+    "translation_span_from_address_ready": {
+      "count": 476160,
+      "sum": 79185873,
+      "mean": 166.3009765625,
+      "maximum": 5860,
+      "p50_nearest_rank": 107,
+      "p95_nearest_rank": 181,
+      "p99_nearest_rank": 3226
+    },
+    "unique_tail_gap": {
+      "count": 476160,
+      "sum": 1517839,
+      "mean": 3.1876659106182794,
+      "maximum": 467,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 5,
+      "p99_nearest_rank": 48
+    },
+    "walker_to_mmu_finish": {
+      "count": 243746,
+      "sum": 9210999,
+      "mean": 37.789333978814014,
+      "maximum": 402,
+      "p50_nearest_rank": 7,
+      "p95_nearest_rank": 135,
+      "p99_nearest_rank": 165
+    }
+  },
+  "role_totals": {
+    "cpu": {
+      "requests": 1095389,
+      "first_demand_since_warmup": 531,
+      "active_page_at_demand": 576445,
+      "after_l1_eviction": 63275,
+      "after_stlb_eviction": 362,
+      "l1_missed_waiters": 167771,
+      "stlb_probes": 70586,
+      "stlb_hits": 69581,
+      "independent_walks": 1005,
+      "first_walks": 531,
+      "repeat_walks": 474,
+      "merged_waiters": 97185,
+      "request_service_sum": 18428739,
+      "accepted_to_walk_sum": 12344,
+      "walk_to_mmu_finish_sum": 25324,
+      "pte_callback_transactions": 1086,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 1101,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    },
+    "pim_matrix": {
+      "requests": 15237120,
+      "first_demand_since_warmup": 238081,
+      "active_page_at_demand": 532230,
+      "after_l1_eviction": 8767664,
+      "after_stlb_eviction": 4184,
+      "l1_missed_waiters": 9583230,
+      "stlb_probes": 9066496,
+      "stlb_hits": 8824231,
+      "independent_walks": 242265,
+      "first_walks": 238081,
+      "repeat_walks": 4184,
+      "merged_waiters": 516734,
+      "request_service_sum": 1331516748,
+      "accepted_to_walk_sum": 267316860,
+      "walk_to_mmu_finish_sum": 9182327,
+      "pte_callback_transactions": 180936,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 243017,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    },
+    "pim_vector": {
+      "requests": 484736,
+      "first_demand_since_warmup": 0,
+      "active_page_at_demand": 119961,
+      "after_l1_eviction": 54779,
+      "after_stlb_eviction": 476,
+      "l1_missed_waiters": 172984,
+      "stlb_probes": 55285,
+      "stlb_hits": 54809,
+      "independent_walks": 476,
+      "first_walks": 0,
+      "repeat_walks": 476,
+      "merged_waiters": 117699,
+      "request_service_sum": 12382475,
+      "accepted_to_walk_sum": 73515,
+      "walk_to_mmu_finish_sum": 3348,
+      "pte_callback_transactions": 476,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 476,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    },
+    "pim_retirement": {
+      "requests": 0,
+      "first_demand_since_warmup": 0,
+      "active_page_at_demand": 0,
+      "after_l1_eviction": 0,
+      "after_stlb_eviction": 0,
+      "l1_missed_waiters": 0,
+      "stlb_probes": 0,
+      "stlb_hits": 0,
+      "independent_walks": 0,
+      "first_walks": 0,
+      "repeat_walks": 0,
+      "merged_waiters": 0,
+      "request_service_sum": 0,
+      "accepted_to_walk_sum": 0,
+      "walk_to_mmu_finish_sum": 0,
+      "pte_callback_transactions": 0,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 0,
+      "retired_pim": 476160,
+      "first_submit_to_translations_done_sum": 76765095,
+      "translation_only_entry_cycles": 79185873,
+      "translation_and_raw_entry_cycles": 11420835
+    }
+  },
+  "walk_cohorts": {
+    "pim_matrix.first": {
+      "rows": 238081,
+      "accepted_to_walker": 266734293,
+      "walker_to_mmu_finish": 9152802,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    },
+    "cpu.repeat": {
+      "rows": 474,
+      "accepted_to_walker": 6501,
+      "walker_to_mmu_finish": 11889,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    },
+    "cpu.first": {
+      "rows": 531,
+      "accepted_to_walker": 5843,
+      "walker_to_mmu_finish": 13435,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    },
+    "pim_matrix.repeat": {
+      "rows": 4184,
+      "accepted_to_walker": 582567,
+      "walker_to_mmu_finish": 29525,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    },
+    "pim_vector.repeat": {
+      "rows": 476,
+      "accepted_to_walker": 73515,
+      "walker_to_mmu_finish": 3348,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    }
+  },
+  "critical": {
+    "instructions": 476160,
+    "last_tied_l1_role1": 355,
+    "last_tied_l1_role1_merged": 0,
+    "last_tied_l1_role2": 1267,
+    "last_tied_l1_role2_merged": 0,
+    "last_tied_stlb_role1": 400920,
+    "last_tied_stlb_role1_merged": 2312,
+    "last_tied_stlb_role2": 54447,
+    "last_tied_stlb_role2_merged": 2455,
+    "last_tied_walk_role1": 19046,
+    "last_tied_walk_role1_merged": 5609,
+    "last_tied_walk_role2": 545,
+    "last_tied_walk_role2_merged": 108,
+    "tail_at_least_half": 5456,
+    "tail_at_least_quarter": 7141,
+    "zero_span": 0,
+    "zero_tail": 420
+  },
+  "eviction": [
+    [
+      9186558,
+      8885718,
+      300840
+    ],
+    [
+      243746,
+      5022,
+      238724
+    ]
+  ],
+  "boundaries": [
+    "One baseline ROI with its frozen warmup; not a whole-model result.",
+    "First/repeat flags include warmup history; that history is not independently replayed here.",
+    "Entry/request latency sums overlap and are not global cycle loss.",
+    "Raw walker timestamps and histograms cross-check each other; resource-occupant causal edges are not exported.",
+    "Output-group identifiers are not separately aggregated in the observer rows.",
+    "No paired optimization speedup or numerical certification is inferred."
+  ]
+}

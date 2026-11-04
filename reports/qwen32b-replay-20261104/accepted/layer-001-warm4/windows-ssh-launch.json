@@ -1,0 +1,21 @@
+{
+  "pid": 18192,
+  "command": [
+    "ssh",
+    "-T",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3",
+    "-W",
+    "127.0.0.1:17736",
+    "pim-server"
+  ],
+  "started_utc": 1793780556.1623137
+}

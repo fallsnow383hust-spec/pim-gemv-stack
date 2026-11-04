@@ -1,0 +1,75 @@
+{
+  "status": "all_new_evidence_received_sha_verified",
+  "collected_utc": "2026-11-04T09:04:13.344675+00:00",
+  "files": {
+    "job.json": {
+      "bytes": 6038,
+      "sha256": "a0a5d90c1432344fe40d28aa9340ca9083b1f295b54c6ca23d8027b9c8cba48f"
+    },
+    "config.json": {
+      "bytes": 4910,
+      "sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2"
+    },
+    "producer.json": {
+      "bytes": 390,
+      "sha256": "d3c85d196f49735c544a81fcb8c39c490deb3e41211061dab60b8d7cab2bd296"
+    },
+    "output.json": {
+      "bytes": 354861,
+      "sha256": "87b4e00208b3aea545cce6f7e4daaba8046cdc06606395099aa4c0e16863da11"
+    },
+    "observer.json": {
+      "bytes": 831970,
+      "sha256": "34184c8835636248fdcdf0b78692333e079f286c633e465c84dd29e34c9f99c6"
+    },
+    "metrics.json": {
+      "bytes": 1434,
+      "sha256": "abb1a4c17b0b199f41a6b2cd4db8fe4bd9bef100d00962228a8663a637547176"
+    },
+    "launch.json": {
+      "bytes": 541,
+      "sha256": "465c73cb07d389937195c3d0ec3967e7066f269574d4c14ebd6c3e7c038a21eb"
+    },
+    "result.json": {
+      "bytes": 9416,
+      "sha256": "86d760808104b00fbb72606e17d0d8fac05703918591d940f3ce3d9852805560"
+    },
+    "sha256.json": {
+      "bytes": 689,
+      "sha256": "1a50b1956de44400e0d173dbf95f681c8a50de347204171455a982b6f3322524"
+    },
+    "bands.txt": {
+      "bytes": 1899,
+      "sha256": "679e52d73e44cc5f6000ad35274811de4b704c30505fdc454e04b69c62015d37"
+    },
+    "sim.log": {
+      "bytes": 85181,
+      "sha256": "792aad8a0417f842b952be778954c88d5bee601c148008fe1db69607d4efa9bf"
+    },
+    "resources.jsonl": {
+      "bytes": 481233,
+      "sha256": "4975b51081d695a6cbf9b6f84a11f68987022fbb21fe8b88519f1777c69a11ca"
+    },
+    "walk-events.bin": {
+      "bytes": 31199488,
+      "sha256": "1010c8d83d62bb76ebefa5d1bd7588b26f2a4879906e4f71715d23b5cbab8320"
+    }
+  },
+  "windows_server_transport_match": true,
+  "retained_budget_conservative_charge": 7314171329,
+  "budget_bytes": 8589934592,
+  "walker_bytes": 31199488,
+  "walker_sha256": "1010c8d83d62bb76ebefa5d1bd7588b26f2a4879906e4f71715d23b5cbab8320",
+  "server_walkers": {
+    "entry-warm1": 51840,
+    "entry-warm4": 51840,
+    "layer-001-warm1": 31199488,
+    "layer-001-warm4": 31199488,
+    "layer-011-warm1": 31200768,
+    "layer-032-warm1": 31197056,
+    "layer-053-warm1": 31202944,
+    "layer-064-warm1": 31201664,
+    "head_tail-warm1": 48723200
+  },
+  "walker_verified_utc": "2026-11-04T09:04:51.138145+00:00"
+}

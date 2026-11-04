@@ -45,3 +45,6 @@
 16:36同步待办：内容9509190d含第7/8项与接续准备，普通push超时且独立ls-remote失败，不能假设远端收到或未收到。先查远端后按祖先关系补同步，以publication-eighth-case-*.json和当前HEAD为准。监测提示已更新至8/14与接续准备；时间和资源合同不变。
 
 16:51独立核验远端HEAD与本地7d20016e完整一致，本任务第7/8项、接续准备及原失败回执已在其祖先链，先前待同步解除。回执remote-check-1650.json；8/14已验收、第9项layer-001-warm4继续，原17:32和最终21:00合同不变。后续HEAD以publication.json及独立核验为准。
+
+
+17:06接续：9/14独立验收通过（新增layer-001-warm4），第10项layer-011-warm4由原服务自动运行；已validated及已有independent-audit均不得重跑。最新时点身份live-check-1704.json/windows-live-1705.json/identity-verification-1705.json，下一次仍须现场核验。第9项243,746新walker、45直方图、全部统计及2434资源样本已验收；第1层预热配对仅反映-0.3025%敏感性，不作优化收益。17:32旧运行截止、21:00授权及接续准备规则不变。16:59独立远端精确核验304a5183成功，已解除先前待同步；第9项新增内容与后续HEAD按publication.json核对，不采信旧网络状态。

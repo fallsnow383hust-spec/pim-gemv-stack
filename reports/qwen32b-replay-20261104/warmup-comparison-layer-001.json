@@ -1,0 +1,20 @@
+{
+  "status": "matched_layer_warmup_sensitivity_only",
+  "unit": "layer-001",
+  "cycles_warm1": 29643679,
+  "cycles_warm4": 29554000,
+  "delta_warm4_minus_warm1": -89679,
+  "delta_percent": -0.30252317871880885,
+  "measured_instructions": 8094371,
+  "measured_cpu_instructions": 7618211,
+  "measured_pim_instructions": 476160,
+  "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "config_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "output_sha256": {
+    "warm1": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+    "warm4": "87b4e00208b3aea545cce6f7e4daaba8046cdc06606395099aa4c0e16863da11"
+  },
+  "scope": "same measured layer-001 window; warmup sensitivity only; not an optimization or whole-model speedup; other five pairs pending"
+}
