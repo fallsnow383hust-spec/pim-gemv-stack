@@ -1,0 +1,67 @@
+{
+  "status": "offline_export_checks_passed",
+  "utc": "2026-11-04T04:42:33.508048+00:00",
+  "simulation_executed": false,
+  "model_run_executed": false,
+  "trace_read": false,
+  "historical_fixture": "Qwen2.5-7B layer5 completed result; this is not a new 32B replay",
+  "source": "reports/stage541-layer-sampling/evidence/runs/qwen7b-layer-005-w1-baseline/output.json",
+  "source_sha256": "ba97461e0d2b3a27c657ac3ed8933110d17b9c1279d0464a237aaf7e826793f4",
+  "prior_receipt_sha256": "7e469940cebce724cd4b133679d4e24367ddf4ba1dfb21e69bcb359000c346e4",
+  "source_unchanged": true,
+  "all_summary_fields_retained": true,
+  "flattened_scalar_or_empty_container_rows": 14815,
+  "derived_rates": 56,
+  "tests": {
+    "command": "python -B -X utf8 -m unittest discover -s experiments/qwen32b-replay-metrics -p test_*.py -v",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "work": "present_in_result",
+    "cycle_partition": "present_in_result",
+    "translation_ownership": "present_in_result",
+    "tlb": "present_in_result",
+    "walks": "present_in_result",
+    "ptw_timing": "present_in_result",
+    "saturation": "present_in_result",
+    "psc": "present_in_result",
+    "pte": "present_in_result",
+    "critical_address": "present_in_result",
+    "instruction_latency": "present_in_result",
+    "dependency_wait": "present_in_result",
+    "rootcause": "present_in_result",
+    "pim_backend": "present_in_result",
+    "data_memory": "present_in_result",
+    "prefetch": "present_in_result",
+    "mapping": "present_in_result",
+    "whole_run": "present_in_result",
+    "window_breakdown": "observer_integration_required_before_32b_replay",
+    "latency_histograms": "observer_integration_required_before_32b_replay",
+    "tail_share": "observer_integration_required_before_32b_replay",
+    "eviction_reuse": "observer_integration_required_before_32b_replay",
+    "stride_locality": "observer_integration_required_before_32b_replay",
+    "conflict_burst": "observer_integration_required_before_32b_replay",
+    "walk_witness": "observer_integration_required_before_32b_replay",
+    "observer_equivalence": "observer_integration_required_before_32b_replay",
+    "paired_effect": "separate_paired_runs_required"
+  },
+  "source_hashes": {
+    "collect_metrics.py": "65ca75ebb49fd3e6ab2970bdda08ea0fd0b9ed2a5487bc579e5967ea75d9a020",
+    "contract.json": "3e7fdce3dcbeea06727c7f0b4c0acacfa4418b919f4758e4165257a62d22cfe7",
+    "test_collect_metrics.py": "37043159a8073fd8cdc570b3d232b7cfee44ca829009ce29f7da4009b6e0f118"
+  },
+  "export_artifact_hashes": {
+    "all-counters.csv": "6b86d11b92f69c6aaca2d52047d817c1109c703f7510794d6a837aa2a27ccc56",
+    "metrics.json": "297b883a7487d746f92c2a17242d44c11a7f32e78938cf57c19075312abb3aa7"
+  },
+  "limits": [
+    "No 32B performance measurement produced",
+    "8 passive observer families still require integration and equivalence checking",
+    "No formal matrix or counterfactual case started"
+  ],
+  "final_test_stdout": "",
+  "final_test_stderr": "test_contract_references_are_real_and_ids_unique (test_collect_metrics.ExportTests.test_contract_references_are_real_and_ids_unique) ... ok\ntest_existing_7b_result_matches_published_counts_without_replay (test_collect_metrics.ExportTests.test_existing_7b_result_matches_published_counts_without_replay) ... ok\ntest_failed_or_functional_only_output_is_rejected (test_collect_metrics.ExportTests.test_failed_or_functional_only_output_is_rejected) ... ok\ntest_incomplete_cycles_are_rejected (test_collect_metrics.ExportTests.test_incomplete_cycles_are_rejected) ... ok\ntest_missing_observers_and_separate_cases_are_visible (test_collect_metrics.ExportTests.test_missing_observers_and_separate_cases_are_visible) ... ok\ntest_mpki_denominators_and_wait_are_not_slowdown (test_collect_metrics.ExportTests.test_mpki_denominators_and_wait_are_not_slowdown) ... ok\ntest_new_fields_and_empty_values_are_retained (test_collect_metrics.ExportTests.test_new_fields_and_empty_values_are_retained) ... ok\ntest_non_drained_and_corrupt_tlb_counts_are_rejected (test_collect_metrics.ExportTests.test_non_drained_and_corrupt_tlb_counts_are_rejected) ... ok\ntest_nonfinite_new_counter_is_rejected (test_collect_metrics.ExportTests.test_nonfinite_new_counter_is_rejected) ... ok\ntest_wrong_mpki_denominator_is_rejected (test_collect_metrics.ExportTests.test_wrong_mpki_denominator_is_rejected) ... ok\ntest_zero_walk_denominator_is_null_not_zero (test_collect_metrics.ExportTests.test_zero_walk_denominator_is_null_not_zero) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.011s\n\nOK\n",
+  "final_cli_stdout": "{\"status\": \"exported_existing_timing_result\", \"destination\": \"C:\\\\pim_gemv\\\\.tmp\\\\qwen32b-metrics-final-check-20261104\", \"source_sha256\": \"ba97461e0d2b3a27c657ac3ed8933110d17b9c1279d0464a237aaf7e826793f4\", \"families\": 27}\n"
+}

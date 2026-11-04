@@ -1,0 +1,12 @@
+{
+  "status": "metrics_contract_and_exporter_prepared",
+  "performance_replay_started": false,
+  "formal_matrix_started": false,
+  "metric_families": 27,
+  "existing_output_families": 18,
+  "pending_observer_requirements": 8,
+  "paired_comparison_families": 1,
+  "next_action": "Integrate passive observer requirements into the eventual frozen replay entry and verify equivalence before a baseline; no new run authorized by this checkpoint alone.",
+  "reference_plan": "reports/llm-tlb-conflict-burst/PLAN.md",
+  "contract": "experiments/qwen32b-replay-metrics/contract.json"
+}
