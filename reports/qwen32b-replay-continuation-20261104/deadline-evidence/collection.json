@@ -1,0 +1,152 @@
+{
+  "at": "2026-11-04T13:01:58.301678+00:00",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
+  "status": "deadline_evidence_preserved",
+  "server_files": {
+    "active.json": {
+      "bytes": 89,
+      "sha256": "8848c773b8040d6953d2faa8988053fb5cf5a261130e0fa62f719d231b98c1df"
+    },
+    "completed.json": {
+      "bytes": 153,
+      "sha256": "9b3af818fe9cbae09f4b1db92f99f15a8eaeedf6830775e50b4aa3b4d4ce41e2"
+    },
+    "failure.json": {
+      "bytes": 854,
+      "sha256": "ca03e4d51243481d5110538442fa02e70472dbe729907ff88ef8bc82b1280fdd"
+    },
+    "guard-failure.json": {
+      "bytes": 1006,
+      "sha256": "fcb56080a4e09a659a712553958d207411ea1a9596f7885406a41d0375d844fb"
+    },
+    "resources-current.json": {
+      "bytes": 228,
+      "sha256": "0fc3f02e2cff1a2c95fbb3796dcc078517642c39f64d90bb83c42671f35733c3"
+    },
+    "listener.json": {
+      "bytes": 435,
+      "sha256": "daeb005a5193060cedcce94e0c0131b6e45345e3a8b9e3f813a01786c9aa6fce"
+    },
+    "controller.once": {
+      "bytes": 18,
+      "sha256": "adb33d205d81b36a24cbd6120b591a59f2d840948527bf128a86a2e88da9b6db"
+    },
+    "runs/head_tail-warm4/result.json": {
+      "bytes": 6332,
+      "sha256": "0731a0419b155416dc517199caf4e66ffdae006f263685cfae14b0f5ec42e040"
+    },
+    "runs/head_tail-warm4/launch.json": {
+      "bytes": 553,
+      "sha256": "bd8d0b2069b5ea2182ef3632be786f31e4772a58707e14fd9ced3d4a68901d99"
+    },
+    "runs/head_tail-warm4/job.json": {
+      "bytes": 4910,
+      "sha256": "294a74e92c1140461346cb563e546f1d3b00f73f4d5df26b55f40f9dd153d917"
+    },
+    "runs/head_tail-warm4/config.json": {
+      "bytes": 4910,
+      "sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2"
+    },
+    "runs/head_tail-warm4/bands.txt": {
+      "bytes": 1524,
+      "sha256": "1fe2412f4eb0cdea6cfd55a66e11d4d8f2dcb7fcf45cbe18746fd3f01ec197b2"
+    },
+    "runs/head_tail-warm4/sim.log": {
+      "bytes": 322,
+      "sha256": "3ebcab451ed04dcd28608595285d6a41324050b62c28d5d0bbca2a119fd3f38f"
+    },
+    "head_tail-resources.jsonl": {
+      "bytes": 261566,
+      "sha256": "87ccb59fab031f74f437fa912261a2413481ac78d76f40f226aea00c0e3085fd",
+      "source": "resources.jsonl filtered by exact case and recorded start/end",
+      "samples": 1325
+    }
+  },
+  "local_files": {
+    "active.json": {
+      "bytes": 142,
+      "sha256": "698aa4101eceda63035fba8d53e9d1966cb10b44dc580c72394db94ca882f012"
+    },
+    "completed.json": {
+      "bytes": 163,
+      "sha256": "8c9ff0dafb07e79cd82159272f50657014152a6bef4485651248a25aa9aabc5b"
+    },
+    "progress.json": {
+      "bytes": 205,
+      "sha256": "4f6e1da8f2f427874d7d25dc224124908bf95c730c216a7296c4164ccde2893d"
+    },
+    "sender-failure.json": {
+      "bytes": 84,
+      "sha256": "53cb8c32b6ca00b2186f13d71edbe1c37d9ad9f9976b3f6c30af80d29d20a826"
+    },
+    "waiter-failure.json": {
+      "bytes": 110,
+      "sha256": "baf74a5cef2011d6c8907b6f3e8b414220b96fcf1ba8c7b1a403b2be9ec773b8"
+    },
+    "head_tail-warm4/sender-result.json": {
+      "bytes": 228,
+      "sha256": "d1ffccb298b186b306c8e07aafa38223eb1d15f9f12b5dfdfec94395b996cb2d"
+    },
+    "head_tail-warm4/ssh-launch.json": {
+      "bytes": 377,
+      "sha256": "c5f6fe715861fc063aa09907d0aa3faec4669dd3385500da612c2a614e5fa5e5"
+    },
+    "sender.stderr.log": {
+      "bytes": 1097,
+      "sha256": "bcd9bb075e2ded34c59b61efe53467fbe4f2c46540627d0c71a37951ef29a4d7"
+    },
+    "waiter.stderr.log": {
+      "bytes": 498,
+      "sha256": "4168020665ea5927bcf98ad5fcac867c1c6a44860d0313aa7192fcd5905a8b00"
+    },
+    "sender.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "waiter.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "missing_server": [
+    "result.json",
+    "runs/head_tail-warm4/producer.json",
+    "runs/head_tail-warm4/metrics.json"
+  ],
+  "partial_metadata": {
+    "walk-events.bin": {
+      "exists": true,
+      "size": 0
+    },
+    "output.json": {
+      "exists": false,
+      "size": null
+    },
+    "observer.json": {
+      "exists": false,
+      "size": null
+    },
+    "producer.json": {
+      "exists": false,
+      "size": null
+    },
+    "metrics.json": {
+      "exists": false,
+      "size": null
+    },
+    "sha256.json": {
+      "exists": false,
+      "size": null
+    }
+  },
+  "server_processes": [],
+  "listener_check": {
+    "returncode": 0,
+    "stdout": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n",
+    "stderr": ""
+  },
+  "journal_returncode": 0,
+  "no_model_or_trace_scan": true,
+  "no_new_replay_or_audit": true,
+  "walker_binary_not_copied_or_hashed": true
+}

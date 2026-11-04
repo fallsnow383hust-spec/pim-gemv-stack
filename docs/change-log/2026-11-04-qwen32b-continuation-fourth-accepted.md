@@ -24,3 +24,6 @@
 
 
 20:42同步尝试：GitHub远端祖先预检30秒超时，未执行本次push。本地已保存、GitHub未同步；publication-thirteenth-precheck.json保留真实超时。此前第12项6f8f1f44已于20:20精确同步，不能扩大为本次第13项已同步。连接恢复后重新核远端祖先、普通补推及独立ls-remote精确HEAD。
+
+
+20:50同步复核：远端祖先预检成功（远端6f8f1f44为本地61ccf9dc的祖先），随后普通push在40秒超时。20:52独立ls-remote又因连接GitHub 443失败，远端是否接收本次提交仍未确认；状态保持本地已保存、GitHub同步未核验。保留publication-recovery2050-precheck.json、publication-recovery2050-case.json及publication-after-push-timeout-2051.json，不把超时当作确定未写入或确定成功。20:50同一head_tail与Windows身份、资源均合规，累计13/14，无新实验故障，见identity-verification-2050.json。

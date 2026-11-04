@@ -2,6 +2,12 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-04 — 32B到期收尾：13/14完整验收，最后一项未完成
+
+- 北京时间21:00原截止触发，head_tail-warm4未完成；服务端与Windows任务进程及监听均退出，触发样本内存/磁盘/swap合规，无8GiB RAM停机。
+- 已验收13项的全部统计保留并汇总；失败partial、once、两端退出与资源证据保存，不重采、不补跑、不扩大整模型或数值结论。
+- [最终日志与基线表](docs/change-log/2026-11-04-qwen32b-final-deadline-13-of-14.md) · [结果索引](reports/qwen32b-replay-continuation-20261104/FINAL_RESULTS.json)
+
 ## 2026-11-04 · 实验汇报PPT简洁学术版
 
 按用户风格选择重新设计19页汇报，采用白底黑灰文字、浅表格与灰蓝图表。全部表格单元和图表数值与旧版一致，92项检查及19页视觉检查通过；实验定义与结果不变。[新版PPT](reports/llm-results-ppt-20261104/academic/README.md) · [改版日志](docs/change-log/2026-11-04-llm-results-ppt-academic.md)

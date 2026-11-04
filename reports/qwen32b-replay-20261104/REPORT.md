@@ -135,3 +135,8 @@ entry/4层预热于16:22:36完成464,252条CPU测量指令、0条PIM，测量1,9
 ## 2026-11-04 第十三项接续验收追加
 
 第64层warm4已独立验收，旧9项与接续4项并集为13/14。原17:32退出与partial完整保留。目前仅剩head_tail-warm4，由原接续控制器自动运行，最终21:00不延长。完整统计、资源及身份见[接续报告](../qwen32b-replay-continuation-20261104/REPORT.md)和[第十三项回执](../qwen32b-replay-continuation-20261104/acceptance-layer064.json)。
+
+
+## 2026-11-04 21:00最终收尾
+
+本轮原9项与接续4项合计13/14通过独立验收；head_tail-warm4到期失败，未形成可验收输出，不能计为完成。两端任务进程和17737监听已退出。原17:32证据、once与模型输入保留，没有因本次截止重跑任何已完成项。详见[最终结果索引](../qwen32b-replay-continuation-20261104/FINAL_RESULTS.json)及[到期日志](../../docs/change-log/2026-11-04-qwen32b-final-deadline-13-of-14.md)。

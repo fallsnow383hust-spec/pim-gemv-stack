@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-04T13:03:46.831682+00:00",
+  "status": "authorized_deadline_stopped_no_task_residue",
+  "deadline_utc": "2026-11-04T13:00:00Z",
+  "pre_deadline_identity": "identity-verification-2040.json",
+  "pre_deadline_server": "live-check-2059.json",
+  "pre_deadline_windows": "windows-live-2059.json",
+  "post_deadline_server": "live-check-2100.json",
+  "post_deadline_windows": "windows-live-2100.json",
+  "same_complete_identity_before_exit": true,
+  "service_invocation_id": "17f95743b37749929bada41e121e999e",
+  "server_processes_remaining": 0,
+  "windows_task_processes_remaining": 0,
+  "listener_remaining": false,
+  "unit_after": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0",
+    "ControlGroup": "",
+    "LimitAS": "infinity",
+    "User": ""
+  },
+  "deadline_trigger": {
+    "at": 1793797200.8110752,
+    "available": 50704326656,
+    "rss": 10743480320,
+    "swap": 0,
+    "cgroup_current": 10886311936,
+    "disk_free": 55207350272,
+    "pids": [
+      3457568,
+      3461267
+    ],
+    "active": "head_tail-warm4"
+  },
+  "guard_record_at": 1793797200.8116393,
+  "failed_case_ended_at": 1793797201.7246664,
+  "failed_case_simulator_returncode": -15,
+  "no_fixed_ram_stop": true,
+  "no_host_memory_or_disk_or_swap_violation_at_trigger": true,
+  "operator_sent_signals": false,
+  "deadline_polling_note": "guard sample at deadline+0.811 seconds; case failure saved at deadline+1.725 seconds; no manual extension",
+  "journal_limit": "journalctl exposed this user invocation only; system manager messages unavailable to xfy",
+  "last_input_progress": {
+    "job": "head_tail-warm4",
+    "emitted": 27900000,
+    "expected": 42846727,
+    "seconds": 1323.6720000000205,
+    "plain_bytes": 10139163900,
+    "wire_bytes": 621296207,
+    "at": 1793797197.7054873
+  },
+  "input_progress_is_not_retirement": true,
+  "failed_case_has_no_validated_metrics": true,
+  "no_post_deadline_experimental_audit": true,
+  "evidence_collection": "deadline-evidence/collection.json"
+}

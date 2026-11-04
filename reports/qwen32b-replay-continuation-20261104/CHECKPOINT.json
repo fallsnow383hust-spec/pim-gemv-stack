@@ -1,6 +1,6 @@
 {
-  "status": "continuation_running",
-  "updated_utc": "2026-11-04T12:43:31.336532+00:00",
+  "status": "deadline_terminated_partial_completion",
+  "updated_utc": "2026-11-04T13:06:05.523881+00:00",
   "deadline_utc": "2026-11-04T13:00:00Z",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
   "unit": "pim-qwen32b-replay-cont1-20261104.service",
@@ -27,17 +27,17 @@
   "remaining": [
     "head_tail-warm4"
   ],
-  "current_job": "head_tail-warm4",
+  "current_job": null,
   "deployment": "deployment-independent-check.json",
-  "latest_live_check": "live-check-2040.json",
+  "latest_live_check": "live-check-2100.json",
   "waiter_launch": "waiter-launch.json",
   "waiter_identity": "waiter-identity.json",
   "waiter_pid_locator": 28420,
   "authentication_window": "auth-window-reopen1.json",
-  "new_service_state": "active_running",
+  "new_service_state": "exited_collected_inactive_no_residue",
   "original_stop_evidence": "../qwen32b-replay-20261104/deadline-evidence/collection.json",
   "clock_freshness_validation": "../qwen32b-replay-20261104/continuation-freshness-validation.json",
-  "publication_status": "local_saved_github_sync_unverified",
+  "publication_status": "final_local_saved_github_sync_unverified",
   "monitor": "32b-replay-11-4",
   "do_not_repeat": [
     "prepare_continuation",
@@ -46,30 +46,30 @@
     "existing_independent_audit",
     "old_gate"
   ],
-  "publication_content_commit": "6f8f1f44fc374dd0168e2bb8faac3011d9d8f9c3",
-  "publication_receipt": "publication-recovery2020-case.json",
+  "publication_content_commit": "61ccf9dc7663a2e4c01702c4f9c1653a7a9be615",
+  "publication_receipt": "publication-after-push-timeout-2051.json",
   "authentication_status": "completed_observed_new_system_service_running",
   "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
-  "continuation_latest_identity": "identity-verification-2040.json",
-  "latest_windows_check": "windows-live-2040.json",
-  "latest_monitor_observation": "thirteenth_case_independently_accepted_final_case_identity_verified",
-  "latest_publication_check": "publication-thirteenth-precheck.json",
+  "continuation_latest_identity": "final-exit-verification.json",
+  "latest_windows_check": "windows-live-2100.json",
+  "latest_monitor_observation": "authorized_deadline_stopped_both_ends_no_residue",
+  "latest_publication_check": "publication-final-precheck.json",
   "current_job_started_utc": "2026-11-04T12:37:55.334132+00:00",
   "last_progress": {
     "job": "head_tail-warm4",
-    "emitted": 5300000,
+    "emitted": 27900000,
     "expected": 42846727,
-    "seconds": 336.280999999959,
-    "plain_bytes": 1924501789,
-    "wire_bytes": 120180616,
-    "at": 1793796210.314419
+    "seconds": 1323.6720000000205,
+    "plain_bytes": 10139163900,
+    "wire_bytes": 621296207,
+    "at": 1793797197.7054873
   },
   "progress_semantics": "emitted input records, not retired instructions or validated completion",
   "sender_launch": "sender-launch.json",
   "windows_identity": "windows-live-identity.json",
   "handshake": "handshake-verified.json",
   "actual_executable_verification": "startup-sha-independent.json",
-  "latest_monitor_publication": "thirteenth_case_local_only_remote_ancestor_precheck_failed",
+  "latest_monitor_publication": "local_only_github_unverified",
   "latest_acceptance": "acceptance-layer064.json",
   "eta": {
     "based_on_completed_case": "layer-064-warm4",
@@ -80,5 +80,20 @@
     "uncertainty": "head_tail work differs; later throughput and audit may vary; no completion guarantee",
     "authorized_deadline_utc": "2026-11-04T13:00:00Z",
     "deadline_extended": false
-  }
+  },
+  "last_job": "head_tail-warm4",
+  "uncompleted": [
+    "head_tail-warm4"
+  ],
+  "final_exit": "final-exit-verification.json",
+  "final_results": "FINAL_RESULTS.json",
+  "deadline_evidence": "deadline-evidence/collection.json",
+  "allowed_next_actions": [
+    "save_evidence",
+    "report",
+    "ordinary_git_sync"
+  ],
+  "resume_authorized": false,
+  "monitor_removal": "ready_after_final_local_commit_and_sync_status",
+  "final_report": "../../docs/change-log/2026-11-04-qwen32b-final-deadline-13-of-14.md"
 }

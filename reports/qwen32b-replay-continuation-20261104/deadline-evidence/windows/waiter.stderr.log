@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\pim_gemv\reports\qwen32b-replay-continuation-20261104\wait_service.py", line 52, in <module>
+    try:main()
+        ^^^^^^
+  File "C:\pim_gemv\reports\qwen32b-replay-continuation-20261104\wait_service.py", line 50, in main
+    if status:raise RuntimeError('sender failed; preserved; no automatic retry')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: sender failed; preserved; no automatic retry
