@@ -1,5 +1,5 @@
 {
-  "status": "prepared_waiting_personal_sudo_authentication",
+  "status": "waiting_personal_authentication_connection_ended",
   "completed_total": 13,
   "remaining": [
     "head_tail-warm4"
@@ -14,7 +14,13 @@
   "waiter_identity": "identity-waiting-2146.json",
   "waiter_launch": "waiter-launch.json",
   "auth_window": "auth-window.json",
-  "monitor_status": "separate_user_confirmation_pending",
-  "latest_live": "live-check-2146.json",
-  "latest_windows": "windows-live-2146e.json"
+  "monitor_status": "explicit_schedule_approval_pending",
+  "latest_live": "live-check-2152.json",
+  "latest_windows": "windows-live-2152.json",
+  "publication_status": "prepared_content_synced_exact_head",
+  "publication_content_commit": "f01148e08facdfa7d2a2022a3520661279d1ef03",
+  "authentication_evidence": "authentication-ended-2155.json",
+  "service_started": false,
+  "waiter_same_identity": true,
+  "latest_authentication_evidence_publication": "pending_next_commit"
 }

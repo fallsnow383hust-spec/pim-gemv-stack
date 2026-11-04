@@ -9,3 +9,8 @@
 非交互系统服务启动返回sudo需要本人认证，未开始实验；准备一个Hidden等待助手与一个认证入口，认证后自动只启动一个sender。当前状态以CHECKPOINT和实际身份为准。
 
 结果未产生，不提前声称14/14。已有预热差只为敏感性，不与旧32GiB算speedup。observer的独立output-group、驱逐唯一页/按角色再访与全部占用者因果边缺口保留；32B全CPU清单无独立全流对照，旧小模型数值失败不改写。同步状态见publication.json。
+
+
+21:55最新现场：21:45:40的sudo日志记录认证会话未完成（conversation failed/auth could not identify password），不能据此推断密码输错；日志属于同一认证时间段和xfy，但未捕获sudo父子边。21:52两端认证/发送/模拟器进程已无残留，唯一waiter仍为原完整命令、CIM/StartTime双时间戳、CPU2。新系统服务not-found，21:54复查controller.once/listener/failure/guard/active均未出现；没有启动正式case。见authentication-ended-2155.json。等待用户在终端运行本目录start-finalcase.cmd完成本人认证；不得自动重开认证入口或再启动waiter。
+
+21:51接续准备与之前收尾内容已普通推送，独立ls-remote精确匹配f01148e08facdfa7d2a2022a3520661279d1ef03，见publication-prepared.json。认证结束的新现场另按publication更新，不能把准备已同步说成实验已完成。自动定时跟进仍等待用户单独同意，未建立替代调度。

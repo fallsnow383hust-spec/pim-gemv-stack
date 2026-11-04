@@ -1,0 +1,27 @@
+{
+  "status": "authentication_connection_ended_service_not_started",
+  "at": 1793800524.5444596,
+  "server": "live-check-2152.json",
+  "windows": "windows-live-2152.json",
+  "markers": "markers-not-started-2155.json",
+  "sudo_journal": "authentication-journal-2153.json",
+  "journal_pid": 3469606,
+  "journal_association": "same authentication interval and xfy uid; parent edge to sudo was not captured",
+  "observed_messages": [
+    "conversation failed",
+    "auth could not identify password"
+  ],
+  "wrong_password_not_inferred": true,
+  "waiter_same_complete_identity": true,
+  "waiter": {
+    "pid": 12752,
+    "parent": 22448,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-replay-finalcase-20261104\\wait_service.py",
+    "creation_ticks": "639293964179013830",
+    "start_ticks": "639293964179013836",
+    "affinity": 4
+  },
+  "no_sender_or_simulator": true,
+  "no_automatic_reopen_or_retry": true,
+  "required_action": "run start-finalcase.cmd and complete personal sudo authentication"
+}

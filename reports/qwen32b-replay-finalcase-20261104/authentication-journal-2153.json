@@ -1,0 +1,25 @@
+{
+  "at": 1793800388.641877,
+  "rows": [
+    {
+      "__REALTIME_TIMESTAMP": "1793799940419415",
+      "MESSAGE": "pam_unix(sudo:auth): conversation failed",
+      "_PID": "3469606",
+      "_UID": "1001",
+      "_COMM": "sudo",
+      "_AUDIT_SESSION": "11094",
+      "SYSLOG_IDENTIFIER": "sudo"
+    },
+    {
+      "__REALTIME_TIMESTAMP": "1793799940420641",
+      "MESSAGE": "pam_unix(sudo:auth): auth could not identify password for [xfy]",
+      "_PID": "3469606",
+      "_UID": "1001",
+      "_COMM": "sudo",
+      "_AUDIT_SESSION": "11094",
+      "SYSLOG_IDENTIFIER": "sudo"
+    }
+  ],
+  "stderr": "",
+  "returncode": 0
+}

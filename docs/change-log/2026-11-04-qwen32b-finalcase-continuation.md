@@ -27,3 +27,8 @@
 仍为64GiB选窗baseline，不能与旧32GiB算speedup；1/4层预热差只为敏感性。输入、性能、旧小模型严格数值失败分报。observer缺独立output-group、驱逐唯一页/按角色再访、全部占用者因果边，32B全CPU清单没有独立全流比较；请求/entry周期和不等于净全局损失。
 
 当前待本人认证和唯一末项运行/验收，不提前宣称14/14。发生非截止故障保留触发与身份，不盲重试。23:26之后仅保存现场、结果、退出与同步。旧网络失败回执保留；本轮提交、普通推送和独立精确远端HEAD结果见`publication.json`，没有精确核验则只称本地已保存。
+
+
+21:55最新现场：21:45:40的sudo日志记录认证会话未完成（conversation failed/auth could not identify password），不能据此推断密码输错；日志属于同一认证时间段和xfy，但未捕获sudo父子边。21:52两端认证/发送/模拟器进程已无残留，唯一waiter仍为原完整命令、CIM/StartTime双时间戳、CPU2。新系统服务not-found，21:54复查controller.once/listener/failure/guard/active均未出现；没有启动正式case。见authentication-ended-2155.json。等待用户在终端运行本目录start-finalcase.cmd完成本人认证；不得自动重开认证入口或再启动waiter。
+
+21:51接续准备与之前收尾内容已普通推送，独立ls-remote精确匹配f01148e08facdfa7d2a2022a3520661279d1ef03，见publication-prepared.json。认证结束的新现场另按publication更新，不能把准备已同步说成实验已完成。自动定时跟进仍等待用户单独同意，未建立替代调度。

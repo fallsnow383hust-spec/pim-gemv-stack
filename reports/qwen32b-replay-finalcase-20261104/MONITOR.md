@@ -15,3 +15,8 @@ memory.high/max=max，RSS仅观察，禁止恢复8GiB RAM停机；swap.max/curre
 输入、性能与旧数值失败分报，64GiB不能对旧32GiB算speedup；warm1/warm4仅预热敏感性。observer缺独立output-group、驱逐唯一页/按角色再访、全部资源占用者因果边，32B全CPU无独立全流比较。请求/entry周期和不是净全局损失。新故障保存触发与身份，不自动重试，必要处置仅身份核实本任务进程。到23:26不再启动审核或计算，仅保存现场/结果/退出与同步。
 
 按AGENTS更新本报告/checkpoint/dated log和CHANGELOG索引。分支codex/pim-vecmat-20261028，仅暂存本任务小文件，排除其他任务CHANGELOG内容、密钥、walkers和大输入；核远端祖先后普通push，独立ls-remote精确HEAD才称同步，失败写本地保存/GitHub未同步。不能覆盖其他聊天提交。完成或明确终止且两端无残留、报告/同步状态保存后删除本轮监测，不归档聊天。无意义变化保持安静，仅阶段完成、新故障、同步完成或必需本人操作通知。
+
+
+21:55最新现场：21:45:40的sudo日志记录认证会话未完成（conversation failed/auth could not identify password），不能据此推断密码输错；日志属于同一认证时间段和xfy，但未捕获sudo父子边。21:52两端认证/发送/模拟器进程已无残留，唯一waiter仍为原完整命令、CIM/StartTime双时间戳、CPU2。新系统服务not-found，21:54复查controller.once/listener/failure/guard/active均未出现；没有启动正式case。见authentication-ended-2155.json。等待用户在终端运行本目录start-finalcase.cmd完成本人认证；不得自动重开认证入口或再启动waiter。
+
+21:51接续准备与之前收尾内容已普通推送，独立ls-remote精确匹配f01148e08facdfa7d2a2022a3520661279d1ef03，见publication-prepared.json。认证结束的新现场另按publication更新，不能把准备已同步说成实验已完成。自动定时跟进仍等待用户单独同意，未建立替代调度。

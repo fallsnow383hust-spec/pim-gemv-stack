@@ -1,0 +1,39 @@
+{
+  "at": 1793800318.1085722,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0",
+    "ControlGroup": "",
+    "LimitAS": "infinity",
+    "User": ""
+  },
+  "files": {
+    "active.json": null,
+    "completed.json": null,
+    "failure.json": null,
+    "guard-failure.json": null,
+    "result.json": null,
+    "resources-current.json": null
+  },
+  "cases": {
+    "head_tail-warm4": {
+      "result": null,
+      "producer": null,
+      "launch": null
+    }
+  },
+  "processes": [],
+  "cgroup": {
+    "memory.high": null,
+    "memory.max": null,
+    "memory.swap.max": null,
+    "memory.swap.current": null,
+    "memory.current": null,
+    "cgroup.procs": null
+  },
+  "host_available": 55202693120,
+  "disk_free": 55203328000
+}
