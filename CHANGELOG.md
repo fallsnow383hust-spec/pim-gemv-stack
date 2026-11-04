@@ -8,6 +8,10 @@
 - 独立cont2部署和12份小文件/冻结binary SHA核对通过，9项离线准入检查通过；唯一Hidden waiter等待本人sudo认证，尚无新正式结果。
 - [范围、资源与接续记录](docs/change-log/2026-11-04-qwen32b-finalcase-continuation.md) · [本轮报告](reports/qwen32b-replay-finalcase-20261104/REPORT.md)
 
+## 2026-11-04 · 1.7B/7B完整模型夜间并行补测
+
+用户确认先补已做整层配置及三种经典预取器默认配置，共54项缺失的完整1+1 decode对照；复用旧完整baseline和已完成Oracle/大页结果。独立8路、合计8GiB上限，源码/配置门禁与逐项本地验收后更新状态。[计划与状态](reports/llm-full-matrix-20261104/PLAN.md) · [本轮记录](docs/change-log/2026-11-04-llm-full-model-overnight.md)
+
 ## 2026-11-04 — 32B到期收尾：13/14完整验收，最后一项未完成
 
 - 北京时间21:00原截止触发，head_tail-warm4未完成；服务端与Windows任务进程及监听均退出，触发样本内存/磁盘/swap合规，无8GiB RAM停机。

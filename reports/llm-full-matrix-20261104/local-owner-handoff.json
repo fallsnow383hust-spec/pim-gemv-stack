@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-04T13:59:13.2469574Z",
+  "previous_owner": {
+    "pid": 10276,
+    "start_time": "2026-11-04T13:28:58.6050911Z",
+    "creation_time": "2026-11-04T13:28:58.605091Z",
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B C:/pim_gemv/experiments/llm-full-matrix-20261104/client.py run",
+    "parent": 41896,
+    "hidden": true,
+    "utc": "2026-11-04T13:28:58.9635473Z"
+  },
+  "children": [
+    {
+      "Name": "conhost.exe",
+      "ProcessId": 49492,
+      "ParentProcessId": 10276,
+      "CreationDate": "2026-11-04T21:28:58.612174+08:00",
+      "CommandLine": "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    },
+    {
+      "Name": "ssh.exe",
+      "ProcessId": 31504,
+      "ParentProcessId": 10276,
+      "CreationDate": "2026-11-04T21:28:59.254964+08:00",
+      "CommandLine": "ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o IdentitiesOnly=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server \"printf 'READY\\n'; timeout 75600 cat >/dev/null\""
+    },
+    {
+      "Name": "ssh.exe",
+      "ProcessId": 12344,
+      "ParentProcessId": 10276,
+      "CreationDate": "2026-11-04T21:29:26.396502+08:00",
+      "CommandLine": "ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o IdentitiesOnly=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server pim-server \"systemd-run --user --quiet --wait --pipe --collect --unit=pim-llm-full-matrix-20261104-v1 -p WorkingDirectory=/dev/shm/pim-llm-full-matrix-20261104-v1 -p MemoryMax=7400M -p MemorySwapMax=0 -p LimitAS=12884901888 -p LimitCORE=0 -p Nice=15 -p RuntimeMaxSec=72060 -p AllowedCPUs=8-23 -p KillMode=control-group taskset -c 8-23 python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/run.py\""
+    }
+  ],
+  "old_owner_and_children_exited": true,
+  "simulator_restart": false,
+  "timestamp_comparison": "UTC ticks"
+}

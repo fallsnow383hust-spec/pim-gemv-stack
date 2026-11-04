@@ -1,0 +1,409 @@
+{
+ "utc": 1793801284.5429356,
+ "root_exists": true,
+ "running": [
+  {
+   "pid": 3467194,
+   "start_ticks": 200991292,
+   "command": "/proc/self/fd/14 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_llc/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_llc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_llc/output.json ",
+   "pgid": 3467194,
+   "sid": 3467194,
+   "affinity": [
+    22
+   ],
+   "role": "sim",
+   "case": "smollm17-pte_llc",
+   "cpu_ticks": 217499
+  },
+  {
+   "pid": 3467193,
+   "start_ticks": 200991292,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+   "pgid": 3467193,
+   "sid": 3467193,
+   "affinity": [
+    23
+   ],
+   "role": "producer",
+   "case": "smollm17-pte_llc",
+   "cpu_ticks": 44309
+  },
+  {
+   "pid": 3466992,
+   "start_ticks": 200990968,
+   "command": "/proc/self/fd/13 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l2/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l2/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l2/output.json ",
+   "pgid": 3466992,
+   "sid": 3466992,
+   "affinity": [
+    18
+   ],
+   "role": "sim",
+   "case": "smollm17-pte_l2",
+   "cpu_ticks": 217832
+  },
+  {
+   "pid": 3466991,
+   "start_ticks": 200990968,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+   "pgid": 3466991,
+   "sid": 3466991,
+   "affinity": [
+    19
+   ],
+   "role": "producer",
+   "case": "smollm17-pte_l2",
+   "cpu_ticks": 44720
+  },
+  {
+   "pid": 3466990,
+   "start_ticks": 200990644,
+   "command": "/proc/self/fd/5 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l1d/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l1d/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l1d/output.json ",
+   "pgid": 3466990,
+   "sid": 3466990,
+   "affinity": [
+    14
+   ],
+   "role": "sim",
+   "case": "smollm17-pte_l1d",
+   "cpu_ticks": 218161
+  },
+  {
+   "pid": 3466989,
+   "start_ticks": 200990644,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+   "pgid": 3466989,
+   "sid": 3466989,
+   "affinity": [
+    15
+   ],
+   "role": "producer",
+   "case": "smollm17-pte_l1d",
+   "cpu_ticks": 44459
+  },
+  {
+   "pid": 3466987,
+   "start_ticks": 200990320,
+   "command": "/proc/self/fd/6 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pwc/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pwc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pwc/output.json ",
+   "pgid": 3466987,
+   "sid": 3466987,
+   "affinity": [
+    10
+   ],
+   "role": "sim",
+   "case": "smollm17-pwc",
+   "cpu_ticks": 218033
+  },
+  {
+   "pid": 3466986,
+   "start_ticks": 200990320,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+   "pgid": 3466986,
+   "sid": 3466986,
+   "affinity": [
+    11
+   ],
+   "role": "producer",
+   "case": "smollm17-pwc",
+   "cpu_ticks": 44339
+  },
+  {
+   "pid": 3466937,
+   "start_ticks": 200989216,
+   "command": "/proc/self/fd/3 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/qwen7b-pwc/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/qwen7b-pwc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/qwen7b-pwc/output.json ",
+   "pgid": 3466937,
+   "sid": 3466937,
+   "affinity": [
+    8
+   ],
+   "role": "sim",
+   "case": "qwen7b-pwc",
+   "cpu_ticks": 218587
+  },
+  {
+   "pid": 3466936,
+   "start_ticks": 200989216,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/qwen7b-job.json ",
+   "pgid": 3466936,
+   "sid": 3466936,
+   "affinity": [
+    9
+   ],
+   "role": "producer",
+   "case": "qwen7b-pwc",
+   "cpu_ticks": 38111
+  }
+ ],
+ "failures": [],
+ "controller_current": {
+  "unit": "pim-llm-full-matrix-20261104-v1-host-v2",
+  "controller": {
+   "pid": 3476256,
+   "start_ticks": 201135359,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
+   "pgid": 3476256,
+   "sid": 3476256,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "previous": {
+   "pid": 3464486,
+   "start_ticks": 200977150,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/run.py ",
+   "pgid": 3464486,
+   "sid": 3464486,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "adopted": [
+   "qwen7b-pwc",
+   "smollm17-pwc",
+   "smollm17-pte_l1d",
+   "smollm17-pte_l2",
+   "smollm17-pte_llc"
+  ],
+  "remaining": 49,
+  "utc": 1793800549.8707952,
+  "resource_policy": {
+   "memory_limit_bytes": 8589934592,
+   "wall_seconds": 259200,
+   "min_available": 34359738368,
+   "swap": 0,
+   "ram_limit": 536870912,
+   "explicit_user_approval": false,
+   "reason": "Keep original memory cap; queue all 54 authorized cases without restarting the five running cases. Cumulative time starts at the first controller, not at handoff."
+  }
+ },
+ "service": {
+  "LoadState": "loaded",
+  "ActiveState": "active",
+  "MainPID": "3476256",
+  "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-llm-full-matrix-20261104-v1-host-v2.service",
+  "MemorySwapMax": "0"
+ },
+ "cgroup": {
+  "memory.current": "23031808",
+  "memory.swap.max": "0",
+  "memory.swap.current": "0",
+  "cgroup.procs": "3476256"
+ },
+ "state": {
+  "utc": 1793801284.4897866,
+  "active": {
+   "qwen7b-pwc": {
+    "utc": 1793799088.356452,
+    "sim": {
+     "pid": 3466937,
+     "start_ticks": 200989216,
+     "command": "/proc/self/fd/3 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/qwen7b-pwc/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/qwen7b-pwc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/qwen7b-pwc/output.json ",
+     "pgid": 3466937,
+     "sid": 3466937,
+     "affinity": [
+      8
+     ]
+    },
+    "producer": {
+     "pid": 3466936,
+     "start_ticks": 200989216,
+     "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/qwen7b-job.json ",
+     "pgid": 3466936,
+     "sid": 3466936,
+     "affinity": [
+      9
+     ]
+    },
+    "model": "qwen7b",
+    "mode": "pwc",
+    "gate": false
+   },
+   "smollm17-pwc": {
+    "utc": 1793799099.3995805,
+    "sim": {
+     "pid": 3466987,
+     "start_ticks": 200990320,
+     "command": "/proc/self/fd/6 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pwc/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pwc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pwc/output.json ",
+     "pgid": 3466987,
+     "sid": 3466987,
+     "affinity": [
+      10
+     ]
+    },
+    "producer": {
+     "pid": 3466986,
+     "start_ticks": 200990320,
+     "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+     "pgid": 3466986,
+     "sid": 3466986,
+     "affinity": [
+      11
+     ]
+    },
+    "model": "smollm17",
+    "mode": "pwc",
+    "gate": false
+   },
+   "smollm17-pte_l1d": {
+    "utc": 1793799102.6410813,
+    "sim": {
+     "pid": 3466990,
+     "start_ticks": 200990644,
+     "command": "/proc/self/fd/5 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l1d/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l1d/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l1d/output.json ",
+     "pgid": 3466990,
+     "sid": 3466990,
+     "affinity": [
+      14
+     ]
+    },
+    "producer": {
+     "pid": 3466989,
+     "start_ticks": 200990644,
+     "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+     "pgid": 3466989,
+     "sid": 3466989,
+     "affinity": [
+      15
+     ]
+    },
+    "model": "smollm17",
+    "mode": "pte_l1d",
+    "gate": false
+   },
+   "smollm17-pte_l2": {
+    "utc": 1793799105.8766901,
+    "sim": {
+     "pid": 3466992,
+     "start_ticks": 200990968,
+     "command": "/proc/self/fd/13 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l2/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l2/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_l2/output.json ",
+     "pgid": 3466992,
+     "sid": 3466992,
+     "affinity": [
+      18
+     ]
+    },
+    "producer": {
+     "pid": 3466991,
+     "start_ticks": 200990968,
+     "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+     "pgid": 3466991,
+     "sid": 3466991,
+     "affinity": [
+      19
+     ]
+    },
+    "model": "smollm17",
+    "mode": "pte_l2",
+    "gate": false
+   },
+   "smollm17-pte_llc": {
+    "utc": 1793799109.1199443,
+    "sim": {
+     "pid": 3467194,
+     "start_ticks": 200991292,
+     "command": "/proc/self/fd/14 /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_llc/config.json /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_llc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261104-v1/cases/smollm17-pte_llc/output.json ",
+     "pgid": 3467194,
+     "sid": 3467194,
+     "affinity": [
+      22
+     ]
+    },
+    "producer": {
+     "pid": 3467193,
+     "start_ticks": 200991292,
+     "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261104-v1/stream_native.py /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261104-v1/smollm17-job.json ",
+     "pgid": 3467193,
+     "sid": 3467193,
+     "affinity": [
+      23
+     ]
+    },
+    "model": "smollm17",
+    "mode": "pte_llc",
+    "gate": false
+   }
+  },
+  "finished": [],
+  "failed": [],
+  "total": 54,
+  "peak": {
+   "rss": 6244741120,
+   "ram": 39422659,
+   "cgroup": 7783047168,
+   "available": 54907437056,
+   "samples": 3878,
+   "concurrent": 5
+  },
+  "elapsed": 2316.71888480545,
+  "controller": {
+   "pid": 3476256,
+   "start_ticks": 201135359,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
+   "pgid": 3476256,
+   "sid": 3476256,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "resource_policy": {
+   "memory_limit_bytes": 8589934592,
+   "wall_seconds": 259200,
+   "min_available": 34359738368,
+   "swap": 0,
+   "ram_limit": 536870912,
+   "explicit_user_approval": false,
+   "reason": "Keep original memory cap; queue all 54 authorized cases without restarting the five running cases. Cumulative time starts at the first controller, not at handoff."
+  },
+  "adopted": [
+   "qwen7b-pwc",
+   "smollm17-pwc",
+   "smollm17-pte_l1d",
+   "smollm17-pte_l2",
+   "smollm17-pte_llc"
+  ]
+ }
+}

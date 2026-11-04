@@ -1,0 +1,39 @@
+{
+ "passed": true,
+ "children_continued_while_parent_stopped": true,
+ "zombie_exit_status_exact": true,
+ "identity_checks": true,
+ "restarts": 0,
+ "parent": {
+  "pid": 3474394,
+  "start_ticks": 201112979,
+  "command": "/usr/bin/python3 -c import json,os,pathlib,subprocess,sys,time\nr=pathlib.Path(sys.argv[1]);children=[]\nfor i in range(2):\n code=\"import pathlib,sys,time; time.sleep(1); pathlib.Path(sys.argv[1]).write_text('once');\"\n children.append(subprocess.Popen([sys.executable,'-c',code,str(r/('done'+str(i)))],start_new_session=True))\n(r/'children.json').write_text(json.dumps([p.pid for p in children]))\ntime.sleep(20)\n /dev/shm/pim-llm-full-matrix-20261104-v1/handover-test-v2 ",
+  "pgid": 3474394,
+  "sid": 3474394,
+  "affinity": [
+   12
+  ]
+ },
+ "children": [
+  {
+   "pid": 3474395,
+   "start_ticks": 201112980,
+   "command": "/usr/bin/python3 -c import pathlib,sys,time; time.sleep(1); pathlib.Path(sys.argv[1]).write_text('once'); /dev/shm/pim-llm-full-matrix-20261104-v1/handover-test-v2/done0 ",
+   "pgid": 3474395,
+   "sid": 3474395,
+   "affinity": [
+    12
+   ]
+  },
+  {
+   "pid": 3474396,
+   "start_ticks": 201112981,
+   "command": "/usr/bin/python3 -c import pathlib,sys,time; time.sleep(1); pathlib.Path(sys.argv[1]).write_text('once'); /dev/shm/pim-llm-full-matrix-20261104-v1/handover-test-v2/done1 ",
+   "pgid": 3474396,
+   "sid": 3474396,
+   "affinity": [
+    12
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "utc": 1793800843.0023918,
+ "unchanged_process_identities": [
+  3467194,
+  3467193,
+  3466992,
+  3466991,
+  3466990,
+  3466989,
+  3466987,
+  3466986,
+  3466937,
+  3466936
+ ],
+ "all_cpu_ticks_advanced": true,
+ "simulators_restarted": 0,
+ "active_cases": [
+  "qwen7b-pwc",
+  "smollm17-pwc",
+  "smollm17-pte_l1d",
+  "smollm17-pte_l2",
+  "smollm17-pte_llc"
+ ],
+ "peak": {
+  "rss": 6244704256,
+  "ram": 39368792,
+  "cgroup": 7574626304,
+  "available": 54907437056,
+  "samples": 3071,
+  "concurrent": 5
+ },
+ "resource_policy": {
+  "memory_limit_bytes": 8589934592,
+  "wall_seconds": 259200,
+  "min_available": 34359738368,
+  "swap": 0,
+  "ram_limit": 536870912,
+  "explicit_user_approval": false,
+  "reason": "Keep original memory cap; queue all 54 authorized cases without restarting the five running cases. Cumulative time starts at the first controller, not at handoff."
+ }
+}

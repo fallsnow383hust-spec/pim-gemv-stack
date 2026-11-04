@@ -1,0 +1,71 @@
+{
+ "unit": "pim-llm-full-matrix-20261104-v1-host-v2",
+ "controller": {
+  "pid": 3476256,
+  "start_ticks": 201135359,
+  "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
+  "pgid": 3476256,
+  "sid": 3476256,
+  "affinity": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "previous": {
+  "pid": 3464486,
+  "start_ticks": 200977150,
+  "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/run.py ",
+  "pgid": 3464486,
+  "sid": 3464486,
+  "affinity": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "adopted": [
+  "qwen7b-pwc",
+  "smollm17-pwc",
+  "smollm17-pte_l1d",
+  "smollm17-pte_l2",
+  "smollm17-pte_llc"
+ ],
+ "remaining": 49,
+ "utc": 1793800549.8707952,
+ "resource_policy": {
+  "memory_limit_bytes": 8589934592,
+  "wall_seconds": 259200,
+  "min_available": 34359738368,
+  "swap": 0,
+  "ram_limit": 536870912,
+  "explicit_user_approval": false,
+  "reason": "Keep original memory cap; queue all 54 authorized cases without restarting the five running cases. Cumulative time starts at the first controller, not at handoff."
+ }
+}

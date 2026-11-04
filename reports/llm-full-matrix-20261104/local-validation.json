@@ -1,0 +1,16 @@
+{
+ "passed": true,
+ "checks": [
+  "54 unique authorized full-model cases",
+  "syntax and frozen deployment hashes",
+  "smollm17 exact configuration allowlist; no duplicate existing full case",
+  "smollm17 unchanged job header and historical baseline identity",
+  "qwen7b exact configuration allowlist; no duplicate existing full case",
+  "qwen7b unchanged job header and historical baseline identity",
+  "known historical short gate accepted without modification",
+  "incorrect expanded-page count rejected",
+  "stock gate entire output frozen"
+ ],
+ "formal_cases": 54,
+ "short_gates": 29
+}

@@ -1,0 +1,40 @@
+{
+ "utc": 1793801283.0750566,
+ "status": "running",
+ "accepted": 0,
+ "total": 54,
+ "complete": false,
+ "active": [
+  "qwen7b-pwc",
+  "smollm17-pwc",
+  "smollm17-pte_l1d",
+  "smollm17-pte_l2",
+  "smollm17-pte_llc"
+ ],
+ "controller": {
+  "pid": 3476256,
+  "start_ticks": 201135359,
+  "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
+  "pgid": 3476256,
+  "sid": 3476256,
+  "affinity": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "failure": false
+}
