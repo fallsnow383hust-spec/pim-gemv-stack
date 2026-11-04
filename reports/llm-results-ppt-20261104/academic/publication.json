@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-04T12:56:16.675743+00:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "artifact": "output/PIM地址翻译_实验结果与miss规律_简洁学术版_20261104.pptx",
+  "artifact_sha256": "c1640061265644f4c644c8169df736f01306077dbfe042e351375584f40f8fa9",
+  "state": "local_saved_remote_preflight_failed",
+  "preflight_local_head": "61ccf9dc7663a2e4c01702c4f9c1653a7a9be615",
+  "cached_origin_head": "6f8f1f44fc374dd0168e2bb8faac3011d9d8f9c3",
+  "cached_origin_is_current_verified": false,
+  "attempts": [
+    {
+      "operation": "ls-remote preflight",
+      "result": "failed",
+      "reason": "Could not connect to github.com:443 after 21090 ms"
+    }
+  ]
+}

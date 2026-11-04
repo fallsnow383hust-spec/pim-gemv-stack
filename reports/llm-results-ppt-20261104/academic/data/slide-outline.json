@@ -1,0 +1,96 @@
+[
+  {
+    "slide": 1,
+    "title": "PIM 地址翻译：实验结果与 miss 规律"
+  },
+  {
+    "slide": 2,
+    "title": "TLB 容量与请求并行度",
+    "subtitle": "TLB 保存已有翻译，MSHR 跟踪未完成请求，walker 执行页表查询。"
+  },
+  {
+    "slide": 3,
+    "title": "扩大 TLB 能减少 miss，但总周期收益有限",
+    "subtitle": "完整第5层｜相同输入、地址布局和命中延迟，仅改指定的容量或相联度。"
+  },
+  {
+    "slide": 4,
+    "title": "真正的权重页遍历，几乎都发生在首次遇到该页",
+    "subtitle": "统计独立 weight walk，保留预热历史；重复请求合并后只计一次遍历。"
+  },
+  {
+    "slide": 5,
+    "title": "MSHR 与 walker 协同扩容，收益明显",
+    "subtitle": "下图是逐项累加配置：每向右一步，都保留前面已做的修改。"
+  },
+  {
+    "slide": 6,
+    "title": "单独扩大 walker 数量的消融",
+    "subtitle": "独立消融：只改 walker 数量，两级 MSHR 仍各4项，其余完全相同。"
+  },
+  {
+    "slide": 7,
+    "title": "扩大 STLB 请求槽，只把排队搬到了下游",
+    "subtitle": "7B｜逐条选取每条PIM指令最后完成的页面，再拆分它的翻译等待。"
+  },
+  {
+    "slide": 8,
+    "title": "预取要同时满足“猜中、尚未请求、来得及”",
+    "subtitle": "walk4：从已发生的矩阵walk学习步长转换，沿已学转换向前推4步，再尝试预取。"
+  },
+  {
+    "slide": 9,
+    "title": "miss 的步长首先受矩阵列间距影响",
+    "subtitle": "完整第5层｜同一 PIM PC、同一矩阵、同一动态指令内，相邻权重 walk 的 VPN 差。"
+  },
+  {
+    "slide": 10,
+    "title": "PTE 缓存行与 2 MiB 区域的分析口径",
+    "subtitle": "仍然使用4 KiB页的baseline，只把页号按更粗的空间单位分组。"
+  },
+  {
+    "slide": 11,
+    "title": "同一条 PTE 行内部，存在稳定但不同的访问顺序",
+    "subtitle": "0～7 表示一条叶级PTE行内的8个位置；以下只统计8个位置都被访问到的行。"
+  },
+  {
+    "slide": 12,
+    "title": "PTE 行间呈现“分批向前扫描，再回跳”",
+    "subtitle": "7B / 37 KiB列间距｜同一PC、同一矩阵中，连续3条产生miss的动态指令。"
+  },
+  {
+    "slide": 13,
+    "title": "2 MiB 区域经常复用，跨区域也不总是向前",
+    "subtitle": "同一个7B片段：A、B是两个相邻2 MiB区域，表中每格是一条权重walk。"
+  },
+  {
+    "slide": 14,
+    "title": "结论与待验证问题",
+    "subtitle": "证据支持两条方向：翻译请求的并行处理，以及有时机约束的空间规律利用。"
+  },
+  {
+    "slide": 15,
+    "title": "附录：配置与结果验收范围",
+    "subtitle": "本次PPT仅汇总已有1.7B / 7B及科学负载，未运行新性能实验。"
+  },
+  {
+    "slide": 16,
+    "title": "附录：完整decode的大页对照",
+    "subtitle": "在新的配对物理布局中比较4 KiB / 2 MiB页，1个token预热、1个token完整测量。"
+  },
+  {
+    "slide": 17,
+    "title": "附录：整层趋势接近，不代表所有采样都合格",
+    "subtitle": "Oracle = PIM翻译理想命中L1 / STLB；同窗口、同Stage541布局做配对。"
+  },
+  {
+    "slide": 18,
+    "title": "附录：科学内核的翻译收益更小，负值保留",
+    "subtitle": "完整参考：8次迭代预热 + 32次测量；表中均为相对自身baseline的周期减少率。"
+  },
+  {
+    "slide": 19,
+    "title": "附录：数据来源",
+    "subtitle": "各类实验分别保留原始计数、配置和归档证据。"
+  }
+]
