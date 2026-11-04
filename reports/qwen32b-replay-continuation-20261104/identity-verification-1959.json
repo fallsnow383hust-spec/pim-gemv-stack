@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-04T11:59:18.681303+00:00",
+  "status": "same_verified_identities_healthy_no_new_completion",
+  "server": "live-check-1959.json",
+  "windows": "windows-live-1959.json",
+  "identity_baseline": "identity-verification-1939.json",
+  "active": "layer-053-warm4",
+  "validated_continuation": [
+    "layer-011-warm4",
+    "layer-032-warm4"
+  ],
+  "new_validated": [],
+  "total_independently_accepted": 11,
+  "host_available": 50750095360,
+  "disk_free": 55273431040,
+  "rss_observed": 10741006336,
+  "swap": 0,
+  "progress": {
+    "job": "layer-053-warm4",
+    "emitted": 32600000,
+    "expected": 40471856,
+    "seconds": 1543.84300000011,
+    "plain_bytes": 11808125071,
+    "wire_bytes": 719275819,
+    "at": 1793793554.7551336
+  },
+  "progress_semantics": "emitted input only, not retired or completion percentage",
+  "no_restart_or_duplicate_audit": true
+}

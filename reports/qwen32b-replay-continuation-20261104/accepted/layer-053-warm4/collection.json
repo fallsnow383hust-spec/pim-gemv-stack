@@ -1,0 +1,64 @@
+{
+  "status": "all_new_evidence_received_sha_verified",
+  "collected_utc": "2026-11-04T12:09:51.204922+00:00",
+  "files": {
+    "job.json": {
+      "bytes": 5875,
+      "sha256": "5a8df613f6839e7ab7cd38e36d81480a452a7422e83b4cb09189a773244e54a9"
+    },
+    "config.json": {
+      "bytes": 4910,
+      "sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2"
+    },
+    "producer.json": {
+      "bytes": 378,
+      "sha256": "432e0f04c3c2af3dabb20e7e5b5d8e9ca528152d86a6aa2514b40e1e9b13f8e0"
+    },
+    "output.json": {
+      "bytes": 354761,
+      "sha256": "2bb3685efa4be0415384362fefba1e4046b0fc52794bb6613304f55a045e3eeb"
+    },
+    "observer.json": {
+      "bytes": 829940,
+      "sha256": "cecb1ad4e9eff4489cec97e78ab55b774dd8ed7f580ae368212ce76967834e12"
+    },
+    "metrics.json": {
+      "bytes": 1441,
+      "sha256": "5996419736de9d6122849c31ed194892cbd050d565b77c945006771d0ecaec3a"
+    },
+    "launch.json": {
+      "bytes": 553,
+      "sha256": "701ba33df856b15da8eca72b96a821c3524e928a80522e5174a40e805d536bf8"
+    },
+    "result.json": {
+      "bytes": 9242,
+      "sha256": "a00340b411d23c840015dce66624079b953306e7e72b57d555241c1ab2c7821d"
+    },
+    "sha256.json": {
+      "bytes": 689,
+      "sha256": "ca226d5ebce100ec4da6e1c5fbb0d940f9a901442dfb18961fb21068d9aff6c8"
+    },
+    "bands.txt": {
+      "bytes": 1844,
+      "sha256": "9fb173ea081b47f4133abfa34897f9860cbd62f81ab6e7c9f354d2dbf680a651"
+    },
+    "sim.log": {
+      "bytes": 84990,
+      "sha256": "73644b7ec25c1c15763462f603793f5f3fd7c09ed04a78bdc3c4f5f4c6e506cb"
+    },
+    "resources.jsonl": {
+      "bytes": 379442,
+      "sha256": "4613880668f4392c9963ad95e898d56ea6016aeed223125603bda53a375fe2d9"
+    },
+    "walk-events.bin": {
+      "bytes": 31202944,
+      "sha256": "b3a7505178f25a8e442f8bf49c4429736b3a8a9e4003aef802f408cf54458285"
+    }
+  },
+  "windows_server_transport_match": true,
+  "retained_budget_conservative_charge": 7517240769,
+  "budget_receipt": "../../walker-budget-layer-053-warm4-2009.json",
+  "walker_bytes": 31202944,
+  "walker_sha256": "b3a7505178f25a8e442f8bf49c4429736b3a8a9e4003aef802f408cf54458285",
+  "walker_verified_utc": "2026-11-04T12:10:06.829905+00:00"
+}
