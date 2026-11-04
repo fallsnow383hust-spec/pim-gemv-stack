@@ -1,0 +1,219 @@
+{
+ "smollm17": {
+  "predicted_first_matrix_pages": {
+   "0": 26420,
+   "44": 6350
+  },
+  "observed_first_matrix_walks": {
+   "0": 26419,
+   "44": 6349
+  },
+  "exact_phase_counts_match": false,
+  "descriptors": [
+   {
+    "band": 7,
+    "invocation": 202,
+    "ldm": 2048,
+    "m": 2048,
+    "k": 2048,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 2033,
+     "44": 16
+    }
+   },
+   {
+    "band": 8,
+    "invocation": 203,
+    "ldm": 2048,
+    "m": 2048,
+    "k": 2048,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 2032,
+     "44": 16
+    }
+   },
+   {
+    "band": 9,
+    "invocation": 204,
+    "ldm": 2048,
+    "m": 2048,
+    "k": 2048,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 2033,
+     "44": 16
+    }
+   },
+   {
+    "band": 10,
+    "invocation": 205,
+    "ldm": 2048,
+    "m": 2048,
+    "k": 2048,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 2032,
+     "44": 15
+    }
+   },
+   {
+    "band": 11,
+    "invocation": 206,
+    "ldm": 2048,
+    "m": 2048,
+    "k": 8192,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 8129,
+     "44": 64
+    }
+   },
+   {
+    "band": 12,
+    "invocation": 207,
+    "ldm": 2048,
+    "m": 2048,
+    "k": 8192,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 8128,
+     "44": 64
+    }
+   },
+   {
+    "band": 13,
+    "invocation": 208,
+    "ldm": 8192,
+    "m": 8192,
+    "k": 2048,
+    "base_offset": 1248,
+    "first_pages_by_round_mod64": {
+     "0": 2033,
+     "44": 6159
+    }
+   }
+  ],
+  "scope": "Geometry only; this does not establish a realizable predictor or its lead time."
+ },
+ "qwen7b": {
+  "predicted_first_matrix_pages": {
+   "0": 49281,
+   "8": 19639,
+   "24": 18688,
+   "40": 19020,
+   "56": 7168
+  },
+  "observed_first_matrix_walks": {
+   "0": 49280,
+   "8": 19639,
+   "24": 18688,
+   "40": 19018,
+   "56": 7168
+  },
+  "exact_phase_counts_match": false,
+  "descriptors": [
+   {
+    "band": 7,
+    "invocation": 230,
+    "ldm": 3584,
+    "m": 3584,
+    "k": 3584,
+    "base_offset": 2560,
+    "first_pages_by_round_mod64": {
+     "0": 3557,
+     "8": 924,
+     "24": 896,
+     "40": 896
+    }
+   },
+   {
+    "band": 8,
+    "invocation": 231,
+    "ldm": 3584,
+    "m": 3584,
+    "k": 512,
+    "base_offset": 512,
+    "first_pages_by_round_mod64": {
+     "0": 509,
+     "8": 128,
+     "24": 128,
+     "40": 132
+    }
+   },
+   {
+    "band": 9,
+    "invocation": 232,
+    "ldm": 3584,
+    "m": 3584,
+    "k": 512,
+    "base_offset": 512,
+    "first_pages_by_round_mod64": {
+     "0": 509,
+     "8": 128,
+     "24": 128,
+     "40": 132
+    }
+   },
+   {
+    "band": 10,
+    "invocation": 233,
+    "ldm": 3584,
+    "m": 3584,
+    "k": 3584,
+    "base_offset": 512,
+    "first_pages_by_round_mod64": {
+     "0": 3556,
+     "8": 896,
+     "24": 896,
+     "40": 924
+    }
+   },
+   {
+    "band": 11,
+    "invocation": 234,
+    "ldm": 3584,
+    "m": 3584,
+    "k": 18944,
+    "base_offset": 512,
+    "first_pages_by_round_mod64": {
+     "0": 18797,
+     "8": 4736,
+     "24": 4736,
+     "40": 4884
+    }
+   },
+   {
+    "band": 12,
+    "invocation": 235,
+    "ldm": 3584,
+    "m": 3584,
+    "k": 18944,
+    "base_offset": 512,
+    "first_pages_by_round_mod64": {
+     "0": 18796,
+     "8": 4736,
+     "24": 4736,
+     "40": 4884
+    }
+   },
+   {
+    "band": 13,
+    "invocation": 236,
+    "ldm": 18944,
+    "m": 18944,
+    "k": 3584,
+    "base_offset": 512,
+    "first_pages_by_round_mod64": {
+     "0": 3557,
+     "8": 8091,
+     "24": 7168,
+     "40": 7168,
+     "56": 7168
+    }
+   }
+  ],
+  "scope": "Geometry only; this does not establish a realizable predictor or its lead time."
+ }
+}

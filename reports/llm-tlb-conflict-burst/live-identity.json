@@ -1,0 +1,184 @@
+{
+ "utc": 1793767159.2451925,
+ "service": "ActiveState=active\nMainPID=3295803\nControlGroup=/user.slice/user-1001.slice/user@1001.service/app.slice/pim-llm-conflict-burst-20261104-v1.service\nMemoryMax=7759462400\nMemorySwapMax=0\n",
+ "last_resource": {
+  "utc": 1793767158.4418492,
+  "rss": 6107963392,
+  "ram": 301955569,
+  "cgroup": 6171631616,
+  "available": 54126964736,
+  "swap": 0,
+  "pids": [
+   3295803,
+   3296027,
+   3296028,
+   3296275,
+   3296276,
+   3296279,
+   3296280,
+   3296281,
+   3296282,
+   3296286,
+   3296287
+  ],
+  "active": [
+   "qwen7b-base",
+   "smollm17-base",
+   "smollm17-fa256",
+   "smollm17-fa64",
+   "smollm17-xor8"
+  ]
+ },
+ "processes": [
+  {
+   "case": "qwen7b-base",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296028,
+    "start_ticks": 197786418,
+    "command": "/proc/self/fd/9 /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-base/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-base/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-base/output.json ",
+    "pgid": 3296028,
+    "sid": 3296028,
+    "affinity": [
+     8
+    ]
+   }
+  },
+  {
+   "case": "qwen7b-base",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296027,
+    "start_ticks": 197786418,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-layer-005.jsonl.gz ",
+    "pgid": 3296027,
+    "sid": 3296027,
+    "affinity": [
+     9
+    ]
+   }
+  },
+  {
+   "case": "smollm17-base",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296276,
+    "start_ticks": 197787521,
+    "command": "/proc/self/fd/3 /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-base/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-base/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-base/output.json ",
+    "pgid": 3296276,
+    "sid": 3296276,
+    "affinity": [
+     10
+    ]
+   }
+  },
+  {
+   "case": "smollm17-base",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296275,
+    "start_ticks": 197787521,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-layer-005.jsonl.gz ",
+    "pgid": 3296275,
+    "sid": 3296275,
+    "affinity": [
+     11
+    ]
+   }
+  },
+  {
+   "case": "smollm17-fa256",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296287,
+    "start_ticks": 197788469,
+    "command": "/proc/self/fd/6 /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-fa256/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-fa256/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-fa256/output.json ",
+    "pgid": 3296287,
+    "sid": 3296287,
+    "affinity": [
+     14
+    ]
+   }
+  },
+  {
+   "case": "smollm17-fa256",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296286,
+    "start_ticks": 197788469,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-layer-005.jsonl.gz ",
+    "pgid": 3296286,
+    "sid": 3296286,
+    "affinity": [
+     15
+    ]
+   }
+  },
+  {
+   "case": "smollm17-fa64",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296280,
+    "start_ticks": 197787824,
+    "command": "/proc/self/fd/5 /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-fa64/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-fa64/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-fa64/output.json ",
+    "pgid": 3296280,
+    "sid": 3296280,
+    "affinity": [
+     12
+    ]
+   }
+  },
+  {
+   "case": "smollm17-fa64",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296279,
+    "start_ticks": 197787824,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-layer-005.jsonl.gz ",
+    "pgid": 3296279,
+    "sid": 3296279,
+    "affinity": [
+     13
+    ]
+   }
+  },
+  {
+   "case": "smollm17-xor8",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296282,
+    "start_ticks": 197788146,
+    "command": "/proc/self/fd/13 /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-xor8/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-xor8/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-xor8/output.json ",
+    "pgid": 3296282,
+    "sid": 3296282,
+    "affinity": [
+     16
+    ]
+   }
+  },
+  {
+   "case": "smollm17-xor8",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3296281,
+    "start_ticks": 197788146,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/smollm17-layer-005.jsonl.gz ",
+    "pgid": 3296281,
+    "sid": 3296281,
+    "affinity": [
+     17
+    ]
+   }
+  }
+ ]
+}

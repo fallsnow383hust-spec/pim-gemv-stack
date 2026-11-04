@@ -1,0 +1,146 @@
+{
+ "utc": 1793767623.285624,
+ "root_exists": true,
+ "service": "LoadState=loaded\nActiveState=active\nMainPID=3295803\nControlGroup=/user.slice/user-1001.slice/user@1001.service/app.slice/pim-llm-conflict-burst-20261104-v1.service\nMemoryMax=7759462400\nMemorySwapMax=0\n",
+ "last_resource": {
+  "utc": 1793767622.4116552,
+  "rss": 4962922496,
+  "ram": 315361255,
+  "cgroup": 5042495488,
+  "available": 52152664064,
+  "swap": 0,
+  "pids": [
+   3295803,
+   3307788,
+   3307789,
+   3310637,
+   3310638
+  ],
+  "active": [
+   "qwen7b-fa256",
+   "qwen7b-xor8"
+  ]
+ },
+ "processes": [
+  {
+   "case": "qwen7b-base",
+   "role": "sim",
+   "exited": true
+  },
+  {
+   "case": "qwen7b-base",
+   "role": "producer",
+   "exited": true
+  },
+  {
+   "case": "qwen7b-fa256",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3310638,
+    "start_ticks": 197834528,
+    "command": "/proc/self/fd/8 /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-fa256/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-fa256/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-fa256/output.json ",
+    "pgid": 3310638,
+    "sid": 3310638,
+    "affinity": [
+     20
+    ]
+   }
+  },
+  {
+   "case": "qwen7b-fa256",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3310637,
+    "start_ticks": 197834528,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-layer-005.jsonl.gz ",
+    "pgid": 3310637,
+    "sid": 3310637,
+    "affinity": [
+     21
+    ]
+   }
+  },
+  {
+   "case": "qwen7b-fa64",
+   "role": "sim",
+   "exited": true
+  },
+  {
+   "case": "qwen7b-fa64",
+   "role": "producer",
+   "exited": true
+  },
+  {
+   "case": "qwen7b-xor8",
+   "role": "sim",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3307789,
+    "start_ticks": 197820546,
+    "command": "/proc/self/fd/20 /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-xor8/config.json /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-xor8/mmu.cfg - /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-xor8/output.json ",
+    "pgid": 3307789,
+    "sid": 3307789,
+    "affinity": [
+     22
+    ]
+   }
+  },
+  {
+   "case": "qwen7b-xor8",
+   "role": "producer",
+   "identity_matches": true,
+   "identity": {
+    "pid": 3307788,
+    "start_ticks": 197820546,
+    "command": "gzip -dc /dev/shm/pim-llm-conflict-burst-20261104-v1/qwen7b-layer-005.jsonl.gz ",
+    "pgid": 3307788,
+    "sid": 3307788,
+    "affinity": [
+     23
+    ]
+   }
+  },
+  {
+   "case": "smollm17-base",
+   "role": "sim",
+   "exited": true
+  },
+  {
+   "case": "smollm17-base",
+   "role": "producer",
+   "exited": true
+  },
+  {
+   "case": "smollm17-fa256",
+   "role": "sim",
+   "exited": true
+  },
+  {
+   "case": "smollm17-fa256",
+   "role": "producer",
+   "exited": true
+  },
+  {
+   "case": "smollm17-fa64",
+   "role": "sim",
+   "exited": true
+  },
+  {
+   "case": "smollm17-fa64",
+   "role": "producer",
+   "exited": true
+  },
+  {
+   "case": "smollm17-xor8",
+   "role": "sim",
+   "exited": true
+  },
+  {
+   "case": "smollm17-xor8",
+   "role": "producer",
+   "exited": true
+  }
+ ]
+}

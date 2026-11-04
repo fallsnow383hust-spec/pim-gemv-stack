@@ -1,0 +1,13 @@
+{
+ "modes": [
+  "base",
+  "xor8"
+ ],
+ "passed": true,
+ "checks": [
+  "same-capacity conflicts",
+  "fully-associative capacity",
+  "XOR collisions",
+  "erase consistency"
+ ]
+}

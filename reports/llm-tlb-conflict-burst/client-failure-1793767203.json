@@ -1,0 +1,3 @@
+{
+ "error": "Traceback (most recent call last):\n  File \"C:\\pim_gemv\\experiments\\llm-tlb-conflict-burst\\client.py\", line 122, in main\n    try:collect(plan)\n        ^^^^^^^^^^^^^\n  File \"C:\\pim_gemv\\experiments\\llm-tlb-conflict-burst\\client.py\", line 97, in collect\n    assert all(receipt[k]==v for k,v in independent.items())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
