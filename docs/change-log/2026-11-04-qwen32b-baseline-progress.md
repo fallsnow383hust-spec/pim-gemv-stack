@@ -11,6 +11,7 @@
 | layer-011-warm1 | 8,094,371 | 476,160 | 29,559,280 | 824.78秒 | 独立通过 |
 | layer-032-warm1 | 8,094,371 | 476,160 | 29,556,527 | 840.31秒 | 独立通过 |
 | layer-053-warm1 | 8,094,371 | 476,160 | 29,564,090 | 870.83秒 | 独立通过 |
+| layer-064-warm1 | 8,101,377 | 476,160 | 29,696,445 | 894.79秒 | 独立通过 |
 
 14:32第二项entry-warm1完成，14:34现场确认旧模拟器退出，原控制器自动开始layer-011-warm1。Windows仍为同一发送器，其当前SSH子进程的完整命令、CreationDate/StartTime分别核对；服务InvocationID仍为fb7afab869b94e8894f37414ec39e4c6，system.slice与CPU2/6、memory.high/max=max、swap.max/current=0均符合冻结合同。没有新运行故障。
 
@@ -59,3 +60,11 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 [第五项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/resource-audit.json)。继续保留部分覆盖说明：缺独立output-group聚合、驱逐唯一页/按角色再访、全部资源占用者因果边。请求/分组累计延迟不是净全局损失；本轮不含优化配对、旧32GiB加速比或数值认证，32B全CPU清单无独立全流比较。
 
 15:24第五项内容已本地提交9563502a492f9c5f2df05ecb77f75675b5b572f7；首次GitHub同步在ls-remote阶段因HTTPS低速超时失败，当时为“本地已保存、GitHub未同步”，未尝试force或合并。失败回执保留publication-fifth-case.json；后续连接恢复后的独立精确HEAD核验另存，实验继续不受影响。
+
+## 15:33第六项独立验收通过
+
+第64层/1层预热于15:30:01完成8,101,377条测量指令、476,160条PIM指令，测量29,696,445周期，宿主耗时894.79秒。两端producer和退出0、SHA、5480行分组计数、45组直方图、243,763条walker事件及894资源样本均通过独立核验；14,815原始字段与56派生比率完整导出。最大RSS14.96GiB、最小整机可用43.18GiB、磁盘52.02GiB，swap为0。输出SHA为ebc98a5d0486a4e07f48a138616d5bb6018f6f8b1deb15bec8f87f2f60b3f974，固定输入、binary/MMU/64GiB布局和窗口未变。该层冻结测量长度8,101,377条，已按其job核对，不能套用其他层的8,094,371条。新walker为31,201,664字节；收回前按既有trace回执、256MiB小门禁余量和两端新walker实有尺寸计7,154,222,273字节，小于8GiB，没有扫描旧GGUF/trace。
+
+第7项head_tail-warm1由原控制器自动运行；实际Linux完整命令/start_ticks/PGID/SID/cgroup/CPU2和CPU6、服务InvocationID、AS128GiB/无固定RAM上限/swap0均符合合同。Windows原发送器双时间戳与新SSH身份匹配；第六项旧模拟器确已退出，无本轮failure或guard-failure。审核与导出各执行一次，没有重跑已完成项。6/14独立验收，21:00授权、旧服务17:32硬截止和原14项baseline不变。
+
+[第六项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-064-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-064-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-064-warm1/resource-audit.json)。保留observer-coverage部分覆盖、旧小模型严格数值失败及32B全CPU流比较边界，不据此推出优化加速比或整模型瓶颈。

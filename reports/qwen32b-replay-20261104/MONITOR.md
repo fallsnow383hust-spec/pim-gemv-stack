@@ -31,3 +31,5 @@
 15:03接续：4/14独立验收通过（另加layer-032-warm1），第五项layer-053-warm1由原服务自动运行；已验收4项及各independent-audit均不得重跑。最新时点身份为live-check-1501.json/windows-live-1503.json/identity-verification-1503.json，下一次仍须现场核验。第四项小证据及新walker已收回，完整统计已导出。第三项及回执c9680efb已独立同步，第四项按publication/HEAD实时核对。17:32旧运行截止、21:00最终授权和其他合同不变。
 
 15:23接续：5/14独立验收通过（另加layer-053-warm1），第六项layer-064-warm1由原服务自动运行；已验收5项及各independent-audit均不得重跑。最新身份时点见live-check-1521.json/windows-live-1520.json/identity-verification-1521.json。第五项完整计数、新walker/SHA及资源回执在accepted/layer-053-warm1。上一条普通巡检live-check-1511.json正常，无新运行故障。最新同步看publication/HEAD；17:32旧运行截止、21:00最终授权和其他合同不变。
+
+15:33接续：6/14独立验收通过（另加layer-064-warm1），第7项head_tail-warm1由原服务自动运行。已验收6项及各independent-audit不得重跑；第64层冻结测量指令数8,101,377，不套用其他层。最新身份见live-check-1532.json/windows-live-1530.json/identity-verification-1532.json，第六项完整统计和新证据在accepted/layer-064-warm1。15:24/15:26 GitHub连接失败回执保留，当前同步看publication/HEAD，恢复后需普通补推并独立核验。17:32旧运行截止和21:00最终授权不变。
