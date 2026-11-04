@@ -1,0 +1,6 @@
+{
+  "path": "experiments\\qwen32b-replay\\audit_completed.py",
+  "sha256": "2eeaf15cb16dc435c464b347b24378edfa92b3d306660b9ed19bb12694e0c67e",
+  "validation": "Completed first case independently cross-checked; coverage metadata added afterward without rerunning simulation or audit. Config/binary/MMU identity checks independently applied to this result after adding them to the reusable checker.",
+  "existing_exporter": "experiments/qwen32b-replay-metrics/collect_metrics.py"
+}

@@ -1,6 +1,6 @@
 {
-  "status": "baseline_replaying_first_case",
-  "performance_result_available": false,
+  "status": "baseline_replaying",
+  "performance_result_available": true,
   "first_job": "layer-001-warm1",
   "jobs_total": 14,
   "deadline_utc": "2026-11-04T13:00:00Z",
@@ -13,36 +13,43 @@
   "live_identity_receipt": "launch-evidence/live-identity.json",
   "windows_identity_receipt": "windows-live-identity.json",
   "last_resource": {
-    "at": 1793772772.4308712,
-    "available": 51790237696,
-    "rss": 10707173376,
+    "at": 1793773400.309044,
+    "available": 51781185536,
+    "rss": 10713985024,
     "swap": 0,
-    "cgroup_current": 10727395328,
-    "disk_free": 56007933952,
+    "cgroup_current": 10757533696,
+    "disk_free": 55987773440,
     "pids": [
       3329412,
-      3329851
+      3333014
     ],
-    "active": "layer-001-warm1"
+    "active": "entry-warm1"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "content_commit_synced_exact_head",
+  "publication_status": "first_case_saved_pending_sync",
   "layout_ready": true,
   "last_progress": {
-    "job": "layer-001-warm1",
-    "emitted": 23700000,
-    "expected": 27121568,
-    "seconds": 1169.5460000000894,
-    "plain_bytes": 8637773337,
-    "wire_bytes": 523553429,
-    "at": 1793772768.613322
+    "job": "entry-warm1",
+    "emitted": 8300000,
+    "expected": 19027197,
+    "seconds": 425.0789999999106,
+    "plain_bytes": 2999592310,
+    "wire_bytes": 183342230,
+    "at": 1793773394.9384303
   },
   "monitor": "32b-replay-11-4",
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T06:12:48.431310+00:00",
-  "latest_live_check": "live-check-1413.json",
+  "updated_utc": "2026-11-04T06:23:15.978317+00:00",
+  "latest_live_check": "live-check-after-first.json",
   "publication_content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
-  "publication_receipt": "publication.json"
+  "publication_receipt": "publication.json",
+  "performance_result_scope": "one independently accepted ROI baseline only; not whole model",
+  "completed": [
+    "layer-001-warm1"
+  ],
+  "completed_count": 1,
+  "current_job": "entry-warm1",
+  "first_case_audit": "accepted/layer-001-warm1/independent-audit.json"
 }

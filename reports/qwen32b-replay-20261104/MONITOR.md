@@ -17,3 +17,7 @@
 用户明确回复“允许剩余项目接续到21:00”，最终授权截止改为2026-11-04T13:00:00Z（北京时间21:00）。已运行脚本和systemd原硬截止仍是17:32，不假装已热修改。原脚本到时如终止，先保存该项真实partial/退出与身份、核验两端无残留，再在独立接续根/身份下，仅安排原14项中尚未validated的项；不得重跑已完成项、重采模型或扩大矩阵。若此前发生非截止故障，先定位原因，不能拿延时授权盲目重试。接续服务需要同等system.slice保护，不能改用user服务或撤掉swap/host守卫；如需要sudo交互，只要求本人认证，不重复问实验授权。详见continuation-authorization.json。
 
 实测初项1050万条/542秒（部分初始化与传输计入），整组428,930,493条当前估计约6小时，先前2–4小时估计偏乐观并已更正。模拟周期统计仍待每项完成验收。
+
+## 首项验收后接续
+
+第1项layer-001-warm1已于14:16完成并独立验收，accepted/layer-001-warm1保存完整小证据及walk-events.bin；禁止重跑。每项完成后依次收回SHA匹配的新证据，核预算再收新walk，然后用experiments/qwen32b-replay/audit_completed.py <case目录> reports/qwen32b-replay-20261104/settings.json reports/qwen32b-replay-20261104/jobs.json独立核验。工具要求已有结果时不重复审核；完整输出另用collect_metrics.py导出。layout-acceptance.json为后续相同64GiB基线的固定比较身份；具体观察缺口见observer-coverage.json，不能把历史contract中的pending标签或新增统计误称为全部目标完成。最新日志docs/change-log/2026-11-04-qwen32b-first-replay-accepted.md。

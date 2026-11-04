@@ -1,0 +1,65 @@
+{
+  "at": 1793773400.3941052,
+  "active.json": {
+    "status": "running",
+    "job": "entry-warm1",
+    "started": 1793772974.6783297,
+    "simulator": {
+      "pid": 3333014,
+      "start_ticks": 198377848,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm1/output.json ",
+      "pgid": 3333014,
+      "sid": 3333014,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    }
+  },
+  "completed.json": {
+    "jobs": [
+      "layer-001-warm1"
+    ],
+    "total": 14,
+    "at": 1793772974.2353287
+  },
+  "failure.json": null,
+  "guard-failure.json": null,
+  "resources-current.json": {
+    "at": 1793773400.309044,
+    "available": 51781185536,
+    "rss": 10713985024,
+    "swap": 0,
+    "cgroup_current": 10757533696,
+    "disk_free": 55987773440,
+    "pids": [
+      3329412,
+      3333014
+    ],
+    "active": "entry-warm1"
+  },
+  "processes": [
+    {
+      "pid": 3329412,
+      "start_ticks": 198228629,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    },
+    {
+      "pid": 3333014,
+      "start_ticks": 198377848,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/entry-warm1/output.json ",
+      "pgid": 3333014,
+      "sid": 3333014,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    }
+  ]
+}
