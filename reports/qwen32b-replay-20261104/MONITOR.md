@@ -25,3 +25,5 @@
 14:31 GitHub补充同步待办：首项内容1d23f19d已验证同步；字节保护b0f07859及后续回执因两次HTTPS连接失败仅本地保存。以HEAD、publication.json及latest-head-verification*.json为准，连接恢复后查远端祖先普通push再独立精确HEAD核验。此网络故障不影响正在进行的重放，不应重启任何实验进程。
 
 14:38已独立验收2/14项，layer-001-warm1与entry-warm1保留且不重跑；layer-011-warm1继续。新结果读CHECKPOINT/completed与实时进程，不使用旧段落的运行项作为现状。网络恢复后已补同步此前字节保护/失败回执及第二项验收，内容提交8b50df5ecbcc5cfbbff20b64863e0557e7726118独立远端精确核验通过，publication-second-case.json保存回执。
+
+14:53接续：现已独立验收3/14（layer-001-warm1、entry-warm1、layer-011-warm1），禁止重跑或重复离线审核。第四项layer-032-warm1仍由原服务/发送器运行，最新身份见live-check-1454.json、windows-live-1454.json及identity-verification-1454.json；这些仍为时点证据，下一次必须现场核验。第三项新walker/SHA/全字段统计与资源证据在accepted/layer-011-warm1。此前c9b5eed1已独立同步，新结果以publication与HEAD为准。其他合同、17:32运行时截止与21:00接续授权不变。

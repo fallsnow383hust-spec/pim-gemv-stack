@@ -1,5 +1,5 @@
 {
-  "status": "content_synced_exact_head",
+  "status": "new_third_case_local_saved_pending_publication",
   "checked_utc": "2026-11-04T06:14:05.849697+00:00",
   "branch": "codex/pim-vecmat-20261028",
   "content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
@@ -102,15 +102,16 @@
       }
     ]
   },
-  "latest_verified_content_commit": "8b50df5ecbcc5cfbbff20b64863e0557e7726118",
+  "latest_verified_content_commit": "c9b5eed1c1a1f856b438a91a7d519c34e77cd4de",
   "note": "A following receipt commit also preserves exact source/evidence bytes against Git newline normalization.",
-  "pending_since_commit": null,
   "latest_attempts": [
     "latest-head-verification.json",
     "latest-head-verification-retry.json"
   ],
-  "pending_reason": null,
-  "latest_verified_utc": "2026-11-04T06:38:26.491205+00:00",
+  "latest_verified_utc": "2026-11-04T06:46:53.712544+00:00",
   "second_case_publication": "publication-second-case.json",
-  "previous_pending_resolved_by": "8b50df5ecbcc5cfbbff20b64863e0557e7726118"
+  "previous_pending_resolved_by": "c9b5eed1c1a1f856b438a91a7d519c34e77cd4de",
+  "latest_head_status": "new_case_changes_not_yet_committed",
+  "latest_head_commit": "c9b5eed1c1a1f856b438a91a7d519c34e77cd4de",
+  "latest_head_receipt": "head-verification-1444.json"
 }

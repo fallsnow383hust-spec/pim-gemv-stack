@@ -8,6 +8,7 @@
 |---|---:|---:|---:|---:|---|
 | layer-001-warm1 | 8,094,371 | 476,160 | 29,643,679 | 1370.47秒 | 独立通过 |
 | entry-warm1 | 464,252 | 0 | 1,950,603 | 994.77秒 | 独立通过 |
+| layer-011-warm1 | 8,094,371 | 476,160 | 29,559,280 | 824.78秒 | 独立通过 |
 
 14:32第二项entry-warm1完成，14:34现场确认旧模拟器退出，原控制器自动开始layer-011-warm1。Windows仍为同一发送器，其当前SSH子进程的完整命令、CreationDate/StartTime分别核对；服务InvocationID仍为fb7afab869b94e8894f37414ec39e4c6，system.slice与CPU2/6、memory.high/max=max、swap.max/current=0均符合冻结合同。没有新运行故障。
 
@@ -15,8 +16,22 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 
 本项995个资源样本均符合约束，最大RSS约15.35GiB，最小整机可用约42.86GiB、最小磁盘约52.14GiB，swap=0。无固定任务RAM上限；采样检查不声称覆盖采样间隙。保留数据按旧回执及新walker双份、256MiB小门禁余量保守计6,904,617,409字节，低于8GiB；未扫描旧GGUF/trace。
 
-当前独立验收2/14，第三项运行中；整组仍估计约6小时，21:00最终截止不变。此为两个正式ROI，不是16K小门禁，也不是整模型性能结论。各ROI及预热对照不能重复求和；新64GiB布局不与旧32GiB基线配对算加速比。观察覆盖缺口、未建模项及旧小模型严格数值失败保留，32B全CPU清单没有独立全流比较。
+14:38时独立验收2/14，第三项运行中；整组仍估计约6小时，21:00最终截止不变。此为两个正式ROI，不是16K小门禁，也不是整模型性能结论。各ROI及预热对照不能重复求和；新64GiB布局不与旧32GiB基线配对算加速比。观察覆盖缺口、未建模项及旧小模型严格数值失败保留，32B全CPU清单没有独立全流比较。
 
 [本轮报告](../../reports/qwen32b-replay-20261104/REPORT.md) · [入口窗口独立核验](../../reports/qwen32b-replay-20261104/accepted/entry-warm1/independent-audit.json) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/entry-warm1/resource-audit.json)。
 
 14:38同步：远端恢复连接后先核祖先，再普通推送到codex/pim-vecmat-20261028；独立ls-remote精确匹配内容提交8b50df5ecbcc5cfbbff20b64863e0557e7726118。此前待同步的b0f07859/c64eb985已随本次祖先链补齐，旧失败回执保留。
+
+## 14:46第三项完成
+
+14:52对layer-011-warm1的新输出完成一次独立审核：5480行GEMV/轮次/角色计数、45组精确直方图与243,756条walker事件交叉核对通过，完整导出14,815原始字段及56派生比率。输出SHA为d9a566561adb2e0526a51ab007074e967db9f8395f542e129b9ae39d3f47a563；配置/binary/MMU/64GiB布局与前两项一致。两端producer内容SHA一致，发送SSH和模拟器均退出0，未重新模拟或重复审核。
+
+825份资源样本全部通过：最大任务RSS14.62GiB，最小整机可用43.46GiB、磁盘52.11GiB，swap为0。新walker为31,200,768字节；旧trace回执、256MiB小门禁余量和两端新walker按实有尺寸保守计6,967,018,945字节，小于8GiB。没有重新读取旧GGUF/trace。采样资源证据不覆盖样本间隙。
+
+14:53核验第四项layer-032-warm1由原控制器自动开始、第三项旧进程退出；Windows原发送器及新SSH子进程的命令和创建/启动时间已核对，服务InvocationID、CPU2/6、system.slice、AS128GiB、memory.high/max=max及swap0均合规。3/14已独立验收，原14项/21:00授权和旧运行脚本17:32硬截止不变。无需用户操作。
+
+[第三项独立核验](../../reports/qwen32b-replay-20261104/accepted/layer-011-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-011-warm1/export/all-counters.csv) · [覆盖边界](../../reports/qwen32b-replay-20261104/accepted/layer-011-warm1/observer-coverage.json)。旧小模型严格数值失败保留；不以此次性能审核扩大32B全CPU流或数值结论。
+
+14:46 GitHub已补同步先前回执c9b5eed1c1a1f856b438a91a7d519c34e77cd4de，独立ls-remote精确匹配；新第三项内容的同步状态另记publication.json。记录辅助脚本曾将raw_summary的52个顶层键误当展平计数而断言退出，改为计数CSV实际14,815行后继续；没有重跑实验、审核或导出。
+
+收回文件位于accepted/<case>，原Git忽略规则只匹配一层目录；将本任务walk-events.bin规则改为任意层级匹配，避免大二进制被误暂存。仅提交小回执与计数，不提交walker输入本体。
