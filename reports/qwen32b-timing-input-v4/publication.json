@@ -1,17 +1,23 @@
 {
-  "status": "synced",
+  "status": "local_saved_github_unsynced",
   "branch": "codex/pim-vecmat-20261028",
-  "local_data_commit": "871c4b9cf2e79a6c1b4f25b2bd34580ac58a72c0",
+  "local_data_commit": "e08d5df5230d50996a0d1b63ae924f544d443508",
   "remote": "https://github.com/fallsnow383hust-spec/pim-gemv-stack.git",
-  "checked_at": 1793760982.171499,
-  "push_attempted": true,
-  "remote_ancestry_verified": true,
-  "independent_exact_head_verified": true,
-  "next_action": "Read current HEAD and latest independent ls-remote receipt; only ordinary push for later task records after remote ancestry checks.",
-  "verified_remote_head": "871c4b9cf2e79a6c1b4f25b2bd34580ac58a72c0",
-  "verification_receipt": "publication-20261104-0258.json",
+  "checked_at": 1793763856.9139388,
+  "push_attempted": false,
+  "remote_ancestry_verified": false,
+  "independent_exact_head_verified": false,
+  "next_action": "Experiment and monitor are closed. On later connectivity recovery, read current HEAD and current remote branch, verify ancestry, then ordinary push and independently verify exact HEAD. Do not restart computation or create another monitor.",
+  "verification_receipt": "publication-closeout-attempt2-20261104.json",
   "historical_network_failures": [
     "ls-remote: Recv failure: Connection was reset",
     "ls-remote: Failed to connect to github.com port 443 after 21066 ms"
-  ]
+  ],
+  "last_verified_remote_head": "85ab09338142f02d07eab3b705d915652f8b5c88",
+  "last_verified_remote_receipt": "publication-head-check.json",
+  "latest_failure_receipts": [
+    "publication-closeout-20261104.json",
+    "publication-closeout-attempt2-20261104.json"
+  ],
+  "current_head_exactly_verified": false
 }

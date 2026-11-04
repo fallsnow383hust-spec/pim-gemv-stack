@@ -1,0 +1,29 @@
+{
+  "automation_id": "32b-11-4",
+  "status": "removed_verified_absent",
+  "verified_utc": "2026-11-04T03:50:53.280478+00:00",
+  "method": "automation_update(mode=delete) followed by absence verification; repeat deletion returned not_found",
+  "automation_directory_exists": false,
+  "automation_config_exists": false,
+  "app_confirmation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Automation already does not exist in the app."
+      },
+      {
+        "type": "text",
+        "text": "{\"automationId\":\"32b-11-4\",\"mode\":\"delete\",\"deleteStatus\":\"not_found\",\"snapshot\":null}"
+      }
+    ],
+    "isError": false
+  },
+  "capture_and_input_audit_complete": true,
+  "no_task_workers_evidence": [
+    "server-closeout.json",
+    "audit-state-current.json",
+    "closeout-verification.json"
+  ],
+  "chat_closed_or_archived": false,
+  "new_capture_or_audit_started": false
+}

@@ -1,6 +1,6 @@
 {
   "status": "completed_input_integrity_accepted",
-  "updated_utc": "2026-11-04T03:37:21.539803+00:00",
+  "updated_utc": "2026-11-04T03:50:53.280478+00:00",
   "deadline_utc": "2026-11-04T09:32:00Z",
   "run_name": "qwen32b-timing-input-v4",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4",
@@ -24,7 +24,7 @@
     "formal timing matrix",
     "extending deadline automatically"
   ],
-  "next_action": "Save final report and ordinary Git synchronization receipts, then delete this monitor. No additional capture, model run, numeric certification or formal timing matrix.",
+  "next_action": "Experiment and monitor are closed. On later connectivity recovery, read current HEAD and current remote branch, verify ancestry, then ordinary push and independently verify exact HEAD. Do not restart computation or create another monitor.",
   "automation_id": "32b-11-4",
   "monitor_interval_minutes": 10,
   "latest_server_identity": "server-closeout.json",
@@ -58,5 +58,10 @@
   "audit_status": "passed_input_integrity",
   "final_acceptance": "timing-input-acceptance.json",
   "closeout_receipt": "closeout-verification.json",
-  "monitor_removal_pending": true
+  "monitor_removal_pending": false,
+  "monitor_status": "deleted_verified_absent",
+  "monitor_removal_receipt": "automation-removal.json",
+  "publication_status": "local_saved_github_unsynced",
+  "local_data_commit": "e08d5df5230d50996a0d1b63ae924f544d443508",
+  "last_verified_remote_head": "85ab09338142f02d07eab3b705d915652f8b5c88"
 }

@@ -1,6 +1,6 @@
 # 本轮接续与收尾
 
-本轮唯一真实采集和同一输入的完整性验收均已完成。当前只保存最终报告、同步状态并删除既有监测 `32b-11-4`；不得启动服务、模型、参考、接收器、采集、前台 finish 或任何新的审核。不要关闭或归档聊天。
+本轮唯一真实采集和同一输入的完整性验收均已完成。最终报告及 GitHub 未同步状态已保存；既有监测 32b-11-4 已删除并验证不存在（见 automation-removal.json）。本轮计算与监测已收尾；不得启动服务、模型、参考、接收器、采集、前台 finish 或任何新的审核。不要关闭或归档聊天。
 
 先读最新人类消息、CHANGELOG 顶部、docs/change-log/2026-11-04-qwen32b-capture-complete-audit-schema.md、AUTHORIZATION、CHECKPOINT、REPORT、timing-input-acceptance.json、closeout-verification.json、server-closeout.json、audit-state-current.json 与 publication 记录。用户授权“同意新开 8 小时，先排障再采集”，原截止 2026-11-04T09:32:00Z（北京时间 17:32），没有重置。此轮目标为真实 32B 指令/地址时序输入，数值认证不作门槛，正式时序矩阵未启动。
 
@@ -14,4 +14,4 @@
 
 两份旧审核 failure/once 及第一次不完整修复补丁归档全部保留。它们是已定位的验收程序格式错误，不能当作当前采集/审核故障。15 项回归和三类真实记录前缀小检查通过后，最终全流审核通过；不要删锁、补采或重复审核。
 
-按 AGENTS 仅暂存本任务小代码、日志和回执；资源 JSONL 使用小压缩归档，模型和 trace 块不入 Git。分支 codex/pim-vecmat-20261028，CHANGELOG 其他任务 8 行不得提交。核对远端祖先后普通 push，独立 ls-remote 精确匹配当前 HEAD 才算同步；失败如实记录“本地已保存、GitHub 未同步”，禁止 force 或擅自合并默认分支。最终报告和同步状态保存后删除本监测，不关闭或归档聊天。
+按 AGENTS 仅暂存本任务小代码、日志和回执；资源 JSONL 使用小压缩归档，模型和 trace 块不入 Git。分支 codex/pim-vecmat-20261028，CHANGELOG 其他任务 8 行不得提交。核对远端祖先后普通 push，独立 ls-remote 精确匹配当前 HEAD 才算同步；失败如实记录“本地已保存、GitHub 未同步”，禁止 force 或擅自合并默认分支。GitHub 443 连接失败，最终结果提交 e08d5df5230d50996a0d1b63ae924f544d443508 及后续收尾提交目前只在本地；此前远端精确核验 85ab09338142f02d07eab3b705d915652f8b5c88 不是最终结果。后续连接恢复才补做普通同步，不重建监测或启动计算。聊天不关闭或归档。

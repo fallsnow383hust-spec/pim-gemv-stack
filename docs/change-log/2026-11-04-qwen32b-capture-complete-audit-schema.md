@@ -32,3 +32,11 @@
 11:34:02 完整验收通过，耗时 657.91 秒。独立检查了 223,761,347 条记录（CPU 210,336,707、PIM 13,424,640）和 132 个控制帧，28 个块 SHA、合并压缩摘要、解压原始流摘要及 CRC/EOF、连续窗口、每个 tile 仅一次、矩阵/向量全局清单均通过。898 个 GEMV 边界和 62,469,120 全 PIM 规模符合冻结合同；全 CPU 清单仍只核对所选记录的包含关系。完整审核已退出，11:36 服务器无任务进程/新故障；本轮原始采集仍只有一次。[完整输入验收](../../reports/qwen32b-timing-input-v4/timing-input-acceptance.json) · [冻结窗口](../../reports/qwen32b-timing-input-v4/timing-input-frozen-plan.json) · [收尾证据](../../reports/qwen32b-timing-input-v4/closeout-verification.json)。
 
 本轮不评估 logits 数值、不输出模拟周期或加速比。旧小模型全流筛选保持通过与严格数值失败均原样保留，32B 全 CPU 清单没有独立全流对照，不能扩大结论。Oracle、布局、地址模型、窗口与性能基线未改；本次没有新增可用于计算加速比的性能数据。计算与审核已经结束，现仅保存并普通同步日志，随后删除本轮监测；聊天不关闭或归档。
+
+## 11:50 收尾与同步
+
+最终输入验收、两次程序错误及修复证据已本地提交 e08d5df5230d50996a0d1b63ae924f544d443508，分支 codex/pim-vecmat-20261028。上文传输阶段的“仍待独立全流核验”已由 11:34 的完整验收解决；原始流 SHA 与 footer 对应，历史阶段文字保留。
+
+GitHub 的最新查询先超时、后明确 443 连接失败，因此没有核验当前远端祖先，也没有推送最终结果，**本地已保存、GitHub 未同步**。之前独立精确核验的远端 85ab09338142f02d07eab3b705d915652f8b5c88 仅含先前进展。两次失败分别保存在 [查询超时](../../reports/qwen32b-timing-input-v4/publication-closeout-20261104.json) 和 [443 不可达](../../reports/qwen32b-timing-input-v4/publication-closeout-attempt2-20261104.json)，后续连接恢复应先核对当前 HEAD/远端祖先，再普通推送并独立精确核验。
+
+输入验收通过且两端任务均已退出，已通过应用工具删除 32b-11-4；再次核验返回不存在，自动化配置目录也不存在。[移除回执](../../reports/qwen32b-timing-input-v4/automation-removal.json)。本轮未再启动任何采集或审核，聊天未关闭或归档。收尾提交只包含本任务小日志/回执，CHANGELOG 其他任务的 8 行与工作区其他修改保持未暂存。
