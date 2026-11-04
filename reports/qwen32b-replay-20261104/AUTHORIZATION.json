@@ -1,0 +1,28 @@
+{
+  "user_reply": "\u542f\u52a8 \u9884\u4f30\u8981\u591a\u4e45\uff1f",
+  "capacity_reply": "\u91c7\u752864 GiB\u6a21\u62df\u5bb9\u91cf\uff0c\u7ee7\u7eed\u542f\u52a8",
+  "scope": "14 baseline cases, frozen 7 units and 1/4-layer warmup; passive metrics; reuse accepted capture; no oracle/optimization matrix",
+  "capacity_change": {
+    "field": "memory_hierarchy.rows",
+    "before": 32768,
+    "after": 65536
+  },
+  "task_ram": "observe_only_no_fixed_cap",
+  "host_available_min_gib": 32,
+  "swap_max_bytes": 0,
+  "address_space_gib": 128,
+  "input_cpu": 2,
+  "replay_cpu": 6,
+  "deadline_utc": "2026-11-04T09:32:00Z",
+  "deadline_reset": false,
+  "recorded_utc": "2026-11-04T05:37:20.293631+00:00",
+  "source_capture_acceptance_sha256": "b3ae245cf268a7d98fabbeba1aa44b2a8c015ba371a541d3f16820aa44abd9b1",
+  "global_page_count": 15652692,
+  "service_invocation_id": "fb7afab869b94e8894f37414ec39e4c6",
+  "system_unit": "pim-qwen32b-replay-20261104.service",
+  "user_capacity_reply": "\u91c7\u752864 GiB\u6a21\u62df\u5bb9\u91cf\uff0c\u7ee7\u7eed\u542f\u52a8",
+  "user_admin_reply": "\u5df2\u8f93\u5165",
+  "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
+  "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
+  "continuation_authorization": "continuation-authorization.json"
+}

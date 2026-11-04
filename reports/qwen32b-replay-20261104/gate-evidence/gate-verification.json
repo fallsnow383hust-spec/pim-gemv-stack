@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "results": {
+    "stock": {
+      "seconds": 1.6395145759452134,
+      "metrics": {
+        "model": "qwen32b",
+        "unit": "gate-real-prefix",
+        "warmup_layers": 0,
+        "case": "baseline",
+        "cycles": 62634,
+        "retired": 15872,
+        "pim_instructions": 1235,
+        "ipc": 0.25340869176485614,
+        "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+        "pim_translation_requests": 40775,
+        "cpu_translation_requests": 626,
+        "independent_pim_walks": 451,
+        "walk_cycles": 14159,
+        "mean_walk_cycles": 31.394678492239468,
+        "merged_pim_waiters": 1060,
+        "merged_pim_walk_path": 319,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 25811,
+        "pim_l1_tag_misses_mpki": 1626.1970766129032,
+        "pim_l1_effective_misses": 25811,
+        "pim_l1_effective_misses_mpki": 1626.1970766129032,
+        "pim_stlb_tag_misses": 451,
+        "pim_stlb_tag_misses_mpki": 28.414818548387096,
+        "pim_stlb_effective_misses": 451,
+        "pim_stlb_effective_misses_mpki": 28.414818548387096,
+        "pte_references": {
+          "dram": 111,
+          "l1d": 344,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 40,
+          "l1d": 269,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "output_sha256": "4648294c9c343eeb658c11f9141baa5d8109a4d80b71d588b78fdedd68f07183"
+    },
+    "observed": {
+      "seconds": 1.6412203721702099,
+      "metrics": {
+        "model": "qwen32b",
+        "unit": "gate-real-prefix",
+        "warmup_layers": 0,
+        "case": "baseline",
+        "cycles": 62634,
+        "retired": 15872,
+        "pim_instructions": 1235,
+        "ipc": 0.25340869176485614,
+        "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+        "pim_translation_requests": 40775,
+        "cpu_translation_requests": 626,
+        "independent_pim_walks": 451,
+        "walk_cycles": 14159,
+        "mean_walk_cycles": 31.394678492239468,
+        "merged_pim_waiters": 1060,
+        "merged_pim_walk_path": 319,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 25811,
+        "pim_l1_tag_misses_mpki": 1626.1970766129032,
+        "pim_l1_effective_misses": 25811,
+        "pim_l1_effective_misses_mpki": 1626.1970766129032,
+        "pim_stlb_tag_misses": 451,
+        "pim_stlb_tag_misses_mpki": 28.414818548387096,
+        "pim_stlb_effective_misses": 451,
+        "pim_stlb_effective_misses_mpki": 28.414818548387096,
+        "pte_references": {
+          "dram": 111,
+          "l1d": 344,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 40,
+          "l1d": 269,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "output_sha256": "4648294c9c343eeb658c11f9141baa5d8109a4d80b71d588b78fdedd68f07183"
+    }
+  },
+  "all_original_output_equal": true,
+  "observer_measured_pim": 1235,
+  "real_slice_only": true,
+  "full32b_layout_gate": false,
+  "resources": [
+    {
+      "mode": "stock",
+      "at": 1793771166.7437541,
+      "available": 55068286976,
+      "swap": 0
+    },
+    {
+      "mode": "stock",
+      "at": 1793771167.244297,
+      "available": 54655614976,
+      "swap": 0
+    },
+    {
+      "mode": "stock",
+      "at": 1793771167.744757,
+      "available": 54655614976,
+      "swap": 0
+    },
+    {
+      "mode": "observed",
+      "at": 1793771168.4072168,
+      "available": 54874996736,
+      "swap": 0
+    },
+    {
+      "mode": "observed",
+      "at": 1793771168.9077425,
+      "available": 54544498688,
+      "swap": 0
+    },
+    {
+      "mode": "observed",
+      "at": 1793771169.4081597,
+      "available": 54544498688,
+      "swap": 0
+    }
+  ]
+}

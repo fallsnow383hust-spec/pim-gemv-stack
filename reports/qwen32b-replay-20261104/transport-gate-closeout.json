@@ -1,0 +1,8 @@
+{
+  "pid": 35212,
+  "parent": 34136,
+  "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17736 pim-server",
+  "creation_ticks": "639293682855837220",
+  "start_ticks": "639293682855837228",
+  "reason": "transport payload verified; forwarding closure timed out; no simulator or real sender started"
+}

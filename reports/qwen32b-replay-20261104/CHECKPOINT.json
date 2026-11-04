@@ -1,0 +1,46 @@
+{
+  "status": "baseline_replaying_first_case",
+  "performance_result_available": false,
+  "first_job": "layer-001-warm1",
+  "jobs_total": 14,
+  "deadline_utc": "2026-11-04T13:00:00Z",
+  "started_utc": "2026-11-04T05:53:23.773128Z",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1",
+  "system_unit": "pim-qwen32b-replay-20261104.service",
+  "service_invocation_id": "fb7afab869b94e8894f37414ec39e4c6",
+  "simulator_binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "stock_binary_sha256": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4",
+  "live_identity_receipt": "launch-evidence/live-identity.json",
+  "windows_identity_receipt": "windows-live-identity.json",
+  "last_resource": {
+    "at": 1793772772.4308712,
+    "available": 51790237696,
+    "rss": 10707173376,
+    "swap": 0,
+    "cgroup_current": 10727395328,
+    "disk_free": 56007933952,
+    "pids": [
+      3329412,
+      3329851
+    ],
+    "active": "layer-001-warm1"
+  },
+  "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
+  "publication_status": "local_saved_not_yet_synced",
+  "layout_ready": true,
+  "last_progress": {
+    "job": "layer-001-warm1",
+    "emitted": 23700000,
+    "expected": 27121568,
+    "seconds": 1169.5460000000894,
+    "plain_bytes": 8637773337,
+    "wire_bytes": 523553429,
+    "at": 1793772768.613322
+  },
+  "monitor": "32b-replay-11-4",
+  "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
+  "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
+  "continuation_authorization": "continuation-authorization.json",
+  "updated_utc": "2026-11-04T06:12:48.431310+00:00",
+  "latest_live_check": "live-check-1413.json"
+}

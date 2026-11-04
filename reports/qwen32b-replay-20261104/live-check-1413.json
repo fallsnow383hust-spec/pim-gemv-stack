@@ -1,0 +1,102 @@
+{
+  "at": 1793772773.2779472,
+  "listener.json": {
+    "port": 17736,
+    "controller": {
+      "pid": 3329412,
+      "start_ticks": 198228629,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    },
+    "deadline": 1793784720.0,
+    "at": 1793771482.5569997
+  },
+  "resources-current.json": {
+    "at": 1793772772.4308712,
+    "available": 51790237696,
+    "rss": 10707173376,
+    "swap": 0,
+    "cgroup_current": 10727395328,
+    "disk_free": 56007933952,
+    "pids": [
+      3329412,
+      3329851
+    ],
+    "active": "layer-001-warm1"
+  },
+  "active.json": {
+    "status": "running",
+    "job": "layer-001-warm1",
+    "started": 1793771603.773128,
+    "simulator": {
+      "pid": 3329851,
+      "start_ticks": 198240758,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm1/output.json ",
+      "pgid": 3329851,
+      "sid": 3329851,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    }
+  },
+  "failure.json": null,
+  "guard-failure.json": null,
+  "completed.json": null,
+  "result.json": null,
+  "unit": "ActiveState=active\nSubState=running\nInvocationID=fb7afab869b94e8894f37414ec39e4c6\nRuntimeMaxUSec=3h 40min 42s\nMainPID=3329412\nControlGroup=/system.slice/pim-qwen32b-replay-20261104.service\nMemoryHigh=infinity\nMemoryMax=infinity\nMemorySwapMax=0\n",
+  "processes": [
+    {
+      "pid": 3329412,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "start_ticks": 198228629,
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n",
+      "rss_swap": [
+        "VmRSS:\t   30488 kB",
+        "VmSwap:\t       0 kB"
+      ]
+    },
+    {
+      "pid": 3329851,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-001-warm1/output.json ",
+      "start_ticks": 198240758,
+      "pgid": 3329851,
+      "sid": 3329851,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n",
+      "rss_swap": [
+        "VmRSS:\t10425736 kB",
+        "VmSwap:\t       0 kB"
+      ]
+    }
+  ],
+  "sim_tail": "Off-chip DRAM Size: 64 GiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nSTAGE511_PROGRESS {\"cycles\":0,\"fed\":8,\"measuring\":false,\"retired\":0}\nSTAGE511_PROGRESS {\"cycles\":37628120,\"fed\":10000009,\"measuring\":false,\"retired\":9999617}\nSTAGE511_PROGRESS {\"cycles\":83122193,\"fed\":20000010,\"measuring\":true,\"retired\":19999934}\n",
+  "running_source_sha256": {
+    "controller.py": "9bd7854a24e0768936cf6690c057fa2bfcca97ae0daac711577a849e0e6b27b7",
+    "observer.h": "cccf7fa8bee115520ea8329d12a206069944e1709eba08dff117fc3bfa38754a",
+    "instrument.py": "b3db7543a232b90b81295835de4187702863d659bf51034cc62140bb0030df4b",
+    "runner.cc": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704"
+  },
+  "collected_utc": "2026-11-04T06:12:48.431310+00:00",
+  "local_progress": {
+    "job": "layer-001-warm1",
+    "emitted": 23700000,
+    "expected": 27121568,
+    "seconds": 1169.5460000000894,
+    "plain_bytes": 8637773337,
+    "wire_bytes": 523553429,
+    "at": 1793772768.613322
+  }
+}

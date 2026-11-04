@@ -1,0 +1,1533 @@
+{
+  "model": "qwen32b",
+  "plan": {
+    "schema": "stage541-layer-plan-v1",
+    "policy_id": "edge-plus-three-interior-strata-v1",
+    "model": "Qwen2.5-32B-Instruct-first-input",
+    "layers": 64,
+    "core": 2,
+    "thread": 0,
+    "units": [
+      {
+        "name": "entry",
+        "begin": 535482227,
+        "end": 535946479,
+        "represented_instructions": 464252,
+        "layer": null,
+        "instructions": 464252,
+        "instruction_weight": 0.0008776474229162281,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 516919283,
+          "4": 492636170
+        },
+        "expected_pim": 0,
+        "invocations": []
+      },
+      {
+        "name": "layer-001",
+        "begin": 535946479,
+        "end": 544040850,
+        "represented_instructions": 8094371,
+        "layer": 0,
+        "stratum": {
+          "begin_layer": 0,
+          "end_layer": 1,
+          "selected_layer": 0,
+          "represented_layers": 1
+        },
+        "instructions": 8094371,
+        "instruction_weight": 0.015302042529225188,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 516919283,
+          "4": 492636170
+        },
+        "expected_pim": 476160,
+        "invocations": [
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460
+        ]
+      },
+      {
+        "name": "layer-011",
+        "begin": 616890189,
+        "end": 624984560,
+        "represented_instructions": 161887420,
+        "layer": 10,
+        "stratum": {
+          "begin_layer": 1,
+          "end_layer": 21,
+          "selected_layer": 10,
+          "represented_layers": 20
+        },
+        "instructions": 8094371,
+        "instruction_weight": 0.30604085058450375,
+        "expansion_factor": 20.0,
+        "warmup_begins": {
+          "1": 608795818,
+          "4": 584512705
+        },
+        "expected_pim": 476160,
+        "invocations": [
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530
+        ]
+      },
+      {
+        "name": "layer-032",
+        "begin": 786871980,
+        "end": 794966351,
+        "represented_instructions": 169981791,
+        "layer": 31,
+        "stratum": {
+          "begin_layer": 21,
+          "end_layer": 42,
+          "selected_layer": 31,
+          "represented_layers": 21
+        },
+        "instructions": 8094371,
+        "instruction_weight": 0.32134289311372893,
+        "expansion_factor": 21.0,
+        "warmup_begins": {
+          "1": 778777609,
+          "4": 754494496
+        },
+        "expected_pim": 476160,
+        "invocations": [
+          671,
+          672,
+          673,
+          674,
+          675,
+          676,
+          677
+        ]
+      },
+      {
+        "name": "layer-053",
+        "begin": 956853771,
+        "end": 964948142,
+        "represented_instructions": 169981791,
+        "layer": 52,
+        "stratum": {
+          "begin_layer": 42,
+          "end_layer": 63,
+          "selected_layer": 52,
+          "represented_layers": 21
+        },
+        "instructions": 8094371,
+        "instruction_weight": 0.32134289311372893,
+        "expansion_factor": 21.0,
+        "warmup_begins": {
+          "1": 948759400,
+          "4": 924476287
+        },
+        "expected_pim": 476160,
+        "invocations": [
+          818,
+          819,
+          820,
+          821,
+          822,
+          823,
+          824
+        ]
+      },
+      {
+        "name": "layer-064",
+        "begin": 1045891852,
+        "end": 1053993229,
+        "represented_instructions": 8101377,
+        "layer": 63,
+        "stratum": {
+          "begin_layer": 63,
+          "end_layer": 64,
+          "selected_layer": 63,
+          "represented_layers": 1
+        },
+        "instructions": 8101377,
+        "instruction_weight": 0.015315287055570689,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 1037797481,
+          "4": 1013514368
+        },
+        "expected_pim": 476160,
+        "invocations": [
+          895,
+          896,
+          897,
+          898,
+          899,
+          900,
+          901
+        ]
+      },
+      {
+        "name": "head_tail",
+        "begin": 1053993229,
+        "end": 1064455466,
+        "represented_instructions": 10462237,
+        "layer": null,
+        "instructions": 10462237,
+        "instruction_weight": 0.01977838618032622,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 1045891852,
+          "4": 1021608739
+        },
+        "expected_pim": 760320,
+        "invocations": [
+          902
+        ]
+      }
+    ],
+    "full": {
+      "begin": 535482227,
+      "end": 1064455466,
+      "warmup_begin": 0,
+      "instructions": 528973239,
+      "expected_pim": 31234560
+    },
+    "source_total": 1064455466,
+    "register_names": {
+      "zmm0": 219,
+      "zmm1": 220,
+      "zmm2": 221,
+      "zmm3": 222,
+      "zmm4": 223,
+      "zmm5": 224,
+      "zmm6": 225,
+      "zmm7": 226,
+      "zmm8": 227,
+      "zmm9": 228,
+      "zmm10": 229,
+      "zmm11": 230,
+      "zmm12": 231,
+      "zmm13": 232,
+      "zmm14": 233,
+      "zmm15": 234,
+      "zmm16": 235,
+      "zmm17": 236,
+      "zmm18": 237,
+      "zmm19": 238,
+      "zmm20": 239,
+      "zmm21": 240,
+      "zmm22": 241,
+      "zmm23": 242,
+      "zmm24": 243,
+      "zmm25": 244,
+      "zmm26": 245,
+      "zmm27": 246,
+      "zmm28": 247,
+      "zmm29": 248,
+      "zmm30": 249,
+      "zmm31": 250,
+      "r8": 11,
+      "r9": 12,
+      "r10": 13,
+      "r11": 14,
+      "rax": 10,
+      "rcx": 9,
+      "rsp": 6,
+      "rip": 42,
+      "rflags": 41,
+      "tilecfg": 267,
+      "tmm0": 259,
+      "tmm1": 260,
+      "tmm2": 261,
+      "tmm3": 262,
+      "tmm4": 263,
+      "tmm5": 264,
+      "tmm6": 265,
+      "tmm7": 266
+    },
+    "cases": [
+      "baseline",
+      "pim_l1",
+      "pim_stlb",
+      "pc_role_stride"
+    ],
+    "warmup_layers": [
+      1,
+      4
+    ],
+    "boundary_definition": "Q invocation begin to next Q begin; last layer ends at lm_head begin; all intervening CPU/attention/KV retained",
+    "entry_and_head": "always included without extrapolation",
+    "estimator": "instruction-weighted CPI and event PKI; walk latency from weighted walk-cycle sums divided by weighted completed walks",
+    "history": "contiguous prior one or four layer intervals, crossing the token boundary where necessary; no per-layer state reset",
+    "selection_uses_performance_results": false,
+    "scope": "same-input all-layer 1+1 captured decode; not long-context, steady-state, or large-model numeric certification"
+  },
+  "source": "Windows accepted selected stream; no server trace file",
+  "remap": {
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 4,
+    "7": 5,
+    "8": 6,
+    "9": 7,
+    "10": 8,
+    "11": 9,
+    "12": 10,
+    "13": 11,
+    "14": 12,
+    "15": 13,
+    "16": 14,
+    "17": 15,
+    "18": 16,
+    "39": 17,
+    "41": 18,
+    "42": 19,
+    "219": 20,
+    "220": 21,
+    "221": 22,
+    "222": 23,
+    "223": 24,
+    "224": 25,
+    "225": 26,
+    "226": 27,
+    "227": 28,
+    "228": 29,
+    "229": 30,
+    "230": 31,
+    "231": 32,
+    "232": 33,
+    "233": 34,
+    "234": 35,
+    "235": 36,
+    "236": 37,
+    "237": 38,
+    "238": 39,
+    "239": 40,
+    "240": 41,
+    "241": 42,
+    "251": 43,
+    "252": 44,
+    "253": 45
+  },
+  "vm_map": {
+    "event": "VM_PAGES",
+    "asid": 1,
+    "segments": [
+      {
+        "va_base": 0,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 32768,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 4763648,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 4976640,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 4993024,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5013504,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5021696,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5083136,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5099520,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5115904,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5128192,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5160960,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5181440,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5197824,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5214208,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5230592,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5246976,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5279744,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5304320,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5345280,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5369856,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5414912,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5435392,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5926912,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 5935104,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 6144000,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 6602752,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 6631424,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7393280,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7512064,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7540736,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7790592,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7802880,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7835648,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 7872512,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8024064,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8048640,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8089600,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8130560,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8175616,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8192000,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8212480,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8314880,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8323072,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8368128,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8404992,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8450048,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8466432,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8478720,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8536064,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 8654848,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9027584,
+        "length": 32768,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9064448,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9084928,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9113600,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9191424,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9293824,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9334784,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9404416,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9883648,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9904128,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9916416,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 9932800,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "va_base": 10543104,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 10805248,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 10821632,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 11083776,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880414720,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880476160,
+        "length": 61440,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880566272,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880574464,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880582656,
+        "length": 135168,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880750592,
+        "length": 102400,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880861184,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880889856,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "va_base": 880939008,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 881238016,
+        "length": 684032,
+        "page_size": 4096
+      },
+      {
+        "va_base": 882524160,
+        "length": 90112,
+        "page_size": 4096
+      },
+      {
+        "va_base": 882798592,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 887324672,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 887373824,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 887422976,
+        "length": 1126400,
+        "page_size": 4096
+      },
+      {
+        "va_base": 889892864,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 891723776,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892174336,
+        "length": 32768,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892211200,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892219392,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892235776,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892248064,
+        "length": 81920,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892399616,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892485632,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 892514304,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 916365312,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 923512832,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 923553792,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 923619328,
+        "length": 454656,
+        "page_size": 4096
+      },
+      {
+        "va_base": 924143616,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 926765056,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 928268288,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 929775616,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 931278848,
+        "length": 942080,
+        "page_size": 4096
+      },
+      {
+        "va_base": 935202816,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358062161920,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358063288320,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358063738880,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358063792128,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358064414720,
+        "length": 610304,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358066049024,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358066274304,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358066499584,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358067175424,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358072131584,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358073257984,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358078214144,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358079340544,
+        "length": 114688,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358222516224,
+        "length": 134221824,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358357065728,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133358398803968,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133359913873408,
+        "length": 63972859904,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424031629312,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424031764480,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424031866880,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424031911936,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032079872,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032129024,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032145408,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032157696,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032186368,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032468992,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032727040,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424032796672,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424033210368,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424033234944,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424033382400,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424033447936,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424033632256,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424033665024,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424036347904,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424036450304,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424036458496,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424036564992,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424036642816,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424037777408,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424038383616,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424092631040,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424092696576,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424093368320,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424093392896,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424093437952,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424093474816,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424093650944,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133424093704192,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133425225338880,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133425225363456,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "va_base": 133425225617408,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "va_base": 140720311296000,
+        "length": 86016,
+        "page_size": 4096
+      }
+    ]
+  },
+  "vm_sha256": "0f1b05494d6d92be2678ca31236cca6bd7bc00f0bc594b0dd981614e201e98cf",
+  "page_count": 15652692,
+  "config": {
+    "amx_timing": {},
+    "assumptions": {
+      "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
+      "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
+      "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
+      "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
+      "pim_address_contract": "Full operand byte ranges; unique 4KiB page per instruction; real timed TLB requests and in-flight walk merging. All layers and matrices retain captured addresses across tokens.",
+      "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
+      "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology.",
+      "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
+      "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
+      "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
+      "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
+    },
+    "core": {
+      "buffer": 64,
+      "registers": 512,
+      "rob": 192,
+      "scheduler": 64,
+      "width": 4
+    },
+    "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required",
+    "memory_hierarchy": {
+      "bankgroups": 8,
+      "banks": 4,
+      "channel_width": 8,
+      "channels": 2,
+      "clock_ps": 500,
+      "columns": 1024,
+      "data_bus_ps": 500,
+      "dram_rq": 64,
+      "dram_wq": 64,
+      "enabled": true,
+      "interconnect_rq": 64,
+      "interconnect_wq": 64,
+      "l1d": {
+        "fill_latency": 1,
+        "fill_ports": 2,
+        "hit_latency": 4,
+        "mshrs": 16,
+        "sets": 64,
+        "tag_ports": 2,
+        "ways": 12
+      },
+      "l2": {
+        "fill_latency": 1,
+        "fill_ports": 2,
+        "hit_latency": 14,
+        "mshrs": 32,
+        "sets": 2048,
+        "tag_ports": 2,
+        "ways": 16
+      },
+      "llc": {
+        "fill_latency": 1,
+        "fill_ports": 2,
+        "hit_latency": 40,
+        "mshrs": 64,
+        "sets": 16384,
+        "tag_ports": 2,
+        "ways": 16
+      },
+      "pte_shared": true,
+      "ranks": 2,
+      "refresh_us": 64000,
+      "refreshes": 8192,
+      "rows": 65536,
+      "tcas": 30,
+      "tras": 64,
+      "trcd": 30,
+      "trp": 30,
+      "upper_rq": 64,
+      "upper_wq": 64
+    },
+    "physical_layout": {
+      "policy": "champsim",
+      "seed": null
+    },
+    "pim": {
+      "bounded_backend": {
+        "admission_interval": 1,
+        "compute_cycles": 96,
+        "compute_interval": 96,
+        "compute_slots_per_group": 1,
+        "data_cycles": 0,
+        "groups": 2,
+        "merge_cycles": 4,
+        "merge_interval": 1,
+        "queue_per_group": 16,
+        "result_bytes": 128,
+        "result_slots_per_group": 2,
+        "return_beat_bytes": 128,
+        "return_beat_cycles": 10,
+        "return_lanes": 2
+      },
+      "cpu_memory_latency": 1,
+      "data_ports": 1,
+      "early_translation": true,
+      "execution_model": "bounded_v2",
+      "ideal_translation": false,
+      "inflight": 64,
+      "memory_ordering": "address_disambiguated_ideal_coherence",
+      "perfect_l1": false,
+      "pim_address_mode": "full_pages",
+      "pim_all_pte_hit": "none",
+      "pim_leaf_pte_l1_hit": false,
+      "pim_leaf_pte_l2_hit": false,
+      "pim_leaf_pte_llc_hit": false,
+      "pim_perfect_l1": false,
+      "pim_perfect_pwc": false,
+      "pim_perfect_stlb": false,
+      "pim_pte_cache_hit": "none",
+      "ready_queue": 32,
+      "stage522_diagnostics": true,
+      "stage524_diagnostics": true,
+      "tlb_oracle_normal_lookup": false,
+      "translation_queue": 32
+    },
+    "schema": "stage534-split-pim-v1",
+    "scope": "32B selected-window baseline; 64GiB capacity approved 2026-11-04; no oracle or prefetch",
+    "simulation": {
+      "max_cycles": 10000000000,
+      "summary_only": true
+    },
+    "translation_prefetch": {
+      "adjacent_latency": 2,
+      "distance": 4,
+      "history": 64,
+      "issue_ports": 1,
+      "outstanding": 4,
+      "policy": "none",
+      "queue": 64,
+      "scope": "pim",
+      "suppress_known_pim_pages": true
+    }
+  },
+  "mmu": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "selected_plain_sha256": "6c5504bec02890b213990755c047c590fc653be0cca7048a3aa717d102e187d6",
+  "parts": [
+    {
+      "file": "selected-0000.gzpart",
+      "bytes": 134217728,
+      "sha256": "5a5e2bc39b418808f8f1b22b77861f0ebc9171f4ec7d49e16c26365ef38daf03"
+    },
+    {
+      "file": "selected-0001.gzpart",
+      "bytes": 134217728,
+      "sha256": "675c3bba4a2b703b2962e70e5e5ff221a788c5b65b08b0042235f458cd965b9e"
+    },
+    {
+      "file": "selected-0002.gzpart",
+      "bytes": 134217728,
+      "sha256": "f74186b2f6eea9824c959593660a5574380f329e9700ed4e320150b6cfb9a754"
+    },
+    {
+      "file": "selected-0003.gzpart",
+      "bytes": 134217728,
+      "sha256": "030ffc33736ca01d00cc3df18747f8a44ff5057237e048268f2e75a3ab248618"
+    },
+    {
+      "file": "selected-0004.gzpart",
+      "bytes": 134217728,
+      "sha256": "9d9a5378da78dbbf45863c681801f6204db7f1adacca6dd94be78018c151b829"
+    },
+    {
+      "file": "selected-0005.gzpart",
+      "bytes": 134217728,
+      "sha256": "599b4d11bb9375ce1f49cab3a11fc1813138594a201a7fc690e54e6d03f034e9"
+    },
+    {
+      "file": "selected-0006.gzpart",
+      "bytes": 134217728,
+      "sha256": "8e49b878b5aa53922dac5d19aacfb3607cf8e43b6648be01129db48bdd37d82b"
+    },
+    {
+      "file": "selected-0007.gzpart",
+      "bytes": 134217728,
+      "sha256": "5e83ffaea838894890360694de5959016ff194668eee9c81782d67100022ce91"
+    },
+    {
+      "file": "selected-0008.gzpart",
+      "bytes": 134217728,
+      "sha256": "bb7ee4415ea85627bebdbab2e88b015126b25f09b2ee64536eab2c9d941c1486"
+    },
+    {
+      "file": "selected-0009.gzpart",
+      "bytes": 134217728,
+      "sha256": "08917e03c18b02f33efc3e1012385676014f38e833a3856e0de35a893cd5027a"
+    },
+    {
+      "file": "selected-0010.gzpart",
+      "bytes": 134217728,
+      "sha256": "864d755a70788b2aa81e50ba92c94365aff590150eaa15e7181653e0fbeb18f9"
+    },
+    {
+      "file": "selected-0011.gzpart",
+      "bytes": 134217728,
+      "sha256": "1d78af9665118bbb5fe67184a0aafd27b2443360070ce03639e3c5a1f054d60b"
+    },
+    {
+      "file": "selected-0012.gzpart",
+      "bytes": 134217728,
+      "sha256": "72ff7a822774090cfacb4584fb03185342c97dfd9f22eb6c15cdb7d7d08bcf18"
+    },
+    {
+      "file": "selected-0013.gzpart",
+      "bytes": 134217728,
+      "sha256": "81f39a12aeb52c582d82c4cff1cb4c8ca4d72abe739bc0b457e46bb5df6cba10"
+    },
+    {
+      "file": "selected-0014.gzpart",
+      "bytes": 134217728,
+      "sha256": "1e718277162a100ece3de09f67deda09cf4e7728e312d9cd85703fc9661dc7d6"
+    },
+    {
+      "file": "selected-0015.gzpart",
+      "bytes": 134217728,
+      "sha256": "d0b40f49c297530cd8e2066d32f67db9bcd7bdb83628ba50567ada0a30f7f56d"
+    },
+    {
+      "file": "selected-0016.gzpart",
+      "bytes": 134217728,
+      "sha256": "6453b3835bebf1965473b6e4617c2e66b1b71e3fe72b2b38a3831a25e204faca"
+    },
+    {
+      "file": "selected-0017.gzpart",
+      "bytes": 134217728,
+      "sha256": "f4fb39a071e29697899710428443d562ec5cbfe3505d80e4915d6876b729375f"
+    },
+    {
+      "file": "selected-0018.gzpart",
+      "bytes": 134217728,
+      "sha256": "35bdd7ddf06d351dcd87159ef10d77b5e280a058fe369fa4e35e5530fd4f3fbf"
+    },
+    {
+      "file": "selected-0019.gzpart",
+      "bytes": 134217728,
+      "sha256": "88a65e66c00a7a3b58b4c51e86862d8c0520c66bf6c74dff2a714f788a345759"
+    },
+    {
+      "file": "selected-0020.gzpart",
+      "bytes": 134217728,
+      "sha256": "97cbd97b39bf5ff6cb9b318b0085b8c6d6c3e76a5a0fb5d75160bb0f96cffa78"
+    },
+    {
+      "file": "selected-0021.gzpart",
+      "bytes": 134217728,
+      "sha256": "479fb0840d91e604529a74c110ab058b8514bb1fc02ac44ddbe1e3a2b0b722a7"
+    },
+    {
+      "file": "selected-0022.gzpart",
+      "bytes": 134217728,
+      "sha256": "ce3e8c21ecbd3fdbe7d263ad3422e4dff291ec2b0d6db87d4dc491f67fbd46aa"
+    },
+    {
+      "file": "selected-0023.gzpart",
+      "bytes": 134217728,
+      "sha256": "38501134e8929a0a54ed885248e00e7ab53048cba0999331d450a3acaa8d0739"
+    },
+    {
+      "file": "selected-0024.gzpart",
+      "bytes": 134217728,
+      "sha256": "46c625c8c5de54f9b167e03e11ba6a63874e27b42dfceff92eedf2596be9117f"
+    },
+    {
+      "file": "selected-0025.gzpart",
+      "bytes": 134217728,
+      "sha256": "f23a40250fb4433b14e7cda77b1232554f0c92a53d90d882fa94d66b6d19d834"
+    },
+    {
+      "file": "selected-0026.gzpart",
+      "bytes": 134217728,
+      "sha256": "6bf0da935ecc6db693dd2ca96b39a2feddc3989526b0f1b918c0e486b2e35717"
+    },
+    {
+      "file": "selected-0027.gzpart",
+      "bytes": 92277966,
+      "sha256": "6cc5846349b1afffacbaec85852cb50d2c684591ddd7cca57e22ae390f08d2c3"
+    }
+  ],
+  "local_parts": [
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0000.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760576659946100
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0001.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760612244412200
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0002.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760647927014000
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0003.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760683915945600
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0004.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760721675671400
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0005.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760757146129800
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0006.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760806213036500
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0007.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760841584504100
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0008.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760877052038200
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0009.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760912570862900
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0010.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793760947881586500
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0011.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761021685969200
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0012.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761056767145200
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0013.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761091382037700
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0014.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761126288206600
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0015.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761161178358700
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0016.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761234158446000
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0017.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761269097858800
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0018.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761304292511100
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0019.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761339722130200
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0020.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761374599953400
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0021.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761423536764600
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0022.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761458446141400
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0023.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761493412249500
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0024.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761528613190200
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0025.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761563822727000
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0026.gzpart",
+      "size": 134217728,
+      "mtime_ns": 1793761601265017100
+    },
+    {
+      "path": "C:\\pim_gemv\\reports\\qwen32b-timing-input-v4\\traces\\qwen32b-first-v1\\selected-0027.gzpart",
+      "size": 92277966,
+      "mtime_ns": 1793761629920048800
+    }
+  ]
+}

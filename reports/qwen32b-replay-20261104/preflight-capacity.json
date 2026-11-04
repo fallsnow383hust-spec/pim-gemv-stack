@@ -1,0 +1,41 @@
+{
+  "status": "blocked_frozen_simulated_dram_capacity",
+  "observed_utc": "2026-11-04T05:32:04.979865+00:00",
+  "performance_replay_started": false,
+  "input_inventory": "reports\\qwen32b-timing-input-v4\\qwen32b-first-v1\\inventory.json",
+  "input_inventory_sha256": "8356686574f22641ec5b004ce7bb7b0817800f508a04a696becc9e320031ca83",
+  "frozen_plan_sha256": "9dfc4dc7e5dd507f098a88ad4aaf60812205406bb320b83fa477c8cf0e05521a",
+  "config_source": "reports\\stage539-full-model\\evidence\\configs\\baseline.json",
+  "config_source_sha256": "426890ba593034619e2d5d6f14167ba3bda2ff5ee76ccb56fa25f6677a887ce3",
+  "data_pages": 15652526,
+  "data_gib": 59.70964813232422,
+  "page_table_pages_by_level": {
+    "1": 30598,
+    "2": 64,
+    "3": 3,
+    "4": 1
+  },
+  "strict_required_frames": 15683194,
+  "old_dram_bytes": 34359738368,
+  "old_available_frames": 8388352,
+  "old_fits": false,
+  "proposed_dram_bytes": 68719476736,
+  "proposed_available_frames": 16776960,
+  "proposed_fits": true,
+  "required_gib_including_table_spare_and_reserved": 59.827613830566406,
+  "proposal": {
+    "field": "/memory_hierarchy/rows",
+    "before": 32768,
+    "after": 65536,
+    "authorization": "pending_user_decision"
+  },
+  "simulation_not_host_memory": true,
+  "server_observed_utc": "2026-11-04T05:30:13.493Z",
+  "server_memavailable_bytes": 62412005376,
+  "server_disk_free_bytes": 56173576192,
+  "related_live_processes": [],
+  "allocator_source_sha256": "eac0fe158281236b7cddf2e9d7bf8320558eca887dbfb64efd56026471bb363a",
+  "deadline_utc": "2026-11-04T09:32:00Z",
+  "deadline_reset": false,
+  "scan_scope": "only small accepted inventory/config/plan and pinned allocator source; no model or trace scan"
+}

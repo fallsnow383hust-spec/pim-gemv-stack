@@ -1,0 +1,145 @@
+{
+  "status": "pending_capacity_decision_and_gate",
+  "cases": [
+    {
+      "name": "entry-warm1",
+      "unit": "entry",
+      "case": "baseline",
+      "begin": 535482227,
+      "end": 535946479,
+      "warmup_begin": 516919283,
+      "warmup_layers": 1,
+      "expected_pim": 0
+    },
+    {
+      "name": "entry-warm4",
+      "unit": "entry",
+      "case": "baseline",
+      "begin": 535482227,
+      "end": 535946479,
+      "warmup_begin": 492636170,
+      "warmup_layers": 4,
+      "expected_pim": 0
+    },
+    {
+      "name": "layer-001-warm1",
+      "unit": "layer-001",
+      "case": "baseline",
+      "begin": 535946479,
+      "end": 544040850,
+      "warmup_begin": 516919283,
+      "warmup_layers": 1,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-001-warm4",
+      "unit": "layer-001",
+      "case": "baseline",
+      "begin": 535946479,
+      "end": 544040850,
+      "warmup_begin": 492636170,
+      "warmup_layers": 4,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-011-warm1",
+      "unit": "layer-011",
+      "case": "baseline",
+      "begin": 616890189,
+      "end": 624984560,
+      "warmup_begin": 608795818,
+      "warmup_layers": 1,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-011-warm4",
+      "unit": "layer-011",
+      "case": "baseline",
+      "begin": 616890189,
+      "end": 624984560,
+      "warmup_begin": 584512705,
+      "warmup_layers": 4,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-032-warm1",
+      "unit": "layer-032",
+      "case": "baseline",
+      "begin": 786871980,
+      "end": 794966351,
+      "warmup_begin": 778777609,
+      "warmup_layers": 1,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-032-warm4",
+      "unit": "layer-032",
+      "case": "baseline",
+      "begin": 786871980,
+      "end": 794966351,
+      "warmup_begin": 754494496,
+      "warmup_layers": 4,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-053-warm1",
+      "unit": "layer-053",
+      "case": "baseline",
+      "begin": 956853771,
+      "end": 964948142,
+      "warmup_begin": 948759400,
+      "warmup_layers": 1,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-053-warm4",
+      "unit": "layer-053",
+      "case": "baseline",
+      "begin": 956853771,
+      "end": 964948142,
+      "warmup_begin": 924476287,
+      "warmup_layers": 4,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-064-warm1",
+      "unit": "layer-064",
+      "case": "baseline",
+      "begin": 1045891852,
+      "end": 1053993229,
+      "warmup_begin": 1037797481,
+      "warmup_layers": 1,
+      "expected_pim": 476160
+    },
+    {
+      "name": "layer-064-warm4",
+      "unit": "layer-064",
+      "case": "baseline",
+      "begin": 1045891852,
+      "end": 1053993229,
+      "warmup_begin": 1013514368,
+      "warmup_layers": 4,
+      "expected_pim": 476160
+    },
+    {
+      "name": "head_tail-warm1",
+      "unit": "head_tail",
+      "case": "baseline",
+      "begin": 1053993229,
+      "end": 1064455466,
+      "warmup_begin": 1045891852,
+      "warmup_layers": 1,
+      "expected_pim": 760320
+    },
+    {
+      "name": "head_tail-warm4",
+      "unit": "head_tail",
+      "case": "baseline",
+      "begin": 1053993229,
+      "end": 1064455466,
+      "warmup_begin": 1021608739,
+      "warmup_layers": 4,
+      "expected_pim": 760320
+    }
+  ]
+}

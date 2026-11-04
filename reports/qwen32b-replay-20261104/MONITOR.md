@@ -1,0 +1,19 @@
+# 本轮重放接续
+
+先读最新人类消息、CHANGELOG顶部、本目录AUTHORIZATION/CHECKPOINT/REPORT、active/progress/completed/result/failure、launch-evidence、sender-launch和windows-live-identity；以实时情况为准。用户已授权启动并批准模拟容量64GiB，sudo已完成，不再要求重复实验授权。源目录 experiments/qwen32b-replay。
+
+最新人类已允许原14项的剩余项目接续到2026-11-04T13:00:00Z（北京时间21:00）；运行中的controller/send和systemd仍有原17:32硬截止。14个固定baseline项由现有controller/send自动顺序执行，已经开始layer-001-warm1。运行中禁止重复启动服务、sender、模型/参考/采集或已有case。17:32后只按下文授权，在保存现场并核验旧进程退出后接续尚未validated项；本轮不启动Oracle/优化矩阵。第一次完整布局初始化可能较慢，progress发出条数不是模拟器退休条数；同时查看新runs/<case>/sim.log里的STAGE511_PROGRESS、layout-ready和实际/proc。
+
+服务 pim-qwen32b-replay-20261104.service，InvocationID fb7afab869b94e8894f37414ec39e4c6；服务器独立根 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1。SSH pim-server，用 C:/Users/feiya/.ssh/id_ed25519_codex_pim_server，不读密钥。不要输出或提交 replay-session.key。Controller CPU2，sim CPU6；Windows send.py CPU2。先核验 /proc完整命令/start_ticks/PGID/SID/cgroup/CPU 和 Windows CIM完整命令/CreationDate UTC ticks/StartTime ticks，PID只定位。
+
+任务RAM无固定上限；memory.high/max=max，swap.max/current0、VmSwap0、AS128GiB；服务器MemAvailable>=32GiB、磁盘>=32GiB、总截止；input队列<16MiB，原trace保留总量<8GiB，块<=128MiB，不写服务器完整trace。不能恢复8GiB任务/Windows RAM阈值。关机/链路/资源/断言故障保留触发证据、真实身份和partial，只处置核验身份的本任务进程，不重跑求通过。
+
+完成case后先确认result.status=validated、producer complete、sim退出0；限量收回job/config/output/observer/metrics/launch/result/sha256，核对服务端SHA。walk-events.bin是每独立walker16个little-endian uint64，128B/行，单case<128MiB，先核预算再收回；禁止扫描旧trace/GGUF。原始统计不漏字段，experiments/qwen32b-replay-metrics/collect_metrics.py导出到各新目录，不覆盖失败。需要核对官方固定输入/模型/源版本，64GiB新基线与旧32GiB布局不能配对算speedup。observer exact_bins用于精确分位数，entry-cycles不当全局周期。8补充组覆盖缺口/未建模要实报。输入完整、性能统计和旧小模型数值失败分别报告。
+
+现有服务在17:32截止时保存结果/未完成项及两端无残留证据，再按已授权的21:00最终截止接续。21:00后不继续计算，只保存明确结果和退出证据。按AGENTS写dated change-log、更新本报告和CHECKPOINT，仅暂存本任务小文件，排除密钥、大输入和CHANGELOG其他任务行。先查HEAD与远端祖先普通push，独立ls-remote精确HEAD才能记同步，失败真实写本地已保存/GitHub未同步。完成或明确终止并保存报告/同步状态、核验无残留后删除本轮监测，不归档聊天。普通无变化安静，阶段完成/新故障/同步/必需操作才通知。
+
+## 14:04 后追加的人类授权：剩余项目可接续到21:00
+
+用户明确回复“允许剩余项目接续到21:00”，最终授权截止改为2026-11-04T13:00:00Z（北京时间21:00）。已运行脚本和systemd原硬截止仍是17:32，不假装已热修改。原脚本到时如终止，先保存该项真实partial/退出与身份、核验两端无残留，再在独立接续根/身份下，仅安排原14项中尚未validated的项；不得重跑已完成项、重采模型或扩大矩阵。若此前发生非截止故障，先定位原因，不能拿延时授权盲目重试。接续服务需要同等system.slice保护，不能改用user服务或撤掉swap/host守卫；如需要sudo交互，只要求本人认证，不重复问实验授权。详见continuation-authorization.json。
+
+实测初项1050万条/542秒（部分初始化与传输计入），整组428,930,493条当前估计约6小时，先前2–4小时估计偏乐观并已更正。模拟周期统计仍待每项完成验收。
