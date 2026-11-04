@@ -108,7 +108,49 @@ def receive(run_name=RUN_NAME):
     main(str(STACK / run_name), previous, resource_guard=receiver_guard(run_name),**extra)
 
 
-def audit(run_name=RUN_NAME):
+def begin_audit(root, *, resume_control_frame=False, resume_record_schema=False):
+    """Reserve one audit, or one diagnosed control-frame repair continuation."""
+    marker = "timing-input-audit.once"
+    failure = "timing-input-audit-failure.json"
+    require(not (resume_control_frame and resume_record_schema), "choose one diagnosed repair")
+    if resume_control_frame:
+        require(root.name == SERVICE_STREAM_RUN and (root / marker).is_file(), "missing original v4 audit")
+        original = json.loads((root / failure).read_bytes())
+        diagnosis = json.loads((root / "audit-core-id-diagnosis.json").read_bytes())
+        first = diagnosis["rows"][0]["row"]
+        require(original["error"] == "KeyError('core_id')"
+                and diagnosis["original_identity_expression_error"]["error"] == original["error"]
+                and first["event"] == "SAMPLE_SEGMENT" and "core_id" not in first,
+                "not the diagnosed control-frame checker failure")
+        require(not (root / "timing-input-progress.json").exists()
+                and not (root / "timing-input-acceptance.json").exists(), "original audit already advanced")
+        marker = "timing-input-audit-control-frame-recovery.once"
+        failure = "timing-input-audit-control-frame-recovery-failure.json"
+    if resume_record_schema:
+        require(root.name == SERVICE_STREAM_RUN and (root / marker).is_file()
+                and (root / "timing-input-audit-control-frame-recovery.once").is_file(),
+                "missing original v4 audit evidence")
+        original = json.loads((root / failure).read_bytes())
+        previous = json.loads((root / "timing-input-audit-control-frame-recovery-failure.json").read_bytes())
+        diagnosis = json.loads((root / "audit-instruction-schema-diagnosis.json").read_bytes())
+        examples = diagnosis["event_examples"]
+        require(original["error"] == previous["error"] == "KeyError('core_id')"
+                and "check_stream_header" in previous["traceback"]
+                and all(examples[event]["row"]["event"] == event
+                        and "core_id" not in examples[event]["row"]
+                        and "thread_id" not in examples[event]["row"]
+                        for event in ("SAMPLE_SEGMENT", "CPU_INSTR", "PIM_OP")),
+                "not the diagnosed native-record schema failure")
+        require(not (root / "timing-input-progress.json").exists()
+                and not (root / "timing-input-acceptance.json").exists(), "prior audit already advanced")
+        marker = "timing-input-audit-record-schema.once"
+        failure = "timing-input-audit-record-schema-failure.json"
+    with (root / marker).open("x") as lock:
+        lock.write(PROFILE + "\n")
+    return failure
+
+
+def audit(run_name=RUN_NAME, *, resume_control_frame=False, resume_record_schema=False):
     import sys
     import local_common as common
     from timing_input import read_verified
@@ -133,19 +175,23 @@ def audit(run_name=RUN_NAME):
                 "capture evidence digest: " + name)
     sys.path.insert(0, str(FIRST / "source/python-deps"))
     from audit_first_capture import main as verify
-    with (root / "timing-input-audit.once").open("x") as lock:
-        lock.write(PROFILE + "\n")
+    failure_name = begin_audit(root, resume_control_frame=resume_control_frame, resume_record_schema=resume_record_schema)
     try:
         verify(timing_only=True, label=LABEL,
                resource_guard=common.check_deadline_and_disk if run_name in (SERVER_RAM_RUN,SERVICE_STREAM_RUN) else common.guard)
     except Exception as exc:
-        common.save("timing-input-audit-failure.json", {"error": repr(exc)})
+        import traceback
+        common.save(failure_name, {"error": repr(exc), "traceback": traceback.format_exc()})
         raise
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("plan", "admit", "receive", "audit"))
+    parser.add_argument("--resume-control-frame-audit", action="store_true",
+                        help="continue the diagnosed v4 checker failure once, preserving its original evidence")
+    parser.add_argument("--resume-record-schema-audit", action="store_true",
+                        help="continue the diagnosed native-record schema repair once on the same completed input")
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--windows-archive", dest="run_name", action="store_const", const=WINDOWS_RUN)
     profiles.add_argument("--server-ram", dest="run_name", action="store_const", const=SERVER_RAM_RUN)
@@ -153,6 +199,11 @@ if __name__ == "__main__":
     parser.set_defaults(run_name=RUN_NAME)
     args = parser.parse_args()
     run_name = args.run_name
+    if ((args.resume_control_frame_audit or args.resume_record_schema_audit)
+            and (args.mode != "audit" or run_name != SERVICE_STREAM_RUN)):
+        parser.error("diagnosed audit recovery is only valid for v4 audit")
+    if args.resume_control_frame_audit and args.resume_record_schema_audit:
+        parser.error("choose one diagnosed repair")
     if args.mode == "plan":
         print(json.dumps(capture_plan(run_name), indent=2))
     elif args.mode == "admit":
@@ -162,4 +213,5 @@ if __name__ == "__main__":
     elif args.mode == "receive":
         receive(run_name)
     else:
-        audit(run_name)
+        audit(run_name, resume_control_frame=args.resume_control_frame_audit,
+              resume_record_schema=args.resume_record_schema_audit)

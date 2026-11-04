@@ -1,0 +1,27 @@
+{
+  "at": 1793762565.9906464,
+  "passed": true,
+  "scope": "149-row bounded preflight of all three actual record types; not full-stream acceptance",
+  "bytes_read": 34470,
+  "rows": 149,
+  "event_counts": {
+    "SAMPLE_SEGMENT": 62,
+    "CPU_INSTR": 86,
+    "PIM_OP": 1
+  },
+  "marker_count": 1805,
+  "gemv_calls": 898,
+  "planned_control_frames": 132,
+  "identity": [
+    2,
+    0
+  ],
+  "identity_scope": "strict marker owner and zero collector violations; no per-instruction identity fields",
+  "selected_layers": [
+    1,
+    11,
+    32,
+    53,
+    64
+  ]
+}

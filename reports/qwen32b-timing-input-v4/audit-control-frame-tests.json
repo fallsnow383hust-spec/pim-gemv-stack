@@ -1,0 +1,14 @@
+{
+  "at": 1793762155.0097198,
+  "exit": 0,
+  "stdout": "",
+  "stderr": "test_control_frame_without_instruction_identity (test_timing_input.TimingInputTests.test_control_frame_without_instruction_identity) ... ok\ntest_cpu_store (test_timing_input.TimingInputTests.test_cpu_store) ... ok\ntest_dependencies_and_order (test_timing_input.TimingInputTests.test_dependencies_and_order) ... ok\ntest_diagnosed_audit_recovery_is_once_and_preserves_failure (test_timing_input.TimingInputTests.test_diagnosed_audit_recovery_is_once_and_preserves_failure) ... ok\ntest_instruction_identity_still_required (test_timing_input.TimingInputTests.test_instruction_identity_still_required) ... ok\ntest_plan_reuses_capture_binary_and_inputs (test_timing_input.TimingInputTests.test_plan_reuses_capture_binary_and_inputs) ... ok\ntest_provenance_without_numeric_files (test_timing_input.TimingInputTests.test_provenance_without_numeric_files) ... ok\ntest_real_zero_frame_receipt_rejected (test_timing_input.TimingInputTests.test_real_zero_frame_receipt_rejected) ... ok\ntest_receiver_retains_trigger_measurement (test_timing_input.TimingInputTests.test_receiver_retains_trigger_measurement) ... ok\ntest_unrelated_audit_failure_cannot_use_recovery (test_timing_input.TimingInputTests.test_unrelated_audit_failure_cannot_use_recovery) ... ok\ntest_windows_archive_keeps_disk_and_deadline_checks (test_timing_input.TimingInputTests.test_windows_archive_keeps_disk_and_deadline_checks) ... ok\ntest_windows_receiver_waits_below_old_floor_and_persists_frames (test_timing_input.TimingInputTests.test_windows_receiver_waits_below_old_floor_and_persists_frames) ... ok\ntest_x86_offsets (test_timing_input.TimingInputTests.test_x86_offsets) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 2.032s\n\nOK\n",
+  "source_sha256": {
+    "audit_first_capture.py": "7caba3b8786db11c673a377c02948300356c6f60d14fedcf80f6959149a7e297",
+    "timing_input.py": "811342224b58fafd30bbca16d9a2ba8f5ced9a36d3d263485edbb2899da82bad",
+    "timing_profile.py": "51344fa76b9d7442fadfbfafe00d146f6ccd7fbc6928c4ba145b1188b6b7ece0",
+    "test_timing_input.py": "74f06965f4ff59bb8e28a89b973cba1a583a5a86746ebe94c94429fe0f38a831",
+    "sample_inventory.inc": "915dd895dbc6bb9b5332153b7f1479d3af9887a46ef5fb880855cb3abc032d44"
+  },
+  "sandbox_attempt": "Initial sandbox run: 10 passed, 3 tempfile-dependent cases hit Windows PermissionError; retry uses normal temporary directory permissions."
+}

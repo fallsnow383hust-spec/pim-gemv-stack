@@ -1,0 +1,41 @@
+{
+  "status": "exited_zero",
+  "returncode": 0,
+  "started": 1793757011.7168267,
+  "ended": 1793761633.9842293,
+  "resource": {
+    "time": 1793761633.984967,
+    "processes": [
+      {
+        "pid": 3284080,
+        "start_ticks": 196781240,
+        "pgid": 3284080,
+        "sid": 3284080,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/reference_round2.py --service ",
+        "VmPeak": 264007680,
+        "VmSize": 263974912,
+        "VmRSS": 21999616,
+        "VmSwap": 0,
+        "affinity": [
+          2
+        ]
+      }
+    ],
+    "mem": {
+      "MemTotal": 65817497600,
+      "MemAvailable": 62540054528
+    },
+    "memory_current": 55696183296,
+    "swap_current": 0,
+    "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "limits": {
+      "memory.high": "max",
+      "memory.max": "max",
+      "memory.swap.max": "0"
+    },
+    "new_persistent_bytes": 8359256,
+    "disk_available": 40451137536,
+    "task_rss_plus_reserve_bytes": 55554048,
+    "task_ram_policy": "observe_only"
+  }
+}

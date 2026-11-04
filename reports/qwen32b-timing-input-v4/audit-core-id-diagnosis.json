@@ -1,0 +1,59 @@
+{
+  "at": 1793761863.4267888,
+  "source_part": "selected-0000.gzpart",
+  "scope": "first four rows of this new completed selected trace only; no whole-stream audit",
+  "rows": [
+    {
+      "raw_sha256": "7af132a2476f849ee51b8ce56fafddef109a638b61ded2ca0fe49926b11bc180",
+      "raw_bytes": 105,
+      "row": {
+        "event": "SAMPLE_SEGMENT",
+        "seq": 18,
+        "cpu_instruction_index": 18,
+        "decode_index": 0,
+        "segment": 0,
+        "keep": false
+      }
+    },
+    {
+      "raw_sha256": "e671c9081d2871b3b37710b821d706eb911a91ba7fd1ac3971fd19988cbcbfd8",
+      "raw_bytes": 115,
+      "row": {
+        "event": "SAMPLE_SEGMENT",
+        "seq": 6973910,
+        "cpu_instruction_index": 6973910,
+        "decode_index": 0,
+        "segment": 1,
+        "keep": false
+      }
+    },
+    {
+      "raw_sha256": "e5c03305308ef8aa1d56fc5bb77db3b243768cd10928bbb606f9737860929c16",
+      "raw_bytes": 117,
+      "row": {
+        "event": "SAMPLE_SEGMENT",
+        "seq": 15068281,
+        "cpu_instruction_index": 14592121,
+        "decode_index": 0,
+        "segment": 2,
+        "keep": false
+      }
+    },
+    {
+      "raw_sha256": "05870b3c2ab82132c02d2810fe18e439f69f2d7dbb7c29e9d67342fa9fc34f0e",
+      "raw_bytes": 117,
+      "row": {
+        "event": "SAMPLE_SEGMENT",
+        "seq": 23162652,
+        "cpu_instruction_index": 22210332,
+        "decode_index": 0,
+        "segment": 3,
+        "keep": false
+      }
+    }
+  ],
+  "original_identity_expression_error": {
+    "error": "KeyError('core_id')",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\nKeyError: 'core_id'\n"
+  }
+}

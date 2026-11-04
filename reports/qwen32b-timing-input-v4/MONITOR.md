@@ -1,17 +1,17 @@
-# 本轮接续
+# 本轮接续与收尾
 
-已创建本聊天的 10 分钟接续监测 `32b-11-4`，不得再创建同一任务的重复监测。前台脚本继续负责接收后的收尾/审核，监测先检查它的真实状态。
+本轮唯一真实采集和同一输入的完整性验收均已完成。当前只保存最终报告、同步状态并删除既有监测 `32b-11-4`；不得启动服务、模型、参考、接收器、采集、前台 finish 或任何新的审核。不要关闭或归档聊天。
 
-先读最新人类消息、CHANGELOG 顶部、AUTHORIZATION、CHECKPOINT、REPORT 和本轮日志。用户授权“同意新开 8 小时，先排障再采集”，全部工作截止 2026-11-04T09:32:00Z（北京时间 17:32）。不能重置。此轮目标是真实 32B 指令/地址时序输入，不要求 logits 数值认证，不启动正式时序矩阵。
+先读最新人类消息、CHANGELOG 顶部、docs/change-log/2026-11-04-qwen32b-capture-complete-audit-schema.md、AUTHORIZATION、CHECKPOINT、REPORT、timing-input-acceptance.json、closeout-verification.json、server-closeout.json、audit-state-current.json 与 publication 记录。用户授权“同意新开 8 小时，先排障再采集”，原截止 2026-11-04T09:32:00Z（北京时间 17:32），没有重置。此轮目标为真实 32B 指令/地址时序输入，数值认证不作门槛，正式时序矩阵未启动。
 
-09:50:11 已经写入唯一请求，服务 `pim-qwen32b-timing-input-v4.service` 正在运行，InvocationID `73f43b3bb5634308988a78056e37a4f3`。模型、参考、采集 binary、pintool 和窗口均沿用冻结合同。禁止重新部署、重启服务、模型、参考、接收或采集。旧 v1/v2/v3 均是保留的失败轮，不能拿旧状态当成当前状态。当前运行根为 `/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4`。
+唯一采集 09:50:11 启动、11:07:13 正常退出，系统服务 pim-qwen32b-timing-input-v4.service、原 InvocationID 73f43b3bb5634308988a78056e37a4f3。服务器根 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4；SSH pim-server 仍用原身份文件，不读密钥。11:36 独立检查实际 /proc 和 systemd：inactive、MainPID 0、无本任务进程/新故障。旧 capture-live 和 PID 仅为运行历史，不能把结束后的 inactive 当成新故障或重启理由。
 
-服务器 actual `/proc` 身份见 capture-live.json，Windows 身份见 handshake-verified.json、windows-live.json。PID 仅用于定位；现场逐项核对完整命令、start_ticks / CreationDate 与 StartTime ticks、PGID/SID、CPU 2 和系统 cgroup。Pin 启动后同 PID/start_ticks 已 exec 为冻结 stage513-decode，另有同 cgroup 的 pind；这是正常状态。压缩与传输线程在控制器内部，不存在服务外 Python 桥。Windows SSH 使用 `-W 127.0.0.1:<本轮端口>`，必须与接收器的父子关系及握手身份一致。随机令牌只供链路认证，不得打印、提交或复制到报告。
+原 Windows 接收器与自动收尾均退出。最终审核命令为 timing_profile.py audit --service-stream --resume-record-schema-audit，11:23 启动身份见 audit-record-schema-launch.json（历史 PID 15976、CIM ticks 639293593847682550、StartTime ticks 639293593847682555、CPU 2）。11:34 已通过并退出，audit-state-current.json 记录无该审核或其他本任务计算/接收/审核进程。保留的前台 PowerShell 控制台不表示任务仍在运行，不处置其他项目或用户窗口。
 
-任务 RSS 与 Windows 接收/审计没有固定 RAM 停机门槛。服务器 memory.high/max=max，swap.max/current=0，所有任务进程 VmSwap=0，AS128GiB、CPU2；整机 MemAvailable>=32GiB。仍保留磁盘>=32GiB、trace 总量<8GiB、单块<=128MiB、队列<=16MiB。新 SSH 小测试压缩 2,349 字节计入历史累计；不扫描/hash 旧模型或 trace。第一份 live 记录尚无 marker/数据帧，不能写成采集完成。
+完整输入验收核对：223,761,347 条记录（CPU 210,336,707、PIM 13,424,640）、132 控制帧、898 GEMV 边界及 62,469,120 全 PIM 规模、连续窗口、唯一 tile、矩阵/向量全局清单、28 块 SHA、压缩/解压 SHA 和 gzip CRC/EOF。原始流 SHA256 6c5504bec02890b213990755c047c590fc653be0cca7048a3aa717d102e187d6。32B 全 CPU 清单没有独立全流比较；CPU 2/线程 0 身份来自严格 marker sidecar、零违规计数及运行现场，不声称逐条指令携带独立身份字段。旧小模型筛选通过/严格数值失败保留，本轮无数值认证、代表性误差或性能结论。
 
-原前台窗口由 frontend-reopen1.json 定位；它会等待唯一接收器退出，然后调用 `finish-timing-input.py --service-stream` 收回本轮新小证据并执行一次 `timing_profile.py audit --service-stream`。先核验是否已有同一收尾或审计进程、once 和结果，禁止重复运行。只有传输 complete、正常 capture-exit/process-result、无本轮失败且 service transport-result=complete 才审计。审计核验 SHA/CRC/EOF、连续窗口、132 控制帧、898 GEMV、62469120 全 PIM 与 13424640 并集 PIM、唯一 tile 和全局清单。不能把 32B 全 CPU 清单说成已有独立全流比较。
+任务及 Windows 接收/审核均无固定 RAM 配额；原服务器 memory.high/max=max、swap.max/current=0、VmSwap=0、AS128GiB、CPU2、整机可用>=32GiB、磁盘>=32GiB，2,312 资源样本（磁盘289次）通过。保留 trace 累计 6,573,679,297 字节 <8GiB，新输入 3,716,156,622 字节/28块，块<=128MiB、队列<=16MiB，服务器没有保存整份 trace。源码/二进制/模型/窗口未因审核修复改变；不能扫描/hash 旧模型或 trace，不打印/提交 transport-secret.bin。
 
-如出现 failure、swap-trigger、host-memory-stop 或断流，先保存真实触发证据和完整进程身份，不重采求通过。只处置身份核验后的本任务进程，不影响其他项目。单次采集最长 6 小时（约北京时间 15:50:11）；所有计算在总截止前停止，之后仅保存现场、写结论、普通 commit/push。
+两份旧审核 failure/once 及第一次不完整修复补丁归档全部保留。它们是已定位的验收程序格式错误，不能当作当前采集/审核故障。15 项回归和三类真实记录前缀小检查通过后，最终全流审核通过；不要删锁、补采或重复审核。
 
-只在阶段完成、新故障、同步完成或需要用户操作时通知。任务日志和小回执只暂存明确白名单，CHANGELOG 其他任务 8 行不得提交。网络失败须如实记本地已保存、GitHub 未同步；只有独立 ls-remote 与精确 HEAD 一致才算同步。不要关闭或归档聊天。
+按 AGENTS 仅暂存本任务小代码、日志和回执；资源 JSONL 使用小压缩归档，模型和 trace 块不入 Git。分支 codex/pim-vecmat-20261028，CHANGELOG 其他任务 8 行不得提交。核对远端祖先后普通 push，独立 ls-remote 精确匹配当前 HEAD 才算同步；失败如实记录“本地已保存、GitHub 未同步”，禁止 force 或擅自合并默认分支。最终报告和同步状态保存后删除本监测，不关闭或归档聊天。

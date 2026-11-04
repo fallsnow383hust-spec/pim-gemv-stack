@@ -101,6 +101,36 @@ def check_cpu_row(row):
     require(reads == row["source_memory"] and writes == row["destination_memory"], "CPU read/write addresses")
 
 
+def check_stream_identity(markers):
+    """native-pim-jsonl-v1 stores the strict owner in the marker sidecar."""
+    meta, summary = markers[0], markers[-1]
+    require(meta["event"] == "TRACE_META" and summary["event"] == "TRACE_SUMMARY"
+            and meta["schema"] == "pim-marker-sidecar-v3"
+            and meta["cpu_trace_format"] == "native-pim-jsonl-v1"
+            and meta["collector_version"] == "pim_mix_tracer_v12"
+            and meta["strict_single_thread"] is True and meta["cores"] == meta["threads"] == 1,
+            "unsupported stream identity metadata")
+    require(all(r["core_id"] == 2 and r["thread_id"] == 0 for r in markers),
+            "marker core or thread")
+    require(summary["single_thread_violations"] == summary["core_migrations"] == 0
+            and summary["collector_failed"] is False and summary["application_exit_code"] == 0
+            and summary["roi_instructions_by_thread"] == {"0": summary["total_instructions"]},
+            "stream owner violation or incomplete owner accounting")
+    return 2, 0
+
+
+def check_stream_header(row, expected_control, identity):
+    """Native rows inherit checked sidecar identity; reject any conflicting fields."""
+    if "core_id" in row or "thread_id" in row:
+        require((row.get("core_id"), row.get("thread_id")) == identity, "row core or thread")
+    if row["event"] == "SAMPLE_SEGMENT":
+        require(expected_control is not None, "extra control frame")
+        require({key: row[key] for key in expected_control} == expected_control,
+                "control frame order or fields")
+        return True
+    return False
+
+
 def check_transport(t, label):
     require(t["status"] == "complete", "no complete trace: " + t["status"])
     selected, footer = t["streams"]["selected"], t["footer"]

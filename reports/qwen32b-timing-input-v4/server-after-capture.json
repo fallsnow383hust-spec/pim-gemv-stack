@@ -1,0 +1,33 @@
+{
+  "at": 1793761954.4413283,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": ""
+  },
+  "invocation_from_immutable_request": "73f43b3bb5634308988a78056e37a4f3",
+  "matching_processes": [],
+  "failure_files": [],
+  "capture_exit": {
+    "status": "exited_zero_pending_independent_acceptance",
+    "at": 1793761633.986806
+  },
+  "transport_result": {
+    "status": "complete",
+    "at": 1793761633.7907257,
+    "streams": {
+      "selected": {
+        "frames": 104823,
+        "plain_bytes": 71254631931,
+        "plain_sha256": "6c5504bec02890b213990755c047c590fc653be0cca7048a3aa717d102e187d6",
+        "gzip_bytes": 3716156622,
+        "gzip_sha256": "42410530f51ab079ff9577ada9efe36d4de202db9b30901371884facaf1cc56c"
+      }
+    }
+  }
+}

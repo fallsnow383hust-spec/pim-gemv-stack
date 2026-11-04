@@ -1,0 +1,4 @@
+{
+  "error": "KeyError('core_id')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\pim_gemv\\experiments\\qwen32b-capture\\timing_profile.py\", line 160, in audit\n    verify(timing_only=True, label=LABEL,\n  File \"C:\\pim_gemv\\experiments\\qwen32b-capture\\audit_first_capture.py\", line 90, in main\n    if check_stream_header(row,expected_control):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\pim_gemv\\experiments\\qwen32b-capture\\timing_input.py\", line 111, in check_stream_header\n    require(row[\"core_id\"] == 2 and row[\"thread_id\"] == 0, \"instruction core or thread\")\n            ~~~^^^^^^^^^^^\nKeyError: 'core_id'\n"
+}

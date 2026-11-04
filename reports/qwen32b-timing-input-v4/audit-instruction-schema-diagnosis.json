@@ -1,0 +1,90 @@
+{
+  "at": 1793762311.2634284,
+  "scope": "bounded prefix of newly captured trace, under 2 MiB",
+  "bytes_read": 34470,
+  "lines_read": 149,
+  "event_examples": {
+    "SAMPLE_SEGMENT": {
+      "row": {
+        "event": "SAMPLE_SEGMENT",
+        "seq": 18,
+        "cpu_instruction_index": 18,
+        "decode_index": 0,
+        "segment": 0,
+        "keep": false
+      },
+      "raw_bytes": 105,
+      "raw_sha256": "7af132a2476f849ee51b8ce56fafddef109a638b61ded2ca0fe49926b11bc180",
+      "line": 1
+    },
+    "CPU_INSTR": {
+      "row": {
+        "event": "CPU_INSTR",
+        "seq": 492636170,
+        "cpu_instruction_index": 464066570,
+        "pc": 7517696,
+        "is_branch": false,
+        "branch_taken": false,
+        "cpu_opcode": "TEST",
+        "source_registers": [
+          3
+        ],
+        "destination_registers": [
+          41
+        ],
+        "address_source_registers": [],
+        "source_memory": [],
+        "destination_memory": [],
+        "memory_accesses": []
+      },
+      "raw_bytes": 290,
+      "raw_sha256": "d6abe2bc34b465785d520d848709792a6e9e5f4351a353f92cf63a4983259b78",
+      "line": 63
+    },
+    "PIM_OP": {
+      "row": {
+        "event": "PIM_OP",
+        "seq": 492636256,
+        "cpu_instruction_index": 464066656,
+        "operation": "PIM_VMM_ACC",
+        "pc": 7518131,
+        "invocation_id": 425,
+        "slot": 0,
+        "source_registers": [
+          219,
+          220
+        ],
+        "destination_registers": [
+          219,
+          220
+        ],
+        "address_source_registers": [
+          11,
+          12,
+          13,
+          10,
+          9
+        ],
+        "matrix_va": 133419340920768,
+        "vector_va": 932163056,
+        "matrix_column_stride_bytes": 10240,
+        "matrix_layout": "column-major",
+        "valid_m": 32,
+        "valid_outputs": 32,
+        "audit_result_va": 133358066049184,
+        "address_inputs": {
+          "r8": 133419340920768,
+          "r9": 932163056,
+          "r10": 10240,
+          "rax": 32,
+          "rcx": 32
+        },
+        "config_source": "native_gpr_operands",
+        "pim_capture": "native-instruction"
+      },
+      "raw_bytes": 583,
+      "raw_sha256": "c2218a766616d9ac85516e6a0e753544dc165bdad7b65509d9c738b0b6933411",
+      "line": 149
+    }
+  }
+}

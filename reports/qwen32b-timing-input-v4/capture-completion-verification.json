@@ -1,0 +1,121 @@
+{
+  "at": 1793762738.1989114,
+  "status": "capture_and_transport_complete_pending_full_stream_audit",
+  "capture_result": "exited_zero",
+  "capture_started": 1793757011.7168267,
+  "capture_ended": 1793761633.9842293,
+  "capture_elapsed_seconds": 4622.267402648926,
+  "server_after_capture": "server-after-capture.json",
+  "sidecar_evidence": {
+    "controller-identity.json": {
+      "bytes": 1403,
+      "sha256": "2dd721860e9417b23aff9c6582baf7b76cd01e590139ea94df1bd299196a7a07"
+    },
+    "capture-exit.json": {
+      "bytes": 88,
+      "sha256": "2392849ced0a31669c69561afe6acabdb73a49d1dc94af291f2ec11e1dd98a49"
+    },
+    "model-stage-resource-current.json": {
+      "bytes": 3675,
+      "sha256": "079b9f583895d2309b55489870d5b7779a38c292d2d43c376d465376bb182008"
+    },
+    "model-stage-resources.jsonl": {
+      "bytes": 7597464,
+      "sha256": "65f5ffa9e95302bb899e628c06af4c90066c92d37f675c93d99e840e539915ac"
+    },
+    "qwen32b-capture/launch.json": {
+      "bytes": 3370,
+      "sha256": "ea96f3bfacd729e8deab04784409bfc6ae07f01e69691172afc32bfdd6c1f792"
+    },
+    "qwen32b-capture/process-result.json": {
+      "bytes": 1113,
+      "sha256": "d1fc0f0d86ce43f500ac8044b932910e7d41f4455433ad152b48ea4472d9722f"
+    },
+    "qwen32b-first-v1/markers.jsonl": {
+      "bytes": 373276,
+      "sha256": "de67068d265c469e04ca1fb80ed448196e32177d7812e4fcfcaa96f1396f0408"
+    },
+    "qwen32b-first-v1/inventory.json": {
+      "bytes": 200495,
+      "sha256": "8356686574f22641ec5b004ce7bb7b0817800f508a04a696becc9e320031ca83"
+    },
+    "qwen32b-first-v1/workload.json": {
+      "bytes": 940,
+      "sha256": "8964c3fd761ed821f4e64c64f773af4793e925e78724301f50d528d3343a688b"
+    },
+    "qwen32b-first-v1/routing.json": {
+      "bytes": 149,
+      "sha256": "0efc0abb66318de8d8bf087401d9db92400371d6d94db232ea30a5ed069dff04"
+    },
+    "transport-listener.json": {
+      "bytes": 315,
+      "sha256": "7dac83933c8dca93b863c499791f47ac56ae34b1b95f660af3c9fb6961ea3683"
+    },
+    "transport-connected.json": {
+      "bytes": 359,
+      "sha256": "586e55b810f58ce248ad3b7cd44c03f3ccba02a3894d3726d3e22601b8ddb178"
+    },
+    "transport-result.json": {
+      "bytes": 367,
+      "sha256": "37aeb7f8eadf18de224990efd1e849d837dd03c540786aed3f9635c4b74994a8"
+    }
+  },
+  "resource_samples": 2312,
+  "disk_samples": 289,
+  "resource_limits": "memory.high=max memory.max=max swap.max=0; RSS observation only",
+  "min_host_available_bytes": 54121713664,
+  "min_server_disk_available_bytes": 40103940096,
+  "max_task_rss_bytes": 58818703360,
+  "max_cgroup_memory_current_bytes": 60829417472,
+  "all_samples_swap_zero": true,
+  "all_recorded_process_affinities_cpu2": true,
+  "no_oom_events": true,
+  "resource_archive": {
+    "file": "model-stage-resources.jsonl.gz",
+    "bytes": 138181,
+    "sha256": "e871f1408207c774575b898aead22f652654a360cd7898c847f6ae887d79238d",
+    "plain_sha256": "65f5ffa9e95302bb899e628c06af4c90066c92d37f675c93d99e840e539915ac"
+  },
+  "compressed_trace_bytes": 3716156622,
+  "compressed_sha256": "42410530f51ab079ff9577ada9efe36d4de202db9b30901371884facaf1cc56c",
+  "chunks": 28,
+  "max_chunk_bytes": 134217728,
+  "plain_bytes": 71254631931,
+  "trace_bytes_including_retained": 6573679297,
+  "retained_trace_receipts": [
+    {
+      "receipt": "reports/qwen32b-capture-20261102/small-compat-v1-transport.json",
+      "bytes": 40
+    },
+    {
+      "receipt": "reports/qwen32b-capture-20261102/small-compat-v2-transport.json",
+      "bytes": 2857520246
+    },
+    {
+      "receipt": "reports/qwen32b-rss-20261103/capture-failure-evidence/receiver-result.json",
+      "bytes": 0
+    },
+    {
+      "receipt": "reports/qwen32b-timing-input-v1/receiver-result.json",
+      "bytes": 0
+    },
+    {
+      "receipt": "reports/qwen32b-timing-input-v2/receiver-result.json",
+      "bytes": 20
+    },
+    {
+      "receipt": "reports/qwen32b-timing-input-v3/receiver-result.json",
+      "bytes": 20
+    },
+    {
+      "receipt": "reports/qwen32b-timing-input-v4/transport-gate/small-service-stream-transport.json",
+      "bytes": 2349
+    }
+  ],
+  "declared_gemv_calls": 898,
+  "declared_full_pim": 62469120,
+  "declared_selected_records": 223761347,
+  "trace_accepted": false,
+  "numeric_required": false,
+  "performance_measured": false
+}

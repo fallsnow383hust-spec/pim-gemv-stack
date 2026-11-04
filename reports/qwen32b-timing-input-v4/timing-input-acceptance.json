@@ -1,0 +1,24 @@
+{
+  "status": "passed_input_integrity",
+  "started": 1793762584.8873115,
+  "ended": 1793763242.7972403,
+  "counts": {
+    "cpu": 210336707,
+    "pim": 13424640
+  },
+  "control_frames": 132,
+  "full_source_instructions": 1064455466,
+  "full_pim_instructions": 62469120,
+  "selected_records": 223761347,
+  "selected_plain_sha256": "6c5504bec02890b213990755c047c590fc653be0cca7048a3aa717d102e187d6",
+  "all_selected_tiles_once": true,
+  "frozen_contiguous_windows_complete": true,
+  "full_gemv_matrix_vector_inventory_equal": true,
+  "selected_cpu_inventory_contained": true,
+  "identity_scope": "strict single-owner marker metadata and collector counters; native instruction rows have no per-row core/thread fields",
+  "independent_full_cpu_inventory_for_32b": false,
+  "scope": "input/selected stream integrity; full CPU inventory implementation separately validated on small model; no sampling representative-error or performance certification",
+  "profile": "timing-input-v1",
+  "strict_numeric": "not_required_not_evaluated",
+  "performance_measured": false
+}

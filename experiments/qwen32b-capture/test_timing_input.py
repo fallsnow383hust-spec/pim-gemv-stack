@@ -12,12 +12,102 @@ from unittest.mock import Mock, patch
 import local_common
 import receive_stream
 
-from timing_input import (FIRST, ROUND2, check_cpu_row, check_pim_row, check_transport,
+from timing_input import (FIRST, ROUND2, check_cpu_row, check_pim_row, check_stream_header, check_stream_identity, check_transport,
                           check_workload, preflight, tile_at)
-from timing_profile import capture_plan, receiver_guard, RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN
+from timing_profile import begin_audit, capture_plan, receiver_guard, RUN_NAME, WINDOWS_RUN, SERVER_RAM_RUN, SERVICE_STREAM_RUN
 
 
 class TimingInputTests(unittest.TestCase):
+    def test_control_frame_without_instruction_identity(self):
+        # Frozen sample_inventory.inc emits this positional frame without core/thread.
+        expected = dict(seq=18, decode_index=0, segment=0, keep=False)
+        row = dict(expected, event="SAMPLE_SEGMENT", cpu_instruction_index=18)
+        self.assertTrue(check_stream_header(row, expected, (2, 0)))
+        with self.assertRaisesRegex(ValueError, "order or fields"):
+            check_stream_header(dict(row, segment=1), expected, (2, 0))
+        with self.assertRaisesRegex(ValueError, "extra control"):
+            check_stream_header(row, None, (2, 0))
+
+    def test_instruction_identity_cannot_conflict_with_sidecar(self):
+        for event in ("CPU_INSTR", "PIM_OP"):
+            with self.subTest(event=event):
+                self.assertFalse(check_stream_header(dict(event=event, core_id=2, thread_id=0), None, (2, 0)))
+                with self.assertRaisesRegex(ValueError, "core or thread"):
+                    check_stream_header(dict(event=event, core_id=0, thread_id=0), None, (2, 0))
+                with self.assertRaisesRegex(ValueError, "core or thread"):
+                    check_stream_header(dict(event=event, core_id=2, thread_id=1), None, (2, 0))
+                with self.assertRaisesRegex(ValueError, "core or thread"):
+                    check_stream_header(dict(event=event, core_id=2), None, (2, 0))
+
+    def test_three_real_record_types_and_strict_sidecar_identity(self):
+        f = json.loads((Path(__file__).parent / "fixtures/native-stream-headers.json").read_bytes())
+        markers = [f["trace_meta"], f["trace_summary"]]
+        identity = check_stream_identity(markers)
+        self.assertEqual(identity, (2, 0))
+        control, cpu, pim = f["rows"]
+        self.assertTrue(check_stream_header(control, dict(seq=18, decode_index=0, segment=0, keep=False), identity))
+        for row in (cpu, pim):
+            self.assertNotIn("core_id", row)
+            self.assertNotIn("thread_id", row)
+            self.assertFalse(check_stream_header(row, None, identity))
+        check_cpu_row(cpu)
+        check_pim_row(pim, f["first_pim_call"], 0, f["trace_meta"]["register_map"])
+        for changed in (dict(markers[0], core_id=0), dict(markers[0], strict_single_thread=False)):
+            with self.assertRaises(ValueError):
+                check_stream_identity([changed, markers[1]])
+        for field, value in (("core_migrations", 1), ("single_thread_violations", 1),
+                             ("roi_instructions_by_thread", {"1": markers[1]["total_instructions"]})):
+            with self.assertRaises(ValueError):
+                check_stream_identity([markers[0], dict(markers[1], **{field: value})])
+
+    def test_diagnosed_audit_recovery_is_once_and_preserves_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / SERVICE_STREAM_RUN
+            root.mkdir()
+            original = b'{"error":"KeyError(\'core_id\')"}'
+            (root / "timing-input-audit.once").write_bytes(b"original audit\n")
+            (root / "timing-input-audit-failure.json").write_bytes(original)
+            (root / "audit-core-id-diagnosis.json").write_text(json.dumps(dict(
+                rows=[dict(row=dict(event="SAMPLE_SEGMENT"))],
+                original_identity_expression_error=dict(error="KeyError('core_id')"))))
+            with self.assertRaises(FileExistsError):
+                begin_audit(root)
+            failure = begin_audit(root, resume_control_frame=True)
+            self.assertEqual(failure, "timing-input-audit-control-frame-recovery-failure.json")
+            with self.assertRaises(FileExistsError):
+                begin_audit(root, resume_control_frame=True)
+            self.assertEqual((root / "timing-input-audit-failure.json").read_bytes(), original)
+            self.assertEqual((root / "timing-input-audit.once").read_bytes(), b"original audit\n")
+
+    def test_unrelated_audit_failure_cannot_use_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / SERVICE_STREAM_RUN
+            root.mkdir()
+            (root / "timing-input-audit.once").touch()
+            (root / "timing-input-audit-failure.json").write_text('{"error":"CRC failure"}')
+            (root / "audit-core-id-diagnosis.json").write_text(json.dumps(dict(
+                rows=[dict(row=dict(event="SAMPLE_SEGMENT"))],
+                original_identity_expression_error=dict(error="KeyError('core_id')"))))
+            with self.assertRaisesRegex(ValueError, "not the diagnosed"):
+                begin_audit(root, resume_control_frame=True)
+            self.assertFalse((root / "timing-input-audit-control-frame-recovery.once").exists())
+
+    def test_native_record_repair_preserves_both_previous_attempts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / SERVICE_STREAM_RUN
+            root.mkdir()
+            for name in ("timing-input-audit.once", "timing-input-audit-control-frame-recovery.once"):
+                (root / name).write_text("preserved\n")
+            for name in ("timing-input-audit-failure.json", "timing-input-audit-control-frame-recovery-failure.json"):
+                (root / name).write_text(json.dumps(dict(error="KeyError('core_id')", traceback="check_stream_header")))
+            (root / "audit-instruction-schema-diagnosis.json").write_text(json.dumps(dict(
+                event_examples={event: dict(row=dict(event=event)) for event in ("SAMPLE_SEGMENT", "CPU_INSTR", "PIM_OP")})))
+            self.assertEqual(begin_audit(root, resume_record_schema=True), "timing-input-audit-record-schema-failure.json")
+            with self.assertRaises(FileExistsError):
+                begin_audit(root, resume_record_schema=True)
+            self.assertEqual((root / "timing-input-audit.once").read_text(), "preserved\n")
+            self.assertEqual((root / "timing-input-audit-control-frame-recovery.once").read_text(), "preserved\n")
+
     def test_x86_offsets(self):
         # The four published accesses from gemv.S; and the partial final
         # group after eight issues in a five-column-tile call.

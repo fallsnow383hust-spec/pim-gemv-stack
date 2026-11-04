@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT/'experiments/stage541-layer-sampling'))
 from policy import build_plan
 sys.path.insert(0,str(REPORT/'source/python-deps'))
 import orjson
-from timing_input import CONTRACT_SHA, FIRST, check_cpu_row, check_pim_row, check_transport, check_workload, read_verified, require
+from timing_input import CONTRACT_SHA, FIRST, check_cpu_row, check_pim_row, check_stream_header, check_stream_identity, check_transport, check_workload, read_verified, require
 
 
 def contract(markers,layers,model):
@@ -43,6 +43,7 @@ def main(*, timing_only=False, label='qwen32b-first-v1', resource_guard=guard):
         check_workload(json.loads((d/'workload.json').read_bytes()),json.loads((d/'routing.json').read_bytes()),
                        read_verified(FIRST/'input-contract.json',CONTRACT_SHA),traced=True)
     markers=[json.loads(s) for s in (d/'markers.jsonl').read_text().splitlines()]
+    identity=check_stream_identity(markers)
     plan,base,keep,calls,controls=contract(markers,64,'Qwen2.5-32B-Instruct-first-input')
     assert [u['layer']+1 for u in plan['units'] if u['layer'] is not None]==[1,11,32,53,64]
     summary=markers[-1];inv=json.loads((d/'inventory.json').read_text())
@@ -86,10 +87,8 @@ def main(*, timing_only=False, label='qwen32b-first-v1', resource_guard=guard):
     with gzip.GzipFile(fileobj=io.BufferedReader(ChunkReader(paths),buffer_size=1024*1024)) as stream:
         for raw in stream:
             raw_hash.update(raw);row=orjson.loads(raw)
-            assert row['core_id']==2 and row['thread_id']==0
-            if row['event']=='SAMPLE_SEGMENT':
-                assert control_index<len(controls)
-                assert {k:row[k] for k in controls[control_index]}==controls[control_index]
+            expected_control=controls[control_index] if control_index<len(controls) else None
+            if check_stream_header(row,expected_control,identity):
                 control_index+=1;continue
             assert interval<len(ranges) and row['seq']==next_seq,'missing, extra, reordered, or out-of-policy record'
             next_seq+=1
@@ -130,6 +129,7 @@ def main(*, timing_only=False, label='qwen32b-first-v1', resource_guard=guard):
         full_source_instructions=plan['source_total'],full_pim_instructions=summary['pim_instructions'],selected_records=count,
         selected_plain_sha256=raw_hash.hexdigest(),all_selected_tiles_once=True,frozen_contiguous_windows_complete=True,
         full_gemv_matrix_vector_inventory_equal=True,selected_cpu_inventory_contained=True,
+        identity_scope='strict single-owner marker metadata and collector counters; native instruction rows have no per-row core/thread fields',
         independent_full_cpu_inventory_for_32b=False,scope='input/selected stream integrity; full CPU inventory implementation separately validated on small model; no sampling representative-error or performance certification')
     if timing_only:
         resource_guard()

@@ -1,6 +1,6 @@
 {
-  "status": "capture_running_with_markers",
-  "updated_utc": "2026-11-04T02:53:05.771486+00:00",
+  "status": "completed_input_integrity_accepted",
+  "updated_utc": "2026-11-04T03:37:21.539803+00:00",
   "deadline_utc": "2026-11-04T09:32:00Z",
   "run_name": "qwen32b-timing-input-v4",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4",
@@ -15,7 +15,7 @@
   "ram_policy": "observe_only; no fixed task/Windows memory quota",
   "numeric_gate_required": false,
   "real_capture_attempts": 1,
-  "trace_accepted": false,
+  "trace_accepted": true,
   "replay_started": false,
   "prohibited": [
     "restarting service/model/receiver/capture",
@@ -24,23 +24,39 @@
     "formal timing matrix",
     "extending deadline automatically"
   ],
-  "next_action": "Monitor existing identities. After completed transport and clean native exit, existing frontend collects bounded evidence and audits once; preserve any failure without recapture.",
+  "next_action": "Save final report and ordinary Git synchronization receipts, then delete this monitor. No additional capture, model run, numeric certification or formal timing matrix.",
   "automation_id": "32b-11-4",
   "monitor_interval_minutes": 10,
-  "latest_server_identity": "capture-live-latest.json",
-  "latest_windows_identity": "windows-live-latest.json",
+  "latest_server_identity": "server-closeout.json",
+  "latest_windows_identity": "audit-state-current.json",
   "latest_summary": {
-    "status": "emitting_markers",
-    "available_gib": 57.76785659790039,
-    "rss_gib": 51.04122543334961,
-    "swap_bytes": 0,
-    "marker_bytes": 203090,
-    "failure_count": 0,
-    "elapsed_capture_seconds": 3774.0546593666077,
-    "host_cpu_ticks": {
-      "3284080": 4489,
-      "3284248": 370217,
-      "3284250": 282
-    }
-  }
+    "capture_elapsed_seconds": 4622.267402648926,
+    "compressed_trace_bytes": 3716156622,
+    "trace_bytes_including_retained": 6573679297,
+    "resource_samples": 2312,
+    "disk_samples": 289,
+    "audit_records": 223761347,
+    "audit_expected_records": 223761347,
+    "audit_running": false,
+    "audit_failure": null,
+    "control_frames": 132,
+    "selected_cpu_records": 210336707,
+    "selected_pim_records": 13424640,
+    "final_plain_sha256": "6c5504bec02890b213990755c047c590fc653be0cca7048a3aa717d102e187d6"
+  },
+  "capture_status": "completed_exited_zero",
+  "transport_status": "complete",
+  "server_status": "inactive_no_task_processes",
+  "active_audit_identity": null,
+  "active_audit_once": "timing-input-audit-record-schema.once",
+  "active_audit_failure": "timing-input-audit-record-schema-failure.json",
+  "historical_audit_failures": [
+    "timing-input-audit-failure.json",
+    "timing-input-audit-control-frame-recovery-failure.json"
+  ],
+  "audit_repair": "native-pim-jsonl-v1 keeps owner identity in strict marker sidecar; validate metadata and any explicit row identity rather than require nonexistent per-row fields",
+  "audit_status": "passed_input_integrity",
+  "final_acceptance": "timing-input-acceptance.json",
+  "closeout_receipt": "closeout-verification.json",
+  "monitor_removal_pending": true
 }
