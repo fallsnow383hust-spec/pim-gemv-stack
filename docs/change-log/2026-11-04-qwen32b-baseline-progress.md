@@ -92,3 +92,5 @@ entry/4层预热于16:22:36完成464,252条CPU测量指令、0条PIM，测量1,9
 入口的1层/4层预热首次形成匹配对照：测量指令、binary、config、MMU及64GiB布局一致，4层预热比1层少7,552周期（0.3872%）。这里只是CPU入口的预热敏感性，不能解释为PIM优化收益、整模型speedup，其他6组预热对照仍未完成。新walker为51,840字节，收回前保守预算7,251,772,353字节，小于8GiB，未扫描旧trace/GGUF。第9项layer-001-warm4已由同一控制器和发送器自动开始，旧entry-warm4进程退出，实际完整身份、cgroup/CPU及Windows双时间戳现场核验通过。
 
 [第八项独立审核](../../reports/qwen32b-replay-20261104/accepted/entry-warm4/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/entry-warm4/export/all-counters.csv) · [入口预热对照](../../reports/qwen32b-replay-20261104/warmup-comparison-entry.json)。
+
+16:33同步尝试先独立读到远端ff600f2fb06cc745003d874687d17e8a0fd0b686并确认祖先关系，普通推送9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2在35秒内未返回。16:35再次独立ls-remote未能连接GitHub 443，无法确认推送是否已被接收；按“本地已保存、GitHub未同步”处理，不重复推送或声称成功。失败与独立核验回执分别为publication-eighth-case-continuation.json、publication-eighth-case-independent-head.json。第7/8项结果和接续准备均本地保留；实验继续，连接恢复后按当前远端与HEAD补同步。

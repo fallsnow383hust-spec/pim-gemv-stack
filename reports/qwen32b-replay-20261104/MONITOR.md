@@ -41,3 +41,5 @@
 16:19接续程序已本地准备（未部署/启动）：experiments/qwen32b-replay/prepare_continuation.py，22项离线准入/AST测试通过。17:32后先收尾旧现场及新validated项独立验收，再运行此脚本；它会现场拒绝未退出、无明确原deadline证据、非deadline故障、已用目录，并只部署原14项未validated的子集到独立cont1根，21:00截止固定。生成本地 reports/qwen32b-replay-continuation-20261104/start-continuation.cmd 和wait_service.py；先核对部署回执，再按原授权启动新系统服务并Hidden启动唯一waiter，必要时仅请本人sudo认证。不要提前运行默认prepare，不重复旧gate，不改原运行脚本。详细命令与边界见docs/change-log/2026-11-04-qwen32b-replay-continuation-preparation.md。7项warm1仍已验收，entry-warm4继续。
 
 16:26接续：8/14独立验收通过（新增entry-warm4），第9项layer-001-warm4由原服务自动运行。当前身份见live-check-1625.json/windows-live-1625.json；第8项小证据、完整统计、51,840字节新walker已收齐核SHA并一次离线审核，不重跑。入口1/4层预热周期相差-7,552（-0.3872%），仅CPU入口预热敏感性；其他6组匹配对照仍待完成，不能称PIM优化或整模型收益。17:32旧运行截止、21:00最终授权及上述接续准备规则不变。
+
+16:36同步待办：内容9509190d含第7/8项与接续准备，普通push超时且独立ls-remote失败，不能假设远端收到或未收到。先查远端后按祖先关系补同步，以publication-eighth-case-*.json和当前HEAD为准。监测提示已更新至8/14与接续准备；时间和资源合同不变。

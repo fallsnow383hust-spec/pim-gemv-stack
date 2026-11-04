@@ -1,0 +1,42 @@
+{
+  "status": "local_saved_github_not_synced",
+  "target": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
+  "checked_utc": "2026-11-04T08:33:17.879517+00:00",
+  "events": [
+    {
+      "args": [
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/codex/pim-vecmat-20261028"
+      ],
+      "returncode": 0,
+      "stdout": "ff600f2fb06cc745003d874687d17e8a0fd0b686\trefs/heads/codex/pim-vecmat-20261028\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "ff600f2fb06cc745003d874687d17e8a0fd0b686",
+        "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "push",
+        "origin",
+        "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2:refs/heads/codex/pim-vecmat-20261028"
+      ],
+      "error": "TimeoutExpired",
+      "timeout_seconds": 35
+    },
+    {
+      "error": "TimeoutExpired",
+      "detail": "Command '['git', '-c', 'http.lowSpeedLimit=1', '-c', 'http.lowSpeedTime=15', 'push', 'origin', '9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2:refs/heads/codex/pim-vecmat-20261028']' timed out after 35 seconds"
+    }
+  ]
+}

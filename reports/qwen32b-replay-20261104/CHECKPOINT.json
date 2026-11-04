@@ -26,7 +26,7 @@
     "active": "layer-001-warm4"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "new_eighth_case_and_continuation_preparation_local_pending_publication",
+  "publication_status": "local_saved_github_not_synced",
   "layout_ready": true,
   "last_progress": {
     "job": "layer-001-warm4",
@@ -43,7 +43,7 @@
   "continuation_authorization": "continuation-authorization.json",
   "updated_utc": "2026-11-04T08:29:24.623219+00:00",
   "latest_live_check": "live-check-1625.json",
-  "publication_content_commit": "00a977c710a278ae86363a0ed3358daa1c57aae0",
+  "publication_content_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
   "publication_receipt": "publication.json",
   "performance_result_scope": "eight ROI baselines independently accepted, entry warmup pair matched; remaining six warm4 cases pending; not whole model",
   "completed": [
@@ -62,8 +62,8 @@
   "publication_verified_content_commit": "ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331",
   "publication_verified_head": "ff600f2fb06cc745003d874687d17e8a0fd0b686",
   "publication_head_receipt": "head-verification-sixth-receipt.json",
-  "publication_attempt_receipt": "head-verification-seventh-receipt.json",
-  "publication_attempt_commit": "29d44b3c6307c1027e319c5e8497cb957f148aed",
+  "publication_attempt_receipt": "publication-eighth-case-independent-head.json",
+  "publication_attempt_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
   "continuation_preparation": {
     "status": "locally_prepared_not_deployed_or_started",
     "tests_passed": 22,
@@ -71,5 +71,6 @@
     "probe": "continuation-probe-before-deadline.json",
     "prepare_script": "experiments/qwen32b-replay/prepare_continuation.py",
     "start_only_after_original_deadline_and_verified_exit": true
-  }
+  },
+  "publication_push_outcome": "unknown_after_timeout_independent_verification_failed"
 }
