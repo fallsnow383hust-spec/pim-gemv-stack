@@ -26,7 +26,7 @@
     "active": "entry-warm1"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "first_case_content_synced_exact_head",
+  "publication_status": "local_saved_github_not_synced",
   "layout_ready": true,
   "last_progress": {
     "job": "entry-warm1",
@@ -41,7 +41,7 @@
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T06:23:15.978317+00:00",
+  "updated_utc": "2026-11-04T06:32:32.953001+00:00",
   "latest_live_check": "live-check-after-first.json",
   "publication_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
   "publication_receipt": "publication.json",
@@ -51,5 +51,7 @@
   ],
   "completed_count": 1,
   "current_job": "entry-warm1",
-  "first_case_audit": "accepted/layer-001-warm1/independent-audit.json"
+  "first_case_audit": "accepted/layer-001-warm1/independent-audit.json",
+  "publication_verified_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
+  "publication_pending_since_commit": "b0f07859c1b49ab1753b5ca465ebf6b4d4e38e67"
 }

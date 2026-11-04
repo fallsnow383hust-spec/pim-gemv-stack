@@ -1,0 +1,19 @@
+{
+  "status": "local_saved_github_not_synced",
+  "target": "b0f07859c1b49ab1753b5ca465ebf6b4d4e38e67",
+  "checked_utc": "2026-11-04T06:30:21.226881+00:00",
+  "events": [
+    {
+      "args": [
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/codex/pim-vecmat-20261028"
+      ],
+      "returncode": 128,
+      "stdout": "",
+      "stderr": "fatal: unable to access 'https://github.com/fallsnow383hust-spec/pim-gemv-stack.git/': Operation too slow. Less than 1 bytes/sec transferred the last 15 seconds\n"
+    }
+  ],
+  "error": "AssertionError()"
+}

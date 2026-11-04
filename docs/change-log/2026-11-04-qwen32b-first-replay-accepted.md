@@ -25,3 +25,5 @@
 [本轮报告](../../reports/qwen32b-replay-20261104/REPORT.md) · [独立核验](../../reports/qwen32b-replay-20261104/accepted/layer-001-warm1/independent-audit.json) · [实际覆盖及缺口](../../reports/qwen32b-replay-20261104/accepted/layer-001-warm1/observer-coverage.json)。
 
 同步回执：首项验收内容提交1d23f19d1dc89bd22b2f6d1a32541fd973d6405a已普通推送并独立核对精确远端HEAD。随后字节检查发现Git文本换行规范化使1份源文件和8份小证据的仓库blob与原始文件SHA不同；本地原件和服务器收回SHA始终相同。已在本任务源码/报告目录加入局部.gitattributes禁用文本转换，逐文件核验暂存blob与原摘要一致，保留此修正记录；未修改运行二进制或重放配置。
+
+14:31追加：源/证据字节保护提交b0f07859及其后续回执因GitHub HTTPS连续两次连接超时尚未同步；本地已保存、GitHub未同步该补充。首项验收内容1d23f19d此前已独立验证同步，两者不能混淆。实验第2项继续，网络恢复后先查最新远端祖先再普通推送，不重放或改服务。

@@ -1,5 +1,5 @@
 {
-  "status": "first_case_content_synced_exact_head",
+  "status": "local_saved_github_not_synced",
   "checked_utc": "2026-11-04T06:14:05.849697+00:00",
   "branch": "codex/pim-vecmat-20261028",
   "content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
@@ -103,5 +103,11 @@
     ]
   },
   "latest_verified_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
-  "note": "A following receipt commit also preserves exact source/evidence bytes against Git newline normalization."
+  "note": "A following receipt commit also preserves exact source/evidence bytes against Git newline normalization.",
+  "pending_since_commit": "b0f07859c1b49ab1753b5ca465ebf6b4d4e38e67",
+  "latest_attempts": [
+    "latest-head-verification.json",
+    "latest-head-verification-retry.json"
+  ],
+  "pending_reason": "2026-11-04 14:30 and 14:31 Beijing: GitHub HTTPS low speed/connect timeout; no push attempted without a fresh remote-head check. Replay is unaffected."
 }
