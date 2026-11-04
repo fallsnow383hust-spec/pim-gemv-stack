@@ -18,3 +18,5 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 当前独立验收2/14，第三项运行中；整组仍估计约6小时，21:00最终截止不变。此为两个正式ROI，不是16K小门禁，也不是整模型性能结论。各ROI及预热对照不能重复求和；新64GiB布局不与旧32GiB基线配对算加速比。观察覆盖缺口、未建模项及旧小模型严格数值失败保留，32B全CPU清单没有独立全流比较。
 
 [本轮报告](../../reports/qwen32b-replay-20261104/REPORT.md) · [入口窗口独立核验](../../reports/qwen32b-replay-20261104/accepted/entry-warm1/independent-audit.json) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/entry-warm1/resource-audit.json)。
+
+14:38同步：远端恢复连接后先核祖先，再普通推送到codex/pim-vecmat-20261028；独立ls-remote精确匹配内容提交8b50df5ecbcc5cfbbff20b64863e0557e7726118。此前待同步的b0f07859/c64eb985已随本次祖先链补齐，旧失败回执保留。

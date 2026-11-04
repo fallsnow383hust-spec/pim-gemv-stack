@@ -26,7 +26,7 @@
     "active": "layer-011-warm1"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "local_saved_pending_sync",
+  "publication_status": "content_synced_exact_head",
   "layout_ready": true,
   "last_progress": {
     "job": "layer-011-warm1",
@@ -43,7 +43,7 @@
   "continuation_authorization": "continuation-authorization.json",
   "updated_utc": "2026-11-04T06:37:36.529541+00:00",
   "latest_live_check": "live-check-1434.json",
-  "publication_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
+  "publication_content_commit": "8b50df5ecbcc5cfbbff20b64863e0557e7726118",
   "publication_receipt": "publication.json",
   "performance_result_scope": "two independently accepted ROI baselines; not whole model",
   "completed": [
@@ -53,6 +53,6 @@
   "completed_count": 2,
   "current_job": "layer-011-warm1",
   "first_case_audit": "accepted/layer-001-warm1/independent-audit.json",
-  "publication_verified_content_commit": "1d23f19d1dc89bd22b2f6d1a32541fd973d6405a",
-  "publication_pending_since_commit": "b0f07859c1b49ab1753b5ca465ebf6b4d4e38e67"
+  "publication_verified_content_commit": "8b50df5ecbcc5cfbbff20b64863e0557e7726118",
+  "publication_pending_since_commit": null
 }

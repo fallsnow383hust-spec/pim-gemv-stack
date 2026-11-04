@@ -23,3 +23,5 @@
 第1项layer-001-warm1已于14:16完成并独立验收，accepted/layer-001-warm1保存完整小证据及walk-events.bin；禁止重跑。每项完成后依次收回SHA匹配的新证据，核预算再收新walk，然后用experiments/qwen32b-replay/audit_completed.py <case目录> reports/qwen32b-replay-20261104/settings.json reports/qwen32b-replay-20261104/jobs.json独立核验。工具要求已有结果时不重复审核；完整输出另用collect_metrics.py导出。layout-acceptance.json为后续相同64GiB基线的固定比较身份；具体观察缺口见observer-coverage.json，不能把历史contract中的pending标签或新增统计误称为全部目标完成。最新日志docs/change-log/2026-11-04-qwen32b-first-replay-accepted.md。
 
 14:31 GitHub补充同步待办：首项内容1d23f19d已验证同步；字节保护b0f07859及后续回执因两次HTTPS连接失败仅本地保存。以HEAD、publication.json及latest-head-verification*.json为准，连接恢复后查远端祖先普通push再独立精确HEAD核验。此网络故障不影响正在进行的重放，不应重启任何实验进程。
+
+14:38已独立验收2/14项，layer-001-warm1与entry-warm1保留且不重跑；layer-011-warm1继续。新结果读CHECKPOINT/completed与实时进程，不使用旧段落的运行项作为现状。网络恢复后已补同步此前字节保护/失败回执及第二项验收，内容提交8b50df5ecbcc5cfbbff20b64863e0557e7726118独立远端精确核验通过，publication-second-case.json保存回执。
