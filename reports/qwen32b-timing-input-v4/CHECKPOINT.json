@@ -1,6 +1,6 @@
 {
   "status": "capture_running_before_first_marker",
-  "updated_utc": "2026-11-04T01:53:04Z",
+  "updated_utc": "2026-11-04T02:08:42.485934+00:00",
   "deadline_utc": "2026-11-04T09:32:00Z",
   "run_name": "qwen32b-timing-input-v4",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4",
@@ -26,5 +26,15 @@
   ],
   "next_action": "Monitor existing identities. After completed transport and clean native exit, existing frontend collects bounded evidence and audits once; preserve any failure without recapture.",
   "automation_id": "32b-11-4",
-  "monitor_interval_minutes": 10
+  "monitor_interval_minutes": 10,
+  "latest_server_identity": "capture-live-latest.json",
+  "latest_windows_identity": "windows-live-latest.json",
+  "latest_summary": {
+    "status": "running_before_first_marker",
+    "available_gib": 56.77272033691406,
+    "rss_gib": 6.802127838134766,
+    "swap_bytes": 0,
+    "marker_bytes": 0,
+    "failure_count": 0
+  }
 }

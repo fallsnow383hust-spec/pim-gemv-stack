@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-04T02:08:39.5543517Z",
+  "invocation": "73f43b3bb5634308988a78056e37a4f3",
+  "processes": [
+    {
+      "role": "receiver",
+      "pid": 10376,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py receive --service-stream",
+      "cim_utc_ticks": "639293538062311050",
+      "start_utc_ticks": "639293538062311054",
+      "parent": 11488,
+      "affinity": 4,
+      "rss": 23326720
+    },
+    {
+      "role": "ssh",
+      "pid": 44116,
+      "command": "ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -W 127.0.0.1:32837 pim-server",
+      "cim_utc_ticks": "639293538063290240",
+      "start_utc_ticks": "639293538063290242",
+      "parent": 10376,
+      "affinity": 4,
+      "rss": 13123584
+    }
+  ],
+  "frontend_identity_verified": true,
+  "task_python": [
+    {
+      "ProcessId": 10376,
+      "CommandLine": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/experiments/qwen32b-capture/timing_profile.py receive --service-stream"
+    }
+  ],
+  "transport_status": "receiving",
+  "streams": {}
+}

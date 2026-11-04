@@ -1,0 +1,44 @@
+{
+  "at": 1793758157.7018678,
+  "branch": "codex/pim-vecmat-20261028",
+  "local_head": "d327683f3b1dbd17013bf3a0ebf64b2721fc40ca",
+  "remote_before": "8eeb412b30124af272800794911047cbccd665d9",
+  "ancestor": {
+    "argv": [
+      "merge-base",
+      "--is-ancestor",
+      "8eeb412b30124af272800794911047cbccd665d9",
+      "d327683f3b1dbd17013bf3a0ebf64b2721fc40ca"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "commits": "d327683f3b1dbd17013bf3a0ebf64b2721fc40ca Record active 32B follow-up and pending GitHub synchronization\nc9451f3e4ed6cd03d59528eebf7815f90f7e4d60 Run authorized 32B capture with tested in-service stream transport\n1ba4815cb475300dfcec6c064384502fa46cc059 Preserve the exact swap-trigger sample before ending a capture\n",
+  "push": {
+    "argv": [
+      "-c",
+      "http.version=HTTP/1.1",
+      "push",
+      "origin",
+      "d327683f3b1dbd17013bf3a0ebf64b2721fc40ca:refs/heads/codex/pim-vecmat-20261028"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "To https://github.com/fallsnow383hust-spec/pim-gemv-stack.git\n   8eeb412b..d327683f  d327683f3b1dbd17013bf3a0ebf64b2721fc40ca -> codex/pim-vecmat-20261028\n"
+  },
+  "independent_ls_remote": {
+    "argv": [
+      "-c",
+      "http.version=HTTP/1.1",
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/codex/pim-vecmat-20261028"
+    ],
+    "exit": 0,
+    "stdout": "d327683f3b1dbd17013bf3a0ebf64b2721fc40ca\trefs/heads/codex/pim-vecmat-20261028\n",
+    "stderr": ""
+  },
+  "exact_head_verified": true
+}
