@@ -1,5 +1,5 @@
 {
-  "status": "new_fifth_case_local_saved_pending_publication",
+  "status": "local_saved_github_not_synced",
   "checked_utc": "2026-11-04T06:14:05.849697+00:00",
   "branch": "codex/pim-vecmat-20261028",
   "content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
@@ -111,10 +111,13 @@
   "latest_verified_utc": "2026-11-04T07:05:15.590124+00:00",
   "second_case_publication": "publication-second-case.json",
   "previous_pending_resolved_by": "c9b5eed1c1a1f856b438a91a7d519c34e77cd4de",
-  "latest_head_status": "new_case_changes_not_yet_committed",
-  "latest_head_commit": "15c7c67b44d3430370fd6ae66570b166e7b5b6e6",
-  "latest_head_receipt": "head-verification-fourth-receipt.json",
+  "latest_head_status": "local_saved_github_not_synced",
+  "latest_head_commit": "9563502a492f9c5f2df05ecb77f75675b5b572f7",
+  "latest_head_receipt": "publication-fifth-case.json",
   "third_case_publication": "publication-third-case.json",
   "latest_head_verified_utc": "2026-11-04T07:06:10.298943+00:00",
-  "fourth_case_publication": "publication-fourth-case.json"
+  "fourth_case_publication": "publication-fourth-case.json",
+  "fifth_case_publication": "publication-fifth-case.json",
+  "pending_since_commit": "9563502a492f9c5f2df05ecb77f75675b5b572f7",
+  "pending_reason": "15:24 GitHub HTTPS low-speed timeout on ls-remote; fifth result safely committed locally; replay unaffected."
 }

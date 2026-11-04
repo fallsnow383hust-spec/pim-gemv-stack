@@ -57,3 +57,5 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 第六项layer-064-warm1由原控制器自动运行；核验完整Linux /proc命令、start_ticks、PGID/SID、cgroup、CPU2/6以及原服务InvocationID、AS128GiB、无固定RAM上限和swap0。Windows原发送器双时间戳与第六项SSH身份匹配；第五项旧模拟器确已退出，现场无failure或guard-failure。离线审核与导出各执行一次，已完成项未重跑。5/14独立验收，原14项baseline、21:00授权和现有服务17:32硬截止不变。
 
 [第五项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-053-warm1/resource-audit.json)。继续保留部分覆盖说明：缺独立output-group聚合、驱逐唯一页/按角色再访、全部资源占用者因果边。请求/分组累计延迟不是净全局损失；本轮不含优化配对、旧32GiB加速比或数值认证，32B全CPU清单无独立全流比较。
+
+15:24第五项内容已本地提交9563502a492f9c5f2df05ecb77f75675b5b572f7；首次GitHub同步在ls-remote阶段因HTTPS低速超时失败，当时为“本地已保存、GitHub未同步”，未尝试force或合并。失败回执保留publication-fifth-case.json；后续连接恢复后的独立精确HEAD核验另存，实验继续不受影响。
