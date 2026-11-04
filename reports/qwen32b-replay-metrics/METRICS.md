@@ -67,3 +67,5 @@
 这不是 32B 性能数据，也没有重跑旧实验或扫描/hash 旧 trace/GGUF。32B 仍复用已验收真实输入，未修改模型、地址布局、窗口、硬件、Oracle、性能基线或数值门槛。参考实验的旧收益不移植给 32B；任何布局变化需新建匹配基线。
 
 参考：[当前侧边实验方案](../llm-tlb-conflict-burst/PLAN.md) · [原统一验收](../../experiments/stage541-layer-sampling/validate_case.py) · [MSHR 请求序列](../../experiments/qwen7b-mshr-layer5/analyze.py) · [拖尾](../../experiments/llm-layer5-promotion/timing.h) · [驱逐再访](../../experiments/llm-layer5-eviction/eviction.h) · [walker/步长](../../experiments/llm-paired-pages/walks.h)。
+
+12:44 同步：内容提交 b43b2cff1736442125ef963d11e25109f978495f 已在核对远端祖先后普通推送，独立 ls-remote 精确一致。此前 32B 输入验收 e08d5df5 和收尾 0c2a39d8 也包含在该提交祖先中并一并补同步。原网络失败记录保留，当前未启动性能重放。

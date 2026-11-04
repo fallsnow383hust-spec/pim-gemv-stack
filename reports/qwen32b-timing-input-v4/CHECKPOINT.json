@@ -24,7 +24,7 @@
     "formal timing matrix",
     "extending deadline automatically"
   ],
-  "next_action": "Experiment and monitor are closed. On later connectivity recovery, read current HEAD and current remote branch, verify ancestry, then ordinary push and independently verify exact HEAD. Do not restart computation or create another monitor.",
+  "next_action": "Capture, audit and monitor closeout are complete; their result commits are synchronized through b43b2cff1736442125ef963d11e25109f978495f. See reports/qwen32b-replay-metrics for later metric preparation. Do not restart capture/audit or create another monitor.",
   "automation_id": "32b-11-4",
   "monitor_interval_minutes": 10,
   "latest_server_identity": "server-closeout.json",
@@ -61,7 +61,8 @@
   "monitor_removal_pending": false,
   "monitor_status": "deleted_verified_absent",
   "monitor_removal_receipt": "automation-removal.json",
-  "publication_status": "local_saved_github_unsynced",
+  "publication_status": "synced_exact",
   "local_data_commit": "e08d5df5230d50996a0d1b63ae924f544d443508",
-  "last_verified_remote_head": "85ab09338142f02d07eab3b705d915652f8b5c88"
+  "last_verified_remote_head": "b43b2cff1736442125ef963d11e25109f978495f",
+  "publication_receipt": "../qwen32b-replay-metrics/publication.json"
 }

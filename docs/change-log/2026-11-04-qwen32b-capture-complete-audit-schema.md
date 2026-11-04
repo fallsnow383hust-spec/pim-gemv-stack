@@ -40,3 +40,5 @@
 GitHub 的最新查询先超时、后明确 443 连接失败，因此没有核验当前远端祖先，也没有推送最终结果，**本地已保存、GitHub 未同步**。之前独立精确核验的远端 85ab09338142f02d07eab3b705d915652f8b5c88 仅含先前进展。两次失败分别保存在 [查询超时](../../reports/qwen32b-timing-input-v4/publication-closeout-20261104.json) 和 [443 不可达](../../reports/qwen32b-timing-input-v4/publication-closeout-attempt2-20261104.json)，后续连接恢复应先核对当前 HEAD/远端祖先，再普通推送并独立精确核验。
 
 输入验收通过且两端任务均已退出，已通过应用工具删除 32b-11-4；再次核验返回不存在，自动化配置目录也不存在。[移除回执](../../reports/qwen32b-timing-input-v4/automation-removal.json)。本轮未再启动任何采集或审核，聊天未关闭或归档。收尾提交只包含本任务小日志/回执，CHANGELOG 其他任务的 8 行与工作区其他修改保持未暂存。
+
+12:44 同步恢复更正：GitHub 连接恢复，核对远端祖先后已普通推送；独立 ls-remote 精确确认 b43b2cff1736442125ef963d11e25109f978495f，其中包含最终验收 e08d5df5 与收尾 0c2a39d8。此前“本地已保存、GitHub 未同步”为当时状态，现已补同步，失败回执仍保留。监测继续保持已删除，无重新采集或审核。原始查询/推送回执见 reports/qwen32b-replay-metrics/publication.json。
