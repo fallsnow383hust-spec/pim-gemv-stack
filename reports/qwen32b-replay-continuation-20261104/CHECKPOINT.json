@@ -1,6 +1,6 @@
 {
-  "status": "deployed_waiting_user_sudo_authentication",
-  "updated_utc": "2026-11-04T09:51:45.186306+00:00",
+  "status": "continuation_deployed_user_sudo_session_ended_service_not_started",
+  "updated_utc": "2026-11-04T09:58:24.718925+00:00",
   "deadline_utc": "2026-11-04T13:00:00Z",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
   "unit": "pim-qwen32b-replay-cont1-20261104.service",
@@ -36,7 +36,7 @@
   "new_service_state": "not_found_at_1750",
   "original_stop_evidence": "../qwen32b-replay-20261104/deadline-evidence/collection.json",
   "clock_freshness_validation": "../qwen32b-replay-20261104/continuation-freshness-validation.json",
-  "publication_status": "local_saved_new_content_not_yet_synced",
+  "publication_status": "local_saved_github_not_synced_for_new_authentication_evidence",
   "monitor": "32b-replay-11-4",
   "do_not_repeat": [
     "prepare_continuation",
@@ -44,5 +44,10 @@
     "validated_cases",
     "existing_independent_audit",
     "old_gate"
-  ]
+  ],
+  "publication_content_commit": "8f5cb9fcd5e64d37753932900fc9c79502f98fd4",
+  "publication_receipt": "publication-authentication-precheck-failed.json",
+  "authentication_status": "session_ended_at_175139_service_not_started",
+  "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
+  "continuation_latest_identity": "reports/qwen32b-replay-continuation-20261104/identity-verification-1757.json"
 }

@@ -27,3 +27,11 @@
 64GiB 布局只能在同布局内比较，不能与旧 32GiB 基线计算 speedup。入口和第1层已有的预热配对差异分别为 -0.3872% 和 -0.3025%，只表示预热敏感性。observer 仍缺独立 output-group 聚合、驱逐唯一页/按角色再访和全部资源占用者因果边；请求延迟和 entry-cycles 不能等同于全局周期损失。旧小模型筛选保持通过、严格数值失败保留；32B 全 CPU 清单没有独立全流比较结论。
 
 本次修改与新现场目前本地保存，后续 GitHub 状态以 publication.json 的普通 push 和独立精确 HEAD 核验为准。原 9 项内容提交 `612217af26a89acbade8005f301b7434b2fad7e9` 已于 17:09 独立核验同步。
+
+
+17:57现场更正：17:50的认证连接现已结束。sudo日志确认同一认证进程3380736在17:51:39报告“conversation failed”和“auth could not identify password”，不能解释为用户输错密码。新服务仍not-found，controller.once/listener/运行失败均不存在，服务未曾启动；Windows无发送器或认证SSH残留，唯一waiter仍为原命令及双时间戳、CPU2。见authentication-ended-1756.json、windows-live-1755.json、identity-verification-1757.json。下一步由用户在自己的终端运行本目录start-continuation.cmd并完成sudo，原等待助手保持唯一，不重新部署或询问实验授权。原21:00截止不变，不能承诺等待后仍能做完5项。
+
+17:55普通push后独立ls-remote精确匹配8f5cb9fcd5e64d37753932900fc9c79502f98fd4，原截止证据、接续修正及部署记录已同步。此次认证结束的新现场另按publication回执同步，不能把旧17:50等待连接当成当前状态。
+
+
+18:00后同步追加：认证结束的新证据在远端祖先预检时遇到GitHub连接30秒超时，未执行该次push；本地已保存、GitHub未同步。此前8f5cb9fc内容仍是已独立核验的同步状态，不能据此声称后续认证证据也已同步。新失败回执publication-authentication-precheck-failed.json保留，连接恢复后先核远端关系再普通补推。

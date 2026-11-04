@@ -113,3 +113,6 @@ entry/4层预热于16:22:36完成464,252条CPU测量指令、0条PIM，测量1,9
 原deadline于17:32:00.860触发，未完成的layer-011-warm4于17:32:01.815保存真实失败，模拟器-15、Windows发送器随后BrokenPipe。触发时整机可用内存和磁盘分别50,547,212,288/54,228,492,288字节、swap=0；两端旧任务进程及监听已退出，不是RAM停机。原partial walker 15,867,904字节及失败保留，18份小证据收回核SHA；9项validated结果没有重跑。详见deadline-evidence/collection.json和两端deadline快照。
 
 首次准备因跨主机约0.31秒时钟差在创建新目录前拒绝；修正为本机收到实时SSH回执的时刻核对新鲜度，保持绝对截止与其他准入条件，25项离线测试通过。仅原剩余5项已部署独立cont1根，11份小文件两端SHA独立通过，唯一Hidden waiter已核验。非交互sudo要求本人认证，17:46直接CMD认证SSH已连接；17:50新服务仍未启动，实际start_service/sudo进程在等待输入。没有重复部署、等待助手或实验授权。后续以[接续报告](../qwen32b-replay-continuation-20261104/REPORT.md)和新CHECKPOINT为准，原服务不重启，21:00最终截止不变。
+
+
+17:57更新：新cont1的sudo认证会话已结束，服务没有启动，只有原唯一等待助手仍在。不是模拟器或内存失败。请以后续接续目录CHECKPOINT/MONITOR和authentication-ended-1756.json为准；部署、原截止证据与修正提交8f5cb9fc于17:55已独立同步。

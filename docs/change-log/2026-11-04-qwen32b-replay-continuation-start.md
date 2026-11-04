@@ -17,3 +17,11 @@
 [接续报告](../../reports/qwen32b-replay-continuation-20261104/REPORT.md) · [旧截止证据](../../reports/qwen32b-replay-20261104/deadline-evidence/collection.json) · [25项验证](../../reports/qwen32b-replay-20261104/continuation-freshness-validation.json) · [部署独立核验](../../reports/qwen32b-replay-continuation-20261104/deployment-independent-check.json)
 
 原9项提交612217af26a89acbade8005f301b7434b2fad7e9已独立远端核验。本次新修改及退出/接续证据先保存本地，普通提交/推送与精确远端HEAD结果以本目录publication回执为准；不包含密钥、大输入或其他任务CHANGELOG改动。
+
+
+17:57现场更正：17:50的认证连接现已结束。sudo日志确认同一认证进程3380736在17:51:39报告“conversation failed”和“auth could not identify password”，不能解释为用户输错密码。新服务仍not-found，controller.once/listener/运行失败均不存在，服务未曾启动；Windows无发送器或认证SSH残留，唯一waiter仍为原命令及双时间戳、CPU2。见authentication-ended-1756.json、windows-live-1755.json、identity-verification-1757.json。下一步由用户在自己的终端运行本目录start-continuation.cmd并完成sudo，原等待助手保持唯一，不重新部署或询问实验授权。原21:00截止不变，不能承诺等待后仍能做完5项。
+
+17:55普通push后独立ls-remote精确匹配8f5cb9fcd5e64d37753932900fc9c79502f98fd4，原截止证据、接续修正及部署记录已同步。此次认证结束的新现场另按publication回执同步，不能把旧17:50等待连接当成当前状态。
+
+
+18:00后同步追加：认证结束的新证据在远端祖先预检时遇到GitHub连接30秒超时，未执行该次push；本地已保存、GitHub未同步。此前8f5cb9fc内容仍是已独立核验的同步状态，不能据此声称后续认证证据也已同步。新失败回执publication-authentication-precheck-failed.json保留，连接恢复后先核远端关系再普通补推。

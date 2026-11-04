@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-11-04T09:58:24.718925+00:00",
+  "status": "same_single_waiter_alive_no_sender_or_service_auth_session_ended",
+  "waiter_actual": {
+    "pid": 28420,
+    "parent": 39628,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/reports/qwen32b-replay-continuation-20261104/wait_service.py",
+    "creation_ticks": "639293819809866100",
+    "start_ticks": "639293819809866101",
+    "affinity": 4
+  },
+  "windows_receipt": "windows-live-1755.json",
+  "server_receipt": "authentication-ended-1756.json",
+  "sudo_messages": [
+    "pam_unix(sudo:auth): conversation failed",
+    "pam_unix(sudo:auth): auth could not identify password for [xfy]"
+  ],
+  "sudo_event_utc": "2026-11-04T09:51:39.390697+00:00",
+  "no_new_controller_once": true,
+  "no_runtime_failure": true,
+  "action": "User reruns start-continuation.cmd in own terminal and completes sudo; no second waiter, no new experiment authorization"
+}

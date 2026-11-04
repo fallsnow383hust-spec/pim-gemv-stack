@@ -19,3 +19,8 @@ memory.high/max=max，RSS 只观察；不恢复 8GiB RAM 停机。swap.max/curre
 输入完整、性能和旧严格数值失败分报；本轮是64GiB新基线，不能拿旧32GiB布局算speedup。observer-coverage 的独立 output-group、驱逐唯一页/按角色再访、全部资源占用者因果边缺口仍保留，不重复重放补不存在的证据。32B 全CPU清单没有独立全流比较；请求/entry延迟和不等于净全局周期。
 
 非截止失败先保存触发样本及真实身份，只处置本任务已核验进程，不自动重试。21:00 后不再计算，只保存结果/失败/partial 和退出。按 AGENTS 更新本报告、checkpoint 和 dated log；分支 codex/pim-vecmat-20261028，只暂存本任务小文件，排除秘密、大输入、CHANGELOG其他8行。查远端祖先后普通 push，独立 ls-remote 精确 HEAD 才算同步，失败如实写本地已保存/GitHub未同步。原9项内容612217af已同步；当前新内容看publication。全部完成或明确终止且两端无残留、报告和同步状态保存后，删除监测32b-replay-11-4，不关闭/归档聊天。正常无有意义变化安静，仅阶段完成、新故障、同步完成或必需用户操作通知。
+
+
+17:57现场更正：17:50的认证连接现已结束。sudo日志确认同一认证进程3380736在17:51:39报告“conversation failed”和“auth could not identify password”，不能解释为用户输错密码。新服务仍not-found，controller.once/listener/运行失败均不存在，服务未曾启动；Windows无发送器或认证SSH残留，唯一waiter仍为原命令及双时间戳、CPU2。见authentication-ended-1756.json、windows-live-1755.json、identity-verification-1757.json。下一步由用户在自己的终端运行本目录start-continuation.cmd并完成sudo，原等待助手保持唯一，不重新部署或询问实验授权。原21:00截止不变，不能承诺等待后仍能做完5项。
+
+17:55普通push后独立ls-remote精确匹配8f5cb9fcd5e64d37753932900fc9c79502f98fd4，原截止证据、接续修正及部署记录已同步。此次认证结束的新现场另按publication回执同步，不能把旧17:50等待连接当成当前状态。
