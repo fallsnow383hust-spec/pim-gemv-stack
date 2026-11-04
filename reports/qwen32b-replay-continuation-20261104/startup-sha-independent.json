@@ -1,0 +1,57 @@
+{
+  "at": 1793788545.2237496,
+  "runtime": {
+    "controller.py": {
+      "bytes": 9909,
+      "sha256": "6ea1a47ca65fac4c75825dd05abb3fb2c7e802c11f4ba50e79defe784a5b2788"
+    },
+    "send.py": {
+      "bytes": 6846,
+      "sha256": "ee1a131ae09d975a45a6c19028854aa9810477cb1c1cec1f0edc5439a6bebee6"
+    },
+    "start_service.py": {
+      "bytes": 1378,
+      "sha256": "aa12593fe299598883fd81f949da419224c4696eed17414c9293e44101522918"
+    },
+    "wait_service.py": {
+      "bytes": 3979,
+      "sha256": "088b07fcf3ee2e2208e1429b46870ccdd04d4f15a785c46d9e22f58be007d3fb"
+    },
+    "continuation_contract.py": {
+      "bytes": 13184,
+      "sha256": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff"
+    },
+    "settings.json": {
+      "bytes": 39732,
+      "sha256": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482"
+    },
+    "jobs.json": {
+      "bytes": 31593,
+      "sha256": "4b3d86871d3d0aec0d92eb1c0b95828f3578827e78ec14581ca6158de0d494b7"
+    },
+    "continuation.json": {
+      "bytes": 217708,
+      "sha256": "5ace13c94792beeec92a96e2f1b0404739b46cc65fc05a6aa32221c4f099cfa7"
+    },
+    "gate-verification.json": {
+      "bytes": 4672,
+      "sha256": "f42784be78a877d381cb9f674d68d8ce6af8ba8ff570db6d8d4c0cbc27ce77b4"
+    },
+    "build.json": {
+      "bytes": 733,
+      "sha256": "eab69b4794396d912bf62e306a926df85167eeae2d2e491facf2875a401ea634"
+    },
+    "validate_case.py": {
+      "bytes": 4377,
+      "sha256": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372"
+    }
+  },
+  "simulator": {
+    "pid": 3457651,
+    "start_ticks": 199899189,
+    "exe": "/memfd:qwen32b-replay (deleted)",
+    "bytes": 2702416,
+    "sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+    "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-011-warm4/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-011-warm4/output.json "
+  }
+}

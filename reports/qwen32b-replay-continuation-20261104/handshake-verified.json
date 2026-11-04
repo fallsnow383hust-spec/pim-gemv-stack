@@ -1,0 +1,38 @@
+{
+  "status": "verified",
+  "listener": {
+    "port": 17737,
+    "controller": {
+      "pid": 3457568,
+      "start_ticks": 199898894,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/controller.py ",
+      "pgid": 3457568,
+      "sid": 3457568,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n"
+    },
+    "deadline": 1793797200.0,
+    "at": 1793788185.2627666
+  },
+  "actual": {
+    "pid": 3457568,
+    "start_ticks": 199898894,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/controller.py ",
+    "pgid": 3457568,
+    "sid": 3457568,
+    "affinity": [
+      2
+    ],
+    "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n"
+  },
+  "limits": {
+    "memory.high": "max",
+    "memory.max": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  },
+  "unit": "ActiveState=active\nInvocationID=17f95743b37749929bada41e121e999e\nMainPID=3457568\n",
+  "at": 1793788186.2336602
+}

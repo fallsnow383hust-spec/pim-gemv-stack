@@ -41,12 +41,14 @@
   "global_page_count": 15652692,
   "system_unit": "pim-qwen32b-replay-cont1-20261104.service",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
-  "new_admin_authentication": "session_ended_without_completion_user_terminal_authentication_required",
+  "new_admin_authentication": "completed_observed_system_service_running",
   "runtime_sha256": {
     "controller.py": "6ea1a47ca65fac4c75825dd05abb3fb2c7e802c11f4ba50e79defe784a5b2788",
     "send.py": "ee1a131ae09d975a45a6c19028854aa9810477cb1c1cec1f0edc5439a6bebee6",
     "start_service.py": "aa12593fe299598883fd81f949da419224c4696eed17414c9293e44101522918",
     "wait_service.py": "088b07fcf3ee2e2208e1429b46870ccdd04d4f15a785c46d9e22f58be007d3fb",
     "continuation_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff"
-  }
+  },
+  "observed_invocation_id": "17f95743b37749929bada41e121e999e",
+  "authentication_observed_evidence": "identity-verification-1836.json"
 }

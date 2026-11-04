@@ -38,3 +38,12 @@
 
 
 18:13同步接续：独立ls-remote恢复，远端精确为8f5cb9fcd5e64d37753932900fc9c79502f98fd4，确认是本地1a0dd3d3的祖先，准备普通补推认证结束及超时证据。18:03与18:13两次现场均核验同一完整命令、CIM/StartTime ticks及CPU2等待助手；新服务仍未启动，无新once/失败或发送残留。未重开认证窗口、服务或任何实验。实际推送和精确HEAD结果另存publication回执，原失败记录不覆盖。
+
+
+## 18:29接续启动，18:36独立核验通过
+
+用户认证后的新system.slice服务已运行，InvocationID为17f95743b37749929bada41e121e999e。原唯一waiter自动启动sender，18:29:48开始layer-011-warm4；没有重开认证窗口、重复部署/启动或再询问实验授权。原9项保留，剩余清单固定5项。当前控制器3457568/start_ticks199898894/CPU2，模拟器3457651/start_ticks199899189/CPU6；Windows waiter28420、sender26312和SSH15668均按完整命令、CIM CreationDate和StartTime分别ticks核验。此为时点身份，后续PID只定位。
+
+实际/proc完整命令、PGID/SID、system.slice、xfy、CPU及AS128GiB独立核对通过，memory.high/max=max、swap.max/current及两进程VmSwap=0，主机可用50,810,884,096字节、磁盘55,339,978,752字节。任务RSS仅观察，没有8GiB停机。初始launch.json读到exec瞬间空cmdline，保留原文件；同PID/start_ticks现有完整命令，实际memfd可执行文件SHA与冻结081e0425完整值相同，11份新部署小文件SHA也通过。证据见identity-verification-1836.json、startup-sha-independent.json、startup-evidence/collection.json及windows-live-identity.json。
+
+18:36已发送700万/40471856条，仅是输入传输进度，不代表退休或验收。尚无本case完整结果，不提前审核；总完成仍9/14。绝对截止仍2026-11-04T13:00:00Z，运行中的controller/send和systemd均使用本次21:00范围，不能重置。后续以实时active/result/identity为准，原17:50/18:13等等待状态仅是历史。详情见[接续运行日志](../../docs/change-log/2026-11-04-qwen32b-replay-continuation-running.md)。

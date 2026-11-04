@@ -1,12 +1,8 @@
 {
-  "status": "remote_connection_recovered_ordinary_sync_pending",
-  "checked_utc": "2026-11-04T10:14:14.157012+00:00",
+  "status": "new_running_evidence_local_pending_sync",
+  "at": "2026-11-04T10:41:52.453231+00:00",
   "branch": "codex/pim-vecmat-20261028",
-  "remote_verified_ancestor": "8f5cb9fcd5e64d37753932900fc9c79502f98fd4",
-  "pending_local_content": "1a0dd3d322f9d550955e1963d4a1d1b49d7b22e4",
-  "precheck": "publication-precheck-1813.json",
-  "prior_timeouts_preserved": [
-    "publication-authentication-precheck-failed.json",
-    "publication-precheck-1803.json"
-  ]
+  "last_verified_head": "d8cb37196ddb685dd3236ee49f55a7b806bee26c",
+  "precheck": "publication-running-precheck.json",
+  "scope": "observed authorized continuation start, actual process identity and small executable/runtime SHA"
 }

@@ -58,3 +58,6 @@
 
 
 17:57更新：新cont1的sudo认证会话已结束，服务没有启动，只有原唯一等待助手仍在。不是模拟器或内存失败。请以后续接续目录CHECKPOINT/MONITOR和authentication-ended-1756.json为准；部署、原截止证据与修正提交8f5cb9fc于17:55已独立同步。
+
+
+18:36接续更新：cont1系统服务已于18:29启动并独立核验，唯一原等待助手自动发送layer-011-warm4，仍9/14已验收。新InvocationID17f95743b37749929bada41e121e999e，实际完整身份/CPU/cgroup/swap/AS和小可执行文件SHA通过；原服务与已完成项不重启。当前状态和后续合同见../qwen32b-replay-continuation-20261104/CHECKPOINT.json、MONITOR.md及新接续运行日志。21:00最终截止不变。

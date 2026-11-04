@@ -1,5 +1,5 @@
 {
-  "status": "continuation_deployed_user_sudo_session_ended_service_not_started",
+  "status": "original_deadline_stopped_continuation_running",
   "performance_result_available": true,
   "first_job": "layer-001-warm1",
   "jobs_total": 14,
@@ -41,7 +41,7 @@
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T09:58:24.718925+00:00",
+  "updated_utc": "2026-11-04T10:38:58.139081+00:00",
   "latest_live_check": "deadline-server-1732.json",
   "publication_content_commit": "8f5cb9fcd5e64d37753932900fc9c79502f98fd4",
   "publication_receipt": "publication.json",
@@ -87,5 +87,7 @@
   "continuation_checkpoint": "../qwen32b-replay-continuation-20261104/CHECKPOINT.json",
   "authentication_status": "session_ended_at_175139_service_not_started",
   "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
-  "continuation_latest_identity": "reports/qwen32b-replay-continuation-20261104/identity-verification-1757.json"
+  "continuation_latest_identity": "reports/qwen32b-replay-continuation-20261104/identity-verification-1757.json",
+  "continuation_current_job": "layer-011-warm4",
+  "continuation_invocation_id": "17f95743b37749929bada41e121e999e"
 }
