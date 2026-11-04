@@ -119,3 +119,6 @@ entry/4层预热于16:22:36完成464,252条CPU测量指令、0条PIM，测量1,9
 
 
 18:36接续更新：cont1系统服务已于18:29启动并独立核验，唯一原等待助手自动发送layer-011-warm4，仍9/14已验收。新InvocationID17f95743b37749929bada41e121e999e，实际完整身份/CPU/cgroup/swap/AS和小可执行文件SHA通过；原服务与已完成项不重启。当前状态和后续合同见../qwen32b-replay-continuation-20261104/CHECKPOINT.json、MONITOR.md及新接续运行日志。21:00最终截止不变。
+
+
+19:10接续验收更新：第11层/4层预热已独立通过，旧9项与本项并集10/14。29,571,066周期，比同层1层预热增加0.0398724%，仅是预热敏感性；243,756条walker、1902资源样本和全部字段已核对。第32层自动继续，四项剩余，21:00最终截止不变。新证据和实时状态见[接续报告](../qwen32b-replay-continuation-20261104/REPORT.md)、acceptance-layer011.json及新CHECKPOINT。

@@ -1,0 +1,60 @@
+{
+  "files": {
+    "job.json": {
+      "bytes": 5875,
+      "sha256": "6f70ab399b09832d04278a77a716665c0709891d68f85404e9aba0e8163dc205"
+    },
+    "config.json": {
+      "bytes": 4910,
+      "sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2"
+    },
+    "producer.json": {
+      "bytes": 390,
+      "sha256": "187f63d67f7d5bf92defc87d8cc25d9e45f10efe712fc6c09c593a4a6ab2fd06"
+    },
+    "output.json": {
+      "bytes": 354760,
+      "sha256": "bb9d62000d69cb93ed131fbe484ad40ddf5b3af746a5c48abb24ccaaddeb4baa"
+    },
+    "observer.json": {
+      "bytes": 831941,
+      "sha256": "94d2dbcb6d6a5d6689191d6e1092a011b21ab6eee0b4e33213d199fd302a1ef3"
+    },
+    "metrics.json": {
+      "bytes": 1438,
+      "sha256": "9caf7e1a435c08fd7b530fe65fb09ca537bdbd2b8a12a6e53dcd33aa66b2a4e5"
+    },
+    "launch.json": {
+      "bytes": 206,
+      "sha256": "75b12859d5a4cd1abe141d28192668831873022b7a2ddd96a6f5b21e7f1073d3"
+    },
+    "result.json": {
+      "bytes": 9240,
+      "sha256": "60c38def110201425696e662f84b66f0c0169873bfca19b73aaa4b0d16640581"
+    },
+    "sha256.json": {
+      "bytes": 689,
+      "sha256": "0a163bdafaf0056bf71bb59b4b95a3efc5cdc80a504f737950dc4d117758c607"
+    },
+    "bands.txt": {
+      "bytes": 1844,
+      "sha256": "157615798f6a31f48447dce94bcb82eee3771376ddaef81eee7726adcb38608f"
+    },
+    "sim.log": {
+      "bytes": 84989,
+      "sha256": "c64e72fca5c8b86ff1918e99c3a9ab6f989dc1144c4ea1d6222a9ce0ec56ac5b"
+    },
+    "resources.jsonl": {
+      "bytes": 375817,
+      "sha256": "8ec7ab9126167700060c3f9d3808f9fa52563c161f1090d4e3f9a3a5d838c501"
+    }
+  },
+  "resource_filter": {
+    "source": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/resources.jsonl",
+    "snapshot_bytes": 443543,
+    "active_equals": "layer-011-warm4",
+    "started_utc": 1793788188.0823495,
+    "ended_utc": 1793790091.6691647,
+    "rows": 1902
+  }
+}

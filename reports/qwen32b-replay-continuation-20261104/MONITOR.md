@@ -36,3 +36,16 @@ memory.high/max=max，RSS 只观察；不恢复 8GiB RAM 停机。swap.max/curre
 实际/proc完整命令、PGID/SID、system.slice、xfy、CPU及AS128GiB独立核对通过，memory.high/max=max、swap.max/current及两进程VmSwap=0，主机可用50,810,884,096字节、磁盘55,339,978,752字节。任务RSS仅观察，没有8GiB停机。初始launch.json读到exec瞬间空cmdline，保留原文件；同PID/start_ticks现有完整命令，实际memfd可执行文件SHA与冻结081e0425完整值相同，11份新部署小文件SHA也通过。证据见identity-verification-1836.json、startup-sha-independent.json、startup-evidence/collection.json及windows-live-identity.json。
 
 18:36已发送700万/40471856条，仅是输入传输进度，不代表退休或验收。尚无本case完整结果，不提前审核；总完成仍9/14。绝对截止仍2026-11-04T13:00:00Z，运行中的controller/send和systemd均使用本次21:00范围，不能重置。后续以实时active/result/identity为准，原17:50/18:13等等待状态仅是历史。详情见[接续运行日志](../../docs/change-log/2026-11-04-qwen32b-replay-continuation-running.md)。
+
+
+## 19:01第十项完成，19:10独立验收通过
+
+layer-011-warm4于19:01:31正常完成，宿主耗时1903.59秒。模拟器与发送SSH均退出0，producer complete，两端归一化内容摘要一致。新小证据与31,200,768字节walker的两端SHA核对后，只执行了一次离线审核：8,094,371条测量指令、476,160条PIM、29,571,066周期；5480行GEMV/轮次/角色计数、45组精确直方图、243,756条walker的唯一ID和时间戳交叉核对通过。27组统计中的14,815个原始字段及56项派生比率全部导出。输出SHA为bb9d62000d69cb93ed131fbe484ad40ddf5b3af746a5c48abb24ccaaddeb4baa。
+
+1902份资源样本均通过：最大任务RSS16,838,893,568字节只观察，最小整机可用44,666,548,224字节、磁盘55,306,887,168字节，swap为0；最大采样间隔1.0052秒，不声称覆盖间隙。收回前保守预算7,392,440,769字节，小于8GiB，包含原保留输入、旧两端walker、原partial15,867,904字节、新服务walker、待收副本与256MiB余量；未扫描旧trace/GGUF。证据见accepted/layer-011-warm4、walker-budget-layer011-1907.json及acceptance-layer011.json。
+
+第11层同测量窗口、指令/PIM数量、binary、config、MMU及64GiB布局的1/4层预热对照为29,559,280与29,571,066周期，增加11,786周期（+0.0398724%）。保留这一增加，只称预热敏感性，不是PIM优化收益。输入完整、性能与旧数值失败仍分报；observer部分覆盖及32B全CPU无独立全流比较的边界不变。
+
+原控制器自动进入layer-032-warm4，当前总计10/14。旧第11层模拟器和SSH已退出；第32层模拟器3458726/start_ticks200089580、CPU6及SSH52820的完整命令、双时间戳、资源均独立核对，新memfd可执行文件SHA仍与冻结值一致。原launch捕获的exec瞬间空cmdline保留，以完整实际身份补证，不重启或重新审核。第32/53/64层及head_tail的4层预热仍由同一控制器顺序执行，禁止重跑已验收项。
+
+按此完成项的31.73分钟及剩余输入条数线性外推，全部结束约21:10；该估计没有把emitted当作退休进度，后续吞吐和验收仍有不确定性。最终授权仍21:00，不延长、不保证剩余4项全完成，到期保存结果及partial。新日志及本项证据的GitHub状态以publication.json精确HEAD回执为准。

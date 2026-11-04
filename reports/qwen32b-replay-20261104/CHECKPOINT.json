@@ -26,7 +26,7 @@
     "active": "layer-011-warm4"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "content_8f5cb9fc_verified_new_auth_evidence_pending_sync",
+  "publication_status": "latest_continuation_result_pending_sync_see_continuation_publication",
   "layout_ready": true,
   "last_progress": {
     "job": "layer-011-warm4",
@@ -41,11 +41,11 @@
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T10:38:58.139081+00:00",
+  "updated_utc": "2026-11-04T11:11:48.383656+00:00",
   "latest_live_check": "deadline-server-1732.json",
   "publication_content_commit": "8f5cb9fcd5e64d37753932900fc9c79502f98fd4",
   "publication_receipt": "publication.json",
-  "performance_result_scope": "nine ROI baselines independently accepted; entry and layer-001 warmup pairs matched; remaining five warm4 cases pending; not whole model",
+  "performance_result_scope": "ten ROI baselines independently accepted; entry/layer-001/layer-011 warmup pairs; four continuation cases remain; not whole model",
   "completed": [
     "layer-001-warm1",
     "entry-warm1",
@@ -66,7 +66,7 @@
   "publication_attempt_receipt": "publication-ninth-case.json",
   "publication_attempt_commit": "612217af26a89acbade8005f301b7434b2fad7e9",
   "continuation_preparation": {
-    "status": "deployed_awaiting_user_sudo",
+    "status": "deployed_and_running_remaining_only",
     "tests_passed": 25,
     "validation": "continuation-freshness-validation.json",
     "deployed": "reports/qwen32b-replay-continuation-20261104/deployment-independent-check.json",
@@ -85,9 +85,34 @@
   "deadline_evidence": "deadline-evidence/collection.json",
   "continuation_report": "../qwen32b-replay-continuation-20261104/REPORT.md",
   "continuation_checkpoint": "../qwen32b-replay-continuation-20261104/CHECKPOINT.json",
-  "authentication_status": "session_ended_at_175139_service_not_started",
+  "authentication_status": "completed_service_running_since_182945",
   "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
-  "continuation_latest_identity": "reports/qwen32b-replay-continuation-20261104/identity-verification-1757.json",
-  "continuation_current_job": "layer-011-warm4",
-  "continuation_invocation_id": "17f95743b37749929bada41e121e999e"
+  "continuation_latest_identity": "../qwen32b-replay-continuation-20261104/identity-verification-1907.json",
+  "continuation_current_job": "layer-032-warm4",
+  "continuation_invocation_id": "17f95743b37749929bada41e121e999e",
+  "completed_original": [
+    "layer-001-warm1",
+    "entry-warm1",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "head_tail-warm1",
+    "entry-warm4",
+    "layer-001-warm4"
+  ],
+  "completed_union": [
+    "layer-001-warm1",
+    "entry-warm1",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "head_tail-warm1",
+    "entry-warm4",
+    "layer-001-warm4",
+    "layer-011-warm4"
+  ],
+  "total_completed_union": 10,
+  "latest_continuation_acceptance": "../qwen32b-replay-continuation-20261104/acceptance-layer011.json"
 }

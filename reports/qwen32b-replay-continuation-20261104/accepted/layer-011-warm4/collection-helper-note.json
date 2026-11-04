@@ -1,0 +1,8 @@
+{
+  "scope": "local evidence collection only",
+  "first_attempt": "CPU affinity WinAPI call rejected before any transfer process or partial file was created",
+  "cause": "ctypes default handle signature did not preserve Windows HANDLE width",
+  "correction": "explicit HANDLE restype and argtypes and size_t affinity mask in the one-off helper",
+  "successful_attempt": "CPU2 transfer completed and SHA matched",
+  "experiment_modified_or_replayed": false
+}

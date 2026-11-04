@@ -1,0 +1,143 @@
+{
+  "at": 1793789129.885223,
+  "unit": "LoadState=loaded\nActiveState=active\nSubState=running\nInvocationID=17f95743b37749929bada41e121e999e\nMainPID=3457568\nControlGroup=/system.slice/pim-qwen32b-replay-cont1-20261104.service\nLimitAS=137438953472\nUser=xfy\n",
+  "files": {
+    "listener.json": {
+      "port": 17737,
+      "controller": {
+        "pid": 3457568,
+        "start_ticks": 199898894,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/controller.py ",
+        "pgid": 3457568,
+        "sid": 3457568,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n"
+      },
+      "deadline": 1793797200.0,
+      "at": 1793788185.2627666
+    },
+    "active.json": {
+      "status": "running",
+      "job": "layer-011-warm4",
+      "started": 1793788188.0823495,
+      "simulator": {
+        "pid": 3457651,
+        "start_ticks": 199899189,
+        "command": "",
+        "pgid": 3457651,
+        "sid": 3457651,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n"
+      }
+    },
+    "completed.json": null,
+    "failure.json": null,
+    "guard-failure.json": null,
+    "result.json": null,
+    "resources-current.json": {
+      "at": 1793789129.5792766,
+      "available": 50813718528,
+      "rss": 10706325504,
+      "swap": 0,
+      "cgroup_current": 10712977408,
+      "disk_free": 55339728896,
+      "pids": [
+        3457568,
+        3457651
+      ],
+      "active": "layer-011-warm4"
+    }
+  },
+  "cases": {
+    "layer-011-warm4": {
+      "exists": true,
+      "result": null,
+      "producer": null,
+      "launch": {
+        "pid": 3457651,
+        "start_ticks": 199899189,
+        "command": "",
+        "pgid": 3457651,
+        "sid": 3457651,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n"
+      }
+    },
+    "layer-032-warm4": {
+      "exists": false,
+      "result": null,
+      "producer": null,
+      "launch": null
+    },
+    "layer-053-warm4": {
+      "exists": false,
+      "result": null,
+      "producer": null,
+      "launch": null
+    },
+    "layer-064-warm4": {
+      "exists": false,
+      "result": null,
+      "producer": null,
+      "launch": null
+    },
+    "head_tail-warm4": {
+      "exists": false,
+      "result": null,
+      "producer": null,
+      "launch": null
+    }
+  },
+  "processes": [
+    {
+      "pid": 3457568,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/controller.py ",
+      "start_ticks": 199898894,
+      "state": "S",
+      "user_ticks": 4344,
+      "system_ticks": 496,
+      "pgid": 3457568,
+      "sid": 3457568,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n",
+      "status": "Name:\tpython3\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t3457568\nNgid:\t0\nPid:\t3457568\nPPid:\t1\nTracerPid:\t0\nUid:\t1001\t1001\t1001\t1001\nGid:\t1001\t1001\t1001\t1001\nFDSize:\t1024\nGroups:\t27 100 1001 \nNStgid:\t3457568\nNSpid:\t3457568\nNSpgid:\t3457568\nNSsid:\t3457568\nKthread:\t0\nVmPeak:\t  251508 kB\nVmSize:\t  185988 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   29652 kB\nVmRSS:\t   29652 kB\nRssAnon:\t   17304 kB\nRssFile:\t   12348 kB\nRssShmem:\t       0 kB\nVmData:\t   35052 kB\nVmStk:\t     132 kB\nVmExe:\t    3608 kB\nVmLib:\t    7184 kB\nVmPTE:\t     136 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t3\nSigQ:\t0/250885\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t000000,00000004\nCpus_allowed_list:\t2\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1915\nnonvoluntary_ctxt_switches:\t6\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+      "exe": "/usr/bin/python3.14"
+    },
+    {
+      "pid": 3457651,
+      "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-011-warm4/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-011-warm4/output.json ",
+      "start_ticks": 199899189,
+      "state": "R",
+      "user_ticks": 89198,
+      "system_ticks": 1049,
+      "pgid": 3457651,
+      "sid": 3457651,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n",
+      "status": "Name:\t5\nUmask:\t0022\nState:\tR (running)\nTgid:\t3457651\nNgid:\t0\nPid:\t3457651\nPPid:\t3457568\nTracerPid:\t0\nUid:\t1001\t1001\t1001\t1001\nGid:\t1001\t1001\t1001\t1001\nFDSize:\t64\nGroups:\t27 100 1001 \nNStgid:\t3457651\nNSpid:\t3457651\nNSpgid:\t3457651\nNSsid:\t3457651\nKthread:\t0\nVmPeak:\t18577204 kB\nVmSize:\t10429260 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t16528140 kB\nVmRSS:\t10425744 kB\nRssAnon:\t10420088 kB\nRssFile:\t    4056 kB\nRssShmem:\t    1600 kB\nVmData:\t10420008 kB\nVmStk:\t     204 kB\nVmExe:\t    1976 kB\nVmLib:\t    4220 kB\nVmPTE:\t   20456 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/250885\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t000000,00000040\nCpus_allowed_list:\t6\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1692\nnonvoluntary_ctxt_switches:\t9277\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+      "exe": "/memfd:qwen32b-replay (deleted)"
+    }
+  ],
+  "cgroup": {
+    "memory.high": "max",
+    "memory.max": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0",
+    "memory.current": "10713206784",
+    "cgroup.procs": "3457568\n3457651"
+  },
+  "host_available": 50798043136,
+  "disk_free": 55339724800
+}

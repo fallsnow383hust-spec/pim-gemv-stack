@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-04T10:59:12.073340+00:00",
+  "status": "running_same_full_identities_no_new_completion_or_failure",
+  "server": "live-check-1858.json",
+  "windows": "windows-live-1854.json",
+  "identity_baselines": [
+    "identity-verification-1836.json",
+    "windows-live-identity.json"
+  ],
+  "active": "layer-011-warm4",
+  "new_validated": [],
+  "host_available": 50799927296,
+  "disk_free": 55325306880,
+  "rss_observed": 10706325504,
+  "swap": 0,
+  "progress": {
+    "job": "layer-011-warm4",
+    "emitted": 38100000,
+    "expected": 40471856,
+    "seconds": 1763.2349999998696,
+    "plain_bytes": 13806027707,
+    "wire_bytes": 846024570,
+    "at": 1793789950.453406
+  },
+  "progress_semantics": "input emitted only, not retired or validated",
+  "publication": "latest monitor saved locally; existing content synchronization proof remains publication-running.json"
+}
