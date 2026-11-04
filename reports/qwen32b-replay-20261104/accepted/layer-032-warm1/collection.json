@@ -1,0 +1,68 @@
+{
+  "status": "all_new_evidence_received_sha_verified",
+  "collected_utc": "2026-11-04T07:02:01.891812+00:00",
+  "files": {
+    "job.json": {
+      "bytes": 2482,
+      "sha256": "475ef6a33ac4afce2056334df0bec42690855869a4e873b720426e96c6c7b18f"
+    },
+    "config.json": {
+      "bytes": 4910,
+      "sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2"
+    },
+    "producer.json": {
+      "bytes": 386,
+      "sha256": "c0cb8c1b15fee9ffb88989153991d8a95d8011424c84886a867173627244cc49"
+    },
+    "output.json": {
+      "bytes": 354531,
+      "sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03"
+    },
+    "observer.json": {
+      "bytes": 819019,
+      "sha256": "6741a9ed02c98e52f6bb1761623495c389fa2e4004cdd27a1ec14c1d905eefe4"
+    },
+    "metrics.json": {
+      "bytes": 1438,
+      "sha256": "e985a98fcb7402f0c00b37b27ee4c7042c4531044487994c3ecb550489064cce"
+    },
+    "launch.json": {
+      "bytes": 541,
+      "sha256": "d8992da42c68de9e5d2dad6f78659af313bbc7ef51b206fd208597876018b540"
+    },
+    "result.json": {
+      "bytes": 5468,
+      "sha256": "69efd0c091f0eb5a247bd2c968fcc9eae2c7a71a172d0c3cfe0a527d4ca3673e"
+    },
+    "sha256.json": {
+      "bytes": 689,
+      "sha256": "f37bc833900e04fa884783038d4306fc36230235918ab5001ef6a9c2cd371388"
+    },
+    "bands.txt": {
+      "bytes": 719,
+      "sha256": "5f2482d15d0f1a4cf8ed4347bad05aa023c26f9fe4984ac891a0553e148a9870"
+    },
+    "sim.log": {
+      "bytes": 84488,
+      "sha256": "1c89a7d927e0a9e0ec337182a8b96758fc7d7a9d7aa1ba2e62d487fd14e9b254"
+    },
+    "resources.jsonl": {
+      "bytes": 152364,
+      "sha256": "798744919c7ed13012aaa120de73bb6055e719b30a10858510dbc68502322707"
+    },
+    "walk-events.bin": {
+      "bytes": 31197056,
+      "sha256": "aee5b52fa8d1800cc4961714347a88b12a6c36dc79c49087c67a6adaa831230f"
+    }
+  },
+  "windows_server_transport_match": true,
+  "retained_budget_conservative_charge": 7029413057,
+  "budget_bytes": 8589934592,
+  "budget_detail": {
+    "frozen_trace_receipt_bytes": 6573679297,
+    "small_gate_reserve_bytes": 268435456,
+    "prior_local_walk_bytes": 62452096,
+    "incoming_walk_bytes": 31197056,
+    "all_server_new_walk_bytes": 93649152
+  }
+}

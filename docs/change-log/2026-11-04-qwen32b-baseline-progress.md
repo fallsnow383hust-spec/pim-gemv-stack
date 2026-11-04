@@ -9,6 +9,7 @@
 | layer-001-warm1 | 8,094,371 | 476,160 | 29,643,679 | 1370.47秒 | 独立通过 |
 | entry-warm1 | 464,252 | 0 | 1,950,603 | 994.77秒 | 独立通过 |
 | layer-011-warm1 | 8,094,371 | 476,160 | 29,559,280 | 824.78秒 | 独立通过 |
+| layer-032-warm1 | 8,094,371 | 476,160 | 29,556,527 | 840.31秒 | 独立通过 |
 
 14:32第二项entry-warm1完成，14:34现场确认旧模拟器退出，原控制器自动开始layer-011-warm1。Windows仍为同一发送器，其当前SSH子进程的完整命令、CreationDate/StartTime分别核对；服务InvocationID仍为fb7afab869b94e8894f37414ec39e4c6，system.slice与CPU2/6、memory.high/max=max、swap.max/current=0均符合冻结合同。没有新运行故障。
 
@@ -37,3 +38,11 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 收回文件位于accepted/<case>，原Git忽略规则只匹配一层目录；将本任务walk-events.bin规则改为任意层级匹配，避免大二进制被误暂存。仅提交小回执与计数，不提交walker输入本体。
 
 14:57第三项结果已普通推送至codex/pim-vecmat-20261028，独立ls-remote精确匹配a1d1dbe7c585c3a0701200e19adf7d9091533674；回执见publication-third-case.json。源码/模拟参数和运行进程均未变动。
+
+## 15:00第四项完成
+
+第32层/1层预热完成8,094,371条测量指令、476,160条PIM指令，测量29,556,527周期，宿主耗时840.31秒。两端producer和退出0、SHA、5480行分组计数、45组直方图、243,727条walker事件及840资源样本均通过独立核验；14,815原始字段与56派生比率完整导出。最大RSS15.80GiB、最小整机可用42.37GiB、磁盘52.08GiB，swap为0。第四项新输出SHA为8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03；固定输入、binary/MMU/64GiB布局和窗口未变。新walker为31,197,056字节，收回前按既有trace回执、256MiB小门禁余量与两端新walker实有尺寸计7,029,413,057字节，小于8GiB；未扫描旧GGUF/trace。
+
+第五项layer-053-warm1由同一原控制器自动开始；15:01 /proc核验完整命令/start_ticks/PGID/SID/cgroup/CPU2与CPU6、服务InvocationID及AS128GiB/无固定RAM上限/swap0，15:03再次核对Windows原发送器双时间戳与新SSH身份。旧第四项进程已退出，现场无failure或guard-failure，离线审核只运行一次。4/14已独立验收；仍只做原14项baseline，21:00最终授权和现有服务17:32硬截止均不变。
+
+[第四项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/resource-audit.json)。角色/请求累计延迟与全球周期分解分开，缺独立output-group聚合、驱逐唯一页/按角色再访及全部资源占用者因果边；没有通过重放补不存在的证据。旧小模型严格数值失败和32B全CPU流比较边界保留，不与旧32GiB布局配对算speedup。

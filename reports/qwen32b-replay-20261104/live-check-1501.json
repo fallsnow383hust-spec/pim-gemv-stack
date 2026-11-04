@@ -1,0 +1,313 @@
+{
+  "listener.json": {
+    "port": 17736,
+    "controller": {
+      "pid": 3329412,
+      "start_ticks": 198228629,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    },
+    "deadline": 1793784720.0,
+    "at": 1793771482.5569997
+  },
+  "active.json": {
+    "status": "running",
+    "job": "layer-053-warm1",
+    "started": 1793775635.7518802,
+    "simulator": {
+      "pid": 3334345,
+      "start_ticks": 198643956,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-053-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-053-warm1/output.json ",
+      "pgid": 3334345,
+      "sid": 3334345,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n"
+    }
+  },
+  "completed.json": {
+    "jobs": [
+      "layer-001-warm1",
+      "entry-warm1",
+      "layer-011-warm1",
+      "layer-032-warm1"
+    ],
+    "total": 14,
+    "at": 1793775635.2842224
+  },
+  "failure.json": null,
+  "guard-failure.json": null,
+  "result.json": null,
+  "resources-current.json": {
+    "at": 1793775656.563613,
+    "available": 62466801664,
+    "rss": 72720384,
+    "swap": 0,
+    "cgroup_current": 163590144,
+    "disk_free": 55921598464,
+    "pids": [
+      3329412,
+      3334345
+    ],
+    "active": "layer-053-warm1"
+  },
+  "at": 1793775657.4373655,
+  "processes": [
+    {
+      "pid": 3329412,
+      "start_ticks": 198228629,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py ",
+      "pgid": 3329412,
+      "sid": 3329412,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n",
+      "status": [
+        "VmRSS:\t   65748 kB",
+        "VmSwap:\t       0 kB"
+      ]
+    },
+    {
+      "pid": 3334345,
+      "start_ticks": 198643956,
+      "command": "/proc/self/fd/6 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-053-warm1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/runs/layer-053-warm1/output.json ",
+      "pgid": 3334345,
+      "sid": 3334345,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-replay-20261104.service\n",
+      "status": [
+        "VmRSS:\t    5268 kB",
+        "VmSwap:\t       0 kB"
+      ]
+    }
+  ],
+  "limits": {
+    "memory.high": "max",
+    "memory.max": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  },
+  "unit": "ActiveState=active\nInvocationID=fb7afab869b94e8894f37414ec39e4c6\nLimitAS=137438953472\n",
+  "fourth_result": {
+    "status": "validated",
+    "job": {
+      "name": "layer-032-warm1",
+      "unit": "layer-032",
+      "case": "baseline",
+      "begin": 786871980,
+      "end": 794966351,
+      "warmup_begin": 778777609,
+      "warmup_layers": 1,
+      "expected_pim": 476160,
+      "producer_result": "producer.json",
+      "bands": [
+        {
+          "begin": 1,
+          "end": 331731,
+          "base": 133389517330368,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 664
+        },
+        {
+          "begin": 359625,
+          "end": 426011,
+          "base": 133389569763264,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 665
+        },
+        {
+          "begin": 436237,
+          "end": 502623,
+          "base": 133389454395328,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 666
+        },
+        {
+          "begin": 2244715,
+          "end": 2576445,
+          "base": 133389464881088,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 667
+        },
+        {
+          "begin": 2608717,
+          "end": 4399839,
+          "base": 133389863364544,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 668
+        },
+        {
+          "begin": 4408768,
+          "end": 6199890,
+          "base": 133389171255232,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 669
+        },
+        {
+          "begin": 6294210,
+          "end": 8062100,
+          "base": 133389580249024,
+          "ldm": 27648,
+          "m": 27648,
+          "k": 5120,
+          "id": 670
+        },
+        {
+          "begin": 8094372,
+          "end": 8426102,
+          "base": 133391058806720,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 671
+        },
+        {
+          "begin": 8453996,
+          "end": 8520382,
+          "base": 133391111239616,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 672
+        },
+        {
+          "begin": 8530608,
+          "end": 8596994,
+          "base": 133390995871680,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 673
+        },
+        {
+          "begin": 10339086,
+          "end": 10670816,
+          "base": 133391006357440,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 674
+        },
+        {
+          "begin": 10703088,
+          "end": 12494210,
+          "base": 133390429616064,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 675
+        },
+        {
+          "begin": 12503139,
+          "end": 14294261,
+          "base": 133390712731584,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 676
+        },
+        {
+          "begin": 14388581,
+          "end": 16156471,
+          "base": 133390146500544,
+          "ldm": 27648,
+          "m": 27648,
+          "k": 5120,
+          "id": 677
+        }
+      ]
+    },
+    "started_utc": 1793774794.9738877,
+    "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+    "config_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+    "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+    "metrics": {
+      "model": "qwen32b",
+      "unit": "layer-032",
+      "warmup_layers": 1,
+      "case": "baseline",
+      "cycles": 29556527,
+      "retired": 8094371,
+      "pim_instructions": 476160,
+      "ipc": 0.2738606941201177,
+      "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+      "pim_translation_requests": 15721856,
+      "cpu_translation_requests": 1095389,
+      "independent_pim_walks": 242724,
+      "walk_cycles": 9211162,
+      "mean_walk_cycles": 37.94911916415352,
+      "merged_pim_waiters": 691486,
+      "merged_pim_walk_path": 231139,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 9788742,
+      "pim_l1_tag_misses_mpki": 1209.327074333509,
+      "pim_l1_effective_misses": 9788742,
+      "pim_l1_effective_misses_mpki": 1209.327074333509,
+      "pim_stlb_tag_misses": 242724,
+      "pim_stlb_tag_misses_mpki": 29.986764876480212,
+      "pim_stlb_effective_misses": 242724,
+      "pim_stlb_effective_misses_mpki": 29.986764876480212,
+      "pte_references": {
+        "dram": 67277,
+        "l1d": 176172,
+        "l2": 31,
+        "legacy_timer_oracle": 0,
+        "llc": 13,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 29818,
+        "l1d": 154546,
+        "l2": 13,
+        "legacy_timer_oracle": 0,
+        "llc": 6,
+        "unattributed_or_fixed_backing": 0
+      }
+    },
+    "hashes": {
+      "job.json": "475ef6a33ac4afce2056334df0bec42690855869a4e873b720426e96c6c7b18f",
+      "config.json": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+      "producer.json": "c0cb8c1b15fee9ffb88989153991d8a95d8011424c84886a867173627244cc49",
+      "output.json": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+      "observer.json": "6741a9ed02c98e52f6bb1761623495c389fa2e4004cdd27a1ec14c1d905eefe4",
+      "walk-events.bin": "aee5b52fa8d1800cc4961714347a88b12a6c36dc79c49087c67a6adaa831230f",
+      "metrics.json": "e985a98fcb7402f0c00b37b27ee4c7042c4531044487994c3ecb550489064cce",
+      "launch.json": "d8992da42c68de9e5d2dad6f78659af313bbc7ef51b206fd208597876018b540"
+    },
+    "seconds": 840.3112396488432,
+    "simulator_returncode": 0,
+    "ended_utc": 1793775635.2829223
+  }
+}

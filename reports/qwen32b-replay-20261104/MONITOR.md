@@ -27,3 +27,5 @@
 14:38已独立验收2/14项，layer-001-warm1与entry-warm1保留且不重跑；layer-011-warm1继续。新结果读CHECKPOINT/completed与实时进程，不使用旧段落的运行项作为现状。网络恢复后已补同步此前字节保护/失败回执及第二项验收，内容提交8b50df5ecbcc5cfbbff20b64863e0557e7726118独立远端精确核验通过，publication-second-case.json保存回执。
 
 14:53接续：现已独立验收3/14（layer-001-warm1、entry-warm1、layer-011-warm1），禁止重跑或重复离线审核。第四项layer-032-warm1仍由原服务/发送器运行，最新身份见live-check-1454.json、windows-live-1454.json及identity-verification-1454.json；这些仍为时点证据，下一次必须现场核验。第三项新walker/SHA/全字段统计与资源证据在accepted/layer-011-warm1。此前c9b5eed1已独立同步，新结果以publication与HEAD为准。其他合同、17:32运行时截止与21:00接续授权不变。
+
+15:03接续：4/14独立验收通过（另加layer-032-warm1），第五项layer-053-warm1由原服务自动运行；已验收4项及各independent-audit均不得重跑。最新时点身份为live-check-1501.json/windows-live-1503.json/identity-verification-1503.json，下一次仍须现场核验。第四项小证据及新walker已收回，完整统计已导出。第三项及回执c9680efb已独立同步，第四项按publication/HEAD实时核对。17:32旧运行截止、21:00最终授权和其他合同不变。

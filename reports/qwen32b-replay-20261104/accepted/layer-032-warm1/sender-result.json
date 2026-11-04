@@ -1,0 +1,26 @@
+{
+  "status": "validated",
+  "job": "layer-032-warm1",
+  "started_utc": 1793774790.078955,
+  "transport": {
+    "normalized_plain_sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+    "plain_bytes": 5858559843,
+    "emitted": 16188743,
+    "counts": {
+      "warm_cpu": 7618211,
+      "warm_pim": 476160,
+      "measured_cpu": 7618211,
+      "measured_pim": 476160,
+      "lookahead": 1
+    },
+    "sender_seconds": 827.2960000000894
+  },
+  "server": {
+    "status": "validated",
+    "job": "layer-032-warm1",
+    "seconds": 840.3110298458487
+  },
+  "seconds": 840.7029999999795,
+  "ended_utc": 1793775630.7709107,
+  "ssh_returncode": 0
+}
