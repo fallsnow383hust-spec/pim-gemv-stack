@@ -1,0 +1,199 @@
+{
+ "utc": 1793772067.039295,
+ "root_exists": true,
+ "cases": [
+  {
+   "case": "qwen7b-pte4",
+   "accepted": false,
+   "processes": [
+    {
+     "pid": 3331072,
+     "start_ticks": 198277714,
+     "command": "/proc/self/fd/7 /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-pte4/config.json /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-pte4/mmu.cfg - /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-pte4/output.json ",
+     "pgid": 3331072,
+     "sid": 3331072,
+     "affinity": [
+      18
+     ],
+     "matches": true,
+     "cpu_ticks": 9371,
+     "role": "sim"
+    },
+    {
+     "pid": 3331071,
+     "start_ticks": 198277714,
+     "command": "gzip -dc /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-layer-005.jsonl.gz ",
+     "pgid": 3331071,
+     "sid": 3331071,
+     "affinity": [
+      19
+     ],
+     "matches": true,
+     "cpu_ticks": 320,
+     "role": "producer"
+    }
+   ]
+  },
+  {
+   "case": "qwen7b-mem16",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "qwen7b-w16",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "qwen7b-s16",
+   "accepted": false,
+   "processes": [
+    {
+     "pid": 3330413,
+     "start_ticks": 198254168,
+     "command": "/proc/self/fd/3 /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-s16/config.json /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-s16/mmu.cfg - /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-s16/output.json ",
+     "pgid": 3330413,
+     "sid": 3330413,
+     "affinity": [
+      10
+     ],
+     "matches": true,
+     "cpu_ticks": 32911,
+     "role": "sim"
+    },
+    {
+     "pid": 3330412,
+     "start_ticks": 198254168,
+     "command": "gzip -dc /dev/shm/pim-llm-translation-queues-20261104-v2/qwen7b-layer-005.jsonl.gz ",
+     "pgid": 3330412,
+     "sid": 3330412,
+     "affinity": [
+      11
+     ],
+     "matches": true,
+     "cpu_ticks": 1016,
+     "role": "producer"
+    }
+   ]
+  },
+  {
+   "case": "qwen7b-io4",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-pte4",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-io4",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-mem16",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-w16",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-s16",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-l16",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "smollm17-base",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "qwen7b-base",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-pte4-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-io4-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-mem16-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-w16-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-s16-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-l16-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-base-experiment",
+   "accepted": true,
+   "processes": []
+  },
+  {
+   "case": "gate-base-stock",
+   "accepted": true,
+   "processes": []
+  }
+ ],
+ "failures": [],
+ "service": {
+  "LoadState": "loaded",
+  "ActiveState": "active",
+  "MainPID": "3326190",
+  "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-llm-translation-queues-20261104-v2.service",
+  "MemorySwapMax": "0"
+ },
+ "cpu_topology": "# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,Online\n0,0,0,Y\n1,1,0,Y\n2,2,0,Y\n3,3,0,Y\n4,4,0,Y\n5,5,0,Y\n6,6,0,Y\n7,7,0,Y\n8,8,0,Y\n9,9,0,Y\n10,10,0,Y\n11,11,0,Y\n12,12,0,Y\n13,13,0,Y\n14,14,0,Y\n15,15,0,Y\n16,16,0,Y\n17,17,0,Y\n18,18,0,Y\n19,19,0,Y\n20,20,0,Y\n21,21,0,Y\n22,22,0,Y\n23,23,0,Y\n24,24,0,Y\n25,25,0,Y\n26,26,0,Y\n27,27,0,Y\n28,0,0,Y\n29,1,0,Y\n30,2,0,Y\n31,3,0,Y\n32,4,0,Y\n33,5,0,Y\n34,6,0,Y\n35,7,0,Y\n36,8,0,Y\n37,9,0,Y\n38,10,0,Y\n39,11,0,Y\n40,12,0,Y\n41,13,0,Y\n42,14,0,Y\n43,15,0,Y\n44,16,0,Y\n45,17,0,Y\n46,18,0,Y\n47,19,0,Y\n48,20,0,Y\n49,21,0,Y\n50,22,0,Y\n51,23,0,Y\n52,24,0,Y\n53,25,0,Y\n54,26,0,Y\n55,27,0,Y\n",
+ "cgroup": {
+  "memory.current": "4970835968",
+  "memory.swap.max": "0",
+  "memory.swap.current": "0",
+  "cgroup.procs": "3326190\n3330412\n3330413\n3331071\n3331072"
+ },
+ "latest_resource": {
+  "utc": 1793772066.150264,
+  "rss": 4962025472,
+  "ram": 308888640,
+  "cgroup": 4970840064,
+  "available": 46529699840,
+  "swap": 0,
+  "pids": [
+   3326190,
+   3330412,
+   3330413,
+   3331071,
+   3331072
+  ],
+  "active": [
+   "qwen7b-pte4",
+   "qwen7b-s16"
+  ]
+ }
+}

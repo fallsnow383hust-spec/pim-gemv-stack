@@ -1,0 +1,22 @@
+In file included from /dev/shm/pim-llm-translation-queues-20261104-v1/variant-runner.cc:1:
+/dev/shm/pim-llm-translation-queues-20261104-v1/observer.h: In member function ‘void pim::qd::State::retire(const R&)’:
+/dev/shm/pim-llm-translation-queues-20261104-v1/observer.h:111:6: error: this ‘for’ clause does not guard... [-Werror=misleading-indentation]
+  111 |      for(U v:d)samples<<'\t'<<v;samples<<'\n';
+      |      ^~~
+/dev/shm/pim-llm-translation-queues-20261104-v1/observer.h:111:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  111 |      for(U v:d)samples<<'\t'<<v;samples<<'\n';
+      |                                 ^~~~~~~
+cc1plus: all warnings being treated as errors
+Traceback (most recent call last):
+  File "/dev/shm/pim-llm-translation-queues-20261104-v1/instrument.py", line 31, in <module>
+    build(mmu_observer=mmu,pipeline_observer=pipeline,runner_observer=runner)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/pim-llm-translation-queues-20261104-v1/build.py", line 39, in build
+    reader=compile_unit('runner.cc',lambda _:runner_observer(runner.read_bytes()) if runner_observer else runner.read_bytes(),'e30a3743c062cc0d3b1c701d4bec0c98f131a739ef7a05912f98ac82a4147c27')
+  File "/dev/shm/pim-llm-translation-queues-20261104-v1/build.py", line 34, in compile_unit
+    subprocess.run(argv,cwd=RELEASE,env=env,check=True,timeout=150)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/c++', '-iquote', '/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3', '-DCHAMPSIM_PIM_STAGE3', '-DPIM_VMEM_CC_SHA256="318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343"', '-DPIM_VMEM_H_SHA256="c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff"', '-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc', '-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/pim_mmu', '-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no', '-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/replacement/lru', '-I/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux/include', '-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/source/native/champsim_stage3', '-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release', '-O3', '-DNDEBUG', '-std=c++17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-MD', '-MT', '/dev/shm/pim-llm-translation-queues-20261104-v1/variant-runner.o', '-MF', '/dev/shm/pim-llm-translation-queues-20261104-v1/variant-runner.d', '-o', '/dev/shm/pim-llm-translation-queues-20261104-v1/variant-runner.o', '-c', '/dev/shm/pim-llm-translation-queues-20261104-v1/variant-runner.cc']' returned non-zero exit status 1.

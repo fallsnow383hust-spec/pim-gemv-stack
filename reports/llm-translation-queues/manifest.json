@@ -1,0 +1,83 @@
+{
+ "models": {
+  "smollm17": {
+   "file": "smollm17-layer-005.jsonl.gz",
+   "bytes": 93931859,
+   "sha256": "549eb14a6e96047a9951695e3e9f5013dce178b55ef3fbdc8804a97fdb4a0ea1",
+   "job": {
+    "model": "smollm17",
+    "unit": "layer-005",
+    "begin": 61651951,
+    "end": 63697912,
+    "warmup_begin": 59605990,
+    "warmup_layers": 1,
+    "expected_pim": 65536,
+    "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/smollm17-layer-005-w1-baseline/producer.json"
+   },
+   "pages": 861008,
+   "layout": "29682c7622c728647cd38318c57dc043607e32b19eccb969d21777acf33a67f8"
+  },
+  "qwen7b": {
+   "file": "qwen7b-layer-005.jsonl.gz",
+   "bytes": 191608582,
+   "sha256": "119295b039fcf54881d81654cf6eb99a689a122d86e82279419ae2a7173858b7",
+   "job": {
+    "model": "qwen7b",
+    "unit": "layer-005",
+    "begin": 148886948,
+    "end": 153194707,
+    "warmup_begin": 144579189,
+    "warmup_layers": 1,
+    "expected_pim": 227584,
+    "producer_result": "/dev/shm/pim-stage541-20261029-v1/runs/qwen7b-layer-005-w1-baseline/producer.json"
+   },
+   "pages": 3460895,
+   "layout": "4df1f08b66c4b5c647f7e5401175e558d9ec47a73d02b420df575274c407133f"
+  }
+ },
+ "files": {
+  "observer.h": "d1ed3e065b52bc5123e2234dd21a7d391d4e966aae585aaa6861062c55274b3a",
+  "observer_test.cc": "c9cb4b66e51f8f330bccf585aa384e5976b74f604195bb6c3e8d21e2b20532a8",
+  "instrument.py": "b97e55a360bf8b77918e38fea26e01b5feb63fd97841c1ea2ccc6c0457efcd66",
+  "run.py": "d278538cb8c32d1a41f956a164fa47f64d713f4bc6a32a6cd31724d09cf190b2",
+  "audit.py": "3f39e8bd5f2fecd41da1982d10ef7255ac1c45bfaa0c2fa1aabb328b415d86d2",
+  "build.py": "47189b7dbc34d802e4c50488e5d9a728dcf95142539e71ace2fc9ab57ae9556a",
+  "walk_delta.h": "0da678f98e3eb0de9298d694e956de23bf276182f4100121f4de75248a264213",
+  "validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372",
+  "runner.cc": "226bf8e107f6c8d50bd08bb5129c68510c302f4418a9e73877385b350fb9d704",
+  "smollm17-reference.json": "6f25735053676decafbf4b3ee8f2e212a3574fe17a47985eabd43818922d3002",
+  "smollm17-bands.txt": "ead801bb9f1e65fa0cb8748c84b55daa4673ae8d497d900d80a2ee3ee24dc44d",
+  "qwen7b-reference.json": "f801828970926920640d6ce1690c348958d6fa9cde8a8ecb0f539606242e0d58",
+  "qwen7b-bands.txt": "d03b1b9ef0dfb272203d31e1a6ef83604e696e02fd60139ec05f4e1ab53a473d"
+ },
+ "root": "/dev/shm/pim-llm-translation-queues-20261104-v2",
+ "unit": "pim-llm-translation-queues-20261104-v2",
+ "modes": [
+  "base",
+  "l16",
+  "s16",
+  "w16",
+  "mem16",
+  "io4",
+  "pte4"
+ ],
+ "cpus": [
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "formal_cases": 14
+}
