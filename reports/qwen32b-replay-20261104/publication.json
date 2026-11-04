@@ -1,5 +1,5 @@
 {
-  "status": "new_sixth_case_local_saved_pending_publication",
+  "status": "result_content_synced",
   "checked_utc": "2026-11-04T06:14:05.849697+00:00",
   "branch": "codex/pim-vecmat-20261028",
   "content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
@@ -102,22 +102,21 @@
       }
     ]
   },
-  "latest_verified_content_commit": "c1ce9a1bbfe7763d60f20abff5ebf634a2385585",
+  "latest_verified_content_commit": "ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331",
   "note": "This receipt records the immutable result commit. A subsequent receipt-only HEAD requires its own independent ls-remote check.",
   "latest_attempts": [
     "latest-head-verification.json",
     "latest-head-verification-retry.json"
   ],
-  "latest_verified_utc": "2026-11-04T07:05:15.590124+00:00",
+  "latest_verified_utc": "2026-11-04T07:34:19.091758+00:00",
   "second_case_publication": "publication-second-case.json",
-  "previous_pending_resolved_by": "c9b5eed1c1a1f856b438a91a7d519c34e77cd4de",
-  "latest_head_status": "new_case_changes_not_yet_committed",
-  "latest_head_commit": "1779eced28c27d6fc7b7ed0b047b576d0230213b",
-  "latest_head_receipt": "head-verification-fifth-receipt.json",
+  "previous_pending_resolved_by": "ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331",
+  "latest_head_status": "result_commit_verified_before_receipt_commit",
+  "latest_head_commit": "ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331",
+  "latest_head_receipt": "publication-sixth-case.json",
   "third_case_publication": "publication-third-case.json",
   "latest_head_verified_utc": null,
   "fourth_case_publication": "publication-fourth-case.json",
   "fifth_case_publication": "publication-fifth-case.json",
-  "pending_since_commit": "9563502a492f9c5f2df05ecb77f75675b5b572f7",
-  "pending_reason": "15:24 GitHub HTTPS low-speed timeout on ls-remote; fifth result safely committed locally; replay unaffected."
+  "sixth_case_publication": "publication-sixth-case.json"
 }

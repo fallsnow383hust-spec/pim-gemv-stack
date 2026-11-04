@@ -68,3 +68,5 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 第7项head_tail-warm1由原控制器自动运行；实际Linux完整命令/start_ticks/PGID/SID/cgroup/CPU2和CPU6、服务InvocationID、AS128GiB/无固定RAM上限/swap0均符合合同。Windows原发送器双时间戳与新SSH身份匹配；第六项旧模拟器确已退出，无本轮failure或guard-failure。审核与导出各执行一次，没有重跑已完成项。6/14独立验收，21:00授权、旧服务17:32硬截止和原14项baseline不变。
 
 [第六项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-064-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-064-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-064-warm1/resource-audit.json)。保留observer-coverage部分覆盖、旧小模型严格数值失败及32B全CPU流比较边界，不据此推出优化加速比或整模型瓶颈。
+
+15:34 GitHub连接恢复，远端祖先核验后普通推送，独立ls-remote精确匹配ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331。第五项9563502a及网络失败回执1779eced随祖先链补齐，第六项小证据与统计一并同步；旧失败记录保留。独立回执见publication-sixth-case.json。
