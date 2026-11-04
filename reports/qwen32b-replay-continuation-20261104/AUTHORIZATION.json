@@ -1,0 +1,52 @@
+{
+  "user_reply": "允许剩余项目接续到21:00",
+  "source_authorization": "../qwen32b-replay-20261104/continuation-authorization.json",
+  "original_authorization": "../qwen32b-replay-20261104/AUTHORIZATION.json",
+  "recorded_utc": "2026-11-04T09:51:45.186306+00:00",
+  "scope": "Only the five original unvalidated baseline cases; no model/reference/capture/gate/oracle/optimization; original nine validated cases excluded",
+  "completed_preserved": [
+    "entry-warm1",
+    "entry-warm4",
+    "layer-001-warm1",
+    "layer-001-warm4",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "head_tail-warm1"
+  ],
+  "remaining": [
+    "layer-011-warm4",
+    "layer-032-warm4",
+    "layer-053-warm4",
+    "layer-064-warm4",
+    "head_tail-warm4"
+  ],
+  "deadline_utc": "2026-11-04T13:00:00Z",
+  "original_deadline_utc": "2026-11-04T09:32:00Z",
+  "deadline_reset": false,
+  "task_ram": "observe_only_no_fixed_cap",
+  "host_available_min_gib": 32,
+  "disk_free_min_gib": 32,
+  "swap_max_bytes": 0,
+  "address_space_gib": 128,
+  "input_cpu": 2,
+  "replay_cpu": 6,
+  "capacity_change": {
+    "field": "memory_hierarchy.rows",
+    "before": 32768,
+    "after": 65536
+  },
+  "source_capture_acceptance_sha256": "b3ae245cf268a7d98fabbeba1aa44b2a8c015ba371a541d3f16820aa44abd9b1",
+  "global_page_count": 15652692,
+  "system_unit": "pim-qwen32b-replay-cont1-20261104.service",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
+  "new_admin_authentication": "pending_user_interactive_sudo_no_repeat_experiment_authorization",
+  "runtime_sha256": {
+    "controller.py": "6ea1a47ca65fac4c75825dd05abb3fb2c7e802c11f4ba50e79defe784a5b2788",
+    "send.py": "ee1a131ae09d975a45a6c19028854aa9810477cb1c1cec1f0edc5439a6bebee6",
+    "start_service.py": "aa12593fe299598883fd81f949da419224c4696eed17414c9293e44101522918",
+    "wait_service.py": "088b07fcf3ee2e2208e1429b46870ccdd04d4f15a785c46d9e22f58be007d3fb",
+    "continuation_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff"
+  }
+}

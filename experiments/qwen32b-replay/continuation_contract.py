@@ -116,11 +116,17 @@ def server_snapshot():
                 build=read_small(root / 'build.json'))
 
 
-def select_remaining(snapshot, now=None):
-    """Pure admission: never infer deadline failure from a timestamp alone."""
+def select_remaining(snapshot, now=None, observed_at=None):
+    """Pure admission. observed_at is the caller's completed live SSH read time.
+
+    The absolute run window still uses this host's current UTC clock. A local
+    receipt avoids comparing clocks on different hosts for snapshot freshness;
+    server-side admission continues to use its own snapshot timestamp.
+    """
     now = time.time() if now is None else now
     assert OLD_END <= now < END, 'outside the existing continuation window'
-    assert 0 <= now - snapshot['at'] <= 60, 'stale or future server observation'
+    stamp = snapshot['at'] if observed_at is None else observed_at
+    assert 0 <= now - stamp <= 60, 'stale or future observation on the checking host'
     unit = snapshot['unit']
     assert unit.get('ActiveState') in ('inactive', 'failed'), unit
     assert int(unit.get('MainPID', '-1')) == 0, unit

@@ -1,0 +1,21 @@
+# 已授权五项接续：以最新现场为准
+
+首先读最新人类消息、CHANGELOG 顶部、docs/change-log/2026-11-04-qwen32b-replay-continuation-start.md、本目录 AUTHORIZATION.json、CHECKPOINT.json、REPORT.md、continuation.json、deployment-independent-check.json、waiter-launch.json、waiter-identity.json、sender-launch.json（若存在）、publication.json 和实时 active/progress/completed/result/failure。历史 PID 只定位，不是存活证明。
+
+原 17:32 截止已真实触发并保存两端退出：旧 reports/qwen32b-replay-20261104/deadline-server-1732.json、deadline-windows-1732.json、deadline-evidence。9/14 已独立验收，禁止重跑旧 validated 项或已有 independent-audit。原 layer-011-warm4 partial 失败保留。首次准备因跨主机时钟约 0.31 秒偏移拒绝，在未部署前修正新鲜度检查并通过 25 项离线测试，原失败保留；不改绝对截止。
+
+最新授权“允许剩余项目接续到21:00”，最终截止 2026-11-04T13:00:00Z，等待/传输/验收计入。仅剩 5 项 layer-011/032/053/064-warm4 与 head_tail-warm4，完整 job 对象与原 14 项冻结清单一致。不扩窗口、模型或硬件，不采集/参考/门禁/Oracle/优化矩阵。
+
+独立接续根已部署并核对 11 份小文件 SHA，不得再次运行 prepare_continuation.py。服务器根 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1；唯一系统服务 pim-qwen32b-replay-cont1-20261104.service，普通用户 xfy、system.slice，端口17737。SSH pim-server，身份路径 C:/Users/feiya/.ssh/id_ed25519_codex_pim_server，不读密钥。禁止读取/打印/提交 replay-session.key。
+
+17:39 唯一 Hidden waiter 已启动，完整身份见 waiter-launch.json、waiter-identity.json；17:41 现场 CPU2 验证见 windows-live-1741.json。不得重启它。非交互 sudo 返回需要本人认证，17:46 直接 CMD 入口已打开且 SSH 子进程核对，见 auth-window-reopen1.json。服务尚未启动时只等本人认证；不要重复要求实验授权或打开多个认证连接。waiter 检查合法服务后自动启动唯一 sender。若新 controller.once/sender.once/failure 已存在，先读现场，不盲目重跑。
+
+服务出现后独立核对 systemctl 的 InvocationID/MainPID/ControlGroup 与实际 /proc 完整命令、start_ticks、PGID/SID、CPU、limits、cgroup；与 listener.json、runs/<case>/launch.json 对照。Windows 按 CIM 完整命令和 CreationDate ticks、Get-Process StartTime ticks 分别核对，不混用两种时间。输入/控制器/Windows helper CPU2，模拟器 CPU6。新 InvocationID 必须保存到 checkpoint，不能借用旧服务 invocation。
+
+memory.high/max=max，RSS 只观察；不恢复 8GiB RAM 停机。swap.max/current=0、VmSwap=0、AS128GiB、整机 MemAvailable>=32GiB、磁盘>=32GiB，队列<16MiB。原保留 trace 和 walker 累计<8GiB，块<=128MiB，无服务器完整 trace。禁止扫描/hash 旧 trace/GGUF。walker 每行16个 little-endian uint64/128B，单项<128MiB；收回前按原输入验收回执元数据、旧两端 walker 实际尺寸（包括原 partial 15,867,904B）、新两端 walker 与待收回副本及256MiB余量核总预算，不能漏掉旧 partial 或服务端副本。
+
+新 case 仅在 result.status=validated、producer.status=complete、simulator_returncode=0 后收回小 job/config/output/observer/metrics/launch/result/sha256 和资源证据，两端 SHA 一致才收新 walker 并作独立审计。每项已有审核进程或 independent-audit.json 时先读回执，不能重复。审核命令使用 C:/pim_gemv/experiments/qwen32b-replay/audit_completed.py <本目录/accepted/case> <本目录/settings.json> <本目录/jobs.json>；需要的 launch-evidence/build.json 与 layout-acceptance.json 已复制小回执。随后用 experiments/qwen32b-replay-metrics/collect_metrics.py 按已有 CLI 完整导出，不覆盖旧结果。合并总完成数时把旧9项与新 validated 项求并集。
+
+输入完整、性能和旧严格数值失败分报；本轮是64GiB新基线，不能拿旧32GiB布局算speedup。observer-coverage 的独立 output-group、驱逐唯一页/按角色再访、全部资源占用者因果边缺口仍保留，不重复重放补不存在的证据。32B 全CPU清单没有独立全流比较；请求/entry延迟和不等于净全局周期。
+
+非截止失败先保存触发样本及真实身份，只处置本任务已核验进程，不自动重试。21:00 后不再计算，只保存结果/失败/partial 和退出。按 AGENTS 更新本报告、checkpoint 和 dated log；分支 codex/pim-vecmat-20261028，只暂存本任务小文件，排除秘密、大输入、CHANGELOG其他8行。查远端祖先后普通 push，独立 ls-remote 精确 HEAD 才算同步，失败如实写本地已保存/GitHub未同步。原9项内容612217af已同步；当前新内容看publication。全部完成或明确终止且两端无残留、报告和同步状态保存后，删除监测32b-replay-11-4，不关闭/归档聊天。正常无有意义变化安静，仅阶段完成、新故障、同步完成或必需用户操作通知。

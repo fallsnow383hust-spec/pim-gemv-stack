@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-04T09:36:55.925868+00:00",
+  "scope": "offline admission-clock regression and existing continuation contracts; no replay or deployment",
+  "tests_passed": 25,
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_before_old_deadline_and_at_final_deadline_rejected (__main__.Admission.test_before_old_deadline_and_at_final_deadline_rejected) ... ok\ntest_binary_or_validator_change_rejected (__main__.Admission.test_binary_or_validator_change_rejected) ... ok\ntest_changed_original_service_identity_rejected (__main__.Admission.test_changed_original_service_identity_rejected) ... ok\ntest_deadline_partial_retained_and_only_then_selected (__main__.Admission.test_deadline_partial_retained_and_only_then_selected) ... ok\ntest_explicit_systemd_timeout_can_replace_guard_receipt (__main__.Admission.test_explicit_systemd_timeout_can_replace_guard_receipt) ... ok\ntest_fresh_live_receipt_uses_checking_host_clock (__main__.Admission.test_fresh_live_receipt_uses_checking_host_clock) ... ok\ntest_live_original_process_service_cgroup_or_port_rejected (__main__.Admission.test_live_original_process_service_cgroup_or_port_rejected) ... ok\ntest_local_receipt_cannot_be_stale_or_future (__main__.Admission.test_local_receipt_cannot_be_stale_or_future) ... ok\ntest_local_receipt_does_not_extend_absolute_run_window (__main__.Admission.test_local_receipt_does_not_extend_absolute_run_window) ... ok\ntest_low_host_memory_or_disk_rejected (__main__.Admission.test_low_host_memory_or_disk_rejected) ... ok\ntest_no_remaining_prohibits_continuation (__main__.Admission.test_no_remaining_prohibits_continuation) ... ok\ntest_no_timing_only_inference (__main__.Admission.test_no_timing_only_inference) ... ok\ntest_only_unvalidated_jobs_selected_exactly (__main__.Admission.test_only_unvalidated_jobs_selected_exactly) ... ok\ntest_prior_nondeadline_failure_rejected (__main__.Admission.test_prior_nondeadline_failure_rejected) ... ok\ntest_stale_or_future_observation_rejected (__main__.Admission.test_stale_or_future_observation_rejected) ... ok\ntest_swap_and_original_resource_stop_rejected (__main__.Admission.test_swap_and_original_resource_stop_rejected) ... ok\ntest_systemd_manager_identity_is_distinct_from_target_invocation (__main__.Admission.test_systemd_manager_identity_is_distinct_from_target_invocation) ... ok\ntest_unexplained_partial_rejected (__main__.Admission.test_unexplained_partial_rejected) ... ok\ntest_unrelated_or_old_journal_not_a_deadline_proof (__main__.Admission.test_unrelated_or_old_journal_not_a_deadline_proof) ... ok\ntest_validated_requires_matching_frozen_job_producer_and_exit (__main__.Admission.test_validated_requires_matching_frozen_job_producer_and_exit) ... ok\ntest_validated_result_excluded_even_if_completed_receipt_lags (__main__.Admission.test_validated_result_excluded_even_if_completed_receipt_lags) ... ok\ntest_before_deadline_prepare_does_not_probe_or_write (__main__.Render.test_before_deadline_prepare_does_not_probe_or_write) ... ok\ntest_core_run_job_unchanged_and_existing_sources_untouched (__main__.Render.test_core_run_job_unchanged_and_existing_sources_untouched) ... ok\ntest_sender_algorithm_only_new_port_and_deadline_label (__main__.Render.test_sender_algorithm_only_new_port_and_deadline_label) ... ok\ntest_service_resource_properties_preserved (__main__.Render.test_service_resource_properties_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.070s\n\nOK\n",
+  "source_sha256": {
+    "continuation_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff",
+    "prepare_continuation.py": "85be73a0c0029533ab11fe672fc13669ba627055ca01516a7ba4e6337d235cf6",
+    "test_continuation.py": "0aabf65f002da3e74b1a790b7f5a515939eb185b07ea313025fd94abbe9193f3"
+  },
+  "rendered_sha256": {
+    "controller.py": "6ea1a47ca65fac4c75825dd05abb3fb2c7e802c11f4ba50e79defe784a5b2788",
+    "send.py": "ee1a131ae09d975a45a6c19028854aa9810477cb1c1cec1f0edc5439a6bebee6",
+    "start_service.py": "aa12593fe299598883fd81f949da419224c4696eed17414c9293e44101522918",
+    "wait_service.py": "088b07fcf3ee2e2208e1429b46870ccdd04d4f15a785c46d9e22f58be007d3fb",
+    "continuation_contract.py": "0357cec25e2640173bbcb72a87a60213df065f13ae3ef8b0c6e75c863e4627ff"
+  },
+  "historical_failure": "continuation-freshness-rejection.json"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "deployed_waiting_user_sudo_authentication",
+  "updated_utc": "2026-11-04T09:51:45.186306+00:00",
+  "deadline_utc": "2026-11-04T13:00:00Z",
+  "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
+  "unit": "pim-qwen32b-replay-cont1-20261104.service",
+  "service_invocation_id": null,
+  "completed_original": [
+    "entry-warm1",
+    "entry-warm4",
+    "layer-001-warm1",
+    "layer-001-warm4",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "head_tail-warm1"
+  ],
+  "completed_continuation": [],
+  "total_completed": 9,
+  "total_planned": 14,
+  "remaining": [
+    "layer-011-warm4",
+    "layer-032-warm4",
+    "layer-053-warm4",
+    "layer-064-warm4",
+    "head_tail-warm4"
+  ],
+  "current_job": null,
+  "deployment": "deployment-independent-check.json",
+  "latest_live_check": "live-check-1750.json",
+  "waiter_launch": "waiter-launch.json",
+  "waiter_identity": "waiter-identity.json",
+  "waiter_pid_locator": 28420,
+  "authentication_window": "auth-window-reopen1.json",
+  "new_service_state": "not_found_at_1750",
+  "original_stop_evidence": "../qwen32b-replay-20261104/deadline-evidence/collection.json",
+  "clock_freshness_validation": "../qwen32b-replay-20261104/continuation-freshness-validation.json",
+  "publication_status": "local_saved_new_content_not_yet_synced",
+  "monitor": "32b-replay-11-4",
+  "do_not_repeat": [
+    "prepare_continuation",
+    "existing_waiter",
+    "validated_cases",
+    "existing_independent_audit",
+    "old_gate"
+  ]
+}

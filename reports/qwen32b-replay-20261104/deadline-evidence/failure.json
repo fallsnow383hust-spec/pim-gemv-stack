@@ -1,0 +1,4 @@
+{
+  "at": 1793784721.8169591,
+  "error": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py\", line 157, in <module>\n    try:main()\n        ~~~~^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py\", line 150, in main\n    conn.settimeout(None);run_job(conn,jobs[name],settings);completed.append(name)\n                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/controller.py\", line 94, in run_job\n    if errors or STOP.is_set():raise RuntimeError('feed/guard failed: '+str(errors))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: feed/guard failed: []\n"
+}

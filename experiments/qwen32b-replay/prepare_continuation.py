@@ -77,10 +77,19 @@ def render():
 
 def server_probe():
     code = (SOURCE / 'continuation_contract.py').read_bytes()
+    before = time.time()
+    started = time.monotonic()
     result = subprocess.run(SSH + ['python3', '-B', '-'], input=code, capture_output=True,
                             timeout=30, creationflags=subprocess.CREATE_NO_WINDOW)
+    received = time.time()
+    elapsed = time.monotonic() - started
     assert result.returncode == 0, result.stderr.decode(errors='replace')[-2000:]
-    return json.loads(result.stdout)
+    assert 0 <= elapsed <= 30 and 0 <= received - before <= 30, 'invalid live probe interval'
+    snapshot = json.loads(result.stdout)
+    snapshot['local_probe'] = dict(started_at=before, received_at=received,
+                                   elapsed_monotonic_seconds=elapsed,
+                                   local_minus_server_at_receive=received-snapshot['at'])
+    return snapshot
 
 
 def prepare():
@@ -89,7 +98,7 @@ def prepare():
     windows = contract.windows_snapshot()
     assert not windows['old_processes'], windows
     snapshot = server_probe()
-    selected = contract.select_remaining(snapshot)
+    selected = contract.select_remaining(snapshot, observed_at=snapshot['local_probe']['received_at'])
     assert snapshot['jobs'] == contract.read_small(OLD_OUT / 'jobs.json')
     assert snapshot['settings_sha256'] == contract.small_sha(OLD_OUT / 'settings.json')
     assert snapshot['gate_sha256'] == contract.read_small(OLD_OUT / 'gate-evidence-sha256.json')['gate-verification.json']

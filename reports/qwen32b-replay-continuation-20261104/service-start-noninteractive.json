@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-11-04T09:38:50.618881+00:00",
+  "command": [
+    "ssh",
+    "-T",
+    "-i",
+    "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "pim-server",
+    "python3",
+    "-B",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/start_service.py",
+    "--noninteractive"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "sudo: interactive authentication is required\n"
+}

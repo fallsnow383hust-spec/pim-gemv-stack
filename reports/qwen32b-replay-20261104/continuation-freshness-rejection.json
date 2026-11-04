@@ -1,0 +1,60 @@
+{
+  "status": "preparation_rejected_before_any_directory_or_service_creation",
+  "failure": "AssertionError: stale or future server observation",
+  "source": "prepare_continuation.py prepare -> continuation_contract.py select_remaining freshness check",
+  "checked_utc": "2026-11-04T09:34:57.238845+00:00",
+  "local_continuation_exists": false,
+  "clock_samples": [
+    {
+      "local_before": 1793784895.8629158,
+      "local_after": 1793784896.5578384,
+      "server_at": 1793784896.8632262,
+      "local_minus_server_at_return": -0.3053877353668213,
+      "probe_elapsed_seconds": 0.6869999999180436,
+      "unit": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "old_processes": [],
+      "listeners": []
+    },
+    {
+      "local_before": 1793784896.5578384,
+      "local_after": 1793784896.8851264,
+      "server_at": 1793784897.191527,
+      "local_minus_server_at_return": -0.3064005374908447,
+      "probe_elapsed_seconds": 0.32800000021234155,
+      "unit": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "old_processes": [],
+      "listeners": []
+    },
+    {
+      "local_before": 1793784896.8851264,
+      "local_after": 1793784897.2388449,
+      "server_at": 1793784897.551355,
+      "local_minus_server_at_return": -0.31251001358032227,
+      "probe_elapsed_seconds": 0.35999999986961484,
+      "unit": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "InvocationID": "",
+        "MainPID": "0",
+        "Result": "success"
+      },
+      "old_processes": [],
+      "listeners": []
+    }
+  ]
+}

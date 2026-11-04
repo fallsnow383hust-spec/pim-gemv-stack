@@ -61,6 +61,21 @@ class Admission(unittest.TestCase):
             self.s['at'] = stamp
             self.reject()
 
+    def test_fresh_live_receipt_uses_checking_host_clock(self):
+        self.s['at'] = self.now + .31251
+        self.assertEqual(len(c.select_remaining(self.s, self.now, observed_at=self.now)['remaining']), 7)
+        self.reject()  # Same-host snapshots still reject a future timestamp.
+
+    def test_local_receipt_cannot_be_stale_or_future(self):
+        for stamp in (self.now-61, self.now+1):
+            with self.assertRaises(AssertionError):
+                c.select_remaining(self.s, self.now, observed_at=stamp)
+
+    def test_local_receipt_does_not_extend_absolute_run_window(self):
+        for now in (c.OLD_END-1, c.END):
+            with self.assertRaises(AssertionError):
+                c.select_remaining(self.s, now, observed_at=now)
+
     def test_live_original_process_service_cgroup_or_port_rejected(self):
         for key, value in [('processes',[{'pid':1}]),('cgroup_pids',['1']),('listeners',[c.PORT])]:
             self.s = sample(); self.s[key] = value; self.reject()

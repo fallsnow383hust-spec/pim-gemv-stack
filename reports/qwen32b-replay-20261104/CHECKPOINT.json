@@ -1,5 +1,5 @@
 {
-  "status": "baseline_replaying",
+  "status": "original_deadline_stopped_continuation_deployed_awaiting_auth",
   "performance_result_available": true,
   "first_job": "layer-001-warm1",
   "jobs_total": 14,
@@ -11,14 +11,14 @@
   "simulator_binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
   "stock_binary_sha256": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4",
   "live_identity_receipt": "launch-evidence/live-identity.json",
-  "windows_identity_receipt": "windows-live-1705.json",
+  "windows_identity_receipt": "deadline-windows-1732.json",
   "last_resource": {
-    "at": 1793783053.2698512,
-    "available": 42782126080,
-    "rss": 15734394880,
+    "at": 1793784720.8601122,
+    "available": 50547212288,
+    "rss": 10744487936,
     "swap": 0,
-    "cgroup_current": 16009760768,
-    "disk_free": 54639448064,
+    "cgroup_current": 11027042304,
+    "disk_free": 54228492288,
     "pids": [
       3329412,
       3358306
@@ -30,20 +30,20 @@
   "layout_ready": true,
   "last_progress": {
     "job": "layer-011-warm4",
-    "emitted": 3100000,
+    "emitted": 24400000,
     "expected": 40471856,
-    "seconds": 172.23400000017136,
-    "plain_bytes": 1126407072,
-    "wire_bytes": 74080491,
-    "at": 1793783165.3376043
+    "seconds": 1149.688000000082,
+    "plain_bytes": 8834894396,
+    "wire_bytes": 540076643,
+    "at": 1793784142.793465
   },
   "monitor": "32b-replay-11-4",
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T09:06:06.094133+00:00",
-  "latest_live_check": "live-check-1704.json",
-  "publication_content_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
+  "updated_utc": "2026-11-04T09:51:45.186306+00:00",
+  "latest_live_check": "deadline-server-1732.json",
+  "publication_content_commit": "612217af26a89acbade8005f301b7434b2fad7e9",
   "publication_receipt": "publication.json",
   "performance_result_scope": "nine ROI baselines independently accepted; entry and layer-001 warmup pairs matched; remaining five warm4 cases pending; not whole model",
   "completed": [
@@ -58,21 +58,31 @@
     "layer-001-warm4"
   ],
   "completed_count": 9,
-  "current_job": "layer-011-warm4",
+  "current_job": null,
   "first_case_audit": "accepted/layer-001-warm1/independent-audit.json",
-  "publication_verified_content_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
-  "publication_verified_head": "304a5183748be55602e5d00b1220104264019db2",
-  "publication_head_receipt": "publication-restored-receipt.json",
-  "publication_attempt_receipt": "publication-eighth-case-independent-head.json",
-  "publication_attempt_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
+  "publication_verified_content_commit": "612217af26a89acbade8005f301b7434b2fad7e9",
+  "publication_verified_head": "612217af26a89acbade8005f301b7434b2fad7e9",
+  "publication_head_receipt": "publication-ninth-case.json",
+  "publication_attempt_receipt": "publication-ninth-case.json",
+  "publication_attempt_commit": "612217af26a89acbade8005f301b7434b2fad7e9",
   "continuation_preparation": {
-    "status": "locally_prepared_not_deployed_or_started",
-    "tests_passed": 22,
-    "validation": "continuation-preparation-validation.json",
-    "probe": "continuation-probe-before-deadline.json",
-    "prepare_script": "experiments/qwen32b-replay/prepare_continuation.py",
-    "start_only_after_original_deadline_and_verified_exit": true
+    "status": "deployed_awaiting_user_sudo",
+    "tests_passed": 25,
+    "validation": "continuation-freshness-validation.json",
+    "deployed": "reports/qwen32b-replay-continuation-20261104/deployment-independent-check.json",
+    "remaining": [
+      "layer-011-warm4",
+      "layer-032-warm4",
+      "layer-053-warm4",
+      "layer-064-warm4",
+      "head_tail-warm4"
+    ]
   },
   "publication_push_outcome": "ordinary_push_success_independent_exact_head_verified",
-  "latest_publication_check": "publication-restored-receipt.json"
+  "latest_publication_check": "publication-ninth-case.json",
+  "original_partial_job": "layer-011-warm4",
+  "original_stop_utc": "2026-11-04T09:32:01.815434Z",
+  "deadline_evidence": "deadline-evidence/collection.json",
+  "continuation_report": "../qwen32b-replay-continuation-20261104/REPORT.md",
+  "continuation_checkpoint": "../qwen32b-replay-continuation-20261104/CHECKPOINT.json"
 }

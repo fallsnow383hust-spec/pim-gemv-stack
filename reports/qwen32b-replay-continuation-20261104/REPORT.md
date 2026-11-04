@@ -1,0 +1,29 @@
+# 32B / 64 GiB 基线：原截止后的五项接续
+
+截至北京时间 17:47，原 14 项中 9 项已独立验收；剩余 5 项已部署到独立接续目录，等待用户本人 sudo 认证。尚未把部署或等待状态算作新重放已启动。最终截止仍为 2026-11-04T13:00:00Z（北京时间 21:00），等待和验收都计入。
+
+用户已明确“允许剩余项目接续到21:00”。接续只包含 layer-011-warm4、layer-032-warm4、layer-053-warm4、layer-064-warm4、head_tail-warm4；原 9 项 validated 结果与 independent-audit 保留，不重复模拟或审核。此轮复用已验收输入，不运行模型、CPU 参考、采集、旧门禁、Oracle 或优化矩阵。
+
+## 原服务按原截止退出
+
+原服务在 17:32:00.860 触发 deadline 守卫，未完成的 layer-011-warm4 在 17:32:01.815 保存失败，模拟器返回 -15。Windows 发送器的 BrokenPipe 是该次截止关闭连接后的结果；两端实际任务进程和原监听端口均已退出。触发时主机可用内存 50,547,212,288 字节、磁盘可用 54,228,492,288 字节、交换为 0，没有触发内存或磁盘不足。
+
+原 partial 和失败不覆盖。18 份小证据已保存并核对服务端摘要，原 partial walker 15,867,904 字节只读取尺寸，保留在服务器且不作为完整结果。详见原报告目录的 deadline-server-1732.json、deadline-windows-1732.json、deadline-evidence/collection.json。接续不是进程检查点恢复；仅对尚未 validated 的原定项从其原定预热起点执行，原失败证据仍保留。
+
+## 接续准入修正及部署
+
+首次准备在写目录前拒绝，因为服务器时钟领先 Windows 约 0.31 秒，原准入把跨主机时间差误判为“未来现场”。修正后以本机收到有 30 秒超时约束的实时 SSH 回执时刻核对新鲜度，服务器本机准入仍用同机时间。绝对截止、资源、身份、原 deadline 证据和已完成项剔除条件均未放宽。原拒绝与三次时差观测保留；25 项离线检查通过，属于控制脚本测试，不是重放性能测试。
+
+接续准备随后仅部署原未完成的 5 个完整冻结 job；11 份小文件已独立核对两端 SHA。模拟器 SHA256 仍为 `081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3`，验收器仍为 `233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372`。源码及生成脚本 SHA 在原目录 continuation-freshness-validation.json；本目录 deployment-independent-check.json 保存独立核验。没有重新编译或扫描旧模型、trace。
+
+17:38 非交互启动返回 `sudo: interactive authentication is required`，服务未启动。17:39 唯一 Hidden waiter 已启动并核验 CPU2、完整命令、CIM CreationDate 和 StartTime；等待合法系统服务后自动只启动一个发送器。首次 PowerShell 认证入口未保持 SSH 子进程；17:46 改用直接打开生成的 CMD 入口，实际 SSH 子进程已核对，等用户本人输入密码。只重开认证入口，没有重启 waiter 或部署程序。回执见 service-start-noninteractive.json、waiter-launch.json、waiter-identity.json、auth-window-reopen1.json。
+
+## 不变的范围与统计口径
+
+接续系统服务为 `pim-qwen32b-replay-cont1-20261104.service`，服务器根为 `/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1`，使用普通用户 xfy 和 system.slice。CPU6 模拟器、CPU2 输入，memory.high/max=max，RSS 只观察；swap.max/current 与 VmSwap 必须为 0，AS128GiB，整机可用内存与磁盘均至少 32GiB，队列小于 16MiB。没有恢复任务或 Windows 的 8GiB RAM 停机条件。
+
+只有 result validated、producer complete、模拟器退出 0 后，才收回新小证据及预算内 walker，核对两端 SHA，执行一次独立审核并完整导出字段。预算必须计入原 partial walker、原已保留数据及新数据的两端副本，累计小于 8GiB；服务器不落完整 trace，块不超过 128MiB。
+
+64GiB 布局只能在同布局内比较，不能与旧 32GiB 基线计算 speedup。入口和第1层已有的预热配对差异分别为 -0.3872% 和 -0.3025%，只表示预热敏感性。observer 仍缺独立 output-group 聚合、驱逐唯一页/按角色再访和全部资源占用者因果边；请求延迟和 entry-cycles 不能等同于全局周期损失。旧小模型筛选保持通过、严格数值失败保留；32B 全 CPU 清单没有独立全流比较结论。
+
+本次修改与新现场目前本地保存，后续 GitHub 状态以 publication.json 的普通 push 和独立精确 HEAD 核验为准。原 9 项内容提交 `612217af26a89acbade8005f301b7434b2fad7e9` 已于 17:09 独立核验同步。

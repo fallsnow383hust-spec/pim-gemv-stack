@@ -48,3 +48,10 @@
 
 
 17:06接续：9/14独立验收通过（新增layer-001-warm4），第10项layer-011-warm4由原服务自动运行；已validated及已有independent-audit均不得重跑。最新时点身份live-check-1704.json/windows-live-1705.json/identity-verification-1705.json，下一次仍须现场核验。第9项243,746新walker、45直方图、全部统计及2434资源样本已验收；第1层预热配对仅反映-0.3025%敏感性，不作优化收益。17:32旧运行截止、21:00授权及接续准备规则不变。16:59独立远端精确核验304a5183成功，已解除先前待同步；第9项新增内容与后续HEAD按publication.json核对，不采信旧网络状态。
+
+
+## 17:32原截止退出，17:50接续等待本人认证
+
+原deadline于17:32:00.860触发，未完成的layer-011-warm4于17:32:01.815保存真实失败，模拟器-15、Windows发送器随后BrokenPipe。触发时整机可用内存和磁盘分别50,547,212,288/54,228,492,288字节、swap=0；两端旧任务进程及监听已退出，不是RAM停机。原partial walker 15,867,904字节及失败保留，18份小证据收回核SHA；9项validated结果没有重跑。详见deadline-evidence/collection.json和两端deadline快照。
+
+首次准备因跨主机约0.31秒时钟差在创建新目录前拒绝；修正为本机收到实时SSH回执的时刻核对新鲜度，保持绝对截止与其他准入条件，25项离线测试通过。仅原剩余5项已部署独立cont1根，11份小文件两端SHA独立通过，唯一Hidden waiter已核验。非交互sudo要求本人认证，17:46直接CMD认证SSH已连接；17:50新服务仍未启动，实际start_service/sudo进程在等待输入。没有重复部署、等待助手或实验授权。后续以[接续报告](../qwen32b-replay-continuation-20261104/REPORT.md)和新CHECKPOINT为准，原服务不重启，21:00最终截止不变。
