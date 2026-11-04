@@ -1,0 +1,10 @@
+{
+  "based_on_completed_case": "layer-064-warm4",
+  "based_on_completed_case_seconds": 1939.5835044370033,
+  "remaining_cases": 1,
+  "estimated_finish_utc": "2026-11-04T13:12:07.702793+00:00",
+  "method": "linear frozen input-record scaling from latest completed case wall time; includes actual lookahead count; not retired progress",
+  "uncertainty": "head_tail work differs; later throughput and audit may vary; no completion guarantee",
+  "authorized_deadline_utc": "2026-11-04T13:00:00Z",
+  "deadline_extended": false
+}

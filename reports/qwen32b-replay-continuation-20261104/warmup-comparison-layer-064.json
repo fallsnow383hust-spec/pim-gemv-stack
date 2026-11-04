@@ -1,0 +1,21 @@
+{
+  "status": "matched_warmup_sensitivity_only",
+  "at": "2026-11-04T12:43:31.336532+00:00",
+  "unit": "layer-064",
+  "warm1_result": "../qwen32b-replay-20261104/accepted/layer-064-warm1/result.json",
+  "warm4_result": "accepted/layer-064-warm4/result.json",
+  "warm1_cycles": 29696445,
+  "warm4_cycles": 29701306,
+  "delta_cycles_warm4_minus_warm1": 4861,
+  "delta_percent": 0.016368962682233514,
+  "same_measured_window": true,
+  "same_measured_instructions": true,
+  "same_simulator_config_mmu_layout": true,
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "config_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+  "not_optimization_speedup": true,
+  "not_whole_model": true,
+  "negative_or_positive_differences_preserved": true
+}

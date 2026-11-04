@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-04T12:40:28.663227+00:00",
+  "status": "passed_before_new_walker_download",
+  "retained_input_bytes": 6573679297,
+  "retained_input_receipt": "../qwen32b-timing-input-v4/CHECKPOINT.json",
+  "reserve_bytes": 268435456,
+  "local_walkers": {
+    "qwen32b-replay-20261104\\accepted\\entry-warm1\\walk-events.bin": 51840,
+    "qwen32b-replay-20261104\\accepted\\entry-warm4\\walk-events.bin": 51840,
+    "qwen32b-replay-20261104\\accepted\\head_tail-warm1\\walk-events.bin": 48723200,
+    "qwen32b-replay-20261104\\accepted\\layer-001-warm1\\walk-events.bin": 31199488,
+    "qwen32b-replay-20261104\\accepted\\layer-001-warm4\\walk-events.bin": 31199488,
+    "qwen32b-replay-20261104\\accepted\\layer-011-warm1\\walk-events.bin": 31200768,
+    "qwen32b-replay-20261104\\accepted\\layer-032-warm1\\walk-events.bin": 31197056,
+    "qwen32b-replay-20261104\\accepted\\layer-053-warm1\\walk-events.bin": 31202944,
+    "qwen32b-replay-20261104\\accepted\\layer-064-warm1\\walk-events.bin": 31201664,
+    "qwen32b-replay-continuation-20261104\\accepted\\layer-011-warm4\\walk-events.bin": 31200768,
+    "qwen32b-replay-continuation-20261104\\accepted\\layer-032-warm4\\walk-events.bin": 31197056,
+    "qwen32b-replay-continuation-20261104\\accepted\\layer-053-warm4\\walk-events.bin": 31202944
+  },
+  "server_walkers": {
+    "old": {
+      "layer-032-warm1": 31197056,
+      "layer-053-warm1": 31202944,
+      "head_tail-warm1": 48723200,
+      "layer-001-warm4": 31199488,
+      "layer-064-warm1": 31201664,
+      "layer-011-warm4": 15867904,
+      "layer-011-warm1": 31200768,
+      "entry-warm4": 51840,
+      "layer-001-warm1": 31199488,
+      "entry-warm1": 51840
+    },
+    "continuation": {
+      "layer-011-warm4": 31200768,
+      "layer-064-warm4": 31201664,
+      "layer-032-warm4": 31197056,
+      "head_tail-warm4": 0,
+      "layer-053-warm4": 31202944
+    }
+  },
+  "incoming_walker_copy_bytes": 31201664,
+  "total_charge": 7579644097,
+  "limit_bytes": 8589934592,
+  "old_partial_included_bytes": 15867904,
+  "old_trace_or_model_scanned": false
+}

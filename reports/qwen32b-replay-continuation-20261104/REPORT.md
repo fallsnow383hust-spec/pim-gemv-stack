@@ -89,3 +89,22 @@ layer-011-warm4于19:01:31正常完成，宿主耗时1903.59秒。模拟器与�
 
 
 20:16同步尝试：GitHub祖先预检连接443端口失败，未执行本次push。本地已保存、GitHub未同步；publication-twelfth-precheck.json保留原始错误。此前第11项4fc7f112的精确同步仍有效，不能扩大为本次第12项已同步。连接恢复后重新核远端祖先、普通补推及独立ls-remote精确HEAD。
+
+
+20:20同步恢复：先独立核远端4fc7f112为本地HEAD祖先，再普通push，最终ls-remote精确匹配6f8f1f44fc374dd0168e2bb8faac3011d9d8f9c3。第12项52份小文件已同步，原20:16连接失败回执保留。见publication-recovery2020-precheck.json及publication-recovery2020-case.json。本次回执与追加说明待下一实质阶段提交，不为回执循环提交。20:20现场核对仍为同一第64层模拟器与Windows发送身份、资源合规，无新完成或故障，累计12/14；见identity-verification-2020.json，绝对21:00截止不变。
+
+
+## 第64层4层预热完成，累计13/14
+
+第64层于北京时间20:37:54正常结束，宿主耗时1939.58秒，模拟器及发送SSH退出0，producer complete；服务端与Windows归一化内容摘要一致。新小证据与31,201,664字节walker的两端SHA通过后，仅执行一次原audit_completed.py：8,101,377条测量指令、476,160条PIM、29,701,306周期；5480行GEMV/轮次/角色计数、45组精确直方图、243,763条walker唯一ID和时间戳交叉通过。27组统计的14,815个原始字段及56项派生比率全部导出。输出SHA为026978350ddd42dfe72a83f64bc6554b078b8dc3f2a79ab91aadf05ebd2a8f63，walker SHA为4afe76fdd68f6faa520d37d9fa9dd0935fa657f57efbe0ab43aee1f0906f736c。
+
+1938份资源样本全部符合守卫：最大任务RSS15,731,900,416字节只观察；最小整机可用45,615,947,776字节、磁盘55,208,181,760字节、swap为0，最大采样间隔1.0047秒，不声称覆盖间隙。收回前预算7,579,644,097字节，包含原保留输入、旧两端walker、原partial15,867,904字节、接续各项及待收副本和256MiB余量，小于8GiB；未扫描旧trace/GGUF。
+
+同测量窗口、指令/PIM数量、binary、config、MMU和64GiB布局的预热对照：warm1为29,696,445周期，warm4为29,701,306周期，增加4,861周期（+0.0163690%）。保留该增加，仅称预热敏感性，不是优化收益或整模型结论。原13项均不得重跑或重复已有审核。
+
+控制器于20:37:55自动进入最后一项head_tail-warm4，第64层旧模拟器3460472和SSH56388已退出；新模拟器3461267/start_ticks200667914/CPU6、新SSH8856/CPU2的实际完整命令、cgroup/AS及CIM CreationDate和StartTime分别ticks核对通过，新memfd可执行文件SHA仍与冻结值一致。控制器3457568/start_ticks199898894、InvocationID17f95743b37749929bada41e121e999e保持不变。证据见identity-verification-2040.json、live-check-2040.json、windows-live-2040.json、acceptance-layer064.json与accepted/layer-064-warm4。
+
+仅剩head_tail的4层预热，由现有控制器运行；按本项约32.33分钟线性外推最后一项结束约北京时间21:12，head_tail计算构成不同，此估计不是保证。最终21:00截止仍不延长，届时停止计算并保存结果及partial/退出。旧严格数值失败、observer部分覆盖、32B全CPU无独立全流比较边界不变；请求/entry周期和不当作净全局周期损失。新结果的GitHub同步状态以publication.json精确HEAD回执为准。
+
+
+20:42同步尝试：GitHub远端祖先预检30秒超时，未执行本次push。本地已保存、GitHub未同步；publication-thirteenth-precheck.json保留真实超时。此前第12项6f8f1f44已于20:20精确同步，不能扩大为本次第13项已同步。连接恢复后重新核远端祖先、普通补推及独立ls-remote精确HEAD。

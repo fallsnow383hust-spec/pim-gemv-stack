@@ -1,0 +1,18 @@
+{
+  "command": [
+    "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\pim_gemv\\experiments\\qwen32b-replay-metrics\\collect_metrics.py",
+    "C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\accepted\\layer-064-warm4\\output.json",
+    "C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\accepted\\layer-064-warm4\\export"
+  ],
+  "cpu": 2,
+  "tool_sha256": "65ca75ebb49fd3e6ab2970bdda08ea0fd0b9ed2a5487bc579e5967ea75d9a020",
+  "contract_sha256": "3e7fdce3dcbeea06727c7f0b4c0acacfa4418b919f4758e4165257a62d22cfe7",
+  "returncode": 0,
+  "stdout": "{\"status\": \"exported_existing_timing_result\", \"destination\": \"C:\\\\pim_gemv\\\\reports\\\\qwen32b-replay-continuation-20261104\\\\accepted\\\\layer-064-warm4\\\\export\", \"source_sha256\": \"026978350ddd42dfe72a83f64bc6554b078b8dc3f2a79ab91aadf05ebd2a8f63\", \"families\": 27}\n",
+  "stderr": "",
+  "at": "2026-11-04T12:41:08.598054+00:00"
+}
