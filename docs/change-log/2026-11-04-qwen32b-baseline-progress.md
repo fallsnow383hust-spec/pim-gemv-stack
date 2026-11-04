@@ -46,3 +46,5 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 第五项layer-053-warm1由同一原控制器自动开始；15:01 /proc核验完整命令/start_ticks/PGID/SID/cgroup/CPU2与CPU6、服务InvocationID及AS128GiB/无固定RAM上限/swap0，15:03再次核对Windows原发送器双时间戳与新SSH身份。旧第四项进程已退出，现场无failure或guard-failure，离线审核只运行一次。4/14已独立验收；仍只做原14项baseline，21:00最终授权和现有服务17:32硬截止均不变。
 
 [第四项独立审核](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/layer-032-warm1/resource-audit.json)。角色/请求累计延迟与全球周期分解分开，缺独立output-group聚合、驱逐唯一页/按角色再访及全部资源占用者因果边；没有通过重放补不存在的证据。旧小模型严格数值失败和32B全CPU流比较边界保留，不与旧32GiB布局配对算speedup。
+
+15:05第四项验收内容已同步至codex/pim-vecmat-20261028，普通推送前核对远端祖先，推送后独立ls-remote精确匹配c1ce9a1bbfe7763d60f20abff5ebf634a2385585。回执见publication-fourth-case.json。
