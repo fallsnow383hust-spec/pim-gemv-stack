@@ -79,3 +79,5 @@ head_tail/1层预热于15:48:16完成10,462,237条测量指令、760,320条PIM�
 原服务已自动进入entry-warm4，旧head_tail-warm1模拟器退出；当前Linux完整身份、system.slice/InvocationID/CPU2和CPU6、AS128GiB/无固定RAM上限/swap0以及Windows原发送器双时间戳、新SSH身份均匹配，无本轮failure或guard-failure。7/14独立验收；剩余是原定7项4层预热对照，没有新配置或新增实验。审核和导出各一次。完成项目数量不等于耗时完成比例；15:45向用户说明余下约4–5小时是速度估计，不更改21:00授权及旧服务17:32硬截止。
 
 [head/tail独立审核](../../reports/qwen32b-replay-20261104/accepted/head_tail-warm1/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/head_tail-warm1/export/all-counters.csv) · [资源核对](../../reports/qwen32b-replay-20261104/accepted/head_tail-warm1/resource-audit.json)。保留observer-coverage部分覆盖、旧小模型严格数值失败和32B全CPU流比较边界；目前未形成1层/4层预热完整配对，不计算优化加速比或外推整模型。
+
+15:55第七项内容提交00a977c710a278ae86363a0ed3358daa1c57aae0的同步检查遇到GitHub HTTPS低速超时，尚未执行推送；本地已保存、GitHub未同步。此前独立验证的远端HEAD仍为ff600f2fb06cc745003d874687d17e8a0fd0b686。失败回执见publication-seventh-case.json；该网络问题不影响正在运行的entry-warm4。后续若连接恢复，仍须重新核祖先、普通推送并独立ls-remote精确核验。
