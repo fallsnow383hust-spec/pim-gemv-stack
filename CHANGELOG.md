@@ -4,7 +4,7 @@
 
 ## 2026-11-04 · 仅扩大walker数量的后台消融
 
-1.7B/7B完整第5层各1项，仅walker4→16，两级MSHR各4及其他定义保持；复用同布局已验收baseline，两个独立核对并行，自动归档验收。阶段以检查点和报告为准。[方案与结果](reports/llm-walker-only/REPORT.md) · [本轮日志](docs/change-log/2026-11-04-llm-walker-only.md)
+2/2完整层＋3短窗已独立验收：仅walker4→16，两模型周期均精确不变，实际峰值仍4。两级MSHR各4限制了进入的遍历请求；48小文件SHA、187份资源及两端退出核验通过。[结果与边界](reports/llm-walker-only/REPORT.md) · [本轮日志](docs/change-log/2026-11-04-llm-walker-only.md)
 
 ## 2026-11-04 · 32B 原截止后的基线接续程序已准备
 

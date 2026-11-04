@@ -1,119 +1,14 @@
 {
- "utc": 1793781656.613498,
- "root_exists": true,
- "cases": [
-  {
-   "case": "smollm17-walker16",
-   "accepted": false,
-   "processes": [
-    {
-     "pid": 3339746,
-     "start_ticks": 199242844,
-     "command": "/proc/self/fd/3 /dev/shm/pim-llm-walker-only-20261104-v1/smollm17-walker16/config.json /dev/shm/pim-llm-walker-only-20261104-v1/smollm17-walker16/mmu.cfg - /dev/shm/pim-llm-walker-only-20261104-v1/smollm17-walker16/output.json ",
-     "pgid": 3339746,
-     "sid": 3339746,
-     "affinity": [
-      10
-     ],
-     "matches": true,
-     "cpu_ticks": 3199,
-     "role": "sim"
-    },
-    {
-     "pid": 3339745,
-     "start_ticks": 199242844,
-     "command": "gzip -dc /dev/shm/pim-llm-walker-only-20261104-v1/smollm17-layer-005.jsonl.gz ",
-     "pgid": 3339745,
-     "sid": 3339745,
-     "affinity": [
-      11
-     ],
-     "matches": true,
-     "cpu_ticks": 128,
-     "role": "producer"
-    }
-   ]
-  },
-  {
-   "case": "qwen7b-walker16",
-   "accepted": false,
-   "processes": [
-    {
-     "pid": 3339383,
-     "start_ticks": 199241742,
-     "command": "/proc/self/fd/4 /dev/shm/pim-llm-walker-only-20261104-v1/qwen7b-walker16/config.json /dev/shm/pim-llm-walker-only-20261104-v1/qwen7b-walker16/mmu.cfg - /dev/shm/pim-llm-walker-only-20261104-v1/qwen7b-walker16/output.json ",
-     "pgid": 3339383,
-     "sid": 3339383,
-     "affinity": [
-      8
-     ],
-     "matches": true,
-     "cpu_ticks": 4302,
-     "role": "sim"
-    },
-    {
-     "pid": 3339382,
-     "start_ticks": 199241742,
-     "command": "gzip -dc /dev/shm/pim-llm-walker-only-20261104-v1/qwen7b-layer-005.jsonl.gz ",
-     "pgid": 3339382,
-     "sid": 3339382,
-     "affinity": [
-      9
-     ],
-     "matches": true,
-     "cpu_ticks": 142,
-     "role": "producer"
-    }
-   ]
-  },
-  {
-   "case": "gate-walker16-experiment",
-   "accepted": true,
-   "processes": []
-  },
-  {
-   "case": "gate-base-experiment",
-   "accepted": true,
-   "processes": []
-  },
-  {
-   "case": "gate-base-stock",
-   "accepted": true,
-   "processes": []
-  }
- ],
+ "utc": 1793782062.2814045,
+ "root_exists": false,
+ "cases": [],
  "failures": [],
  "service": {
-  "LoadState": "loaded",
-  "ActiveState": "active",
-  "MainPID": "3339370",
-  "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-llm-walker-only-20261104-v1.service",
-  "MemorySwapMax": "0"
+  "LoadState": "not-found",
+  "ActiveState": "inactive",
+  "MainPID": "0",
+  "ControlGroup": "",
+  "MemorySwapMax": "infinity"
  },
- "cpu_topology": "# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,Online\n0,0,0,Y\n1,1,0,Y\n2,2,0,Y\n3,3,0,Y\n4,4,0,Y\n5,5,0,Y\n6,6,0,Y\n7,7,0,Y\n8,8,0,Y\n9,9,0,Y\n10,10,0,Y\n11,11,0,Y\n12,12,0,Y\n13,13,0,Y\n14,14,0,Y\n15,15,0,Y\n16,16,0,Y\n17,17,0,Y\n18,18,0,Y\n19,19,0,Y\n20,20,0,Y\n21,21,0,Y\n22,22,0,Y\n23,23,0,Y\n24,24,0,Y\n25,25,0,Y\n26,26,0,Y\n27,27,0,Y\n28,0,0,Y\n29,1,0,Y\n30,2,0,Y\n31,3,0,Y\n32,4,0,Y\n33,5,0,Y\n34,6,0,Y\n35,7,0,Y\n36,8,0,Y\n37,9,0,Y\n38,10,0,Y\n39,11,0,Y\n40,12,0,Y\n41,13,0,Y\n42,14,0,Y\n43,15,0,Y\n44,16,0,Y\n45,17,0,Y\n46,18,0,Y\n47,19,0,Y\n48,20,0,Y\n49,21,0,Y\n50,22,0,Y\n51,23,0,Y\n52,24,0,Y\n53,25,0,Y\n54,26,0,Y\n55,27,0,Y\n",
- "cgroup": {
-  "memory.current": "3454091264",
-  "memory.swap.max": "0",
-  "memory.swap.current": "0",
-  "cgroup.procs": "3339370\n3339382\n3339383\n3339745\n3339746"
- },
- "latest_resource": {
-  "utc": 1793781655.1569695,
-  "rss": 3394314240,
-  "ram": 300575747,
-  "cgroup": 3454091264,
-  "available": 46062678016,
-  "swap": 0,
-  "pids": [
-   3339370,
-   3339382,
-   3339383,
-   3339745,
-   3339746
-  ],
-  "active": [
-   "qwen7b-walker16",
-   "smollm17-walker16"
-  ]
- }
+ "cpu_topology": "# The following is the parsable format, which can be fed to other\n# programs. Each different item in every column has an unique ID\n# starting usually from zero.\n# CPU,Core,Socket,Online\n0,0,0,Y\n1,1,0,Y\n2,2,0,Y\n3,3,0,Y\n4,4,0,Y\n5,5,0,Y\n6,6,0,Y\n7,7,0,Y\n8,8,0,Y\n9,9,0,Y\n10,10,0,Y\n11,11,0,Y\n12,12,0,Y\n13,13,0,Y\n14,14,0,Y\n15,15,0,Y\n16,16,0,Y\n17,17,0,Y\n18,18,0,Y\n19,19,0,Y\n20,20,0,Y\n21,21,0,Y\n22,22,0,Y\n23,23,0,Y\n24,24,0,Y\n25,25,0,Y\n26,26,0,Y\n27,27,0,Y\n28,0,0,Y\n29,1,0,Y\n30,2,0,Y\n31,3,0,Y\n32,4,0,Y\n33,5,0,Y\n34,6,0,Y\n35,7,0,Y\n36,8,0,Y\n37,9,0,Y\n38,10,0,Y\n39,11,0,Y\n40,12,0,Y\n41,13,0,Y\n42,14,0,Y\n43,15,0,Y\n44,16,0,Y\n45,17,0,Y\n46,18,0,Y\n47,19,0,Y\n48,20,0,Y\n49,21,0,Y\n50,22,0,Y\n51,23,0,Y\n52,24,0,Y\n53,25,0,Y\n54,26,0,Y\n55,27,0,Y\n"
 }
