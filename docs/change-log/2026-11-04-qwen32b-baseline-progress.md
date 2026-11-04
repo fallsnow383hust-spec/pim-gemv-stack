@@ -94,3 +94,5 @@ entry/4层预热于16:22:36完成464,252条CPU测量指令、0条PIM，测量1,9
 [第八项独立审核](../../reports/qwen32b-replay-20261104/accepted/entry-warm4/independent-audit.json) · [完整计数](../../reports/qwen32b-replay-20261104/accepted/entry-warm4/export/all-counters.csv) · [入口预热对照](../../reports/qwen32b-replay-20261104/warmup-comparison-entry.json)。
 
 16:33同步尝试先独立读到远端ff600f2fb06cc745003d874687d17e8a0fd0b686并确认祖先关系，普通推送9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2在35秒内未返回。16:35再次独立ls-remote未能连接GitHub 443，无法确认推送是否已被接收；按“本地已保存、GitHub未同步”处理，不重复推送或声称成功。失败与独立核验回执分别为publication-eighth-case-continuation.json、publication-eighth-case-independent-head.json。第7/8项结果和接续准备均本地保留；实验继续，连接恢复后按当前远端与HEAD补同步。
+
+16:51连接恢复，独立ls-remote精确匹配本地HEAD 7d20016ea8b893417640ec5d6897602e7c2f80ac，并核实本任务内容9509190d及回执3bbadc57均为其祖先；此前第7/8项与接续准备的待同步状态已解除。共享分支上的其他任务提交保留，不改写、不重复暂存。此前超时/连接失败回执仍保留，不能倒称当时已验证成功；后续新增回执HEAD另需独立核验。

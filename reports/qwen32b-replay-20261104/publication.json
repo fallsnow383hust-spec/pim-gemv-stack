@@ -1,5 +1,5 @@
 {
-  "status": "local_saved_github_not_synced",
+  "status": "synced_exact_head",
   "checked_utc": "2026-11-04T06:14:05.849697+00:00",
   "branch": "codex/pim-vecmat-20261028",
   "content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
@@ -102,20 +102,20 @@
       }
     ]
   },
-  "latest_verified_content_commit": "ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331",
+  "latest_verified_content_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
   "note": "This receipt records the immutable result commit. A subsequent receipt-only HEAD requires its own independent ls-remote check.",
   "latest_attempts": [
     "latest-head-verification.json",
     "latest-head-verification-retry.json"
   ],
-  "latest_verified_utc": "2026-11-04T07:34:19.091758+00:00",
+  "latest_verified_utc": "2026-11-04T08:51:09.789676+00:00",
   "second_case_publication": "publication-second-case.json",
-  "previous_pending_resolved_by": "ea9e3661eb181d0bf3ab1e6a922db4d4c28c8331",
-  "latest_head_status": "local_saved_github_not_synced",
-  "latest_head_commit": "9509190d0712b8ddb75fd6fdb4d08b4f3f7262d2",
-  "latest_head_receipt": "head-verification-sixth-receipt.json",
+  "previous_pending_resolved_by": "7d20016ea8b893417640ec5d6897602e7c2f80ac",
+  "latest_head_status": "synced_exact_head",
+  "latest_head_commit": "7d20016ea8b893417640ec5d6897602e7c2f80ac",
+  "latest_head_receipt": "remote-check-1650.json",
   "third_case_publication": "publication-third-case.json",
-  "latest_head_verified_utc": "2026-11-04T07:35:25.968361+00:00",
+  "latest_head_verified_utc": "2026-11-04T08:51:09.789676+00:00",
   "fourth_case_publication": "publication-fourth-case.json",
   "fifth_case_publication": "publication-fifth-case.json",
   "sixth_case_publication": "publication-sixth-case.json",
@@ -123,5 +123,7 @@
   "seventh_case_publication": "publication-seventh-case.json",
   "latest_attempt_receipt": "publication-eighth-case-independent-head.json",
   "eighth_case_and_continuation_publication": "publication-eighth-case-continuation.json",
-  "push_outcome": "unknown_after_timeout_independent_verification_failed"
+  "push_outcome": "earlier_timeout_preserved; pending_content_confirmed_in_exact_remote_head_1651",
+  "latest_read_only_check": "remote-check-1650.json",
+  "latest_read_only_check_utc": "2026-11-04T08:51:09.789676+00:00"
 }
