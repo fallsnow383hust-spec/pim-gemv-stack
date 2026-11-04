@@ -32,6 +32,22 @@ def save(name,data):
     t.write_text(json.dumps(data,indent=2)+'\n');t.replace(p)
 
 
+def check_swap(sample):
+    swapped=[p for p in sample['processes'] if p.get('VmSwap',0)!=0]
+    if sample['swap_current']==0 and not swapped:return
+    # Persist this exact sample, including external helpers, before termination.
+    # Both the watcher and the run loop can fail; neither may overwrite the other.
+    name=evidence(f'swap-trigger-{time.time_ns()}-{threading.get_ident()}.json')
+    receipt=dict(schema='capture-swap-trigger-v1',at=time.time(),phase=PHASE,
+                 service_cgroup=str(CG),active=ACTIVE,swap_current_bytes=sample['swap_current'],
+                 processes_with_swap=swapped,sample=sample)
+    with (ROOT/name).open('x') as out:
+        json.dump(receipt,out,indent=2);out.write('\n');out.flush();os.fsync(out.fileno())
+    error=AssertionError('swap')
+    error.trigger_receipt=name
+    raise error
+
+
 def snapshot(storage=False, *, observe_task_ram=False):
     r=resources(CG);seen={p['pid'] for p in r['processes']}
     limits={n:(CG/n).read_text().strip() for n in ['memory.high','memory.max','memory.swap.max']}
@@ -69,7 +85,7 @@ def snapshot(storage=False, *, observe_task_ram=False):
         if r['mem']['MemAvailable']<32*GIB:
             save('host-memory-stop.json',r)
     assert r['mem']['MemAvailable']>=32*GIB,'system memory reserve'
-    assert r['swap_current']==0 and all(p.get('VmSwap',0)==0 for p in r['processes']),'swap'
+    check_swap(r)
     # No RAM trace files. Reserve 32MiB for bounded pipes/queues in addition to process RSS.
     if not observe_task_ram:
         assert rss_with_reserve<8*GIB,'RSS plus transport reserve'
@@ -95,7 +111,8 @@ def watcher():
                 r['phase']=PHASE;audit.write(json.dumps(r,separators=(',',':'))+'\n');audit.flush()
                 save('model-stage-resource-current.json',r)
             except BaseException as e:
-                save('model-stage-guard-failure.json',dict(error=repr(e),phase=PHASE,at=time.time(),active=ACTIVE))
+                save('model-stage-guard-failure.json',dict(error=repr(e),phase=PHASE,at=time.time(),active=ACTIVE,
+                                                        trigger_receipt=getattr(e,'trigger_receipt',None)))
                 terminate_active();os.kill(os.getpid(),signal.SIGTERM);return
             STOP.wait(2)
 
@@ -118,7 +135,9 @@ def run(name,argv,limit):
             assert p.returncode==0,('nonzero application return',p.returncode)
             save(name+'/process-result.json',dict(status='exited_zero',returncode=p.returncode,started=started,ended=time.time(),resource=snapshot(True)))
         except BaseException as e:
-            save(name+'/failure.json',dict(error=repr(e),at=time.time(),identity=identity,scene=resources(CG)))
+            save(name+'/failure.json',dict(error=repr(e),at=time.time(),identity=identity,scene=resources(CG),
+                                          scene_source='post_failure_resample',
+                                          trigger_receipt=getattr(e,'trigger_receipt',None)))
             terminate_active()
             try:p.wait(timeout=3)
             except subprocess.TimeoutExpired:

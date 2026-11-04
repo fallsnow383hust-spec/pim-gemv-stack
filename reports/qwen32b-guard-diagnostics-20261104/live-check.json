@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-11-04T01:25:15.335978+00:00",
+  "run": "qwen32b-timing-input-v3",
+  "server_unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "MainPID": "0",
+    "ControlGroup": ""
+  },
+  "server_task_processes": [],
+  "windows_receive_audit_finish_or_ssh_processes": [],
+  "server_last_failure": "AssertionError('swap')",
+  "server_last_failure_epoch": 1793707509.8708408,
+  "capture_once_present": true,
+  "capture_request_present": true,
+  "clean_capture_exit_present": false,
+  "check_method": "Read systemctl state and /proc command lines for the exact v3 run; query current Win32_Process commands for the same receive/audit/finish/SSH transfer.",
+  "started_new_model_or_capture": false
+}

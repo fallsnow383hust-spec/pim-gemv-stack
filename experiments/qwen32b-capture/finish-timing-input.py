@@ -60,6 +60,7 @@ names=['controller-identity.json','capture-exit.json','model-stage-resource-curr
        'qwen32b-capture/failure.json','qwen32b-first-v1/markers.jsonl','qwen32b-first-v1/inventory.json',
        'qwen32b-first-v1/workload.json','qwen32b-first-v1/routing.json']
 names += [p.name for p in r.glob('failure-*.json')]
+names += [p.name for p in r.glob('swap-trigger-*.json')]
 if run=='qwen32b-timing-input-v3':
     names.append('host-memory-stop.json')
 total=0
@@ -116,6 +117,7 @@ def main():
     if failed:
         raise RuntimeError("transport failed; partial input and server evidence preserved")
     if ("capture-exit.json" not in digests or "host-memory-stop.json" in digests
+            or any(name.startswith('swap-trigger-') for name in digests)
             or any("failure" in name for name in digests)):
         raise RuntimeError("server did not record a clean capture exit; evidence preserved")
     audit(RUN)
