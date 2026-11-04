@@ -26,7 +26,7 @@
     "active": "layer-001-warm1"
   },
   "estimate": "Observed approximately six hours for all 428930493 records; initial 2-4h estimate superseded; no guarantee pending later job throughput.",
-  "publication_status": "local_saved_not_yet_synced",
+  "publication_status": "content_commit_synced_exact_head",
   "layout_ready": true,
   "last_progress": {
     "job": "layer-001-warm1",
@@ -42,5 +42,7 @@
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
   "updated_utc": "2026-11-04T06:12:48.431310+00:00",
-  "latest_live_check": "live-check-1413.json"
+  "latest_live_check": "live-check-1413.json",
+  "publication_content_commit": "ecbbd3654a1bb998420153618e60379541b29ad9",
+  "publication_receipt": "publication.json"
 }

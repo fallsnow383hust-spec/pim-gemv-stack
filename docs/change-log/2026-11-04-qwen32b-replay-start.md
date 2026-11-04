@@ -11,3 +11,5 @@
 启动时尚在全局布局初始化，没有正式性能结果。初估2–4小时，待完整布局和首项测速修正；不保证全部14项在原截止前完成。后续逐项producer/退出码/布局/计数/周期验收，再完整导出统计。[本轮报告](../../reports/qwen32b-replay-20261104/REPORT.md) · [授权](../../reports/qwen32b-replay-20261104/AUTHORIZATION.json) · [检查点](../../reports/qwen32b-replay-20261104/CHECKPOINT.json)。
 
 追加：实测速度修正整组耗时为约6小时。用户已明确允许剩余项目接续到北京时间21:00；原运行服务17:32硬截止不热改，届时只接续原14项未完成部分，已完成项保留不重跑。完整授权及运行时限区别见本轮continuation-authorization.json。
+
+14:14同步：启动及延期内容提交 ecbbd3654a1bb998420153618e60379541b29ad9 已普通推送到 codex/pim-vecmat-20261028，独立 ls-remote 精确匹配；核验前的连接重置保留为失败，不冒充同步。回执见 reports/qwen32b-replay-20261104/publication.json。
