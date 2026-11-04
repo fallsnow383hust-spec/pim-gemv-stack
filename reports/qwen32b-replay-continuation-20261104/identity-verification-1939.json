@@ -1,0 +1,81 @@
+{
+  "at": "2026-11-04T11:40:34.277820+00:00",
+  "status": "next_case_full_identities_resources_and_memfd_verified",
+  "source": "live-check-1939.json",
+  "windows": "windows-live-1939.json",
+  "invocation_id": "17f95743b37749929bada41e121e999e",
+  "controller_actual": {
+    "pid": 3457568,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/controller.py ",
+    "start_ticks": 199898894,
+    "ppid": 1,
+    "pgid": 3457568,
+    "sid": 3457568,
+    "affinity": [
+      2
+    ],
+    "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n",
+    "status": "Name:\tpython3\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t3457568\nNgid:\t0\nPid:\t3457568\nPPid:\t1\nTracerPid:\t0\nUid:\t1001\t1001\t1001\t1001\nGid:\t1001\t1001\t1001\t1001\nFDSize:\t1024\nGroups:\t27 100 1001 \nNStgid:\t3457568\nNSpid:\t3457568\nNSpgid:\t3457568\nNSsid:\t3457568\nKthread:\t0\nVmPeak:\t  251508 kB\nVmSize:\t  219960 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   67164 kB\nVmRSS:\t   63608 kB\nRssAnon:\t   51204 kB\nRssFile:\t   12404 kB\nRssShmem:\t       0 kB\nVmData:\t   69412 kB\nVmStk:\t     132 kB\nVmExe:\t    3608 kB\nVmLib:\t    7184 kB\nVmPTE:\t     208 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t3\nSigQ:\t0/250885\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000100000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t000000,00000004\nCpus_allowed_list:\t2\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t8386\nnonvoluntary_ctxt_switches:\t8\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+    "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+    "exe": "/usr/bin/python3.14",
+    "state": "S",
+    "user_ticks": 19100,
+    "system_ticks": 2093
+  },
+  "simulator_actual": {
+    "pid": 3459697,
+    "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-053-warm4/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-053-warm4/output.json ",
+    "start_ticks": 200281582,
+    "ppid": 3457568,
+    "pgid": 3459697,
+    "sid": 3459697,
+    "affinity": [
+      6
+    ],
+    "cgroup": "0::/system.slice/pim-qwen32b-replay-cont1-20261104.service\n",
+    "status": "Name:\t5\nUmask:\t0022\nState:\tR (running)\nTgid:\t3459697\nNgid:\t0\nPid:\t3459697\nPPid:\t3457568\nTracerPid:\t0\nUid:\t1001\t1001\t1001\t1001\nGid:\t1001\t1001\t1001\t1001\nFDSize:\t64\nGroups:\t27 100 1001 \nNStgid:\t3459697\nNSpid:\t3459697\nNSpgid:\t3459697\nNSsid:\t3459697\nKthread:\t0\nVmPeak:\t18577204 kB\nVmSize:\t10429264 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t16528264 kB\nVmRSS:\t10425616 kB\nRssAnon:\t10420092 kB\nRssFile:\t    4068 kB\nRssShmem:\t    1456 kB\nVmData:\t10420008 kB\nVmStk:\t     208 kB\nVmExe:\t    1976 kB\nVmLib:\t    4220 kB\nVmPTE:\t   20456 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/250885\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t000000,00000040\nCpus_allowed_list:\t6\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t580\nnonvoluntary_ctxt_switches:\t2663\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n",
+    "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+    "exe": "/memfd:qwen32b-replay (deleted)",
+    "state": "R",
+    "user_ticks": 26588,
+    "system_ticks": 729
+  },
+  "new_simulator_exe": {
+    "pid": 3459697,
+    "start_ticks": 200281582,
+    "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-053-warm4/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1/runs/layer-053-warm4/output.json ",
+    "exe": "/memfd:qwen32b-replay (deleted)",
+    "bytes": 2702416,
+    "sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+  },
+  "windows_actual": {
+    "waiter": {
+      "pid": 28420,
+      "parent": 39628,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:/pim_gemv/reports/qwen32b-replay-continuation-20261104/wait_service.py",
+      "creation_ticks": "639293819809866100",
+      "start_ticks": "639293819809866101",
+      "affinity": 4
+    },
+    "sender": {
+      "pid": 26312,
+      "parent": 28420,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-replay-continuation-20261104\\send.py",
+      "creation_ticks": "639293849857470750",
+      "start_ticks": "639293849857470759",
+      "affinity": 4
+    },
+    "ssh": {
+      "pid": 52764,
+      "parent": 26312,
+      "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17737 pim-server",
+      "creation_ticks": "639293888109211890",
+      "start_ticks": "639293888109211898",
+      "affinity": 4
+    }
+  },
+  "completed_case": "layer-032-warm4",
+  "current_job": "layer-053-warm4",
+  "launch_command_matches_actual": true,
+  "original_launch_unchanged": true
+}

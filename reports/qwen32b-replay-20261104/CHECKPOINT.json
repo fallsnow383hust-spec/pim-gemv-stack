@@ -41,11 +41,11 @@
   "original_running_script_deadline_utc": "2026-11-04T09:32:00Z",
   "authorized_completion_deadline_utc": "2026-11-04T13:00:00Z",
   "continuation_authorization": "continuation-authorization.json",
-  "updated_utc": "2026-11-04T11:11:48.383656+00:00",
+  "updated_utc": "2026-11-04T11:43:20.978509+00:00",
   "latest_live_check": "deadline-server-1732.json",
   "publication_content_commit": "8f5cb9fcd5e64d37753932900fc9c79502f98fd4",
   "publication_receipt": "publication.json",
-  "performance_result_scope": "ten ROI baselines independently accepted; entry/layer-001/layer-011 warmup pairs; four continuation cases remain; not whole model",
+  "performance_result_scope": "eleven ROI baselines independently accepted; entry/layer-001/layer-011/layer-032 warmup pairs; three continuation cases remain; not whole model",
   "completed": [
     "layer-001-warm1",
     "entry-warm1",
@@ -87,8 +87,8 @@
   "continuation_checkpoint": "../qwen32b-replay-continuation-20261104/CHECKPOINT.json",
   "authentication_status": "completed_service_running_since_182945",
   "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
-  "continuation_latest_identity": "../qwen32b-replay-continuation-20261104/identity-verification-1907.json",
-  "continuation_current_job": "layer-032-warm4",
+  "continuation_latest_identity": "../qwen32b-replay-continuation-20261104/identity-verification-1939.json",
+  "continuation_current_job": "layer-053-warm4",
   "continuation_invocation_id": "17f95743b37749929bada41e121e999e",
   "completed_original": [
     "layer-001-warm1",
@@ -111,8 +111,9 @@
     "head_tail-warm1",
     "entry-warm4",
     "layer-001-warm4",
-    "layer-011-warm4"
+    "layer-011-warm4",
+    "layer-032-warm4"
   ],
-  "total_completed_union": 10,
-  "latest_continuation_acceptance": "../qwen32b-replay-continuation-20261104/acceptance-layer011.json"
+  "total_completed_union": 11,
+  "latest_continuation_acceptance": "../qwen32b-replay-continuation-20261104/acceptance-layer032.json"
 }
