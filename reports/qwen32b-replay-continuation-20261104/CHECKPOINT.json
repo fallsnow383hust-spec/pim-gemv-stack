@@ -1,6 +1,6 @@
 {
   "status": "continuation_deployed_user_sudo_session_ended_service_not_started",
-  "updated_utc": "2026-11-04T09:58:24.718925+00:00",
+  "updated_utc": "2026-11-04T10:13:13.678875+00:00",
   "deadline_utc": "2026-11-04T13:00:00Z",
   "server_root": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-cont1",
   "unit": "pim-qwen32b-replay-cont1-20261104.service",
@@ -28,15 +28,15 @@
   ],
   "current_job": null,
   "deployment": "deployment-independent-check.json",
-  "latest_live_check": "live-check-1750.json",
+  "latest_live_check": "live-check-1813.json",
   "waiter_launch": "waiter-launch.json",
   "waiter_identity": "waiter-identity.json",
   "waiter_pid_locator": 28420,
   "authentication_window": "auth-window-reopen1.json",
-  "new_service_state": "not_found_at_1750",
+  "new_service_state": "not_found_at_1813",
   "original_stop_evidence": "../qwen32b-replay-20261104/deadline-evidence/collection.json",
   "clock_freshness_validation": "../qwen32b-replay-20261104/continuation-freshness-validation.json",
-  "publication_status": "local_saved_github_not_synced_for_new_authentication_evidence",
+  "publication_status": "remote_connection_recovered_ordinary_sync_pending",
   "monitor": "32b-replay-11-4",
   "do_not_repeat": [
     "prepare_continuation",
@@ -45,9 +45,12 @@
     "existing_independent_audit",
     "old_gate"
   ],
-  "publication_content_commit": "8f5cb9fcd5e64d37753932900fc9c79502f98fd4",
-  "publication_receipt": "publication-authentication-precheck-failed.json",
+  "publication_content_commit": "1a0dd3d322f9d550955e1963d4a1d1b49d7b22e4",
+  "publication_receipt": "publication.json",
   "authentication_status": "session_ended_at_175139_service_not_started",
   "authentication_evidence": "reports/qwen32b-replay-continuation-20261104/authentication-ended-1756.json",
-  "continuation_latest_identity": "reports/qwen32b-replay-continuation-20261104/identity-verification-1757.json"
+  "continuation_latest_identity": "identity-verification-1813.json",
+  "latest_windows_check": "windows-live-1812.json",
+  "latest_monitor_observation": "unchanged_waiting_user_sudo",
+  "latest_publication_check": "publication-precheck-1813.json"
 }
