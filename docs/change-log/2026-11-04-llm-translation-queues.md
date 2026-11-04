@@ -23,3 +23,5 @@ GitHub后续只读检查：临时使用OpenSSL后成功，远端精确为994daa8
 最终周期：1.7B依次6,684,664 / 6,577,808 / 6,577,808 / 6,344,661 / 6,330,020 / 6,328,138 / 6,226,048；7B依次14,651,900 / 14,493,093 / 14,493,093 / 13,554,151 / 13,461,156 / 13,460,598 / 13,258,420。顺序为base、l16、s16、w16、mem16、io4、pte4。STLB扩容将等待搬到PTW准入/walker队列，周期不变；配合walker扩容才带来5.0863%/7.4922%累计周期减少，PTE事务槽再加至16后5.3053%/8.1269%。独立PIM遍历量为32,772和113,892–113,894，基本不变。纯扩大L1 MSHR的有限收益不能排除并行性；这一层的结论不外推完整模型、32B或科学负载。
 
 资源共3,324份采样，RSS+新RAM峰值6.8454GiB、RAM峰值295.51MiB、可用内存最低38.387GiB，任务交换全程0。最终服务not-found/inactive/MainPID0；独立核验无存活身份后，仅释放本轮v2目录278文件、310,319,549字节，218小证据SHA再次一致；v1失败编译目录已经不存在；两次Windows助手均退出。未删除历史输入或操作32B。最终报告、原始小证据、配置和资源验收本地已保存，最终普通GitHub同步回执随后追加。[完整结果](../../reports/llm-translation-queues/REPORT.md) · [最终验收](../../reports/llm-translation-queues/final-audit.json)
+
+最终同步：内容提交c52c3df3368d1c615b6c6a98c54232af8c323c1a已普通推送至codex/pim-vecmat-20261028，独立ls-remote精确匹配。临时OpenSSL选项未写入仓库配置。54个提交文件只含本任务源码、报告、失败证据与小回执；CHANGELOG只提交本任务4行，原PPT8行与期间新增32B索引4行均未纳入本次提交，其他工作区改动保留。发布详情见[publication.json](../../reports/llm-translation-queues/publication.json)。本次回执随后普通提交并独立核验，最终HEAD以回复及本地publication-head-check.local.json为准。
