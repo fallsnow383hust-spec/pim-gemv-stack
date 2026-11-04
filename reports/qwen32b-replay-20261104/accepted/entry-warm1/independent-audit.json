@@ -1,0 +1,298 @@
+{
+  "status": "passed",
+  "job": "entry-warm1",
+  "simulated_again": false,
+  "metrics": {
+    "model": "qwen32b",
+    "unit": "entry",
+    "warmup_layers": 1,
+    "case": "baseline",
+    "cycles": 1950603,
+    "retired": 464252,
+    "pim_instructions": 0,
+    "ipc": 0.23800435044957893,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "pim_translation_requests": 0,
+    "cpu_translation_requests": 243922,
+    "independent_pim_walks": 0,
+    "walk_cycles": 0,
+    "mean_walk_cycles": null,
+    "merged_pim_waiters": 0,
+    "merged_pim_walk_path": 0,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 0,
+    "pim_l1_tag_misses_mpki": 0.0,
+    "pim_l1_effective_misses": 0,
+    "pim_l1_effective_misses_mpki": 0.0,
+    "pim_stlb_tag_misses": 0,
+    "pim_stlb_tag_misses_mpki": 0.0,
+    "pim_stlb_effective_misses": 0,
+    "pim_stlb_effective_misses_mpki": 0.0,
+    "pte_references": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "observer_rows": 1,
+  "histogram_families": 11,
+  "walk_rows": 405,
+  "histograms": {
+    "accepted_to_walker": {
+      "count": 405,
+      "sum": 4460,
+      "mean": 11.012345679012345,
+      "maximum": 13,
+      "p50_nearest_rank": 11,
+      "p95_nearest_rank": 11,
+      "p99_nearest_rank": 11
+    },
+    "eviction_revisit_level0": {
+      "count": 92,
+      "sum": 35032778,
+      "mean": 380791.0652173913,
+      "maximum": 1925544,
+      "p50_nearest_rank": 24542,
+      "p95_nearest_rank": 1814219,
+      "p99_nearest_rank": 1925544
+    },
+    "occupancy_postdispatch_0": {
+      "count": 1950603,
+      "sum": 18080,
+      "mean": 0.009268928633863477,
+      "maximum": 4,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "occupancy_postdispatch_1": {
+      "count": 1950603,
+      "sum": 13134,
+      "mean": 0.006733302471082019,
+      "maximum": 4,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "occupancy_postdispatch_2": {
+      "count": 1950603,
+      "sum": 0,
+      "mean": 0.0,
+      "maximum": 0,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "occupancy_postdispatch_3": {
+      "count": 1950603,
+      "sum": 13134,
+      "mean": 0.006733302471082019,
+      "maximum": 4,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "occupancy_postdispatch_4": {
+      "count": 1950603,
+      "sum": 12220,
+      "mean": 0.006264729419569231,
+      "maximum": 3,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "ptw_admission": {
+      "count": 405,
+      "sum": 0,
+      "mean": 0.0,
+      "maximum": 0,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "ptw_queue": {
+      "count": 405,
+      "sum": 0,
+      "mean": 0.0,
+      "maximum": 0,
+      "p50_nearest_rank": 0,
+      "p95_nearest_rank": 0,
+      "p99_nearest_rank": 0
+    },
+    "request_service_role0": {
+      "count": 243922,
+      "sum": 312031,
+      "mean": 1.2792245061946033,
+      "maximum": 442,
+      "p50_nearest_rank": 1,
+      "p95_nearest_rank": 1,
+      "p99_nearest_rank": 1
+    },
+    "walker_to_mmu_finish": {
+      "count": 405,
+      "sum": 13134,
+      "mean": 32.42962962962963,
+      "maximum": 431,
+      "p50_nearest_rank": 7,
+      "p95_nearest_rank": 135,
+      "p99_nearest_rank": 165
+    }
+  },
+  "role_totals": {
+    "cpu": {
+      "requests": 243922,
+      "first_demand_since_warmup": 373,
+      "active_page_at_demand": 45557,
+      "after_l1_eviction": 92,
+      "after_stlb_eviction": 0,
+      "l1_missed_waiters": 1706,
+      "stlb_probes": 517,
+      "stlb_hits": 112,
+      "independent_walks": 405,
+      "first_walks": 373,
+      "repeat_walks": 32,
+      "merged_waiters": 1189,
+      "request_service_sum": 312031,
+      "accepted_to_walk_sum": 4460,
+      "walk_to_mmu_finish_sum": 13134,
+      "pte_callback_transactions": 410,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 414,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    },
+    "pim_matrix": {
+      "requests": 0,
+      "first_demand_since_warmup": 0,
+      "active_page_at_demand": 0,
+      "after_l1_eviction": 0,
+      "after_stlb_eviction": 0,
+      "l1_missed_waiters": 0,
+      "stlb_probes": 0,
+      "stlb_hits": 0,
+      "independent_walks": 0,
+      "first_walks": 0,
+      "repeat_walks": 0,
+      "merged_waiters": 0,
+      "request_service_sum": 0,
+      "accepted_to_walk_sum": 0,
+      "walk_to_mmu_finish_sum": 0,
+      "pte_callback_transactions": 0,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 0,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    },
+    "pim_vector": {
+      "requests": 0,
+      "first_demand_since_warmup": 0,
+      "active_page_at_demand": 0,
+      "after_l1_eviction": 0,
+      "after_stlb_eviction": 0,
+      "l1_missed_waiters": 0,
+      "stlb_probes": 0,
+      "stlb_hits": 0,
+      "independent_walks": 0,
+      "first_walks": 0,
+      "repeat_walks": 0,
+      "merged_waiters": 0,
+      "request_service_sum": 0,
+      "accepted_to_walk_sum": 0,
+      "walk_to_mmu_finish_sum": 0,
+      "pte_callback_transactions": 0,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 0,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    },
+    "pim_retirement": {
+      "requests": 0,
+      "first_demand_since_warmup": 0,
+      "active_page_at_demand": 0,
+      "after_l1_eviction": 0,
+      "after_stlb_eviction": 0,
+      "l1_missed_waiters": 0,
+      "stlb_probes": 0,
+      "stlb_hits": 0,
+      "independent_walks": 0,
+      "first_walks": 0,
+      "repeat_walks": 0,
+      "merged_waiters": 0,
+      "request_service_sum": 0,
+      "accepted_to_walk_sum": 0,
+      "walk_to_mmu_finish_sum": 0,
+      "pte_callback_transactions": 0,
+      "pte_service_level4_transactions": 0,
+      "pte_callback_consumers": 0,
+      "retired_pim": 0,
+      "first_submit_to_translations_done_sum": 0,
+      "translation_only_entry_cycles": 0,
+      "translation_and_raw_entry_cycles": 0
+    }
+  },
+  "walk_cohorts": {
+    "cpu.repeat": {
+      "rows": 32,
+      "accepted_to_walker": 352,
+      "walker_to_mmu_finish": 1258,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    },
+    "cpu.first": {
+      "rows": 373,
+      "accepted_to_walker": 4108,
+      "walker_to_mmu_finish": 11876,
+      "ptw_admission": 0,
+      "ptw_queue": 0
+    }
+  },
+  "critical": {},
+  "eviction": [
+    [
+      517,
+      92,
+      425
+    ],
+    [
+      405,
+      0,
+      405
+    ]
+  ],
+  "boundaries": [
+    "One baseline ROI with its frozen warmup; not a whole-model result.",
+    "First/repeat flags include warmup history; that history is not independently replayed here.",
+    "Entry/request latency sums overlap and are not global cycle loss.",
+    "Raw walker timestamps and histograms cross-check each other; resource-occupant causal edges are not exported.",
+    "Output-group identifiers are not separately aggregated in the observer rows.",
+    "No paired optimization speedup or numerical certification is inferred."
+  ]
+}
