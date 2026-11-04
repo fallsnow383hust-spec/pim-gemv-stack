@@ -1,0 +1,628 @@
+{
+ "smollm17": {
+  "weight_walks": 32772,
+  "streams": 28,
+  "pc_count": 4,
+  "pairs": 32744,
+  "same_region": 32447,
+  "region_changes": 297,
+  "region_deltas": {
+   "1": 265,
+   "0": 32447,
+   "-1": 32
+  },
+  "same_region_fraction": 0.9909296359638406,
+  "back_one_fraction_of_changes": 0.10774410774410774,
+  "global_pte_groups": 4097,
+  "full_global_pte_groups": 4095,
+  "pte_orders": [
+   {
+    "ldm": 2048,
+    "column_bytes": 4096,
+    "complete_lines": 3070,
+    "order_count": 1,
+    "patterns": [
+     {
+      "order": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "count": 3070
+     }
+    ],
+    "cyclic_increasing": 3070
+   },
+   {
+    "ldm": 8192,
+    "column_bytes": 16384,
+    "complete_lines": 1023,
+    "order_count": 2,
+    "patterns": [
+     {
+      "order": [
+       1,
+       5,
+       2,
+       6,
+       3,
+       7,
+       0,
+       4
+      ],
+      "count": 1008
+     },
+     {
+      "order": [
+       1,
+       2,
+       3,
+       0,
+       4,
+       5,
+       6,
+       7
+      ],
+      "count": 15
+     }
+    ],
+    "cyclic_increasing": 0
+   }
+  ],
+  "deltas": [
+   {
+    "ldm": 2048,
+    "within_instruction": true,
+    "unit": "vpn",
+    "n": 23619,
+    "values": {
+     "1": 23619
+    }
+   },
+   {
+    "ldm": 2048,
+    "within_instruction": true,
+    "unit": "pte_line",
+    "n": 23619,
+    "values": {
+     "1": 3010,
+     "0": 20609
+    }
+   },
+   {
+    "ldm": 2048,
+    "within_instruction": false,
+    "unit": "vpn",
+    "n": 936,
+    "values": {
+     "98": 186,
+     "97": 372,
+     "1": 192,
+     "96": 186
+    }
+   },
+   {
+    "ldm": 2048,
+    "within_instruction": false,
+    "unit": "pte_line",
+    "n": 936,
+    "values": {
+     "13": 60,
+     "12": 684,
+     "0": 192
+    }
+   },
+   {
+    "ldm": 8192,
+    "within_instruction": true,
+    "unit": "vpn",
+    "n": 7921,
+    "values": {
+     "4": 7921
+    }
+   },
+   {
+    "ldm": 8192,
+    "within_instruction": true,
+    "unit": "pte_line",
+    "n": 7921,
+    "values": {
+     "1": 4017,
+     "0": 3904
+    }
+   },
+   {
+    "ldm": 8192,
+    "within_instruction": false,
+    "unit": "vpn",
+    "n": 268,
+    "values": {
+     "-123": 192,
+     "389": 15,
+     "385": 30,
+     "1": 16,
+     "384": 15
+    }
+   },
+   {
+    "ldm": 8192,
+    "within_instruction": false,
+    "unit": "pte_line",
+    "n": 268,
+    "values": {
+     "-16": 128,
+     "-15": 64,
+     "49": 15,
+     "48": 45,
+     "0": 16
+    }
+   }
+  ]
+ },
+ "qwen7b": {
+  "weight_walks": 113797,
+  "streams": 28,
+  "pc_count": 4,
+  "pairs": 113769,
+  "same_region": 108403,
+  "region_changes": 5366,
+  "region_deltas": {
+   "0": 108403,
+   "1": 2996,
+   "-1": 2289,
+   "2": 81
+  },
+  "same_region_fraction": 0.9528342518612276,
+  "back_one_fraction_of_changes": 0.4265747297800969,
+  "global_pte_groups": 14226,
+  "full_global_pte_groups": 14223,
+  "pte_orders": [
+   {
+    "ldm": 3584,
+    "column_bytes": 7168,
+    "complete_lines": 10077,
+    "order_count": 10,
+    "patterns": [
+     {
+      "order": [
+       0,
+       2,
+       3,
+       5,
+       7,
+       4,
+       6,
+       1
+      ],
+      "count": 1440
+     },
+     {
+      "order": [
+       1,
+       2,
+       4,
+       6,
+       3,
+       5,
+       0,
+       7
+      ],
+      "count": 1440
+     },
+     {
+      "order": [
+       0,
+       2,
+       4,
+       6,
+       7,
+       1,
+       3,
+       5
+      ],
+      "count": 1440
+     },
+     {
+      "order": [
+       1,
+       3,
+       5,
+       6,
+       0,
+       7,
+       2,
+       4
+      ],
+      "count": 1440
+     },
+     {
+      "order": [
+       0,
+       2,
+       4,
+       5,
+       7,
+       6,
+       1,
+       3
+      ],
+      "count": 1440
+     },
+     {
+      "order": [
+       1,
+       3,
+       4,
+       6,
+       5,
+       0,
+       7,
+       2
+      ],
+      "count": 1380
+     },
+     {
+      "order": [
+       0,
+       1,
+       3,
+       5,
+       7,
+       2,
+       4,
+       6
+      ],
+      "count": 1140
+     },
+     {
+      "order": [
+       0,
+       1,
+       3,
+       5,
+       2,
+       4,
+       6,
+       7
+      ],
+      "count": 300
+     },
+     {
+      "order": [
+       1,
+       0,
+       2,
+       3,
+       4,
+       6,
+       5,
+       7
+      ],
+      "count": 30
+     },
+     {
+      "order": [
+       1,
+       3,
+       4,
+       5,
+       0,
+       2,
+       6,
+       7
+      ],
+      "count": 27
+     }
+    ],
+    "cyclic_increasing": 0
+   },
+   {
+    "ldm": 18944,
+    "column_bytes": 37888,
+    "complete_lines": 4144,
+    "order_count": 8,
+    "patterns": [
+     {
+      "order": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "count": 1036
+     },
+     {
+      "order": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       0
+      ],
+      "count": 448
+     },
+     {
+      "order": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       0,
+       1
+      ],
+      "count": 448
+     },
+     {
+      "order": [
+       4,
+       5,
+       6,
+       7,
+       0,
+       1,
+       2,
+       3
+      ],
+      "count": 448
+     },
+     {
+      "order": [
+       5,
+       6,
+       7,
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "count": 448
+     },
+     {
+      "order": [
+       6,
+       7,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "count": 448
+     },
+     {
+      "order": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       0,
+       1,
+       2
+      ],
+      "count": 448
+     },
+     {
+      "order": [
+       7,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "count": 420
+     }
+    ],
+    "cyclic_increasing": 4144
+   }
+  ],
+  "deltas": [
+   {
+    "ldm": 3584,
+    "within_instruction": true,
+    "unit": "vpn",
+    "n": 74524,
+    "values": {
+     "2": 33093,
+     "1": 11191,
+     "7": 30240
+    }
+   },
+   {
+    "ldm": 3584,
+    "within_instruction": true,
+    "unit": "pte_line",
+    "n": 74524,
+    "values": {
+     "1": 35915,
+     "0": 38609
+    }
+   },
+   {
+    "ldm": 3584,
+    "within_instruction": false,
+    "unit": "vpn",
+    "n": 6096,
+    "values": {
+     "-48": 112,
+     "-54": 112,
+     "-47": 2768,
+     "174": 27,
+     "172": 54,
+     "4": 28,
+     "168": 354,
+     "-52": 1328,
+     "170": 327,
+     "169": 654,
+     "1": 332
+    }
+   },
+   {
+    "ldm": 3584,
+    "within_instruction": false,
+    "unit": "pte_line",
+    "n": 6096,
+    "values": {
+     "-6": 4080,
+     "-7": 240,
+     "22": 324,
+     "21": 1092,
+     "0": 360
+    }
+   },
+   {
+    "ldm": 18944,
+    "within_instruction": true,
+    "unit": "vpn",
+    "n": 29317,
+    "values": {
+     "9": 2661,
+     "10": 784,
+     "37": 25872
+    }
+   },
+   {
+    "ldm": 18944,
+    "within_instruction": true,
+    "unit": "pte_line",
+    "n": 29317,
+    "values": {
+     "2": 533,
+     "1": 2912,
+     "5": 16128,
+     "4": 9744
+    }
+   },
+   {
+    "ldm": 18944,
+    "within_instruction": false,
+    "unit": "vpn",
+    "n": 3832,
+    "values": {
+     "-258": 112,
+     "-268": 2688,
+     "-231": 896,
+     "898": 27,
+     "889": 54,
+     "1": 28,
+     "888": 27
+    }
+   },
+   {
+    "ldm": 18944,
+    "within_instruction": false,
+    "unit": "pte_line",
+    "n": 3832,
+    "values": {
+     "-32": 112,
+     "-33": 1344,
+     "-29": 784,
+     "-34": 1344,
+     "-28": 112,
+     "113": 27,
+     "111": 81,
+     "0": 28
+    }
+   }
+  ],
+  "example": [
+   {
+    "round": 8,
+    "pc": "0x72b533",
+    "band": 13,
+    "group": 0,
+    "pte_lines": [
+     0,
+     5,
+     9,
+     14,
+     18,
+     23,
+     28,
+     32
+    ],
+    "regions": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "round": 24,
+    "pc": "0x72b533",
+    "band": 13,
+    "group": 0,
+    "pte_lines": [
+     -1,
+     3,
+     8,
+     13,
+     17,
+     22,
+     27,
+     31
+    ],
+    "regions": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "round": 40,
+    "pc": "0x72b533",
+    "band": 13,
+    "group": 0,
+    "pte_lines": [
+     -2,
+     2,
+     7,
+     12,
+     16,
+     21,
+     25,
+     30
+    ],
+    "regions": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  ]
+ }
+}
