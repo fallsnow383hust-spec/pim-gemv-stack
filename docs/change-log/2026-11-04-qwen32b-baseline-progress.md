@@ -35,3 +35,5 @@ entry为实际CPU入口，0条PIM是正确工作量；PIM walk平均值为null�
 14:46 GitHub已补同步先前回执c9b5eed1c1a1f856b438a91a7d519c34e77cd4de，独立ls-remote精确匹配；新第三项内容的同步状态另记publication.json。记录辅助脚本曾将raw_summary的52个顶层键误当展平计数而断言退出，改为计数CSV实际14,815行后继续；没有重跑实验、审核或导出。
 
 收回文件位于accepted/<case>，原Git忽略规则只匹配一层目录；将本任务walk-events.bin规则改为任意层级匹配，避免大二进制被误暂存。仅提交小回执与计数，不提交walker输入本体。
+
+14:57第三项结果已普通推送至codex/pim-vecmat-20261028，独立ls-remote精确匹配a1d1dbe7c585c3a0701200e19adf7d9091533674；回执见publication-third-case.json。源码/模拟参数和运行进程均未变动。
