@@ -25,3 +25,5 @@
 独立权重遍历32,772/113,797次，其中32,768/113,793为本次含预热流中首次遍历，两模型均仅4次权重重遍历。各模型四配置的全体owner页表DRAM事务数固定4,235/14,286。真实地址下，1.7B跨页集中于round%64的0/44，7B集中于0/8/24/40/56，不套用ldm=5120或片段全对齐示例。几何枚举与实际首次权重walk相差2/3页，保留差异，不宣称逐页等价。本轮未测试新预取器，不将未来miss链冒充可实现预测，未扩大到完整模型、32B或科学负载。[详细分析](../../reports/llm-tlb-conflict-burst/ANALYSIS.md)
 
 正式回放约810.39秒，最高5路并发。1,305份资源样本RSS加新RAM峰值6.124GiB，新RAM峰值301.45MiB，主机可用最低47.129GiB，任务交换全程0。119份小文件SHA、8个独立归档、两模型物理地址流及8对CPU分配通过最终验收。最终服务LoadState=not-found、inactive、MainPID=0，无本轮进程；RAM目录核验时已不存在，收尾没有额外删除。两个Windows助手均退出。本地结果已保存，GitHub同步以随后发布回执为准。[最终验收](../../reports/llm-tlb-conflict-burst/final-audit.json) · [收尾](../../reports/llm-tlb-conflict-burst/closeout.json)
+
+同步补记：分支`codex/pim-vecmat-20261028`，完整内容提交`a606455e1d8d073357d93b296f4fe976e1901487`已普通推送；独立ls-remote精确匹配该提交。47个提交文件仅含本任务代码、报告与小证据，CHANGELOG只提交本任务4行，其他任务原有8行仍留工作区。没有推送原始trace、模型或大归档。[发布回执](../../reports/llm-tlb-conflict-burst/publication.json)
