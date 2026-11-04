@@ -25,3 +25,5 @@
 10:48–10:49 阶段推进：原进程已进入真实采集窗口及第 0 个预热 decode，首次观察到 `ROI_BEGIN`、`DECODE_BEGIN` 和 PIM GEMV 标记；限量读取本轮正在写入的 176,267 字节小 marker 文件，完整行中有 425 个 GEMV begin、424 个 end。只作为活跃阶段证据，不以未闭合的中间计数作验收，也未读取旧模型/trace。两端实际身份不变，无交换或故障；服务任务 RSS 39.16 GiB、整机可用 57.40 GiB，固定任务 RAM 上限仍未启用。Windows 当时只有 10 字节 gzip 头，尚未收齐输入。继续原唯一采集和后续独立验收。[阶段原始证据](../../reports/qwen32b-timing-input-v4/first-markers-observed.json)
 
 10:53 接收推进：原 Windows 接收器累计收到 838,350,871 字节压缩数据，已封存 6 个 128 MiB 块，仍在接收。服务端实际身份、CPU 2、系统 cgroup 与原回执一致，memory.high/max=max、交换为 0，无失败；任务 RSS 51.04 GiB、整机可用 57.77 GiB。只更新阶段及资源证据，未改变代码/模型/窗口或重新启动进程；尚无 EOF、完整性验收或性能结论。[当前检查点](../../reports/qwen32b-timing-input-v4/CHECKPOINT.json)
+
+10:56 日志同步：已核验远端祖先，普通推送阶段日志与小证据后，独立 ls-remote 精确匹配 `871c4b9cf2e79a6c1b4f25b2bd34580ac58a72c0`；分支 `codex/pim-vecmat-20261028`，CHANGELOG 其他任务 8 行仍未提交。[同步回执](../../reports/qwen32b-timing-input-v4/publication-20261104-0258.json)
