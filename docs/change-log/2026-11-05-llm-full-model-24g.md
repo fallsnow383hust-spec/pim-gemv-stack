@@ -13,3 +13,5 @@
 08:21 唯一隐藏助手启动。08:23:43 两次现场检查确认八个模拟器的命令、start_ticks、PGID/SID 和亲和性匹配，模拟器的 CPU ticks 全部增加，八项均已完成布局加载。首批是 7B PWC、PTE-L1D/L2/LLC、L1 MSHR16、L1+STLB MSHR16，以及 1.7B PWC 和 L1 MSHR16。守卫实测整组 RSS 加任务 RAM 为 15.65 GiB，主机可用 42.21 GiB，`memory.swap.max` 和 `memory.swap.current` 均为 0。服务 cgroup 的 `memory.max` 实际读取为 25,165,824,000 字节。截止为北京时间 11 月 7 日 21:29:27，按第一批启动时刻计算。
 
 六项离线检查通过，覆盖部署文件 SHA、原 54 项的窗口和配置，以及缺退出回执、非零退出码、错误 start_ticks 的拒绝。离线正例属于合成回执，计入程序检查。当前正式进展为 3/54 项已验收，8 项在跑，43 项排队。[实际运行证据](../../reports/llm-full-matrix-20261104/resume-20261105/launch-verification.json) · [六项离线检查](../../reports/llm-full-matrix-20261104/resume-20261105/offline-checks.json)
+
+首次 GitHub 预检遇到 443 连接失败。第二次读取远端为 6d05a2b12a4b58799c78272b85bb9907742cb14c，已核实为本地祖先。34 份明确任务文件的内容提交 326e520710967f9912c7216a69994925b91a4a36 已普通推送到 `codex/pim-vecmat-20261028`，独立 ls-remote 精确匹配。CHANGELOG 仅提交本轮四行，其他八行保留在工作区。后续回执提交以分支 HEAD 为准。

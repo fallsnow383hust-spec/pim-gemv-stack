@@ -2,10 +2,14 @@
  "utc": "2026-11-05T00:26:06.987836+00:00",
  "branch": "codex/pim-vecmat-20261028",
  "parent": "6d05a2b12a4b58799c78272b85bb9907742cb14c",
- "status": "local_prepared_remote_unverified",
+ "status": "content_push_independently_verified",
  "first_probe": "ls-remote GitHub 443 connect failure",
  "new_cases": 51,
  "reused_cases": 3,
  "observed_parallelism": 8,
- "second_probe_remote_head": "6d05a2b12a4b58799c78272b85bb9907742cb14c"
+ "second_probe_remote_head": "6d05a2b12a4b58799c78272b85bb9907742cb14c",
+ "content_commit": "326e520710967f9912c7216a69994925b91a4a36",
+ "remote_verified": true,
+ "remote_head": "326e520710967f9912c7216a69994925b91a4a36",
+ "verified_utc": "2026-11-05T00:28:47.897264+00:00"
 }
