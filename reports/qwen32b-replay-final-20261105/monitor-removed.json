@@ -1,0 +1,14 @@
+{
+  "automationId": "32b",
+  "mode": "delete",
+  "deleteStatus": "deleted",
+  "snapshot": {
+    "kind": "heartbeat",
+    "name": "32B 最后一项接续",
+    "rrule": "RRULE:FREQ=MINUTELY;INTERVAL=10"
+  },
+  "action_confirmed_utc": "2026-11-05 01:44:56 UTC",
+  "target_thread": "01a195cd-8993-7812-95f5-b3496c2814b6",
+  "reason": "no qualifying samples before latest feasible start; 13 of 14 accepted",
+  "chat_archived": false
+}

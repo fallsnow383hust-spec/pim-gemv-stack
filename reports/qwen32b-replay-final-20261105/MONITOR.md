@@ -1,5 +1,9 @@
 # 最后一项的监测交接（2026-11-05）
 
+十分钟监测已于本轮收尾时删除。[删除回执](monitor-removed.json)
+
+**本轮已收尾，结果为 13/14。** 补跑需给运行、收回及验收预留 45 分钟。到北京时间 09:39:26，七轮共 21 次可用内存读数为 40.14–42.60 GiB，每次均低于建议的 50 GiB。最后一项没有补跑，也没有性能结果。原两小时的绝对截止仍为 10:24:26。[收尾回执](scheduling-close.json) · [13 项已验收统计](../qwen32b-replay-continuation-20261104/FINAL_RESULTS.json)
+
 读本目录 AUTHORIZATION.json、REPORT.md、CHECKPOINT.json、activation-window.json、failure-evidence/verification.json、windows-exit.json、publication.json 及最新人类指令。
 
 唯一正式作业 head_tail-warm4 已启动并终止，同一系统服务 InvocationID e74cdb9b46bc4733a8d534cba599e8e9。新根 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-final-20261105-v1，单位 pim-qwen32b-final-20261105.service，端口 17739。北京时间 08:24:26.869 至 10:24:26.869，失败不重置。此前13项均不重跑，无此项性能结果。

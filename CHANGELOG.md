@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-05 — 32B 最后一项补跑窗口收尾，13/14 已验收
+
+七轮 21 次可用内存读数为 40.14–42.60 GiB，均低于建议的 50 GiB。09:39 已过本轮最晚启动时间；输出窗口四层预热无正式结果。[收尾记录](docs/change-log/2026-11-05-qwen32b-final-window-close.md) · [已验收统计](reports/qwen32b-replay-continuation-20261104/FINAL_RESULTS.json)
+
 ## 2026-11-05 — 32B 最后一项已启动，整机可用内存触发停止
 
 输出窗口四层预热运行 127 秒后，主机可用内存降到 30.99 GiB，低于原 32 GiB 保留线。两端已退出，仍为 13/14；新增基于 13 项实测峰值的只读调度检查。[本次记录](docs/change-log/2026-11-05-qwen32b-authenticated-start.md) · [报告与触发证据](reports/qwen32b-replay-final-20261105/REPORT.md)

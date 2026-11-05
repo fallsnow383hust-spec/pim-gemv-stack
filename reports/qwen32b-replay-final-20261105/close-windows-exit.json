@@ -1,0 +1,18 @@
+{
+  "at_utc": "2026-11-05T01:42:38.6882535Z",
+  "task_workers": [],
+  "observed": [
+    {
+      "pid": 58536,
+      "name": "cmd.exe",
+      "parent": 57192,
+      "command": "\"C:\\Windows\\System32\\cmd.exe\" /k \"C:\\pim_gemv\\reports\\qwen32b-replay-final-20261105\\start-authorized-finalcase.cmd\"",
+      "cim_ticks": "639294350582163860",
+      "start_ticks": "639294350582163865",
+      "affinity": 268435455
+    }
+  ],
+  "sender_pid_from_launch": 32056,
+  "ssh_pid_from_launch": 45052,
+  "performance_audit_launched": false
+}

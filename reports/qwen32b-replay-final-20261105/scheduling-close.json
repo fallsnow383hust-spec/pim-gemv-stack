@@ -1,0 +1,117 @@
+{
+  "disposition": "closed_no_qualified_retry_before_latest_start",
+  "accepted": 13,
+  "planned": 14,
+  "sole_missing": "head_tail-warm4",
+  "latest_feasible_start_utc": "2026-11-05T01:39:26.869405+00:00",
+  "absolute_run_deadline_utc": "2026-11-05T02:24:26.869405+00:00",
+  "reserve_for_execution_and_acceptance_s": 2700,
+  "decision_asof_utc": "2026-11-05T01:42:42.296281+00:00",
+  "remaining_at_close_recheck_s": 2504.573,
+  "groups": [
+    {
+      "receipt": "readiness-after-guard.json",
+      "sha256": "bdfa588f17dff92d0a0665d2fb44b70571ef89af8685fe61ba10a2c96bc9cf4c",
+      "first_utc": "2026-11-05T00:32:56.392833+00:00",
+      "last_utc": "2026-11-05T00:33:16.393565+00:00",
+      "available_bytes": [
+        45729787904,
+        45746053120,
+        45734338560
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    },
+    {
+      "receipt": "readiness-0841.json",
+      "sha256": "15c121de23389a7d3bd9d52ba13bdbc38d98d5ac6353a05e89c127c27aa8eb58",
+      "first_utc": "2026-11-05T00:41:40.141056+00:00",
+      "last_utc": "2026-11-05T00:42:00.142076+00:00",
+      "available_bytes": [
+        45700624384,
+        45692473344,
+        45686468608
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    },
+    {
+      "receipt": "readiness-0851.json",
+      "sha256": "37ebd153487313f4e9f7e1e936414e44dea9c145b3bd31d2e4df2a780d089a9f",
+      "first_utc": "2026-11-05T00:51:41.746960+00:00",
+      "last_utc": "2026-11-05T00:52:01.747918+00:00",
+      "available_bytes": [
+        45697863680,
+        45696364544,
+        45710176256
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    },
+    {
+      "receipt": "readiness-0901.json",
+      "sha256": "08964d9b27f97d497cafd54f646c9a4b2b4fd92b6c0323b525791007e2c447e5",
+      "first_utc": "2026-11-05T01:01:43.954231+00:00",
+      "last_utc": "2026-11-05T01:02:03.955100+00:00",
+      "available_bytes": [
+        45716164608,
+        45711175680,
+        45701464064
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    },
+    {
+      "receipt": "readiness-0911.json",
+      "sha256": "dd231e5304754652808aa0425c88b5e7247c2dbafc744c1823184f2baa4bde22",
+      "first_utc": "2026-11-05T01:11:45.988891+00:00",
+      "last_utc": "2026-11-05T01:12:05.989899+00:00",
+      "available_bytes": [
+        45715554304,
+        45693681664,
+        45710635008
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    },
+    {
+      "receipt": "readiness-0921.json",
+      "sha256": "d15266618f0f7b0f9eb92a870722810fabfb3a914bdb5840bff2b192332f3ee0",
+      "first_utc": "2026-11-05T01:21:52.628712+00:00",
+      "last_utc": "2026-11-05T01:22:12.629606+00:00",
+      "available_bytes": [
+        43095191552,
+        43106467840,
+        43112546304
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    },
+    {
+      "receipt": "readiness-0931.json",
+      "sha256": "f0a37220c454a47de0558358ad48775a59064075d1ff25b3b50558456c07b2d9",
+      "first_utc": "2026-11-05T01:31:51.101324+00:00",
+      "last_utc": "2026-11-05T01:32:11.102107+00:00",
+      "available_bytes": [
+        44073664512,
+        44088135680,
+        44050788352
+      ],
+      "disk_floor_passed": true,
+      "candidate": false
+    }
+  ],
+  "group_count": 7,
+  "readings": 21,
+  "minimum_sampled_available_bytes": 43095191552,
+  "maximum_sampled_available_bytes": 45746053120,
+  "qualified_groups": 0,
+  "scope_of_observation": "Seven discrete groups of three samples. Times between observations are not covered.",
+  "post_cutoff_host_memory_sampled": false,
+  "additional_attempts_started": 0,
+  "new_performance_output": null,
+  "terminal_job_cause": "server_host_MemAvailable_below_32_GiB",
+  "server_exit_receipt": "close-server-exit.json",
+  "windows_exit_receipt": "close-windows-exit.json",
+  "prior_verified_content_commit": "5d05819d23e937777766d042b378c6cb47dd3ec1"
+}

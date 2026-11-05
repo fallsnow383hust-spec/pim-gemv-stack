@@ -1,0 +1,119 @@
+{
+  "status": "not_ready",
+  "can_launch": false,
+  "qualified_memory": false,
+  "qualified_disk": true,
+  "qualified_time": true,
+  "reserve_bytes": 34359738368,
+  "largest_measured_previous_rss_bytes": 16961802240,
+  "scheduling_margin_bytes": 2147483648,
+  "recommended_start_available_bytes": 53687091200,
+  "deadline_utc": 1793845466.8694053,
+  "latest_candidate_utc": 1793842766.8694053,
+  "samples": [
+    {
+      "utc": 1793841105.9888911,
+      "mono": 2051909.794417072,
+      "available": 45715554304,
+      "disk_free": 54817112064
+    },
+    {
+      "utc": 1793841115.9894032,
+      "mono": 2051919.794930708,
+      "available": 45693681664,
+      "disk_free": 54817099776
+    },
+    {
+      "utc": 1793841125.9898992,
+      "mono": 2051929.795426902,
+      "available": 45710635008,
+      "disk_free": 54817099776
+    }
+  ],
+  "intervals_seconds": [
+    10.000513635808602,
+    10.000496193999425
+  ],
+  "caveat": "Historical sample peaks inform scheduling, not a bound on the last case. A candidate does not authorize a retry or change any resource guard.",
+  "scope": "read-only, no formal run or scheduler; 13 accepted resource receipts only",
+  "previous_case_peaks": {
+    "entry-warm1": {
+      "rss_bytes": 16482856960,
+      "samples": 995,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/entry-warm1/resource-audit.json",
+      "receipt_sha256": "5aed76f3e5aa638d7a9debcc8098688c15b9696b18987d7111cb4af2bbf98210"
+    },
+    "entry-warm4": {
+      "rss_bytes": 15734857728,
+      "samples": 2057,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/entry-warm4/resource-audit.json",
+      "receipt_sha256": "b81b13b1357255e3ba458ebc2ff4924cc7f92f3d88a5babee58af338e1f39144"
+    },
+    "layer-001-warm1": {
+      "rss_bytes": 15694389248,
+      "samples": 1369,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/layer-001-warm1/resource-audit.json",
+      "receipt_sha256": "1ec677165a9e4c2858390588c6a054c9e0a8707c67e2f602f334e8672a0c6925"
+    },
+    "layer-001-warm4": {
+      "rss_bytes": 16200552448,
+      "samples": 2434,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/layer-001-warm4/resource-audit.json",
+      "receipt_sha256": "e67d5fdae868823ed61f2dbe1f77acb8a41dbc519c18916a33820a8ebfc7ba21"
+    },
+    "layer-011-warm1": {
+      "rss_bytes": 15702704128,
+      "samples": 825,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/layer-011-warm1/resource-audit.json",
+      "receipt_sha256": "3b8c8bc264871c722aed87f0d05575c43388e4a2ca0a4592d67005080ddaf0fb"
+    },
+    "layer-032-warm1": {
+      "rss_bytes": 16961802240,
+      "samples": 840,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/layer-032-warm1/resource-audit.json",
+      "receipt_sha256": "896655471dcda1fc403668fee9600fa78acdab924bf252100692e7994efccbe4"
+    },
+    "layer-053-warm1": {
+      "rss_bytes": 16621133824,
+      "samples": 870,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/layer-053-warm1/resource-audit.json",
+      "receipt_sha256": "3f02b5809572dfa8e5f7e9e8c2afca4493524cd4799a8a3720da51424fd33954"
+    },
+    "layer-064-warm1": {
+      "rss_bytes": 16066211840,
+      "samples": 894,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/layer-064-warm1/resource-audit.json",
+      "receipt_sha256": "fc5da2b1cd8328046eaf99b8055e527dd48c19608b509bf2d5e797a5fce8e851"
+    },
+    "head_tail-warm1": {
+      "rss_bytes": 16405241856,
+      "samples": 1095,
+      "receipt": "reports/qwen32b-replay-20261104/accepted/head_tail-warm1/resource-audit.json",
+      "receipt_sha256": "6104aa29a515bc5be151f0c1a64ae7fd2f20d9b1151d885a920f22aeff14bd06"
+    },
+    "layer-011-warm4": {
+      "rss_bytes": 16838893568,
+      "samples": 1902,
+      "receipt": "reports/qwen32b-replay-continuation-20261104/accepted/layer-011-warm4/resource-audit.json",
+      "receipt_sha256": "df766befc52ce91f28158f0fbe28969c99a3d040010c18faff422bdb5fb4c018"
+    },
+    "layer-032-warm4": {
+      "rss_bytes": 16180817920,
+      "samples": 1918,
+      "receipt": "reports/qwen32b-replay-continuation-20261104/accepted/layer-032-warm4/resource-audit.json",
+      "receipt_sha256": "5a04b7781b6feafa1a3b9f8278093dfdb47f88500a95b90686b2384a90dcd1ea"
+    },
+    "layer-053-warm4": {
+      "rss_bytes": 16395436032,
+      "samples": 1921,
+      "receipt": "reports/qwen32b-replay-continuation-20261104/accepted/layer-053-warm4/resource-audit.json",
+      "receipt_sha256": "032287fe02b4330b77888d834cd4149cae32f4dc0de2d3f1e5186578d20258d2"
+    },
+    "layer-064-warm4": {
+      "rss_bytes": 15731900416,
+      "samples": 1938,
+      "receipt": "reports/qwen32b-replay-continuation-20261104/accepted/layer-064-warm4/resource-audit.json",
+      "receipt_sha256": "840b32c0c8153279fc6d7172a61faf13e3c4b082302dbd85a2e53a28765b6eea"
+    }
+  }
+}

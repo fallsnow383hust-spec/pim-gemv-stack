@@ -1,0 +1,32 @@
+{
+  "at": 1793842962.296281,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "MainPID": "0",
+    "ControlGroup": ""
+  },
+  "identities": [
+    {
+      "pid": 3623511,
+      "saved_start_ticks": 204907067,
+      "pid_exists": false,
+      "same": false
+    },
+    {
+      "pid": 3623598,
+      "saved_start_ticks": 204907248,
+      "pid_exists": false,
+      "same": false
+    }
+  ],
+  "task_processes": [],
+  "listener_count": 0,
+  "cgroup_present": false,
+  "formal_result": "failed",
+  "simulator_returncode": -15,
+  "producer": false,
+  "output": false,
+  "completed": false
+}

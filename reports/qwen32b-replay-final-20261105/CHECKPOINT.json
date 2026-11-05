@@ -38,9 +38,19 @@
   "rerun_launched": false,
   "task_processes_remaining": false,
   "later_admission": "readiness-after-guard.json",
-  "admission_status": "not_ready",
+  "admission_status": "closed_latest_start_elapsed",
   "later_candidate_time_cutoff_utc": "2026-11-05T01:39:26.869405+00:00",
   "monitor_id": "32b",
-  "monitor_status": "active_readonly_no_auto_retry",
-  "publication_receipt": "publication.json"
+  "monitor_status": "deleted",
+  "publication_receipt": "publication.json",
+  "publication_status": "closeout_saved_locally_pending_publication",
+  "last_exactly_synced_content_commit": "5d05819d23e937777766d042b378c6cb47dd3ec1",
+  "publication_checked_utc": "2026-11-05T08:39:33.539914+08:00",
+  "followup_status": "closed_no_qualified_retry_before_latest_start",
+  "scheduling_close": "scheduling-close.json",
+  "last_eligible_observation": "readiness-0931.json",
+  "latest_candidate_cutoff_utc": "2026-11-05T01:39:26.869405+00:00",
+  "server_exit_recheck": "close-server-exit.json",
+  "windows_exit_recheck": "close-windows-exit.json",
+  "monitor_removal_receipt": "monitor-removed.json"
 }
