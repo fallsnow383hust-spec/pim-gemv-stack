@@ -1,5 +1,5 @@
 {
-  "status": "waiting_personal_authentication_connection_ended",
+  "status": "expired_waiting_for_service_no_formal_case_started",
   "completed_total": 13,
   "remaining": [
     "head_tail-warm4"
@@ -14,13 +14,24 @@
   "waiter_identity": "identity-waiting-2146.json",
   "waiter_launch": "waiter-launch.json",
   "auth_window": "auth-window.json",
-  "monitor_status": "explicit_schedule_approval_pending",
-  "latest_live": "live-check-2152.json",
-  "latest_windows": "windows-live-2152.json",
-  "publication_status": "prepared_content_synced_exact_head",
-  "publication_content_commit": "f01148e08facdfa7d2a2022a3520661279d1ef03",
+  "monitor_status": "active_every_ten_minutes",
+  "latest_live": "after-deadline-server-20261105.json",
+  "latest_windows": "after-deadline-windows-20261105.json",
+  "publication_status": "local_saved_latest_authentication_evidence_github_unsynced",
+  "publication_content_commit": "482f4524576fae9c5c0d1630d424172a3eb48d2d",
   "authentication_evidence": "authentication-ended-2155.json",
   "service_started": false,
   "waiter_same_identity": true,
-  "latest_authentication_evidence_publication": "pending_next_commit"
+  "latest_authentication_evidence_publication": "pending_next_commit",
+  "publication_receipt": "publication-auth-ended-precheck.json",
+  "last_exactly_synced_commit": "f01148e08facdfa7d2a2022a3520661279d1ef03",
+  "recorded_utc": "2026-11-05T00:15:33.848126+00:00",
+  "waiter_live": false,
+  "current_job": null,
+  "final_verification": "after-deadline-verification-20261105.json",
+  "monitor_id": "32b",
+  "monitor_receipt": "monitor-restored-20261105.json",
+  "latest_user_authentication_reply": "已输入",
+  "next_window_proposal": "next-window-proposal-20261105.json",
+  "expired_launcher_must_not_be_started": true
 }

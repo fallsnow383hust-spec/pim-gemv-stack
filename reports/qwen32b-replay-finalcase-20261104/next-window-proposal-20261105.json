@@ -1,0 +1,18 @@
+{
+  "status": "proposal_only_not_deployed_or_started",
+  "job": "head_tail-warm4",
+  "basis": "The Nov 4 launcher was time-bound and never started. This proposal does not change it.",
+  "scope": "Only the original last case, from its original warmup boundary; preserve all 13 accepted results.",
+  "prior_deadline_immutable": true,
+  "proposed_window": "up to 2 hours from successful personal authentication and actual protected service start, including transfer and audit; no compute before fresh admission",
+  "estimated_minutes_including_audit": [
+    35,
+    45
+  ],
+  "frozen_job_sha256": "1eaa326fb3f762eedfc12d8917d3bf12cdad88a88d920ac02b00892d7072514b",
+  "frozen_settings_sha256": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482",
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "resource_and_output_contract_unchanged": true,
+  "new_service_deployed": false,
+  "new_time_arrangement_confirmed": false
+}

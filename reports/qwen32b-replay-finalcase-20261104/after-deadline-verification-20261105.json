@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-11-05T00:15:33.848126+00:00",
+  "status": "expired_waiting_for_service_no_formal_case_started",
+  "accepted": 13,
+  "planned": 14,
+  "remaining": [
+    "head_tail-warm4"
+  ],
+  "human_authentication_reply": "已输入",
+  "password_result_not_inferred": true,
+  "old_deadline_utc": "2026-11-04T15:26:00Z",
+  "waiter_failure_utc": "2026-11-04T15:26:02.968172+00:00",
+  "waiter_launch_pid_locator": 12752,
+  "waiter_live": false,
+  "cmd_window_still_present": true,
+  "cmd_matches_both_recorded_timestamps": true,
+  "authentication_or_transport_ssh_live": false,
+  "controller_or_simulator_live": false,
+  "server_listener_live": false,
+  "server_once_and_run_directory_absent": true,
+  "server": "after-deadline-server-20261105.json",
+  "windows": "after-deadline-windows-20261105.json",
+  "local_absence": [
+    "sender.once",
+    "sender-launch.json",
+    "sender-result.json",
+    "sender-failure.json",
+    "head_tail-warm4/sender-result.json",
+    "accepted/head_tail-warm4/independent-audit.json"
+  ],
+  "waiter_failure": "waiter-failure.json",
+  "old_results_reaudited": false,
+  "no_new_performance_measurement": true
+}

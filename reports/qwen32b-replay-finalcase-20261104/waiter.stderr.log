@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\pim_gemv\reports\qwen32b-replay-finalcase-20261104\wait_service.py", line 52, in <module>
+    try:main()
+        ^^^^^^
+  File "C:\pim_gemv\reports\qwen32b-replay-finalcase-20261104\wait_service.py", line 45, in main
+    else:raise TimeoutError('authorized final deadline while waiting for system service')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: authorized final deadline while waiting for system service
