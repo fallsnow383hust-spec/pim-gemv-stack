@@ -1,22 +1,22 @@
 {
- "utc": 1793838415.686603,
- "accepted": 3,
+ "utc": 1793859068.517807,
+ "accepted": 21,
  "total": 54,
  "retained": 3,
- "newly_accepted": 0,
- "active": [
-  "qwen7b-pwc",
-  "smollm17-pwc",
-  "qwen7b-pte_l1d",
-  "qwen7b-pte_llc",
-  "qwen7b-l16",
-  "qwen7b-pte_l2",
-  "qwen7b-s16",
-  "smollm17-l16"
+ "newly_accepted": 18,
+ "active": [],
+ "failed": [
+  "smollm17-mem16",
+  "smollm17-io4",
+  "qwen7b-w16",
+  "smollm17-pte4",
+  "qwen7b-mem16",
+  "qwen7b-io4",
+  "qwen7b-pte4",
+  "qwen7b-walker16"
  ],
- "failed": [],
  "memory_limit_bytes": 25769803776,
  "complete": false,
- "status": "running",
+ "status": "stopped_with_evidence",
  "checkpoint": "resume-20261105/CHECKPOINT.json"
 }

@@ -1,43 +1,14 @@
 {
- "utc": 1793838415.6763315,
- "status": "running",
- "accepted": 0,
+ "utc": 1793859068.5020618,
+ "accepted": 18,
  "total": 51,
  "complete": false,
- "active": [
-  "qwen7b-pwc",
-  "smollm17-pwc",
-  "qwen7b-pte_l1d",
-  "qwen7b-pte_llc",
-  "qwen7b-l16",
-  "qwen7b-pte_l2",
-  "qwen7b-s16",
-  "smollm17-l16"
- ],
- "controller": {
-  "pid": 3622001,
-  "start_ticks": 204888943,
-  "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261105-r1/run.py ",
-  "pgid": 3622001,
-  "sid": 3622001,
-  "affinity": [
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19,
-   20,
-   21,
-   22,
-   23
-  ]
- },
- "failure": false
+ "returncode": 255,
+ "resources": 4192,
+ "archive_sha256": "a4d71500978df5fff31b1f498bbf20649ec84dad274676fed29dc2e8b0dd12d5",
+ "resource_violations": [],
+ "server_root_preserved": true,
+ "rerun_started_cases": false,
+ "no_matching_children": true,
+ "status": "stopped_with_evidence"
 }

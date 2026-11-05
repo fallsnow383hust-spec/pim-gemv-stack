@@ -1,0 +1,210 @@
+{
+ "utc": 1793859066.6864486,
+ "root_exists": true,
+ "running": [],
+ "failures": [
+  {
+   "name": "failure.json",
+   "data": {
+    "utc": 1793859058.9608269,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 192, in lane\n    try:execute(model,next(m for m in PLAN['modes'] if m['name']==name),number)\n        ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 226, in main\n    for task in tasks:task.result()\n                      ~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 450, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 195, in lane\n    print('FAILED',model,name,flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "peak": {
+     "rss": 18961547264,
+     "ram": 13257968,
+     "cgroup": 22785875968,
+     "available": 36398710784,
+     "samples": 4228,
+     "concurrent": 8
+    }
+   }
+  },
+  {
+   "name": "cases/qwen7b-walker16/failure.json",
+   "data": {
+    "case": "qwen7b-walker16",
+    "utc": 1793859058.9595895,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/smollm17-pte4/failure.json",
+   "data": {
+    "case": "smollm17-pte4",
+    "utc": 1793851538.2556427,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/qwen7b-pte4/failure.json",
+   "data": {
+    "case": "qwen7b-pte4",
+    "utc": 1793856805.1182559,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/smollm17-io4/failure.json",
+   "data": {
+    "case": "smollm17-io4",
+    "utc": 1793851016.7865686,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/qwen7b-io4/failure.json",
+   "data": {
+    "case": "qwen7b-io4",
+    "utc": 1793856677.17277,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/smollm17-mem16/failure.json",
+   "data": {
+    "case": "smollm17-mem16",
+    "utc": 1793850049.035977,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/qwen7b-mem16/failure.json",
+   "data": {
+    "case": "qwen7b-mem16",
+    "utc": 1793856003.1498344,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/qwen7b-w16/failure.json",
+   "data": {
+    "case": "qwen7b-w16",
+    "utc": 1793851036.9223385,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  }
+ ],
+ "service": {
+  "LoadState": "not-found",
+  "ActiveState": "inactive",
+  "MainPID": "0",
+  "ControlGroup": "",
+  "MemorySwapMax": "infinity"
+ },
+ "state": {
+  "utc": 1793859058.972454,
+  "active": {},
+  "finished": [
+   "smollm17-pwc",
+   "smollm17-l16",
+   "smollm17-s16",
+   "qwen7b-pte_l1d",
+   "qwen7b-pte_l2",
+   "qwen7b-pte_llc",
+   "smollm17-w16",
+   "qwen7b-pwc",
+   "qwen7b-l16",
+   "qwen7b-s16",
+   "smollm17-mem16",
+   "smollm17-io4",
+   "qwen7b-w16",
+   "smollm17-pte4",
+   "qwen7b-mem16",
+   "qwen7b-io4",
+   "qwen7b-pte4",
+   "qwen7b-walker16"
+  ],
+  "failed": [
+   {
+    "case": "smollm17-mem16",
+    "utc": 1793850049.035977,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "smollm17-io4",
+    "utc": 1793851016.7865686,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "qwen7b-w16",
+    "utc": 1793851036.9223385,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "smollm17-pte4",
+    "utc": 1793851538.2556427,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "qwen7b-mem16",
+    "utc": 1793856003.1498344,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "qwen7b-io4",
+    "utc": 1793856677.17277,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "qwen7b-pte4",
+    "utc": 1793856805.1182559,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   },
+   {
+    "case": "qwen7b-walker16",
+    "utc": 1793859058.9595895,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261105-r1/run.py\", line 158, in execute\n    print('ACCEPTED',tag,result.get('metrics',{}).get('cycles'),flush=True)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBrokenPipeError: [Errno 32] Broken pipe\n",
+    "started": true
+   }
+  ],
+  "total": 51,
+  "peak": {
+   "rss": 18961547264,
+   "ram": 13272115,
+   "cgroup": 22785875968,
+   "available": 36398710784,
+   "samples": 4229,
+   "concurrent": 8
+  },
+  "elapsed": 20973.25966148614,
+  "controller": {
+   "pid": 3622001,
+   "start_ticks": 204888943,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261105-r1/run.py ",
+   "pgid": 3622001,
+   "sid": 3622001,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  }
+ }
+}
