@@ -1,0 +1,64 @@
+{
+  "status": "verified",
+  "unit": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "e74cdb9b46bc4733a8d534cba599e8e9",
+    "RuntimeMaxUSec": "2h",
+    "MainPID": "3623511",
+    "ExecMainStartTimestampMonotonic": "2049070674930",
+    "ControlGroup": "/system.slice/pim-qwen32b-final-20261105.service",
+    "LimitAS": "137438953472",
+    "User": "xfy"
+  },
+  "window": {
+    "start_utc": 1793838266.8694053,
+    "deadline_utc": 1793845466.8694053,
+    "start_monotonic_us": 2049070674930,
+    "deadline_monotonic": 2056270.67493,
+    "span_seconds": 7200,
+    "unit": "pim-qwen32b-final-20261105.service",
+    "invocation_id": "e74cdb9b46bc4733a8d534cba599e8e9",
+    "main_pid": 3623511,
+    "status": "active",
+    "anchor": "ExecMainStartTimestampMonotonic"
+  },
+  "listener": {
+    "port": 17739,
+    "controller": {
+      "pid": 3623511,
+      "start_ticks": 204907067,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-final-20261105-v1/controller.py ",
+      "pgid": 3623511,
+      "sid": 3623511,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-final-20261105.service\n"
+    },
+    "deadline": 1793845466.8694053,
+    "at": 1793838267.0139775
+  },
+  "actual": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-final-20261105-v1/controller.py"
+    ],
+    "start_ticks": 204907067,
+    "pgid": 3623511,
+    "sid": 3623511,
+    "cgroup": "0::/system.slice/pim-qwen32b-final-20261105.service\n",
+    "affinity": [
+      2
+    ]
+  },
+  "limits": {
+    "memory.high": "max",
+    "memory.max": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  },
+  "observed_utc": 1793838267.1932576
+}

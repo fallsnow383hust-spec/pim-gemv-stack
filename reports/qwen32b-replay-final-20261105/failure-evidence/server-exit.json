@@ -1,0 +1,48 @@
+{
+  "observed_utc": 1793838638.871026,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": ""
+  },
+  "cgroup_exists": false,
+  "remaining_pids": [],
+  "recorded_process_status": {
+    "3623511": {
+      "proc_exists": false,
+      "same_complete_identity": false
+    },
+    "3623598": {
+      "proc_exists": false,
+      "same_complete_identity": false
+    }
+  },
+  "matching_task_processes": [],
+  "listeners_17739": [],
+  "present": {
+    "completed.json": false,
+    "result.json": false,
+    "runs/head_tail-warm4/producer.json": false,
+    "runs/head_tail-warm4/output.json": false,
+    "runs/head_tail-warm4/observer.json": false,
+    "runs/head_tail-warm4/metrics.json": false,
+    "runs/head_tail-warm4/sha256.json": false
+  },
+  "partial_walker_bytes": null,
+  "observed_memavailable_bytes": 45726461952,
+  "observed_disk_free_bytes": 54817890304,
+  "case_files": [
+    "bands.txt",
+    "config.json",
+    "job.json",
+    "launch.json",
+    "result.json",
+    "sim.log"
+  ]
+}

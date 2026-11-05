@@ -1,0 +1,13 @@
+{
+  "status": "passed_record_and_offline_checks",
+  "offline": {
+    "prepare_activated.py": "PASS: frozen replay/feed/validation bodies; service anchor, expired/future/absent starts and systemd cap",
+    "finalcase_headroom.py": "PASS: 13 prior resource receipts; 50 GiB scheduling estimate; memory/time boundaries."
+  },
+  "resource_samples": 130,
+  "checked_small_server_files": 14,
+  "exact_service_window_seconds": 7200,
+  "terminal_state": "13_of_14_accepted",
+  "formal_replay_or_performance_audit_executed_by_this_check": false,
+  "verification_helper_cpu": 2
+}

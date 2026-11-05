@@ -17,13 +17,13 @@
   "monitor_status": "active_every_ten_minutes",
   "latest_live": "after-deadline-server-20261105.json",
   "latest_windows": "after-deadline-windows-20261105.json",
-  "publication_status": "local_saved_latest_authentication_evidence_github_unsynced",
-  "publication_content_commit": "482f4524576fae9c5c0d1630d424172a3eb48d2d",
+  "publication_status": "local_saved_github_sync_not_verified",
+  "publication_content_commit": "6d05a2b12a4b58799c78272b85bb9907742cb14c",
   "authentication_evidence": "authentication-ended-2155.json",
   "service_started": false,
   "waiter_same_identity": true,
   "latest_authentication_evidence_publication": "pending_next_commit",
-  "publication_receipt": "publication-auth-ended-precheck.json",
+  "publication_receipt": "publication-close-20261105.json",
   "last_exactly_synced_commit": "f01148e08facdfa7d2a2022a3520661279d1ef03",
   "recorded_utc": "2026-11-05T00:15:33.848126+00:00",
   "waiter_live": false,
@@ -33,5 +33,7 @@
   "monitor_receipt": "monitor-restored-20261105.json",
   "latest_user_authentication_reply": "已输入",
   "next_window_proposal": "next-window-proposal-20261105.json",
-  "expired_launcher_must_not_be_started": true
+  "expired_launcher_must_not_be_started": true,
+  "followup_attempt": "../qwen32b-replay-final-20261105/CHECKPOINT.json",
+  "followup_status": "different_service_started_and_failed_server_host_guard"
 }

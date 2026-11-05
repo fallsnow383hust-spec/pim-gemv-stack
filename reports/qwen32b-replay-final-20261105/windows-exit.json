@@ -1,0 +1,46 @@
+{
+  "checked_utc": "2026-11-05T00:30:24.1502760Z",
+  "observed_processes": [
+    {
+      "pid": 58536,
+      "name": "cmd.exe",
+      "parent_pid": 57192,
+      "command": "\"C:\\Windows\\System32\\cmd.exe\" /k \"C:\\pim_gemv\\reports\\qwen32b-replay-final-20261105\\start-authorized-finalcase.cmd\"",
+      "creation_utc_ticks": "639294350582163860",
+      "start_utc_ticks": "639294350582163865",
+      "affinity": 268435455
+    }
+  ],
+  "running_sender_auth_or_transport": [],
+  "saved_sender": {
+    "pid": 32056,
+    "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-replay-final-20261105\\send.py",
+    "parent": 27416,
+    "creation_ticks": "639294350650880050",
+    "start_ticks": "639294350650880050",
+    "affinity": 4
+  },
+  "saved_ssh": {
+    "pid": 45052,
+    "command": [
+      "ssh",
+      "-T",
+      "-i",
+      "C:/Users/feiya/.ssh/id_ed25519_codex_pim_server",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "-o",
+      "ServerAliveInterval=15",
+      "-o",
+      "ServerAliveCountMax=3",
+      "-W",
+      "127.0.0.1:17739",
+      "pim-server"
+    ],
+    "started_utc": 1793838265.2402184
+  },
+  "terminal_may_remain_without_a_worker": true,
+  "post_exit_process_timestamps_cannot_be_reconstructed": true
+}

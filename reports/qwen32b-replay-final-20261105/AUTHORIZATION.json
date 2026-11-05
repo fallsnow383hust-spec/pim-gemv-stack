@@ -1,0 +1,30 @@
+{
+  "request": "现在安排，认证后计时",
+  "case": "head_tail-warm4",
+  "prior_accepted": 13,
+  "baseline_capacity_GiB": 64,
+  "max_seconds": 7200,
+  "anchor": "successful personal authentication followed by actual protected service ExecMainStartTimestampMonotonic",
+  "scope_includes": [
+    "single baseline job",
+    "transfer",
+    "acceptance"
+  ],
+  "does_not_authorize": [
+    "change host guard",
+    "restart failed attempt automatically",
+    "reset window after failure",
+    "change other tasks",
+    "replay another case",
+    "new model or trace"
+  ],
+  "host_floor_GiB": 32,
+  "server_disk_floor_GiB": 32,
+  "task_fixed_RSS_cap": null,
+  "windows_fixed_RSS_cap": null,
+  "source": "continuation.json",
+  "actual_start_utc": "2026-11-05T00:24:26.869405+00:00",
+  "actual_deadline_utc": "2026-11-05T02:24:26.869405+00:00",
+  "monitor": "恢复本轮自动跟进，完成后删除",
+  "monitor_interval_minutes": 10
+}

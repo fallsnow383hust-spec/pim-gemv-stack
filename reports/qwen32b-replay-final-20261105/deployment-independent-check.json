@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "actual": {
+    "sha256": {
+      "controller.py": "319e6671942ff5693f1ac0ee5b2841215c1bf6564b7a492bb881ae000f7806b1",
+      "send.py": "017f9ef09c67b5eb1bb312b43fbd997639670b3b45eb48bf4103b9d39965fd51",
+      "start_service.py": "c8b08adaca5fb86e2a46a60fa555c72e880e998f467546e2fe3151fdda32f19d",
+      "continuation_contract.py": "167d8df32a37f39f8d8fdea5267fa052f519a714f8e19871284be56222afd017",
+      "auth_entry.py": "4ed331768154c5a7a58c3374b8e0fd4c05eaa1cc2712a4b7009a4af193942785",
+      "settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482",
+      "jobs.json": "1eaa326fb3f762eedfc12d8917d3bf12cdad88a88d920ac02b00892d7072514b",
+      "continuation.json": "bdb7dfc4a6d182d8a27e1e5dbbf24bfbf199e4033b9e4de7252dd87f1b838f9c",
+      "gate-verification.json": "f42784be78a877d381cb9f674d68d8ce6af8ba8ff570db6d8d4c0cbc27ce77b4",
+      "build.json": "eab69b4794396d912bf62e306a926df85167eeae2d2e491facf2875a401ea634",
+      "validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372"
+    },
+    "binary": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "RuntimeMaxUSec": "infinity",
+      "MainPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ControlGroup": "",
+      "LimitAS": "infinity",
+      "User": ""
+    },
+    "window_exists": false,
+    "once": false
+  },
+  "files": 11
+}

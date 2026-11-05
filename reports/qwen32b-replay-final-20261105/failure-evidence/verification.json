@@ -1,0 +1,86 @@
+{
+  "primary_cause": "server_host_MemAvailable_below_32_GiB",
+  "trigger": {
+    "at": 1793838395.1862416,
+    "available": 33271713792,
+    "rss": 12490727424,
+    "swap": 0,
+    "cgroup_current": 12501028864,
+    "disk_free": 54818144256,
+    "pids": [
+      3623511,
+      3623598
+    ],
+    "active": "head_tail-warm4"
+  },
+  "guard_time": 1793838395.1868644,
+  "server_window": {
+    "start_utc": 1793838266.8694053,
+    "deadline_utc": 1793845466.8694053,
+    "start_monotonic_us": 2049070674930,
+    "deadline_monotonic": 2056270.67493,
+    "span_seconds": 7200,
+    "unit": "pim-qwen32b-final-20261105.service",
+    "invocation_id": "e74cdb9b46bc4733a8d534cba599e8e9",
+    "main_pid": 3623511,
+    "status": "active",
+    "anchor": "ExecMainStartTimestampMonotonic"
+  },
+  "elapsed_from_activation_s": 128.3168363571167,
+  "host_shortfall_bytes": 1088024576,
+  "samples": 130,
+  "first": {
+    "at": 1793838267.0136597,
+    "available": 45325471744,
+    "rss": 24338432,
+    "swap": 0,
+    "cgroup_current": 12333056,
+    "disk_free": 54818463744,
+    "pids": [
+      3623511
+    ],
+    "active": null
+  },
+  "previous": {
+    "at": 1793838394.1848574,
+    "available": 35225661440,
+    "rss": 10537099264,
+    "swap": 0,
+    "cgroup_current": 10543603712,
+    "disk_free": 54818201600,
+    "pids": [
+      3623511,
+      3623598
+    ],
+    "active": "head_tail-warm4"
+  },
+  "rss_peak_bytes": 12490727424,
+  "min_disk_free_bytes": 54818144256,
+  "max_swap_bytes": 0,
+  "server_job_seconds": 127.00323178595863,
+  "simulator_returncode": -15,
+  "new_walker_bytes": null,
+  "server_artifacts": 14,
+  "windows_sender_result": {
+    "status": "failed",
+    "job": "head_tail-warm4",
+    "started_utc": 1793838265.230218,
+    "error": "BrokenPipeError(32, 'Broken pipe')",
+    "seconds": 127.45299999997951,
+    "ended_utc": 1793838392.6879919,
+    "ssh_returncode": 0
+  },
+  "windows_last_saved_input": {
+    "job": "head_tail-warm4",
+    "emitted": 100000,
+    "expected": 42846727,
+    "seconds": 99.73400000017136,
+    "plain_bytes": 35671188,
+    "wire_bytes": 2068891,
+    "at": 1793838364.957373
+  },
+  "accepted": 13,
+  "planned": 14,
+  "formal_progress_is_not_retired_instructions": true,
+  "independent_performance_audit_started": false
+}

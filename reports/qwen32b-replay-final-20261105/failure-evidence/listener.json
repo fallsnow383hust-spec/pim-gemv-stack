@@ -1,0 +1,16 @@
+{
+  "port": 17739,
+  "controller": {
+    "pid": 3623511,
+    "start_ticks": 204907067,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-final-20261105-v1/controller.py ",
+    "pgid": 3623511,
+    "sid": 3623511,
+    "affinity": [
+      2
+    ],
+    "cgroup": "0::/system.slice/pim-qwen32b-final-20261105.service\n"
+  },
+  "deadline": 1793845466.8694053,
+  "at": 1793838267.0139775
+}
