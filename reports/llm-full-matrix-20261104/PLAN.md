@@ -1,5 +1,7 @@
 # 2026-11-04 晚间完整模型补测计划
 
+11 月 5 日更新。用户已批准总内存 24 GiB，并授权 7B PWC、1.7B L1 MSHR16、1.7B PWC 各补跑一次。原批次验收 3 项，新批次使用同一模拟二进制执行另外 51 项，当前口径见 [24 GiB 接续计划](resume-20261105/PLAN.md)。下文保留 11 月 4 日的原始资源计划和运行记录。
+
 用户在本侧会话明确要求“今晚在后台把之前没做的整个模型的测试都给并行跑了（那些各种oracle什么的）”。范围是既有SmolLM2-1.7B、Qwen2.5-7B的真实CPU+PIM混合trace；各自完整全部层，1个decode token预热＋1个decode token测量。不是完整第5层、七单元加权、prefill、32B或重新采集。原Stage541的4KiB、full_pages、2组、96周期、128B和共享流量抽象不变。
 
 已完成的两模型完整baseline、PIM L1/STLB Oracle和pc_role_stride复用；配对4KiB/2MiB baseline及STLB提前放回也不重跑。大页采用另一物理布局，不能混用本轮baseline。旧Stage535是另一个1.5B及地址模型，不算完成本轮1.7B/7B的PWC/PTE Oracle。

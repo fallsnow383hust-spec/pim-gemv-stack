@@ -1,40 +1,22 @@
 {
- "utc": 1793801283.0750566,
- "status": "running",
- "accepted": 0,
+ "utc": 1793838415.686603,
+ "accepted": 3,
  "total": 54,
- "complete": false,
+ "retained": 3,
+ "newly_accepted": 0,
  "active": [
   "qwen7b-pwc",
   "smollm17-pwc",
-  "smollm17-pte_l1d",
-  "smollm17-pte_l2",
-  "smollm17-pte_llc"
+  "qwen7b-pte_l1d",
+  "qwen7b-pte_llc",
+  "qwen7b-l16",
+  "qwen7b-pte_l2",
+  "qwen7b-s16",
+  "smollm17-l16"
  ],
- "controller": {
-  "pid": 3476256,
-  "start_ticks": 201135359,
-  "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
-  "pgid": 3476256,
-  "sid": 3476256,
-  "affinity": [
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19,
-   20,
-   21,
-   22,
-   23
-  ]
- },
- "failure": false
+ "failed": [],
+ "memory_limit_bytes": 25769803776,
+ "complete": false,
+ "status": "running",
+ "checkpoint": "resume-20261105/CHECKPOINT.json"
 }

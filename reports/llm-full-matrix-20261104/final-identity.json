@@ -1,0 +1,282 @@
+{
+ "utc": 1793802384.2348888,
+ "root_exists": true,
+ "running": [],
+ "failures": [
+  {
+   "name": "failure.json",
+   "data": {
+    "utc": 1793802349.38822,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 208, in main\n    for task in tasks:task.result()\n                      ~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 450, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 165, in work\n    tag,launch=existing[lane];adopt(tag,launch)\n                              ~~~~~^^^^^^^^^^^^\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 127, in adopt\n    if w.STOP.is_set():raise RuntimeError('guard stopped adoption')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: guard stopped adoption\n",
+    "peak": {
+     "rss": 6244786176,
+     "ram": 41333067,
+     "cgroup": 7783628800,
+     "available": 54907437056,
+     "samples": 6077,
+     "concurrent": 5
+    }
+   }
+  },
+  {
+   "name": "cases/qwen7b-s16/failure.json",
+   "data": {
+    "case": "qwen7b-s16",
+    "utc": 1793802349.3869355,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   }
+  },
+  {
+   "name": "cases/smollm17-l16/failure.json",
+   "data": {
+    "case": "smollm17-l16",
+    "utc": 1793802348.716984,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 48, in execute\nRuntimeError: guard or per-case wall limit\n",
+    "started": true
+   }
+  },
+  {
+   "name": "cases/qwen7b-l16/failure.json",
+   "data": {
+    "case": "qwen7b-l16",
+    "utc": 1793802349.1916196,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   }
+  },
+  {
+   "name": "cases/qwen7b-pte_llc/failure.json",
+   "data": {
+    "case": "qwen7b-pte_llc",
+    "utc": 1793802349.2587674,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   }
+  },
+  {
+   "name": "cases/qwen7b-pte_l2/failure.json",
+   "data": {
+    "case": "qwen7b-pte_l2",
+    "utc": 1793802349.2494266,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   }
+  },
+  {
+   "name": "cases/qwen7b-pte_l1d/failure.json",
+   "data": {
+    "case": "qwen7b-pte_l1d",
+    "utc": 1793802349.309233,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   }
+  },
+  {
+   "name": "cases/smollm17-pwc/failure.json",
+   "data": {
+    "case": "smollm17-pwc",
+    "utc": 1793802348.525041,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 124, in adopt\n    states={role:match(launch[role],allow_zombie=True) for role in ('sim','producer')}\n                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 37, in match\n    assert all(actual[k]==expected[k] for k in keys),'process identity mismatch'\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: process identity mismatch\n",
+    "adopted": true
+   }
+  },
+  {
+   "name": "cases/qwen7b-pwc/failure.json",
+   "data": {
+    "case": "qwen7b-pwc",
+    "utc": 1793802348.5471327,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 127, in adopt\n    if w.STOP.is_set():raise RuntimeError('guard stopped adoption')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: guard stopped adoption\n",
+    "adopted": true
+   }
+  }
+ ],
+ "controller_current": {
+  "unit": "pim-llm-full-matrix-20261104-v1-host-v2",
+  "controller": {
+   "pid": 3476256,
+   "start_ticks": 201135359,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
+   "pgid": 3476256,
+   "sid": 3476256,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "previous": {
+   "pid": 3464486,
+   "start_ticks": 200977150,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/run.py ",
+   "pgid": 3464486,
+   "sid": 3464486,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "adopted": [
+   "qwen7b-pwc",
+   "smollm17-pwc",
+   "smollm17-pte_l1d",
+   "smollm17-pte_l2",
+   "smollm17-pte_llc"
+  ],
+  "remaining": 49,
+  "utc": 1793800549.8707952,
+  "resource_policy": {
+   "memory_limit_bytes": 8589934592,
+   "wall_seconds": 259200,
+   "min_available": 34359738368,
+   "swap": 0,
+   "ram_limit": 536870912,
+   "explicit_user_approval": false,
+   "reason": "Keep original memory cap; queue all 54 authorized cases without restarting the five running cases. Cumulative time starts at the first controller, not at handoff."
+  }
+ },
+ "service": {
+  "LoadState": "not-found",
+  "ActiveState": "inactive",
+  "MainPID": "0",
+  "ControlGroup": "",
+  "MemorySwapMax": "infinity"
+ },
+ "state": {
+  "utc": 1793802349.4145043,
+  "active": {},
+  "finished": [
+   "smollm17-pte_l1d",
+   "smollm17-pte_l2",
+   "smollm17-pte_llc"
+  ],
+  "failed": [
+   {
+    "case": "smollm17-pwc",
+    "utc": 1793802348.525041,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 124, in adopt\n    states={role:match(launch[role],allow_zombie=True) for role in ('sim','producer')}\n                 ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 37, in match\n    assert all(actual[k]==expected[k] for k in keys),'process identity mismatch'\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: process identity mismatch\n",
+    "adopted": true
+   },
+   {
+    "case": "qwen7b-pwc",
+    "utc": 1793802348.5471327,
+    "error": "Traceback (most recent call last):\n  File \"/dev/shm/pim-llm-full-matrix-20261104-v1/successor.py\", line 127, in adopt\n    if w.STOP.is_set():raise RuntimeError('guard stopped adoption')\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: guard stopped adoption\n",
+    "adopted": true
+   },
+   {
+    "case": "smollm17-l16",
+    "utc": 1793802348.716984,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 48, in execute\nRuntimeError: guard or per-case wall limit\n",
+    "started": true
+   },
+   {
+    "case": "qwen7b-l16",
+    "utc": 1793802349.1916196,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   },
+   {
+    "case": "qwen7b-pte_l2",
+    "utc": 1793802349.2494266,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   },
+   {
+    "case": "qwen7b-pte_llc",
+    "utc": 1793802349.2587674,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   },
+   {
+    "case": "qwen7b-pte_l1d",
+    "utc": 1793802349.309233,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   },
+   {
+    "case": "qwen7b-s16",
+    "utc": 1793802349.3869355,
+    "error": "Traceback (most recent call last):\n  File \"<host-admission-only>\", line 26, in execute\nRuntimeError: guard stopped admission\n",
+    "started": false
+   }
+  ],
+  "total": 54,
+  "peak": {
+   "rss": 6244786176,
+   "ram": 41334824,
+   "cgroup": 7783628800,
+   "available": 54907437056,
+   "samples": 6078,
+   "concurrent": 5
+  },
+  "elapsed": 3381.643601775402,
+  "controller": {
+   "pid": 3476256,
+   "start_ticks": 201135359,
+   "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261104-v1/successor.py ",
+   "pgid": 3476256,
+   "sid": 3476256,
+   "affinity": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "resource_policy": {
+   "memory_limit_bytes": 8589934592,
+   "wall_seconds": 259200,
+   "min_available": 34359738368,
+   "swap": 0,
+   "ram_limit": 536870912,
+   "explicit_user_approval": false,
+   "reason": "Keep original memory cap; queue all 54 authorized cases without restarting the five running cases. Cumulative time starts at the first controller, not at handoff."
+  },
+  "adopted": [
+   "qwen7b-pwc",
+   "smollm17-pwc",
+   "smollm17-pte_l1d",
+   "smollm17-pte_l2",
+   "smollm17-pte_llc"
+  ]
+ }
+}

@@ -1,0 +1,511 @@
+{
+ "utc": 1793838223.4146597,
+ "service": {
+  "LoadState": "loaded",
+  "ActiveState": "active",
+  "MainPID": "3622001",
+  "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-llm-full-matrix-20261105-r1.service",
+  "MemorySwapMax": "0"
+ },
+ "controller": {
+  "pid": 3622001,
+  "start_ticks": 204888943,
+  "command": "python3 -Bu /dev/shm/pim-llm-full-matrix-20261105-r1/run.py ",
+  "pgid": 3622001,
+  "sid": 3622001,
+  "affinity": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "memory": {
+  "available": 45325770752,
+  "memory.max": "25165824000",
+  "memory.current": "16785850368",
+  "memory.swap.max": "0",
+  "memory.swap.current": "0"
+ },
+ "processes": [
+  {
+   "pid": 3622505,
+   "start_ticks": 204894831,
+   "command": "/proc/self/fd/6 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-s16/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-s16/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-s16/output.json ",
+   "pgid": 3622505,
+   "sid": 3622505,
+   "affinity": [
+    22
+   ],
+   "role": "sim",
+   "case": "qwen7b-s16",
+   "cpu_ticks": 7878
+  },
+  {
+   "pid": 3622504,
+   "start_ticks": 204894831,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-job.json ",
+   "pgid": 3622504,
+   "sid": 3622504,
+   "affinity": [
+    23
+   ],
+   "role": "producer",
+   "case": "qwen7b-s16",
+   "cpu_ticks": 1917
+  },
+  {
+   "pid": 3622665,
+   "start_ticks": 204895914,
+   "command": "/proc/self/fd/5 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/smollm17-l16/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/smollm17-l16/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/smollm17-l16/output.json ",
+   "pgid": 3622665,
+   "sid": 3622665,
+   "affinity": [
+    20
+   ],
+   "role": "sim",
+   "case": "smollm17-l16",
+   "cpu_ticks": 6800
+  },
+  {
+   "pid": 3622664,
+   "start_ticks": 204895914,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/smollm17-job.json ",
+   "pgid": 3622664,
+   "sid": 3622664,
+   "affinity": [
+    21
+   ],
+   "role": "producer",
+   "case": "smollm17-l16",
+   "cpu_ticks": 1867
+  },
+  {
+   "pid": 3622261,
+   "start_ticks": 204892644,
+   "command": "/proc/self/fd/17 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-l16/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-l16/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-l16/output.json ",
+   "pgid": 3622261,
+   "sid": 3622261,
+   "affinity": [
+    18
+   ],
+   "role": "sim",
+   "case": "qwen7b-l16",
+   "cpu_ticks": 10060
+  },
+  {
+   "pid": 3622260,
+   "start_ticks": 204892644,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-job.json ",
+   "pgid": 3622260,
+   "sid": 3622260,
+   "affinity": [
+    19
+   ],
+   "role": "producer",
+   "case": "qwen7b-l16",
+   "cpu_ticks": 2680
+  },
+  {
+   "pid": 3622258,
+   "start_ticks": 204891542,
+   "command": "/proc/self/fd/12 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_llc/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_llc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_llc/output.json ",
+   "pgid": 3622258,
+   "sid": 3622258,
+   "affinity": [
+    16
+   ],
+   "role": "sim",
+   "case": "qwen7b-pte_llc",
+   "cpu_ticks": 11171
+  },
+  {
+   "pid": 3622257,
+   "start_ticks": 204891542,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-job.json ",
+   "pgid": 3622257,
+   "sid": 3622257,
+   "affinity": [
+    17
+   ],
+   "role": "producer",
+   "case": "qwen7b-pte_llc",
+   "cpu_ticks": 2817
+  },
+  {
+   "pid": 3622502,
+   "start_ticks": 204893747,
+   "command": "/proc/self/fd/13 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_l2/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_l2/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_l2/output.json ",
+   "pgid": 3622502,
+   "sid": 3622502,
+   "affinity": [
+    14
+   ],
+   "role": "sim",
+   "case": "qwen7b-pte_l2",
+   "cpu_ticks": 8966
+  },
+  {
+   "pid": 3622501,
+   "start_ticks": 204893747,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-job.json ",
+   "pgid": 3622501,
+   "sid": 3622501,
+   "affinity": [
+    15
+   ],
+   "role": "producer",
+   "case": "qwen7b-pte_l2",
+   "cpu_ticks": 2378
+  },
+  {
+   "pid": 3622020,
+   "start_ticks": 204890459,
+   "command": "/proc/self/fd/7 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_l1d/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_l1d/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pte_l1d/output.json ",
+   "pgid": 3622020,
+   "sid": 3622020,
+   "affinity": [
+    12
+   ],
+   "role": "sim",
+   "case": "qwen7b-pte_l1d",
+   "cpu_ticks": 12254
+  },
+  {
+   "pid": 3622019,
+   "start_ticks": 204890459,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-job.json ",
+   "pgid": 3622019,
+   "sid": 3622019,
+   "affinity": [
+    13
+   ],
+   "role": "producer",
+   "case": "qwen7b-pte_l1d",
+   "cpu_ticks": 3019
+  },
+  {
+   "pid": 3622017,
+   "start_ticks": 204890137,
+   "command": "/proc/self/fd/4 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/smollm17-pwc/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/smollm17-pwc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/smollm17-pwc/output.json ",
+   "pgid": 3622017,
+   "sid": 3622017,
+   "affinity": [
+    10
+   ],
+   "role": "sim",
+   "case": "smollm17-pwc",
+   "cpu_ticks": 12565
+  },
+  {
+   "pid": 3622016,
+   "start_ticks": 204890137,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/smollm17-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/smollm17-job.json ",
+   "pgid": 3622016,
+   "sid": 3622016,
+   "affinity": [
+    11
+   ],
+   "role": "producer",
+   "case": "smollm17-pwc",
+   "cpu_ticks": 2960
+  },
+  {
+   "pid": 3622014,
+   "start_ticks": 204888954,
+   "command": "/proc/self/fd/3 /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pwc/config.json /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pwc/mmu.cfg - /dev/shm/pim-llm-full-matrix-20261105-r1/cases/qwen7b-pwc/output.json ",
+   "pgid": 3622014,
+   "sid": 3622014,
+   "affinity": [
+    8
+   ],
+   "role": "sim",
+   "case": "qwen7b-pwc",
+   "cpu_ticks": 13716
+  },
+  {
+   "pid": 3622013,
+   "start_ticks": 204888954,
+   "command": "python3 -B /dev/shm/pim-llm-full-matrix-20261105-r1/stream_native.py /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-settings.json /dev/shm/pim-llm-full-matrix-20261105-r1/qwen7b-job.json ",
+   "pgid": 3622013,
+   "sid": 3622013,
+   "affinity": [
+    9
+   ],
+   "role": "producer",
+   "case": "qwen7b-pwc",
+   "cpu_ticks": 3291
+  }
+ ],
+ "deltas": [
+  {
+   "case": "qwen7b-pwc",
+   "role": "producer",
+   "pid": 3622013,
+   "affinity": [
+    9
+   ],
+   "cpu_ticks_delta": 39
+  },
+  {
+   "case": "qwen7b-pwc",
+   "role": "sim",
+   "pid": 3622014,
+   "affinity": [
+    8
+   ],
+   "cpu_ticks_delta": 258
+  },
+  {
+   "case": "smollm17-pwc",
+   "role": "producer",
+   "pid": 3622016,
+   "affinity": [
+    11
+   ],
+   "cpu_ticks_delta": 76
+  },
+  {
+   "case": "smollm17-pwc",
+   "role": "sim",
+   "pid": 3622017,
+   "affinity": [
+    10
+   ],
+   "cpu_ticks_delta": 260
+  },
+  {
+   "case": "qwen7b-pte_l1d",
+   "role": "producer",
+   "pid": 3622019,
+   "affinity": [
+    13
+   ],
+   "cpu_ticks_delta": 36
+  },
+  {
+   "case": "qwen7b-pte_l1d",
+   "role": "sim",
+   "pid": 3622020,
+   "affinity": [
+    12
+   ],
+   "cpu_ticks_delta": 259
+  },
+  {
+   "case": "qwen7b-pte_llc",
+   "role": "producer",
+   "pid": 3622257,
+   "affinity": [
+    17
+   ],
+   "cpu_ticks_delta": 37
+  },
+  {
+   "case": "qwen7b-pte_llc",
+   "role": "sim",
+   "pid": 3622258,
+   "affinity": [
+    16
+   ],
+   "cpu_ticks_delta": 259
+  },
+  {
+   "case": "qwen7b-l16",
+   "role": "producer",
+   "pid": 3622260,
+   "affinity": [
+    19
+   ],
+   "cpu_ticks_delta": 39
+  },
+  {
+   "case": "qwen7b-l16",
+   "role": "sim",
+   "pid": 3622261,
+   "affinity": [
+    18
+   ],
+   "cpu_ticks_delta": 257
+  },
+  {
+   "case": "qwen7b-pte_l2",
+   "role": "producer",
+   "pid": 3622501,
+   "affinity": [
+    15
+   ],
+   "cpu_ticks_delta": 111
+  },
+  {
+   "case": "qwen7b-pte_l2",
+   "role": "sim",
+   "pid": 3622502,
+   "affinity": [
+    14
+   ],
+   "cpu_ticks_delta": 259
+  },
+  {
+   "case": "qwen7b-s16",
+   "role": "producer",
+   "pid": 3622504,
+   "affinity": [
+    23
+   ],
+   "cpu_ticks_delta": 42
+  },
+  {
+   "case": "qwen7b-s16",
+   "role": "sim",
+   "pid": 3622505,
+   "affinity": [
+    22
+   ],
+   "cpu_ticks_delta": 257
+  },
+  {
+   "case": "smollm17-l16",
+   "role": "producer",
+   "pid": 3622664,
+   "affinity": [
+    21
+   ],
+   "cpu_ticks_delta": 82
+  },
+  {
+   "case": "smollm17-l16",
+   "role": "sim",
+   "pid": 3622665,
+   "affinity": [
+    20
+   ],
+   "cpu_ticks_delta": 259
+  }
+ ],
+ "cases": {
+  "qwen7b-s16": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "smollm17-l16": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "qwen7b-l16": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "qwen7b-pte_llc": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "qwen7b-pte_l2": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "qwen7b-pte_l1d": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "smollm17-pwc": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  },
+  "qwen7b-pwc": {
+   "loaded": true,
+   "latest": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+   }
+  }
+ },
+ "resource": {
+  "utc": 1793838220.790585,
+  "rss": 16804802560,
+  "ram": 2897587,
+  "cgroup": 16785637376,
+  "available": 45347442688,
+  "swap": 0,
+  "swapmax": "0",
+  "pids": [
+   3622001,
+   3622013,
+   3622014,
+   3622016,
+   3622017,
+   3622019,
+   3622020,
+   3622257,
+   3622258,
+   3622260,
+   3622261,
+   3622501,
+   3622502,
+   3622504,
+   3622505,
+   3622664,
+   3622665
+  ],
+  "active": [
+   "qwen7b-l16",
+   "qwen7b-pte_l1d",
+   "qwen7b-pte_l2",
+   "qwen7b-pte_llc",
+   "qwen7b-pwc",
+   "qwen7b-s16",
+   "smollm17-l16",
+   "smollm17-pwc"
+  ],
+  "limit": 25769803776
+ }
+}

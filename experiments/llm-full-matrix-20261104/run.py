@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import queue
 import shutil
+import stat
 import subprocess
 import threading
 import time
@@ -12,26 +13,47 @@ from common import BASE, configs, read, save, sha, verify
 
 ROOT=Path(__file__).resolve().parent
 PLAN=read(ROOT/'manifest.json')
+POLICY=PLAN.get('resource_policy', {})
 CG=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split('::')[-1].lstrip('/')
 MIB=1<<20;GIB=1<<30
+MEMORY_LIMIT=POLICY.get('memory_limit_bytes',8*GIB)
+ADMISSION_LIMIT=POLICY.get('admission_limit_bytes',7350*MIB)
+LAST_RESOURCE_LOG=0.0
 STOP=threading.Event();ADMIT=threading.Lock();LOCK=threading.RLock()
 ACTIVE={};FAILURES=[];FINISHED=[]
 PEAK=dict(rss=0,ram=0,cgroup=0,available=2**63,samples=0,concurrent=0)
 START=time.monotonic()
 
 
-def identity(pid,cpu=None):
+def identity(pid,cpu=None,expected_argv=None):
     d=Path('/proc')/str(pid)
     until=time.monotonic()+4
-    while cpu is not None and os.sched_getaffinity(pid)!={cpu} and time.monotonic()<until:time.sleep(.01)
-    affinity=sorted(os.sched_getaffinity(pid))
-    if cpu is not None:assert affinity==[cpu]
-    return dict(pid=pid,start_ticks=int((d/'stat').read_text().rsplit(')',1)[1].split()[19]),
-                command=(d/'cmdline').read_bytes().replace(b'\0',b' ').decode(),
-                pgid=os.getpgid(pid),sid=os.getsid(pid),affinity=affinity)
+    while time.monotonic()<until:
+        first=(d/'stat').read_text().rsplit(')',1)[1].split()
+        raw=(d/'cmdline').read_bytes();affinity=sorted(os.sched_getaffinity(pid))
+        pgid=os.getpgid(pid);sid=os.getsid(pid)
+        second=(d/'stat').read_text().rsplit(')',1)[1].split()
+        argv=[s.decode() for s in raw.rstrip(b'\0').split(b'\0')]
+        if (first[19]==second[19] and second[0]!='Z' and raw and (cpu is None or affinity==[cpu])
+                and (expected_argv is None or argv==expected_argv)):
+            return dict(pid=pid,start_ticks=int(second[19]),command=raw.replace(b'\0',b' ').decode(),
+                        pgid=pgid,sid=sid,affinity=affinity)
+        time.sleep(.01)
+    raise RuntimeError(f'could not verify live launch of child {pid}')
+
+
+def ram_bytes():
+    total=0
+    for directory,_,files in os.walk(ROOT):
+        for name in files:
+            try:entry=(Path(directory)/name).lstat()
+            except FileNotFoundError:continue  # an atomic receipt was committed
+            if stat.S_ISREG(entry.st_mode):total+=entry.st_size
+    return total
 
 
 def snapshot():
+    global LAST_RESOURCE_LOG
     with LOCK:
         rss=0;pids=[]
         for pid in (CG/'cgroup.procs').read_text().split():
@@ -41,16 +63,18 @@ def snapshot():
                 assert int(next(x for x in lines if x.startswith('VmSwap:')).split()[1])==0
                 pids.append(int(pid))
             except (FileNotFoundError,ProcessLookupError,StopIteration):pass
-        ram=sum(p.stat().st_size for p in ROOT.rglob('*') if p.is_file() and not p.is_symlink())
+        ram=ram_bytes()
         available=int(Path('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])*1024
         current=int((CG/'memory.current').read_text())
         swapmax=(CG/'memory.swap.max').read_text().strip();swap=int((CG/'memory.swap.current').read_text())
         row=dict(utc=time.time(),rss=rss,ram=ram,cgroup=current,available=available,swap=swap,
-                 swapmax=swapmax,pids=pids,active=dict(ACTIVE))
+                 swapmax=swapmax,pids=pids,active=sorted(ACTIVE),limit=MEMORY_LIMIT)
         # Save the triggering observation before checking limits.
-        with (ROOT/'resources.jsonl').open('a') as out:out.write(__import__('json').dumps(row)+'\n')
-        assert swapmax=='0' and swap==0
-        assert rss+ram<8*GIB and ram<512*MIB and available>=32*GIB,(rss,ram,available)
+        ok=swapmax=='0' and swap==0 and rss+ram<MEMORY_LIMIT and ram<512*MIB and available>=32*GIB
+        if not ok or time.monotonic()-LAST_RESOURCE_LOG>=5:
+            with (ROOT/'resources.jsonl').open('a') as out:out.write(__import__('json').dumps(row)+'\n')
+            LAST_RESOURCE_LOG=time.monotonic()
+        assert ok,row
         PEAK.update(rss=max(PEAK['rss'],rss),ram=max(PEAK['ram'],ram),cgroup=max(PEAK['cgroup'],current),
                     available=min(PEAK['available'],available),samples=PEAK['samples']+1,
                     concurrent=max(PEAK['concurrent'],len(ACTIVE)))
@@ -65,7 +89,8 @@ def guard():
         while not STOP.is_set():
             snapshot()
             if (ROOT/'stop-request.json').exists():raise RuntimeError('local independent audit requested stop')
-            if time.monotonic()-START>PLAN['wall_seconds']:raise TimeoutError('campaign wall limit')
+            if time.monotonic()-START>PLAN['wall_seconds'] or time.time()>=PLAN.get('deadline_utc',float('inf')):
+                raise TimeoutError('campaign wall limit')
             STOP.wait(5)
     except Exception:
         save(ROOT/'guard-failure.json',dict(error=traceback.format_exc(),utc=time.time(),peak=PEAK));STOP.set()
@@ -96,17 +121,18 @@ def execute(model,mode,lane,gate=False,stock=False):
             try:
                 row=snapshot()
                 if STOP.is_set():raise RuntimeError('guard stopped admission')
-                if row['cgroup']+reserve<7350*MIB and row['rss']+row['ram']+reserve<8*GIB and row['available']-reserve>=32*GIB:break
+                if row['cgroup']+reserve<ADMISSION_LIMIT and row['rss']+row['ram']+reserve<MEMORY_LIMIT and row['available']-reserve>=32*GIB:break
             except BaseException:ADMIT.release();raise
             ADMIT.release();time.sleep(2)
         try:
             started=time.monotonic()
             with (dst/'sim.log').open('xb') as log,(dst/'input.log').open('xb') as inp:
                 pro=subprocess.Popen(['taskset','-c',str(pc),*producer],env=env,stdout=subprocess.PIPE,stderr=inp,start_new_session=True)
-                sim=subprocess.Popen(['taskset','-c',str(sc),f'/proc/self/fd/{fd}',str(dst/'config.json'),str(dst/'mmu.cfg'),'-',str(dst/'output.json')],
+                sim_argv=[f'/proc/self/fd/{fd}',str(dst/'config.json'),str(dst/'mmu.cfg'),'-',str(dst/'output.json')]
+                sim=subprocess.Popen(['taskset','-c',str(sc),*sim_argv],
                     env=env,cwd=dst,stdin=pro.stdout,stdout=log,stderr=log,pass_fds=(fd,),start_new_session=True)
                 pro.stdout.close()
-                launch=dict(utc=time.time(),sim=identity(sim.pid,sc),producer=identity(pro.pid,pc),model=model,mode=mode['name'],gate=gate)
+                launch=dict(utc=time.time(),sim=identity(sim.pid,sc,sim_argv),producer=identity(pro.pid,pc,producer),model=model,mode=mode['name'],gate=gate)
                 save(dst/'launch.json',launch)
                 with LOCK:ACTIVE[tag]=launch
                 while not (dst/'layout-ready').exists():
@@ -119,7 +145,10 @@ def execute(model,mode,lane,gate=False,stock=False):
             if sim.poll() not in (None,0) or pro.poll() not in (None,0):raise RuntimeError(f'child exit {sim.poll()}/{pro.poll()}')
             if STOP.is_set() or time.monotonic()-started>12*3600:raise RuntimeError('guard or per-case wall limit')
             time.sleep(1 if gate else 3)
-        assert sim.returncode==pro.returncode==0
+        exits=dict(utc=time.time(),parent=os.getpid(),method='direct-child-wait',sim=sim.wait(),producer=pro.wait(),
+                   sim_identity=launch['sim'],producer_identity=launch['producer'])
+        save(dst/'exit.json',exits)
+        assert exits['sim']==exits['producer']==0
         result=dict(stock=True) if stock else verify(dst,model,mode,spec,ref,gate)
         result.update(utc=time.time(),seconds=time.monotonic()-started,binary=sha(ROOT/binary),case=tag,gate=gate)
         result['evidence']={p.name:sha(p) for p in dst.iterdir() if p.is_file()}
@@ -174,10 +203,22 @@ def main():
     assert os.sched_getaffinity(0)==set(range(8,24))
     for name,h in PLAN['files'].items():assert sha(ROOT/name)==h,name
     assert sha(ROOT/'experiment')==read(ROOT/'build.json')['experiment']
+    if 'recovery' in PLAN:
+        assert POLICY==read(ROOT/'resource-policy.json') and POLICY['explicit_user_approval']
+        assert MEMORY_LIMIT==24*GIB and int((CG/'memory.max').read_text())==POLICY['service_memory_max_bytes']
+        assert PLAN['deadline_utc']==PLAN['recovery']['first_started_utc']+72*3600 and time.time()<PLAN['deadline_utc']
+        assert len(PLAN['cases'])==len(set(map(tuple,PLAN['cases'])))==51
+        assert len(PLAN['campaign_cases'])==54 and len(PLAN['carried_cases'])==3
+        assert set(map(tuple,PLAN['cases']))==set(map(tuple,PLAN['campaign_cases']))-set(map(tuple,PLAN['carried_cases']))
+        with (ROOT/'attempt.once').open('x') as out:out.write(str(time.time())+'\n')
     save(ROOT/'controller-launch.json',CONTROLLER)
     watcher=threading.Thread(target=guard,daemon=True);watcher.start()
     try:
-        gates()
+        if 'recovery' in PLAN:
+            proof=read(ROOT/'gates-audit.json')
+            assert proof['passed'] and proof['cases']==29 and proof['small_file_sha_checks']==277
+            assert sha(ROOT/'experiment')==PLAN['recovery']['binary']
+        else:gates()
         jobs=queue.Queue()
         for item in PLAN['cases']:jobs.put(item)
         with ThreadPoolExecutor(max_workers=8) as pool:
@@ -186,7 +227,8 @@ def main():
         assert not STOP.is_set(),'guard stopped the campaign'
         assert not FAILURES and len(FINISHED)==len(PLAN['cases']),'some cases failed or did not run'
         for model in PLAN['models']:
-            rows=[read(ROOT/'cases'/f'{model}-{m["name"]}'/'accepted.json') for m in PLAN['modes']]
+            rows=[read(ROOT/'cases'/f'{m}-{mode}'/'accepted.json') for m,mode in PLAN['cases'] if m==model]
+            rows.extend(read(ROOT/(m+'-'+mode+'-carried.json')) for m,mode in PLAN.get('carried_cases',[]) if m==model)
             assert len({r['physical_order'] for r in rows})==1,'physical address stream changed'
         save(ROOT/'complete.json',dict(utc=time.time(),cases=len(FINISHED),peak=PEAK,seconds=time.monotonic()-START))
     except Exception:save(ROOT/'failure.json',dict(utc=time.time(),error=traceback.format_exc(),peak=PEAK));raise

@@ -1,0 +1,61 @@
+{
+ "archive_sha256": "21d16424e81ec2220f48558718dd37bdcd179c8fcf9a3bf382447a48274048e5",
+ "prior_resources": 2835,
+ "prior_resource_violations": [],
+ "retained": {
+  "smollm17-pte_l1d": {
+   "cycles": 159652081,
+   "sha_count": 10,
+   "exits": {
+    "sim": 0,
+    "producer": 0
+   }
+  },
+  "smollm17-pte_l2": {
+   "cycles": 160334442,
+   "sha_count": 10,
+   "exits": {
+    "sim": 0,
+    "producer": 0
+   }
+  },
+  "smollm17-pte_llc": {
+   "cycles": 163715460,
+   "sha_count": 10,
+   "exits": {
+    "sim": 0,
+    "producer": 0
+   }
+  }
+ },
+ "prior_pwc": {
+  "measurement_sha256": "0847e36329fb89b176d65e321ae857ffa43937af6482c0c1a19855566c8813dc",
+  "physical_order": 9182225253473940355,
+  "cycles": 170004395,
+  "exit_receipt": "missing",
+  "files": {
+   "config.json": "f1a36c8992c22c111fa0bb0bd9148a3219db9534dd1dde5a3cf6ff2e3b965222",
+   "failure.json": "0b2041e5cbbc926059eeab9316640bb5d34a35356304c8dc7d8ed9991e73cdb4",
+   "input.log": "341b3f54ba064aed3f65ccf7dae63bcd8969bf67f1a1988d8c8c5959221236ee",
+   "launch.json": "9918f6fec764baca3023267a8e06ce60d4c483ceebc97f8e08acbcf750eb6f2f",
+   "layout-ready": "ed1a545bb85e55816bbf9566b028b2a0bc456b88f49f6f266c0401048824194b",
+   "loaded.json": "046f90ebf39c896b20c0c0b5ea34b1c47e5a001218acf5e1364cb4c2b80885b4",
+   "mmu.cfg": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+   "output.json": "b333acf72d41f6364fef494b0f9a7ec4c9cb40c10cc18088cd5f930358aed818",
+   "physical.json": "7556d46c31f91dc37511db5dc0ba40e934a521a2cbf2711d10945e88cbadeb03",
+   "producer.json": "025b5e9e011d2eab015ee8aa9a6d5718c2760f4bfa5b9f05054fac1ff08490ad",
+   "sim.log": "dd6e64bd5c7710f336aa5c5eab3446ced1ef29e922504f0f3e6ead4abc79b711"
+  }
+ },
+ "previously_unstarted": 48,
+ "authorized_once": [
+  "qwen7b-pwc",
+  "smollm17-l16",
+  "smollm17-pwc"
+ ],
+ "binary": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a",
+ "unpacked_bytes": 2825260,
+ "gates_reused": 29,
+ "formal_cases_to_launch": 51,
+ "deadline_utc": 1794058167.770905
+}

@@ -1,5 +1,11 @@
 # 本轮只读检查与交接
 
+2026-11-05 当前执行服务为 `pim-llm-full-matrix-20261105-r1.service`，RAM 根为 `/dev/shm/pim-llm-full-matrix-20261105-r1`。用户已批准 24 GiB 总上限及三个指定 case 各补跑一次。八对模拟器/输入由同一个直接父进程启动和等待，退出码保存在各 case 的 `exit.json`。原批次在 11 月 4 日 22:25 停止，原根随后由用户会话清理。原调度器、旧收集助手和旧 PID 均属历史。
+
+只读检查当前批次可执行 `resume_24g.py status`。本地唯一 Hidden 助手的命令和启动时刻记录在 [owner-launch.json](resume-20261105/owner-launch.json)，服务实际身份、亲和性、资源和两次 CPU ticks 见 [运行核验](resume-20261105/launch-verification.json)。主 [检查点](CHECKPOINT.json) 统计原 3 项与本次 51 项。本次服务及部署根采用独占创建，出现失败时应先检查原始证据和确切进程身份。
+
+## 11 月 4 日原批次运行记录
+
 54项正式全模型对照，不包括29项已通过的短窗门禁。1.7B/7B已有完整baseline、L1/STLB Oracle和大页对照复用；不做32B，不启动历史Stage541/542。
 
 唯一执行根 `/dev/shm/pim-llm-full-matrix-20261104-v1`；当前服务 `pim-llm-full-matrix-20261104-v1-host-v2.service`，控制器 `successor.py`。优先读取远端 `controller-current.json`、`state.json`、`resource-policy.json`，不要根据旧PID恢复任务。

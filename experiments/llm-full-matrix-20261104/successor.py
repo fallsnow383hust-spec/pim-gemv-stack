@@ -31,11 +31,19 @@ ADOPTED={};ADOPT_LOCK=threading.Lock();OLD_REAPED=False;OWNER=False;LAST_LOG=0.0
 def match(expected,allow_zombie=False):
     p=Path('/proc')/str(expected['pid'])
     try:
-        fields=(p/'stat').read_text().rsplit(')',1)[1].split()
-        actual=w.identity(expected['pid'])
-        keys=tuple(k for k in expected if not (allow_zombie and fields[0]=='Z' and k=='command'))
-        assert all(actual[k]==expected[k] for k in keys),'process identity mismatch'
-        return fields
+        until=time.monotonic()+4
+        while time.monotonic()<until:
+            first=(p/'stat').read_text().rsplit(')',1)[1].split()
+            command=(p/'cmdline').read_bytes().replace(b'\0',b' ').decode()
+            pid=expected['pid'];pgid=os.getpgid(pid);sid=os.getsid(pid);affinity=sorted(os.sched_getaffinity(pid))
+            fields=(p/'stat').read_text().rsplit(')',1)[1].split()
+            assert int(first[19])==int(fields[19])==expected['start_ticks']
+            assert (pgid,sid,affinity)==(expected['pgid'],expected['sid'],expected['affinity'])
+            if allow_zombie and fields[0]=='Z':return fields
+            if command==expected['command']:return fields
+            if command:raise AssertionError('process command changed')
+            time.sleep(.01)  # cmdline can become empty just before the final Z state
+        raise RuntimeError('could not establish a stable exit identity')
     except (FileNotFoundError,ProcessLookupError):return None
 
 
@@ -151,9 +159,11 @@ def prepare_worker():
     # Change only host admission and the previously allocated, unstarted case
     # directory. The simulator, inputs, configuration and audit code are unchanged.
     src=inspect.getsource(w.execute)
+    old_limit="row['cgroup']+reserve<7350*MIB and row['rss']+row['ram']+reserve<8*GIB"
+    if old_limit not in src:old_limit="row['cgroup']+reserve<ADMISSION_LIMIT and row['rss']+row['ram']+reserve<MEMORY_LIMIT"
     changes=[
         ('dst.mkdir(parents=True,exist_ok=False)', "dst.mkdir(parents=True,exist_ok=True)\n    assert not any((dst/n).exists() for n in ('launch.json','accepted.json','failure.json','output.json')),'case already started'"),
-        ("row['cgroup']+reserve<7350*MIB and row['rss']+row['ram']+reserve<8*GIB", "row['cgroup']+reserve<row['admission_limit'] and row['rss']+row['ram']+reserve<row['limit']")]
+        (old_limit,"row['cgroup']+reserve<row['admission_limit'] and row['rss']+row['ram']+reserve<row['limit']")]
     for old,new in changes:assert src.count(old)==1;src=src.replace(old,new)
     compile(src,'<host-admission-only>','exec')
     exec(compile(src,'<host-admission-only>','exec'),w.__dict__)

@@ -184,10 +184,15 @@ print(json.dumps(names))
 
 def results(plan,final=False):
     accepted={p.stem:read(p) for p in (REPORT/'accepted').glob('*.json')}
-    lines=['# 1.7B/7B 完整模型补测','',f'独立验收 {len(accepted)}/{len(plan["cases"])} 项。'+('批次已结束。' if final else '本页由本轮唯一后台助手更新。'),
+    display_cases=plan.get('campaign_cases',plan['cases'])
+    for model,mode in plan.get('carried_cases',[]):
+        tag=model+'-'+mode
+        assert tag not in accepted
+        accepted[tag]=read(REPORT/'bundle'/(tag+'-carried.json'))
+    lines=['# 1.7B/7B 完整模型补测','',f'独立验收 {len(accepted)}/{len(display_cases)} 项。'+('批次已结束。' if final else '本页由本轮唯一后台助手更新。'),
            '', '既有真实 CPU+PIM trace，全层1个decode token预热、1个decode token测量。原Stage541布局与full_pages；总周期以各自旧完整baseline为分母。短窗仅作程序等价和配置门禁，不算正式结果。',
            '', '|模型|配置|测量周期|相对原baseline节省|加速比|同MSHR预取净节省|主机分钟|','|---|---|---:|---:|---:|---:|---:|']
-    for model,mode in plan['cases']:
+    for model,mode in display_cases:
         r=accepted.get(model+'-'+mode)
         if r:
             paired='—'
@@ -200,7 +205,8 @@ def results(plan,final=False):
             'pte_l1d/l2/llc为真实PTE缓存路径的服务上限Oracle；pte4为增大并行资源后的理想4周期PTE返回，二者语义不同。负值原样保留。',
             '队列逐页分段仅对本批并行度配置启用；历史完整baseline没有该观察器，不能虚构其分段。','',
             '[配置及输入清单](manifest.json) · [计划](PLAN.md) · [状态](CHECKPOINT.json)']
-    (REPORT/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+    path=REPORT/'REPORT.md';temp=path.with_suffix('.md.writing')
+    temp.write_text('\n'.join(lines)+'\n',encoding='utf8');temp.replace(path)
 
 
 def finish(plan,names,returncode):
@@ -229,7 +235,7 @@ def finish(plan,names,returncode):
                  no_matching_children=True)
     save(REPORT/'FINAL_AUDIT.json',final);save(REPORT/'CHECKPOINT.json',dict(final,status='complete' if final['complete'] else 'stopped_with_evidence'))
     results(plan,final=True)
-    log=REPO/'docs/change-log/2026-11-04-llm-full-model-overnight.md'
+    log=REPO/'docs/change-log'/plan.get('log_name','2026-11-04-llm-full-model-overnight.md')
     with log.open('a',encoding='utf8') as out:
         out.write(f'\n后台结束时间UTC epoch {final["utc"]:.0f}：{count}/{len(plan["cases"])}项独立验收；资源样本{rows}，complete={final["complete"]}。最终证据与失败保存在本轮目录。后台只写本轮文件，最终结果尚待普通Git同步和人工结论复核。\n')
 

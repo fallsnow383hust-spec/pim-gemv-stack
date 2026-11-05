@@ -1,0 +1,12 @@
+{
+ "checks": [
+  "all frozen deployment files match the manifest",
+  "all original modes, input identities, ROIs, baselines and layouts match",
+  "missing child-exit receipt rejected",
+  "nonzero producer exit rejected",
+  "zero-status synthetic fixture reproduces archived PWC measurement",
+  "wrong start_ticks in exit receipt rejected"
+ ],
+ "passed": true,
+ "formal_results_added": 0
+}

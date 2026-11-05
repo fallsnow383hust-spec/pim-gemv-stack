@@ -99,11 +99,19 @@ def verify(folder, model, mode, spec, reference, gate=False):
     physical=read(folder/'physical.json')
     assert physical['pim']==metrics['pim_instructions'] and physical['pages']==metrics['pim_translation_requests']
     if not gate:
+        if spec.get('require_exit_receipt'):
+            exits=read(folder/'exit.json');launch=read(folder/'launch.json')
+            assert exits['method']=='direct-child-wait' and exits['sim']==exits['producer']==0
+            assert exits['utc']>=launch['utc'] and exits['parent']>0
+            for role in ('sim','producer'):assert exits[role+'_identity']==launch[role]
         for key in ('retired','pim_instructions','pim_translation_requests','cpu_translation_requests'):
             assert metrics[key]==reference['metrics'][key],key
         producer=read(folder/'producer.json')
         assert producer['normalized_plain_sha256']==spec['normalized_sha256']
         assert producer['counts']==spec['input_counts'] and producer['source_identity']==spec['source_identity']
+        if mode['name']=='pwc' and 'previous_pwc' in spec:
+            old=spec['previous_pwc']
+            assert digest(measured)==old['measurement_sha256'] and physical['hash']==old['physical_order']
     if not mode['pf']: assert metrics['prefetch_issued']==0
     if mode['name']=='mshr1088': assert measured['mmu']['l1_mshr_full_cycles']==0
     observer=None
