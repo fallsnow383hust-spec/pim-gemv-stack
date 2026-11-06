@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-06T07:40:26.738273+00:00",
+  "source_sha256": "f73dda5ae3c4677d0d6f0521b8e8dd6440c721d0f8971f6f105241ef68349b37",
+  "checks": [
+    "sender actual session path resolves to repository ROOT and correct OUT",
+    "preamble imports Normalizer and ChunkReader without opening input or running main",
+    "frozen replay and feed bodies unchanged",
+    "memory/disk boundary and two-hour systemd cap retained"
+  ],
+  "old_import_error_preserved": "sender-import-failure",
+  "note": "Initial offline check did not import the sender from its nested session directory; this gap is now covered."
+}

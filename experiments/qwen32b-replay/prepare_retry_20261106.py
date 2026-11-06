@@ -77,6 +77,9 @@ def history():
 
 def render():
     files = ORIGINAL_RENDER()
+    files['send.py'] = p.exact(files['send.py'].decode(),
+        'ROOT=Path(__file__).resolve().parents[2]',
+        'ROOT=Path(__file__).resolve().parents[3]').encode()
     contract = files['continuation_contract.py'].decode()
     contract = contract.replace('qwen32b-replay-final-20261105-v1', 'qwen32b-replay-retry-20261106-v1')
     contract = contract.replace('pim-qwen32b-final-20261105.service', UNIT)
@@ -114,6 +117,14 @@ def check():
     assert b'MemoryMax=infinity' in files['start_service.py']
     assert b'r[\'available\']>=50*GIB' in files['continuation_contract.py']
     assert b'(?:1773[6789]|17740)' in files['auth_entry.py']
+    assert (p.OUT/'send.py').resolve().parents[3]==ROOT
+    # Import only the preamble: this opens no input and cannot call main().
+    scope_import={'__file__':str(p.OUT/'send.py'),'__name__':'sender_import_check'}
+    preamble=files['send.py'].decode().split('END=0.0',1)[0]
+    exec(compile(preamble,'sender_import_check','exec'),scope_import)
+    assert scope_import['ROOT']==ROOT and scope_import['OUT']==p.OUT
+    assert scope_import['Normalizer'].__module__=='stream_native'
+    assert scope_import['ChunkReader'].__module__=='receive_stream'
     # Check the actual prior small receipt, plus the new post-authentication
     # admission at its exact boundaries, without sleeps, SSH, or a service.
     previous=p.c.read(PRIOR/'failure-evidence/runs/head_tail-warm4/result.json')

@@ -1,0 +1,12 @@
+{
+  "status": "personal_auth_required",
+  "returncode": 1,
+  "stderr": "sudo: interactive authentication is required",
+  "failed_command": [
+    "sudo",
+    "-n",
+    "-v"
+  ],
+  "formal_run_started": false,
+  "source": "bounded SSH command before opening unique interactive entry"
+}

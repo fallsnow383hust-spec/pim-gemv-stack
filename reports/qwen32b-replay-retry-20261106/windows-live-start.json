@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-06T07:37:47.6503032Z",
+  "processes": [
+    {
+      "pid": 59888,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-replay-retry-20261106\\session\\send.py",
+      "parent": 61032,
+      "creation_ticks": "639295474434130600",
+      "start_ticks": "639295474434130600",
+      "affinity": 4
+    },
+    {
+      "pid": 39984,
+      "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17740 pim-server",
+      "parent": 59888,
+      "creation_ticks": "639295474435293360",
+      "start_ticks": "639295474435293365",
+      "affinity": 4
+    }
+  ],
+  "note": "Receipt write corrected after PowerShell Boolean literal error; no relaunch"
+}

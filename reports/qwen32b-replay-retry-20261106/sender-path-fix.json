@@ -1,0 +1,181 @@
+{
+  "status": "verified_before_first_input",
+  "at": 1793950597.8038309,
+  "before_sha": "f0c479e070d8661ce2583be392be2201afd04b6c27d5474d708fa07a05e43163",
+  "after_sha": "d864d876677b617cddf40449d81c52de6c36c58017fe9ff2dc6b47a8480a27c3",
+  "server": {
+    "service": {
+      "status": "verified",
+      "unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "d29b75dabc3c4d64a9928fb99e55ae76",
+        "RuntimeMaxUSec": "2h",
+        "MainPID": "3878625",
+        "ExecMainStartTimestampMonotonic": "2161119415090",
+        "ControlGroup": "/system.slice/pim-qwen32b-retry-20261106.service",
+        "LimitAS": "137438953472",
+        "User": "xfy"
+      },
+      "window": {
+        "start_utc": 1793950315.6095657,
+        "deadline_utc": 1793957515.6095657,
+        "start_monotonic_us": 2161119415090,
+        "deadline_monotonic": 2168319.41509,
+        "span_seconds": 7200,
+        "unit": "pim-qwen32b-retry-20261106.service",
+        "invocation_id": "d29b75dabc3c4d64a9928fb99e55ae76",
+        "main_pid": 3878625,
+        "status": "active",
+        "anchor": "ExecMainStartTimestampMonotonic"
+      },
+      "listener": {
+        "port": 17740,
+        "controller": {
+          "pid": 3878625,
+          "start_ticks": 216111941,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/controller.py ",
+          "pgid": 3878625,
+          "sid": 3878625,
+          "affinity": [
+            2
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n"
+        },
+        "deadline": 1793957515.6095657,
+        "at": 1793950315.799152
+      },
+      "actual": {
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/controller.py"
+        ],
+        "start_ticks": 216111941,
+        "pgid": 3878625,
+        "sid": 3878625,
+        "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n",
+        "affinity": [
+          2
+        ]
+      },
+      "limits": {
+        "memory.high": "max",
+        "memory.max": "max",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0"
+      },
+      "observed_utc": 1793950602.1120436
+    },
+    "sha256": {
+      "send.py": "d864d876677b617cddf40449d81c52de6c36c58017fe9ff2dc6b47a8480a27c3",
+      "continuation.json": "896a454684118034d3ec9e0da014d1656db590d624b674af4e1980c8a05b105a",
+      "controller.py": "5e205d0eb1094bd07aea51347f300eacec1abb4c6b75e32c67f9667273db01b5",
+      "settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482",
+      "jobs.json": "1eaa326fb3f762eedfc12d8917d3bf12cdad88a88d920ac02b00892d7072514b"
+    },
+    "headroom": {
+      "passed": true,
+      "samples": [
+        {
+          "utc": 1793950295.4390283,
+          "mono": 2161099.244556292,
+          "available": 62260486144,
+          "disk_free": 47511109632
+        },
+        {
+          "utc": 1793950305.4394445,
+          "mono": 2161109.244972216,
+          "available": 62294351872,
+          "disk_free": 47511113728
+        },
+        {
+          "utc": 1793950315.4398274,
+          "mono": 2161119.245355205,
+          "available": 62303510528,
+          "disk_free": 47511109632
+        }
+      ],
+      "start_floor_GiB": 50,
+      "runtime_floor_GiB": 32
+    }
+  },
+  "independent": {
+    "live": {
+      "status": "verified",
+      "unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "d29b75dabc3c4d64a9928fb99e55ae76",
+        "RuntimeMaxUSec": "2h",
+        "MainPID": "3878625",
+        "ExecMainStartTimestampMonotonic": "2161119415090",
+        "ControlGroup": "/system.slice/pim-qwen32b-retry-20261106.service",
+        "LimitAS": "137438953472",
+        "User": "xfy"
+      },
+      "window": {
+        "start_utc": 1793950315.6095657,
+        "deadline_utc": 1793957515.6095657,
+        "start_monotonic_us": 2161119415090,
+        "deadline_monotonic": 2168319.41509,
+        "span_seconds": 7200,
+        "unit": "pim-qwen32b-retry-20261106.service",
+        "invocation_id": "d29b75dabc3c4d64a9928fb99e55ae76",
+        "main_pid": 3878625,
+        "status": "active",
+        "anchor": "ExecMainStartTimestampMonotonic"
+      },
+      "listener": {
+        "port": 17740,
+        "controller": {
+          "pid": 3878625,
+          "start_ticks": 216111941,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/controller.py ",
+          "pgid": 3878625,
+          "sid": 3878625,
+          "affinity": [
+            2
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n"
+        },
+        "deadline": 1793957515.6095657,
+        "at": 1793950315.799152
+      },
+      "actual": {
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/controller.py"
+        ],
+        "start_ticks": 216111941,
+        "pgid": 3878625,
+        "sid": 3878625,
+        "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n",
+        "affinity": [
+          2
+        ]
+      },
+      "limits": {
+        "memory.high": "max",
+        "memory.max": "max",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0"
+      },
+      "observed_utc": 1793950602.4545472
+    },
+    "sha256": {
+      "send.py": "d864d876677b617cddf40449d81c52de6c36c58017fe9ff2dc6b47a8480a27c3",
+      "continuation.json": "896a454684118034d3ec9e0da014d1656db590d624b674af4e1980c8a05b105a",
+      "controller.py": "5e205d0eb1094bd07aea51347f300eacec1abb4c6b75e32c67f9667273db01b5",
+      "settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482",
+      "jobs.json": "1eaa326fb3f762eedfc12d8917d3bf12cdad88a88d920ac02b00892d7072514b"
+    },
+    "runs": false
+  },
+  "service_restarted": false,
+  "deadline_reset": false,
+  "formal_run_started": false
+}

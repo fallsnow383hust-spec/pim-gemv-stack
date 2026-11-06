@@ -1,19 +1,46 @@
 {
-  "status": "waiting_host_headroom",
+  "status": "running_final_case",
   "accepted": 13,
   "planned": 14,
   "remaining": [
     "head_tail-warm4"
   ],
-  "deployed": false,
-  "service_started": false,
-  "clock_started": false,
+  "deployed": true,
+  "service_started": true,
+  "clock_started": true,
   "window_seconds_after_activation": 7200,
-  "readiness": "readiness-1793949385.json",
+  "readiness": "readiness-1793950211.json",
   "validation": "offline-validation.json",
   "prior_exit": "previous-failure-independent.json",
   "windows_exit": "windows-preflight.json",
   "monitor_status": "ACTIVE",
-  "publication_status": "pending",
-  "monitor_id": "32b"
+  "publication_status": "pending_new_running_evidence",
+  "monitor_id": "32b",
+  "service": "pim-qwen32b-retry-20261106.service",
+  "invocation": "d29b75dabc3c4d64a9928fb99e55ae76",
+  "actual_start_utc": "2026-11-06T07:31:55.609566+00:00",
+  "absolute_deadline_utc": "2026-11-06T09:31:55.609566+00:00",
+  "controller_pid": 3878625,
+  "controller_start_ticks": 216111941,
+  "simulator_pid": 3880134,
+  "simulator_start_ticks": 216145255,
+  "windows_sender": {
+    "pid": 59888,
+    "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-replay-retry-20261106\\session\\send.py",
+    "parent": 61032,
+    "creation_ticks": "639295474434130600",
+    "start_ticks": "639295474434130600",
+    "affinity": 4
+  },
+  "windows_ssh": {
+    "pid": 39984,
+    "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17740 pim-server",
+    "parent": 59888,
+    "creation_ticks": "639295474435293360",
+    "start_ticks": "639295474435293365",
+    "affinity": 4
+  },
+  "identity": "identity-verification-start.json",
+  "windows_identity": "windows-live-start.json",
+  "startup_path_fix": "sender-path-fix.json"
 }

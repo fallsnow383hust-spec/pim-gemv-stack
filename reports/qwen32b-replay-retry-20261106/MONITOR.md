@@ -1,5 +1,14 @@
 # 本轮完整接续合同
 
+## 2026-11-06 15:39追加：最后一项已开始运行
+
+已部署11份小文件并独立核两端SHA，预算7,848,079,553B小于8GiB（包括原输入、旧两端walker、新两端256MiB及额外256MiB）。本人认证后服务实际启动北京时间15:31:55.609565，绝对截止17:31:55.609565，InvocationID d29b75dabc3c4d64a9928fb99e55ae76。认证后三次可用内存均约58GiB，swap0。
+
+最初Windows发送子进程在导入stream_native之前失败：新session子目录多一层，但ROOT仍取parents[2]。未读取输入，无sender.once，服务端没有runs/active/result/失败和模拟器。保留原send.py、manifest、stderr、entry-failure和dispatch.once；只将路径定位改为parents[3]并更新对应sender摘要，两端独立复核，补充真实session导入测试。控制器、作业、设置、重放/发送主体不变，服务未重启、截止不重置。向同一等待服务首次正式派发，模拟器现在已运行；不是重跑失败的性能case。首次发送器启动回执写入又遇PowerShell布尔值语法错误，仅重新读取实际进程保存回执，没有再启动进程。
+
+15:38现场核验：控制器3878625/start_ticks216111941/CPU2；模拟器3880134/start_ticks216145255/CPU6，实际memfd SHA为冻结081e0425…55da3，cgroup/AS128GiB/swap0符合。Windows sender59888、SSH39984均完整命令与CreationDate/StartTime双ticks核验CPU2。PID仅定位，后续以实际完整身份为准。见identity-verification-start.json、windows-live-start.json、sender-path-fix.json。阶段仍13/14，不以emitted替代退休或完成。旧段落是准备时的历史。
+
+
 先读最新人类消息、CHANGELOG顶部、本目录AUTHORIZATION/CHECKPOINT/REPORT、最近readiness、previous-failure-independent与publication。2026-11-06用户“继续跑”授权已诊断故障后的单次新尝试，沿用本人认证后实际受保护服务启动起2小时（传输/验收计入、不重置）。仅head_tail-warm4；旧13项已验收，旧失败/once保留。不是继续已经失败的旧服务。
 
 当前未部署，报告session子目录不存在，服务not-found。先核当前实际状态，不能因旧CHECKPOINT启动重复进程。准备程序：C:/Users/feiya/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe -B C:/pim_gemv/experiments/qwen32b-replay/prepare_retry_20261106.py --observe。每轮三次间隔10秒；当前服务器余量不足时保持安静。--prepare本身会重复这次只读准入并仅在均>=50GiB且磁盘>=32GiB后首次部署；无须再次询问实验授权。若session目录已存在则先检查部署回执与真实现场，禁止盲目再次prepare。脚本与离线测试已准备，原门禁及13项不重跑。

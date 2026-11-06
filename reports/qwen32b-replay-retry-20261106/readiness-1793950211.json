@@ -1,0 +1,29 @@
+{
+  "status": "ready",
+  "samples": [
+    {
+      "utc": 1793950191.7592807,
+      "mono": 2160995.564807078,
+      "available": 62217465856,
+      "disk_free": 47514210304
+    },
+    {
+      "utc": 1793950201.7598233,
+      "mono": 2161005.56535204,
+      "available": 62267318272,
+      "disk_free": 47514202112
+    },
+    {
+      "utc": 1793950211.7602708,
+      "mono": 2161015.565798608,
+      "available": 62286491648,
+      "disk_free": 47514202112
+    }
+  ],
+  "historical_peak": 16961802240,
+  "startup_floor_bytes": 53687091200,
+  "runtime_floor_bytes": 34359738368,
+  "clock_started": false,
+  "case": "head_tail-warm4",
+  "scope": "read-only"
+}
