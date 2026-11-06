@@ -1,0 +1,33 @@
+{
+  "utc": 1793949646.90397,
+  "units": {
+    "pim-qwen32b-final-20261105.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "pim-qwen32b-retry-20261106.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "pim-llm-full-matrix-20261105-r1.service": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    }
+  },
+  "matching_task_processes": [],
+  "root_exists": {
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-final-20261105-v1": true,
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1": false,
+    "/dev/shm/pim-llm-full-matrix-20261105-r1": false
+  },
+  "new_run_once": false
+}

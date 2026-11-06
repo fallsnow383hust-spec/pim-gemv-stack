@@ -1,0 +1,36 @@
+{
+  "request": "继续跑",
+  "date": "2026-11-06",
+  "recorded_utc": "2026-11-06T07:13:23.501820+00:00",
+  "case": "head_tail-warm4",
+  "single_new_attempt": true,
+  "prior_accepted": 13,
+  "baseline_capacity_GiB": 64,
+  "span_seconds": 7200,
+  "anchor": "actual protected service start after personal authentication",
+  "includes": [
+    "transfer",
+    "replay",
+    "independent acceptance"
+  ],
+  "startup_available_GiB": 50,
+  "runtime_host_floor_GiB": 32,
+  "task_fixed_RSS_cap": null,
+  "windows_fixed_RSS_cap": null,
+  "automatic_retry_after_failure": false,
+  "prior_attempt_preserved": "qwen32b-replay-final-20261105",
+  "monitor_authorization": "恢复本轮自动跟进，完成后删除",
+  "monitor_interval_minutes": 10,
+  "unchanged": [
+    "model and captured input",
+    "binary",
+    "job and layout",
+    "system.slice/xfy",
+    "CPU2 input and CPU6 simulator",
+    "AS128GiB",
+    "swap.max/current=0 and VmSwap=0",
+    "disk floor32GiB",
+    "queue<16MiB",
+    "retained trace<8GiB, block<=128MiB"
+  ]
+}

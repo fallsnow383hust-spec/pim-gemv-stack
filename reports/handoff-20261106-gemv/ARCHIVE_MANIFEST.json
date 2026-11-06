@@ -1,0 +1,103 @@
+{
+  "created_beijing": "2026-11-06T15:24:30.140598+08:00",
+  "branch": "codex/pim-vecmat-20261028",
+  "source_head": "567a1267ed4075eb8d55048222254bd9ecb8d417",
+  "scope": "small handoff artifacts only; no credentials, model, trace or walker",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 2393,
+      "sha256": "e155b18c89f3a5977a0997c65456406b08d6b84311b39f8adfa6c99932ff3bd5"
+    },
+    {
+      "path": "experiments/qwen32b-replay/prepare_retry_20261106.py",
+      "bytes": 8856,
+      "sha256": "2f4c6ae5260f7fd067a1d4ac3e39adc94022c4e1aef1d6aff734db479a1ad574"
+    },
+    {
+      "path": "docs/change-log/2026-11-06-gemv-two-track-handoff.md",
+      "bytes": 1831,
+      "sha256": "fdbe603047d6740477c889c87e5aed7754bc14905a3529fc51ed825294df3525"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/AUTHORIZATION.json",
+      "bytes": 1063,
+      "sha256": "31938d4575fb7a56632d3fa6e098b2a640589fdb3fa7cbfc6d8fe89263d24d6f"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/CHECKPOINT.json",
+      "bytes": 528,
+      "sha256": "f882949aa2d15d9f987947a41a8363091ba94d8308dd02ee02ad02b758a2a023"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/MONITOR.md",
+      "bytes": 4362,
+      "sha256": "5fde1fc3d824265c6b61f0599ffb2d0f80d956ed5ac293cc46c63cb1ca24f6e8"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/REPORT.md",
+      "bytes": 2616,
+      "sha256": "490b5a36ef68a6e442b82d058a4582fea72bde9281da9aa351ef6945aaa8992b"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/offline-validation.json",
+      "bytes": 464,
+      "sha256": "acc3dceb31f27f603d838428ce8b2050c3390415e69a05f729ce289de5533791"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/monitor-created.json",
+      "bytes": 371,
+      "sha256": "32d357e3829dee2ac9ba046d8480a03d8d80f6c872b730e38b61c7fda6afc64f"
+    },
+    {
+      "path": "reports/qwen32b-replay-retry-20261106/readiness-1793949385.json",
+      "bytes": 697,
+      "sha256": "8c35329d2f5c79956052c1610ce9256780b9e0450c8f5ffcb895a92b209a0ef7"
+    },
+    {
+      "path": "reports/llm-full-matrix-20261104/CHECKPOINT.json",
+      "bytes": 440,
+      "sha256": "d788310ec439afafa99a7e44e2ea953504092a44de58e6da308ba50d564af812"
+    },
+    {
+      "path": "reports/llm-full-matrix-20261104/resume-20261105/CHECKPOINT.json",
+      "bytes": 381,
+      "sha256": "81262e7702135b9fb4c1f3a611771b7ae6f70d3235ca6dee9afe4dc4ba3a3ef4"
+    },
+    {
+      "path": "reports/llm-full-matrix-20261104/resume-20261105/REPORT.md",
+      "bytes": 2267,
+      "sha256": "6f8c93e871d7f3a853fae0f977cdeaca9dac52c4b9f4e69aa194f24017c83df3"
+    },
+    {
+      "path": "reports/llm-full-matrix-20261104/resume-20261105/raw/failure.json",
+      "bytes": 1705,
+      "sha256": "3c693db0b874e5aeed2f579a0f57db0962e11db575ba6c3c467a35ad3bf38fe0"
+    },
+    {
+      "path": "reports/qwen32b-replay-final-20261105/failure-evidence/verification.json",
+      "bytes": 2253,
+      "sha256": "6f72d179808aaa55e55bf00c1abc3f8ed48cd156ced8ef83c5e32cf25a19dccb"
+    },
+    {
+      "path": "reports/handoff-20261106-gemv/HANDOFF.md",
+      "bytes": 7995,
+      "sha256": "e417f3555f10a20d4c071cf089b361022f8af54260c5cd06fa4afe1002a0493b"
+    },
+    {
+      "path": "reports/handoff-20261106-gemv/NEW_CHAT_PROMPT.txt",
+      "bytes": 2222,
+      "sha256": "06d6d4d226bfa62ad99ded36f65e0afe218d131511008824f96c6d10e3fa76f3"
+    },
+    {
+      "path": "reports/handoff-20261106-gemv/GITHUB_PATHS.md",
+      "bytes": 4170,
+      "sha256": "10dfbc28956f5ab91f76b55c86c613df4e743e7daee7b5b3755998b254ebd688"
+    },
+    {
+      "path": "reports/handoff-20261106-gemv/SERVER_SNAPSHOT.json",
+      "bytes": 985,
+      "sha256": "3e309aed60251b4b62dae3b02b1ba00fc1d324b6d75a835d5f93828d1053f8ac"
+    }
+  ]
+}

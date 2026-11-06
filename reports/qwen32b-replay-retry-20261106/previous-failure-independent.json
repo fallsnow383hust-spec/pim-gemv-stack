@@ -1,0 +1,335 @@
+{
+  "status": "passed_prior_exited",
+  "observed_utc": 1793949082.3866696,
+  "actual": {
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "RuntimeMaxUSec": "infinity",
+      "MainPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ControlGroup": "",
+      "LimitAS": "infinity",
+      "User": ""
+    },
+    "window": {
+      "start_utc": 1793838266.8694053,
+      "deadline_utc": 1793845466.8694053,
+      "start_monotonic_us": 2049070674930,
+      "deadline_monotonic": 2056270.67493,
+      "span_seconds": 7200,
+      "unit": "pim-qwen32b-final-20261105.service",
+      "invocation_id": "e74cdb9b46bc4733a8d534cba599e8e9",
+      "main_pid": 3623511,
+      "status": "active",
+      "anchor": "ExecMainStartTimestampMonotonic"
+    },
+    "result": {
+      "status": "failed",
+      "job": {
+        "name": "head_tail-warm4",
+        "unit": "head_tail",
+        "case": "baseline",
+        "begin": 1053993229,
+        "end": 1064455466,
+        "warmup_begin": 1021608739,
+        "warmup_layers": 4,
+        "expected_pim": 760320,
+        "producer_result": "producer.json",
+        "bands": [
+          {
+            "begin": 1,
+            "end": 331731,
+            "base": 133419340920768,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 874
+          },
+          {
+            "begin": 359625,
+            "end": 426011,
+            "base": 133419393353664,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 875
+          },
+          {
+            "begin": 436237,
+            "end": 502623,
+            "base": 133419277985728,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 876
+          },
+          {
+            "begin": 2244715,
+            "end": 2576445,
+            "base": 133419288471488,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 877
+          },
+          {
+            "begin": 2608717,
+            "end": 4399839,
+            "base": 133418711730112,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 878
+          },
+          {
+            "begin": 4408768,
+            "end": 6199890,
+            "base": 133418994845632,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 879
+          },
+          {
+            "begin": 6294210,
+            "end": 8062100,
+            "base": 133418428614592,
+            "ldm": 27648,
+            "m": 27648,
+            "k": 5120,
+            "id": 880
+          },
+          {
+            "begin": 8094372,
+            "end": 8426102,
+            "base": 133420316166080,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 881
+          },
+          {
+            "begin": 8453996,
+            "end": 8520382,
+            "base": 133420368598976,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 882
+          },
+          {
+            "begin": 8530608,
+            "end": 8596994,
+            "base": 133420253231040,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 883
+          },
+          {
+            "begin": 10339086,
+            "end": 10670816,
+            "base": 133420263716800,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 884
+          },
+          {
+            "begin": 10703088,
+            "end": 12494210,
+            "base": 133419686975424,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 885
+          },
+          {
+            "begin": 12503139,
+            "end": 14294261,
+            "base": 133419970090944,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 886
+          },
+          {
+            "begin": 14388581,
+            "end": 16156471,
+            "base": 133419403859904,
+            "ldm": 27648,
+            "m": 27648,
+            "k": 5120,
+            "id": 887
+          },
+          {
+            "begin": 16188743,
+            "end": 16520473,
+            "base": 133420725180352,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 888
+          },
+          {
+            "begin": 16548367,
+            "end": 16614753,
+            "base": 133420777613248,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 889
+          },
+          {
+            "begin": 16624979,
+            "end": 16691365,
+            "base": 133420662245312,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 890
+          },
+          {
+            "begin": 18433457,
+            "end": 18765187,
+            "base": 133420672731072,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 891
+          },
+          {
+            "begin": 18797459,
+            "end": 20588581,
+            "base": 133422628349888,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 892
+          },
+          {
+            "begin": 20597510,
+            "end": 22388632,
+            "base": 133420379105216,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 893
+          },
+          {
+            "begin": 22482952,
+            "end": 24250842,
+            "base": 133422345234368,
+            "ldm": 27648,
+            "m": 27648,
+            "k": 5120,
+            "id": 894
+          },
+          {
+            "begin": 24283114,
+            "end": 24614844,
+            "base": 133423823792064,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 895
+          },
+          {
+            "begin": 24642738,
+            "end": 24709124,
+            "base": 133423876224960,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 896
+          },
+          {
+            "begin": 24719350,
+            "end": 24785736,
+            "base": 133423760857024,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 1024,
+            "id": 897
+          },
+          {
+            "begin": 26527828,
+            "end": 26859558,
+            "base": 133423771342784,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 5120,
+            "id": 898
+          },
+          {
+            "begin": 26898836,
+            "end": 28689958,
+            "base": 133423194601408,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 899
+          },
+          {
+            "begin": 28698887,
+            "end": 30490009,
+            "base": 133423477716928,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 27648,
+            "id": 900
+          },
+          {
+            "begin": 30584329,
+            "end": 32352219,
+            "base": 133422911485888,
+            "ldm": 27648,
+            "m": 27648,
+            "k": 5120,
+            "id": 901
+          },
+          {
+            "begin": 32384491,
+            "end": 42235437,
+            "base": 133420788099008,
+            "ldm": 5120,
+            "m": 5120,
+            "k": 152064,
+            "id": 902
+          }
+        ]
+      },
+      "started_utc": 1793838268.672317,
+      "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+      "config_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+      "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+      "error": "RuntimeError('feed/guard failed: []')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-final-20261105-v1/controller.py\", line 95, in run_job\n    if errors or STOP.is_set():raise RuntimeError('feed/guard failed: '+str(errors))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: feed/guard failed: []\n",
+      "seconds": 127.00323178595863,
+      "simulator_returncode": -15,
+      "ended_utc": 1793838395.6730125
+    },
+    "walker_bytes": 0,
+    "new_root_exists": false,
+    "new_unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "RuntimeMaxUSec": "infinity",
+      "MainPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ControlGroup": "",
+      "LimitAS": "infinity",
+      "User": ""
+    },
+    "small_sha256": {
+      "activation-window.json": "7e71b321c8ef4e7a64a4e0c6721f269374e7407517db54db0b4c56df0aeda762",
+      "runs/head_tail-warm4/result.json": "bc971517a4f6da139983d0c1ff93cd98e3fccc15e2eee840f335e97187dc2fa8",
+      "guard-failure.json": "ba73cbdd07b6efa59b7012a3413038474cfaaa939b18ff05cc7ff30538744440"
+    }
+  }
+}

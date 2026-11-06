@@ -1,0 +1,13 @@
+请接管 C:/pim_gemv 的 GEMV/PIM 实验。先读：
+1. C:/pim_gemv/AGENTS.md 与 CHANGELOG.md 顶部；
+2. C:/pim_gemv/reports/handoff-20261106-gemv/HANDOFF.md、GITHUB_PATHS.md、publication.json（如存在）；
+3. C:/pim_gemv/reports/qwen32b-replay-retry-20261106/MONITOR.md、AUTHORIZATION.json、CHECKPOINT.json 和最新现场；
+4. C:/pim_gemv/reports/llm-full-matrix-20261104/resume-20261105/REPORT.md 与 CHECKPOINT.json。
+
+本聊天32B已验收13/14，只缺head_tail-warm4。用户11月6日已明确“继续跑”，仅这一项的一次新尝试授权有效，普通接续无需再次问实验授权。三次内存余量均>=50GiB后才准备/启动，原32GiB运行保留线不变，任务及Windows没有8GiB RAM配额。新服务实际启动后最多2小时（含传输、验收），不在等待认证时消耗窗口，不因失败重置。交接时新session/服务器根尚不存在，最后一次预检在部署前因三次未全达标拒绝，未开始新正式实验。不要运行旧11月5日入口，不重复原13项，不重采模型/trace，不改其他任务。
+
+已有自动跟进32b，每10分钟，当前目标是旧聊天01a195cd-8993-7812-95f5-b3496c2814b6。先核实时服务/once/当前进程与该monitor目标，接管时更新既有monitor到本聊天而不再新建第二个，确保只有一处派发。旧monitor可能已推进，不能按静态交接直接启动。完成或明确失败、两端无残留、报告与同步状态保存后删除监测，不关闭或归档聊天。
+
+侧边1.7B/7B完整模型最新是21/54已验收（旧3+新18），批次停止，stdout BrokenPipe错误已保留；不是54项已完成。其完整第5层并行度、walker-only、TLB冲突等已完成实验报告见GITHUB_PATHS.md。迁移只整理侧边，不授权重启其矩阵。已启动失败与未启动必须区分，不能盲目重跑。
+
+按AGENTS记录来源/哈希/范围/失败/结论边界，只提交本任务小文件；保留CHANGELOG其他8行，普通commit/push前核索引和远端祖先，独立ls-remote精确提交后才宣称同步。大trace/GGUF不为写报告重新扫描/hash。先简短确认实时状态再推进已经授权的32B最后一项。

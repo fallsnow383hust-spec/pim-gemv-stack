@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checked_utc": 1793949082.3891304,
+  "source_sha256": "2f4c6ae5260f7fd067a1d4ac3e39adc94022c4e1aef1d6aff734db479a1ad574",
+  "checks": [
+    "frozen replay/feed bodies unchanged",
+    "host-floor 32 and 2h cap unchanged",
+    "post-auth samples all >=50GiB, intervals 10s",
+    "exact memory and disk boundary rejection",
+    "prior failure receipt key verified",
+    "new port covered in duplicate Windows helper scan"
+  ]
+}
