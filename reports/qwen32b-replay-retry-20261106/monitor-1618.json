@@ -1,0 +1,34 @@
+{
+  "at": 1793953123.337265,
+  "unit": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\nRuntimeMaxUSec=infinity\nMainPID=0\nResult=success\nExecMainStatus=0\nControlGroup=\n",
+  "processes": [],
+  "limits": {},
+  "resources": {
+    "at": 1793953097.617764,
+    "available": 49983324160,
+    "rss": 10706751488,
+    "swap": 0,
+    "cgroup_current": 10713305088,
+    "disk_free": 47425175552,
+    "pids": [
+      3878625,
+      3880134
+    ],
+    "active": "head_tail-warm4"
+  },
+  "case_file_sizes": {
+    "result.json": 7410,
+    "launch.json": 199,
+    "walk-events.bin": 0,
+    "job.json": 4910,
+    "layout-ready": 6,
+    "sim.log": 322,
+    "bands.txt": 1524,
+    "config.json": 4910
+  },
+  "sockets": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n",
+  "new_result": true,
+  "server_failure_present": true,
+  "termination_executed": false,
+  "automatic_retry": false
+}

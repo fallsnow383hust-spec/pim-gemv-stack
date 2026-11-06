@@ -1,5 +1,9 @@
 # 本轮完整接续合同
 
+## 2026-11-06 16:19 最终收尾：输入EOF，两端工作进程退出
+
+原控制器16:18:18自行检测sender closed before frame completion，执行原有失败清理，模拟器退出-15；16:18:43服务器无本任务进程/17740连接，16:19:15Windows成功CIM核验无工作进程，仅空认证CMD保留。此前被拒绝的终止脚本从未执行，停止确认已无必要。全部2780资源样本无内存/磁盘/swap违规；无producer/output/observer，walker0B，仍13/14。此次单次授权尝试已失败，不自动重跑。唯一监测32b已删除，聊天未归档。见[最终日志](../../docs/change-log/2026-11-06-qwen32b-transport-failure-close.md)及failure-final-1618/verification.json。以下为历史记录。
+
 ## 2026-11-06 16:08 继承聊天接管：发送失败、服务器尚待退出
 
 唯一32b十分钟监测已迁至继承聊天01a1afe0-69a9-7f33-b14f-0bd28fc836b7。16:02:13发送器BrokenPipe，SSH255且报告Connection reset；正式结果仍13/14。16:08:54原控制器和模拟器身份、实际memfd SHA及资源核验通过，但模拟器在等待输入，无producer/result/output/observer，walker0B。2218资源样本无运行守卫违规，连接重置的根因未确定。Windows发送/转发均退出，仅原认证空CMD保留。

@@ -1,5 +1,9 @@
 # 32B 最后一项接续，2026-11-06
 
+## 2026-11-06 16:19 最终收尾：输入EOF，两端工作进程退出
+
+原控制器16:18:18自行检测sender closed before frame completion，执行原有失败清理，模拟器退出-15；16:18:43服务器无本任务进程/17740连接，16:19:15Windows成功CIM核验无工作进程，仅空认证CMD保留。此前被拒绝的终止脚本从未执行，停止确认已无必要。全部2780资源样本无内存/磁盘/swap违规；无producer/output/observer，walker0B，仍13/14。此次单次授权尝试已失败，不自动重跑。唯一监测32b已删除，聊天未归档。见[最终日志](../../docs/change-log/2026-11-06-qwen32b-transport-failure-close.md)及failure-final-1618/verification.json。以下为历史记录。
+
 ## 2026-11-06 16:08 继承聊天接管：发送失败、服务器尚待退出
 
 唯一32b十分钟监测已迁至继承聊天01a1afe0-69a9-7f33-b14f-0bd28fc836b7。16:02:13发送器BrokenPipe，SSH255且报告Connection reset；正式结果仍13/14。16:08:54原控制器和模拟器身份、实际memfd SHA及资源核验通过，但模拟器在等待输入，无producer/result/output/observer，walker0B。2218资源样本无运行守卫违规，连接重置的根因未确定。Windows发送/转发均退出，仅原认证空CMD保留。
@@ -34,3 +38,7 @@
 ## 2026-11-06 15:58 同步恢复
 
 网络恢复后核验远端1acff361为本地祖先，普通补推成功，独立ls-remote精确匹配fc49be1200e26eb2d646d91b108525e8706a5797。启动/修复记录已同步至codex/pim-vecmat-20261028；回执publication-recovery1558.json，旧超时与连接失败证据保留。15:58两端完整身份及原截止复核通过，无新故障或结果，仍13/14；资源swap0、主机可用约48.07GiB、磁盘约44.25GiB。输入23500000/42846727只是传输量，不是退休或完成比例。见identity-verification-1558.json及windows-live-1558.json。本地监测及同步回执在下一实质阶段提交，不循环单独提交。
+
+## 2026-11-06 16:16 接管提交与同步失败
+
+本任务38个小文件已提交492779b133cd67763d38f5dbb445c8ce104962ae，分支codex/pim-vecmat-20261028；暂存清单及CHANGELOG仅本条4行已核对，其他8行仍在工作区。GitHub第一次预检45秒超时且连接重置，第二次15秒限时检查也未连接成功，均未进入push。**本地已保存、GitHub未同步**，见publication-takeover.json和publication-takeover-recheck.json。监测继续只读等待残留退出/用户确认，并在网络恢复后先核远端祖先再普通补推，独立核对精确HEAD；旧fc49be12的同步成功不代表本次新提交已同步。此回执随下一实质收尾记录提交，不循环为回执制造提交。

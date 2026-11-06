@@ -1,0 +1,107 @@
+{
+  "snapshot_utc": "2026-11-06T08:18:43.337265+00:00",
+  "unit": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\nRuntimeMaxUSec=infinity\nMainPID=0\nResult=success\nExecMainStatus=0\nControlGroup=\n",
+  "processes": [],
+  "sockets": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n",
+  "limits": {},
+  "case_file_sizes": {
+    "result.json": 7410,
+    "launch.json": 199,
+    "walk-events.bin": 0,
+    "job.json": 4910,
+    "layout-ready": 6,
+    "sim.log": 322,
+    "bands.txt": 1524,
+    "config.json": 4910
+  },
+  "resource_samples": 2780,
+  "min_available_gib": 43.40165710449219,
+  "max_rss_gib": 14.616157531738281,
+  "min_disk_gib": 44.16813278198242,
+  "max_swap_bytes": 0,
+  "resource_violations": [],
+  "first": {
+    "at": 1793950315.7986653,
+    "available": 62299602944,
+    "rss": 24317952,
+    "swap": 0,
+    "cgroup_current": 12693504,
+    "disk_free": 47511093248,
+    "pids": [
+      3878625
+    ],
+    "active": null
+  },
+  "last": {
+    "at": 1793953097.617764,
+    "available": 49983324160,
+    "rss": 10706751488,
+    "swap": 0,
+    "cgroup_current": 10713305088,
+    "disk_free": 47425175552,
+    "pids": [
+      3878625,
+      3880134
+    ],
+    "active": "head_tail-warm4"
+  },
+  "hashes": {
+    "activation-window.json": {
+      "remote_sha256": "800aca983373bcaffe10d2a6a9ef9a86d41af15ea3ba32559e7e754315837889",
+      "local_sha256": "800aca983373bcaffe10d2a6a9ef9a86d41af15ea3ba32559e7e754315837889",
+      "bytes": 373
+    },
+    "active.json": {
+      "remote_sha256": "6f2fda670088d3cdaadbdd3a65ba1ef7562b0c59cdffed1e45bada8aa18bd237",
+      "local_sha256": "6f2fda670088d3cdaadbdd3a65ba1ef7562b0c59cdffed1e45bada8aa18bd237",
+      "bytes": 89
+    },
+    "resources-current.json": {
+      "remote_sha256": "1ecf2d05354ffa51b60605f26727468cc11d3425a65e94e9e1da3c9e2b44fc35",
+      "local_sha256": "1ecf2d05354ffa51b60605f26727468cc11d3425a65e94e9e1da3c9e2b44fc35",
+      "bytes": 227
+    },
+    "resources.jsonl": {
+      "remote_sha256": "2e844c56d8d205cc70e834f37b62590e27c2b61e5fa961fc7149eee72a5772bf",
+      "local_sha256": "2e844c56d8d205cc70e834f37b62590e27c2b61e5fa961fc7149eee72a5772bf",
+      "bytes": 539654
+    },
+    "failure.json": {
+      "remote_sha256": "cb1a4251a13593f3380e61e605271cec4d4354cc76e6c04122f084c63718ea98",
+      "local_sha256": "cb1a4251a13593f3380e61e605271cec4d4354cc76e6c04122f084c63718ea98",
+      "bytes": 1388
+    },
+    "controller.once": {
+      "remote_sha256": "f1832f45546829bc254f449d38f6f5522c83b64c8f2d191e295be73b32102a80",
+      "local_sha256": "f1832f45546829bc254f449d38f6f5522c83b64c8f2d191e295be73b32102a80",
+      "bytes": 17
+    },
+    "runs/head_tail-warm4/result.json": {
+      "remote_sha256": "4e065db590cafaf2e30af95ac6752a15912577b08ab524539f9d360ec491d97d",
+      "local_sha256": "4e065db590cafaf2e30af95ac6752a15912577b08ab524539f9d360ec491d97d",
+      "bytes": 7410
+    },
+    "runs/head_tail-warm4/launch.json": {
+      "remote_sha256": "50edcb9cd2fe9f06d667c6881a04eedbd2e72955d4b6a3fd220a594e4f226ac1",
+      "local_sha256": "50edcb9cd2fe9f06d667c6881a04eedbd2e72955d4b6a3fd220a594e4f226ac1",
+      "bytes": 199
+    },
+    "runs/head_tail-warm4/job.json": {
+      "remote_sha256": "294a74e92c1140461346cb563e546f1d3b00f73f4d5df26b55f40f9dd153d917",
+      "local_sha256": "294a74e92c1140461346cb563e546f1d3b00f73f4d5df26b55f40f9dd153d917",
+      "bytes": 4910
+    },
+    "runs/head_tail-warm4/config.json": {
+      "remote_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+      "local_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+      "bytes": 4910
+    },
+    "runs/head_tail-warm4/sim.log": {
+      "remote_sha256": "3ebcab451ed04dcd28608595285d6a41324050b62c28d5d0bbca2a119fd3f38f",
+      "local_sha256": "3ebcab451ed04dcd28608595285d6a41324050b62c28d5d0bbca2a119fd3f38f",
+      "bytes": 322
+    }
+  },
+  "rejected_cleanup_executed": false,
+  "new_attempt_started": false
+}
