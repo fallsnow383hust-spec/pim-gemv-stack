@@ -1,5 +1,12 @@
 # 本轮完整接续合同
 
+## 2026-11-06 16:08 继承聊天接管：发送失败、服务器尚待退出
+
+唯一32b十分钟监测已迁至继承聊天01a1afe0-69a9-7f33-b14f-0bd28fc836b7。16:02:13发送器BrokenPipe，SSH255且报告Connection reset；正式结果仍13/14。16:08:54原控制器和模拟器身份、实际memfd SHA及资源核验通过，但模拟器在等待输入，无producer/result/output/observer，walker0B。2218资源样本无运行守卫违规，连接重置的根因未确定。Windows发送/转发均退出，仅原认证空CMD保留。
+
+自动审批拒绝身份限定终止操作，终止未执行，用户确认待回复；监测继续只读，原17:31:55.609566截止不变，不自动重试。详细证据及待办见[接管失败日志](../../docs/change-log/2026-11-06-qwen32b-takeover-transport-failure.md)与failure-evidence-takeover/verification.json。以下段落为历史记录。
+
+
 ## 2026-11-06 15:39追加：最后一项已开始运行
 
 已部署11份小文件并独立核两端SHA，预算7,848,079,553B小于8GiB（包括原输入、旧两端walker、新两端256MiB及额外256MiB）。本人认证后服务实际启动北京时间15:31:55.609565，绝对截止17:31:55.609565，InvocationID d29b75dabc3c4d64a9928fb99e55ae76。认证后三次可用内存均约58GiB，swap0。

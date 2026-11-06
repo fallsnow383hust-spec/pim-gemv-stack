@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\pim_gemv\reports\qwen32b-replay-retry-20261106\session\send.py", line 102, in <module>
+    try:main()
+        ^^^^^^
+  File "C:\pim_gemv\reports\qwen32b-replay-retry-20261106\session\send.py", line 99, in main
+    send(settings,job,token);complete.append(job['name']);save(OUT/'completed.json',dict(jobs=complete,total=len(jobs),at=time.time()))
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\pim_gemv\reports\qwen32b-replay-retry-20261106\session\send.py", line 66, in send
+    if len(pending)>=1024*1024:emit(bytes(pending));pending.clear()
+                               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\pim_gemv\reports\qwen32b-replay-retry-20261106\session\send.py", line 55, in emit
+    if data:frame(data)
+            ^^^^^^^^^^^
+  File "C:\pim_gemv\reports\qwen32b-replay-retry-20261106\session\send.py", line 51, in frame
+    part=b[offset:offset+65536];p.stdin.write(struct.pack('!I',len(part))+part);wire+=len(part)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

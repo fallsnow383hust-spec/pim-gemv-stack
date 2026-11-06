@@ -1,0 +1,16 @@
+{
+  "at_utc": "2026-11-06T08:06:46.1925055Z",
+  "query_succeeded": true,
+  "old_sender_pid": 59888,
+  "old_ssh_pid": 39984,
+  "matching_processes": [
+    {
+      "ProcessId": 25488,
+      "ParentProcessId": 27852,
+      "CreationDate": "2026-11-06T15:31:23.973694+08:00",
+      "CommandLine": "\"C:\\Windows\\System32\\cmd.exe\" /k C:\\pim_gemv\\reports\\qwen32b-replay-retry-20261106\\session\\start-authorized-finalcase.cmd"
+    }
+  ],
+  "no_matching_processes": false,
+  "correction": "Earlier sandbox CIM query failed; its empty result was not exit evidence. This successful escalated query supersedes that claim."
+}

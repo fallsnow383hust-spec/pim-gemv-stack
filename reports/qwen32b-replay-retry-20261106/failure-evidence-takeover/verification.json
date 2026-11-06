@@ -1,0 +1,109 @@
+{
+  "captured_utc": "2026-11-06T08:08:54.787345+00:00",
+  "resource_samples": 2218,
+  "first": {
+    "at": 1793950315.7986653,
+    "available": 62299602944,
+    "rss": 24317952,
+    "swap": 0,
+    "cgroup_current": 12693504,
+    "disk_free": 47511093248,
+    "pids": [
+      3878625
+    ],
+    "active": null
+  },
+  "last": {
+    "at": 1793952534.7449913,
+    "available": 51146805248,
+    "rss": 10706751488,
+    "swap": 0,
+    "cgroup_current": 10713309184,
+    "disk_free": 47475675136,
+    "pids": [
+      3878625,
+      3880134
+    ],
+    "active": "head_tail-warm4"
+  },
+  "nearest_sender_failure": {
+    "at": 1793952133.2643456,
+    "available": 51170582528,
+    "rss": 10706751488,
+    "swap": 0,
+    "cgroup_current": 10713145344,
+    "disk_free": 47502340096,
+    "pids": [
+      3878625,
+      3880134
+    ],
+    "active": "head_tail-warm4"
+  },
+  "min_available_gib": 43.40165710449219,
+  "max_rss_gib": 14.616157531738281,
+  "min_disk_gib": 44.21516418457031,
+  "max_swap_bytes": 0,
+  "resource_violations": [],
+  "server_still_running": true,
+  "new_validated_results": 0,
+  "walker_bytes": 0,
+  "small_file_hashes": {
+    "activation-window.json": {
+      "remote_sha256": "800aca983373bcaffe10d2a6a9ef9a86d41af15ea3ba32559e7e754315837889",
+      "local_sha256": "800aca983373bcaffe10d2a6a9ef9a86d41af15ea3ba32559e7e754315837889",
+      "bytes": 373,
+      "matched": true
+    },
+    "active.json": {
+      "remote_sha256": "1a03f74b66868cd7667bdae05f21678b9285251cd845783aea53bf08593d8320",
+      "local_sha256": "1a03f74b66868cd7667bdae05f21678b9285251cd845783aea53bf08593d8320",
+      "bytes": 322,
+      "matched": true
+    },
+    "resources-current.json": {
+      "remote_sha256": "b3c5430948c4aa0ed8b28139642fab4abe5e0b31a76891bade53693107f9d608",
+      "local_sha256": "b3c5430948c4aa0ed8b28139642fab4abe5e0b31a76891bade53693107f9d608",
+      "bytes": 228,
+      "matched": true
+    },
+    "resources.jsonl": {
+      "remote_sha256": "a92306301a8450f54ac1aa8c0988829145355697849ecc4183813bbd161137ce",
+      "local_sha256": "a92306301a8450f54ac1aa8c0988829145355697849ecc4183813bbd161137ce",
+      "bytes": 428535,
+      "matched": true
+    },
+    "controller.once": {
+      "remote_sha256": "f1832f45546829bc254f449d38f6f5522c83b64c8f2d191e295be73b32102a80",
+      "local_sha256": "f1832f45546829bc254f449d38f6f5522c83b64c8f2d191e295be73b32102a80",
+      "bytes": 17,
+      "matched": true
+    },
+    "runs/head_tail-warm4/launch.json": {
+      "remote_sha256": "50edcb9cd2fe9f06d667c6881a04eedbd2e72955d4b6a3fd220a594e4f226ac1",
+      "local_sha256": "50edcb9cd2fe9f06d667c6881a04eedbd2e72955d4b6a3fd220a594e4f226ac1",
+      "bytes": 199,
+      "matched": true
+    },
+    "runs/head_tail-warm4/job.json": {
+      "remote_sha256": "294a74e92c1140461346cb563e546f1d3b00f73f4d5df26b55f40f9dd153d917",
+      "local_sha256": "294a74e92c1140461346cb563e546f1d3b00f73f4d5df26b55f40f9dd153d917",
+      "bytes": 4910,
+      "matched": true
+    },
+    "runs/head_tail-warm4/config.json": {
+      "remote_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+      "local_sha256": "887c788e13333d911202d874f51e4319b7a3ab5ee0022162c4021cf78fc982a2",
+      "bytes": 4910,
+      "matched": true
+    },
+    "runs/head_tail-warm4/sim.log": {
+      "remote_sha256": "3ebcab451ed04dcd28608595285d6a41324050b62c28d5d0bbca2a119fd3f38f",
+      "local_sha256": "3ebcab451ed04dcd28608595285d6a41324050b62c28d5d0bbca2a119fd3f38f",
+      "bytes": 322,
+      "matched": true
+    }
+  },
+  "termination_executed": false,
+  "approval": "Automatic approval reviewer rejected the identity-gated SIGTERM action as not explicit in this monitoring request. User confirmation pending. Read-only monitoring continues; original service deadline unchanged.",
+  "network_cause_boundary": "SSH client reports Connection reset. Exact origin of reset is not established."
+}

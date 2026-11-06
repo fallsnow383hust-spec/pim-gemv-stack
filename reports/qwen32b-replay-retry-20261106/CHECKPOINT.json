@@ -1,5 +1,22 @@
 {
-  "status": "running_final_case",
+  "status": "sender_failed_server_residual_pending_confirmation",
+  "latest_monitor": {
+    "observed_utc": "2026-11-06T08:08:54.787345+00:00",
+    "server_snapshot": "failure-snapshot-takeover.json",
+    "verification": "failure-evidence-takeover/verification.json",
+    "windows_identity": "windows-exit-takeover-verified.json",
+    "new_failure": true,
+    "new_result": false,
+    "accepted": 13,
+    "emitted": 28800000,
+    "emitted_is_completion_or_retirement": false,
+    "sender_exited": true,
+    "ssh_exited": true,
+    "server_controller_and_simulator_alive": true,
+    "termination_executed": false,
+    "termination_approval": "pending_user_confirmation_after_auto_review_rejection",
+    "no_automatic_retry": true
+  },
   "accepted": 13,
   "planned": 14,
   "remaining": [
@@ -14,7 +31,9 @@
   "prior_exit": "previous-failure-independent.json",
   "windows_exit": "windows-preflight.json",
   "monitor_status": "ACTIVE",
-  "publication_status": "pending_new_running_evidence",
+  "publication_status": "takeover_pending_commit",
+  "publication_commit": "fc49be1200e26eb2d646d91b108525e8706a5797",
+  "publication_receipt": "publication-recovery1558.json",
   "monitor_id": "32b",
   "service": "pim-qwen32b-retry-20261106.service",
   "invocation": "d29b75dabc3c4d64a9928fb99e55ae76",
@@ -42,5 +61,6 @@
   },
   "identity": "identity-verification-start.json",
   "windows_identity": "windows-live-start.json",
-  "startup_path_fix": "sender-path-fix.json"
+  "startup_path_fix": "sender-path-fix.json",
+  "monitor_target_thread_id": "01a1afe0-69a9-7f33-b14f-0bd28fc836b7"
 }

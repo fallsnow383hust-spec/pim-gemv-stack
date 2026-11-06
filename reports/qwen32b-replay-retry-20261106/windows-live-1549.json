@@ -1,0 +1,33 @@
+{
+  "at": "2026-11-06T07:49:10.8760818Z",
+  "verified": true,
+  "processes": [
+    {
+      "pid": 59888,
+      "command": "\"C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe\" -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-replay-retry-20261106\\session\\send.py",
+      "parent": 61032,
+      "creation_ticks": "639295474434130600",
+      "start_ticks": "639295474434130600",
+      "affinity": 4
+    },
+    {
+      "pid": 39984,
+      "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17740 pim-server",
+      "parent": 59888,
+      "creation_ticks": "639295474435293360",
+      "start_ticks": "639295474435293365",
+      "affinity": 4
+    }
+  ],
+  "progress": {
+    "job": "head_tail-warm4",
+    "emitted": 12300000,
+    "expected": 42846727,
+    "seconds": 696.2039999999106,
+    "plain_bytes": 4466649658,
+    "wire_bytes": 275923624,
+    "at": 1793951344.4266102
+  },
+  "sender_failure_present": false,
+  "result_present": false
+}

@@ -1,0 +1,78 @@
+{
+  "at": 1793952362.2156124,
+  "unit": "LoadState=loaded\nActiveState=active\nSubState=running\nInvocationID=d29b75dabc3c4d64a9928fb99e55ae76\nRuntimeMaxUSec=2h\nMainPID=3878625\nResult=success\nExecMainStatus=0\nControlGroup=/system.slice/pim-qwen32b-retry-20261106.service\nLimitAS=137438953472\n",
+  "files": {
+    "activation-window.json": {
+      "start_utc": 1793950315.6095657,
+      "deadline_utc": 1793957515.6095657,
+      "start_monotonic_us": 2161119415090,
+      "deadline_monotonic": 2168319.41509,
+      "span_seconds": 7200,
+      "unit": "pim-qwen32b-retry-20261106.service",
+      "invocation_id": "d29b75dabc3c4d64a9928fb99e55ae76",
+      "main_pid": 3878625,
+      "status": "active",
+      "anchor": "ExecMainStartTimestampMonotonic"
+    },
+    "active.json": {
+      "status": "running",
+      "job": "head_tail-warm4",
+      "started": 1793950648.7446723,
+      "simulator": {
+        "pid": 3880134,
+        "start_ticks": 216145255,
+        "command": "",
+        "pgid": 3880134,
+        "sid": 3880134,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n"
+      }
+    },
+    "resources-current.json": {
+      "at": 1793952361.5576742,
+      "available": 51162210304,
+      "rss": 10706751488,
+      "swap": 0,
+      "cgroup_current": 10713243648,
+      "disk_free": 47484370944,
+      "pids": [
+        3878625,
+        3880134
+      ],
+      "active": "head_tail-warm4"
+    },
+    "completed.json": null,
+    "result.json": null,
+    "failure.json": null,
+    "guard-failure.json": null,
+    "runs/head_tail-warm4/result.json": null,
+    "runs/head_tail-warm4/producer.json": null
+  },
+  "processes": [
+    {
+      "pid": 3878625,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/controller.py ",
+      "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n",
+      "start_ticks": 216111941,
+      "pgid": 3878625,
+      "sid": 3878625,
+      "affinity": [
+        2
+      ]
+    },
+    {
+      "pid": 3880134,
+      "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/runs/head_tail-warm4/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/runs/head_tail-warm4/output.json ",
+      "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n",
+      "start_ticks": 216145255,
+      "pgid": 3880134,
+      "sid": 3880134,
+      "affinity": [
+        6
+      ]
+    }
+  ],
+  "listeners": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                              \nLISTEN 0      1          127.0.0.1:17740      0.0.0.0:*    users:((\"python3\",pid=3878625,fd=3))\n"
+}

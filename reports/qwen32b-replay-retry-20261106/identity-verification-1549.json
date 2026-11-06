@@ -1,0 +1,27 @@
+{
+  "at": 1793951352.710496,
+  "checks": {
+    "unit": true,
+    "deadline": true,
+    "no_fault": true,
+    "limits": true,
+    "headroom": true,
+    "controller": true,
+    "simulator": true
+  },
+  "status": "healthy_same_identity",
+  "resources": {
+    "at": 1793951352.1553276,
+    "available": 51631562752,
+    "rss": 10706636800,
+    "swap": 0,
+    "cgroup_current": 10713780224,
+    "disk_free": 47511293952,
+    "pids": [
+      3878625,
+      3880134
+    ],
+    "active": "head_tail-warm4"
+  },
+  "server_result": null
+}

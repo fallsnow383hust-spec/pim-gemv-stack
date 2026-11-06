@@ -1,0 +1,122 @@
+{
+  "at": 1793951352.710496,
+  "unit": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "d29b75dabc3c4d64a9928fb99e55ae76",
+    "RuntimeMaxUSec": "2h",
+    "MainPID": "3878625",
+    "ExecMainStartTimestampMonotonic": "2161119415090",
+    "ControlGroup": "/system.slice/pim-qwen32b-retry-20261106.service",
+    "LimitAS": "137438953472",
+    "User": "xfy"
+  },
+  "files": {
+    "activation-window.json": {
+      "start_utc": 1793950315.6095657,
+      "deadline_utc": 1793957515.6095657,
+      "start_monotonic_us": 2161119415090,
+      "deadline_monotonic": 2168319.41509,
+      "span_seconds": 7200,
+      "unit": "pim-qwen32b-retry-20261106.service",
+      "invocation_id": "d29b75dabc3c4d64a9928fb99e55ae76",
+      "main_pid": 3878625,
+      "status": "active",
+      "anchor": "ExecMainStartTimestampMonotonic"
+    },
+    "active.json": {
+      "status": "running",
+      "job": "head_tail-warm4",
+      "started": 1793950648.7446723,
+      "simulator": {
+        "pid": 3880134,
+        "start_ticks": 216145255,
+        "command": "",
+        "pgid": 3880134,
+        "sid": 3880134,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n"
+      }
+    },
+    "resources-current.json": {
+      "at": 1793951352.1553276,
+      "available": 51631562752,
+      "rss": 10706636800,
+      "swap": 0,
+      "cgroup_current": 10713780224,
+      "disk_free": 47511293952,
+      "pids": [
+        3878625,
+        3880134
+      ],
+      "active": "head_tail-warm4"
+    },
+    "completed.json": null,
+    "result.json": null,
+    "failure.json": null,
+    "guard-failure.json": null,
+    "runs/head_tail-warm4/result.json": null,
+    "runs/head_tail-warm4/producer.json": null
+  },
+  "processes": [
+    {
+      "pid": 3878625,
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/controller.py"
+      ],
+      "start_ticks": 216111941,
+      "pgid": 3878625,
+      "sid": 3878625,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n",
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+      "status": {
+        "State": "S (sleeping)",
+        "Uid": "1001\t1001\t1001\t1001",
+        "VmRSS": "30052 kB",
+        "VmSwap": "0 kB",
+        "Cpus_allowed_list": "2"
+      }
+    },
+    {
+      "pid": 3880134,
+      "command": [
+        "/proc/self/fd/5",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/runs/head_tail-warm4/config.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg",
+        "-",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-retry-20261106-v1/runs/head_tail-warm4/output.json"
+      ],
+      "start_ticks": 216145255,
+      "pgid": 3880134,
+      "sid": 3880134,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/system.slice/pim-qwen32b-retry-20261106.service\n",
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+      "status": {
+        "State": "R (running)",
+        "Uid": "1001\t1001\t1001\t1001",
+        "VmRSS": "10425648 kB",
+        "VmSwap": "0 kB",
+        "Cpus_allowed_list": "6"
+      }
+    }
+  ],
+  "limits": {
+    "memory.high": "max",
+    "memory.max": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  },
+  "available": 51614851072,
+  "disk_free": 47511293952
+}
