@@ -1,49 +1,50 @@
 {
   "status": "running",
-  "accepted": 1,
+  "accepted": 2,
   "planned": 66,
   "accepted_jobs": [
-    "layer-001-warm1--pim_l1"
+    "layer-001-warm1--pim_l1",
+    "layer-001-warm1--pim_stlb"
   ],
   "last": {
     "status": "accepted",
-    "job": "layer-001-warm1--pim_l1",
-    "at": 1794024636.4852767,
-    "walker_gzip_sha256": "97f583d7488d945b1866fd6c9f9f3f226e81b51fc46281423807caab30c97686",
-    "walker_raw_sha256": "0f3e9a8870d6380b1f16bb8aac969dd21c1b369fbaec8e094f1b6add9e265af2",
-    "walker_gzip_bytes": 13927,
-    "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_l1\\walk-events.bin.gz",
-    "audit_sha256": "de78dfb619855479acbd712fddf70e01f19c50a6916c6f11a4e9c971bbb81017",
+    "job": "layer-001-warm1--pim_stlb",
+    "at": 1794026241.9818118,
+    "walker_gzip_sha256": "69d4fc6c41f4aee2220c31a2160a48d4f1873f78e19f42ec20572cf9f1c9a14d",
+    "walker_raw_sha256": "f335fca0bbc48a9b147c27887763e2827426ecd99751bb53978e07c2daa10146",
+    "walker_gzip_bytes": 13951,
+    "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_stlb\\walk-events.bin.gz",
+    "audit_sha256": "d6ae3c556900c77c42b745777ce4ef1ccbed6c4f811e92d5afb717e7259de17c",
     "paired": {
       "baseline": "layer-001-warm1",
-      "case": "pim_l1",
+      "case": "pim_stlb",
       "baseline_cycles": 29643679,
-      "oracle_cycles": 27843622,
-      "speedup": 1.0646488089803834,
-      "cycle_reduction_fraction": 0.06072313089073733,
+      "oracle_cycles": 27886594,
+      "speedup": 1.0630082325579093,
+      "cycle_reduction_fraction": 0.05927351325049768,
       "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
       "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
-      "oracle_output_sha256": "1a4acd8af6a284cf97468143e1dff9c7867bdd5799ac32d67788faeb7797aa14"
+      "oracle_output_sha256": "617a55890b4952d9d73d49fa443a65877c370c897ab479b5129883dc46c444db"
     }
   },
-  "updated_at": 1794024637.600504,
+  "updated_at": 1794026242.3378901,
   "baseline_accepted": 13,
   "service_started": true,
   "service": "pim-qwen32b-oracle-20261107.service",
   "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
   "actual_start_utc": 1794022979.6971943,
   "absolute_deadline_utc": 1794195779.6971943,
-  "active_job": "layer-001-warm1--pim_stlb",
+  "active_job": "layer-001-warm1--pim_pwc",
   "monitor_id": "32b-oracle",
   "monitor_status": "ACTIVE",
-  "publication_status": "synced_exact_head",
-  "publication_commit": "c7622fed3dee744027bfd10efa1821fd520443ab",
-  "publication_receipt": "publication-running.json",
+  "publication_status": "local_saved_github_unsynced",
+  "publication_commit": "6e89244500cb7afbb1a0f35c2f1b82b57f5d387b",
+  "publication_receipt": "publication-first-accepted.json",
   "latest_monitor": {
-    "receipt": "first-accepted-verification.json",
-    "accepted": 1,
+    "receipt": "second-accepted-verification.json",
+    "accepted": 2,
     "new_result": true,
-    "resource_samples": 2248,
+    "resource_samples": 3456,
     "resource_violations": 0
   }
 }

@@ -1,6 +1,6 @@
 {
   "status": "running",
-  "accepted": 1,
+  "accepted": 2,
   "planned": 66,
   "baseline_accepted": 13,
   "rows": [
@@ -24,8 +24,29 @@
         "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
         "oracle_output_sha256": "1a4acd8af6a284cf97468143e1dff9c7867bdd5799ac32d67788faeb7797aa14"
       }
+    },
+    {
+      "status": "accepted",
+      "job": "layer-001-warm1--pim_stlb",
+      "at": 1794026241.9818118,
+      "walker_gzip_sha256": "69d4fc6c41f4aee2220c31a2160a48d4f1873f78e19f42ec20572cf9f1c9a14d",
+      "walker_raw_sha256": "f335fca0bbc48a9b147c27887763e2827426ecd99751bb53978e07c2daa10146",
+      "walker_gzip_bytes": 13951,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_stlb\\walk-events.bin.gz",
+      "audit_sha256": "d6ae3c556900c77c42b745777ce4ef1ccbed6c4f811e92d5afb717e7259de17c",
+      "paired": {
+        "baseline": "layer-001-warm1",
+        "case": "pim_stlb",
+        "baseline_cycles": 29643679,
+        "oracle_cycles": 27886594,
+        "speedup": 1.0630082325579093,
+        "cycle_reduction_fraction": 0.05927351325049768,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+        "oracle_output_sha256": "617a55890b4952d9d73d49fa443a65877c370c897ab479b5129883dc46c444db"
+      }
     }
   ],
-  "updated_at": 1794025378.106873,
-  "scope": "paired 64GiB selected ROI only; not full-model or numerical certification"
+  "updated_at": 1794026540.2636375,
+  "scope": "same 64GiB selected ROI pairs only"
 }
