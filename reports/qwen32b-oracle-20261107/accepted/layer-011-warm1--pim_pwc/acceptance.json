@@ -1,0 +1,21 @@
+{
+  "status": "accepted",
+  "job": "layer-011-warm1--pim_pwc",
+  "at": 1794035667.324045,
+  "walker_gzip_sha256": "6183552b1cf6681406b4def9d3d7db4efd29c587f302eea7d34a548875602f23",
+  "walker_raw_sha256": "c79ce46bdbfb0018cb592e2aea2056b6a272c860f81dff8d148a592aedb7cbf6",
+  "walker_gzip_bytes": 3771323,
+  "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-011-warm1--pim_pwc\\walk-events.bin.gz",
+  "audit_sha256": "a871c22f514eba91d420aef5c7ba782a66f0be525062743cd48d284811e333ca",
+  "paired": {
+    "baseline": "layer-011-warm1",
+    "case": "pim_pwc",
+    "baseline_cycles": 29559280,
+    "oracle_cycles": 29547734,
+    "speedup": 1.0003907575450626,
+    "cycle_reduction_fraction": 0.00039060491324549584,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "baseline_output_sha256": "d9a566561adb2e0526a51ab007074e967db9f8395f542e129b9ae39d3f47a563",
+    "oracle_output_sha256": "f499b04cd9c7cf828f579df7ed5cbdc8e23988e3830d52069450ae9f3d8fe735"
+  }
+}

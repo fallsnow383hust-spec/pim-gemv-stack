@@ -8,11 +8,15 @@
   "old_32b_monitor_absent": true,
   "latest_update": 1794027665,
   "publication": "publication-recheck1258.json",
-  "publication_commit": "bbe87af86899180a0405c45d4cd86bfa3c0b7266",
+  "publication_commit": "f3071dff48360eceae9bac7dafe01b22c7d25ca4",
   "latest_stage": "second_oracle_accepted_2_of_66",
-  "publication_status": "synced_exact_head",
-  "last_updated": 1794029835.4738827,
-  "latest_accepted": 4,
-  "latest_verification": "fourth-accepted-verification.json",
-  "publication_receipt": "publication-fourth-accepted.json"
+  "publication_status": "local_saved_github_unconfirmed",
+  "last_updated": 1794031624.4419937,
+  "latest_accepted": 5,
+  "latest_verification": "fifth-accepted-verification.json",
+  "publication_receipt": "publication-fifth-accepted.json",
+  "rrule": "FREQ=HOURLY;INTERVAL=1",
+  "monitor_interval_seconds": 3600,
+  "schedule_updated_at": 1794031946.2183373,
+  "schedule_change_reason": "User requested one check per hour on 2026-11-07; same monitor and thread retained"
 }
