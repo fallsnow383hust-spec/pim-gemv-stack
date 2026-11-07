@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/proc/4137282/fd/3",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/small-gates-new-layout/baseline.json",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/mmu4.cfg",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/synthetic.jsonl",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/small-gates-new-layout/old4.json"
+  ],
+  "returncode": 0,
+  "error": null,
+  "seconds": 0.5236760508269072,
+  "pid": 4137283,
+  "start_ticks": "224138373",
+  "samples": [
+    {
+      "t": 1794030579.9558063,
+      "rss": 40181760,
+      "swap": 0,
+      "mem_available": 49617432576,
+      "task_files": 25315307
+    }
+  ]
+}

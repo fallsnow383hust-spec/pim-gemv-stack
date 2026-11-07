@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-07 · 五级页表代表层六种Oracle准备完成
+
+用户选CROSS的MSHR参数，1.7B/7B固定代表层与输出窗口、前1/4层预热，共168项新baseline/Oracle。真实五级实现与126项自测、新旧四级全输出等价及七组五级门禁通过；正式0/168，等待本人认证后先等现有32B退出。[准备与验证](docs/change-log/2026-11-07-pt5-six-oracles-prepared.md) · [方案](reports/pt5-oracle-20261107/REPORT.md)
+
 ## 2026-11-07 — 32B第四项Oracle验收：第1层PTE L1D，周期减少5.76%
 
 同64GiB布局layer-001-warm1的PTE L1D Oracle为27,935,326周期，较baseline减少1,708,353（5.762959%），累计4/66。已有audit、两端摘要和1545资源样本通过复核；PTE L2项按原队列运行。[结果与边界](docs/change-log/2026-11-07-qwen32b-fourth-oracle-accepted.md)

@@ -1,0 +1,40 @@
+{
+  "collected_files": 205,
+  "peak_rss_bytes": 896733184,
+  "peak_task_files": 25056458,
+  "minimum_available": 48845549568,
+  "max_swap": 0,
+  "build": {
+    "status": "built_layout_and_four_level_regression_passed",
+    "seconds": 149.44790868414566
+  },
+  "binaries": {
+    "4": {
+      "levels": 4,
+      "sha256": "f6608ed2fc2afc8279ff97b0a5a4d2ae2e97830f54a6800b7b40c99b16d411af",
+      "bytes": 2658920
+    },
+    "5": {
+      "levels": 5,
+      "sha256": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18",
+      "bytes": 2671784
+    }
+  },
+  "test_summaries": {
+    "build-evidence/include-fix/pt4-05-tests/output.log": [],
+    "build-evidence/link-fix/pt5-layout-tests/output.log": [
+      "LAYOUT_SUMMARY\t11\t0"
+    ],
+    "build-evidence/link-fix/pt5-05-tests/output.log": [],
+    "build-evidence/link-fix/pt4-regression-tests/output.log": [
+      "SUMMARY\t72\t0",
+      "AMX_SUMMARY\t9\t0",
+      "WIDE_SUMMARY\t15\t0",
+      "ORACLE_SUMMARY\t8\t0"
+    ],
+    "build-evidence/link-fix/pt4-layout-tests/output.log": [
+      "LAYOUT_SUMMARY\t11\t0"
+    ],
+    "build-evidence/link-fix/pt4-05-tests/output.log": []
+  }
+}

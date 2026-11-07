@@ -1,0 +1,97 @@
+RUN	sha256_known_vectors
+PASS	sha256_known_vectors
+RUN	native_data_and_each_PTE_match_unmodified_VirtualMemory
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	native_data_and_each_PTE_match_unmodified_VirtualMemory
+RUN	fixed_inventory_and_seed_ignore_old_PA_and_input_order
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	fixed_inventory_and_seed_ignore_old_PA_and_input_order
+RUN	manifest_roundtrip_tamper_inventory_and_overwrite_rejected
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	manifest_roundtrip_tamper_inventory_and_overwrite_rejected
+RUN	unsupported_pages_duplicates_and_capacity_fail_closed
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+PASS	unsupported_pages_duplicates_and_capacity_fail_closed
+RUN	zero_root_cold_walk_PWC_and_finite_TLB_fills
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	zero_root_cold_walk_PWC_and_finite_TLB_fills
+RUN	native_zero_root_TLB_oracles
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	native_zero_root_TLB_oracles
+RUN	native_PTE_oracles_preserve_hierarchy_and_return_conservation
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	native_PTE_oracles_preserve_hierarchy_and_return_conservation
+RUN	all_eight_cases_two_models_share_identical_layout
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	all_eight_cases_two_models_share_identical_layout
+RUN	configured_canonical_width_and_all_five_PTE_addresses
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	configured_canonical_width_and_all_five_PTE_addresses
+RUN	five_level_Oracle_preserves_CPU_walk_and_leaf_permissions
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+Off-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s
+[VMEM] WARNING: physical memory size is smaller than virtual memory size.
+PASS	five_level_Oracle_preserves_CPU_walk_and_leaf_permissions
+LAYOUT_SUMMARY	11	0

@@ -1,0 +1,74 @@
+{
+  "argv": [
+    "/usr/bin/c++",
+    "-DPIM_PAGE_TABLE_LEVELS=5",
+    "-DCHAMPSIM_PIM_STAGE3",
+    "-DPIM_VMEM_CC_SHA256=\"318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343\"",
+    "-DPIM_VMEM_H_SHA256=\"c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff\"",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc",
+    "-I/dev/shm/pim-pt5-oracle-20261107-v1/source/native/mmu",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/replacement/lru",
+    "-I/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux/include",
+    "-I/dev/shm/pim-pt5-oracle-20261107-v1/source/native/champsim_stage3",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-MD",
+    "-MT",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/build-5-link-fix/07-amx_tests.o",
+    "-MF",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/build-5-link-fix/07-amx_tests.o.d",
+    "-o",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/build-5-link-fix/07-amx_tests.o",
+    "-c",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/source/native/champsim_stage3/amx_tests.cc"
+  ],
+  "returncode": 0,
+  "error": null,
+  "seconds": 2.6908385292626917,
+  "pid": 4136840,
+  "start_ticks": "224102063",
+  "samples": [
+    {
+      "t": 1794030216.8634663,
+      "rss": 3719168,
+      "swap": 0,
+      "mem_available": 49576820736,
+      "task_files": 20111929
+    },
+    {
+      "t": 1794030217.402319,
+      "rss": 245473280,
+      "swap": 0,
+      "mem_available": 49494134784,
+      "task_files": 20111929
+    },
+    {
+      "t": 1794030217.9450636,
+      "rss": 352903168,
+      "swap": 0,
+      "mem_available": 49379201024,
+      "task_files": 20111929
+    },
+    {
+      "t": 1794030218.4833462,
+      "rss": 378523648,
+      "swap": 0,
+      "mem_available": 49363398656,
+      "task_files": 20111929
+    },
+    {
+      "t": 1794030219.024606,
+      "rss": 393224192,
+      "swap": 0,
+      "mem_available": 49346289664,
+      "task_files": 20111929
+    }
+  ]
+}

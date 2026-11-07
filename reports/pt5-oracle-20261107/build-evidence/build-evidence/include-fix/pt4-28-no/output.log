@@ -1,0 +1,32 @@
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc: In member function ‘uint32_t no::prefetcher_cache_operate(champsim::address, champsim::address, uint8_t, bool, access_type, uint32_t)’:
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:3:57: warning: unused parameter ‘addr’ [-Wunused-parameter]
+    3 | uint32_t no::prefetcher_cache_operate(champsim::address addr, champsim::address ip, uint8_t cache_hit, bool useful_prefetch, access_type type,
+      |                                       ~~~~~~~~~~~~~~~~~~^~~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:3:81: warning: unused parameter ‘ip’ [-Wunused-parameter]
+    3 | uint32_t no::prefetcher_cache_operate(champsim::address addr, champsim::address ip, uint8_t cache_hit, bool useful_prefetch, access_type type,
+      |                                                               ~~~~~~~~~~~~~~~~~~^~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:3:93: warning: unused parameter ‘cache_hit’ [-Wunused-parameter]
+    3 | uint32_t no::prefetcher_cache_operate(champsim::address addr, champsim::address ip, uint8_t cache_hit, bool useful_prefetch, access_type type,
+      |                                                                                     ~~~~~~~~^~~~~~~~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:3:109: warning: unused parameter ‘useful_prefetch’ [-Wunused-parameter]
+    3 | uint32_t no::prefetcher_cache_operate(champsim::address addr, champsim::address ip, uint8_t cache_hit, bool useful_prefetch, access_type type,
+      |                                                                                                        ~~~~~^~~~~~~~~~~~~~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:3:138: warning: unused parameter ‘type’ [-Wunused-parameter]
+    3 | uint32_t no::prefetcher_cache_operate(champsim::address addr, champsim::address ip, uint8_t cache_hit, bool useful_prefetch, access_type type,
+      |                                                                                                                              ~~~~~~~~~~~~^~~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc: In member function ‘uint32_t no::prefetcher_cache_fill(champsim::address, long int, long int, uint8_t, champsim::address, uint32_t)’:
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:10:54: warning: unused parameter ‘addr’ [-Wunused-parameter]
+   10 | uint32_t no::prefetcher_cache_fill(champsim::address addr, long set, long way, uint8_t prefetch, champsim::address evicted_addr, uint32_t metadata_in)
+      |                                    ~~~~~~~~~~~~~~~~~~^~~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:10:65: warning: unused parameter ‘set’ [-Wunused-parameter]
+   10 | uint32_t no::prefetcher_cache_fill(champsim::address addr, long set, long way, uint8_t prefetch, champsim::address evicted_addr, uint32_t metadata_in)
+      |                                                            ~~~~~^~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:10:75: warning: unused parameter ‘way’ [-Wunused-parameter]
+   10 | uint32_t no::prefetcher_cache_fill(champsim::address addr, long set, long way, uint8_t prefetch, champsim::address evicted_addr, uint32_t metadata_in)
+      |                                                                      ~~~~~^~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:10:88: warning: unused parameter ‘prefetch’ [-Wunused-parameter]
+   10 | uint32_t no::prefetcher_cache_fill(champsim::address addr, long set, long way, uint8_t prefetch, champsim::address evicted_addr, uint32_t metadata_in)
+      |                                                                                ~~~~~~~~^~~~~~~~
+/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no/no.cc:10:116: warning: unused parameter ‘evicted_addr’ [-Wunused-parameter]
+   10 | uint32_t no::prefetcher_cache_fill(champsim::address addr, long set, long way, uint8_t prefetch, champsim::address evicted_addr, uint32_t metadata_in)
+      |                                                                                                  ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~

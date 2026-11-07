@@ -1,0 +1,12 @@
+*.lock
+*.once
+*.writing
+*.log
+!build-evidence/**/output.log
+!gate-evidence/**/output.log
+*.exe
+*.o
+*.a
+__pycache__/
+publication-prepared.json
+publication-terminal.json

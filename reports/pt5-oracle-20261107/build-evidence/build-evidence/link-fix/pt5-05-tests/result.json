@@ -1,0 +1,130 @@
+{
+  "argv": [
+    "/usr/bin/c++",
+    "-DPIM_PAGE_TABLE_LEVELS=5",
+    "-DCHAMPSIM_PIM_STAGE3",
+    "-DPIM_VMEM_CC_SHA256=\"318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343\"",
+    "-DPIM_VMEM_H_SHA256=\"c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff\"",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/inc",
+    "-I/dev/shm/pim-pt5-oracle-20261107-v1/source/native/mmu",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/prefetcher/no",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage534-validation-r1/new-champsim/replacement/lru",
+    "-I/home/xfy/projects/ChampSim/vcpkg_installed/x64-linux/include",
+    "-I/dev/shm/pim-pt5-oracle-20261107-v1/source/native/champsim_stage3",
+    "-I/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage537-scale-pilot-v1/release",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-MD",
+    "-MT",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/build-5-link-fix/05-tests.o",
+    "-MF",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/build-5-link-fix/05-tests.o.d",
+    "-o",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/build-5-link-fix/05-tests.o",
+    "-c",
+    "/dev/shm/pim-pt5-oracle-20261107-v1/source/native/champsim_stage3/tests.cc"
+  ],
+  "returncode": 0,
+  "error": null,
+  "seconds": 7.00413377629593,
+  "pid": 4136832,
+  "start_ticks": "224101147",
+  "samples": [
+    {
+      "t": 1794030207.6958907,
+      "rss": 3723264,
+      "swap": 0,
+      "mem_available": 49639124992,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030208.2351494,
+      "rss": 246194176,
+      "swap": 0,
+      "mem_available": 49490866176,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030208.7743895,
+      "rss": 327958528,
+      "swap": 0,
+      "mem_available": 49408339968,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030209.3197768,
+      "rss": 448147456,
+      "swap": 0,
+      "mem_available": 49292873728,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030209.857394,
+      "rss": 492597248,
+      "swap": 0,
+      "mem_available": 49250983936,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030210.396678,
+      "rss": 518221824,
+      "swap": 0,
+      "mem_available": 49226657792,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030210.9400384,
+      "rss": 527974400,
+      "swap": 0,
+      "mem_available": 49218965504,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030211.4786081,
+      "rss": 535592960,
+      "swap": 0,
+      "mem_available": 49210449920,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030212.0158885,
+      "rss": 529297408,
+      "swap": 0,
+      "mem_available": 49209962496,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030212.5549107,
+      "rss": 530108416,
+      "swap": 0,
+      "mem_available": 49209417728,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030213.0921547,
+      "rss": 530337792,
+      "swap": 0,
+      "mem_available": 49209417728,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030213.6298747,
+      "rss": 531918848,
+      "swap": 0,
+      "mem_available": 49208791040,
+      "task_files": 19141978
+    },
+    {
+      "t": 1794030214.1683886,
+      "rss": 532008960,
+      "swap": 0,
+      "mem_available": 49212133376,
+      "task_files": 19141978
+    }
+  ]
+}
