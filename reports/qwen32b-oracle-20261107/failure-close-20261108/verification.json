@@ -1,0 +1,221 @@
+{
+  "at": 1794079779.6768394,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "InvocationID": "",
+    "RuntimeMaxUSec": "infinity",
+    "MainPID": "0",
+    "ExecMainStartTimestampMonotonic": "0",
+    "ControlGroup": "",
+    "LimitAS": "infinity",
+    "User": ""
+  },
+  "cgroup_exists": false,
+  "matches": [],
+  "exit_identities": [
+    {
+      "saved": {
+        "pid": 3974496,
+        "start_ticks": 223378350,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+        "pgid": 3974496,
+        "sid": 3974496,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+      },
+      "present": false,
+      "current_start_ticks": null,
+      "original_exited": true
+    },
+    {
+      "saved": {
+        "pid": 4179493,
+        "start_ticks": 225822355,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-053-warm1--pte_l1d/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-053-warm1--pte_l1d/output.json ",
+        "pgid": 4179493,
+        "sid": 4179493,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+      },
+      "present": false,
+      "current_start_ticks": null,
+      "original_exited": true
+    },
+    {
+      "saved": {
+        "pid": 4176828,
+        "start_ticks": 225718472,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-053-warm1--pim_pwc/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-053-warm1--pim_pwc/output.json ",
+        "pgid": 4176828,
+        "sid": 4176828,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+      },
+      "present": false,
+      "current_start_ticks": null,
+      "original_exited": true
+    }
+  ],
+  "listen": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "connections": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "journal": {
+    "returncode": 0,
+    "stdout": "2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: {\"status\": \"passed\", \"results\": {\"stock\": {\"seconds\": 2.216604799963534, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 59811, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.26536924645968135, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 0, \"walk_cycles\": 0, \"mean_walk_cycles\": null, \"merged_pim_waiters\": 0, \"merged_pim_walk_path\": 0, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 40775, \"pim_l1_tag_misses_mpki\": 2568.9894153225805, \"pim_l1_effective_misses\": 0, \"pim_l1_effective_misses_mpki\": 0.0, \"pim_stlb_tag_misses\": 0, \"pim_stlb_tag_misses_mpki\": 0.0, \"pim_stlb_effective_misses\": 0, \"pim_stlb_effective_misses_mpki\": 0.0, \"pte_references\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"1d9cada3ff877dcaa083e2581103e6b1716b06e1b83b0b5eebb928f09c3291b5\"}, \"observed\": {\"seconds\": 2.2165480270050466, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 59811, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.26536924645968135, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 0, \"walk_cycles\": 0, \"mean_walk_cycles\": null, \"merged_pim_waiters\": 0, \"merged_pim_walk_path\": 0, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 40775, \"pim_l1_tag_misses_mpki\": 2568.9894153225805, \"pim_l1_effective_misses\": 0, \"pim_l1_effective_misses_mpki\": 0.0, \"pim_stlb_tag_misses\": 0, \"pim_stlb_tag_misses_mpki\": 0.0, \"pim_stlb_effective_misses\": 0, \"pim_stlb_effective_misses_mpki\": 0.0, \"pte_references\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"1d9cada3ff877dcaa083e2581103e6b1716b06e1b83b0b5eebb928f09c3291b5\"}}}\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: {\"status\": \"passed\", \"results\": {\"stock\": {\"seconds\": 2.2255365434102714, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 60067, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.26423826726821714, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 0, \"walk_cycles\": 0, \"mean_walk_cycles\": null, \"merged_pim_waiters\": 565, \"merged_pim_walk_path\": 0, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 26481, \"pim_l1_tag_misses_mpki\": 1668.4097782258063, \"pim_l1_effective_misses\": 26481, \"pim_l1_effective_misses_mpki\": 1668.4097782258063, \"pim_stlb_tag_misses\": 25916, \"pim_stlb_tag_misses_mpki\": 1632.8125, \"pim_stlb_effective_misses\": 0, \"pim_stlb_effective_misses_mpki\": 0.0, \"pte_references\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"56ec76fc74e05f4d2b4fb2eda2e7a1194103fd3a1b753a30ce47e2476ce630cc\"}, \"observed\": {\"seconds\": 2.135807370301336, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 60067, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.26423826726821714, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 0, \"walk_cycles\": 0, \"mean_walk_cycles\": null, \"merged_pim_waiters\": 565, \"merged_pim_walk_path\": 0, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 26481, \"pim_l1_tag_misses_mpki\": 1668.4097782258063, \"pim_l1_effective_misses\": 26481, \"pim_l1_effective_misses_mpki\": 1668.4097782258063, \"pim_stlb_tag_misses\": 25916, \"pim_stlb_tag_misses_mpki\": 1632.8125, \"pim_stlb_effective_misses\": 0, \"pim_stlb_effective_misses_mpki\": 0.0, \"pte_references\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 0, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"56ec76fc74e05f4d2b4fb2eda2e7a1194103fd3a1b753a30ce47e2476ce630cc\"}}}\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: {\"status\": \"passed\", \"results\": {\"stock\": {\"seconds\": 2.128522044979036, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 62796, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.25275495254474806, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 14515, \"mean_walk_cycles\": 32.18403547671841, \"merged_pim_waiters\": 1063, \"merged_pim_walk_path\": 322, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 25814, \"pim_l1_tag_misses_mpki\": 1626.3860887096773, \"pim_l1_effective_misses\": 25814, \"pim_l1_effective_misses_mpki\": 1626.3860887096773, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 110, \"l1d\": 341, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 40, \"l1d\": 270, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"14dcd0013077a55a1ea6e14234bda30b42581efb12c2ff2c82afb890ef279a74\"}, \"observed\": {\"seconds\": 2.635070152115077, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 62796, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.25275495254474806, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 14515, \"mean_walk_cycles\": 32.18403547671841, \"merged_pim_waiters\": 1063, \"merged_pim_walk_path\": 322, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 25814, \"pim_l1_tag_misses_mpki\": 1626.3860887096773, \"pim_l1_effective_misses\": 25814, \"pim_l1_effective_misses_mpki\": 1626.3860887096773, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 110, \"l1d\": 341, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 40, \"l1d\": 270, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"14dcd0013077a55a1ea6e14234bda30b42581efb12c2ff2c82afb890ef279a74\"}}}\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: {\"status\": \"passed\", \"results\": {\"stock\": {\"seconds\": 2.1254501580260694, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 59999, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.2645377422957049, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 3127, \"mean_walk_cycles\": 6.933481152993348, \"merged_pim_waiters\": 695, \"merged_pim_walk_path\": 85, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 26329, \"pim_l1_tag_misses_mpki\": 1658.8331653225807, \"pim_l1_effective_misses\": 26329, \"pim_l1_effective_misses_mpki\": 1658.8331653225807, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 0, \"l1d\": 455, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 354, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"18a1e77cd83a7f3366f960aa80c5410047d8e1774c4383de9fdd758d909eac4c\"}, \"observed\": {\"seconds\": 2.1550260637886822, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 59999, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.2645377422957049, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 3127, \"mean_walk_cycles\": 6.933481152993348, \"merged_pim_waiters\": 695, \"merged_pim_walk_path\": 85, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 26329, \"pim_l1_tag_misses_mpki\": 1658.8331653225807, \"pim_l1_effective_misses\": 26329, \"pim_l1_effective_misses_mpki\": 1658.8331653225807, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 0, \"l1d\": 455, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 354, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"18a1e77cd83a7f3366f960aa80c5410047d8e1774c4383de9fdd758d909eac4c\"}}}\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: {\"status\": \"passed\", \"results\": {\"stock\": {\"seconds\": 2.1269510621204972, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 60174, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.2637684049589524, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 4241, \"mean_walk_cycles\": 9.403547671840355, \"merged_pim_waiters\": 786, \"merged_pim_walk_path\": 121, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 26536, \"pim_l1_tag_misses_mpki\": 1671.875, \"pim_l1_effective_misses\": 26536, \"pim_l1_effective_misses_mpki\": 1671.875, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 0, \"l1d\": 344, \"l2\": 111, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 274, \"l2\": 40, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"df1a9ab0eb3ad6128fb701270807cba37e5ec1f1487e14290feb7adcc165deed\"}, \"observed\": {\"seconds\": 2.1571275568567216, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 60174, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.2637684049589524, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 4241, \"mean_walk_cycles\": 9.403547671840355, \"merged_pim_waiters\": 786, \"merged_pim_walk_path\": 121, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 26536, \"pim_l1_tag_misses_mpki\": 1671.875, \"pim_l1_effective_misses\": 26536, \"pim_l1_effective_misses_mpki\": 1671.875, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 0, \"l1d\": 344, \"l2\": 111, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 274, \"l2\": 40, \"legacy_timer_oracle\": 0, \"llc\": 0, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"df1a9ab0eb3ad6128fb701270807cba37e5ec1f1487e14290feb7adcc165deed\"}}}\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: {\"status\": \"passed\", \"results\": {\"stock\": {\"seconds\": 2.124906864017248, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 61113, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.2597156087902738, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 8185, \"mean_walk_cycles\": 18.148558758314856, \"merged_pim_waiters\": 904, \"merged_pim_walk_path\": 166, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 25690, \"pim_l1_tag_misses_mpki\": 1618.5735887096773, \"pim_l1_effective_misses\": 25690, \"pim_l1_effective_misses_mpki\": 1618.5735887096773, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 0, \"l1d\": 344, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 111, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 271, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 40, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"3198c0b23e13749710878f9e7ba2375f25de1c920250fba4916a7832fd8914d9\"}, \"observed\": {\"seconds\": 2.6561845750547945, \"metrics\": {\"model\": \"qwen32b\", \"unit\": \"gate-real-prefix\", \"warmup_layers\": 0, \"case\": \"baseline\", \"cycles\": 61113, \"retired\": 15872, \"pim_instructions\": 1235, \"ipc\": 0.2597156087902738, \"layout_sha256\": \"a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454\", \"pim_translation_requests\": 40775, \"cpu_translation_requests\": 626, \"independent_pim_walks\": 451, \"walk_cycles\": 8185, \"mean_walk_cycles\": 18.148558758314856, \"merged_pim_waiters\": 904, \"merged_pim_walk_path\": 166, \"prefetch_issued\": 0, \"prefetch_outcomes\": {\"cancelled\": 0, \"evicted\": 0, \"fault\": 0, \"late\": 0, \"not_admitted\": 0, \"redundant\": 0, \"resident\": 0, \"timely\": 0}, \"prefetch_completed_walks\": 0, \"pim_l1_tag_misses\": 25690, \"pim_l1_tag_misses_mpki\": 1618.5735887096773, \"pim_l1_effective_misses\": 25690, \"pim_l1_effective_misses_mpki\": 1618.5735887096773, \"pim_stlb_tag_misses\": 451, \"pim_stlb_tag_misses_mpki\": 28.414818548387096, \"pim_stlb_effective_misses\": 451, \"pim_stlb_effective_misses_mpki\": 28.414818548387096, \"pte_references\": {\"dram\": 0, \"l1d\": 344, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 111, \"unattributed_or_fixed_backing\": 0}, \"pte_transactions\": {\"dram\": 0, \"l1d\": 271, \"l2\": 0, \"legacy_timer_oracle\": 0, \"llc\": 40, \"unattributed_or_fixed_backing\": 0}}, \"output_sha256\": \"3198c0b23e13749710878f9e7ba2375f25de1c920250fba4916a7832fd8914d9\"}}}\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: Traceback (most recent call last):\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:   File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py\", line 200, in <module>\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:     main()\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:     ~~~~^^\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:   File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py\", line 165, in main\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:     replay.run_job(stream, job, chosen)\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:   File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 95, in run_job\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:     if errors or STOP.is_set() or time.monotonic()-started>=7200:raise RuntimeError('feed/guard failed: '+str(errors))\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]:                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: RuntimeError: feed/guard failed: ['Traceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 96, in run\\n    n, seq, digest = HEADER.unpack(exact(self.conn, HEADER.size))\\n                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 39, in exact\\n    raise EOFError(\\'partial frame; no bytes consumed by simulator\\')\\nEOFError: partial frame; no bytes consumed by simulator\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 87, in feed\\n    conn.run(consume)\\n    ~~~~~~~~^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 100, in run\\n    self.replacement()\\n    ~~~~~~~~~~~~~~~~^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 89, in replacement\\n    raise TimeoutError(\\'same live case did not reconnect in time\\')\\nTimeoutError: same live case did not reconnect in time\\n']\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: Exception ignored while finalizing file <_io.BufferedWriter name=8>:\n2026-11-07T18:43:59+08:00 server-MW54-HP0-000 python3[3974496]: BrokenPipeError: [Errno 32] Broken pipe\n",
+    "stderr": "Hint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.\n      Pass -q to turn off this notice.\n"
+  },
+  "failure_inventory": [
+    {
+      "name": "result.json",
+      "bytes": 6345
+    },
+    {
+      "name": "launch.json",
+      "bytes": 2001
+    },
+    {
+      "name": "walk-events.bin",
+      "bytes": 4218880
+    },
+    {
+      "name": "job.json",
+      "bytes": 2523
+    },
+    {
+      "name": "layout-ready",
+      "bytes": 6
+    },
+    {
+      "name": "sim.log",
+      "bytes": 231
+    },
+    {
+      "name": "bands.txt",
+      "bytes": 719
+    },
+    {
+      "name": "config.json",
+      "bytes": 4928
+    }
+  ],
+  "success_raw_exists": false,
+  "success_gzip_exists": false,
+  "skipped": [],
+  "copied_files": {
+    "failure.json": {
+      "bytes": 2115,
+      "sha256": "397c466f57c1e1f77c466f459129456c455f33f13cff0e887dc20209135d53cf"
+    },
+    "active.json": {
+      "bytes": 98,
+      "sha256": "82f6697e2c4fd46c1992fdcf0fa1cf9da4dc99d39f69e8725f82f76ee25a2237"
+    },
+    "completed.json": {
+      "bytes": 703,
+      "sha256": "93853e6b4fb28290f5ea8e0d199fae085fd9a7255e4fd81ec09adfc80a94793a"
+    },
+    "resources-current.json": {
+      "bytes": 237,
+      "sha256": "d1635917ed0318fa4739f3c3efacbd7ff72c00af1cafe0a97345e7e9dadff4a2"
+    },
+    "pre-case.json": {
+      "bytes": 936,
+      "sha256": "c53af88a43233239098ffa63808ecb872dbdf7ae031db6d2e487574f4722f40d"
+    },
+    "activation-window.json": {
+      "bytes": 602,
+      "sha256": "3f11aa50bda9bb271690009fa22174b45326d38ac17970eb39f2102647b89fe4"
+    },
+    "runs/layer-053-warm1--pte_l1d/result.json": {
+      "bytes": 6345,
+      "sha256": "94f32aa256c9546220a02732387c728c27f04fceb9815249f5ff27821ec23035"
+    },
+    "runs/layer-053-warm1--pte_l1d/launch.json": {
+      "bytes": 2001,
+      "sha256": "63d94bc7ad855e8932616ca24ae17d05518c34fed08573445531b183367e23e2"
+    },
+    "runs/layer-053-warm1--pte_l1d/job.json": {
+      "bytes": 2523,
+      "sha256": "f17919a6f5af943644a807f292f421d285c7d8f61da98a687d746bbd7fbdd25e"
+    },
+    "runs/layer-053-warm1--pte_l1d/sim.log": {
+      "bytes": 231,
+      "sha256": "9ee14631a432852349e7c882b5342dfbabe6dca85caf794fa94886804459dcfa"
+    },
+    "runs/layer-053-warm1--pte_l1d/config.json": {
+      "bytes": 4928,
+      "sha256": "f8a0aa9eb71b988536eec826f973d68d1073dc1d436a93d2d23dc539a71e0a9b"
+    },
+    "runs/layer-053-warm1--pim_pwc/result.json": {
+      "bytes": 5508,
+      "sha256": "af1438150cced342f109d4138be52fc0e026232aad2744ff6ab83bf2d268b5f1"
+    },
+    "runs/layer-053-warm1--pim_pwc/producer.json": {
+      "bytes": 386,
+      "sha256": "97bef2f8c61961d8ebae83c182f697533b2b84139bf2f6f3562665795ca4d0c1"
+    },
+    "runs/layer-053-warm1--pim_pwc/output.json": {
+      "bytes": 354007,
+      "sha256": "95060eb33c0fce3695915a4acdb6b3a8a5066d01a242407e2828749f970910db"
+    },
+    "runs/layer-053-warm1--pim_pwc/observer.json": {
+      "bytes": 807311,
+      "sha256": "7e17a354e0f549825a2ba0d9ea2f7d93a2aec82d70ee56ef28f6679e3e0cf2b2"
+    },
+    "runs/layer-053-warm1--pim_pwc/metrics.json": {
+      "bytes": 1437,
+      "sha256": "320d8e716eb94fa7f625e9566789068b7bdf0667dbf289b13c6eee729adc9e2c"
+    },
+    "runs/layer-053-warm1--pim_pwc/job.json": {
+      "bytes": 2523,
+      "sha256": "b1bf1117253acc937971efec11e63b8a3b9f1727c88aa48912115e08a7e86d40"
+    },
+    "runs/layer-053-warm1--pim_pwc/config.json": {
+      "bytes": 4894,
+      "sha256": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a"
+    },
+    "runs/layer-053-warm1--pim_pwc/launch.json": {
+      "bytes": 2001,
+      "sha256": "8e021059994dead90a89eddcde3e23d40ffcd59a76fead789297fe9ecc3daf1a"
+    },
+    "runs/layer-053-warm1--pim_pwc/sha256.json": {
+      "bytes": 689,
+      "sha256": "f7fe0b86bea0e6b2595a8662177aeb9cc0e26d5abce1469a7a491782e1c2ca3e"
+    },
+    "runs/layer-053-warm1--pim_pwc/walker-pack.json": {
+      "bytes": 251,
+      "sha256": "8ce3030b4b4dc8ed7ac993e188b64947fa179a019a5653f51b1357d9c7e858c1"
+    },
+    "runs/layer-053-warm1--pim_pwc/archive-location.json": {
+      "bytes": 1036,
+      "sha256": "4ad700c89ee9801a780c9d82f7128170770adfb09c9d989c270c720782125b79"
+    },
+    "runs/layer-053-warm1--pim_pwc/transport.json": {
+      "bytes": 156,
+      "sha256": "df209e628f6d70c6421e4a0c3648f4cc51a5ee69ca2fac6f1ea642340bdec852"
+    }
+  },
+  "windows": {
+    "query_succeeded": true,
+    "rows": []
+  },
+  "exit_status": "verified_no_task_workers_or_port"
+}

@@ -1,0 +1,420 @@
+{
+  "at": 1794079675.4141893,
+  "server": {
+    "at": 1794079677.2698486,
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "RuntimeMaxUSec": "infinity",
+      "MainPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ControlGroup": "",
+      "LimitAS": "infinity",
+      "User": ""
+    },
+    "files": {
+      "activation-window.json": {
+        "start_utc": 1794022979.6971943,
+        "deadline_utc": 1794195779.6971943,
+        "start_monotonic": 2233783.50272,
+        "deadline_monotonic": 2406583.50272,
+        "unit": "pim-qwen32b-oracle-20261107.service",
+        "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+        "controller": {
+          "pid": 3974496,
+          "start_ticks": 223378350,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+          "pgid": 3974496,
+          "sid": 3974496,
+          "affinity": [
+            2
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+        }
+      },
+      "active.json": {
+        "status": "failed",
+        "last_job": "layer-053-warm1--pte_l1d",
+        "ended": 1794048239.0687754
+      },
+      "failure.json": {
+        "at": 1794048239.0699525,
+        "error": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py\", line 200, in <module>\n    main()\n    ~~~~^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py\", line 165, in main\n    replay.run_job(stream, job, chosen)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 95, in run_job\n    if errors or STOP.is_set() or time.monotonic()-started>=7200:raise RuntimeError('feed/guard failed: '+str(errors))\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: feed/guard failed: ['Traceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 96, in run\\n    n, seq, digest = HEADER.unpack(exact(self.conn, HEADER.size))\\n                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 39, in exact\\n    raise EOFError(\\'partial frame; no bytes consumed by simulator\\')\\nEOFError: partial frame; no bytes consumed by simulator\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 87, in feed\\n    conn.run(consume)\\n    ~~~~~~~~^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 100, in run\\n    self.replacement()\\n    ~~~~~~~~~~~~~~~~^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 89, in replacement\\n    raise TimeoutError(\\'same live case did not reconnect in time\\')\\nTimeoutError: same live case did not reconnect in time\\n']\n"
+      },
+      "completed.json": {
+        "jobs": [
+          "layer-001-warm1--pim_l1",
+          "layer-001-warm1--pim_stlb",
+          "layer-001-warm1--pim_pwc",
+          "layer-001-warm1--pte_l1d",
+          "layer-001-warm1--pte_l2",
+          "layer-001-warm1--pte_llc",
+          "layer-011-warm1--pim_l1",
+          "layer-011-warm1--pim_stlb",
+          "layer-011-warm1--pim_pwc",
+          "layer-011-warm1--pte_l1d",
+          "layer-011-warm1--pte_l2",
+          "layer-011-warm1--pte_llc",
+          "layer-032-warm1--pim_l1",
+          "layer-032-warm1--pim_stlb",
+          "layer-032-warm1--pim_pwc",
+          "layer-032-warm1--pte_l1d",
+          "layer-032-warm1--pte_l2",
+          "layer-032-warm1--pte_llc",
+          "layer-053-warm1--pim_l1",
+          "layer-053-warm1--pim_stlb",
+          "layer-053-warm1--pim_pwc"
+        ],
+        "total": 66
+      },
+      "resources-current.json": {
+        "at": 1794048237.9855754,
+        "available": 49790779392,
+        "rss": 10803634176,
+        "swap": 0,
+        "cgroup_current": 10855346176,
+        "disk_free": 57349545984,
+        "pids": [
+          3974496,
+          4179493
+        ],
+        "active": "layer-053-warm1--pte_l1d"
+      },
+      "pre-case.json": {
+        "job": "layer-053-warm1--pte_l1d",
+        "evidence": {
+          "total_with_allowance": 8167964194,
+          "samples": [
+            {
+              "at": 1794047399.7375693,
+              "available": 60386222080,
+              "rss": 127754240,
+              "swap": 0,
+              "cgroup_current": 157274112,
+              "disk_free": 57354092544,
+              "pids": [
+                3974496
+              ],
+              "active": null
+            },
+            {
+              "at": 1794047409.7383795,
+              "available": 60380717056,
+              "rss": 127754240,
+              "swap": 0,
+              "cgroup_current": 157229056,
+              "disk_free": 57354080256,
+              "pids": [
+                3974496
+              ],
+              "active": null
+            },
+            {
+              "at": 1794047419.7395022,
+              "available": 60383617024,
+              "rss": 127754240,
+              "swap": 0,
+              "cgroup_current": 157184000,
+              "disk_free": 57354080256,
+              "pids": [
+                3974496
+              ],
+              "active": null
+            }
+          ]
+        }
+      },
+      "listener.json": {
+        "port": 17741,
+        "window": {
+          "start_utc": 1794022979.6971943,
+          "deadline_utc": 1794195779.6971943,
+          "start_monotonic": 2233783.50272,
+          "deadline_monotonic": 2406583.50272,
+          "unit": "pim-qwen32b-oracle-20261107.service",
+          "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+          "controller": {
+            "pid": 3974496,
+            "start_ticks": 223378350,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+            "pgid": 3974496,
+            "sid": 3974496,
+            "affinity": [
+              2
+            ],
+            "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+          }
+        },
+        "controller": {
+          "pid": 3974496,
+          "start_ticks": 223378350,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+          "pgid": 3974496,
+          "sid": 3974496,
+          "affinity": [
+            2
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+        }
+      }
+    },
+    "identities": [
+      {
+        "saved": {
+          "pid": 3974496,
+          "start_ticks": 223378350,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+          "pgid": 3974496,
+          "sid": 3974496,
+          "affinity": [
+            2
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+        },
+        "present": false
+      }
+    ],
+    "case": {
+      "result.json": {
+        "status": "failed",
+        "job": {
+          "name": "layer-053-warm1--pte_l1d",
+          "unit": "layer-053",
+          "case": "pte_l1d",
+          "begin": 956853771,
+          "end": 964948142,
+          "warmup_begin": 948759400,
+          "warmup_layers": 1,
+          "expected_pim": 476160,
+          "producer_result": "producer.json",
+          "bands": [
+            {
+              "begin": 1,
+              "end": 331731,
+              "base": 133410563712960,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 5120,
+              "id": 811
+            },
+            {
+              "begin": 359625,
+              "end": 426011,
+              "base": 133410616145856,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 1024,
+              "id": 812
+            },
+            {
+              "begin": 436237,
+              "end": 502623,
+              "base": 133410500777920,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 1024,
+              "id": 813
+            },
+            {
+              "begin": 2244715,
+              "end": 2576445,
+              "base": 133410511263680,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 5120,
+              "id": 814
+            },
+            {
+              "begin": 2608717,
+              "end": 4399839,
+              "base": 133409934522304,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 27648,
+              "id": 815
+            },
+            {
+              "begin": 4408768,
+              "end": 6199890,
+              "base": 133410217637824,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 27648,
+              "id": 816
+            },
+            {
+              "begin": 6294210,
+              "end": 8062100,
+              "base": 133409651406784,
+              "ldm": 27648,
+              "m": 27648,
+              "k": 5120,
+              "id": 817
+            },
+            {
+              "begin": 8094372,
+              "end": 8426102,
+              "base": 133411538958272,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 5120,
+              "id": 818
+            },
+            {
+              "begin": 8453996,
+              "end": 8520382,
+              "base": 133411591391168,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 1024,
+              "id": 819
+            },
+            {
+              "begin": 8530608,
+              "end": 8596994,
+              "base": 133411476023232,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 1024,
+              "id": 820
+            },
+            {
+              "begin": 10339086,
+              "end": 10670816,
+              "base": 133411486508992,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 5120,
+              "id": 821
+            },
+            {
+              "begin": 10703088,
+              "end": 12494210,
+              "base": 133410909767616,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 27648,
+              "id": 822
+            },
+            {
+              "begin": 12503139,
+              "end": 14294261,
+              "base": 133411192883136,
+              "ldm": 5120,
+              "m": 5120,
+              "k": 27648,
+              "id": 823
+            },
+            {
+              "begin": 14388581,
+              "end": 16156471,
+              "base": 133410626652096,
+              "ldm": 27648,
+              "m": 27648,
+              "k": 5120,
+              "id": 824
+            }
+          ],
+          "baseline": "layer-053-warm1"
+        },
+        "started_utc": 1794047419.7450814,
+        "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+        "config_sha256": "f8a0aa9eb71b988536eec826f973d68d1073dc1d436a93d2d23dc539a71e0a9b",
+        "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+        "error": "RuntimeError('feed/guard failed: [\\'Traceback (most recent call last):\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 96, in run\\\\n    n, seq, digest = HEADER.unpack(exact(self.conn, HEADER.size))\\\\n                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 39, in exact\\\\n    raise EOFError(\\\\\\'partial frame; no bytes consumed by simulator\\\\\\')\\\\nEOFError: partial frame; no bytes consumed by simulator\\\\n\\\\nDuring handling of the above exception, another exception occurred:\\\\n\\\\nTraceback (most recent call last):\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 87, in feed\\\\n    conn.run(consume)\\\\n    ~~~~~~~~^^^^^^^^^\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 100, in run\\\\n    self.replacement()\\\\n    ~~~~~~~~~~~~~~~~^^\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 89, in replacement\\\\n    raise TimeoutError(\\\\\\'same live case did not reconnect in time\\\\\\')\\\\nTimeoutError: same live case did not reconnect in time\\\\n\\']')",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 95, in run_job\n    if errors or STOP.is_set() or time.monotonic()-started>=7200:raise RuntimeError('feed/guard failed: '+str(errors))\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: feed/guard failed: ['Traceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 96, in run\\n    n, seq, digest = HEADER.unpack(exact(self.conn, HEADER.size))\\n                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 39, in exact\\n    raise EOFError(\\'partial frame; no bytes consumed by simulator\\')\\nEOFError: partial frame; no bytes consumed by simulator\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 87, in feed\\n    conn.run(consume)\\n    ~~~~~~~~^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 100, in run\\n    self.replacement()\\n    ~~~~~~~~~~~~~~~~^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 89, in replacement\\n    raise TimeoutError(\\'same live case did not reconnect in time\\')\\nTimeoutError: same live case did not reconnect in time\\n']\n",
+        "seconds": 819.3258582050912,
+        "simulator_returncode": -15,
+        "ended_utc": 1794048239.0687754
+      },
+      "launch.json": {
+        "pid": 4179493,
+        "start_ticks": 225822355,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-053-warm1--pte_l1d/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-053-warm1--pte_l1d/output.json ",
+        "pgid": 4179493,
+        "sid": 4179493,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+      }
+    },
+    "resources": {
+      "samples": 25311,
+      "min_available": 40150978560,
+      "min_disk_free": 37925576704,
+      "max_rss": 16924565504,
+      "max_swap": 0,
+      "violations": []
+    },
+    "port": "State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\n"
+  },
+  "windows": {
+    "query_succeeded": true,
+    "rows": []
+  },
+  "local_events": {
+    "CHECKPOINT.json": {
+      "status": "running",
+      "accepted": 21,
+      "planned": 66,
+      "accepted_jobs": [
+        "layer-001-warm1--pim_l1",
+        "layer-001-warm1--pim_stlb",
+        "layer-001-warm1--pim_pwc",
+        "layer-001-warm1--pte_l1d",
+        "layer-001-warm1--pte_l2",
+        "layer-001-warm1--pte_llc",
+        "layer-011-warm1--pim_l1",
+        "layer-011-warm1--pim_stlb",
+        "layer-011-warm1--pim_pwc",
+        "layer-011-warm1--pte_l1d",
+        "layer-011-warm1--pte_l2",
+        "layer-011-warm1--pte_llc",
+        "layer-032-warm1--pim_l1",
+        "layer-032-warm1--pim_stlb",
+        "layer-032-warm1--pim_pwc",
+        "layer-032-warm1--pte_l1d",
+        "layer-032-warm1--pte_l2",
+        "layer-032-warm1--pte_llc",
+        "layer-053-warm1--pim_l1",
+        "layer-053-warm1--pim_stlb",
+        "layer-053-warm1--pim_pwc"
+      ],
+      "last": {
+        "status": "accepted",
+        "job": "layer-053-warm1--pim_pwc",
+        "at": 1794047394.356041,
+        "walker_gzip_sha256": "29e6a6d7247c61a0c8d051d009088c7e241e41248ebaf55426214e458ee4a66f",
+        "walker_raw_sha256": "d2b1045c9038873ef31e0170ac36997b88a4e73916e4068c44c908712f06af61",
+        "walker_gzip_bytes": 3759140,
+        "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-053-warm1--pim_pwc\\walk-events.bin.gz",
+        "audit_sha256": "9262816c3c2ad21a1adcb5981322569a978aa635e8a8906d1bc3350e3464f3fb",
+        "paired": {
+          "baseline": "layer-053-warm1",
+          "case": "pim_pwc",
+          "baseline_cycles": 29564090,
+          "oracle_cycles": 29552954,
+          "speedup": 1.0003768151231176,
+          "cycle_reduction_fraction": 0.00037667318696432694,
+          "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+          "baseline_output_sha256": "6460920213503ac158532c1df0ed7636bae20e89c10e141b4be31bb5b01c9627",
+          "oracle_output_sha256": "95060eb33c0fce3695915a4acdb6b3a8a5066d01a242407e2828749f970910db"
+        }
+      },
+      "updated_at": 1794047394.6954112
+    },
+    "progress.json": {
+      "job": "layer-053-warm1--pte_l1d",
+      "emitted": 10700000,
+      "expected": 16188743,
+      "seconds": 656.1400000001304,
+      "plain_bytes": 3876368854,
+      "wire_bytes": 240880762,
+      "at": 1794048050.8412519
+    }
+  }
+}

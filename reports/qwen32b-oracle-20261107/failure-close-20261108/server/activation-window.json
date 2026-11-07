@@ -1,0 +1,19 @@
+{
+  "start_utc": 1794022979.6971943,
+  "deadline_utc": 1794195779.6971943,
+  "start_monotonic": 2233783.50272,
+  "deadline_monotonic": 2406583.50272,
+  "unit": "pim-qwen32b-oracle-20261107.service",
+  "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+  "controller": {
+    "pid": 3974496,
+    "start_ticks": 223378350,
+    "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+    "pgid": 3974496,
+    "sid": 3974496,
+    "affinity": [
+      2
+    ],
+    "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+  }
+}

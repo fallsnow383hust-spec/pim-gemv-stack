@@ -1,0 +1,152 @@
+{
+  "status": "failed",
+  "job": {
+    "name": "layer-053-warm1--pte_l1d",
+    "unit": "layer-053",
+    "case": "pte_l1d",
+    "begin": 956853771,
+    "end": 964948142,
+    "warmup_begin": 948759400,
+    "warmup_layers": 1,
+    "expected_pim": 476160,
+    "producer_result": "producer.json",
+    "bands": [
+      {
+        "begin": 1,
+        "end": 331731,
+        "base": 133410563712960,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 811
+      },
+      {
+        "begin": 359625,
+        "end": 426011,
+        "base": 133410616145856,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 812
+      },
+      {
+        "begin": 436237,
+        "end": 502623,
+        "base": 133410500777920,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 813
+      },
+      {
+        "begin": 2244715,
+        "end": 2576445,
+        "base": 133410511263680,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 814
+      },
+      {
+        "begin": 2608717,
+        "end": 4399839,
+        "base": 133409934522304,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 815
+      },
+      {
+        "begin": 4408768,
+        "end": 6199890,
+        "base": 133410217637824,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 816
+      },
+      {
+        "begin": 6294210,
+        "end": 8062100,
+        "base": 133409651406784,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 817
+      },
+      {
+        "begin": 8094372,
+        "end": 8426102,
+        "base": 133411538958272,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 818
+      },
+      {
+        "begin": 8453996,
+        "end": 8520382,
+        "base": 133411591391168,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 819
+      },
+      {
+        "begin": 8530608,
+        "end": 8596994,
+        "base": 133411476023232,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 820
+      },
+      {
+        "begin": 10339086,
+        "end": 10670816,
+        "base": 133411486508992,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 821
+      },
+      {
+        "begin": 10703088,
+        "end": 12494210,
+        "base": 133410909767616,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 822
+      },
+      {
+        "begin": 12503139,
+        "end": 14294261,
+        "base": 133411192883136,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 823
+      },
+      {
+        "begin": 14388581,
+        "end": 16156471,
+        "base": 133410626652096,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 824
+      }
+    ],
+    "baseline": "layer-053-warm1"
+  },
+  "started_utc": 1794047419.7450814,
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "config_sha256": "f8a0aa9eb71b988536eec826f973d68d1073dc1d436a93d2d23dc539a71e0a9b",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "error": "RuntimeError('feed/guard failed: [\\'Traceback (most recent call last):\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 96, in run\\\\n    n, seq, digest = HEADER.unpack(exact(self.conn, HEADER.size))\\\\n                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 39, in exact\\\\n    raise EOFError(\\\\\\'partial frame; no bytes consumed by simulator\\\\\\')\\\\nEOFError: partial frame; no bytes consumed by simulator\\\\n\\\\nDuring handling of the above exception, another exception occurred:\\\\n\\\\nTraceback (most recent call last):\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 87, in feed\\\\n    conn.run(consume)\\\\n    ~~~~~~~~^^^^^^^^^\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 100, in run\\\\n    self.replacement()\\\\n    ~~~~~~~~~~~~~~~~^^\\\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 89, in replacement\\\\n    raise TimeoutError(\\\\\\'same live case did not reconnect in time\\\\\\')\\\\nTimeoutError: same live case did not reconnect in time\\\\n\\']')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 95, in run_job\n    if errors or STOP.is_set() or time.monotonic()-started>=7200:raise RuntimeError('feed/guard failed: '+str(errors))\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: feed/guard failed: ['Traceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 96, in run\\n    n, seq, digest = HEADER.unpack(exact(self.conn, HEADER.size))\\n                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 39, in exact\\n    raise EOFError(\\'partial frame; no bytes consumed by simulator\\')\\nEOFError: partial frame; no bytes consumed by simulator\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/replay_base.py\", line 87, in feed\\n    conn.run(consume)\\n    ~~~~~~~~^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 100, in run\\n    self.replacement()\\n    ~~~~~~~~~~~~~~~~^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/transport.py\", line 89, in replacement\\n    raise TimeoutError(\\'same live case did not reconnect in time\\')\\nTimeoutError: same live case did not reconnect in time\\n']\n",
+  "seconds": 819.3258582050912,
+  "simulator_returncode": -15,
+  "ended_utc": 1794048239.0687754
+}

@@ -1,0 +1,33 @@
+{
+  "status": "failed_closed_no_retry",
+  "at": 1794079972.1711574,
+  "accepted": 21,
+  "failed_job": "layer-053-warm1--pte_l1d",
+  "not_started": 44,
+  "cause": "input frame EOF then same live case reconnect timeout; Windows exit cause unknown",
+  "simulator_returncode": -15,
+  "global_resources": {
+    "samples": 25311,
+    "min_available": 40150978560,
+    "min_disk_free": 37925576704,
+    "max_rss": 16924565504,
+    "max_swap": 0,
+    "violations": []
+  },
+  "windows_query_succeeded": true,
+  "windows_task_rows": [],
+  "server_exit": "verified_no_task_workers_or_port",
+  "failure_walker": {
+    "bytes": 4218880,
+    "retained_remote": true,
+    "copied": false,
+    "hashed": false
+  },
+  "local_sender_logs": {
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "ssh_stderr_bytes": 0,
+    "sender_failure_receipt_present": false
+  },
+  "prior_publication": "publication-twenty-accepted.json"
+}

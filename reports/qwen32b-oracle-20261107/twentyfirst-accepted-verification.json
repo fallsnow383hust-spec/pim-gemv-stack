@@ -1,0 +1,342 @@
+{
+  "status": "verified_existing_acceptance_and_remote_hashes_no_reaudit",
+  "accepted": 21,
+  "case": {
+    "case": "layer-053-warm1--pim_pwc",
+    "acceptance": {
+      "status": "accepted",
+      "job": "layer-053-warm1--pim_pwc",
+      "at": 1794047394.356041,
+      "walker_gzip_sha256": "29e6a6d7247c61a0c8d051d009088c7e241e41248ebaf55426214e458ee4a66f",
+      "walker_raw_sha256": "d2b1045c9038873ef31e0170ac36997b88a4e73916e4068c44c908712f06af61",
+      "walker_gzip_bytes": 3759140,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-053-warm1--pim_pwc\\walk-events.bin.gz",
+      "audit_sha256": "9262816c3c2ad21a1adcb5981322569a978aa635e8a8906d1bc3350e3464f3fb",
+      "paired": {
+        "baseline": "layer-053-warm1",
+        "case": "pim_pwc",
+        "baseline_cycles": 29564090,
+        "oracle_cycles": 29552954,
+        "speedup": 1.0003768151231176,
+        "cycle_reduction_fraction": 0.00037667318696432694,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "6460920213503ac158532c1df0ed7636bae20e89c10e141b4be31bb5b01c9627",
+        "oracle_output_sha256": "95060eb33c0fce3695915a4acdb6b3a8a5066d01a242407e2828749f970910db"
+      }
+    },
+    "metrics": {
+      "model": "qwen32b",
+      "unit": "layer-053",
+      "warmup_layers": 1,
+      "case": "pim_pwc",
+      "cycles": 29552954,
+      "retired": 8094371,
+      "pim_instructions": 476160,
+      "ipc": 0.27389380432155785,
+      "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+      "pim_translation_requests": 15721856,
+      "cpu_translation_requests": 1095389,
+      "independent_pim_walks": 242767,
+      "walk_cycles": 9276288,
+      "mean_walk_cycles": 38.21066289899368,
+      "merged_pim_waiters": 646428,
+      "merged_pim_walk_path": 240378,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 9623973,
+      "pim_l1_tag_misses_mpki": 1188.9710763195806,
+      "pim_l1_effective_misses": 9623973,
+      "pim_l1_effective_misses_mpki": 1188.9710763195806,
+      "pim_stlb_tag_misses": 242767,
+      "pim_stlb_tag_misses_mpki": 29.992077210199533,
+      "pim_stlb_effective_misses": 242767,
+      "pim_stlb_effective_misses_mpki": 29.992077210199533,
+      "pte_references": {
+        "dram": 67633,
+        "l1d": 175127,
+        "l2": 2,
+        "legacy_timer_oracle": 0,
+        "llc": 5,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 29761,
+        "l1d": 152631,
+        "l2": 2,
+        "legacy_timer_oracle": 0,
+        "llc": 4,
+        "unattributed_or_fixed_backing": 0
+      }
+    },
+    "resource_audit": {
+      "status": "passed_sampled_resources",
+      "samples": 1014,
+      "min_available": 43619598336,
+      "max_task_rss": 16879771648,
+      "min_disk_free": 57319141376,
+      "max_swap": 0
+    },
+    "observer_rows": 5480,
+    "histogram_families": 45,
+    "walk_rows": 243773,
+    "raw_fields": 14814,
+    "derived_rates": 56,
+    "export_families": 27,
+    "simulator_seconds": 1011.3726954311132,
+    "sender_total_seconds": 1039.5150000001304,
+    "baseline_seconds": 870.8277855990455,
+    "normalized_input_sha256": "ffe7a2b6971e96ac8e99738cd98cfa010bcc9e402e2f1e463809d6735e5b4a79",
+    "config_sha256": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a",
+    "baseline_output_sha256": "6460920213503ac158532c1df0ed7636bae20e89c10e141b4be31bb5b01c9627",
+    "baseline_metrics": {
+      "model": "qwen32b",
+      "unit": "layer-053",
+      "warmup_layers": 1,
+      "case": "baseline",
+      "cycles": 29564090,
+      "retired": 8094371,
+      "pim_instructions": 476160,
+      "ipc": 0.2737906358693942,
+      "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+      "pim_translation_requests": 15721856,
+      "cpu_translation_requests": 1095389,
+      "independent_pim_walks": 242767,
+      "walk_cycles": 9305598,
+      "mean_walk_cycles": 38.331395947554654,
+      "merged_pim_waiters": 649392,
+      "merged_pim_walk_path": 242056,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 9636955,
+      "pim_l1_tag_misses_mpki": 1190.5749069322371,
+      "pim_l1_effective_misses": 9636955,
+      "pim_l1_effective_misses_mpki": 1190.5749069322371,
+      "pim_stlb_tag_misses": 242767,
+      "pim_stlb_tag_misses_mpki": 29.992077210199533,
+      "pim_stlb_effective_misses": 242767,
+      "pim_stlb_effective_misses_mpki": 29.992077210199533,
+      "pte_references": {
+        "dram": 67715,
+        "l1d": 175874,
+        "l2": 34,
+        "legacy_timer_oracle": 0,
+        "llc": 11,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 29819,
+        "l1d": 153134,
+        "l2": 12,
+        "legacy_timer_oracle": 0,
+        "llc": 7,
+        "unattributed_or_fixed_backing": 0
+      }
+    },
+    "walker_pack": {
+      "raw_bytes": 31202944,
+      "raw_sha256": "d2b1045c9038873ef31e0170ac36997b88a4e73916e4068c44c908712f06af61",
+      "gzip_bytes": 3759140,
+      "gzip_sha256": "29e6a6d7247c61a0c8d051d009088c7e241e41248ebaf55426214e458ee4a66f",
+      "lossless_verified": true
+    },
+    "measurement_stage524": {
+      "cache_levels": [
+        {
+          "forced_hits": 0,
+          "forwarded_reads": 0,
+          "level": 1,
+          "merged_with_older": 0,
+          "natural_hits": 0
+        },
+        {
+          "forced_hits": 0,
+          "forwarded_reads": 0,
+          "level": 2,
+          "merged_with_older": 0,
+          "natural_hits": 0
+        },
+        {
+          "forced_hits": 0,
+          "forwarded_reads": 0,
+          "level": 3,
+          "merged_with_older": 0,
+          "natural_hits": 0
+        }
+      ],
+      "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+      "oracle_completed": 0,
+      "oracle_forced_returns": 0,
+      "oracle_issued": 0,
+      "pte_cache_hit": "none",
+      "pte_reads_completed": 183414,
+      "pte_reads_issued": 183414,
+      "return_levels_dram_l1d_l2_llc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tlb_normal_lookup": false
+    },
+    "whole_stage524": {
+      "cache_levels": [
+        {
+          "forced_hits": 0,
+          "forwarded_reads": 0,
+          "level": 1,
+          "merged_with_older": 0,
+          "natural_hits": 0
+        },
+        {
+          "forced_hits": 0,
+          "forwarded_reads": 0,
+          "level": 2,
+          "merged_with_older": 0,
+          "natural_hits": 0
+        },
+        {
+          "forced_hits": 0,
+          "forwarded_reads": 0,
+          "level": 3,
+          "merged_with_older": 0,
+          "natural_hits": 0
+        }
+      ],
+      "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+      "oracle_completed": 0,
+      "oracle_forced_returns": 0,
+      "oracle_issued": 0,
+      "pte_cache_hit": "none",
+      "pte_reads_completed": 368981,
+      "pte_reads_issued": 368981,
+      "return_levels_dram_l1d_l2_llc": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tlb_normal_lookup": false
+    },
+    "whole_pim_perfect_pwc_walks": 485512,
+    "sender_transport_reconnects": 0,
+    "sender_ssh_exits": [
+      1
+    ]
+  },
+  "exit_evidence": "failure-close-20261108/verification.json",
+  "server_copy_manifest": {
+    "failure.json": {
+      "bytes": 2115,
+      "sha256": "397c466f57c1e1f77c466f459129456c455f33f13cff0e887dc20209135d53cf"
+    },
+    "active.json": {
+      "bytes": 98,
+      "sha256": "82f6697e2c4fd46c1992fdcf0fa1cf9da4dc99d39f69e8725f82f76ee25a2237"
+    },
+    "completed.json": {
+      "bytes": 703,
+      "sha256": "93853e6b4fb28290f5ea8e0d199fae085fd9a7255e4fd81ec09adfc80a94793a"
+    },
+    "resources-current.json": {
+      "bytes": 237,
+      "sha256": "d1635917ed0318fa4739f3c3efacbd7ff72c00af1cafe0a97345e7e9dadff4a2"
+    },
+    "pre-case.json": {
+      "bytes": 936,
+      "sha256": "c53af88a43233239098ffa63808ecb872dbdf7ae031db6d2e487574f4722f40d"
+    },
+    "activation-window.json": {
+      "bytes": 602,
+      "sha256": "3f11aa50bda9bb271690009fa22174b45326d38ac17970eb39f2102647b89fe4"
+    },
+    "runs/layer-053-warm1--pte_l1d/result.json": {
+      "bytes": 6345,
+      "sha256": "94f32aa256c9546220a02732387c728c27f04fceb9815249f5ff27821ec23035"
+    },
+    "runs/layer-053-warm1--pte_l1d/launch.json": {
+      "bytes": 2001,
+      "sha256": "63d94bc7ad855e8932616ca24ae17d05518c34fed08573445531b183367e23e2"
+    },
+    "runs/layer-053-warm1--pte_l1d/job.json": {
+      "bytes": 2523,
+      "sha256": "f17919a6f5af943644a807f292f421d285c7d8f61da98a687d746bbd7fbdd25e"
+    },
+    "runs/layer-053-warm1--pte_l1d/sim.log": {
+      "bytes": 231,
+      "sha256": "9ee14631a432852349e7c882b5342dfbabe6dca85caf794fa94886804459dcfa"
+    },
+    "runs/layer-053-warm1--pte_l1d/config.json": {
+      "bytes": 4928,
+      "sha256": "f8a0aa9eb71b988536eec826f973d68d1073dc1d436a93d2d23dc539a71e0a9b"
+    },
+    "runs/layer-053-warm1--pim_pwc/result.json": {
+      "bytes": 5508,
+      "sha256": "af1438150cced342f109d4138be52fc0e026232aad2744ff6ab83bf2d268b5f1"
+    },
+    "runs/layer-053-warm1--pim_pwc/producer.json": {
+      "bytes": 386,
+      "sha256": "97bef2f8c61961d8ebae83c182f697533b2b84139bf2f6f3562665795ca4d0c1"
+    },
+    "runs/layer-053-warm1--pim_pwc/output.json": {
+      "bytes": 354007,
+      "sha256": "95060eb33c0fce3695915a4acdb6b3a8a5066d01a242407e2828749f970910db"
+    },
+    "runs/layer-053-warm1--pim_pwc/observer.json": {
+      "bytes": 807311,
+      "sha256": "7e17a354e0f549825a2ba0d9ea2f7d93a2aec82d70ee56ef28f6679e3e0cf2b2"
+    },
+    "runs/layer-053-warm1--pim_pwc/metrics.json": {
+      "bytes": 1437,
+      "sha256": "320d8e716eb94fa7f625e9566789068b7bdf0667dbf289b13c6eee729adc9e2c"
+    },
+    "runs/layer-053-warm1--pim_pwc/job.json": {
+      "bytes": 2523,
+      "sha256": "b1bf1117253acc937971efec11e63b8a3b9f1727c88aa48912115e08a7e86d40"
+    },
+    "runs/layer-053-warm1--pim_pwc/config.json": {
+      "bytes": 4894,
+      "sha256": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a"
+    },
+    "runs/layer-053-warm1--pim_pwc/launch.json": {
+      "bytes": 2001,
+      "sha256": "8e021059994dead90a89eddcde3e23d40ffcd59a76fead789297fe9ecc3daf1a"
+    },
+    "runs/layer-053-warm1--pim_pwc/sha256.json": {
+      "bytes": 689,
+      "sha256": "f7fe0b86bea0e6b2595a8662177aeb9cc0e26d5abce1469a7a491782e1c2ca3e"
+    },
+    "runs/layer-053-warm1--pim_pwc/walker-pack.json": {
+      "bytes": 251,
+      "sha256": "8ce3030b4b4dc8ed7ac993e188b64947fa179a019a5653f51b1357d9c7e858c1"
+    },
+    "runs/layer-053-warm1--pim_pwc/archive-location.json": {
+      "bytes": 1036,
+      "sha256": "4ad700c89ee9801a780c9d82f7128170770adfb09c9d989c270c720782125b79"
+    },
+    "runs/layer-053-warm1--pim_pwc/transport.json": {
+      "bytes": 156,
+      "sha256": "df209e628f6d70c6421e4a0c3648f4cc51a5ee69ca2fac6f1ea642340bdec852"
+    }
+  },
+  "at": 1794079837.5032525
+}
