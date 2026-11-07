@@ -1,0 +1,151 @@
+{
+  "at": 1794026960.627985,
+  "server": {
+    "at": 1794026964.4296582,
+    "unit": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "InvocationID": "e1bf1215bad84566bf6cbf8e6d3544f4",
+      "RuntimeMaxUSec": "2d",
+      "MainPID": "3974496",
+      "ExecMainStartTimestampMonotonic": "2233783502720",
+      "ControlGroup": "/system.slice/pim-qwen32b-oracle-20261107.service",
+      "LimitAS": "137438953472",
+      "User": "xfy"
+    },
+    "window": {
+      "start_utc": 1794022979.6971943,
+      "deadline_utc": 1794195779.6971943,
+      "start_monotonic": 2233783.50272,
+      "deadline_monotonic": 2406583.50272,
+      "unit": "pim-qwen32b-oracle-20261107.service",
+      "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+      "controller": {
+        "pid": 3974496,
+        "start_ticks": 223378350,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+        "pgid": 3974496,
+        "sid": 3974496,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+      }
+    },
+    "active": {
+      "status": "running",
+      "job": "layer-001-warm1--pim_pwc",
+      "started": 1794026267.0933707,
+      "simulator": {
+        "pid": 3978309,
+        "start_ticks": 223707090,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-001-warm1--pim_pwc/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-001-warm1--pim_pwc/output.json ",
+        "pgid": 3978309,
+        "sid": 3978309,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+      }
+    },
+    "identities": [
+      {
+        "pid": 3974496,
+        "start_ticks": 223378350,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+        "pgid": 3974496,
+        "sid": 3974496,
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "affinity": [
+          2
+        ],
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+      },
+      {
+        "pid": 3978309,
+        "start_ticks": 223707090,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-001-warm1--pim_pwc/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-001-warm1--pim_pwc/output.json ",
+        "pgid": 3978309,
+        "sid": 3978309,
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "affinity": [
+          6
+        ],
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n"
+      }
+    ],
+    "controls": {
+      "memory.high": "max",
+      "memory.max": "max",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0"
+    },
+    "resources": {
+      "samples": 3994,
+      "min_available": 40150978560,
+      "min_disk_free": 37925576704,
+      "max_rss": 16570368000,
+      "max_swap": 0,
+      "violations": []
+    },
+    "current": {
+      "at": 1794026964.3524387,
+      "available": 48291672064,
+      "rss": 10776875008,
+      "swap": 0,
+      "cgroup_current": 10798526464,
+      "disk_free": 57677086720,
+      "pids": [
+        3974496,
+        3978309
+      ],
+      "active": "layer-001-warm1--pim_pwc"
+    },
+    "completed": {
+      "jobs": [
+        "layer-001-warm1--pim_l1",
+        "layer-001-warm1--pim_stlb"
+      ],
+      "total": 66
+    },
+    "active_result": null,
+    "failure": {}
+  },
+  "windows": {
+    "query_succeeded": true,
+    "rows": [
+      {
+        "pid": 35228,
+        "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\send.py",
+        "parent": 37004,
+        "creation_ticks": "639296199025304640",
+        "start_ticks": "639296199025304643",
+        "affinity": 4
+      },
+      {
+        "pid": 51088,
+        "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17741 pim-server",
+        "parent": 35228,
+        "creation_ticks": "639296230423447090",
+        "start_ticks": "639296230423447093",
+        "affinity": 4
+      }
+    ]
+  },
+  "local": {
+    "progress.json": {
+      "job": "layer-001-warm1--pim_pwc",
+      "emitted": 11000000,
+      "expected": 27121568,
+      "seconds": 717.969000000041,
+      "plain_bytes": 3972882479,
+      "wire_bytes": 240362249,
+      "at": 1794026960.3141208
+    }
+  },
+  "accepted": 2,
+  "new_result": false,
+  "publication_retry": "deferred: most recent bounded network failure less than ten minutes ago"
+}

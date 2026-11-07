@@ -1,4 +1,13 @@
-# 32B 六种Oracle：2/66已独立验收
+# 32B 六种Oracle：3/66已独立验收
+
+最新验收（2026-11-07 13:08监测）：layer-001-warm1--pim_pwc于13:05完成，累计3/66。周期29,643,679→29,640,207，减少3,472（0.011712%），加速比1.000117138；PIM独立walk仍242,741，收益很小且只限此ROI，不能与L1/STLB收益相加或外推全模型。
+
+已有audit、两端小文件摘要、同baseline输入SHA、243746条walker归档、14816原始字段/56派生率/27统计族和1655资源样本复核通过；无重新audit或回放。13:14原服务完整身份和当前PTE L1D项核验通过，累计5528资源样本无违规。预算8,122,961,175B低于8GiB，截止未变。
+
+前三项同层warm1比率外推约30.898小时回放，总工期仍暂估30–36小时。前两项已同步d2ab04c7，第三项待本阶段普通提交和独立远端核验；以publication-third-accepted.json为准。[第三项结果及边界](../../docs/change-log/2026-11-07-qwen32b-third-oracle-accepted.md)。
+
+
+同步恢复（2026-11-07 12:58监测）：前两项正式结果已普通补推并独立ls-remote精确核验至d2ab04c7abe44c3f2f037b6f974f320a69e8e070，见publication-recheck1258.json；此前未同步记录保留为历史。
 
 最新验收（2026-11-07 12:38监测复核）：同层warm1的STLB Oracle于12:37完成，累计2/66；PWC Oracle已按原队列启动。STLB为27,886,594周期，相对同64GiB基线29,643,679减少1,757,085（5.927351%），加速比1.063008233。此前L1为27,843,622周期，STLB比L1多42,972周期；均只限此ROI，收益不可相加。
 
@@ -63,3 +72,5 @@ system.slice/xfy；memory.high/max=max，无固定RAM封顶；任务swap=0，AS1
 首项正式结果发布：6e89244500cb7afbb1a0f35c2f1b82b57f5d387b；本地已保存、GitHub未同步确认。 见publication-first-accepted.json。
 
 首项发布有界复核：6e89244500cb7afbb1a0f35c2f1b82b57f5d387b；本地已保存、GitHub未同步，等待网络恢复；无运行重试。
+
+第二项发布：d2ab04c7abe44c3f2f037b6f974f320a69e8e070；本地已保存、GitHub未同步，首项也尚待补推。 见publication-second-accepted.json。

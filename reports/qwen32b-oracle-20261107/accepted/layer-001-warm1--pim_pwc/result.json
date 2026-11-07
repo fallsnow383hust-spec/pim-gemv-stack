@@ -1,0 +1,223 @@
+{
+  "status": "validated",
+  "job": {
+    "name": "layer-001-warm1--pim_pwc",
+    "unit": "layer-001",
+    "case": "pim_pwc",
+    "begin": 535946479,
+    "end": 544040850,
+    "warmup_begin": 516919283,
+    "warmup_layers": 1,
+    "expected_pim": 476160,
+    "producer_result": "producer.json",
+    "bands": [
+      {
+        "begin": 1,
+        "end": 331731,
+        "base": 133423823792064,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 446
+      },
+      {
+        "begin": 359625,
+        "end": 426011,
+        "base": 133423876224960,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 447
+      },
+      {
+        "begin": 436237,
+        "end": 502623,
+        "base": 133423760857024,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 448
+      },
+      {
+        "begin": 2244715,
+        "end": 2576445,
+        "base": 133423771342784,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 449
+      },
+      {
+        "begin": 2615723,
+        "end": 4406845,
+        "base": 133423194601408,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 450
+      },
+      {
+        "begin": 4415774,
+        "end": 6206896,
+        "base": 133423477716928,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 451
+      },
+      {
+        "begin": 6301216,
+        "end": 8069106,
+        "base": 133422911485888,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 452
+      },
+      {
+        "begin": 8101378,
+        "end": 17952324,
+        "base": 133420788099008,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 152064,
+        "id": 453
+      },
+      {
+        "begin": 19027197,
+        "end": 19358927,
+        "base": 133360826202048,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 454
+      },
+      {
+        "begin": 19386821,
+        "end": 19453207,
+        "base": 133360878634944,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 455
+      },
+      {
+        "begin": 19463433,
+        "end": 19529819,
+        "base": 133360763267008,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 456
+      },
+      {
+        "begin": 21271911,
+        "end": 21603641,
+        "base": 133360773752768,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 457
+      },
+      {
+        "begin": 21635913,
+        "end": 23427035,
+        "base": 133360197011392,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 458
+      },
+      {
+        "begin": 23435964,
+        "end": 25227086,
+        "base": 133360480126912,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 459
+      },
+      {
+        "begin": 25321406,
+        "end": 27089296,
+        "base": 133359913895872,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 460
+      }
+    ],
+    "baseline": "layer-001-warm1"
+  },
+  "started_utc": 1794026267.0933707,
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "config_sha256": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "metrics": {
+    "model": "qwen32b",
+    "unit": "layer-001",
+    "warmup_layers": 1,
+    "case": "pim_pwc",
+    "cycles": 29640207,
+    "retired": 8094371,
+    "pim_instructions": 476160,
+    "ipc": 0.27308753275575975,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "pim_translation_requests": 15721856,
+    "cpu_translation_requests": 1095389,
+    "independent_pim_walks": 242741,
+    "walk_cycles": 9238117,
+    "mean_walk_cycles": 38.05750573656696,
+    "merged_pim_waiters": 624786,
+    "merged_pim_walk_path": 239434,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 9747204,
+    "pim_l1_tag_misses_mpki": 1204.1953599606443,
+    "pim_l1_effective_misses": 9747204,
+    "pim_l1_effective_misses_mpki": 1204.1953599606443,
+    "pim_stlb_tag_misses": 242741,
+    "pim_stlb_tag_misses_mpki": 29.98886510143901,
+    "pim_stlb_effective_misses": 242741,
+    "pim_stlb_effective_misses_mpki": 29.98886510143901,
+    "pte_references": {
+      "dram": 66507,
+      "l1d": 176225,
+      "l2": 4,
+      "legacy_timer_oracle": 0,
+      "llc": 5,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 29760,
+      "l1d": 151545,
+      "l2": 3,
+      "legacy_timer_oracle": 0,
+      "llc": 4,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "hashes": {
+    "job.json": "c41929c03ee10c363be52e42c0d377268be2f2fe86397fb5173c22e38af5bcc1",
+    "config.json": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a",
+    "producer.json": "84b6ff8e4887f369f26f0b2c7d6af8db3708a4b16aed979dc76e2c21af701428",
+    "output.json": "0b3fd3622bfbe2ae26245436704c34c39dd235c42a2a168482f3d732a831ac9f",
+    "observer.json": "73e4aa3aa9f89ca05b1c1ae2f04d0b156597cdeeb5d95ab4d414469b995eb076",
+    "walk-events.bin": "bdb0454cfda9ea4fd071315bae1cce330912a516a6db91d33b3d6b1dfb044556",
+    "metrics.json": "ebb7eeaab26a8cc919cbf4e9aa9ab358e703a6ccb8fddd33851e0b61ce41a513",
+    "launch.json": "5d08ed5490708a234cf5471612f65c4c139ff4a89b14f2f2c8959f007b4ad2af"
+  },
+  "seconds": 1653.0221855328418,
+  "simulator_returncode": 0,
+  "ended_utc": 1794027920.113218
+}

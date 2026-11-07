@@ -1,6 +1,6 @@
 {
   "status": "running",
-  "accepted": 2,
+  "accepted": 3,
   "planned": 66,
   "baseline_accepted": 13,
   "rows": [
@@ -45,8 +45,29 @@
         "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
         "oracle_output_sha256": "617a55890b4952d9d73d49fa443a65877c370c897ab479b5129883dc46c444db"
       }
+    },
+    {
+      "status": "accepted",
+      "job": "layer-001-warm1--pim_pwc",
+      "at": 1794027922.693441,
+      "walker_gzip_sha256": "f2d7708b6a6b9e342554d9f59b5bbd1a4b9b85960bff8a83540663bdd92bd096",
+      "walker_raw_sha256": "bdb0454cfda9ea4fd071315bae1cce330912a516a6db91d33b3d6b1dfb044556",
+      "walker_gzip_bytes": 3763726,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_pwc\\walk-events.bin.gz",
+      "audit_sha256": "ff105fe7a600bdde4a76f22ba4a95bc6253a853f72a73f03f3699a93aca895cc",
+      "paired": {
+        "baseline": "layer-001-warm1",
+        "case": "pim_pwc",
+        "baseline_cycles": 29643679,
+        "oracle_cycles": 29640207,
+        "speedup": 1.0001171381832792,
+        "cycle_reduction_fraction": 0.00011712446353229211,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+        "oracle_output_sha256": "0b3fd3622bfbe2ae26245436704c34c39dd235c42a2a168482f3d732a831ac9f"
+      }
     }
   ],
-  "updated_at": 1794026540.2636375,
+  "updated_at": 1794028615.9189184,
   "scope": "same 64GiB selected ROI pairs only"
 }
