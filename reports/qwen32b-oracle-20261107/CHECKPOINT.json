@@ -1,22 +1,49 @@
 {
   "status": "running",
-  "accepted": 0,
+  "accepted": 1,
   "planned": 66,
+  "accepted_jobs": [
+    "layer-001-warm1--pim_l1"
+  ],
+  "last": {
+    "status": "accepted",
+    "job": "layer-001-warm1--pim_l1",
+    "at": 1794024636.4852767,
+    "walker_gzip_sha256": "97f583d7488d945b1866fd6c9f9f3f226e81b51fc46281423807caab30c97686",
+    "walker_raw_sha256": "0f3e9a8870d6380b1f16bb8aac969dd21c1b369fbaec8e094f1b6add9e265af2",
+    "walker_gzip_bytes": 13927,
+    "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_l1\\walk-events.bin.gz",
+    "audit_sha256": "de78dfb619855479acbd712fddf70e01f19c50a6916c6f11a4e9c971bbb81017",
+    "paired": {
+      "baseline": "layer-001-warm1",
+      "case": "pim_l1",
+      "baseline_cycles": 29643679,
+      "oracle_cycles": 27843622,
+      "speedup": 1.0646488089803834,
+      "cycle_reduction_fraction": 0.06072313089073733,
+      "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+      "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+      "oracle_output_sha256": "1a4acd8af6a284cf97468143e1dff9c7867bdd5799ac32d67788faeb7797aa14"
+    }
+  },
+  "updated_at": 1794024637.600504,
   "baseline_accepted": 13,
   "service_started": true,
   "service": "pim-qwen32b-oracle-20261107.service",
   "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
   "actual_start_utc": 1794022979.6971943,
   "absolute_deadline_utc": 1794195779.6971943,
-  "first_job": "layer-001-warm1--pim_l1",
-  "identity": "identity-verification-first.json",
-  "windows_identity": "windows-live-first.json",
-  "small_gates_passed": 6,
+  "active_job": "layer-001-warm1--pim_stlb",
   "monitor_id": "32b-oracle",
   "monitor_status": "ACTIVE",
-  "publication_status": "local_saved_github_unsynced",
-  "publication_commit": "9f696b30ffadde9efab327fdc2fca382f670c454",
-  "publication_receipt": "publication.json",
-  "dispatch_recovery": "dispatch-recovery.json",
-  "updated_at": 1794023444.8550663
+  "publication_status": "synced_exact_head",
+  "publication_commit": "c7622fed3dee744027bfd10efa1821fd520443ab",
+  "publication_receipt": "publication-running.json",
+  "latest_monitor": {
+    "receipt": "first-accepted-verification.json",
+    "accepted": 1,
+    "new_result": true,
+    "resource_samples": 2248,
+    "resource_violations": 0
+  }
 }

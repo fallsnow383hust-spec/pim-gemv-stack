@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-07 — 32B首项Oracle验收：第1层L1，周期减少6.07%
+
+同64GiB布局的layer-001-warm1正式L1 Oracle通过独立验收，29,643,679→27,843,622周期，累计1/66；PIM独立walk降至0，完整统计和资源证据保留。同窗口STLB Oracle运行中，原截止不变。[结果、验收及边界](docs/change-log/2026-11-07-qwen32b-first-oracle-accepted.md)
+
 ## 2026-11-07 — 32B六种Oracle已启动，六组小门禁通过
 
 本人认证后同一48小时服务启动；修正启动后只读查询的NUL转义，六组stock/observer门禁通过，首项L1 Oracle已首次派发，仍0/66。身份、资源和失败证据保留，不重启或重跑。[启动、修复及核验](docs/change-log/2026-11-07-qwen32b-six-oracles-running.md) · [实时报告](reports/qwen32b-oracle-20261107/REPORT.md)
