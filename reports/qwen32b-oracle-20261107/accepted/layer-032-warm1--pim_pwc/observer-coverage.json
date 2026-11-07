@@ -1,0 +1,47 @@
+{
+  "window_breakdown": {
+    "state": "present_for_this_roi",
+    "evidence": "job.json, output.json, observer-counts.csv",
+    "limit": "Remaining ROI/warmup cases are separate, pending results."
+  },
+  "latency_histograms": {
+    "state": "present",
+    "evidence": "observer.json exact_bins and independent-audit.json",
+    "limit": "Nearest-rank quantiles retain the recorded cohort and scope."
+  },
+  "tail_share": {
+    "state": "present",
+    "evidence": "observer.json critical and last_tied histograms",
+    "limit": "All tied final pages are counted; these are not net global lost cycles."
+  },
+  "eviction_reuse": {
+    "state": "partial",
+    "evidence": "observer.json eviction and revisit histograms",
+    "limit": "Per-level aggregates cover all demand roles. Unique victim pages and per-role revisit histograms were not recorded; first next-demand clears the pending flag."
+  },
+  "stride_locality": {
+    "state": "present_for_frozen_4kib",
+    "evidence": "observer.json strides",
+    "limit": "Demand, actual L1-miss transition and walker-start streams; PC/role and intra/inter-instruction split. No 2MiB run exists."
+  },
+  "conflict_burst": {
+    "state": "partial",
+    "evidence": "observer-counts.csv, independent-audit.json",
+    "limit": "GEMV/reduction-round/role counters and first/repeat history exist; output-group aggregation and until-refill post-eviction state were not exported."
+  },
+  "walk_witness": {
+    "state": "present_for_independent_walk_owners",
+    "evidence": "walk-events.bin",
+    "limit": "Stable owner IDs and timestamps; not all merged waiters or resource-occupant causal edges."
+  },
+  "observer_equivalence": {
+    "state": "passed_small_gate",
+    "evidence": "gate-evidence/gate-verification.json",
+    "limit": "16K real-record equality gate; no second full ROI baseline was run."
+  },
+  "paired_effect": {
+    "state": "paired_64GiB_oracle_only",
+    "evidence": "paired-result.json",
+    "limit": "No numerical certification, whole-model or 32GiB speedup claim."
+  }
+}

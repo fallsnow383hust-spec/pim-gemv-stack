@@ -1,0 +1,1525 @@
+{
+  "status": "verified_existing_acceptances_no_reaudit",
+  "at": 1794042975.697683,
+  "accepted": 16,
+  "verified_new_jobs": [
+    "layer-032-warm1--pim_l1",
+    "layer-032-warm1--pim_stlb",
+    "layer-032-warm1--pim_pwc",
+    "layer-032-warm1--pte_l1d"
+  ],
+  "cases": [
+    {
+      "case": "layer-032-warm1--pim_l1",
+      "acceptance": {
+        "status": "accepted",
+        "job": "layer-032-warm1--pim_l1",
+        "at": 1794039524.2918425,
+        "walker_gzip_sha256": "869195b939f747f9ff102830df3c7704f9e5e7b38ed412ed458474d20268b3b0",
+        "walker_raw_sha256": "1056f4ef431f6a7b8917bc738ea9009fb4c2a95e80dd40c8fec9724414e33740",
+        "walker_gzip_bytes": 11707,
+        "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pim_l1\\walk-events.bin.gz",
+        "audit_sha256": "4b0c3da327a846598294bdfc7a5e306a9aeed046891d10551f36497d106136fc",
+        "paired": {
+          "baseline": "layer-032-warm1",
+          "case": "pim_l1",
+          "baseline_cycles": 29556527,
+          "oracle_cycles": 27577685,
+          "speedup": 1.071755189023299,
+          "cycle_reduction_fraction": 0.06695110017492922,
+          "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+          "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+          "oracle_output_sha256": "81f3befdfeda700b1cdfbc23a7d60d7f83cbc801ac9ae4bac4714677b452956b"
+        }
+      },
+      "metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "pim_l1",
+        "cycles": 27577685,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.29351161999275865,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 0,
+        "walk_cycles": 0,
+        "mean_walk_cycles": null,
+        "merged_pim_waiters": 0,
+        "merged_pim_walk_path": 0,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 15237120,
+        "pim_l1_tag_misses_mpki": 1882.4341014267816,
+        "pim_l1_effective_misses": 0,
+        "pim_l1_effective_misses_mpki": 0.0,
+        "pim_stlb_tag_misses": 0,
+        "pim_stlb_tag_misses_mpki": 0.0,
+        "pim_stlb_effective_misses": 0,
+        "pim_stlb_effective_misses_mpki": 0.0,
+        "pte_references": {
+          "dram": 0,
+          "l1d": 0,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 0,
+          "l1d": 0,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "resource_audit": {
+        "status": "passed_sampled_resources",
+        "samples": 908,
+        "min_available": 44604276736,
+        "max_task_rss": 15794614272,
+        "min_disk_free": 57375354880,
+        "max_swap": 0
+      },
+      "observer_rows": 5480,
+      "histogram_families": 28,
+      "walk_rows": 541,
+      "raw_fields": 14808,
+      "derived_rates": 56,
+      "export_families": 27,
+      "simulator_seconds": 905.2700544218533,
+      "sender_total_seconds": 931.188000000082,
+      "baseline_seconds": 840.3112396488432,
+      "normalized_input_sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+      "config_sha256": "53a003ab77540e4f57a85a1f35b8b7b8334620f5cb46c0a21b2537dd0762f78d",
+      "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+      "baseline_metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "baseline",
+        "cycles": 29556527,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2738606941201177,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242724,
+        "walk_cycles": 9211162,
+        "mean_walk_cycles": 37.94911916415352,
+        "merged_pim_waiters": 691486,
+        "merged_pim_walk_path": 231139,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9788742,
+        "pim_l1_tag_misses_mpki": 1209.327074333509,
+        "pim_l1_effective_misses": 9788742,
+        "pim_l1_effective_misses_mpki": 1209.327074333509,
+        "pim_stlb_tag_misses": 242724,
+        "pim_stlb_tag_misses_mpki": 29.986764876480212,
+        "pim_stlb_effective_misses": 242724,
+        "pim_stlb_effective_misses_mpki": 29.986764876480212,
+        "pte_references": {
+          "dram": 67277,
+          "l1d": 176172,
+          "l2": 31,
+          "legacy_timer_oracle": 0,
+          "llc": 13,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29818,
+          "l1d": 154546,
+          "l2": 13,
+          "legacy_timer_oracle": 0,
+          "llc": 6,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "walker_pack": {
+        "raw_bytes": 69248,
+        "raw_sha256": "1056f4ef431f6a7b8917bc738ea9009fb4c2a95e80dd40c8fec9724414e33740",
+        "gzip_bytes": 11707,
+        "gzip_sha256": "869195b939f747f9ff102830df3c7704f9e5e7b38ed412ed458474d20268b3b0",
+        "lossless_verified": true
+      },
+      "measurement_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 0,
+        "oracle_forced_returns": 0,
+        "oracle_issued": 0,
+        "pte_cache_hit": "none",
+        "pte_reads_completed": 547,
+        "pte_reads_issued": 547,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": true
+      },
+      "whole_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 0,
+        "oracle_forced_returns": 0,
+        "oracle_issued": 0,
+        "pte_cache_hit": "none",
+        "pte_reads_completed": 1285,
+        "pte_reads_issued": 1285,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": true
+      },
+      "whole_pim_perfect_pwc_walks": 0,
+      "sender_transport_reconnects": 0,
+      "sender_ssh_exits": [
+        1
+      ]
+    },
+    {
+      "case": "layer-032-warm1--pim_stlb",
+      "acceptance": {
+        "status": "accepted",
+        "job": "layer-032-warm1--pim_stlb",
+        "at": 1794040496.8651898,
+        "walker_gzip_sha256": "9ca1d4a8d1b9bea3b9770e8b8a117dbc942f8e0b2402c4722a6bec1773434c05",
+        "walker_raw_sha256": "48e5cf17e1d40d7d6638b474005d0ebfe5276dbd14900a9d5ddbacdfb84f007f",
+        "walker_gzip_bytes": 11712,
+        "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pim_stlb\\walk-events.bin.gz",
+        "audit_sha256": "6da62c4562f7be3a886062c94fe7a85b08a721c72db554dba59aa4f307e4c282",
+        "paired": {
+          "baseline": "layer-032-warm1",
+          "case": "pim_stlb",
+          "baseline_cycles": 29556527,
+          "oracle_cycles": 27623567,
+          "speedup": 1.0699750325510098,
+          "cycle_reduction_fraction": 0.06539875270189899,
+          "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+          "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+          "oracle_output_sha256": "e91b32b2f1ee3707bfcea9f2afdd0a4d61003dc64b5dc6e661fd82a91994d6df"
+        }
+      },
+      "metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "pim_stlb",
+        "cycles": 27623567,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.29302410510561505,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 0,
+        "walk_cycles": 0,
+        "mean_walk_cycles": null,
+        "merged_pim_waiters": 244713,
+        "merged_pim_walk_path": 0,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9711818,
+        "pim_l1_tag_misses_mpki": 1199.8236799375763,
+        "pim_l1_effective_misses": 9711818,
+        "pim_l1_effective_misses_mpki": 1199.8236799375763,
+        "pim_stlb_tag_misses": 9406602,
+        "pim_stlb_tag_misses_mpki": 1162.1164881125414,
+        "pim_stlb_effective_misses": 0,
+        "pim_stlb_effective_misses_mpki": 0.0,
+        "pte_references": {
+          "dram": 0,
+          "l1d": 0,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 0,
+          "l1d": 0,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "resource_audit": {
+        "status": "passed_sampled_resources",
+        "samples": 949,
+        "min_available": 43648393216,
+        "max_task_rss": 16882761728,
+        "min_disk_free": 57373368320,
+        "max_swap": 0
+      },
+      "observer_rows": 5480,
+      "histogram_families": 34,
+      "walk_rows": 541,
+      "raw_fields": 14813,
+      "derived_rates": 56,
+      "export_families": 27,
+      "simulator_seconds": 946.2887881472707,
+      "sender_total_seconds": 972.561999999918,
+      "baseline_seconds": 840.3112396488432,
+      "normalized_input_sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+      "config_sha256": "d1e34fe92e6639b26fae000022059de3686b7286775dcb5520f1cf6a56f2541e",
+      "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+      "baseline_metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "baseline",
+        "cycles": 29556527,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2738606941201177,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242724,
+        "walk_cycles": 9211162,
+        "mean_walk_cycles": 37.94911916415352,
+        "merged_pim_waiters": 691486,
+        "merged_pim_walk_path": 231139,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9788742,
+        "pim_l1_tag_misses_mpki": 1209.327074333509,
+        "pim_l1_effective_misses": 9788742,
+        "pim_l1_effective_misses_mpki": 1209.327074333509,
+        "pim_stlb_tag_misses": 242724,
+        "pim_stlb_tag_misses_mpki": 29.986764876480212,
+        "pim_stlb_effective_misses": 242724,
+        "pim_stlb_effective_misses_mpki": 29.986764876480212,
+        "pte_references": {
+          "dram": 67277,
+          "l1d": 176172,
+          "l2": 31,
+          "legacy_timer_oracle": 0,
+          "llc": 13,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29818,
+          "l1d": 154546,
+          "l2": 13,
+          "legacy_timer_oracle": 0,
+          "llc": 6,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "walker_pack": {
+        "raw_bytes": 69248,
+        "raw_sha256": "48e5cf17e1d40d7d6638b474005d0ebfe5276dbd14900a9d5ddbacdfb84f007f",
+        "gzip_bytes": 11712,
+        "gzip_sha256": "9ca1d4a8d1b9bea3b9770e8b8a117dbc942f8e0b2402c4722a6bec1773434c05",
+        "lossless_verified": true
+      },
+      "measurement_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 0,
+        "oracle_forced_returns": 0,
+        "oracle_issued": 0,
+        "pte_cache_hit": "none",
+        "pte_reads_completed": 547,
+        "pte_reads_issued": 547,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": true
+      },
+      "whole_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 0,
+        "oracle_forced_returns": 0,
+        "oracle_issued": 0,
+        "pte_cache_hit": "none",
+        "pte_reads_completed": 1285,
+        "pte_reads_issued": 1285,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": true
+      },
+      "whole_pim_perfect_pwc_walks": 0,
+      "sender_transport_reconnects": 0,
+      "sender_ssh_exits": [
+        1
+      ]
+    },
+    {
+      "case": "layer-032-warm1--pim_pwc",
+      "acceptance": {
+        "status": "accepted",
+        "job": "layer-032-warm1--pim_pwc",
+        "at": 1794041515.0507536,
+        "walker_gzip_sha256": "523d72761fbe23b09bf5893d6ed250ddc714bf15d73e630ea20c04ff96485bbf",
+        "walker_raw_sha256": "6d573e75b0e1a482e79c6c1490bcaafa5a3c446bdaa3ce14b018eabc756973fc",
+        "walker_gzip_bytes": 3768922,
+        "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pim_pwc\\walk-events.bin.gz",
+        "audit_sha256": "7910f25fe5dfbd7e10eef5888d63c8f62022576ed911852e118baa7a7f816b51",
+        "paired": {
+          "baseline": "layer-032-warm1",
+          "case": "pim_pwc",
+          "baseline_cycles": 29556527,
+          "oracle_cycles": 29547763,
+          "speedup": 1.0002966045179122,
+          "cycle_reduction_fraction": 0.00029651656975804297,
+          "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+          "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+          "oracle_output_sha256": "ffe7dbb7ebe0cec8d62c08d0366d0761381310a2ca5778a6639f5f32cef23568"
+        }
+      },
+      "metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "pim_pwc",
+        "cycles": 29547763,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2739419224392723,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242724,
+        "walk_cycles": 9184596,
+        "mean_walk_cycles": 37.83966974835616,
+        "merged_pim_waiters": 688919,
+        "merged_pim_walk_path": 230812,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9808666,
+        "pim_l1_tag_misses_mpki": 1211.7885379852246,
+        "pim_l1_effective_misses": 9808666,
+        "pim_l1_effective_misses_mpki": 1211.7885379852246,
+        "pim_stlb_tag_misses": 242724,
+        "pim_stlb_tag_misses_mpki": 29.986764876480212,
+        "pim_stlb_effective_misses": 242724,
+        "pim_stlb_effective_misses_mpki": 29.986764876480212,
+        "pte_references": {
+          "dram": 67213,
+          "l1d": 175501,
+          "l2": 6,
+          "legacy_timer_oracle": 0,
+          "llc": 4,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29760,
+          "l1d": 154236,
+          "l2": 4,
+          "legacy_timer_oracle": 0,
+          "llc": 3,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "resource_audit": {
+        "status": "passed_sampled_resources",
+        "samples": 994,
+        "min_available": 43787395072,
+        "max_task_rss": 16736432128,
+        "min_disk_free": 57336774656,
+        "max_swap": 0
+      },
+      "observer_rows": 5480,
+      "histogram_families": 45,
+      "walk_rows": 243727,
+      "raw_fields": 14816,
+      "derived_rates": 56,
+      "export_families": 27,
+      "simulator_seconds": 991.3244708399288,
+      "sender_total_seconds": 1018.2029999997467,
+      "baseline_seconds": 840.3112396488432,
+      "normalized_input_sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+      "config_sha256": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a",
+      "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+      "baseline_metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "baseline",
+        "cycles": 29556527,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2738606941201177,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242724,
+        "walk_cycles": 9211162,
+        "mean_walk_cycles": 37.94911916415352,
+        "merged_pim_waiters": 691486,
+        "merged_pim_walk_path": 231139,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9788742,
+        "pim_l1_tag_misses_mpki": 1209.327074333509,
+        "pim_l1_effective_misses": 9788742,
+        "pim_l1_effective_misses_mpki": 1209.327074333509,
+        "pim_stlb_tag_misses": 242724,
+        "pim_stlb_tag_misses_mpki": 29.986764876480212,
+        "pim_stlb_effective_misses": 242724,
+        "pim_stlb_effective_misses_mpki": 29.986764876480212,
+        "pte_references": {
+          "dram": 67277,
+          "l1d": 176172,
+          "l2": 31,
+          "legacy_timer_oracle": 0,
+          "llc": 13,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29818,
+          "l1d": 154546,
+          "l2": 13,
+          "legacy_timer_oracle": 0,
+          "llc": 6,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "walker_pack": {
+        "raw_bytes": 31197056,
+        "raw_sha256": "6d573e75b0e1a482e79c6c1490bcaafa5a3c446bdaa3ce14b018eabc756973fc",
+        "gzip_bytes": 3768922,
+        "gzip_sha256": "523d72761fbe23b09bf5893d6ed250ddc714bf15d73e630ea20c04ff96485bbf",
+        "lossless_verified": true
+      },
+      "measurement_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 0,
+        "oracle_forced_returns": 0,
+        "oracle_issued": 0,
+        "pte_cache_hit": "none",
+        "pte_reads_completed": 185018,
+        "pte_reads_issued": 185018,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": false
+      },
+      "whole_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 0,
+        "oracle_forced_returns": 0,
+        "oracle_issued": 0,
+        "pte_cache_hit": "none",
+        "pte_reads_completed": 370405,
+        "pte_reads_issued": 370405,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": false
+      },
+      "whole_pim_perfect_pwc_walks": 485434,
+      "sender_transport_reconnects": 0,
+      "sender_ssh_exits": [
+        1
+      ]
+    },
+    {
+      "case": "layer-032-warm1--pte_l1d",
+      "acceptance": {
+        "status": "accepted",
+        "job": "layer-032-warm1--pte_l1d",
+        "at": 1794042470.6369295,
+        "walker_gzip_sha256": "757fa02a7cf5ad1e57fc01ca3adc883874aef3ea93fedd085a383aed431f5676",
+        "walker_raw_sha256": "080650db4d3cfe126cfbb13442764f783e1e4621fc1315eef7b41e4bec0d270e",
+        "walker_gzip_bytes": 3726179,
+        "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pte_l1d\\walk-events.bin.gz",
+        "audit_sha256": "4fab2f97f7effb570851af7c8659febc1a71a75b62877dc3a62bcfa96b4dad70",
+        "paired": {
+          "baseline": "layer-032-warm1",
+          "case": "pte_l1d",
+          "baseline_cycles": 29556527,
+          "oracle_cycles": 27764788,
+          "speedup": 1.0645327815937222,
+          "cycle_reduction_fraction": 0.06062075561178082,
+          "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+          "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+          "oracle_output_sha256": "ea934b6995858120f74e44496dd21d5461d828b5de1e11957de78d1004c08dd8"
+        }
+      },
+      "metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "pte_l1d",
+        "cycles": 27764788,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2915336864808764,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242724,
+        "walk_cycles": 1692466,
+        "mean_walk_cycles": 6.972800382327252,
+        "merged_pim_waiters": 449478,
+        "merged_pim_walk_path": 117041,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9470338,
+        "pim_l1_tag_misses_mpki": 1169.9906021110226,
+        "pim_l1_effective_misses": 9470338,
+        "pim_l1_effective_misses_mpki": 1169.9906021110226,
+        "pim_stlb_tag_misses": 242724,
+        "pim_stlb_tag_misses_mpki": 29.986764876480212,
+        "pim_stlb_effective_misses": 242724,
+        "pim_stlb_effective_misses_mpki": 29.986764876480212,
+        "pte_references": {
+          "dram": 0,
+          "l1d": 243789,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 0,
+          "l1d": 201620,
+          "l2": 0,
+          "legacy_timer_oracle": 0,
+          "llc": 0,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "resource_audit": {
+        "status": "passed_sampled_resources",
+        "samples": 931,
+        "min_available": 44245864448,
+        "max_task_rss": 16245604352,
+        "min_disk_free": 57336614912,
+        "max_swap": 0
+      },
+      "observer_rows": 5480,
+      "histogram_families": 45,
+      "walk_rows": 243727,
+      "raw_fields": 14815,
+      "derived_rates": 56,
+      "export_families": 27,
+      "simulator_seconds": 928.2962680389173,
+      "sender_total_seconds": 955.5469999997877,
+      "baseline_seconds": 840.3112396488432,
+      "normalized_input_sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+      "config_sha256": "f8a0aa9eb71b988536eec826f973d68d1073dc1d436a93d2d23dc539a71e0a9b",
+      "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+      "baseline_metrics": {
+        "model": "qwen32b",
+        "unit": "layer-032",
+        "warmup_layers": 1,
+        "case": "baseline",
+        "cycles": 29556527,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2738606941201177,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242724,
+        "walk_cycles": 9211162,
+        "mean_walk_cycles": 37.94911916415352,
+        "merged_pim_waiters": 691486,
+        "merged_pim_walk_path": 231139,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 9788742,
+        "pim_l1_tag_misses_mpki": 1209.327074333509,
+        "pim_l1_effective_misses": 9788742,
+        "pim_l1_effective_misses_mpki": 1209.327074333509,
+        "pim_stlb_tag_misses": 242724,
+        "pim_stlb_tag_misses_mpki": 29.986764876480212,
+        "pim_stlb_effective_misses": 242724,
+        "pim_stlb_effective_misses_mpki": 29.986764876480212,
+        "pte_references": {
+          "dram": 67277,
+          "l1d": 176172,
+          "l2": 31,
+          "legacy_timer_oracle": 0,
+          "llc": 13,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29818,
+          "l1d": 154546,
+          "l2": 13,
+          "legacy_timer_oracle": 0,
+          "llc": 6,
+          "unattributed_or_fixed_backing": 0
+        }
+      },
+      "walker_pack": {
+        "raw_bytes": 31197056,
+        "raw_sha256": "080650db4d3cfe126cfbb13442764f783e1e4621fc1315eef7b41e4bec0d270e",
+        "gzip_bytes": 3726179,
+        "gzip_sha256": "757fa02a7cf5ad1e57fc01ca3adc883874aef3ea93fedd085a383aed431f5676",
+        "lossless_verified": true
+      },
+      "measurement_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 29837,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 171783
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 201620,
+        "oracle_forced_returns": 29837,
+        "oracle_issued": 201620,
+        "pte_cache_hit": "l1d",
+        "pte_reads_completed": 202708,
+        "pte_reads_issued": 202708,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          201620,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": false
+      },
+      "whole_stage524": {
+        "cache_levels": [
+          {
+            "forced_hits": 59680,
+            "forwarded_reads": 0,
+            "level": 1,
+            "merged_with_older": 0,
+            "natural_hits": 340096
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 2,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          },
+          {
+            "forced_hits": 0,
+            "forwarded_reads": 0,
+            "level": 3,
+            "merged_with_older": 0,
+            "natural_hits": 0
+          }
+        ],
+        "definition": "PIM-bearing at physical issue; older in-flight reads never upgraded; real upper lookups and fills; complete walk fills L1 TLB and STLB",
+        "oracle_completed": 399776,
+        "oracle_forced_returns": 59680,
+        "oracle_issued": 399776,
+        "pte_cache_hit": "l1d",
+        "pte_reads_completed": 401956,
+        "pte_reads_issued": 401956,
+        "return_levels_dram_l1d_l2_llc": [
+          0,
+          399776,
+          0,
+          0
+        ],
+        "tlb_normal_lookup": false
+      },
+      "whole_pim_perfect_pwc_walks": 0,
+      "sender_transport_reconnects": 0,
+      "sender_ssh_exits": [
+        1
+      ]
+    }
+  ],
+  "server": {
+    "at": 1794042980.3024688,
+    "unit": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "InvocationID": "e1bf1215bad84566bf6cbf8e6d3544f4",
+      "RuntimeMaxUSec": "2d",
+      "MainPID": "3974496",
+      "ExecMainStartTimestampMonotonic": "2233783502720",
+      "ControlGroup": "/system.slice/pim-qwen32b-oracle-20261107.service",
+      "LimitAS": "137438953472",
+      "User": "xfy"
+    },
+    "window": {
+      "start_utc": 1794022979.6971943,
+      "deadline_utc": 1794195779.6971943,
+      "start_monotonic": 2233783.50272,
+      "deadline_monotonic": 2406583.50272,
+      "unit": "pim-qwen32b-oracle-20261107.service",
+      "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+      "controller": {
+        "pid": 3974496,
+        "start_ticks": 223378350,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+        "pgid": 3974496,
+        "sid": 3974496,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+      }
+    },
+    "active": {
+      "status": "running",
+      "job": "layer-032-warm1--pte_l2",
+      "started": 1794042496.2635155,
+      "simulator": {
+        "pid": 4166432,
+        "start_ticks": 225330007,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pte_l2/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pte_l2/output.json ",
+        "pgid": 4166432,
+        "sid": 4166432,
+        "affinity": [
+          6
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+      }
+    },
+    "identities": [
+      {
+        "pid": 3974496,
+        "start_ticks": 223378350,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+        "pgid": 3974496,
+        "sid": 3974496,
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "affinity": [
+          2
+        ],
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "VmSwap_kB": 0
+      },
+      {
+        "pid": 4166432,
+        "start_ticks": 225330007,
+        "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pte_l2/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pte_l2/output.json ",
+        "pgid": 4166432,
+        "sid": 4166432,
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+        "affinity": [
+          6
+        ],
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "VmSwap_kB": 0,
+        "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+      }
+    ],
+    "controls": {
+      "memory.high": "max",
+      "memory.max": "max",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0"
+    },
+    "resources": {
+      "samples": 20041,
+      "min_available": 40150978560,
+      "min_disk_free": 37925576704,
+      "max_rss": 16924565504,
+      "max_swap": 0,
+      "violations": []
+    },
+    "current": {
+      "at": 1794042979.9021702,
+      "available": 49739116544,
+      "rss": 10803658752,
+      "swap": 0,
+      "cgroup_current": 10844823552,
+      "disk_free": 57370021888,
+      "pids": [
+        3974496,
+        4166432
+      ],
+      "active": "layer-032-warm1--pte_l2"
+    },
+    "accepted": {
+      "jobs": [
+        "layer-001-warm1--pim_l1",
+        "layer-001-warm1--pim_stlb",
+        "layer-001-warm1--pim_pwc",
+        "layer-001-warm1--pte_l1d",
+        "layer-001-warm1--pte_l2",
+        "layer-001-warm1--pte_llc",
+        "layer-011-warm1--pim_l1",
+        "layer-011-warm1--pim_stlb",
+        "layer-011-warm1--pim_pwc",
+        "layer-011-warm1--pte_l1d",
+        "layer-011-warm1--pte_l2",
+        "layer-011-warm1--pte_llc",
+        "layer-032-warm1--pim_l1",
+        "layer-032-warm1--pim_stlb",
+        "layer-032-warm1--pim_pwc",
+        "layer-032-warm1--pte_l1d"
+      ],
+      "total": 66
+    },
+    "cases": {
+      "layer-032-warm1--pim_l1": {
+        "archive": {
+          "status": "accepted",
+          "job": "layer-032-warm1--pim_l1",
+          "at": 1794039524.2918425,
+          "walker_gzip_sha256": "869195b939f747f9ff102830df3c7704f9e5e7b38ed412ed458474d20268b3b0",
+          "walker_raw_sha256": "1056f4ef431f6a7b8917bc738ea9009fb4c2a95e80dd40c8fec9724414e33740",
+          "walker_gzip_bytes": 11707,
+          "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pim_l1\\walk-events.bin.gz",
+          "audit_sha256": "4b0c3da327a846598294bdfc7a5e306a9aeed046891d10551f36497d106136fc",
+          "paired": {
+            "baseline": "layer-032-warm1",
+            "case": "pim_l1",
+            "baseline_cycles": 29556527,
+            "oracle_cycles": 27577685,
+            "speedup": 1.071755189023299,
+            "cycle_reduction_fraction": 0.06695110017492922,
+            "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+            "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+            "oracle_output_sha256": "81f3befdfeda700b1cdfbc23a7d60d7f83cbc801ac9ae4bac4714677b452956b"
+          }
+        },
+        "files": {
+          "result.json": {
+            "sha256": "82b2c9494b07ad1e3f231d0d666b8d02d9c3ee2567a6dc9f1f04641e5c9e7c8e",
+            "bytes": 5395
+          },
+          "producer.json": {
+            "sha256": "5dea2c003d9912e92cae90d3f18d2dfbfd659489246b9aa0f2a07ad83dbe6f0c",
+            "bytes": 386
+          },
+          "output.json": {
+            "sha256": "81f3befdfeda700b1cdfbc23a7d60d7f83cbc801ac9ae4bac4714677b452956b",
+            "bytes": 350202
+          },
+          "observer.json": {
+            "sha256": "48340f4e11eb446c8a713704c81bdf89b2b071ff33e730196366d103ce1bbad0",
+            "bytes": 468257
+          },
+          "metrics.json": {
+            "sha256": "868b206a5d85b945550021de25f22291e372792030a75016032a3ef81ca67b8c",
+            "bytes": 1324
+          },
+          "job.json": {
+            "sha256": "a6266675754fab06ccb49416498c529f8690bfc24a12c5564f8b5387f8e60419",
+            "bytes": 2521
+          },
+          "config.json": {
+            "sha256": "53a003ab77540e4f57a85a1f35b8b7b8334620f5cb46c0a21b2537dd0762f78d",
+            "bytes": 4893
+          },
+          "launch.json": {
+            "sha256": "d8cb07cb77eaea0129df285d30e9675206c6f260c28586b912d99ff16ee7b2a7",
+            "bytes": 1999
+          },
+          "sha256.json": {
+            "sha256": "25353e8444d42e22078edb8db98de1847df8ca4cbe98bdd249fa460d60bdc4ca",
+            "bytes": 689
+          },
+          "walker-pack.json": {
+            "sha256": "cce9c05c035ed4327555c9cbf39bcdca7a402654ff3ee17407b90db38fc8a1c4",
+            "bytes": 246
+          },
+          "archive-location.json": {
+            "sha256": "ae2371c1ebf4c8dc74c2020a8cd99773244a2aed3f26098fdfe4665adf8027dd",
+            "bytes": 1028
+          },
+          "transport.json": {
+            "sha256": "742aa82a2ca28c0065004a357089eb2883552997b0f445b8ce7ff026a0d3703c",
+            "bytes": 156
+          }
+        },
+        "simulator_exited": true,
+        "launch": {
+          "pid": 4156550,
+          "start_ticks": 224942193,
+          "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pim_l1/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pim_l1/output.json ",
+          "pgid": 4156550,
+          "sid": 4156550,
+          "affinity": [
+            6
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+        }
+      },
+      "layer-032-warm1--pim_stlb": {
+        "archive": {
+          "status": "accepted",
+          "job": "layer-032-warm1--pim_stlb",
+          "at": 1794040496.8651898,
+          "walker_gzip_sha256": "9ca1d4a8d1b9bea3b9770e8b8a117dbc942f8e0b2402c4722a6bec1773434c05",
+          "walker_raw_sha256": "48e5cf17e1d40d7d6638b474005d0ebfe5276dbd14900a9d5ddbacdfb84f007f",
+          "walker_gzip_bytes": 11712,
+          "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pim_stlb\\walk-events.bin.gz",
+          "audit_sha256": "6da62c4562f7be3a886062c94fe7a85b08a721c72db554dba59aa4f307e4c282",
+          "paired": {
+            "baseline": "layer-032-warm1",
+            "case": "pim_stlb",
+            "baseline_cycles": 29556527,
+            "oracle_cycles": 27623567,
+            "speedup": 1.0699750325510098,
+            "cycle_reduction_fraction": 0.06539875270189899,
+            "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+            "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+            "oracle_output_sha256": "e91b32b2f1ee3707bfcea9f2afdd0a4d61003dc64b5dc6e661fd82a91994d6df"
+          }
+        },
+        "files": {
+          "result.json": {
+            "sha256": "f60bc03a8c9170fadceb53b7c4fdf1a20cbef3864812a376ee658b1f5dfc6bd0",
+            "bytes": 5446
+          },
+          "producer.json": {
+            "sha256": "17b51197ed30d6f58e1c77f31e1e7bf11ec1bf381bf2cbb6ade55ff006b07fa7",
+            "bytes": 386
+          },
+          "output.json": {
+            "sha256": "e91b32b2f1ee3707bfcea9f2afdd0a4d61003dc64b5dc6e661fd82a91994d6df",
+            "bytes": 352230
+          },
+          "observer.json": {
+            "sha256": "e8b88081a2f5f8134f25045156a366c023276bfe881d2aa4c71e2114e7e32e73",
+            "bytes": 568580
+          },
+          "metrics.json": {
+            "sha256": "0865766c3eed91d1add26c8f3cb7aac30b4e7a7fd79be9739e9d866c5693e3ac",
+            "bytes": 1372
+          },
+          "job.json": {
+            "sha256": "040f92fd97e3d0b785e15d72b9f8313542275e39997a56c5a2e4825b705b8a8c",
+            "bytes": 2525
+          },
+          "config.json": {
+            "sha256": "d1e34fe92e6639b26fae000022059de3686b7286775dcb5520f1cf6a56f2541e",
+            "bytes": 4893
+          },
+          "launch.json": {
+            "sha256": "57bd4d8d42a334e614c8d3e0b239666bd603656f4f09ead7cceb5677230cd134",
+            "bytes": 2003
+          },
+          "sha256.json": {
+            "sha256": "1197c0a23824c5cabd84fd8ca3e8f240b54f38851a7e255893714386c81946bf",
+            "bytes": 689
+          },
+          "walker-pack.json": {
+            "sha256": "083d21ee922270ed53dc95e61843749cc49da1d9f6bf80fee72bb7d4b375b2c9",
+            "bytes": 246
+          },
+          "archive-location.json": {
+            "sha256": "55ae71b6d3b231ec015e47912644148d2902845d3a59a76ef7db53f311e6bbcb",
+            "bytes": 1035
+          },
+          "transport.json": {
+            "sha256": "60dfe1fcb6d60b1f1f6ac29a552f4c76b46ca67fae46c0f0b470126e6d04ba63",
+            "bytes": 156
+          }
+        },
+        "simulator_exited": true,
+        "launch": {
+          "pid": 4158955,
+          "start_ticks": 225035322,
+          "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pim_stlb/output.json ",
+          "pgid": 4158955,
+          "sid": 4158955,
+          "affinity": [
+            6
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+        }
+      },
+      "layer-032-warm1--pim_pwc": {
+        "archive": {
+          "status": "accepted",
+          "job": "layer-032-warm1--pim_pwc",
+          "at": 1794041515.0507536,
+          "walker_gzip_sha256": "523d72761fbe23b09bf5893d6ed250ddc714bf15d73e630ea20c04ff96485bbf",
+          "walker_raw_sha256": "6d573e75b0e1a482e79c6c1490bcaafa5a3c446bdaa3ce14b018eabc756973fc",
+          "walker_gzip_bytes": 3768922,
+          "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pim_pwc\\walk-events.bin.gz",
+          "audit_sha256": "7910f25fe5dfbd7e10eef5888d63c8f62022576ed911852e118baa7a7f816b51",
+          "paired": {
+            "baseline": "layer-032-warm1",
+            "case": "pim_pwc",
+            "baseline_cycles": 29556527,
+            "oracle_cycles": 29547763,
+            "speedup": 1.0002966045179122,
+            "cycle_reduction_fraction": 0.00029651656975804297,
+            "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+            "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+            "oracle_output_sha256": "ffe7dbb7ebe0cec8d62c08d0366d0761381310a2ca5778a6639f5f32cef23568"
+          }
+        },
+        "files": {
+          "result.json": {
+            "sha256": "27360547c137a23e817d39471859bd4146fb12f3d2d563920b38818e39410249",
+            "bytes": 5509
+          },
+          "producer.json": {
+            "sha256": "a0e062621e81d525db2e375cc9b1aae2a5c7b0b511603427fbb3607943b436ff",
+            "bytes": 387
+          },
+          "output.json": {
+            "sha256": "ffe7dbb7ebe0cec8d62c08d0366d0761381310a2ca5778a6639f5f32cef23568",
+            "bytes": 354066
+          },
+          "observer.json": {
+            "sha256": "62b6ad79fb20f20ca6cd1d749c0763d033b0cd2666c6ffda7c238a56849f8f30",
+            "bytes": 805376
+          },
+          "metrics.json": {
+            "sha256": "c3134ccc89823fb6c033c4d5d908b7bff2e738765748c11737c6d2290694f8d4",
+            "bytes": 1436
+          },
+          "job.json": {
+            "sha256": "882d1d2961de55d4a36ef46e59123f7d0925187ac97280f82f4cd3dbf56aaf75",
+            "bytes": 2523
+          },
+          "config.json": {
+            "sha256": "7aa6bc5aaa1ba4ac9aec1eadc7fa3bfc7b0777b227b6ac807793d257c4c38c2a",
+            "bytes": 4894
+          },
+          "launch.json": {
+            "sha256": "a1bd89f869c53fa7cd65e765f02e01ae2d55ab9ebc1b754ceef62dbec30a001d",
+            "bytes": 2001
+          },
+          "sha256.json": {
+            "sha256": "2140d08b1a229f55813f029891b24f1f1f13b3e720726af32578d6234c242557",
+            "bytes": 689
+          },
+          "walker-pack.json": {
+            "sha256": "9a7b1c63d9272853385899e0bb9b47720d8d2e1bd2dedb15dbe995a38966fdf3",
+            "bytes": 251
+          },
+          "archive-location.json": {
+            "sha256": "124659660b0b38bc65b2e601117eec68a85301737318eee5ac4505a07e8fc41e",
+            "bytes": 1037
+          },
+          "transport.json": {
+            "sha256": "1e6c628afded630cf64ac91a15c9ccfdf6cf27f9f44a63b534ddde3be0b81008",
+            "bytes": 156
+          }
+        },
+        "simulator_exited": true,
+        "launch": {
+          "pid": 4161441,
+          "start_ticks": 225132552,
+          "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pim_pwc/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pim_pwc/output.json ",
+          "pgid": 4161441,
+          "sid": 4161441,
+          "affinity": [
+            6
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+        }
+      },
+      "layer-032-warm1--pte_l1d": {
+        "archive": {
+          "status": "accepted",
+          "job": "layer-032-warm1--pte_l1d",
+          "at": 1794042470.6369295,
+          "walker_gzip_sha256": "757fa02a7cf5ad1e57fc01ca3adc883874aef3ea93fedd085a383aed431f5676",
+          "walker_raw_sha256": "080650db4d3cfe126cfbb13442764f783e1e4621fc1315eef7b41e4bec0d270e",
+          "walker_gzip_bytes": 3726179,
+          "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pte_l1d\\walk-events.bin.gz",
+          "audit_sha256": "4fab2f97f7effb570851af7c8659febc1a71a75b62877dc3a62bcfa96b4dad70",
+          "paired": {
+            "baseline": "layer-032-warm1",
+            "case": "pte_l1d",
+            "baseline_cycles": 29556527,
+            "oracle_cycles": 27764788,
+            "speedup": 1.0645327815937222,
+            "cycle_reduction_fraction": 0.06062075561178082,
+            "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+            "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+            "oracle_output_sha256": "ea934b6995858120f74e44496dd21d5461d828b5de1e11957de78d1004c08dd8"
+          }
+        },
+        "files": {
+          "result.json": {
+            "sha256": "f79319df01cb52b111e49b05d655fcf4decd6c8b644e4e991e3a462d5b48677e",
+            "bytes": 5501
+          },
+          "producer.json": {
+            "sha256": "d82dee55d843c293b40218ef07f776f030d058e55fc74660e1aea282db0472f8",
+            "bytes": 386
+          },
+          "output.json": {
+            "sha256": "ea934b6995858120f74e44496dd21d5461d828b5de1e11957de78d1004c08dd8",
+            "bytes": 354294
+          },
+          "observer.json": {
+            "sha256": "0bda4d8828e25a65a48cd020dd79fa22779ea6987731838516cb69c6628379c9",
+            "bytes": 620259
+          },
+          "metrics.json": {
+            "sha256": "e21bd4c78db8b7213b6307f3034bc7d4cc106a6b920da1d8c0e7557bdd8728e9",
+            "bytes": 1428
+          },
+          "job.json": {
+            "sha256": "ba413dfe5ed805de7d2df0c25ef8a518a5fbe7c320772c7fb4ff4aa69797ad28",
+            "bytes": 2523
+          },
+          "config.json": {
+            "sha256": "f8a0aa9eb71b988536eec826f973d68d1073dc1d436a93d2d23dc539a71e0a9b",
+            "bytes": 4928
+          },
+          "launch.json": {
+            "sha256": "67a4f97cc95629d7b1a2d4a449a69bbaf1c42405d172007e7fad130f1d5c1174",
+            "bytes": 2001
+          },
+          "sha256.json": {
+            "sha256": "1445ed952c5d18731488f47bcb0d6c0d25c5a5c9732b8478b7f07eba32b26053",
+            "bytes": 689
+          },
+          "walker-pack.json": {
+            "sha256": "4e827b21ba32410701ec26bba56022164dd16eb1c58f140f7911370dbb367575",
+            "bytes": 251
+          },
+          "archive-location.json": {
+            "sha256": "bb760500c26d58d3235236231f5126876a053150ea5be261904a93a31eeca34e",
+            "bytes": 1034
+          },
+          "transport.json": {
+            "sha256": "f0ee1a6aad262dec50bd87609ba6649ed2725055c09e361d1fdd2a70e4f33da7",
+            "bytes": 156
+          }
+        },
+        "simulator_exited": true,
+        "launch": {
+          "pid": 4163995,
+          "start_ticks": 225234431,
+          "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pte_l1d/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/runs/layer-032-warm1--pte_l1d/output.json ",
+          "pgid": 4163995,
+          "sid": 4163995,
+          "affinity": [
+            6
+          ],
+          "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+        }
+      }
+    },
+    "pre_case": {
+      "job": "layer-032-warm1--pte_l2",
+      "evidence": {
+        "total_with_allowance": 8156700229,
+        "samples": [
+          {
+            "at": 1794042476.254872,
+            "available": 60403941376,
+            "rss": 127754240,
+            "swap": 0,
+            "cgroup_current": 150130688,
+            "disk_free": 57370271744,
+            "pids": [
+              3974496
+            ],
+            "active": null
+          },
+          {
+            "at": 1794042486.2559934,
+            "available": 60424036352,
+            "rss": 127754240,
+            "swap": 0,
+            "cgroup_current": 150085632,
+            "disk_free": 57370271744,
+            "pids": [
+              3974496
+            ],
+            "active": null
+          },
+          {
+            "at": 1794042496.2576492,
+            "available": 60430770176,
+            "rss": 127754240,
+            "swap": 0,
+            "cgroup_current": 150040576,
+            "disk_free": 57370263552,
+            "pids": [
+              3974496
+            ],
+            "active": null
+          }
+        ]
+      }
+    },
+    "failure": {}
+  },
+  "windows": {
+    "query_succeeded": true,
+    "rows": [
+      {
+        "pid": 35228,
+        "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\send.py",
+        "parent": 37004,
+        "creation_ticks": "639296199025304640",
+        "start_ticks": "639296199025304643",
+        "affinity": 4
+      },
+      {
+        "pid": 46376,
+        "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17741 pim-server",
+        "parent": 35228,
+        "creation_ticks": "639296392709657150",
+        "start_ticks": "639296392709657156",
+        "affinity": 4
+      }
+    ]
+  }
+}
