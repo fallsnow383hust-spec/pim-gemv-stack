@@ -1,6 +1,6 @@
 # 五级页表与六种 Oracle：1.7B/7B 代表层
 
-准备及合成门禁完成；正式结果 **0/168**，尚未启动受保护服务。用户已选定最右侧 CROSS 的 MSHR 参数并要求五级页表及尽量覆盖原 Oracle。启动需要本人 sudo 认证；服务启动后会先等待现有32B服务和工作进程退出，再执行三次50GiB启动准入。
+准备及合成门禁完成；本人认证后的独立受保护服务已启动并现场核验，当前 **等待现有32B队列退出，正式0/168**，尚未启动任何正式case。固定72小时窗口为北京时间2026-11-07 14:10:38.997187至2026-11-10 14:10:38.997187，等待和审核计入、不重置。用户已选定最右侧CROSS的MSHR参数并要求五级页表及尽量覆盖原Oracle；正式前还须通过三次50GiB准入。详见[启动记录](../../docs/change-log/2026-11-07-pt5-six-oracles-running.md)。
 
 本轮不是完整模型回放。SmolLM2-1.7B 固定选1/5/12/19/24层，Qwen2.5-7B选1/5/14/23/28层，均另含head_tail；保留前1层、前4层连续预热。24个窗口各跑新baseline和六种Oracle，共168项（24 baseline、144 Oracle），先84项warm1，再84项warm4。entry与全模型参考不运行，不能宣称新的全模型校准或全模型加速比。
 
@@ -27,7 +27,7 @@
 
 ## 运行、资源和交接
 
-独立目录 /dev/shm/pim-pt5-oracle-20261107-v1；唯一拟启动服务pim-pt5-oracle-20261107.service，system.slice/xfy。正式1路，模拟CPU8、输入CPU9；总RSS+任务RAM<8GiB、任务RAM<512MiB、每进程AS12GiB、swap.max/current及VmSwap=0、整机内存/磁盘保留32GiB。仅准备代码及小证据留服务器tmpfs，不新建持久大trace。原32B运行结束之前不启动正式case。
+独立目录 /dev/shm/pim-pt5-oracle-20261107-v1；唯一服务pim-pt5-oracle-20261107.service已启动，system.slice/xfy，InvocationID 3834a5c7d8e64fbe91e35177190feb7f。正式1路，模拟CPU8、输入CPU9；总RSS+任务RAM<8GiB、任务RAM<512MiB、每进程AS12GiB、swap.max/current及VmSwap=0、整机内存/磁盘保留32GiB。仅准备代码及小证据留服务器tmpfs，不新建持久大trace。原32B运行结束之前不启动正式case。
 
 服务实际启动起72小时绝对截止，等待、计算和本地审核均计入；单case2小时，不自动重试。服务等待Windows独立验收ACK才开始下一项，断开收集超过30分钟停止。Windows为一次有期限的收集/收尾进程，不创建聊天定时监测。
 
@@ -35,4 +35,4 @@
 
 验收检查两子进程退出0、producer完整、原始计数守恒、五级布局/PWC、Oracle服务层、同窗口输入SHA、小输出SHA及资源。输出与acceptance逐项本地保存；终态保存服务器工作进程和收集进程真实退出证据，并普通commit/push独立分支codex/pt5-oracle-20261107，独立ls-remote精确HEAD后才标记同步。正式前不再次prepare/build，不重跑旧case，不操作32B服务。
 
-当前发布状态以publication-prepared.json为准；服务启动及结果状态见handshake-verified.json、CHECKPOINT.json和RESULTS.md。本报告的“准备完成、未启动”是准备阶段快照。
+准备阶段提交01443d72已本地保存，两次GitHub预检失败；失败回执保留。最新启动阶段发布状态以publication-running.json为准，只有独立ls-remote精确HEAD后才算同步。服务启动身份见handshake-verified.json、identity-verification-running.json和windows-live-running.json；滚动结果状态见CHECKPOINT.json和RESULTS.md。此处“等待32B退出、0/168”为启动核验时快照。

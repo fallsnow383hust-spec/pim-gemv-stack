@@ -1,0 +1,32 @@
+{
+  "window": {
+    "started": 1794031838.9971867,
+    "deadline": 1794291038.9971867,
+    "identity": {
+      "pid": 4138526,
+      "start_ticks": 224264274,
+      "pgid": 4138526,
+      "sid": 4138526,
+      "command": "/usr/bin/python3 -B /dev/shm/pim-pt5-oracle-20261107-v1/controller.py ",
+      "affinity": [
+        9
+      ],
+      "cgroup": "0::/system.slice/pim-pt5-oracle-20261107.service\n"
+    },
+    "unit": "pim-pt5-oracle-20261107.service",
+    "invocation_id": "3834a5c7d8e64fbe91e35177190feb7f"
+  },
+  "unit": {
+    "ActiveState": "active",
+    "InvocationID": "3834a5c7d8e64fbe91e35177190feb7f",
+    "MainPID": "4138526",
+    "ControlGroup": "/system.slice/pim-pt5-oracle-20261107.service",
+    "LimitAS": "12884901888",
+    "User": "xfy"
+  },
+  "limits": {
+    "memory.max": "8589934592",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "queried_at": "2026-11-07T06:11:15.1866521Z",
+  "query_succeeded": true,
+  "processes": [
+    {
+      "pid": 52980,
+      "parent": 19956,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\pt5-oracle-20261107\\owner.py",
+      "creation_ticks": "639296286352023890",
+      "start_ticks": "639296286352023892",
+      "affinity": 268435455,
+      "rss": 20701184
+    },
+    {
+      "pid": 31732,
+      "parent": 52980,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\pt5-oracle-20261107\\collector.py",
+      "creation_ticks": "639296286353309190",
+      "start_ticks": "639296286353309192",
+      "affinity": 268435455,
+      "rss": 19972096
+    }
+  ]
+}
