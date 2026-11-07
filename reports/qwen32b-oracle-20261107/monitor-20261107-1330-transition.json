@@ -1,0 +1,206 @@
+{
+  "at": 1794029510.3340173,
+  "server": {
+    "unit": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "InvocationID": "e1bf1215bad84566bf6cbf8e6d3544f4",
+      "RuntimeMaxUSec": "2d",
+      "MainPID": "3974496",
+      "ExecMainStartTimestampMonotonic": "2233783502720",
+      "ControlGroup": "/system.slice/pim-qwen32b-oracle-20261107.service",
+      "LimitAS": "137438953472",
+      "User": "xfy"
+    },
+    "state": {
+      "active.json": {
+        "status": "validated",
+        "last_job": "layer-001-warm1--pte_l1d",
+        "ended": 1794029491.0752697
+      },
+      "completed.json": {
+        "jobs": [
+          "layer-001-warm1--pim_l1",
+          "layer-001-warm1--pim_stlb",
+          "layer-001-warm1--pim_pwc",
+          "layer-001-warm1--pte_l1d"
+        ],
+        "total": 66
+      },
+      "pre-case.json": {
+        "job": "layer-001-warm1--pte_l1d",
+        "evidence": {
+          "total_with_allowance": 8122961175,
+          "samples": [
+            {
+              "at": 1794027927.574604,
+              "available": 58316759040,
+              "rss": 100876288,
+              "swap": 0,
+              "cgroup_current": 104308736,
+              "disk_free": 57312407552,
+              "pids": [
+                3974496
+              ],
+              "active": null
+            },
+            {
+              "at": 1794027937.5754538,
+              "available": 58634133504,
+              "rss": 100876288,
+              "swap": 0,
+              "cgroup_current": 104263680,
+              "disk_free": 57340473344,
+              "pids": [
+                3974496
+              ],
+              "active": null
+            },
+            {
+              "at": 1794027947.5766413,
+              "available": 58652614656,
+              "rss": 100876288,
+              "swap": 0,
+              "cgroup_current": 104218624,
+              "disk_free": 57340469248,
+              "pids": [
+                3974496
+              ],
+              "active": null
+            }
+          ]
+        }
+      },
+      "resources-current.json": {
+        "at": 1794029513.494311,
+        "available": 60429914112,
+        "rss": 129847296,
+        "swap": 0,
+        "cgroup_current": 134946816,
+        "disk_free": 57398964224,
+        "pids": [
+          3974496
+        ],
+        "active": null
+      }
+    }
+  },
+  "windows": {
+    "query_succeeded": true,
+    "rows": [
+      {
+        "pid": 35228,
+        "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\send.py",
+        "parent": 37004,
+        "creation_ticks": "639296199025304640",
+        "start_ticks": "639296199025304643",
+        "affinity": 4
+      },
+      {
+        "pid": 19776,
+        "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17741 pim-server",
+        "parent": 35228,
+        "creation_ticks": "639296262938182790",
+        "start_ticks": "639296262938182796",
+        "affinity": 4
+      }
+    ]
+  },
+  "local_accepted": [
+    {
+      "status": "accepted",
+      "job": "layer-001-warm1--pim_l1",
+      "at": 1794024636.4852767,
+      "walker_gzip_sha256": "97f583d7488d945b1866fd6c9f9f3f226e81b51fc46281423807caab30c97686",
+      "walker_raw_sha256": "0f3e9a8870d6380b1f16bb8aac969dd21c1b369fbaec8e094f1b6add9e265af2",
+      "walker_gzip_bytes": 13927,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_l1\\walk-events.bin.gz",
+      "audit_sha256": "de78dfb619855479acbd712fddf70e01f19c50a6916c6f11a4e9c971bbb81017",
+      "paired": {
+        "baseline": "layer-001-warm1",
+        "case": "pim_l1",
+        "baseline_cycles": 29643679,
+        "oracle_cycles": 27843622,
+        "speedup": 1.0646488089803834,
+        "cycle_reduction_fraction": 0.06072313089073733,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+        "oracle_output_sha256": "1a4acd8af6a284cf97468143e1dff9c7867bdd5799ac32d67788faeb7797aa14"
+      }
+    },
+    {
+      "status": "accepted",
+      "job": "layer-001-warm1--pim_pwc",
+      "at": 1794027922.693441,
+      "walker_gzip_sha256": "f2d7708b6a6b9e342554d9f59b5bbd1a4b9b85960bff8a83540663bdd92bd096",
+      "walker_raw_sha256": "bdb0454cfda9ea4fd071315bae1cce330912a516a6db91d33b3d6b1dfb044556",
+      "walker_gzip_bytes": 3763726,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_pwc\\walk-events.bin.gz",
+      "audit_sha256": "ff105fe7a600bdde4a76f22ba4a95bc6253a853f72a73f03f3699a93aca895cc",
+      "paired": {
+        "baseline": "layer-001-warm1",
+        "case": "pim_pwc",
+        "baseline_cycles": 29643679,
+        "oracle_cycles": 29640207,
+        "speedup": 1.0001171381832792,
+        "cycle_reduction_fraction": 0.00011712446353229211,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+        "oracle_output_sha256": "0b3fd3622bfbe2ae26245436704c34c39dd235c42a2a168482f3d732a831ac9f"
+      }
+    },
+    {
+      "status": "accepted",
+      "job": "layer-001-warm1--pim_stlb",
+      "at": 1794026241.9818118,
+      "walker_gzip_sha256": "69d4fc6c41f4aee2220c31a2160a48d4f1873f78e19f42ec20572cf9f1c9a14d",
+      "walker_raw_sha256": "f335fca0bbc48a9b147c27887763e2827426ecd99751bb53978e07c2daa10146",
+      "walker_gzip_bytes": 13951,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pim_stlb\\walk-events.bin.gz",
+      "audit_sha256": "d6ae3c556900c77c42b745777ce4ef1ccbed6c4f811e92d5afb717e7259de17c",
+      "paired": {
+        "baseline": "layer-001-warm1",
+        "case": "pim_stlb",
+        "baseline_cycles": 29643679,
+        "oracle_cycles": 27886594,
+        "speedup": 1.0630082325579093,
+        "cycle_reduction_fraction": 0.05927351325049768,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+        "oracle_output_sha256": "617a55890b4952d9d73d49fa443a65877c370c897ab479b5129883dc46c444db"
+      }
+    },
+    {
+      "status": "accepted",
+      "job": "layer-001-warm1--pte_l1d",
+      "at": 1794029493.464706,
+      "walker_gzip_sha256": "bac57ff473cf702e55946a7438bda687be7930ecaa0701625ccd19e0e2d32253",
+      "walker_raw_sha256": "d5e64a9a4e1f8de42f7868f85d069be8241548a9469876b2f10683f210dde38d",
+      "walker_gzip_bytes": 3730258,
+      "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-001-warm1--pte_l1d\\walk-events.bin.gz",
+      "audit_sha256": "76f96d293276d036c67f3479b63dfe32342de59c0a36b625eacc2737e32db00f",
+      "paired": {
+        "baseline": "layer-001-warm1",
+        "case": "pte_l1d",
+        "baseline_cycles": 29643679,
+        "oracle_cycles": 27935326,
+        "speedup": 1.061153859453797,
+        "cycle_reduction_fraction": 0.05762958774449012,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "baseline_output_sha256": "cfa75016ce0b2345c039151db70537bfce57cde329d88d8037aec46b5451955f",
+        "oracle_output_sha256": "9f9a0e24a43c933b0bfe4bd6c0973fc09d558a0c737a1f98e9e08fdaa9b5c368"
+      }
+    }
+  ],
+  "progress": {
+    "job": "layer-001-warm1--pte_l1d",
+    "emitted": 27100000,
+    "expected": 27121568,
+    "seconds": 1561.4529999997467,
+    "plain_bytes": 9864805162,
+    "wire_bytes": 594964113,
+    "at": 1794029484.487211
+  },
+  "events": {},
+  "preceding_readonly_probe_error": "KeyError: simulator; active state may be transitioning; no workload action"
+}

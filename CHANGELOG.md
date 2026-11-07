@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-07 — 32B第四项Oracle验收：第1层PTE L1D，周期减少5.76%
+
+同64GiB布局layer-001-warm1的PTE L1D Oracle为27,935,326周期，较baseline减少1,708,353（5.762959%），累计4/66。已有audit、两端摘要和1545资源样本通过复核；PTE L2项按原队列运行。[结果与边界](docs/change-log/2026-11-07-qwen32b-fourth-oracle-accepted.md)
+
 ## 2026-11-07 — 32B第三项Oracle验收：第1层PWC，周期减少0.0117%
 
 同64GiB布局layer-001-warm1的PWC Oracle为29,640,207周期，较baseline减少3,472（0.011712%），累计3/66。已有audit、两端摘要和1655资源样本通过复核；PTE L1D项按原队列运行，资源与截止不变。[结果与边界](docs/change-log/2026-11-07-qwen32b-third-oracle-accepted.md)
