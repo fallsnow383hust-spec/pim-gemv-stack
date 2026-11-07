@@ -1,6 +1,6 @@
 {
   "status": "running",
-  "accepted": 9,
+  "accepted": 12,
   "planned": 66,
   "accepted_jobs": [
     "layer-001-warm1--pim_l1",
@@ -11,36 +11,40 @@
     "layer-001-warm1--pte_llc",
     "layer-011-warm1--pim_l1",
     "layer-011-warm1--pim_stlb",
-    "layer-011-warm1--pim_pwc"
+    "layer-011-warm1--pim_pwc",
+    "layer-011-warm1--pte_l1d",
+    "layer-011-warm1--pte_l2",
+    "layer-011-warm1--pte_llc"
   ],
   "last": {
     "status": "accepted",
-    "job": "layer-011-warm1--pim_pwc",
-    "at": 1794035667.324045,
-    "walker_gzip_sha256": "6183552b1cf6681406b4def9d3d7db4efd29c587f302eea7d34a548875602f23",
-    "walker_raw_sha256": "c79ce46bdbfb0018cb592e2aea2056b6a272c860f81dff8d148a592aedb7cbf6",
-    "walker_gzip_bytes": 3771323,
-    "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-011-warm1--pim_pwc\\walk-events.bin.gz",
-    "audit_sha256": "a871c22f514eba91d420aef5c7ba782a66f0be525062743cd48d284811e333ca",
+    "job": "layer-011-warm1--pte_llc",
+    "at": 1794038593.084341,
+    "walker_gzip_sha256": "7b30a39ff0ffd696a522fe24070eb1a91d4b6d158631f7ad0b92a457e995aa7c",
+    "walker_raw_sha256": "f740e625b9f5a34ea27bcc11adba530bf4a012cc8e65952553fc07a205926747",
+    "walker_gzip_bytes": 3753028,
+    "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-011-warm1--pte_llc\\walk-events.bin.gz",
+    "audit_sha256": "8ffd36d5d01d168fc726d538a879f490533c81a273db57bb9bd07a6dc1f7d69d",
     "paired": {
       "baseline": "layer-011-warm1",
-      "case": "pim_pwc",
+      "case": "pte_llc",
       "baseline_cycles": 29559280,
-      "oracle_cycles": 29547734,
-      "speedup": 1.0003907575450626,
-      "cycle_reduction_fraction": 0.00039060491324549584,
+      "oracle_cycles": 28527883,
+      "speedup": 1.0361539971262501,
+      "cycle_reduction_fraction": 0.034892493998500695,
       "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
       "baseline_output_sha256": "d9a566561adb2e0526a51ab007074e967db9f8395f542e129b9ae39d3f47a563",
-      "oracle_output_sha256": "f499b04cd9c7cf828f579df7ed5cbdc8e23988e3830d52069450ae9f3d8fe735"
+      "oracle_output_sha256": "1094cab5e7e532c0e55cc4c4f8e66aaffc0ac08151bc57fca73d99c18a6fb2d3"
     }
   },
-  "updated_at": 1794036069.2443635,
-  "latest_verification": "hourly-1515-verification.json",
-  "current_case": "layer-011-warm1--pte_l1d",
+  "updated_at": 1794039434.2839634,
+  "latest_verification": "hourly-1613-verification.json",
+  "last_reviewed_accepted": 12,
   "monitor_interval_seconds": 3600,
   "publication": {
-    "status": "prior_fifth_result_unsynced_new_stage_pending_commit",
-    "commit": "f3071dff48360eceae9bac7dafe01b22c7d25ca4",
-    "receipt": "publication-fifth-accepted.json"
-  }
+    "status": "prior_results_unsynced_new_stage_pending_commit",
+    "commit": "e24113957b95c16402d8d3cfa1c31481c9174c37",
+    "receipt": "publication-nine-accepted.json"
+  },
+  "current_case": "layer-032-warm1--pim_l1"
 }

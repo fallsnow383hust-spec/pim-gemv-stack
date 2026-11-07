@@ -1,0 +1,239 @@
+{
+  "status": "validated",
+  "job": "layer-011-warm1--pte_l2",
+  "started_utc": 1794036634.5108376,
+  "transport": {
+    "normalized_plain_sha256": "e5f61381c23b5e4b211b8cfe9faaafc7f877785c0ef1a3574a6a72124a0c07ea",
+    "plain_bytes": 5858559843,
+    "emitted": 16188743,
+    "counts": {
+      "warm_cpu": 7618211,
+      "warm_pim": 476160,
+      "measured_cpu": 7618211,
+      "measured_pim": 476160,
+      "lookahead": 1
+    },
+    "sender_seconds": 962.8280000002123
+  },
+  "server": {
+    "status": "validated",
+    "job": {
+      "name": "layer-011-warm1--pte_l2",
+      "unit": "layer-011",
+      "case": "pte_l2",
+      "begin": 616890189,
+      "end": 624984560,
+      "warmup_begin": 608795818,
+      "warmup_layers": 1,
+      "expected_pim": 476160,
+      "producer_result": "producer.json",
+      "bands": [
+        {
+          "begin": 1,
+          "end": 331731,
+          "base": 133370012424128,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 517
+        },
+        {
+          "begin": 359625,
+          "end": 426011,
+          "base": 133370064857024,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 518
+        },
+        {
+          "begin": 436237,
+          "end": 502623,
+          "base": 133369949489088,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 519
+        },
+        {
+          "begin": 2244715,
+          "end": 2576445,
+          "base": 133369959974848,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 520
+        },
+        {
+          "begin": 2608717,
+          "end": 4399839,
+          "base": 133369383233472,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 521
+        },
+        {
+          "begin": 4408768,
+          "end": 6199890,
+          "base": 133369666348992,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 522
+        },
+        {
+          "begin": 6294210,
+          "end": 8062100,
+          "base": 133369100117952,
+          "ldm": 27648,
+          "m": 27648,
+          "k": 5120,
+          "id": 523
+        },
+        {
+          "begin": 8094372,
+          "end": 8426102,
+          "base": 133366520457152,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 524
+        },
+        {
+          "begin": 8453996,
+          "end": 8520382,
+          "base": 133366572890048,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 525
+        },
+        {
+          "begin": 8530608,
+          "end": 8596994,
+          "base": 133366457522112,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 1024,
+          "id": 526
+        },
+        {
+          "begin": 10339086,
+          "end": 10670816,
+          "base": 133366468007872,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 5120,
+          "id": 527
+        },
+        {
+          "begin": 10703088,
+          "end": 12494210,
+          "base": 133370358458304,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 528
+        },
+        {
+          "begin": 12503139,
+          "end": 14294261,
+          "base": 133366174382016,
+          "ldm": 5120,
+          "m": 5120,
+          "k": 27648,
+          "id": 529
+        },
+        {
+          "begin": 14388581,
+          "end": 16156471,
+          "base": 133370075342784,
+          "ldm": 27648,
+          "m": 27648,
+          "k": 5120,
+          "id": 530
+        }
+      ],
+      "baseline": "layer-011-warm1"
+    },
+    "started_utc": 1794036659.079386,
+    "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+    "config_sha256": "c3e97eb1c3e2ddd49602cc47eefee069f05fe175f15c3d217ea4e883ad3f9e1a",
+    "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+    "metrics": {
+      "model": "qwen32b",
+      "unit": "layer-011",
+      "warmup_layers": 1,
+      "case": "pte_l2",
+      "cycles": 27929523,
+      "retired": 8094371,
+      "pim_instructions": 476160,
+      "ipc": 0.28981415114035425,
+      "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+      "pim_translation_requests": 15721856,
+      "cpu_translation_requests": 1095389,
+      "independent_pim_walks": 242750,
+      "walk_cycles": 2421246,
+      "mean_walk_cycles": 9.974236869207003,
+      "merged_pim_waiters": 447245,
+      "merged_pim_walk_path": 145325,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 9347103,
+      "pim_l1_tag_misses_mpki": 1154.7658242993805,
+      "pim_l1_effective_misses": 9347103,
+      "pim_l1_effective_misses_mpki": 1154.7658242993805,
+      "pim_stlb_tag_misses": 242750,
+      "pim_stlb_tag_misses_mpki": 29.98997698524073,
+      "pim_stlb_effective_misses": 242750,
+      "pim_stlb_effective_misses_mpki": 29.98997698524073,
+      "pte_references": {
+        "dram": 0,
+        "l1d": 177326,
+        "l2": 66348,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 0,
+        "l1d": 154939,
+        "l2": 29839,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      }
+    },
+    "hashes": {
+      "job.json": "5456af784cf3f3c1fbd4caf2571652b21cf6444c7682950348fdeb05dade5aa3",
+      "config.json": "c3e97eb1c3e2ddd49602cc47eefee069f05fe175f15c3d217ea4e883ad3f9e1a",
+      "producer.json": "e5f68edcfd2a580008de63824b76f59874247f2b7c315e252762faa70623ab66",
+      "output.json": "ba89199c5307e57962cfba198d06e0ff6016a8dab75ab8d8ca3cf5d00a1763a2",
+      "observer.json": "41fa4a280a3e09afec69dec71ceae4f4b4613cc9a2f8ff22d50f0e05b8b94ce0",
+      "walk-events.bin": "6bc1714cb36706e684d304f5174cb94ce6dc32e0438d0a65eb7eb7d1b8692b61",
+      "metrics.json": "8c1f77165aa4fc3652ab689acd0739cbda3e7dd7baf9a92c5eecc0a1e84a259a",
+      "launch.json": "8587d2d47acafa48b200fb35a54c53830e74638bbe548b6168430afa0c797e83"
+    },
+    "seconds": 944.3410600642674,
+    "simulator_returncode": 0,
+    "ended_utc": 1794037603.418856
+  },
+  "verification_ssh_returncode": 0,
+  "seconds": 971.375,
+  "reconnects": 0,
+  "ssh_exits": [
+    1
+  ],
+  "ended_utc": 1794037605.8884084
+}
