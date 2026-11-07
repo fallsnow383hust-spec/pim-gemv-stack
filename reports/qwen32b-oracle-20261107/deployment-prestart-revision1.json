@@ -1,0 +1,18 @@
+{
+  "changed": [
+    "replay_base.py",
+    "controller.py",
+    "start_service.py",
+    "send.py",
+    "manifest.json"
+  ],
+  "sha256": {
+    "replay_base.py": "e3145207b723a09835193fca2b82257fdc924b8ce523788956f8dcf1b393efdb",
+    "controller.py": "2f827fc842f1bf9c8c419b40d64759ae689c7d1516e2e04f16c06f411aa686f0",
+    "start_service.py": "46ec557569a21e0b3918f4512a93c1ba86aa5aa380a95e28e41f29d99e1ff6fc",
+    "send.py": "70fba5f09885ea57e7b60de6d50bad94d76aa60bc1b895fbfd4b55cf14771084",
+    "manifest.json": "f530aad73889a2cf0e25d25f7461f3f3a909cb197240530b660a2a740c5eebbe"
+  },
+  "started": false,
+  "reason": "Add sender failure close signal and ten-minute idle bound before authentication; no replay has started."
+}

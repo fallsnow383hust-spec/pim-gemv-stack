@@ -1,0 +1,17 @@
+# 2026-11-07：32B六种Oracle准备、资源并行度与耗时估算
+
+用户要求进行此前Oracle，并明确六种，同时询问是否可用几十物理核并行和耗时。此次创建独立66项Oracle批次准备，不重跑13项基线或失败的head_tail-warm4，未启动真实case。来源基线为提交f06274a4保留的13/14最终状态；完整定义、哈希、预算、验收与待办见[本轮REPORT](../../reports/qwen32b-oracle-20261107/REPORT.md)。
+
+此前只有32B baseline，且长SSH流断线会留下等待输入的模拟器；现在准备L1/STLB/PWC/PTE-L1D/L2/LLC同64GiB布局配对，加入64KiB序号/SHA确认、同进程有界重连去重、逐项独立验收及无损walker归档。修改只涉及新运行器，原模拟器和正常化数据代码冻结；既有失败和旧代码不覆盖。PTE层级Oracle沿真实查询/填充路径，不能视为固定4周期Oracle。
+
+现场28物理核/56逻辑核，但总内存61.297GiB；保留32GiB加单任务约15.8GiB峰值只支持1路。按基线计算66项约26.697小时，含验收先预算30–36小时，估计待实测校正。新批次上限48小时从真实服务激活起算，每case计算上限2小时；未变更32GiB运行保留线、50GiB三次启动线、swap0、AS128GiB、8GiB trace总量和单块128MiB限制。
+
+源码、配置、原数据来源及摘要见manifest.json、source-provenance.json和baseline-index.json。二进制SHA081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3、布局SHA094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81不变；仅Oracle字段及说明文本变化。没有重新扫描或hash旧大输入/模型，旧walker仅stat。
+
+Windows6项/Linux5项合成与契约检查通过；23份小部署文件、两binary与16K门禁输入独立核验通过。合成断线测试不是正式性能结果，六组真实小门禁尚待认证后运行。第一次沙箱回环测试卡住，身份核对后只停止该测试，非沙箱重做通过，保留原因记录。正式结果0/66；未产生加速比。每项的全字段export、observer原始统计、独立audit、资源证据及配对结果都验收后才计数。
+
+原13项同布局同窗口baseline可作为相应Oracle分母；entry无PIM而不新增，缺失head_tail-warm4排除。旧32GiB不可当分母；旧严格数值失败与observer缺口继续保留，选定ROI不扩大为全模型或数值结论。待本人sudo认证后启动新服务，网络根因仍未知，重连次数耗尽/模拟失败/资源不足立即停，不自动重跑。
+
+按AGENTS只提交本任务新文件和本条CHANGELOG索引，另外8行CHANGELOG与其他工作区改动保留。普通push和独立ls-remote精确HEAD回执见publication.json；无回执前不能声称GitHub已同步。
+
+启动前追加检查：发送器失败可向同一Invocation提交失败收尾请求，由既有保护线程处理；无发送器连接的空闲等待限制十分钟。此修订发生在认证/激活前，旧小脚本和manifest摘要保留，最终清单及合成测试再次通过。无正式运行或失败case重启。

@@ -1,0 +1,43 @@
+{
+  "status": "deployed_not_started",
+  "at": 1794022313.631706,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "InvocationID": "",
+    "RuntimeMaxUSec": "infinity",
+    "MainPID": "0",
+    "ExecMainStartTimestampMonotonic": "0",
+    "ControlGroup": "",
+    "LimitAS": "infinity",
+    "User": ""
+  },
+  "sha256": {
+    "replay_base.py": "99f8b87a70efcfb9ef026abe2da1c0158b7dfc93056e30e287e3910c5b5c3ce4",
+    "gate_base.py": "d171b335d66ece31fe0aadfbedfeadbc17da8968aea6af98e3066c9ac2b15574",
+    "audit_base.py": "5bd192dd0b1df9b5e332c320fa9ebbb6eaf431ec65ea4fbedbba09ae82a82ff0",
+    "common.py": "f953392b9447f947951bd4ac9bf574d03377908bc5dc982eaa7a12af7f99c185",
+    "transport.py": "469955ee97924f465e2bedd81e17a344897280f8ba38cd35a9bad38b489aa7c1",
+    "controller.py": "c9175d6fb067796b6832e2d2c8d2111b83a2a9216f8874f7fc4ad6d43a0b575f",
+    "start_service.py": "79a674e5c31411778ddcf86ae32923a11d6ce809113a1584dbc21601c2d95eaf",
+    "send.py": "087826b506d1cd87a09f6776a5fea4f6555c14b70a8a755f3cede50597ca174e",
+    "collect.py": "d877e9fd19f2ce22d0230626693ec91ded9f9912a58aa58956bd4f0b9a20d713",
+    "auth_entry.py": "a062dd871fb56a456298e9750d41a6c4da04cc366ddc1fbc74eb24d58717cd64",
+    "send_base.py": "c8b5a4464cde9f3b0a4fe83640694603a13f493bccae8bee469b4c65ef701187",
+    "stream_native.py": "963cbf3ce0720cc421a27b7087087950a583ee879b7c8becdeb0681ba3ef5493",
+    "receive_stream.py": "64fd878d4ab0aea731ecb09915d34c77c8d9dfc9ba8ac8e49073fb22d5e4ce5e",
+    "validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372",
+    "collect_metrics.py": "65ca75ebb49fd3e6ab2970bdda08ea0fd0b9ed2a5487bc579e5967ea75d9a020",
+    "contract.json": "3e7fdce3dcbeea06727c7f0b4c0acacfa4418b919f4758e4165257a62d22cfe7",
+    "gate.json": "6e17bba9182566718d426e02f8e47796c458ef1cbac93e5b2f075caed406b873",
+    "build.json": "eab69b4794396d912bf62e306a926df85167eeae2d2e491facf2875a401ea634",
+    "settings.json": "f70379e43868e3dc49e621408abe1d0ab93fb25bcc7387c2ecea37e58228208a",
+    "jobs.json": "66c1f0ffff7178a014a2273efc1d138207e2856f00de782123415a0cbec2f011",
+    "baseline-index.json": "fb2fd8cf1647ad86914301d5aace78302945ea8907fe94c0ff903dcca609efcf",
+    "budget.json": "f6ae16081de97f1aa8e3247cac89dfb53b3286c6382a602b18ef40736657a712",
+    "manifest.json": "10f54d1a2607db7880bb7adcf8cb6c4a3097eda3b03c4e2bac44165b7c4dd9e7"
+  },
+  "binary": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "stock": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4",
+  "gate_input": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39"
+}

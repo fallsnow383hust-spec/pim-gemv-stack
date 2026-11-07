@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "at": 1794022373.1115372,
+  "scope": "synthetic_and_contract_only",
+  "formal_cases_started": 0,
+  "jobs": 66,
+  "windows_synthetic_tests": 6,
+  "windows_log": "test_consumer_failure_does_not_commit (__main__.Protocol.test_consumer_failure_does_not_commit) ... ok\ntest_disconnect_midframe_then_lost_ack_preserves_zlib (__main__.Protocol.test_disconnect_midframe_then_lost_ack_preserves_zlib) ... ok\ntest_duplicate_ack_is_exactly_once (__main__.Protocol.test_duplicate_ack_is_exactly_once) ... ok\ntest_expired_receiver_never_consumes (__main__.Protocol.test_expired_receiver_never_consumes) ... ok\ntest_rendered_python_and_no_old_main (__main__.Protocol.test_rendered_python_and_no_old_main) ... ok\ntest_reordered_corrupt_or_divergent_rejected (__main__.Protocol.test_reordered_corrupt_or_divergent_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nOK\n",
+  "linux": {
+    "passed": true,
+    "tests": 5,
+    "log": "test_consumer_failure_does_not_commit (__main__.Protocol.test_consumer_failure_does_not_commit) ... ok\ntest_disconnect_midframe_then_lost_ack_preserves_zlib (__main__.Protocol.test_disconnect_midframe_then_lost_ack_preserves_zlib) ... ok\ntest_duplicate_ack_is_exactly_once (__main__.Protocol.test_duplicate_ack_is_exactly_once) ... ok\ntest_expired_receiver_never_consumes (__main__.Protocol.test_expired_receiver_never_consumes) ... ok\ntest_reordered_corrupt_or_divergent_rejected (__main__.Protocol.test_reordered_corrupt_or_divergent_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
+  },
+  "independent_server": {
+    "binary": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+    "stock": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4",
+    "gate": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+    "unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "RuntimeMaxUSec": "infinity",
+      "MainPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "ControlGroup": "",
+      "LimitAS": "infinity",
+      "User": ""
+    },
+    "started": false
+  },
+  "windows_imports": "imports passed\n",
+  "normalized_input": "full transfer must match existing baseline SHA",
+  "prior_sandbox_test": "Loopback test stalled under sandbox; identity-verified synthetic test terminated, tests passed outside sandbox. No replay involved."
+}

@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "experiments/qwen32b-replay/controller.py": "9bd7854a24e0768936cf6690c057fa2bfcca97ae0daac711577a849e0e6b27b7",
+    "experiments/qwen32b-replay/gate.py": "9293a1315ae4d4dfde5a2b82f96f21681cd0409416a12fb6ea80cfda479fcfef",
+    "experiments/qwen32b-replay/send.py": "8bb8fb544a63e0966eca414eed240ba48a24ec19b63d92df3c2a977ed851c16e",
+    "experiments/qwen32b-replay/audit_completed.py": "2eeaf15cb16dc435c464b347b24378edfa92b3d306660b9ed19bb12694e0c67e",
+    "experiments/stage541-layer-sampling/stream_native.py": "963cbf3ce0720cc421a27b7087087950a583ee879b7c8becdeb0681ba3ef5493",
+    "experiments/qwen32b-capture/receive_stream.py": "a8a5faa0dc118ecadfbfacba56de58c058e8909483163bd78e542470c3386974",
+    "experiments/stage541-layer-sampling/validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372",
+    "experiments/qwen32b-replay-metrics/collect_metrics.py": "65ca75ebb49fd3e6ab2970bdda08ea0fd0b9ed2a5487bc579e5967ea75d9a020"
+  },
+  "simulator_rebuilt": false,
+  "generated_initial": {
+    "replay_base.py": "99f8b87a70efcfb9ef026abe2da1c0158b7dfc93056e30e287e3910c5b5c3ce4",
+    "gate_base.py": "d171b335d66ece31fe0aadfbedfeadbc17da8968aea6af98e3066c9ac2b15574",
+    "audit_base.py": "5bd192dd0b1df9b5e332c320fa9ebbb6eaf431ec65ea4fbedbba09ae82a82ff0",
+    "common.py": "f953392b9447f947951bd4ac9bf574d03377908bc5dc982eaa7a12af7f99c185",
+    "transport.py": "469955ee97924f465e2bedd81e17a344897280f8ba38cd35a9bad38b489aa7c1",
+    "controller.py": "c9175d6fb067796b6832e2d2c8d2111b83a2a9216f8874f7fc4ad6d43a0b575f",
+    "start_service.py": "79a674e5c31411778ddcf86ae32923a11d6ce809113a1584dbc21601c2d95eaf",
+    "send.py": "087826b506d1cd87a09f6776a5fea4f6555c14b70a8a755f3cede50597ca174e",
+    "collect.py": "d877e9fd19f2ce22d0230626693ec91ded9f9912a58aa58956bd4f0b9a20d713",
+    "auth_entry.py": "a062dd871fb56a456298e9750d41a6c4da04cc366ddc1fbc74eb24d58717cd64"
+  },
+  "generated": {
+    "replay_base.py": "e3145207b723a09835193fca2b82257fdc924b8ce523788956f8dcf1b393efdb",
+    "gate_base.py": "d171b335d66ece31fe0aadfbedfeadbc17da8968aea6af98e3066c9ac2b15574",
+    "audit_base.py": "5bd192dd0b1df9b5e332c320fa9ebbb6eaf431ec65ea4fbedbba09ae82a82ff0",
+    "common.py": "f953392b9447f947951bd4ac9bf574d03377908bc5dc982eaa7a12af7f99c185",
+    "transport.py": "469955ee97924f465e2bedd81e17a344897280f8ba38cd35a9bad38b489aa7c1",
+    "controller.py": "2f827fc842f1bf9c8c419b40d64759ae689c7d1516e2e04f16c06f411aa686f0",
+    "start_service.py": "46ec557569a21e0b3918f4512a93c1ba86aa5aa380a95e28e41f29d99e1ff6fc",
+    "send.py": "70fba5f09885ea57e7b60de6d50bad94d76aa60bc1b895fbfd4b55cf14771084",
+    "collect.py": "d877e9fd19f2ce22d0230626693ec91ded9f9912a58aa58956bd4f0b9a20d713",
+    "auth_entry.py": "a062dd871fb56a456298e9750d41a6c4da04cc366ddc1fbc74eb24d58717cd64"
+  },
+  "prestart_revision": 1
+}
