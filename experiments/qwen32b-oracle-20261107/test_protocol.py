@@ -16,6 +16,18 @@ from prepare import render
 
 
 class Protocol(unittest.TestCase):
+    def test_auth_query_is_valid_remote_python(self):
+        import auth_entry
+        old=auth_entry.remote
+        def check(code):
+            self.assertNotIn(chr(0),code)
+            compile(code,'<remote identity query>','exec')
+            return {'status':'synthetic_only'}
+        try:
+            auth_entry.remote=check
+            self.assertEqual(auth_entry.observe()['status'],'synthetic_only')
+        finally:auth_entry.remote=old
+
     def test_duplicate_ack_is_exactly_once(self):
         s=FrameState();received=[];b=b'Dhello';h=hashlib.sha256(b).digest()
         self.assertTrue(s.consume(0,h,b,received.append))

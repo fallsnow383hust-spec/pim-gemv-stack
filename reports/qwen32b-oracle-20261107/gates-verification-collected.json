@@ -1,0 +1,1068 @@
+{
+  "status": "passed",
+  "cases": {
+    "pim_l1": {
+      "status": "passed",
+      "results": {
+        "stock": {
+          "seconds": 2.216604799963534,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 59811,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.26536924645968135,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 0,
+            "walk_cycles": 0,
+            "mean_walk_cycles": null,
+            "merged_pim_waiters": 0,
+            "merged_pim_walk_path": 0,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 40775,
+            "pim_l1_tag_misses_mpki": 2568.9894153225805,
+            "pim_l1_effective_misses": 0,
+            "pim_l1_effective_misses_mpki": 0.0,
+            "pim_stlb_tag_misses": 0,
+            "pim_stlb_tag_misses_mpki": 0.0,
+            "pim_stlb_effective_misses": 0,
+            "pim_stlb_effective_misses_mpki": 0.0,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "1d9cada3ff877dcaa083e2581103e6b1716b06e1b83b0b5eebb928f09c3291b5"
+        },
+        "observed": {
+          "seconds": 2.2165480270050466,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 59811,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.26536924645968135,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 0,
+            "walk_cycles": 0,
+            "mean_walk_cycles": null,
+            "merged_pim_waiters": 0,
+            "merged_pim_walk_path": 0,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 40775,
+            "pim_l1_tag_misses_mpki": 2568.9894153225805,
+            "pim_l1_effective_misses": 0,
+            "pim_l1_effective_misses_mpki": 0.0,
+            "pim_stlb_tag_misses": 0,
+            "pim_stlb_tag_misses_mpki": 0.0,
+            "pim_stlb_effective_misses": 0,
+            "pim_stlb_effective_misses_mpki": 0.0,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "1d9cada3ff877dcaa083e2581103e6b1716b06e1b83b0b5eebb928f09c3291b5"
+        }
+      },
+      "all_original_output_equal": true,
+      "observer_measured_pim": 1235,
+      "real_slice_only": true,
+      "full32b_layout_gate": false,
+      "resources": [
+        {
+          "mode": "stock",
+          "at": 1794022999.8038566,
+          "available": 55172497408,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023000.3042045,
+          "available": 54722973696,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023000.804603,
+          "available": 54723174400,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023001.30499,
+          "available": 54725574656,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023002.0541546,
+          "available": 54954307584,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023002.5545244,
+          "available": 54636072960,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023003.05489,
+          "available": 54636253184,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023003.5552738,
+          "available": 54630834176,
+          "swap": 0
+        }
+      ]
+    },
+    "pim_stlb": {
+      "status": "passed",
+      "results": {
+        "stock": {
+          "seconds": 2.2255365434102714,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 60067,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.26423826726821714,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 0,
+            "walk_cycles": 0,
+            "mean_walk_cycles": null,
+            "merged_pim_waiters": 565,
+            "merged_pim_walk_path": 0,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 26481,
+            "pim_l1_tag_misses_mpki": 1668.4097782258063,
+            "pim_l1_effective_misses": 26481,
+            "pim_l1_effective_misses_mpki": 1668.4097782258063,
+            "pim_stlb_tag_misses": 25916,
+            "pim_stlb_tag_misses_mpki": 1632.8125,
+            "pim_stlb_effective_misses": 0,
+            "pim_stlb_effective_misses_mpki": 0.0,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "56ec76fc74e05f4d2b4fb2eda2e7a1194103fd3a1b753a30ce47e2476ce630cc"
+        },
+        "observed": {
+          "seconds": 2.135807370301336,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 60067,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.26423826726821714,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 0,
+            "walk_cycles": 0,
+            "mean_walk_cycles": null,
+            "merged_pim_waiters": 565,
+            "merged_pim_walk_path": 0,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 26481,
+            "pim_l1_tag_misses_mpki": 1668.4097782258063,
+            "pim_l1_effective_misses": 26481,
+            "pim_l1_effective_misses_mpki": 1668.4097782258063,
+            "pim_stlb_tag_misses": 25916,
+            "pim_stlb_tag_misses_mpki": 1632.8125,
+            "pim_stlb_effective_misses": 0,
+            "pim_stlb_effective_misses_mpki": 0.0,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 0,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "56ec76fc74e05f4d2b4fb2eda2e7a1194103fd3a1b753a30ce47e2476ce630cc"
+        }
+      },
+      "all_original_output_equal": true,
+      "observer_measured_pim": 1235,
+      "real_slice_only": true,
+      "full32b_layout_gate": false,
+      "resources": [
+        {
+          "mode": "stock",
+          "at": 1794023005.1787753,
+          "available": 54834147328,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023005.6791396,
+          "available": 54507622400,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023006.1795223,
+          "available": 54508191744,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023006.6799097,
+          "available": 54515515392,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023007.4370818,
+          "available": 54857383936,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023007.9374368,
+          "available": 54526480384,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023008.437769,
+          "available": 54520676352,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023008.9383802,
+          "available": 54522757120,
+          "swap": 0
+        }
+      ]
+    },
+    "pim_pwc": {
+      "status": "passed",
+      "results": {
+        "stock": {
+          "seconds": 2.128522044979036,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 62796,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.25275495254474806,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 14515,
+            "mean_walk_cycles": 32.18403547671841,
+            "merged_pim_waiters": 1063,
+            "merged_pim_walk_path": 322,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 25814,
+            "pim_l1_tag_misses_mpki": 1626.3860887096773,
+            "pim_l1_effective_misses": 25814,
+            "pim_l1_effective_misses_mpki": 1626.3860887096773,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 110,
+              "l1d": 341,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 40,
+              "l1d": 270,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "14dcd0013077a55a1ea6e14234bda30b42581efb12c2ff2c82afb890ef279a74"
+        },
+        "observed": {
+          "seconds": 2.635070152115077,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 62796,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.25275495254474806,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 14515,
+            "mean_walk_cycles": 32.18403547671841,
+            "merged_pim_waiters": 1063,
+            "merged_pim_walk_path": 322,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 25814,
+            "pim_l1_tag_misses_mpki": 1626.3860887096773,
+            "pim_l1_effective_misses": 25814,
+            "pim_l1_effective_misses_mpki": 1626.3860887096773,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 110,
+              "l1d": 341,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 40,
+              "l1d": 270,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "14dcd0013077a55a1ea6e14234bda30b42581efb12c2ff2c82afb890ef279a74"
+        }
+      },
+      "all_original_output_equal": true,
+      "observer_measured_pim": 1235,
+      "real_slice_only": true,
+      "full32b_layout_gate": false,
+      "resources": [
+        {
+          "mode": "stock",
+          "at": 1794023010.152954,
+          "available": 54809735168,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023010.653601,
+          "available": 54480269312,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023011.1542752,
+          "available": 54480789504,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023011.6548936,
+          "available": 54492602368,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023012.3089013,
+          "available": 54826160128,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023012.809556,
+          "available": 54503849984,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023013.3100982,
+          "available": 54505832448,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023013.810608,
+          "available": 54506299392,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023014.3109777,
+          "available": 54510592000,
+          "swap": 0
+        }
+      ]
+    },
+    "pte_l1d": {
+      "status": "passed",
+      "results": {
+        "stock": {
+          "seconds": 2.1254501580260694,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 59999,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.2645377422957049,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 3127,
+            "mean_walk_cycles": 6.933481152993348,
+            "merged_pim_waiters": 695,
+            "merged_pim_walk_path": 85,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 26329,
+            "pim_l1_tag_misses_mpki": 1658.8331653225807,
+            "pim_l1_effective_misses": 26329,
+            "pim_l1_effective_misses_mpki": 1658.8331653225807,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 455,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 354,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "18a1e77cd83a7f3366f960aa80c5410047d8e1774c4383de9fdd758d909eac4c"
+        },
+        "observed": {
+          "seconds": 2.1550260637886822,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 59999,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.2645377422957049,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 3127,
+            "mean_walk_cycles": 6.933481152993348,
+            "merged_pim_waiters": 695,
+            "merged_pim_walk_path": 85,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 26329,
+            "pim_l1_tag_misses_mpki": 1658.8331653225807,
+            "pim_l1_effective_misses": 26329,
+            "pim_l1_effective_misses_mpki": 1658.8331653225807,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 455,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 354,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "18a1e77cd83a7f3366f960aa80c5410047d8e1774c4383de9fdd758d909eac4c"
+        }
+      },
+      "all_original_output_equal": true,
+      "observer_measured_pim": 1235,
+      "real_slice_only": true,
+      "full32b_layout_gate": false,
+      "resources": [
+        {
+          "mode": "stock",
+          "at": 1794023015.5520725,
+          "available": 54819663872,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023016.0525746,
+          "available": 54560370688,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023016.5530968,
+          "available": 54568583168,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023017.0535953,
+          "available": 54562852864,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023017.7023962,
+          "available": 54891249664,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023018.2030292,
+          "available": 54503895040,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023018.7035367,
+          "available": 54486257664,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023019.2039957,
+          "available": 54502854656,
+          "swap": 0
+        }
+      ]
+    },
+    "pte_l2": {
+      "status": "passed",
+      "results": {
+        "stock": {
+          "seconds": 2.1269510621204972,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 60174,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.2637684049589524,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 4241,
+            "mean_walk_cycles": 9.403547671840355,
+            "merged_pim_waiters": 786,
+            "merged_pim_walk_path": 121,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 26536,
+            "pim_l1_tag_misses_mpki": 1671.875,
+            "pim_l1_effective_misses": 26536,
+            "pim_l1_effective_misses_mpki": 1671.875,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 344,
+              "l2": 111,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 274,
+              "l2": 40,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "df1a9ab0eb3ad6128fb701270807cba37e5ec1f1487e14290feb7adcc165deed"
+        },
+        "observed": {
+          "seconds": 2.1571275568567216,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 60174,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.2637684049589524,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 4241,
+            "mean_walk_cycles": 9.403547671840355,
+            "merged_pim_waiters": 786,
+            "merged_pim_walk_path": 121,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 26536,
+            "pim_l1_tag_misses_mpki": 1671.875,
+            "pim_l1_effective_misses": 26536,
+            "pim_l1_effective_misses_mpki": 1671.875,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 344,
+              "l2": 111,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 274,
+              "l2": 40,
+              "legacy_timer_oracle": 0,
+              "llc": 0,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "df1a9ab0eb3ad6128fb701270807cba37e5ec1f1487e14290feb7adcc165deed"
+        }
+      },
+      "all_original_output_equal": true,
+      "observer_measured_pim": 1235,
+      "real_slice_only": true,
+      "full32b_layout_gate": false,
+      "resources": [
+        {
+          "mode": "stock",
+          "at": 1794023020.4469209,
+          "available": 54866755584,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023020.9475524,
+          "available": 54519214080,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023021.4480803,
+          "available": 54516215808,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023021.948576,
+          "available": 54508335104,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023022.6008074,
+          "available": 54839701504,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023023.1014044,
+          "available": 54500876288,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023023.602024,
+          "available": 54373969920,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023024.102549,
+          "available": 54368022528,
+          "swap": 0
+        }
+      ]
+    },
+    "pte_llc": {
+      "status": "passed",
+      "results": {
+        "stock": {
+          "seconds": 2.124906864017248,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 61113,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.2597156087902738,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 8185,
+            "mean_walk_cycles": 18.148558758314856,
+            "merged_pim_waiters": 904,
+            "merged_pim_walk_path": 166,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 25690,
+            "pim_l1_tag_misses_mpki": 1618.5735887096773,
+            "pim_l1_effective_misses": 25690,
+            "pim_l1_effective_misses_mpki": 1618.5735887096773,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 344,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 111,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 271,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 40,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "3198c0b23e13749710878f9e7ba2375f25de1c920250fba4916a7832fd8914d9"
+        },
+        "observed": {
+          "seconds": 2.6561845750547945,
+          "metrics": {
+            "model": "qwen32b",
+            "unit": "gate-real-prefix",
+            "warmup_layers": 0,
+            "case": "baseline",
+            "cycles": 61113,
+            "retired": 15872,
+            "pim_instructions": 1235,
+            "ipc": 0.2597156087902738,
+            "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+            "pim_translation_requests": 40775,
+            "cpu_translation_requests": 626,
+            "independent_pim_walks": 451,
+            "walk_cycles": 8185,
+            "mean_walk_cycles": 18.148558758314856,
+            "merged_pim_waiters": 904,
+            "merged_pim_walk_path": 166,
+            "prefetch_issued": 0,
+            "prefetch_outcomes": {
+              "cancelled": 0,
+              "evicted": 0,
+              "fault": 0,
+              "late": 0,
+              "not_admitted": 0,
+              "redundant": 0,
+              "resident": 0,
+              "timely": 0
+            },
+            "prefetch_completed_walks": 0,
+            "pim_l1_tag_misses": 25690,
+            "pim_l1_tag_misses_mpki": 1618.5735887096773,
+            "pim_l1_effective_misses": 25690,
+            "pim_l1_effective_misses_mpki": 1618.5735887096773,
+            "pim_stlb_tag_misses": 451,
+            "pim_stlb_tag_misses_mpki": 28.414818548387096,
+            "pim_stlb_effective_misses": 451,
+            "pim_stlb_effective_misses_mpki": 28.414818548387096,
+            "pte_references": {
+              "dram": 0,
+              "l1d": 344,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 111,
+              "unattributed_or_fixed_backing": 0
+            },
+            "pte_transactions": {
+              "dram": 0,
+              "l1d": 271,
+              "l2": 0,
+              "legacy_timer_oracle": 0,
+              "llc": 40,
+              "unattributed_or_fixed_backing": 0
+            }
+          },
+          "output_sha256": "3198c0b23e13749710878f9e7ba2375f25de1c920250fba4916a7832fd8914d9"
+        }
+      },
+      "all_original_output_equal": true,
+      "observer_measured_pim": 1235,
+      "real_slice_only": true,
+      "full32b_layout_gate": false,
+      "resources": [
+        {
+          "mode": "stock",
+          "at": 1794023025.356205,
+          "available": 54660534272,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023025.8568535,
+          "available": 54308782080,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023026.357344,
+          "available": 54312906752,
+          "swap": 0
+        },
+        {
+          "mode": "stock",
+          "at": 1794023026.8578217,
+          "available": 54312906752,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023027.5093696,
+          "available": 54671245312,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023028.0100086,
+          "available": 54333935616,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023028.5104415,
+          "available": 54629531648,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023029.0108998,
+          "available": 54609293312,
+          "swap": 0
+        },
+        {
+          "mode": "observed",
+          "at": 1794023029.5112512,
+          "available": 54647275520,
+          "swap": 0
+        }
+      ]
+    }
+  },
+  "full_performance_result": false
+}

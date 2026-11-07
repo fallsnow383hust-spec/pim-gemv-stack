@@ -36,7 +36,7 @@ assert u['ActiveState']=='active' and p==old['pid'] and u['InvocationID']==w['in
 assert int(u['LimitAS'])==128*GIB and u['ControlGroup']=='/system.slice/'+UNIT
 proc=Path('/proc',str(p));stat=(proc/'stat').read_text().rsplit(')',1)[1].split()
 assert int(stat[19])==old['start_ticks'] and os.getpgid(p)==old['pgid'] and os.getsid(p)==old['sid']
-assert (proc/'cmdline').read_bytes().split(b'\0')[:-1]==[b'/usr/bin/python3',b'-B',str(root/'controller.py').encode()]
+assert (proc/'cmdline').read_bytes().split(bytes([0]))[:-1]==[b'/usr/bin/python3',b'-B',str(root/'controller.py').encode()]
 assert (proc/'cgroup').read_text().strip()=='0::/system.slice/'+UNIT and sorted(os.sched_getaffinity(p))==[2]
 cg=Path('/sys/fs/cgroup/system.slice')/UNIT;limits={n:(cg/n).read_text().strip() for n in ['memory.high','memory.max','memory.swap.max','memory.swap.current']}
 assert limits=={'memory.high':'max','memory.max':'max','memory.swap.max':'0','memory.swap.current':'0'}

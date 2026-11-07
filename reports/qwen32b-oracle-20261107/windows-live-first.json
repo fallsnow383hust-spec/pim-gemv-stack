@@ -1,0 +1,22 @@
+{
+  "at": 1794023149.2562718,
+  "query_succeeded": true,
+  "rows": [
+    {
+      "pid": 35228,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\send.py",
+      "parent": 37004,
+      "creation_ticks": "639296199025304640",
+      "start_ticks": "639296199025304643",
+      "affinity": 4
+    },
+    {
+      "pid": 46216,
+      "command": "ssh -T -i C:/Users/feiya/.ssh/id_ed25519_codex_pim_server -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -W 127.0.0.1:17741 pim-server",
+      "parent": 35228,
+      "creation_ticks": "639296199026533660",
+      "start_ticks": "639296199026533666",
+      "affinity": 4
+    }
+  ]
+}

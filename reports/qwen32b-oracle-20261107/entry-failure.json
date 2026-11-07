@@ -1,0 +1,4 @@
+{
+  "at": 1794022976.490156,
+  "error": "Traceback (most recent call last):\n  File \"C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\auth_entry.py\", line 77, in <module>\n    try:main()\n        ^^^^^^\n  File \"C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\auth_entry.py\", line 60, in main\n    s=observe()\n      ^^^^^^^^^\n  File \"C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\auth_entry.py\", line 25, in observe\n    return remote(\"\"\"import json,os,sys\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\common.py\", line 83, in remote\n    assert p.returncode == 0, p.stderr.decode(errors='replace')[-2000:]\n           ^^^^^^^^^^^^^^^^^\nAssertionError:   File \"<stdin>\", line 16\n    assert (proc/'cmdline').read_bytes().split(b'\nSyntaxError: source code cannot contain null bytes\n\n"
+}

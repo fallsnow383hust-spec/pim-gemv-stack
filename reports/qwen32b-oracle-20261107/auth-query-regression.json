@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "tests": 7,
+  "scope": "regression_for_future_preparation_only_live_runtime_unchanged",
+  "stdout": "",
+  "stderr": "test_auth_query_is_valid_remote_python (__main__.Protocol.test_auth_query_is_valid_remote_python) ... ok\ntest_consumer_failure_does_not_commit (__main__.Protocol.test_consumer_failure_does_not_commit) ... ok\ntest_disconnect_midframe_then_lost_ack_preserves_zlib (__main__.Protocol.test_disconnect_midframe_then_lost_ack_preserves_zlib) ... ok\ntest_duplicate_ack_is_exactly_once (__main__.Protocol.test_duplicate_ack_is_exactly_once) ... ok\ntest_expired_receiver_never_consumes (__main__.Protocol.test_expired_receiver_never_consumes) ... ok\ntest_rendered_python_and_no_old_main (__main__.Protocol.test_rendered_python_and_no_old_main) ... ok\ntest_reordered_corrupt_or_divergent_rejected (__main__.Protocol.test_reordered_corrupt_or_divergent_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.012s\n\nOK\n"
+}

@@ -1,0 +1,67 @@
+{
+  "unit": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "InvocationID": "e1bf1215bad84566bf6cbf8e6d3544f4",
+    "RuntimeMaxUSec": "2d",
+    "MainPID": "3974496",
+    "ExecMainStartTimestampMonotonic": "2233783502720",
+    "ControlGroup": "/system.slice/pim-qwen32b-oracle-20261107.service",
+    "LimitAS": "137438953472",
+    "User": "xfy"
+  },
+  "files": {
+    "activation-window.json": {
+      "start_utc": 1794022979.6971943,
+      "deadline_utc": 1794195779.6971943,
+      "start_monotonic": 2233783.50272,
+      "deadline_monotonic": 2406583.50272,
+      "unit": "pim-qwen32b-oracle-20261107.service",
+      "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+      "controller": {
+        "pid": 3974496,
+        "start_ticks": 223378350,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-oracle-20261107-v1/controller.py ",
+        "pgid": 3974496,
+        "sid": 3974496,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-oracle-20261107.service\n"
+      }
+    },
+    "authenticated-headroom.json": [
+      {
+        "at": 1794022959.6538367,
+        "available": 55120273408,
+        "disk_free": 43146878976
+      },
+      {
+        "at": 1794022969.6542995,
+        "available": 55182573568,
+        "disk_free": 43151282176
+      },
+      {
+        "at": 1794022979.6547039,
+        "available": 55181037568,
+        "disk_free": 43151282176
+      }
+    ],
+    "gates-progress.json": {
+      "completed": [
+        "pim_l1",
+        "pim_stlb",
+        "pim_pwc",
+        "pte_l1d"
+      ],
+      "planned": [
+        "pim_l1",
+        "pim_stlb",
+        "pim_pwc",
+        "pte_l1d",
+        "pte_l2",
+        "pte_llc"
+      ]
+    }
+  }
+}

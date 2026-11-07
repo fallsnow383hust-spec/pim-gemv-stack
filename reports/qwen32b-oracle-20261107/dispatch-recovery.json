@@ -1,0 +1,18 @@
+{
+  "status": "dispatched_same_service",
+  "at": 1794023103.889167,
+  "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+  "original_entry_preserved": true,
+  "change": "embedded remote b'\\0' replaced with bytes([0]) in observation only",
+  "service_restarted": false,
+  "deadline_reset": false,
+  "formal_cases_retried": 0,
+  "sender": {
+    "pid": 35228,
+    "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\send.py",
+    "parent": 37004,
+    "creation_ticks": "639296199025304640",
+    "start_ticks": "639296199025304643",
+    "affinity": 4
+  }
+}

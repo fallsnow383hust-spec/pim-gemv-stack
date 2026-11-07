@@ -29,7 +29,7 @@ def main():
     text=text[:begin]
     code="import sys,io;sys.path.insert(0,%r)\n"%SERVER+text+"\nsink=io.StringIO();r=unittest.TextTestRunner(stream=sink,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Protocol));print(json.dumps({'passed':r.wasSuccessful(),'tests':r.testsRun,'log':sink.getvalue()}))\n"
     linux=remote(code)
-    assert linux['passed'] and linux['tests']==5,linux
+    assert linux['passed'] and linux['tests']==6,linux
     state=remote("import sys,json;from pathlib import Path;root=Path(%r);sys.path.insert(0,str(root));from common import sha,verify_manifest;from controller import unit;verify_manifest(root);print(json.dumps({'binary':sha(root/'experiment'),'stock':sha(root/'stock'),'gate':sha(root/'gate.jsonl.gz'),'unit':unit(),'started':any((root/n).exists() for n in ['start.once','controller.once','runs'])}))"%SERVER)
     deployment=read(REPORT/'deployment.json')
     assert state['binary']==BIN and state['stock']==STOCK and state['gate']==deployment['gate_input']
@@ -39,10 +39,10 @@ def main():
     imports=subprocess.run([sys.executable,'-B','-X','utf8','-c',code],capture_output=True,text=True,timeout=20)
     assert imports.returncode==0,imports.stderr
     save(REPORT/'offline-validation.json',dict(status='passed',at=time.time(),scope='synthetic_and_contract_only',
-         formal_cases_started=0,jobs=66,windows_synthetic_tests=6,windows_log=p.stderr,linux=linux,
+         formal_cases_started=0,jobs=66,windows_synthetic_tests=7,windows_log=p.stderr,linux=linux,
          independent_server=state,windows_imports=imports.stdout,normalized_input='full transfer must match existing baseline SHA',
          prior_sandbox_test='Loopback test stalled under sandbox; identity-verified synthetic test terminated, tests passed outside sandbox. No replay involved.'))
-    print(json.dumps(dict(status='passed',windows_tests=6,linux_tests=5,contract_jobs=66,formal_runs=0)))
+    print(json.dumps(dict(status='passed',windows_tests=7,linux_tests=6,contract_jobs=66,formal_runs=0)))
 
 
 if __name__=='__main__':main()

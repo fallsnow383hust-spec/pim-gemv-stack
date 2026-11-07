@@ -1,7 +1,22 @@
 {
-  "status": "prepared_awaiting_personal_authentication",
+  "status": "running",
   "accepted": 0,
   "planned": 66,
-  "service_started": false,
-  "baseline_accepted": 13
+  "baseline_accepted": 13,
+  "service_started": true,
+  "service": "pim-qwen32b-oracle-20261107.service",
+  "invocation": "e1bf1215bad84566bf6cbf8e6d3544f4",
+  "actual_start_utc": 1794022979.6971943,
+  "absolute_deadline_utc": 1794195779.6971943,
+  "first_job": "layer-001-warm1--pim_l1",
+  "identity": "identity-verification-first.json",
+  "windows_identity": "windows-live-first.json",
+  "small_gates_passed": 6,
+  "monitor_id": "32b-oracle",
+  "monitor_status": "ACTIVE",
+  "publication_status": "local_saved_github_unsynced",
+  "publication_commit": "9f696b30ffadde9efab327fdc2fca382f670c454",
+  "publication_receipt": "publication.json",
+  "dispatch_recovery": "dispatch-recovery.json",
+  "updated_at": 1794023444.8550663
 }
