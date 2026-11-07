@@ -1,0 +1,214 @@
+{
+  "status": "validated",
+  "job": {
+    "name": "layer-053-warm1--pim_l1",
+    "unit": "layer-053",
+    "case": "pim_l1",
+    "begin": 956853771,
+    "end": 964948142,
+    "warmup_begin": 948759400,
+    "warmup_layers": 1,
+    "expected_pim": 476160,
+    "producer_result": "producer.json",
+    "bands": [
+      {
+        "begin": 1,
+        "end": 331731,
+        "base": 133410563712960,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 811
+      },
+      {
+        "begin": 359625,
+        "end": 426011,
+        "base": 133410616145856,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 812
+      },
+      {
+        "begin": 436237,
+        "end": 502623,
+        "base": 133410500777920,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 813
+      },
+      {
+        "begin": 2244715,
+        "end": 2576445,
+        "base": 133410511263680,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 814
+      },
+      {
+        "begin": 2608717,
+        "end": 4399839,
+        "base": 133409934522304,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 815
+      },
+      {
+        "begin": 4408768,
+        "end": 6199890,
+        "base": 133410217637824,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 816
+      },
+      {
+        "begin": 6294210,
+        "end": 8062100,
+        "base": 133409651406784,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 817
+      },
+      {
+        "begin": 8094372,
+        "end": 8426102,
+        "base": 133411538958272,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 818
+      },
+      {
+        "begin": 8453996,
+        "end": 8520382,
+        "base": 133411591391168,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 819
+      },
+      {
+        "begin": 8530608,
+        "end": 8596994,
+        "base": 133411476023232,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 1024,
+        "id": 820
+      },
+      {
+        "begin": 10339086,
+        "end": 10670816,
+        "base": 133411486508992,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 5120,
+        "id": 821
+      },
+      {
+        "begin": 10703088,
+        "end": 12494210,
+        "base": 133410909767616,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 822
+      },
+      {
+        "begin": 12503139,
+        "end": 14294261,
+        "base": 133411192883136,
+        "ldm": 5120,
+        "m": 5120,
+        "k": 27648,
+        "id": 823
+      },
+      {
+        "begin": 14388581,
+        "end": 16156471,
+        "base": 133410626652096,
+        "ldm": 27648,
+        "m": 27648,
+        "k": 5120,
+        "id": 824
+      }
+    ],
+    "baseline": "layer-053-warm1"
+  },
+  "started_utc": 1794044444.8450053,
+  "simulator_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+  "config_sha256": "53a003ab77540e4f57a85a1f35b8b7b8334620f5cb46c0a21b2537dd0762f78d",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "metrics": {
+    "model": "qwen32b",
+    "unit": "layer-053",
+    "warmup_layers": 1,
+    "case": "pim_l1",
+    "cycles": 27574561,
+    "retired": 8094371,
+    "pim_instructions": 476160,
+    "ipc": 0.2935448727542752,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "pim_translation_requests": 15721856,
+    "cpu_translation_requests": 1095389,
+    "independent_pim_walks": 0,
+    "walk_cycles": 0,
+    "mean_walk_cycles": null,
+    "merged_pim_waiters": 0,
+    "merged_pim_walk_path": 0,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 15237120,
+    "pim_l1_tag_misses_mpki": 1882.4341014267816,
+    "pim_l1_effective_misses": 0,
+    "pim_l1_effective_misses_mpki": 0.0,
+    "pim_stlb_tag_misses": 0,
+    "pim_stlb_tag_misses_mpki": 0.0,
+    "pim_stlb_effective_misses": 0,
+    "pim_stlb_effective_misses_mpki": 0.0,
+    "pte_references": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "hashes": {
+    "job.json": "8f57762751df6af35e574fd7e26923264cd29c84a003fa6ae971098dc93a504a",
+    "config.json": "53a003ab77540e4f57a85a1f35b8b7b8334620f5cb46c0a21b2537dd0762f78d",
+    "producer.json": "5c19f3534045382c15286135af05d9265833f3cc0320d3765450802d1be03b7a",
+    "output.json": "888598a5002c0626f1f782d9762f219c70655ebcc5c42fcf8f956a68d66bf8f2",
+    "observer.json": "aa1975c478076d5b4543e109964c20953f733509f9d573bb9809c0c0de0eb5ba",
+    "walk-events.bin": "e7fcce10124aa4d8b8d6cf139ceef0323223ed336d31aa14b5a6b4bbf5636a2a",
+    "metrics.json": "5b85b119357e2691d9ad9cf6eac42718ad40c30d7e1b9e7a61c221068905cb39",
+    "launch.json": "5153cd5dedb44359401607d08315ce912fffd02ac7dd0dc53b39787a61fdfc35"
+  },
+  "seconds": 915.778807838913,
+  "simulator_returncode": 0,
+  "ended_utc": 1794045360.6213384
+}

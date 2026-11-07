@@ -1,0 +1,21 @@
+{
+  "status": "accepted",
+  "job": "layer-053-warm1--pim_l1",
+  "at": 1794045361.5635972,
+  "walker_gzip_sha256": "1e3a09e84bb835a12220e85a5cef331b98a3637b483ef743b34d82ad3511d63f",
+  "walker_raw_sha256": "e7fcce10124aa4d8b8d6cf139ceef0323223ed336d31aa14b5a6b4bbf5636a2a",
+  "walker_gzip_bytes": 11720,
+  "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-053-warm1--pim_l1\\walk-events.bin.gz",
+  "audit_sha256": "608a508effc98672783e6d55948bce919e3dcff45df3285414358310eea0f0dd",
+  "paired": {
+    "baseline": "layer-053-warm1",
+    "case": "pim_l1",
+    "baseline_cycles": 29564090,
+    "oracle_cycles": 27574561,
+    "speedup": 1.0721508857384892,
+    "cycle_reduction_fraction": 0.06729545878124443,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "baseline_output_sha256": "6460920213503ac158532c1df0ed7636bae20e89c10e141b4be31bb5b01c9627",
+    "oracle_output_sha256": "888598a5002c0626f1f782d9762f219c70655ebcc5c42fcf8f956a68d66bf8f2"
+  }
+}

@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-07 — 32B Oracle累计20/66：第32层六项齐全，第53层两项通过
+
+第32层PTE L2/LLC分别减少5.474743%/3.483495%周期；第53层L1/STLB减少6.729546%/6.560547%。四项已有audit和两端证据复核通过，同64GiB各自ROI配对，第53层PWC继续运行。[结果与验收](docs/change-log/2026-11-07-qwen32b-twenty-oracles-accepted.md)
+
 ## 2026-11-07 — 32B Oracle累计16/66：第32层四项通过
 
 第32层warm1的L1/STLB/PWC/PTE L1D分别减少6.695110%/6.539875%/0.029652%/6.062076%周期，同64GiB、各自ROI baseline配对。四项已有audit和两端证据复核通过，PTE L2继续运行。[结果与验收](docs/change-log/2026-11-07-qwen32b-sixteen-oracles-accepted.md)

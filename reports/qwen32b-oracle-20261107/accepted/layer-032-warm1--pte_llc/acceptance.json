@@ -1,0 +1,21 @@
+{
+  "status": "accepted",
+  "job": "layer-032-warm1--pte_llc",
+  "at": 1794044419.1148267,
+  "walker_gzip_sha256": "d76d5e98677b08489a242baf76c342fd6a6a62ec0069fc794ed02ccc43dcf5e7",
+  "walker_raw_sha256": "5ba9b9f4e5a1f3328246749148f966ba3835e012c900187473b3c13524413c46",
+  "walker_gzip_bytes": 3747537,
+  "archive_local_path": "C:\\pim_gemv\\reports\\qwen32b-oracle-20261107\\accepted\\layer-032-warm1--pte_llc\\walk-events.bin.gz",
+  "audit_sha256": "565b1ada6bc2acfb97aa008ad490101a2b54d4d5f13af9be55097f2d878287b2",
+  "paired": {
+    "baseline": "layer-032-warm1",
+    "case": "pte_llc",
+    "baseline_cycles": 29556527,
+    "oracle_cycles": 28526927,
+    "speedup": 1.0360922156108858,
+    "cycle_reduction_fraction": 0.034834945255915906,
+    "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+    "baseline_output_sha256": "8036f131595e55b6f72432151377bc95b0b8e8329a1b6edd919d3600c5637e03",
+    "oracle_output_sha256": "226c5c1d87400d5026a64a41b4fb5676423bf7a6b0eb1fd0f36963a75d6e204f"
+  }
+}
