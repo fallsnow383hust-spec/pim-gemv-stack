@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "rules_version": "2026-11-08.1",
+  "rules_path": "MONITOR.md",
+  "snapshot_date_local": "2026-11-08",
+  "timezone": "Asia/Shanghai",
+  "source_basis": "existing_local_close_receipts_no_new_remote_probe",
+  "status": "closed",
+  "outcome": "failed_closed_no_retry",
+  "accepted": 21,
+  "planned": 66,
+  "failed": 1,
+  "not_started": 44,
+  "current_case": null,
+  "failed_case": "layer-053-warm1--pte_l1d",
+  "monitor_deleted": true,
+  "experiment_publication": "synced_exact_head",
+  "experiment_commit": "0303bfa3bed70c418cede1172c10755f7d4bb822",
+  "next_action": "none_without_new_explicit_authorization",
+  "evidence": {
+    "counts": "CHECKPOINT.json",
+    "exit": "failure-close-20261108/verification.json",
+    "publication": "publication-close.json",
+    "monitor_deletion": "monitor-deleted.json"
+  }
+}

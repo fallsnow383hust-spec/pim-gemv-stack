@@ -1,0 +1,31 @@
+{
+  "verification_note": "First Python alias launch unavailable; completed with native PowerShell JSON/path/SHA checks.",
+  "date_local": "2026-11-08",
+  "files": {
+    "reports/qwen32b-oracle-20261107/HEARTBEAT_BRIEF.txt": {
+      "bytes": 585,
+      "sha256": "b18669c5f27af77f27671cbc56fde0dd70915a83730a561af31996c4a40820b5"
+    },
+    "reports/qwen32b-oracle-20261107/MONITOR_STATUS.json": {
+      "bytes": 838,
+      "sha256": "8efa3cb4596a5cdabb1cc4f4d5892a906bd4bba7fbd0fa7dadb63641a39cee80"
+    },
+    "docs/change-log/2026-11-08-monitor-context-brief.md": {
+      "bytes": 2567,
+      "sha256": "e74ca87c73345d62a325c433a03acee2aa4452e9df50643a988578cc366dedc1"
+    },
+    "reports/qwen32b-oracle-20261107/MONITOR.md": {
+      "bytes": 5744,
+      "sha256": "2d148c406268794a87f6463cfa5849a76492fbf9f2da87e213fa70d0f8df183c"
+    }
+  },
+  "checks": {
+    "prompt_characters": 252,
+    "remote_probe_performed": false,
+    "json_matches_existing_receipts": true,
+    "automation_activated": false,
+    "no_automation_config": true,
+    "evidence_paths_exist": true,
+    "status_lines": 26
+  }
+}
