@@ -30,3 +30,9 @@
 ## 待办与同步
 
 后台继续逐项收集并独立验收，CURRENT_STATUS.json只从正式acceptance更新计数，未完成项不计通过。原数值认证和observer覆盖边界保留。接续后新增结果、故障及终态需继续按项目记录，远端同步状态见publication-running.json；未独立ls-remote确认前只算本地已保存。
+
+## 2026-11-08 13:34 新增正式验收：五级累计3/168
+
+SmolLM2-1.7B layer-001/warm1的STLB Oracle已由原独立收集器验收，6,633,420→6,297,240周期，减少5.067974%，加速比1.053385；独立PIM walk为0。布局SHA为9dcd1ece77e6a9b27b98200990cae066499e97f38cc6dc25dea63fc2b92f94f7，输入SHA与保留baseline/L1完全一致。原两项未重跑，当前累计3/168；同一五级窗口配对，不能外推全模型。acceptance/result/metrics/producer保存在本目录pt5/accepted/smollm17-layer-001-w1-pim_stlb，采样资源原独立验收通过；本次只读回执，不重复audit。下一项按原队列运行。
+
+启动记录已同步提交2b6174ec9f6094039a0b7d4a6514463c0b62f56b，独立ls-remote精确确认；此前网络失败保留。本条新增验收同步回执另存publication-first-acceptance.json。
