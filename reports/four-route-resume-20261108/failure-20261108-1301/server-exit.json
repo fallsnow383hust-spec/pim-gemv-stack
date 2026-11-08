@@ -1,0 +1,178 @@
+{
+  "time": 1794114353.7923195,
+  "units": {
+    "pim-pt5-resume-20261108.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "pim-qwen32b-resume-20261108.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "pim-full-resume-20261108.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    }
+  },
+  "workers": [],
+  "files": {
+    "launch-failure.json": {
+      "time": 1794113489.2642424,
+      "error": "TimeoutError(('thirtytwo', 'runs/head_tail-warm4/launch.json'))"
+    },
+    "pt5-start.json": {
+      "time": 1794112809.1228714,
+      "argv": [
+        "sudo",
+        "-n",
+        "systemd-run",
+        "--unit=pim-pt5-resume-20261108.service",
+        "--collect",
+        "--uid=xfy",
+        "-p",
+        "WorkingDirectory=/dev/shm/pim-pt5-resume-20261108-v1",
+        "-p",
+        "MemoryAccounting=yes",
+        "-p",
+        "MemoryHigh=infinity",
+        "-p",
+        "MemoryMax=8589934592",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "LimitAS=12884901888",
+        "-p",
+        "LimitCORE=0",
+        "-p",
+        "CPUAffinity=8 9",
+        "-p",
+        "KillMode=control-group",
+        "-p",
+        "NoNewPrivileges=yes",
+        "-p",
+        "RuntimeMaxSec=178230",
+        "/usr/bin/python3",
+        "-B",
+        "/dev/shm/pim-pt5-resume-20261108-v1/controller.py"
+      ],
+      "unit": {
+        "ActiveState": "active",
+        "InvocationID": "3f4f8da7d7fd4af99acbf2d9529d6c53",
+        "MainPID": "146594",
+        "ControlGroup": "/system.slice/pim-pt5-resume-20261108.service"
+      },
+      "identity": {
+        "pid": 146594,
+        "start_ticks": 232361280,
+        "pgid": 146594,
+        "sid": 146594,
+        "command": "/usr/bin/python3 -B /dev/shm/pim-pt5-resume-20261108-v1/controller.py ",
+        "affinity": [
+          9
+        ],
+        "cgroup": "0::/system.slice/pim-pt5-resume-20261108.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memory": {
+          "memory.max": "8589934592",
+          "memory.swap.max": "0",
+          "memory.swap.current": "0"
+        }
+      }
+    },
+    "thirtytwo-start.json": {
+      "time": 1794112839.4701395,
+      "argv": [
+        "sudo",
+        "-n",
+        "systemd-run",
+        "--unit=pim-qwen32b-resume-20261108.service",
+        "--collect",
+        "--uid=xfy",
+        "-p",
+        "WorkingDirectory=/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1/thirtytwo",
+        "-p",
+        "MemoryAccounting=yes",
+        "-p",
+        "MemoryHigh=infinity",
+        "-p",
+        "MemoryMax=infinity",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "LimitAS=137438953472",
+        "-p",
+        "LimitCORE=0",
+        "-p",
+        "CPUAffinity=2 6",
+        "-p",
+        "KillMode=control-group",
+        "-p",
+        "NoNewPrivileges=yes",
+        "-p",
+        "RuntimeMaxSec=172800",
+        "/usr/bin/python3",
+        "-B",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1/thirtytwo/controller.py"
+      ],
+      "unit": {
+        "ActiveState": "active",
+        "InvocationID": "01ac8be8741b4949aac00914488b2743",
+        "MainPID": "146680",
+        "ControlGroup": "/system.slice/pim-qwen32b-resume-20261108.service"
+      },
+      "identity": {
+        "pid": 146680,
+        "start_ticks": 232364314,
+        "pgid": 146680,
+        "sid": 146680,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1/thirtytwo/controller.py ",
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-resume-20261108.service\n",
+        "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+        "memory": {
+          "memory.max": "max",
+          "memory.swap.max": "0",
+          "memory.swap.current": "0"
+        }
+      }
+    },
+    "full-start.json": null,
+    "thirtytwo/failure.json": {
+      "at": 1794113506.9573123,
+      "error": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1/thirtytwo/controller.py\", line 209, in <module>\n    main()\n    ~~~~^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1/thirtytwo/controller.py\", line 156, in main\n    assert not replay.STOP.is_set() and time.monotonic()<idle_until, 'sender absent for ten minutes'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: sender absent for ten minutes\n"
+    },
+    "thirtytwo/activation-window.json": {
+      "start_utc": 1794112839.3404505,
+      "deadline_utc": 1794195779.6971934,
+      "baseline_deadline_utc": 1794120039.3404503,
+      "start_monotonic": 2323643.145976,
+      "deadline_monotonic": 2330843.145976,
+      "unit": "pim-qwen32b-resume-20261108.service",
+      "invocation": "01ac8be8741b4949aac00914488b2743",
+      "controller": {
+        "pid": 146680,
+        "start_ticks": 232364314,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1/thirtytwo/controller.py ",
+        "pgid": 146680,
+        "sid": 146680,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/system.slice/pim-qwen32b-resume-20261108.service\n"
+      }
+    },
+    "thirtytwo/completed.json": null
+  },
+  "pt5_root_exists": false,
+  "full_root_exists": false,
+  "thirtytwo_run_directories": [],
+  "all_inactive": true
+}

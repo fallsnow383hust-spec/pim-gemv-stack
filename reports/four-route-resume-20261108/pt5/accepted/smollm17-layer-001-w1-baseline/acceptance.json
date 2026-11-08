@@ -1,0 +1,70 @@
+{
+  "time": 1794113129.8407466,
+  "mode": "baseline",
+  "metrics": {
+    "model": "smollm17",
+    "unit": "layer-001",
+    "warmup_layers": 1,
+    "case": "baseline",
+    "cycles": 6633420,
+    "retired": 2045961,
+    "pim_instructions": 65536,
+    "ipc": 0.30843230188952303,
+    "layout_sha256": "9dcd1ece77e6a9b27b98200990cae066499e97f38cc6dc25dea63fc2b92f94f7",
+    "pim_translation_requests": 2172672,
+    "cpu_translation_requests": 534747,
+    "independent_pim_walks": 32772,
+    "walk_cycles": 2084161,
+    "mean_walk_cycles": 63.5957829854754,
+    "merged_pim_waiters": 86074,
+    "merged_pim_walk_path": 64414,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 1924350,
+    "pim_l1_tag_misses_mpki": 940.5604505657733,
+    "pim_l1_effective_misses": 1924350,
+    "pim_l1_effective_misses_mpki": 940.5604505657733,
+    "pim_stlb_tag_misses": 32772,
+    "pim_stlb_tag_misses_mpki": 16.017900634469573,
+    "pim_stlb_effective_misses": 32772,
+    "pim_stlb_effective_misses_mpki": 16.017900634469573,
+    "pte_references": {
+      "dram": 14343,
+      "l1d": 18647,
+      "l2": 15,
+      "legacy_timer_oracle": 0,
+      "llc": 17,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 4104,
+      "l1d": 6586,
+      "l2": 5,
+      "legacy_timer_oracle": 0,
+      "llc": 5,
+      "unattributed_or_fixed_backing": 0
+    }
+  },
+  "input_sha256": "549698cfc42ae1f205106bbcec0258b5e130ce6b5decd102375606b3d7ad9552",
+  "result_sha256": "e0fb97cfd0a595517a19e80280d2cac9247ad53123de220e47db675d21f88d18",
+  "sha256": {
+    "output.json": "25df04dfcb81b37a3a8b9e1b33b27bb695b16a7474925d2974290f32830100f9",
+    "metrics.json": "17313442bc49f4fddfe490a7b44ad0585a2ab92b0682b810b464d7b8b29e4656",
+    "producer.json": "56ae550264ff0fcd9846305f1b4f2d5c77a2ad7626df04b3b6360189e58cd161",
+    "config.json": "477402c3a4e2c3ee45b22d708226b780f34594efb0777543930944d1ff166f80",
+    "job.json": "38085282ce914db66b0a012636614e9eb87d338975f877b2ed833690a24e4db1",
+    "result.json": "e0fb97cfd0a595517a19e80280d2cac9247ad53123de220e47db675d21f88d18",
+    "launch.json": "dd8e0c2dfccd53ac0d5a379ac20ed196a4157b6514805502ad0827e6618553da",
+    "resources.jsonl": "8d2c7973f7d4a74cf0ff970a36afd84069871d5f8ad716a8be3087d939b0b00d"
+  }
+}

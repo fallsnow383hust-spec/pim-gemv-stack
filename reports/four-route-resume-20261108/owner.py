@@ -11,6 +11,8 @@ ROOT=Path(__file__).resolve().parent
 REMOTE='/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-v1'
 SSH=['ssh','-T','-i','C:/Users/feiya/.ssh/id_ed25519_codex_pim_server','-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=15','-o','ServerAliveCountMax=3','pim-server']
 HIDDEN=0x08000000
+CHILDREN=[]
+HOLD=None
 def save(p,v):
     q=p.with_suffix('.writing');q.write_text(json.dumps(v,indent=2),encoding='utf8');q.replace(p)
 def remote(code):
@@ -20,6 +22,7 @@ def remote(code):
 def child(folder,script):
     with (folder/(script+'.stdout.log')).open('xb') as out,(folder/(script+'.stderr.log')).open('xb') as err:
         p=subprocess.Popen([sys.executable,'-B','-X','utf8',str(folder/script)],stdout=out,stderr=err,creationflags=HIDDEN,cwd=folder)
+    CHILDREN.append(p)
     ps="[Console]::OutputEncoding=[Text.UTF8Encoding]::new(); $r=Get-CimInstance Win32_Process -Filter 'ProcessId = %d'; $p=Get-Process -Id %d -ErrorAction Stop; [ordered]@{pid=$r.ProcessId;parent=$r.ParentProcessId;command=$r.CommandLine;creation_ticks=$r.CreationDate.ToUniversalTime().Ticks.ToString();start_ticks=$p.StartTime.ToUniversalTime().Ticks.ToString();affinity=$p.ProcessorAffinity.ToInt64()} | ConvertTo-Json -Compress"%(p.pid,p.pid)
     for attempt in range(10):
         assert p.poll() is None,(script,'child exited; inspect preserved stderr')
@@ -66,13 +69,16 @@ m=json.loads((r/'manifest.json').read_text());assert all(hashlib.sha256((r/n).re
 print(json.dumps({'ready':True,'window':w,'unit':u,'limits':limits}))
 '''%REMOTE)
 def main():
+    global HOLD
     import msvcrt
     lock=(ROOT/'owner.lock').open('a+b');lock.seek(0);lock.write(b'1');lock.flush();lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     with (ROOT/'owner.once').open('x') as f:f.write(str(time.time()))
     hold=subprocess.Popen(SSH+["printf 'READY\\n'; timeout 264600 cat >/dev/null"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,creationflags=HIDDEN)
+    HOLD=hold
     assert hold.stdout.readline().strip()==b'READY'
     save(ROOT/'session-hold.json',dict(pid=hold.pid,time=time.time(),max_seconds=264600))
     children={'pt5':child(ROOT/'pt5','collector.py'),'full':child(ROOT/'full','collector_new.py')}
+    save(ROOT/'owner-ready.json',dict(pid=os.getpid(),time=time.time(),children={n:p.pid for n,p in children.items()}))
     deadline=time.time()+3600
     while time.time()<deadline:
         try:state=verify32()
@@ -95,7 +101,27 @@ def main():
     save(ROOT/'owner-exit.json',dict(time=time.time(),children={n:p.poll() for n,p in children.items()}))
     hold.stdin.close();hold.wait(timeout=30)
 
+def preserve_session_after_failure():
+    # A supervisor failure must not close the login session while an already
+    # launched collector/service is still working in tmpfs. No service is started.
+    if HOLD is None or HOLD.poll() is not None:return
+    until=time.time()+72*3600
+    while time.time()<until and HOLD.poll() is None:
+        alive=any(p.poll() is None for p in CHILDREN)
+        try:
+            units=remote("import subprocess,json;names=['pim-pt5-resume-20261108.service','pim-qwen32b-resume-20261108.service','pim-full-resume-20261108.service'];out={};\nfor name in names:\n p=subprocess.run(['systemctl','show',name,'-p','ActiveState','-p','MainPID'],capture_output=True,text=True,check=True);out[name]=dict(s.split('=',1) for s in p.stdout.splitlines())\nprint(json.dumps(out))")
+            active=any(u['MainPID']!='0' or u['ActiveState'] not in ('inactive','failed') for u in units.values())
+            save(ROOT/'failure-session-status.json',dict(time=time.time(),local_children_alive=alive,units=units))
+            if not alive and not active:break
+        except Exception as exc:
+            save(ROOT/'failure-session-query-error.json',dict(time=time.time(),error=repr(exc)))
+        time.sleep(30)
+    if HOLD.poll() is None:
+        HOLD.stdin.close();HOLD.wait(timeout=30)
+
 if __name__=='__main__':
     try:main()
     except BaseException:
-        save(ROOT/'owner-failure.json',dict(time=time.time(),error=traceback.format_exc()));raise
+        save(ROOT/'owner-failure.json',dict(time=time.time(),error=traceback.format_exc()))
+        preserve_session_after_failure()
+        raise

@@ -1,0 +1,28 @@
+{
+  "time": 1794112219.1385074,
+  "status": "prepared_awaiting_personal_sudo_authentication",
+  "formal_started": 0,
+  "baseline": {
+    "accepted": 13,
+    "total": 14,
+    "pending": 1
+  },
+  "oracle": {
+    "accepted": 21,
+    "total": 66,
+    "pending": 45
+  },
+  "full": {
+    "accepted": 21,
+    "total": 54,
+    "pending": 33
+  },
+  "pt5": {
+    "accepted": 0,
+    "total": 168,
+    "pending": 168,
+    "old_execution_outcome": "unknown"
+  },
+  "next_action": "Run START_AUTHENTICATED.cmd once; user enters server sudo password in SSH terminal",
+  "publication": "local_saved_github_unsynced"
+}

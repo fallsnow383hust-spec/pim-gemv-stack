@@ -1,28 +1,30 @@
 {
-  "time": 1794112219.1385074,
-  "status": "prepared_awaiting_personal_sudo_authentication",
-  "formal_started": 0,
+  "time": 1794114350.9204433,
+  "status": "failed_closed_no_automatic_retry",
+  "formal_running": 0,
   "baseline": {
     "accepted": 13,
     "total": 14,
-    "pending": 1
+    "new_started": 0
   },
   "oracle": {
     "accepted": 21,
     "total": 66,
-    "pending": 45
+    "new_started": 0
   },
   "full": {
     "accepted": 21,
     "total": 54,
-    "pending": 33
+    "new_started": 0
   },
   "pt5": {
-    "accepted": 0,
+    "accepted": 2,
     "total": 168,
-    "pending": 168,
-    "old_execution_outcome": "unknown"
+    "last_unaccepted_case": "smollm17-layer-001-w1-pim_stlb",
+    "remaining_unaccepted": 166
   },
-  "next_action": "Run START_AUTHENTICATED.cmd once; user enters server sudo password in SSH terminal",
+  "startup_fix": "validator import path corrected; three real entry imports pass; owner-ready gate added before authentication; bounded session preserved on future owner failure",
+  "evidence": "failure-20261108-1301/server-exit.json",
+  "next_action": "Review a new continuation after this failed attempt; preserve accepted cases and original deadlines; do not rerun START_AUTHENTICATED.cmd",
   "publication": "local_saved_github_unsynced"
 }

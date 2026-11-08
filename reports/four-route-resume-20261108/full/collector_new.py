@@ -4,8 +4,10 @@ from pathlib import Path
 import sys
 import time
 import traceback
-import client
 ROOT=Path(__file__).resolve().parent
+# The frozen validator lives with the packaged runtime, not beside this client.
+sys.path.insert(0,str(ROOT/'bundle'))
+import client
 client.REPO=Path('C:/pim_gemv');client.REPORT=ROOT
 client.ROOT='/dev/shm/pim-full-resume-20261108-v1';client.UNIT='pim-full-resume-20261108'
 
