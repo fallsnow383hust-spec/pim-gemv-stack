@@ -22,6 +22,12 @@
       "event": "sudo_noninteractive_unavailable",
       "formal_started": 0,
       "repair": "Await personal authentication; never read or submit a password."
+    },
+    {
+      "event": "GitHub_publication_preflight_failed_twice",
+      "formal_started": 0,
+      "error": "default HTTPS low-speed timeout; HTTP/1.1 OpenSSL GitHub443 connection failure; push not attempted",
+      "local_commit": "eb8e9cfd36767ff15a2591789f7c0022bf8c6d8d"
     }
   ]
 }

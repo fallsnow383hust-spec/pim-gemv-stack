@@ -20,7 +20,19 @@ def remote(code):
 def child(folder,script):
     with (folder/(script+'.stdout.log')).open('xb') as out,(folder/(script+'.stderr.log')).open('xb') as err:
         p=subprocess.Popen([sys.executable,'-B','-X','utf8',str(folder/script)],stdout=out,stderr=err,creationflags=HIDDEN,cwd=folder)
-    save(folder/(script+'.launch.json'),dict(pid=p.pid,time=time.time(),argv=[sys.executable,'-B','-X','utf8',str(folder/script)]))
+    ps="[Console]::OutputEncoding=[Text.UTF8Encoding]::new(); $r=Get-CimInstance Win32_Process -Filter 'ProcessId = %d'; $p=Get-Process -Id %d -ErrorAction Stop; [ordered]@{pid=$r.ProcessId;parent=$r.ParentProcessId;command=$r.CommandLine;creation_ticks=$r.CreationDate.ToUniversalTime().Ticks.ToString();start_ticks=$p.StartTime.ToUniversalTime().Ticks.ToString();affinity=$p.ProcessorAffinity.ToInt64()} | ConvertTo-Json -Compress"%(p.pid,p.pid)
+    for attempt in range(10):
+        assert p.poll() is None,(script,'child exited; inspect preserved stderr')
+        query=subprocess.run(['powershell','-NoProfile','-Command',ps],text=True,encoding='utf8',capture_output=True,check=True,creationflags=HIDDEN)
+        row=json.loads(query.stdout)
+        assert row['pid']==p.pid and row['parent']==os.getpid() and str(folder/script) in row['command']
+        # CIM may round creation time; retain both independent values and allow
+        # only sub-millisecond precision differences for this unreaped child.
+        assert abs(int(row['creation_ticks'])-int(row['start_ticks']))<10000
+        if script!='send.py' or row['affinity']==4:break
+        time.sleep(.2)
+    else:raise RuntimeError('sender affinity not CPU2; no identity acceptance')
+    save(folder/(script+'.launch.json'),dict(time=time.time(),identity=row,argv=[sys.executable,'-B','-X','utf8',str(folder/script)]))
     return p
 def summarize(statuses):
     accepted=[]

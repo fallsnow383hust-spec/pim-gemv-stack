@@ -28,3 +28,7 @@
 认证后核对三个服务Invocation、控制器/工作进程身份、CPU/cgroup/limits/swap及实际内存；新增结果由原独立验收路径收回。所有旧accepted目录只读。后台是有限期收集器，未创建聊天定时监测。GitHub同步以publication.json为准；不上传密钥、模型、trace、walker或二进制。
 
 本次源码在experiments/four-route-resume-20261108，隔离运行资料在reports/four-route-resume-20261108；旧实验目录和其他工作区改动不覆盖。按AGENTS普通提交到独立codex/four-route-resume-20261108分支，先检查远端关系，push后独立ls-remote核验。
+
+## 2026-11-08 追加：GitHub同步受网络阻塞
+
+本地准备提交eb8e9cfd36767ff15a2591789f7c0022bf8c6d8d已保存到独立codex/four-route-resume-20261108分支。首次HTTPS预检低速超时，HTTP/1.1/OpenSSL复核也无法连接GitHub443；尚未进入push。当前为**本地已保存、GitHub未同步**，原失败回执保留。正式任务仍0项，需本人通过START_AUTHENTICATED.cmd完成sudo认证；未创建定时监测。补充本地子进程命令、父PID、CreationDate/StartTime双ticks和32B发送器CPU2的自动核验。
