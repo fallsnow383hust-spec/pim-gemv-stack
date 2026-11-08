@@ -1,0 +1,129 @@
+{
+  "user_authorization": "四条路线都继续，保留已通过结果、接续未完成项",
+  "created": 1794111163.4031425,
+  "baseline": {
+    "retained": 13,
+    "pending": [
+      "head_tail-warm4"
+    ]
+  },
+  "oracle": {
+    "retained": 21,
+    "pending": [
+      "layer-053-warm1--pte_l1d",
+      "layer-053-warm1--pte_l2",
+      "layer-053-warm1--pte_llc",
+      "layer-064-warm1--pim_l1",
+      "layer-064-warm1--pim_stlb",
+      "layer-064-warm1--pim_pwc",
+      "layer-064-warm1--pte_l1d",
+      "layer-064-warm1--pte_l2",
+      "layer-064-warm1--pte_llc",
+      "head_tail-warm1--pim_l1",
+      "head_tail-warm1--pim_stlb",
+      "head_tail-warm1--pim_pwc",
+      "head_tail-warm1--pte_l1d",
+      "head_tail-warm1--pte_l2",
+      "head_tail-warm1--pte_llc",
+      "layer-001-warm4--pim_l1",
+      "layer-001-warm4--pim_stlb",
+      "layer-001-warm4--pim_pwc",
+      "layer-001-warm4--pte_l1d",
+      "layer-001-warm4--pte_l2",
+      "layer-001-warm4--pte_llc",
+      "layer-011-warm4--pim_l1",
+      "layer-011-warm4--pim_stlb",
+      "layer-011-warm4--pim_pwc",
+      "layer-011-warm4--pte_l1d",
+      "layer-011-warm4--pte_l2",
+      "layer-011-warm4--pte_llc",
+      "layer-032-warm4--pim_l1",
+      "layer-032-warm4--pim_stlb",
+      "layer-032-warm4--pim_pwc",
+      "layer-032-warm4--pte_l1d",
+      "layer-032-warm4--pte_l2",
+      "layer-032-warm4--pte_llc",
+      "layer-053-warm4--pim_l1",
+      "layer-053-warm4--pim_stlb",
+      "layer-053-warm4--pim_pwc",
+      "layer-053-warm4--pte_l1d",
+      "layer-053-warm4--pte_l2",
+      "layer-053-warm4--pte_llc",
+      "layer-064-warm4--pim_l1",
+      "layer-064-warm4--pim_stlb",
+      "layer-064-warm4--pim_pwc",
+      "layer-064-warm4--pte_l1d",
+      "layer-064-warm4--pte_l2",
+      "layer-064-warm4--pte_llc"
+    ]
+  },
+  "full": {
+    "retained": 21,
+    "pending": [
+      "smollm17-walker16",
+      "qwen7b-mshr1088",
+      "smollm17-mshr1088",
+      "qwen7b-tlb128_1536",
+      "smollm17-tlb128_1536",
+      "qwen7b-tlb64_3072",
+      "smollm17-tlb64_3072",
+      "qwen7b-tlb128_3072",
+      "smollm17-tlb128_3072",
+      "qwen7b-tlb256_1536",
+      "smollm17-tlb256_1536",
+      "qwen7b-tlb64_6144",
+      "smollm17-tlb64_6144",
+      "qwen7b-tlb256_6144",
+      "smollm17-tlb256_6144",
+      "qwen7b-fa64",
+      "smollm17-fa64",
+      "qwen7b-fa256",
+      "smollm17-fa256",
+      "qwen7b-xor8",
+      "smollm17-xor8",
+      "qwen7b-walk4_m4",
+      "smollm17-walk4_m4",
+      "qwen7b-walk4_m16",
+      "smollm17-walk4_m16",
+      "qwen7b-walk4_m1088",
+      "smollm17-walk4_m1088",
+      "qwen7b-pc_stride_m4",
+      "smollm17-pc_stride_m4",
+      "qwen7b-markov_top1_m4",
+      "smollm17-markov_top1_m4",
+      "qwen7b-ghb_pcdc_m4",
+      "smollm17-ghb_pcdc_m4"
+    ]
+  },
+  "pt5": {
+    "retained": 0,
+    "pending": 168,
+    "prior_remote_tmpfs_missing": true,
+    "prior_execution_outcome": "unknown; no accepted local outputs"
+  },
+  "inputs_stat_only": {
+    "local_parts": 28,
+    "local_bytes": 3716156622,
+    "server": {
+      "smollm17": {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/native.jsonl.gz",
+        "identity": {
+          "bytes": 1241895044,
+          "mtime_ns": 1793016476645927572,
+          "inode": 16920707,
+          "device": 66305
+        }
+      },
+      "qwen7b": {
+        "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-qwen-large-pilot-v1/qwen25-7b/capture/native.jsonl.gz",
+        "identity": {
+          "bytes": 2947436045,
+          "mtime_ns": 1793024646248968178,
+          "inode": 16920800,
+          "device": 66305
+        }
+      }
+    }
+  },
+  "retry": "one new attempt per unaccepted case; no automatic retry inside this continuation"
+}

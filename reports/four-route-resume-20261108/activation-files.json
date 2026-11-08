@@ -1,0 +1,214 @@
+{
+  "pt5": {
+    "remote": "/dev/shm/pim-pt5-resume-20261108-v1",
+    "unit": "pim-pt5-resume-20261108.service",
+    "files": {
+      "runtime.py": {
+        "local": "pt5/runtime.py",
+        "sha256": "ef20f48642299a653628d90e0c0708684f7e89e7d2870488efd808cdc877e040"
+      },
+      "controller.py": {
+        "local": "pt5/controller.py",
+        "sha256": "c279233b2d3008aec3ca5b34c10720355a2f98f4c16c4d7d4e4c661a84d242e2"
+      },
+      "validate.py": {
+        "local": "pt5/validate.py",
+        "sha256": "74b3915e836d2bd879b8386c0d257861ba6877ab00b4cb0fd79e36537533d97b"
+      },
+      "validate_base.py": {
+        "local": "pt5/validate_base.py",
+        "sha256": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372"
+      },
+      "stream_native.py": {
+        "local": "pt5/stream_native.py",
+        "sha256": "b147dbaf5940504cabf83fc00adcfd3255a80a7b3bc9f3c1a1f7d1d43cf1f00a"
+      },
+      "jobs.json": {
+        "local": "pt5/jobs.json",
+        "sha256": "4b0d54dbcd852b3d70603991f410c8e4ed355e81bf3748ad1c6cdf61a26429bb"
+      },
+      "manifest.json": {
+        "local": "pt5/manifest.json",
+        "sha256": "478390e2f5a7cc5d31a75525e66c5d642691fa4dc96727fe599bcd795641a114"
+      },
+      "smollm17-settings.json": {
+        "local": "pt5/smollm17-settings.json",
+        "sha256": "310ecd63e45ed5f3ab7f30349bf03b5b2dfe6923dc3d0f9ee0f9283d143c90a2"
+      },
+      "qwen7b-settings.json": {
+        "local": "pt5/qwen7b-settings.json",
+        "sha256": "4dd9d95964caadd6bd1424dca78f856589e93daac277623cdd5b9020985b6988"
+      },
+      "mmu5.cfg": {
+        "local": "pt5/mmu5.cfg",
+        "sha256": "8d04b4327c5e2e358d2a6ef2ca69cb5d5af125dde711bd944e876ccc8cf8d80a"
+      },
+      "build-complete.json": {
+        "local": "pt5/build-complete.json",
+        "sha256": "22ee1135f9ef1289fc5cdb15865eba996ece9bd3ddc2fa3d18a6b9a6e4a1d108"
+      },
+      "small-gates-passed.json": {
+        "local": "pt5/small-gates-passed.json",
+        "sha256": "ac57a87261338fdb13fa1610b0f809fac312d0e01b713f1063069ad7424b6e85"
+      },
+      "runtime-manifest.json": {
+        "local": "pt5/runtime-manifest.json",
+        "sha256": "550b87be5170f2483287899eb5c0589596635d70ee3f6630c70d0d3353718df9"
+      },
+      "build-5-link-fix/pim_ooo": {
+        "local": "pt5/build-5-link-fix/pim_ooo",
+        "sha256": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18"
+      }
+    }
+  },
+  "full": {
+    "remote": "/dev/shm/pim-full-resume-20261108-v1",
+    "unit": "pim-full-resume-20261108.service",
+    "files": {
+      "build.json": {
+        "local": "full/bundle/build.json",
+        "sha256": "4a7d3c66258aa2dd7db2d2ed7861da0e06f7e0f8aba43469e77b14ec828452f9"
+      },
+      "common.py": {
+        "local": "full/bundle/common.py",
+        "sha256": "784112ce77cfb4d18ff49f82a2e848925eef550be52f4898d66d74f90052df8a"
+      },
+      "experiment": {
+        "local": "full/bundle/experiment",
+        "sha256": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a"
+      },
+      "gates-audit.json": {
+        "local": "full/bundle/gates-audit.json",
+        "sha256": "0f48937d215174d7509bf7fd4af8555a43a49e12d57c33e60cb22725134651f9"
+      },
+      "manifest.json": {
+        "local": "full/bundle/manifest.json",
+        "sha256": "df6d4ec4cfb28374532c521bbb8f788d4252c564a271b7afda7b4c15d1161fde"
+      },
+      "qwen7b-io4-carried.json": {
+        "local": "full/bundle/qwen7b-io4-carried.json",
+        "sha256": "b5ac526fc40e86277c0a13f7a9216a6fac94c9a9bd388bc7d284ff777ee7608b"
+      },
+      "qwen7b-job.json": {
+        "local": "full/bundle/qwen7b-job.json",
+        "sha256": "6dab4f8f016910c07ed313cbc7bb0e4d54370c080a969befd3562ba126f2c543"
+      },
+      "qwen7b-l16-carried.json": {
+        "local": "full/bundle/qwen7b-l16-carried.json",
+        "sha256": "1fb950413295a224854661cd6810fda9e54be6171c563fc40342e85d58d03458"
+      },
+      "qwen7b-mem16-carried.json": {
+        "local": "full/bundle/qwen7b-mem16-carried.json",
+        "sha256": "3f1174aee9d4c813281ea67f3f02766fbf307e80573e0a951b7670def81ceeeb"
+      },
+      "qwen7b-pte4-carried.json": {
+        "local": "full/bundle/qwen7b-pte4-carried.json",
+        "sha256": "195aec1fb770c1222a2083788cf7a162fd8d57c63d812fd0001e258f174b1ff7"
+      },
+      "qwen7b-pte_l1d-carried.json": {
+        "local": "full/bundle/qwen7b-pte_l1d-carried.json",
+        "sha256": "eb1e7d9fbbed76c4cdb02c66885177b92a8aa58e502e3db740a21a013d956e14"
+      },
+      "qwen7b-pte_l2-carried.json": {
+        "local": "full/bundle/qwen7b-pte_l2-carried.json",
+        "sha256": "cbdfde637fd0667ffdf2351cf4a2288172a2815ef5c6fc4f4b9fdb21d86218c5"
+      },
+      "qwen7b-pte_llc-carried.json": {
+        "local": "full/bundle/qwen7b-pte_llc-carried.json",
+        "sha256": "0ac0b2b10085e32efdad2db5090425fec5b5ba516aab13dcdc3d400b67d20849"
+      },
+      "qwen7b-pwc-carried.json": {
+        "local": "full/bundle/qwen7b-pwc-carried.json",
+        "sha256": "e7d1e36b4c161b802b7a87254e582f08119401d223812de8917f00b61777e0a2"
+      },
+      "qwen7b-reference.json": {
+        "local": "full/bundle/qwen7b-reference.json",
+        "sha256": "ec6e99c8c6aa671427ae8a44357d6b9c08d148eee149843e76f167e17068ddab"
+      },
+      "qwen7b-s16-carried.json": {
+        "local": "full/bundle/qwen7b-s16-carried.json",
+        "sha256": "344e2081134f26eab5d5a3be33cce47804afa7bcf6c2bb76e9f22c0c90d0557e"
+      },
+      "qwen7b-settings.json": {
+        "local": "full/bundle/qwen7b-settings.json",
+        "sha256": "1472fb0f8c0a6b2d11f29a1e41023fcfbc99a46a3be8eabd81042553b6c3675d"
+      },
+      "qwen7b-w16-carried.json": {
+        "local": "full/bundle/qwen7b-w16-carried.json",
+        "sha256": "4f844e227149221a39f494978163ac891e1d81423230d15e39e047fc6059e329"
+      },
+      "qwen7b-walker16-carried.json": {
+        "local": "full/bundle/qwen7b-walker16-carried.json",
+        "sha256": "48d28a2cfd6f7c6859adea42952ff4c3e38b872df2769e133526da2c332e527a"
+      },
+      "resource-policy.json": {
+        "local": "full/bundle/resource-policy.json",
+        "sha256": "671751d34ebad9e7a397ed724c513e7d88c4f295dd5ea3cf1c77be6dda7df62b"
+      },
+      "run.py": {
+        "local": "full/bundle/run.py",
+        "sha256": "5cceb09c75c3ebcfb23a274b12de9277919c93c477e0233caa1ee0afc73e88f7"
+      },
+      "smollm17-io4-carried.json": {
+        "local": "full/bundle/smollm17-io4-carried.json",
+        "sha256": "26a886474ad780a0e487a4ed31d9c1439b0fbd2882c68e3c367c267af688e705"
+      },
+      "smollm17-job.json": {
+        "local": "full/bundle/smollm17-job.json",
+        "sha256": "9bb8134da7a7725bafb0334dcf6eab2a6be0bd5e7f209b9c8e74b55767558575"
+      },
+      "smollm17-l16-carried.json": {
+        "local": "full/bundle/smollm17-l16-carried.json",
+        "sha256": "333a126aa49363345d7d0cf1a051287aefc7480bb821c840fdf7dad2fe951828"
+      },
+      "smollm17-mem16-carried.json": {
+        "local": "full/bundle/smollm17-mem16-carried.json",
+        "sha256": "4be73b9b8e3d4fcb044cf0093f55d7e1c13afec4f5953bd82d762d1b555c0272"
+      },
+      "smollm17-pte4-carried.json": {
+        "local": "full/bundle/smollm17-pte4-carried.json",
+        "sha256": "4bb624ff91a6fb9dbf59cb50d25a3a8dc46221af40f5416970f1c329116650ff"
+      },
+      "smollm17-pte_l1d-carried.json": {
+        "local": "full/bundle/smollm17-pte_l1d-carried.json",
+        "sha256": "d28d4de1937537b8a5f3f68fc28d7e2677c6c8a46a89e488d48fe119cd378e06"
+      },
+      "smollm17-pte_l2-carried.json": {
+        "local": "full/bundle/smollm17-pte_l2-carried.json",
+        "sha256": "90029313822f942d2c7b2aee5446bb822a7bfcce3c02461169b3bf55d2bf66d5"
+      },
+      "smollm17-pte_llc-carried.json": {
+        "local": "full/bundle/smollm17-pte_llc-carried.json",
+        "sha256": "48d1d8cb3b4b75e72b804e412232180941947d994de9250ec7a1a5b04887ded1"
+      },
+      "smollm17-pwc-carried.json": {
+        "local": "full/bundle/smollm17-pwc-carried.json",
+        "sha256": "af516526ef304d65bac8e3b9c9b11460efbaa0027c08dd4f637a525652f93e63"
+      },
+      "smollm17-reference.json": {
+        "local": "full/bundle/smollm17-reference.json",
+        "sha256": "9ed0eafbb45464b56af6e496aa66d06579476584ce9fbc70568315f8d7e543e6"
+      },
+      "smollm17-s16-carried.json": {
+        "local": "full/bundle/smollm17-s16-carried.json",
+        "sha256": "e4aa445f5b62fab190a7c3491d013438c8bdcfb8d36f71017327dcd32222aafd"
+      },
+      "smollm17-settings.json": {
+        "local": "full/bundle/smollm17-settings.json",
+        "sha256": "ce13d8c56bb286b661d719954bda44114c54c86095c0b842cac3064558a1f615"
+      },
+      "smollm17-w16-carried.json": {
+        "local": "full/bundle/smollm17-w16-carried.json",
+        "sha256": "cfee38ff5227e81b16a86947d27882a1de037bcca6cd93986a00289deff429dd"
+      },
+      "stream_native.py": {
+        "local": "full/bundle/stream_native.py",
+        "sha256": "9cf6a4b13472066c7d5686ea974d3737a4c2091f47a97d8edf5993d89913af89"
+      },
+      "validate_case.py": {
+        "local": "full/bundle/validate_case.py",
+        "sha256": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372"
+      }
+    }
+  }
+}

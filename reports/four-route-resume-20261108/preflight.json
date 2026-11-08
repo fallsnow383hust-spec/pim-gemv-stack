@@ -1,0 +1,56 @@
+{
+  "time": 1794111184.8408692,
+  "sources": {
+    "smollm17": {
+      "bytes": 1241895044,
+      "mtime_ns": 1793016476645927572,
+      "inode": 16920707,
+      "device": 66305
+    },
+    "qwen7b": {
+      "bytes": 2947436045,
+      "mtime_ns": 1793024646248968178,
+      "inode": 16920800,
+      "device": 66305
+    }
+  },
+  "workers": [],
+  "units": {
+    "pim-pt5-oracle-20261107.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "pim-qwen32b-oracle-20261107.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    },
+    "pim-qwen32b-retry-20261106.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": ""
+    }
+  },
+  "binaries": {
+    "experiment": {
+      "bytes": 2702416,
+      "sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+    },
+    "stock": {
+      "bytes": 2671976,
+      "sha256": "973c3cece5abe4a23720d563609b0e2fd1c22aa3e384e9d4483bc0c4bc0ab8b4"
+    },
+    "gate.jsonl.gz": {
+      "bytes": 346126,
+      "sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39"
+    }
+  },
+  "available": 62085537792,
+  "disk_free": 51200544768,
+  "pt5_root_exists": false,
+  "sudo_noninteractive_available": false
+}

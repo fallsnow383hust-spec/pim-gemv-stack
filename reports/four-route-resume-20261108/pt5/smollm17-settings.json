@@ -1,0 +1,1456 @@
+{
+  "model": "smollm17",
+  "plan": {
+    "schema": "stage541-layer-plan-v1",
+    "policy_id": "edge-plus-three-interior-strata-v1",
+    "model": "smollm17",
+    "layers": 24,
+    "core": 18,
+    "thread": 0,
+    "units": [
+      {
+        "name": "entry",
+        "begin": 53237840,
+        "end": 53468107,
+        "represented_instructions": 230267,
+        "layer": null,
+        "instructions": 230267,
+        "instruction_weight": 0.004529264926347001,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 49686078,
+          "4": 43548195
+        },
+        "expected_pim": 0,
+        "invocations": []
+      },
+      {
+        "name": "layer-001",
+        "begin": 53468107,
+        "end": 55514068,
+        "represented_instructions": 2045961,
+        "layer": 0,
+        "stratum": {
+          "begin_layer": 0,
+          "end_layer": 1,
+          "selected_layer": 0,
+          "represented_layers": 1
+        },
+        "instructions": 2045961,
+        "instruction_weight": 0.040243280183325604,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 49686078,
+          "4": 43548195
+        },
+        "expected_pim": 65536,
+        "invocations": [
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180
+        ]
+      },
+      {
+        "name": "layer-005",
+        "begin": 61651951,
+        "end": 63697912,
+        "represented_instructions": 14321727,
+        "layer": 4,
+        "stratum": {
+          "begin_layer": 1,
+          "end_layer": 8,
+          "selected_layer": 4,
+          "represented_layers": 7
+        },
+        "instructions": 2045961,
+        "instruction_weight": 0.2817029612832792,
+        "expansion_factor": 7.0,
+        "warmup_begins": {
+          "1": 59605990,
+          "4": 53468107
+        },
+        "expected_pim": 65536,
+        "invocations": [
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208
+        ]
+      },
+      {
+        "name": "layer-012",
+        "begin": 75973678,
+        "end": 78019639,
+        "represented_instructions": 14321727,
+        "layer": 11,
+        "stratum": {
+          "begin_layer": 8,
+          "end_layer": 15,
+          "selected_layer": 11,
+          "represented_layers": 7
+        },
+        "instructions": 2045961,
+        "instruction_weight": 0.2817029612832792,
+        "expansion_factor": 7.0,
+        "warmup_begins": {
+          "1": 73927717,
+          "4": 67789834
+        },
+        "expected_pim": 65536,
+        "invocations": [
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257
+        ]
+      },
+      {
+        "name": "layer-019",
+        "begin": 90295405,
+        "end": 92341366,
+        "represented_instructions": 16367688,
+        "layer": 18,
+        "stratum": {
+          "begin_layer": 15,
+          "end_layer": 23,
+          "selected_layer": 18,
+          "represented_layers": 8
+        },
+        "instructions": 2045961,
+        "instruction_weight": 0.32194624146660483,
+        "expansion_factor": 8.0,
+        "warmup_begins": {
+          "1": 88249444,
+          "4": 82111561
+        },
+        "expected_pim": 65536,
+        "invocations": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306
+        ]
+      },
+      {
+        "name": "layer-024",
+        "begin": 100525210,
+        "end": 102574337,
+        "represented_instructions": 2049127,
+        "layer": 23,
+        "stratum": {
+          "begin_layer": 23,
+          "end_layer": 24,
+          "selected_layer": 23,
+          "represented_layers": 1
+        },
+        "instructions": 2049127,
+        "instruction_weight": 0.040305554207640044,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 98479249,
+          "4": 92341366
+        },
+        "expected_pim": 65536,
+        "invocations": [
+          335,
+          336,
+          337,
+          338,
+          339,
+          340,
+          341
+        ]
+      },
+      {
+        "name": "head_tail",
+        "begin": 102574337,
+        "end": 104077657,
+        "represented_instructions": 1503320,
+        "layer": null,
+        "instructions": 1503320,
+        "instruction_weight": 0.02956973664952413,
+        "expansion_factor": 1.0,
+        "warmup_begins": {
+          "1": 100525210,
+          "4": 94387327
+        },
+        "expected_pim": 98304,
+        "invocations": [
+          342
+        ]
+      }
+    ],
+    "full": {
+      "begin": 53237840,
+      "end": 104077657,
+      "warmup_begin": 0,
+      "instructions": 50839817,
+      "expected_pim": 1671168
+    },
+    "source_total": 104077657,
+    "register_names": {
+      "zmm0": 219,
+      "zmm1": 220,
+      "zmm2": 221,
+      "zmm3": 222,
+      "zmm4": 223,
+      "zmm5": 224,
+      "zmm6": 225,
+      "zmm7": 226,
+      "zmm8": 227,
+      "zmm9": 228,
+      "zmm10": 229,
+      "zmm11": 230,
+      "zmm12": 231,
+      "zmm13": 232,
+      "zmm14": 233,
+      "zmm15": 234,
+      "zmm16": 235,
+      "zmm17": 236,
+      "zmm18": 237,
+      "zmm19": 238,
+      "zmm20": 239,
+      "zmm21": 240,
+      "zmm22": 241,
+      "zmm23": 242,
+      "zmm24": 243,
+      "zmm25": 244,
+      "zmm26": 245,
+      "zmm27": 246,
+      "zmm28": 247,
+      "zmm29": 248,
+      "zmm30": 249,
+      "zmm31": 250,
+      "r8": 11,
+      "r9": 12,
+      "r10": 13,
+      "r11": 14,
+      "rax": 10,
+      "rcx": 9,
+      "rsp": 6,
+      "rip": 42,
+      "rflags": 41,
+      "tilecfg": 267,
+      "tmm0": 259,
+      "tmm1": 260,
+      "tmm2": 261,
+      "tmm3": 262,
+      "tmm4": 263,
+      "tmm5": 264,
+      "tmm6": 265,
+      "tmm7": 266
+    },
+    "cases": [
+      "baseline",
+      "pim_l1",
+      "pim_stlb",
+      "pc_role_stride"
+    ],
+    "warmup_layers": [
+      1,
+      4
+    ],
+    "boundary_definition": "Q invocation begin to next Q begin; last layer ends at lm_head begin; all intervening CPU/attention/KV retained",
+    "entry_and_head": "always included without extrapolation",
+    "estimator": "instruction-weighted CPI and event PKI; walk latency from weighted walk-cycle sums divided by weighted completed walks",
+    "history": "contiguous prior one or four layer intervals, crossing the token boundary where necessary; no per-layer state reset",
+    "selection_uses_performance_results": false,
+    "scope": "same-input all-layer 1+1 captured decode; not long-context, steady-state, or large-model numeric certification",
+    "markers_sha256": "730a8e077720906051f2a9328ef583e4e383dc9dc8156001afdc8c85f5a96df7"
+  },
+  "source": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/native.jsonl.gz",
+  "source_identity": {
+    "bytes": 1241895044,
+    "mtime_ns": 1793016476645927572,
+    "inode": 16920707,
+    "device": 66305
+  },
+  "markers_sha256": "730a8e077720906051f2a9328ef583e4e383dc9dc8156001afdc8c85f5a96df7",
+  "remap": {
+    "6": 6,
+    "41": 25,
+    "42": 26,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "7": 4,
+    "8": 5,
+    "9": 7,
+    "10": 8,
+    "11": 9,
+    "12": 10,
+    "13": 11,
+    "14": 12,
+    "15": 13,
+    "16": 14,
+    "17": 15,
+    "18": 16,
+    "39": 17,
+    "219": 18,
+    "220": 19,
+    "221": 20,
+    "222": 21,
+    "223": 22,
+    "224": 23,
+    "225": 24,
+    "226": 27,
+    "227": 28,
+    "228": 29,
+    "229": 30,
+    "230": 31,
+    "231": 32,
+    "232": 33,
+    "233": 34,
+    "234": 35,
+    "235": 36,
+    "236": 37,
+    "237": 38,
+    "238": 39,
+    "239": 40,
+    "240": 41,
+    "241": 42,
+    "242": 43,
+    "243": 44,
+    "244": 45,
+    "245": 46,
+    "246": 47,
+    "247": 48,
+    "248": 49,
+    "249": 50,
+    "250": 51,
+    "251": 52,
+    "252": 53,
+    "253": 54,
+    "259": 55,
+    "260": 56,
+    "261": 57,
+    "262": 58,
+    "263": 59,
+    "264": 60,
+    "265": 61,
+    "266": 62,
+    "267": 63
+  },
+  "vm_map": {
+    "event": "VM_MAP",
+    "allocation": "mixed-first-touch-replay",
+    "asid": 1,
+    "page_policy": "4k",
+    "segments": [
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 0,
+        "pa_base": 4294967296,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 32768,
+        "pa_base": 4294971392,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 4763648,
+        "pa_base": 4294975488,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 4976640,
+        "pa_base": 4294979584,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 4993024,
+        "pa_base": 4294987776,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5009408,
+        "pa_base": 4294991872,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5021696,
+        "pa_base": 4295000064,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5083136,
+        "pa_base": 4295024640,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5111808,
+        "pa_base": 4295049216,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5128192,
+        "pa_base": 4295053312,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5160960,
+        "pa_base": 4295069696,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5181440,
+        "pa_base": 4295077888,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5197824,
+        "pa_base": 4295090176,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5214208,
+        "pa_base": 4295094272,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5230592,
+        "pa_base": 4295106560,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5246976,
+        "pa_base": 4295118848,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5279744,
+        "pa_base": 4295139328,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5304320,
+        "pa_base": 4295155712,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5365760,
+        "pa_base": 4295200768,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5414912,
+        "pa_base": 4295217152,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5926912,
+        "pa_base": 4295241728,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 5935104,
+        "pa_base": 4295245824,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 6144000,
+        "pa_base": 4295249920,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 6893568,
+        "pa_base": 4295254016,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7393280,
+        "pa_base": 4295262208,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7512064,
+        "pa_base": 4295266304,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7540736,
+        "pa_base": 4295274496,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7786496,
+        "pa_base": 4295286784,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7802880,
+        "pa_base": 4295299072,
+        "length": 24576,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7835648,
+        "pa_base": 4295323648,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 7872512,
+        "pa_base": 4295327744,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8024064,
+        "pa_base": 4295331840,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8048640,
+        "pa_base": 4295344128,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8089600,
+        "pa_base": 4295352320,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8130560,
+        "pa_base": 4295360512,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8171520,
+        "pa_base": 4295364608,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8192000,
+        "pa_base": 4295372800,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8212480,
+        "pa_base": 4295389184,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8314880,
+        "pa_base": 4295393280,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8368128,
+        "pa_base": 4295405568,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8404992,
+        "pa_base": 4295434240,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8450048,
+        "pa_base": 4295450624,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8466432,
+        "pa_base": 4295454720,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8478720,
+        "pa_base": 4295462912,
+        "length": 45056,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8536064,
+        "pa_base": 4295507968,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 8654848,
+        "pa_base": 4295512064,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9027584,
+        "pa_base": 4295516160,
+        "length": 32768,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9064448,
+        "pa_base": 4295548928,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9084928,
+        "pa_base": 4295557120,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9113600,
+        "pa_base": 4295561216,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9191424,
+        "pa_base": 4295565312,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9293824,
+        "pa_base": 4295569408,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9334784,
+        "pa_base": 4295577600,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9404416,
+        "pa_base": 4295585792,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9883648,
+        "pa_base": 4295593984,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9891840,
+        "pa_base": 4295598080,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9904128,
+        "pa_base": 4295602176,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9924608,
+        "pa_base": 4295606272,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 9932800,
+        "pa_base": 4295610368,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 10543104,
+        "pa_base": 4295630848,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 10805248,
+        "pa_base": 4295634944,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 10821632,
+        "pa_base": 4295639040,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 11083776,
+        "pa_base": 4295643136,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 184033280,
+        "pa_base": 4295647232,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 184094720,
+        "pa_base": 4295651328,
+        "length": 131072,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 184233984,
+        "pa_base": 4295782400,
+        "length": 98304,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 184352768,
+        "pa_base": 4295880704,
+        "length": 237568,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 184623104,
+        "pa_base": 4296118272,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 186114048,
+        "pa_base": 4296130560,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 186130432,
+        "pa_base": 4296142848,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 186142720,
+        "pa_base": 4296146944,
+        "length": 376832,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 187551744,
+        "pa_base": 4296523776,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 187670528,
+        "pa_base": 4296560640,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 195432448,
+        "pa_base": 4296568832,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 197042176,
+        "pa_base": 4296572928,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 197054464,
+        "pa_base": 4296577024,
+        "length": 147456,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 197226496,
+        "pa_base": 4296724480,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 197238784,
+        "pa_base": 4296728576,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 197664768,
+        "pa_base": 4296736768,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 198086656,
+        "pa_base": 4296740864,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 198512640,
+        "pa_base": 4296749056,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 198938624,
+        "pa_base": 4296757248,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 199045120,
+        "pa_base": 4296765440,
+        "length": 311296,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 199360512,
+        "pa_base": 4297076736,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 199557120,
+        "pa_base": 4297080832,
+        "length": 94208,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 200531968,
+        "pa_base": 4297175040,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324146176000,
+        "pa_base": 4297179136,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324146626560,
+        "pa_base": 4297183232,
+        "length": 20480,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324147077120,
+        "pa_base": 4297203712,
+        "length": 200704,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324147527680,
+        "pa_base": 4297404416,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324147580928,
+        "pa_base": 4297441280,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324148035584,
+        "pa_base": 4297457664,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324148486144,
+        "pa_base": 4297469952,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324148936704,
+        "pa_base": 4297506816,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324149329920,
+        "pa_base": 4297519104,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324149387264,
+        "pa_base": 4297555968,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324150288384,
+        "pa_base": 4297592832,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324151132160,
+        "pa_base": 4297629696,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324152090624,
+        "pa_base": 4297666560,
+        "length": 36864,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136324193132544,
+        "pa_base": 4297703424,
+        "length": 3523624960,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851048960,
+        "pa_base": 7821328384,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851184128,
+        "pa_base": 7821332480,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851286528,
+        "pa_base": 7821336576,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851331584,
+        "pa_base": 7821348864,
+        "length": 12288,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851499520,
+        "pa_base": 7821361152,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851548672,
+        "pa_base": 7821365248,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851565056,
+        "pa_base": 7821369344,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851577344,
+        "pa_base": 7821377536,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851606016,
+        "pa_base": 7821381632,
+        "length": 28672,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327851888640,
+        "pa_base": 7821410304,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327852146688,
+        "pa_base": 7821414400,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327852216320,
+        "pa_base": 7821418496,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327852630016,
+        "pa_base": 7821422592,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327852654592,
+        "pa_base": 7821430784,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327852802048,
+        "pa_base": 7821438976,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327852867584,
+        "pa_base": 7821443072,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327853051904,
+        "pa_base": 7821447168,
+        "length": 16384,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327853084672,
+        "pa_base": 7821463552,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327855767552,
+        "pa_base": 7821471744,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327855869952,
+        "pa_base": 7821475840,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327855878144,
+        "pa_base": 7821479936,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327855984640,
+        "pa_base": 7821484032,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327856062464,
+        "pa_base": 7821488128,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327857197056,
+        "pa_base": 7821496320,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327857803264,
+        "pa_base": 7821504512,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327912525824,
+        "pa_base": 7821508608,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327912550400,
+        "pa_base": 7821516800,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327912595456,
+        "pa_base": 7821520896,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327912632320,
+        "pa_base": 7821524992,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327912808448,
+        "pa_base": 7821529088,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136327912861696,
+        "pa_base": 7821533184,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136328989659136,
+        "pa_base": 7821541376,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136328989724672,
+        "pa_base": 7821545472,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136329044561920,
+        "pa_base": 7821553664,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136329044586496,
+        "pa_base": 7821557760,
+        "length": 8192,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 136329044840448,
+        "pa_base": 7821565952,
+        "length": 4096,
+        "page_size": 4096
+      },
+      {
+        "allocation": "mixed-first-touch-replay",
+        "va_base": 140727056142336,
+        "pa_base": 7821570048,
+        "length": 86016,
+        "page_size": 4096
+      }
+    ]
+  },
+  "vm_sha256": "8068a893ffc73d9a483f14ae08f1e4ada6fb853d70741ff731594f980de64178",
+  "page_count": 861008,
+  "config": {
+    "amx_timing": {},
+    "assumptions": {
+      "coherence": "Ideal visibility on CPU data completion; no cache flush traffic, coherence protocol, atomics or fence implementation is claimed.",
+      "frontend": "Actual assembled loop and GPR/config producers retained; one native 8-byte marker represents one proposed PIM instruction.",
+      "inputs": "Weights and each GEMV input are not concurrently modified during PIM execution; input-producing stores remain dependencies.",
+      "instruction_fetch": "Existing ideal instruction fetch/empty branch-predictor modules unchanged; not calibrated compiler or branch-prediction performance.",
+      "pim_address_contract": "Full operand byte ranges; unique 4KiB page per instruction; real timed TLB requests and in-flight walk merging. All layers and matrices retain captured addresses across tokens.",
+      "pim_compute": "96 cycles at 2 GHz = 48 ns; 96 cycles is the reference assumption from 8 PUs x 4 sequential column dots, borrowing FP16 timing for BF16/FP32. Other values are sensitivity settings.",
+      "pim_compute_profile": "Existing 8-PU-group reference: BF16/FP32 adapter, 48ns latency and 48ns compute initiation interval with one active computation per group. Not a reconstruction of an external simulator topology.",
+      "pim_data": "Fixed data preparation plus fixed compute; no explicit PIM matrix/vector data traffic, row-buffer state, vector-reuse cache, or PIM-data/PTE shared contention. data_cycles=0 is ideal supply, not measured hardware.",
+      "pim_merge": "PIM partial product does not require old accumulator; CPU addition requires both. In-order dispatch reserves one 128B product slot until final completion. 4-cycle merge/II=1 is an assumption.",
+      "pim_return": "Independent abstract lanes; 128 bytes per 10 CPU cycles per lane. Does not reconfigure DDR or share its CPU/PTE bus.",
+      "pim_route": "Matrix base PA decoded with native DRAM mapping; fixed channel/bankgroup group. Full data placement/gather is abstracted."
+    },
+    "core": {
+      "buffer": 64,
+      "registers": 512,
+      "rob": 192,
+      "scheduler": 64,
+      "width": 4
+    },
+    "description": "Finite PIM partial products, accumulator-gated CPU merge; new matched baseline required",
+    "memory_hierarchy": {
+      "bankgroups": 8,
+      "banks": 4,
+      "channel_width": 8,
+      "channels": 2,
+      "clock_ps": 500,
+      "columns": 1024,
+      "data_bus_ps": 500,
+      "dram_rq": 64,
+      "dram_wq": 64,
+      "enabled": true,
+      "interconnect_rq": 64,
+      "interconnect_wq": 64,
+      "l1d": {
+        "fill_latency": 1,
+        "fill_ports": 2,
+        "hit_latency": 4,
+        "mshrs": 16,
+        "sets": 64,
+        "tag_ports": 2,
+        "ways": 12
+      },
+      "l2": {
+        "fill_latency": 1,
+        "fill_ports": 2,
+        "hit_latency": 14,
+        "mshrs": 32,
+        "sets": 2048,
+        "tag_ports": 2,
+        "ways": 16
+      },
+      "llc": {
+        "fill_latency": 1,
+        "fill_ports": 2,
+        "hit_latency": 40,
+        "mshrs": 64,
+        "sets": 16384,
+        "tag_ports": 2,
+        "ways": 16
+      },
+      "pte_shared": true,
+      "ranks": 2,
+      "refresh_us": 64000,
+      "refreshes": 8192,
+      "rows": 32768,
+      "tcas": 30,
+      "tras": 64,
+      "trcd": 30,
+      "trp": 30,
+      "upper_rq": 64,
+      "upper_wq": 64
+    },
+    "physical_layout": {
+      "policy": "champsim",
+      "seed": null
+    },
+    "pim": {
+      "bounded_backend": {
+        "admission_interval": 1,
+        "compute_cycles": 96,
+        "compute_interval": 96,
+        "compute_slots_per_group": 1,
+        "data_cycles": 0,
+        "groups": 2,
+        "merge_cycles": 4,
+        "merge_interval": 1,
+        "queue_per_group": 16,
+        "result_bytes": 128,
+        "result_slots_per_group": 2,
+        "return_beat_bytes": 128,
+        "return_beat_cycles": 10,
+        "return_lanes": 2
+      },
+      "cpu_memory_latency": 1,
+      "data_ports": 1,
+      "early_translation": true,
+      "execution_model": "bounded_v2",
+      "ideal_translation": false,
+      "inflight": 64,
+      "memory_ordering": "address_disambiguated_ideal_coherence",
+      "perfect_l1": false,
+      "pim_address_mode": "full_pages",
+      "pim_all_pte_hit": "none",
+      "pim_leaf_pte_l1_hit": false,
+      "pim_leaf_pte_l2_hit": false,
+      "pim_leaf_pte_llc_hit": false,
+      "pim_perfect_l1": false,
+      "pim_perfect_pwc": false,
+      "pim_perfect_stlb": false,
+      "pim_pte_cache_hit": "none",
+      "ready_queue": 32,
+      "stage522_diagnostics": true,
+      "stage524_diagnostics": true,
+      "tlb_oracle_normal_lookup": false,
+      "translation_queue": 32
+    },
+    "schema": "stage534-split-pim-v1",
+    "scope": "Five-level page tables; selected whole-layer ROIs; CROSS MSHRs only",
+    "simulation": {
+      "max_cycles": 2000000000,
+      "summary_only": true
+    },
+    "translation_prefetch": {
+      "adjacent_latency": 2,
+      "distance": 4,
+      "history": 64,
+      "issue_ports": 1,
+      "outstanding": 4,
+      "policy": "none",
+      "queue": 64,
+      "scope": "pim",
+      "suppress_known_pim_pages": true
+    }
+  },
+  "mmu": "/dev/shm/pim-pt5-resume-20261108-v1/mmu5.cfg",
+  "mmu_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
+  "source_capture_scope": "captured CPU/PIM execution; independent model numeric certification not added by this timing calibration"
+}

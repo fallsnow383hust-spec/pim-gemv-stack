@@ -1,0 +1,122 @@
+{
+  "schema": "pt5-oracle-plan-v1",
+  "status": "continuation_prepared_not_started",
+  "models": {
+    "smollm17": {
+      "layers": 24,
+      "units": [
+        "layer-001",
+        "layer-005",
+        "layer-012",
+        "layer-019",
+        "layer-024",
+        "head_tail"
+      ],
+      "source": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/capture/native.jsonl.gz",
+      "source_identity": {
+        "bytes": 1241895044,
+        "mtime_ns": 1793016476645927572,
+        "inode": 16920707,
+        "device": 66305
+      },
+      "page_count": 861008,
+      "old_settings_sha256": "ce13d8c56bb286b661d719954bda44114c54c86095c0b842cac3064558a1f615"
+    },
+    "qwen7b": {
+      "layers": 28,
+      "units": [
+        "layer-001",
+        "layer-005",
+        "layer-014",
+        "layer-023",
+        "layer-028",
+        "head_tail"
+      ],
+      "source": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-qwen-large-pilot-v1/qwen25-7b/capture/native.jsonl.gz",
+      "source_identity": {
+        "bytes": 2947436045,
+        "mtime_ns": 1793024646248968178,
+        "inode": 16920800,
+        "device": 66305
+      },
+      "page_count": 3460895,
+      "old_settings_sha256": "1472fb0f8c0a6b2d11f29a1e41023fcfbc99a46a3be8eabd81042553b6c3675d"
+    }
+  },
+  "modes": [
+    "baseline",
+    "pim_l1",
+    "pim_stlb",
+    "pim_pwc",
+    "pte_l1d",
+    "pte_l2",
+    "pte_llc"
+  ],
+  "formal_cases": 168,
+  "baselines": 24,
+  "oracles": 144,
+  "warm1_cases": 84,
+  "warm4_cases": 84,
+  "page_table_levels": 5,
+  "parameters": {
+    "l1_tlb_mshrs": 8,
+    "stlb_mshrs": 16,
+    "l1d_mshrs": 16,
+    "l2_mshrs": 32,
+    "llc_mshrs": 64,
+    "walkers": 4,
+    "walk_ports": 1,
+    "ptw_queue_entries": 4,
+    "pte_transaction_slots": 4,
+    "stlb_ways": 6,
+    "pwc_entries_root_to_leaf": [
+      1,
+      2,
+      4,
+      32
+    ],
+    "pwc_ways": [
+      1,
+      2,
+      4,
+      4
+    ],
+    "pwc_probe_cycles": 2
+  },
+  "scope": "MSHR values adopted from screenshot CROSS column; five-level PT; not full CROSS reproduction",
+  "input": "Existing native CPU/PIM captures; no new model capture or full-decode replay",
+  "comparison": "Each Oracle versus its new same-window/same-warmup/same-five-level-layout baseline",
+  "exclusions": [
+    "full-model reference",
+    "entry ROI",
+    "prefetch/capacity matrices",
+    "32B or larger models"
+  ],
+  "historical_baseline_times_scaled_by_seven_hours": 22.39498898880944,
+  "preliminary_compute_hours": [
+    25,
+    35
+  ],
+  "resource_policy": {
+    "lanes": 1,
+    "simulator_cpu": 8,
+    "producer_cpu": 9,
+    "host_memory_reserve_gib": 32,
+    "task_rss_plus_tmpfs_limit_gib": 8,
+    "tmpfs_limit_mib": 512,
+    "swap_bytes": 0,
+    "address_space_gib": 12,
+    "case_hours": 2,
+    "campaign_hours": 72,
+    "deadline_includes_wait_and_audit": true,
+    "prerequisite_inactive_unit": "pim-qwen32b-oracle-20261107.service",
+    "admission_available_gib": 50,
+    "admission_readings": 3,
+    "admission_interval_seconds": 10
+  },
+  "audit": "Producer complete, simulator exit0, counts, five-level layout/PWC, Oracle service provenance, local small-file SHA and acceptance",
+  "no_auto_retry": true,
+  "no_full_model_speedup_claim": true,
+  "previous_attempt": "C:\\pim_gemv\\reports\\pt5-oracle-20261107",
+  "original_deadline": 1794291038.9971867
+}

@@ -1,0 +1,27 @@
+{
+  "time": 1794112219.13901,
+  "events": [
+    {
+      "event": "temporary_directories_disappeared_after_short_ssh_sessions",
+      "formal_started": 0,
+      "observation": "Both newly prepared /dev/shm task roots absent, persistent 32B root intact. Linger=no; effective default RemoveIPC indicated yes; no privileged journal evidence.",
+      "cause_status": "consistent with logout cleanup; exact deleting actor not proven",
+      "repair": "Bounded persistent SSH session during preparation and owner lifetime; verified local small executable backup and never-started-only restoration; no system policy change."
+    },
+    {
+      "event": "deployment_receipt_included_itself_on_recovery",
+      "formal_started": 0,
+      "repair": "Explicit PT5 payload allowlist; capture expected hashes before writing deployment receipt; independent runtime verification passed."
+    },
+    {
+      "event": "runtime_manifest_serialization_hash_mismatch",
+      "formal_started": 0,
+      "repair": "Assert JSON objects identical, then store exact canonical local bytes remotely; restoration hashes passed."
+    },
+    {
+      "event": "sudo_noninteractive_unavailable",
+      "formal_started": 0,
+      "repair": "Await personal authentication; never read or submit a password."
+    }
+  ]
+}
