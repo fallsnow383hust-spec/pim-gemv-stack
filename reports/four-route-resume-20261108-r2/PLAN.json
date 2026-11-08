@@ -1,0 +1,24 @@
+{
+  "time": 1794115681.9597056,
+  "prior_attempt": "C:\\pim_gemv\\reports\\four-route-resume-20261108",
+  "kept_pt5": [
+    "smollm17-layer-001-w1-baseline",
+    "smollm17-layer-001-w1-pim_l1"
+  ],
+  "pending": [
+    1,
+    45,
+    33,
+    166
+  ],
+  "baseline_deadline": 1794120039.3404503,
+  "oracle_deadline": 1794195779.697194,
+  "pt5_deadline": 1794291038.9971867,
+  "service_scope": "user systemd, uid xfy",
+  "expected_cgroup_prefix": "/user.slice/user-1001.slice/user@1001.service/app.slice/",
+  "resource_limits_changed": false,
+  "binaries": {
+    "pt5": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18",
+    "full": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a"
+  }
+}

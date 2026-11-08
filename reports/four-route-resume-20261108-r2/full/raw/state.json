@@ -1,0 +1,54 @@
+{
+ "utc": 1794116188.6457014,
+ "active": {
+  "smollm17-walker16": {
+   "utc": 1794115873.5925345,
+   "sim": {
+    "pid": 155792,
+    "start_ticks": 232667739,
+    "command": "/proc/self/fd/3 /dev/shm/pim-full-resume-20261108-r2/cases/smollm17-walker16/config.json /dev/shm/pim-full-resume-20261108-r2/cases/smollm17-walker16/mmu.cfg - /dev/shm/pim-full-resume-20261108-r2/cases/smollm17-walker16/output.json ",
+    "pgid": 155792,
+    "sid": 155792,
+    "affinity": [
+     10
+    ]
+   },
+   "producer": {
+    "pid": 155791,
+    "start_ticks": 232667739,
+    "command": "python3 -B /dev/shm/pim-full-resume-20261108-r2/stream_native.py /dev/shm/pim-full-resume-20261108-r2/smollm17-settings.json /dev/shm/pim-full-resume-20261108-r2/smollm17-job.json ",
+    "pgid": 155791,
+    "sid": 155791,
+    "affinity": [
+     11
+    ]
+   },
+   "model": "smollm17",
+   "mode": "walker16",
+   "gate": false
+  }
+ },
+ "finished": [],
+ "failed": [],
+ "total": 33,
+ "peak": {
+  "rss": 950992896,
+  "ram": 3005233,
+  "cgroup": 925270016,
+  "available": 44520378368,
+  "samples": 66,
+  "concurrent": 1
+ },
+ "elapsed": 315.06906168116257,
+ "controller": {
+  "pid": 155787,
+  "start_ticks": 232667730,
+  "command": "/usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py ",
+  "pgid": 155787,
+  "sid": 155787,
+  "affinity": [
+   10,
+   11
+  ]
+ }
+}

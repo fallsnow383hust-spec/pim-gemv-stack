@@ -1,0 +1,36 @@
+{
+  "time": 1794116197.136245,
+  "accepted": 3,
+  "total": 168,
+  "server": {
+    "state.json": {
+      "status": "running",
+      "current": "smollm17-layer-001-w1-pim_pwc",
+      "completed": [
+        "smollm17-layer-001-w1-baseline",
+        "smollm17-layer-001-w1-pim_l1",
+        "smollm17-layer-001-w1-pim_stlb"
+      ],
+      "planned": 168,
+      "deadline": 1794291038.9971867
+    },
+    "failure.json": null,
+    "activation-window.json": {
+      "started": 1794115770.5444262,
+      "deadline": 1794291038.9971867,
+      "identity": {
+        "pid": 154296,
+        "start_ticks": 232657428,
+        "pgid": 154296,
+        "sid": 154296,
+        "command": "/usr/bin/python3 -B /dev/shm/pim-pt5-resume-20261108-r2/controller.py ",
+        "affinity": [
+          9
+        ],
+        "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service\n"
+      },
+      "unit": "pim-pt5-resume-20261108-r2.service",
+      "invocation_id": "07abda9d44a94796bde81eb2e6c7928b"
+    }
+  }
+}

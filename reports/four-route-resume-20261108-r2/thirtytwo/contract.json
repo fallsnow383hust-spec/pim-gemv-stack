@@ -1,0 +1,501 @@
+{
+  "schema": "qwen32b-replay-metrics-contract-v1",
+  "status": "exporter_prepared_observer_integration_pending",
+  "user_requirement": "参考侧边实验的指标，能在同一次性能重放中观察的尽量一起统计，避免因漏项重跑。",
+  "authorization_scope": "Prepare metric inventory and offline result export; no new formal replay matrix or capture launched.",
+  "input": {
+    "model": "Qwen2.5-32B-Instruct",
+    "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+    "selected_plain_sha256": "6c5504bec02890b213990755c047c590fc653be0cca7048a3aa717d102e187d6",
+    "acceptance": "reports/qwen32b-timing-input-v4/timing-input-acceptance.json",
+    "frozen_plan": "reports/qwen32b-timing-input-v4/timing-input-frozen-plan.json"
+  },
+  "scope_rules": [
+    "Capture union counts include warmup and overlapping warmup alternatives; use each run's measured retired count for MPKI/IPC.",
+    "Preserve warmup and measurement provenance separately; no summing duplicate measurement windows.",
+    "Keep CPU, PIM matrix/vector/other and prefetch ownership separate; consumer cohorts can overlap.",
+    "Global mutually exclusive cycle partition, per-request/entry latency sums, and overlapping blocked cycles are different quantities.",
+    "Use null plus reason for missing/not-modeled/zero-denominator; do not silently substitute zero.",
+    "Keep exact counters and histogram bins alongside ratios; p99 needs matching underlying distribution.",
+    "Do not claim selected windows represent the whole 32B model or compare to a different physical-layout baseline.",
+    "Host transfer/decompression/wall time is not a target-machine simulated translation cycle.",
+    "Store complete small output JSON, all-counters CSV and provenance; large input remains in its existing approved location.",
+    "Do not change frozen model, windows, layout, timing, hardware, numerical gate or resource limits as part of metric collection."
+  ],
+  "required_run_identity": [
+    "run_id",
+    "model_revision",
+    "trace_sha256",
+    "frozen_plan_sha256",
+    "simulator_binary_sha256",
+    "observer_source_sha256",
+    "config_sha256",
+    "mmu_config_sha256",
+    "layout_sha256",
+    "window_id",
+    "warmup_begin",
+    "measurement_begin",
+    "measurement_end",
+    "page_size",
+    "oracle",
+    "prefetch_policy",
+    "measurement_semantics",
+    "simulation_host_seconds",
+    "input_wait_seconds",
+    "resource_receipt",
+    "validation_receipt"
+  ],
+  "capture_policy": {
+    "core_output": "keep complete summary; never select only a few columns",
+    "observers": "combine passive hooks before the next baseline; use exact counters/histograms and budget compact per-walk evidence",
+    "storage": "estimate output from small gate and existing counts before long run; do not add a fixed RAM stop or expand budgets",
+    "missing": "publish coverage with missing reason; do not claim instrumentation is connected from field names alone"
+  },
+  "families": [
+    {
+      "id": "work",
+      "name": "工作量与吞吐",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "cycles"
+        ],
+        [
+          "measurement",
+          "retired"
+        ],
+        [
+          "measurement",
+          "cpu_instructions"
+        ],
+        [
+          "measurement",
+          "pim_instructions"
+        ],
+        [
+          "measurement",
+          "warmup_instructions"
+        ]
+      ],
+      "note": "同一测量窗的 CPU+架构 PIM 指令；输入并集计数不是测量窗分母。",
+      "source_references": []
+    },
+    {
+      "id": "cycle_partition",
+      "name": "整机周期分解",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "cycle_partition"
+        ]
+      ],
+      "note": "互斥分解和等于总周期；translation 项不是干预得到的净减速。",
+      "source_references": []
+    },
+    {
+      "id": "translation_ownership",
+      "name": "翻译请求归属",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "translation_accounting"
+        ]
+      ],
+      "note": "保留 CPU、PIM matrix/vector/other、prefetch 的互斥 owner，非互斥 consumer 另列。",
+      "source_references": [
+        "experiments/stage541-layer-sampling/validate_case.py"
+      ]
+    },
+    {
+      "id": "tlb",
+      "name": "L1/STLB 命中、未命中与 MPKI",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "translation_accounting",
+          "by_owner"
+        ]
+      ],
+      "note": "tag 与 effective 分开；每千 CPU+PIM 与每千 PIM 两种分母明确标名。",
+      "source_references": []
+    },
+    {
+      "id": "walks",
+      "name": "独立遍历与合并请求",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "mmu",
+          "walks"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "request_merges"
+        ],
+        [
+          "measurement",
+          "translation_accounting",
+          "by_owner"
+        ]
+      ],
+      "note": "STLB miss、walk-path 响应、merged waiter 与独立 walker 不能互换。",
+      "source_references": []
+    },
+    {
+      "id": "ptw_timing",
+      "name": "PTW 准入、排队和服务时间",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "mmu",
+          "ptw_admission_wait_cycles"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "ptw_queue_wait_cycles"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "walk_service_cycles"
+        ]
+      ],
+      "note": "原样保留 count/sum/avg/p50/p95/max；不把服务时间总和当净停顿。",
+      "source_references": []
+    },
+    {
+      "id": "saturation",
+      "name": "MSHR/队列/walker 饱和",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "mmu",
+          "l1_mshr_full_cycles"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "stlb_mshr_full_cycles"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "ptw_queue_full_cycles"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "walker_busy_cycles"
+        ],
+        [
+          "measurement",
+          "mmu",
+          "walker_saturated_cycles"
+        ]
+      ],
+      "note": "阻塞周期可重叠，不能相加为整体周期；峰值以实际输出的时间范围为准。",
+      "source_references": [
+        "experiments/qwen7b-mshr-layer5/analyze.py"
+      ]
+    },
+    {
+      "id": "psc",
+      "name": "页表遍历缓存",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "mmu",
+          "psc"
+        ]
+      ],
+      "note": "逐层查询/命中/未命中、deepest hit、跳过层数，分 origin 与 demand consumer。",
+      "source_references": []
+    },
+    {
+      "id": "pte",
+      "name": "PTE 层级、合并与服务",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "translation_accounting",
+          "by_owner"
+        ],
+        [
+          "measurement",
+          "translation_accounting",
+          "pte_line_return_cohorts"
+        ],
+        [
+          "measurement",
+          "memory_hierarchy",
+          "pte_latency_cycles"
+        ]
+      ],
+      "note": "PTE references 与物理 transactions 分开；L1D/L2/LLC/DRAM 分布及共享 cohort 不重复相加。",
+      "source_references": []
+    },
+    {
+      "id": "critical_address",
+      "name": "最慢子地址",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "pim_critical_subaddress"
+        ]
+      ],
+      "note": "翻译总跨度、最慢页提交等待/服务、最后与倒数第二页间隔、路径计数与分布。",
+      "source_references": [
+        "experiments/llm-layer5-promotion/timing.h"
+      ]
+    },
+    {
+      "id": "instruction_latency",
+      "name": "PIM 指令各阶段时间",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "pim_isa"
+        ]
+      ],
+      "note": "地址就绪到完成、翻译完成到 issue/complete，保存全部原始分布。",
+      "source_references": []
+    },
+    {
+      "id": "dependency_wait",
+      "name": "翻译与 RAW 重叠",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "pim_tq_entry_cycles"
+        ],
+        [
+          "measurement",
+          "cpu_tq_entry_cycles"
+        ]
+      ],
+      "note": "translation_only、translation_and_RAW、等待数据和地址未就绪分别报告；是 entry-cycle 而非全局互斥周期。",
+      "source_references": []
+    },
+    {
+      "id": "rootcause",
+      "name": "请求阶段和拥塞根因",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "rootcause"
+        ]
+      ],
+      "note": "保留阶段占用、拥塞期间占用、按 origin/path 分组的直方图；所有原始子字段完整导出。",
+      "source_references": []
+    },
+    {
+      "id": "pim_backend",
+      "name": "PIM 计算、队列、返回与 CPU 合并",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "bounded_backend",
+          "measurement_counters"
+        ],
+        [
+          "bounded_backend",
+          "config"
+        ]
+      ],
+      "note": "按 group/lane 统计服务、排队、返回字节与合并；父等待及其子项不可重复相加。",
+      "source_references": []
+    },
+    {
+      "id": "data_memory",
+      "name": "CPU 数据缓存和 DRAM",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "memory_hierarchy"
+        ]
+      ],
+      "note": "数据/PTE 分离、缓存 hit/miss/merge、DRAM row hit/miss、延迟；PIM 数据/PTE 竞争等未建模项不虚构。",
+      "source_references": []
+    },
+    {
+      "id": "prefetch",
+      "name": "预取行为与代价",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "measurement",
+          "prefetch"
+        ]
+      ],
+      "note": "策略开启时记录候选、发出、拒绝、及时/迟到/驱逐/驻留、lead/queue 等；基线策略 none 不代表测过预取收益。",
+      "source_references": []
+    },
+    {
+      "id": "mapping",
+      "name": "地址、布局和硬件口径",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "physical_layout"
+        ],
+        [
+          "mmu_config"
+        ],
+        [
+          "bounded_backend",
+          "config_sha256"
+        ],
+        [
+          "stage522"
+        ],
+        [
+          "stage524"
+        ]
+      ],
+      "note": "保存地址展开模式、布局摘要、页表层级、容量、二进制/config/输入版本；没有配对身份不算加速比。",
+      "source_references": []
+    },
+    {
+      "id": "whole_run",
+      "name": "全程峰值与窗口边界",
+      "availability": "existing_timing_output",
+      "summary_paths": [
+        [
+          "decode_windows"
+        ],
+        [
+          "peak_rob"
+        ],
+        [
+          "peak_translation_queue"
+        ],
+        [
+          "peak_ready_queue"
+        ],
+        [
+          "bounded_backend",
+          "whole_run_peaks"
+        ]
+      ],
+      "note": "全程峰值保持 whole-run 标签；不可假装 measurement-only。缺失字段明确列出。",
+      "source_references": []
+    },
+    {
+      "id": "window_breakdown",
+      "name": "逐测量窗口/层/GEMV/PC/角色汇总",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "每个冻结测量窗分别归档上述指标；预热只塑造状态、不计入分母。1层/4层预热对同一ROI是不同case，不能求和；entry/head_tail不归成完整层。",
+      "source_references": [
+        "experiments/stage541-layer-sampling/validate_case.py",
+        "reports/qwen32b-timing-input-v4/timing-input-frozen-plan.json"
+      ]
+    },
+    {
+      "id": "latency_histograms",
+      "name": "完整延迟直方图与 p99",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "新增延迟和占用 hist/count/sum/min/max，精确直方图才能计算精确p99；log2 bins只给分位区间，不从p95外推。保留原p50口径。",
+      "source_references": [
+        "experiments/llm-layer5-promotion/timing.h",
+        "experiments/qwen7b-mshr-layer5/analyze.py"
+      ]
+    },
+    {
+      "id": "tail_share",
+      "name": "单页拖尾占比与关键页身份",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "最后一页与倒数第二页独占间隔、零拖尾、>=25%/50%比例、权重/向量及命中/遍历路径；明确总翻译跨度分母。",
+      "source_references": [
+        "experiments/llm-layer5-promotion/timing.h"
+      ]
+    },
+    {
+      "id": "eviction_reuse",
+      "name": "TLB 驱逐后再访",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "真实替换事件、后续PIM demand、间隔分布、唯一页、测量结束尚未再访的截尾；按ASID/VPN/page-size/role分组。",
+      "source_references": [
+        "experiments/llm-layer5-eviction/eviction.h",
+        "docs/change-log/2026-11-03-llm-layer5-eviction.md"
+      ]
+    },
+    {
+      "id": "stride_locality",
+      "name": "同 PC 页号步长与局部性",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "请求、有效L1 miss、独立walk三条序列分开，单指令内部/跨指令分开；按PC/角色/4KiB子页/真实大页区分；不得照搬旧retire-order为时间顺序。",
+      "source_references": [
+        "experiments/llm-paired-pages/walks.h",
+        "experiments/qwen7b-mshr-layer5/analyze.py"
+      ]
+    },
+    {
+      "id": "conflict_burst",
+      "name": "首次/重复遍历与突发",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "首次 demand/walk 的历史包含预热，不是模型生命周期首次；pending demand 不等于成功合并，实际 merged 另计；驱逐后访问直到回填才复位，分类可重叠。按GEMV/reduction-round/output-group分组。只复用base被动观察，不启用xor或全相联干预。",
+      "source_references": [
+        "experiments/llm-tlb-conflict-burst/observer.h",
+        "experiments/llm-tlb-conflict-burst/instrument.py",
+        "reports/llm-tlb-conflict-burst/PLAN.md",
+        "docs/change-log/2026-11-04-llm-tlb-conflict-burst.md"
+      ]
+    },
+    {
+      "id": "walk_witness",
+      "name": "独立 walker 身份证据",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "保存稳定请求tag/指令/PC/ASID/角色/VPN/页大小、提交/占位/开始/完成时间和owner；完整事件以紧凑格式预算，不能无界fprintf。",
+      "source_references": [
+        "experiments/llm-layer5-promotion/walk_witness.py",
+        "experiments/llm-paired-pages/check.py",
+        "experiments/qwen7b-mshr-layer5/observe.py"
+      ]
+    },
+    {
+      "id": "observer_equivalence",
+      "name": "纯观察不改变模拟结果",
+      "availability": "observer_integration_required_before_32b_replay",
+      "summary_paths": [],
+      "note": "正式回放前用小gate核对开启/关闭观察器的退休顺序、原measurement计数、周期、布局与PA顺序完全一致；此处只是要求，尚未运行32B观察器。",
+      "source_references": [
+        "experiments/llm-layer5-eviction/replay_eviction.py",
+        "experiments/qwen7b-mshr-layer5/observe.py"
+      ]
+    },
+    {
+      "id": "paired_effect",
+      "name": "Oracle/优化净收益",
+      "availability": "separate_paired_runs_required",
+      "summary_paths": [],
+      "note": "基线不能生成Oracle或优化后的周期；同输入/窗口/硬件/布局的配对case才能计算delta与speedup。页大小、TLB容量、MSHR、预取策略变化均是独立实验配置，不能伪装一次运行的额外统计。",
+      "source_references": [
+        "experiments/llm-paired-pages/check.py",
+        "docs/change-log/2026-11-03-llm-paired-pages.md"
+      ]
+    }
+  ]
+}

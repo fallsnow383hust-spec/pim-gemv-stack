@@ -1,0 +1,36 @@
+{
+  "ready": true,
+  "window": {
+    "start_utc": 1794115800.8383853,
+    "deadline_utc": 1794195779.6971931,
+    "baseline_deadline_utc": 1794120039.3404498,
+    "start_monotonic": 2326604.643911,
+    "deadline_monotonic": 2330843.1459755898,
+    "unit": "pim-qwen32b-resume-20261108-r2.service",
+    "invocation": "1d70fa37f45144219fc1b618b9f59630",
+    "controller": {
+      "pid": 154679,
+      "start_ticks": 232660464,
+      "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/controller.py ",
+      "pgid": 154679,
+      "sid": 154679,
+      "affinity": [
+        2
+      ],
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n"
+    }
+  },
+  "unit": {
+    "InvocationID": "1d70fa37f45144219fc1b618b9f59630",
+    "MainPID": "154679",
+    "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service",
+    "LimitAS": "137438953472",
+    "User": "xfy"
+  },
+  "limits": {
+    "memory.max": "max",
+    "memory.high": "max",
+    "memory.swap.max": "0",
+    "memory.swap.current": "0"
+  }
+}

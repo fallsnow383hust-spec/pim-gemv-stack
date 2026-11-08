@@ -1,0 +1,43 @@
+{
+  "time": 1794116139.8659165,
+  "all_three_live_simulators_advancing": true,
+  "deltas": {
+    "pt5": {
+      "pid": 154674,
+      "start_ticks": 232660441,
+      "cpu_ticks_before": 9519,
+      "cpu_ticks_now": 22969,
+      "binary_sha256": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18"
+    },
+    "thirtytwo": {
+      "pid": 155784,
+      "start_ticks": 232667726,
+      "cpu_ticks_before": 0,
+      "cpu_ticks_now": 6405,
+      "binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+    },
+    "full": {
+      "pid": 155792,
+      "start_ticks": 232667739,
+      "cpu_ticks_before": 3951,
+      "cpu_ticks_now": 17388,
+      "binary_sha256": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a"
+    }
+  },
+  "input_progress": {
+    "job": "head_tail-warm4",
+    "emitted": 2400000,
+    "expected": 42846727,
+    "seconds": 261.73400000017136,
+    "plain_bytes": 876782247,
+    "wire_bytes": 59006646,
+    "at": 1794116134.9061677
+  },
+  "available": 49602445312,
+  "disk_free": 50390155264,
+  "task_swap_all_zero": true,
+  "retained": [
+    "smollm17-layer-001-w1-baseline",
+    "smollm17-layer-001-w1-pim_l1"
+  ]
+}

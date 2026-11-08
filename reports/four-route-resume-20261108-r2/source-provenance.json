@@ -1,0 +1,50 @@
+{
+  "time": 1794116139.8759432,
+  "base_commit": "de4bc670a1abb7165ff167a5e3c08cf72bed1b06",
+  "sources": {
+    "experiments/four-route-resume-20261108/inspect_r2.py": "cfa50dde2b95754c04cd42f8d60b9226f628faa3b81f3aa88ba9a41a4fc8e992",
+    "experiments/four-route-resume-20261108/launch_r2.py": "92c906bc0a1bfbd93d34f2539b09c68057a57c9abcb62744c3bac7473de71a2c",
+    "experiments/four-route-resume-20261108/record_r2.py": "e9760b15befcbee93191f9b0128ab8d82494b4762d4301526fffa1fc956d3c2e",
+    "experiments/four-route-resume-20261108/resume_r2.py": "5644ca1ba8bc894670baa134729f60f40fa4d84c43eec9efa9d8d3b234a60d1d"
+  },
+  "runtime": {
+    "auth.py": "429d975779ebe359402a799b3eaa6ddea09a80a8ff940ffad92193707b0a66e4",
+    "launch.py": "92c906bc0a1bfbd93d34f2539b09c68057a57c9abcb62744c3bac7473de71a2c",
+    "owner.py": "8099f3662af50b7cf396855dc94b78f127082fa093c7e904ce7deec040070003",
+    "server_start.py": "54b3968c7062a59a8e01e54352fd78e074b28d31aa6d6dd43e881e2107496e7d",
+    "full/client.py": "33f33985650c1a4545aa7d3cf39c0fdf9efca34409a222d5a3a1141fd31801d6",
+    "full/collector_new.py": "d8c58008b29dff7be87e02766d86a56de6a4276f0234a0d64900f70f550531fc",
+    "full/common.py": "784112ce77cfb4d18ff49f82a2e848925eef550be52f4898d66d74f90052df8a",
+    "full/live_status.py": "5e7901d3c8f7b56fcf78eedd1aaaa76be0eca421d82c8e7ba199f846eb704903",
+    "pt5/collector.py": "3c1f30e8ae9a3be765bbdb85033e3fc5f4648168cde098d6da14ce422bab9ff7",
+    "pt5/controller.py": "7d221fac083c5d761134cc0b1f435ab4c8215595c69caad8a09cb8b1a17c6f93",
+    "pt5/runtime.py": "2b9ed3bdb6c052a1f4bb8b08fd4225189f4c5a7347df415baabaab00b6b599e4",
+    "pt5/stream_native.py": "b147dbaf5940504cabf83fc00adcfd3255a80a7b3bc9f3c1a1f7d1d43cf1f00a",
+    "pt5/validate.py": "74b3915e836d2bd879b8386c0d257861ba6877ab00b4cb0fd79e36537533d97b",
+    "pt5/validate_base.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372",
+    "thirtytwo/audit_base.py": "5bd192dd0b1df9b5e332c320fa9ebbb6eaf431ec65ea4fbedbba09ae82a82ff0",
+    "thirtytwo/auth_entry.py": "a062dd871fb56a456298e9750d41a6c4da04cc366ddc1fbc74eb24d58717cd64",
+    "thirtytwo/collect.py": "11095fb516c43e2188c906b1976b9ff1433a17d1ccdbfa8e4a3e03cbac9d36a7",
+    "thirtytwo/collect_metrics.py": "65ca75ebb49fd3e6ab2970bdda08ea0fd0b9ed2a5487bc579e5967ea75d9a020",
+    "thirtytwo/common.py": "556f9794c7a7b417bb60da371949279451e5a2d11de4ee5db773f74b33e72e37",
+    "thirtytwo/controller.py": "28bd29876fdfd1c755591da6cb979141445c142caec79883103c5ce699d66bc2",
+    "thirtytwo/gate_base.py": "d171b335d66ece31fe0aadfbedfeadbc17da8968aea6af98e3066c9ac2b15574",
+    "thirtytwo/receive_stream.py": "64fd878d4ab0aea731ecb09915d34c77c8d9dfc9ba8ac8e49073fb22d5e4ce5e",
+    "thirtytwo/replay_base.py": "e0789a18dc512e93dc6e6a623ada20d2b677408e9d007f07b2ae474825dde22a",
+    "thirtytwo/send.py": "cf006c18340393ec8ac6c43e6219118b865da9f7a96aa2dac121aeb96be14cf3",
+    "thirtytwo/send_base.py": "c8b5a4464cde9f3b0a4fe83640694603a13f493bccae8bee469b4c65ef701187",
+    "thirtytwo/start_service.py": "46ec557569a21e0b3918f4512a93c1ba86aa5aa380a95e28e41f29d99e1ff6fc",
+    "thirtytwo/stream_native.py": "963cbf3ce0720cc421a27b7087087950a583ee879b7c8becdeb0681ba3ef5493",
+    "thirtytwo/transport.py": "469955ee97924f465e2bedd81e17a344897280f8ba38cd35a9bad38b489aa7c1",
+    "thirtytwo/validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372",
+    "full/bundle/common.py": "784112ce77cfb4d18ff49f82a2e848925eef550be52f4898d66d74f90052df8a",
+    "full/bundle/run.py": "5cceb09c75c3ebcfb23a274b12de9277919c93c477e0233caa1ee0afc73e88f7",
+    "full/bundle/stream_native.py": "9cf6a4b13472066c7d5686ea974d3737a4c2091f47a97d8edf5993d89913af89",
+    "full/bundle/validate_case.py": "233a12f9b460865460bedc55dffc343b2b0f4642f905ff30e89d76d0d16ba372"
+  },
+  "old_inputs": "stat only before execution; model traces read only by authorized formal replay, never rescanned or hashed for logging",
+  "binaries": {
+    "pt5": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18",
+    "full": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a"
+  }
+}

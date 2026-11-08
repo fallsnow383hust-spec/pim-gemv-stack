@@ -1,0 +1,73 @@
+{
+  "time": 1794116071.7860541,
+  "mode": "pim_stlb",
+  "metrics": {
+    "model": "smollm17",
+    "unit": "layer-001",
+    "warmup_layers": 1,
+    "case": "pim_stlb",
+    "cycles": 6297240,
+    "retired": 2045961,
+    "pim_instructions": 65536,
+    "ipc": 0.3248980505745374,
+    "layout_sha256": "9dcd1ece77e6a9b27b98200990cae066499e97f38cc6dc25dea63fc2b92f94f7",
+    "pim_translation_requests": 2172672,
+    "cpu_translation_requests": 534747,
+    "independent_pim_walks": 0,
+    "walk_cycles": 0,
+    "mean_walk_cycles": null,
+    "merged_pim_waiters": 25186,
+    "merged_pim_walk_path": 0,
+    "prefetch_issued": 0,
+    "prefetch_outcomes": {
+      "cancelled": 0,
+      "evicted": 0,
+      "fault": 0,
+      "late": 0,
+      "not_admitted": 0,
+      "redundant": 0,
+      "resident": 0,
+      "timely": 0
+    },
+    "prefetch_completed_walks": 0,
+    "pim_l1_tag_misses": 1809676,
+    "pim_l1_tag_misses_mpki": 884.5114838454888,
+    "pim_l1_effective_misses": 1809676,
+    "pim_l1_effective_misses_mpki": 884.5114838454888,
+    "pim_stlb_tag_misses": 1775949,
+    "pim_stlb_tag_misses_mpki": 868.0268098952033,
+    "pim_stlb_effective_misses": 0,
+    "pim_stlb_effective_misses_mpki": 0.0,
+    "pte_references": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    },
+    "pte_transactions": {
+      "dram": 0,
+      "l1d": 0,
+      "l2": 0,
+      "legacy_timer_oracle": 0,
+      "llc": 0,
+      "unattributed_or_fixed_backing": 0
+    },
+    "baseline_cycles": 6633420,
+    "cycle_reduction": 0.05067973986269525,
+    "speedup": 1.053385292604379
+  },
+  "input_sha256": "549698cfc42ae1f205106bbcec0258b5e130ce6b5decd102375606b3d7ad9552",
+  "result_sha256": "82ff91ec47c7019f9c0cfcdd7b60ea8c4f9bf2fcba420ce51d12c73c4ca0cc23",
+  "sha256": {
+    "output.json": "37d405406ed561d8d8f37df121961ad67a4fad5aba997b1a02ebf11c0209c6db",
+    "metrics.json": "bd5c7514d586510bef2ef24e6733c0a5d041b79d689d871b05e27a4fd76d33ca",
+    "producer.json": "8b83c9136519c547546e67b98b9fd136b090a154f7d54576309c2d8f40a2ac89",
+    "config.json": "4f4324b80bb0a0e64cfa8d347f8fe8ac33be35d37b9200039bb7aa0391b22f05",
+    "job.json": "d6ce48601474c45dccb8ef031c258d507e5f2e1115608d01ac70e99e562ff418",
+    "result.json": "82ff91ec47c7019f9c0cfcdd7b60ea8c4f9bf2fcba420ce51d12c73c4ca0cc23",
+    "launch.json": "8d05262cd2de8e2372f7a1dd54a83ea2fe6c81cd5514a026432c2e30193f579e",
+    "resources.jsonl": "13d821ec4adb90f68c2ec329f6fc1292a1aff3ea6fd6125beb5223ad6b073155"
+  }
+}

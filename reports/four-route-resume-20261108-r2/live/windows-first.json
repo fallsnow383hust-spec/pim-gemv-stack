@@ -1,0 +1,53 @@
+{
+  "time": "2026-11-08T13:32:42.4569791+08:00",
+  "workers": [
+    {
+      "pid": 58488,
+      "parent": 23040,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\four-route-resume-20261108-r2\\owner.py",
+      "creation_ticks": "639297125449009370",
+      "start_ticks": "639297125449009372",
+      "affinity": 268435455,
+      "cpu_seconds": 0.53125,
+      "read_bytes": 30227710,
+      "write_bytes": 39950,
+      "working_set": 16097280
+    },
+    {
+      "pid": 49640,
+      "parent": 58488,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\four-route-resume-20261108-r2\\pt5\\collector.py",
+      "creation_ticks": "639297125452632340",
+      "start_ticks": "639297125452632340",
+      "affinity": 268435455,
+      "cpu_seconds": 0.3125,
+      "read_bytes": 15906807,
+      "write_bytes": 19438,
+      "working_set": 20025344
+    },
+    {
+      "pid": 38872,
+      "parent": 58488,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\four-route-resume-20261108-r2\\full\\collector_new.py",
+      "creation_ticks": "639297125459630270",
+      "start_ticks": "639297125459630276",
+      "affinity": 268435455,
+      "cpu_seconds": 0.734375,
+      "read_bytes": 41346550,
+      "write_bytes": 42202,
+      "working_set": 22355968
+    },
+    {
+      "pid": 34960,
+      "parent": 58488,
+      "command": "C:\\Users\\feiya\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe -B -X utf8 C:\\pim_gemv\\reports\\four-route-resume-20261108-r2\\thirtytwo\\send.py",
+      "creation_ticks": "639297126489123130",
+      "start_ticks": "639297126489123138",
+      "affinity": 4,
+      "cpu_seconds": 87.65625,
+      "read_bytes": 2538572448,
+      "write_bytes": 1075,
+      "working_set": 34099200
+    }
+  ]
+}
