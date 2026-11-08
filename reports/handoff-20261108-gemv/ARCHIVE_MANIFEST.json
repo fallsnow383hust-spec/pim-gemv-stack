@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-08T03:47:26.0089369+00:00",
+  "timezone": "Asia/Shanghai",
+  "source_commit": "be1fef9814b25779b5f8d97048f6e8e46e6c5110",
+  "scope": "curated_small_documents_only",
+  "contains_models_traces_walkers_credentials": false,
+  "remote_probe_performed": false,
+  "entries": [
+    {
+      "path": "NEW_CHAT_PROMPT.txt",
+      "bytes": 749,
+      "sha256": "821e87beaf2c41bcd05d0765b8e90d01a8a6acda51bf99e715b49a9825ad795d",
+      "source_workspace_path": null
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 5822,
+      "sha256": "1a7779000630856ee4c3b7eef0f4ceaf7c56476aedafa9d017c9dd1af8b65ccb",
+      "source_workspace_path": null
+    },
+    {
+      "path": "GITHUB_PATHS.md",
+      "bytes": 1713,
+      "sha256": "e0d7f3787da61c393a69e68378f3723949cc993a7ec5f657b2823e1c01bc4ec4",
+      "source_workspace_path": null
+    },
+    {
+      "path": "RESULTS_BRIEF.md",
+      "bytes": 2270,
+      "sha256": "b9b4647dbfc744c6c18306efb6c3e5695a5a378cfe309d403cd464aa6e6d24ae",
+      "source_workspace_path": null
+    },
+    {
+      "path": "snapshots/oracle-results.json",
+      "bytes": 24352,
+      "sha256": "9e74e0958ff07095fa6a189d9b8c30471721b869e5cf3e658efa27d57e20d47b",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/RESULTS.json"
+    },
+    {
+      "path": "snapshots/oracle-checkpoint.json",
+      "bytes": 3046,
+      "sha256": "ee0df681e79a8e6d0586e42d4e114d2bfe76c44a2cb18e4504f8928290df4096",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/CHECKPOINT.json"
+    },
+    {
+      "path": "snapshots/oracle-monitor-status.json",
+      "bytes": 838,
+      "sha256": "8efa3cb4596a5cdabb1cc4f4d5892a906bd4bba7fbd0fa7dadb63641a39cee80",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/MONITOR_STATUS.json"
+    },
+    {
+      "path": "snapshots/oracle-monitor-rules.md",
+      "bytes": 5744,
+      "sha256": "2d148c406268794a87f6463cfa5849a76492fbf9f2da87e213fa70d0f8df183c",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/MONITOR.md"
+    },
+    {
+      "path": "snapshots/oracle-heartbeat-brief.txt",
+      "bytes": 585,
+      "sha256": "b18669c5f27af77f27671cbc56fde0dd70915a83730a561af31996c4a40820b5",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/HEARTBEAT_BRIEF.txt"
+    },
+    {
+      "path": "snapshots/oracle-failure-summary.json",
+      "bytes": 939,
+      "sha256": "2328c281dd33a3b3927954b3d987af2c3b7484a3d85156eb4586e4ed5b37eb7c",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/failure-close-20261108/summary.json"
+    },
+    {
+      "path": "snapshots/oracle-publication-close.json",
+      "bytes": 578,
+      "sha256": "bea1145f87ec509649449dddf5b8fc696194ed2d56308af2935000a5452f8e45",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/publication-close.json"
+    },
+    {
+      "path": "snapshots/monitor-context-publication.json",
+      "bytes": 479,
+      "sha256": "d773b422718e53082a1c4c2a021fecc1b6a52b0fd68d5b2b61f3bfe01cdcca62",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/publication-monitor-context.json"
+    },
+    {
+      "path": "snapshots/oracle-monitor-deleted.json",
+      "bytes": 396,
+      "sha256": "a585f96247e9a9b23c21b387dda5aa8f36fa31a34c522dd52faf3ad12749a9a4",
+      "source_workspace_path": "reports/qwen32b-oracle-20261107/monitor-deleted.json"
+    },
+    {
+      "path": "snapshots/pt5-checkpoint-stale.json",
+      "bytes": 856,
+      "sha256": "182a66f5dfc68482489e285f404f30dd2c140e19bf89aaf574150440b5ee243e",
+      "source_workspace_path": "reports/pt5-oracle-20261107/CHECKPOINT.json"
+    },
+    {
+      "path": "snapshots/pt5-publication-start.json",
+      "bytes": 311,
+      "sha256": "2e89c5ccf751a18a16bf42b0f441f588b678dfd38ab7001fd32983d91f80400d",
+      "source_workspace_path": "reports/pt5-oracle-20261107/publication-running.json"
+    }
+  ],
+  "zip_extra_entry": "ARCHIVE_MANIFEST.json",
+  "external_receipts": [
+    "SHA256SUMS.txt",
+    "VALIDATION.json",
+    "publication.json"
+  ],
+  "zip_file": "gemv-handoff-20261108.zip"
+}

@@ -1,0 +1,31 @@
+{
+  "time": 1794048046.6984897,
+  "accepted": 0,
+  "total": 168,
+  "server": {
+    "state.json": {
+      "status": "waiting_for_32b_exit",
+      "completed": [],
+      "planned": 168,
+      "deadline": 1794291038.9971867
+    },
+    "failure.json": null,
+    "activation-window.json": {
+      "started": 1794031838.9971867,
+      "deadline": 1794291038.9971867,
+      "identity": {
+        "pid": 4138526,
+        "start_ticks": 224264274,
+        "pgid": 4138526,
+        "sid": 4138526,
+        "command": "/usr/bin/python3 -B /dev/shm/pim-pt5-oracle-20261107-v1/controller.py ",
+        "affinity": [
+          9
+        ],
+        "cgroup": "0::/system.slice/pim-pt5-oracle-20261107.service\n"
+      },
+      "unit": "pim-pt5-oracle-20261107.service",
+      "invocation_id": "3834a5c7d8e64fbe91e35177190feb7f"
+    }
+  }
+}
