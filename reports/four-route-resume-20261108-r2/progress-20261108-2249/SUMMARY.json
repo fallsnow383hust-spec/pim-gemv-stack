@@ -1,0 +1,87 @@
+{
+  "snapshot_beijing": "2026-11-08T22:49:04.083041+08:00",
+  "counts": {
+    "baseline": [
+      14,
+      14
+    ],
+    "oracle": [
+      40,
+      66
+    ],
+    "full": [
+      26,
+      54
+    ],
+    "pt5": [
+      84,
+      168
+    ]
+  },
+  "source": "Independent acceptance receipts; read only, no re-audit or rerun",
+  "warmup_counts": {
+    "1": 84
+  },
+  "workers": {
+    "pt5": {
+      "pid": 437624,
+      "start_ticks": 235979490,
+      "cpu_ticks_before": 26126,
+      "cpu_ticks_after": 33764,
+      "binary_sha256": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18",
+      "swap": "0"
+    },
+    "thirtytwo": {
+      "pid": 420832,
+      "start_ticks": 235770088,
+      "cpu_ticks_before": 189027,
+      "cpu_ticks_after": 194089,
+      "binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+      "swap": "0"
+    },
+    "full": {
+      "pid": 407663,
+      "start_ticks": 235610791,
+      "cpu_ticks_before": 394216,
+      "cpu_ticks_after": 401818,
+      "binary_sha256": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a",
+      "swap": "0"
+    }
+  },
+  "available_gib": 43.69325637817383,
+  "disk_free_gib": 46.79867935180664,
+  "thirtytwo_input_progress": {
+    "job": "layer-001-warm4--pte_l2",
+    "emitted": 47200000,
+    "expected": 51404681,
+    "seconds": 2544.407000000123,
+    "plain_bytes": 17158899678,
+    "wire_bytes": 1043754321,
+    "at": 1794149439.5999682
+  },
+  "status": {
+    "time": 1794149442.0684667,
+    "children": {
+      "pt5": null,
+      "full": null,
+      "thirtytwo": null
+    },
+    "baseline": {
+      "accepted": 14,
+      "total": 14
+    },
+    "oracle": {
+      "accepted": 40,
+      "total": 66
+    },
+    "full": {
+      "accepted": 26,
+      "total": 54
+    },
+    "pt5": {
+      "accepted": 84,
+      "total": 168
+    },
+    "source": "local independent acceptance receipts only"
+  }
+}
