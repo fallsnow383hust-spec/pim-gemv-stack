@@ -1,0 +1,578 @@
+{
+  "time": 1794187195.1289883,
+  "routes": {
+    "pt5": {
+      "unit": {
+        "ActiveState": "active",
+        "InvocationID": "07abda9d44a94796bde81eb2e6c7928b",
+        "MainPID": "154296",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service",
+        "LimitAS": "12884901888",
+        "User": "xfy"
+      },
+      "root_exists": true,
+      "workers": [
+        {
+          "pid": 154296,
+          "start_ticks": 232657428,
+          "pgid": 154296,
+          "sid": 154296,
+          "command": "/usr/bin/python3 -B /dev/shm/pim-pt5-resume-20261108-r2/controller.py ",
+          "affinity": [
+            9
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 6572,
+          "exe": "/usr/bin/python3.14",
+          "rss": 23961600,
+          "swap": 0
+        },
+        {
+          "pid": 758777,
+          "start_ticks": 239731735,
+          "pgid": 758777,
+          "sid": 758777,
+          "command": "python3 -B /dev/shm/pim-pt5-resume-20261108-r2/stream_native.py /dev/shm/pim-pt5-resume-20261108-r2/qwen7b-settings.json /dev/shm/pim-pt5-resume-20261108-r2/runs/qwen7b-layer-014-w4-pim_l1/job.json ",
+          "affinity": [
+            9
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         1073741824           1073741824           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 15739,
+          "exe": "/usr/bin/python3.14",
+          "rss": 23470080,
+          "swap": 0
+        },
+        {
+          "pid": 758778,
+          "start_ticks": 239731736,
+          "pgid": 758778,
+          "sid": 758778,
+          "command": "/proc/self/fd/3 /dev/shm/pim-pt5-resume-20261108-r2/runs/qwen7b-layer-014-w4-pim_l1/config.json /dev/shm/pim-pt5-resume-20261108-r2/mmu5.cfg - /dev/shm/pim-pt5-resume-20261108-r2/runs/qwen7b-layer-014-w4-pim_l1/output.json ",
+          "affinity": [
+            8
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 62385,
+          "exe": "/memfd:pt5-oracle (deleted)",
+          "rss": 2558971904,
+          "swap": 0,
+          "binary_sha256": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18"
+        }
+      ],
+      "files": {
+        "state.json": {
+          "status": "running",
+          "current": "qwen7b-layer-014-w4-pim_l1",
+          "completed": [
+            "smollm17-layer-001-w1-baseline",
+            "smollm17-layer-001-w1-pim_l1",
+            "smollm17-layer-001-w1-pim_stlb",
+            "smollm17-layer-001-w1-pim_pwc",
+            "smollm17-layer-001-w1-pte_l1d",
+            "smollm17-layer-001-w1-pte_l2",
+            "smollm17-layer-001-w1-pte_llc",
+            "smollm17-layer-005-w1-baseline",
+            "smollm17-layer-005-w1-pim_l1",
+            "smollm17-layer-005-w1-pim_stlb",
+            "smollm17-layer-005-w1-pim_pwc",
+            "smollm17-layer-005-w1-pte_l1d",
+            "smollm17-layer-005-w1-pte_l2",
+            "smollm17-layer-005-w1-pte_llc",
+            "smollm17-layer-012-w1-baseline",
+            "smollm17-layer-012-w1-pim_l1",
+            "smollm17-layer-012-w1-pim_stlb",
+            "smollm17-layer-012-w1-pim_pwc",
+            "smollm17-layer-012-w1-pte_l1d",
+            "smollm17-layer-012-w1-pte_l2",
+            "smollm17-layer-012-w1-pte_llc",
+            "smollm17-layer-019-w1-baseline",
+            "smollm17-layer-019-w1-pim_l1",
+            "smollm17-layer-019-w1-pim_stlb",
+            "smollm17-layer-019-w1-pim_pwc",
+            "smollm17-layer-019-w1-pte_l1d",
+            "smollm17-layer-019-w1-pte_l2",
+            "smollm17-layer-019-w1-pte_llc",
+            "smollm17-layer-024-w1-baseline",
+            "smollm17-layer-024-w1-pim_l1",
+            "smollm17-layer-024-w1-pim_stlb",
+            "smollm17-layer-024-w1-pim_pwc",
+            "smollm17-layer-024-w1-pte_l1d",
+            "smollm17-layer-024-w1-pte_l2",
+            "smollm17-layer-024-w1-pte_llc",
+            "smollm17-head_tail-w1-baseline",
+            "smollm17-head_tail-w1-pim_l1",
+            "smollm17-head_tail-w1-pim_stlb",
+            "smollm17-head_tail-w1-pim_pwc",
+            "smollm17-head_tail-w1-pte_l1d",
+            "smollm17-head_tail-w1-pte_l2",
+            "smollm17-head_tail-w1-pte_llc",
+            "qwen7b-layer-001-w1-baseline",
+            "qwen7b-layer-001-w1-pim_l1",
+            "qwen7b-layer-001-w1-pim_stlb",
+            "qwen7b-layer-001-w1-pim_pwc",
+            "qwen7b-layer-001-w1-pte_l1d",
+            "qwen7b-layer-001-w1-pte_l2",
+            "qwen7b-layer-001-w1-pte_llc",
+            "qwen7b-layer-005-w1-baseline",
+            "qwen7b-layer-005-w1-pim_l1",
+            "qwen7b-layer-005-w1-pim_stlb",
+            "qwen7b-layer-005-w1-pim_pwc",
+            "qwen7b-layer-005-w1-pte_l1d",
+            "qwen7b-layer-005-w1-pte_l2",
+            "qwen7b-layer-005-w1-pte_llc",
+            "qwen7b-layer-014-w1-baseline",
+            "qwen7b-layer-014-w1-pim_l1",
+            "qwen7b-layer-014-w1-pim_stlb",
+            "qwen7b-layer-014-w1-pim_pwc",
+            "qwen7b-layer-014-w1-pte_l1d",
+            "qwen7b-layer-014-w1-pte_l2",
+            "qwen7b-layer-014-w1-pte_llc",
+            "qwen7b-layer-023-w1-baseline",
+            "qwen7b-layer-023-w1-pim_l1",
+            "qwen7b-layer-023-w1-pim_stlb",
+            "qwen7b-layer-023-w1-pim_pwc",
+            "qwen7b-layer-023-w1-pte_l1d",
+            "qwen7b-layer-023-w1-pte_l2",
+            "qwen7b-layer-023-w1-pte_llc",
+            "qwen7b-layer-028-w1-baseline",
+            "qwen7b-layer-028-w1-pim_l1",
+            "qwen7b-layer-028-w1-pim_stlb",
+            "qwen7b-layer-028-w1-pim_pwc",
+            "qwen7b-layer-028-w1-pte_l1d",
+            "qwen7b-layer-028-w1-pte_l2",
+            "qwen7b-layer-028-w1-pte_llc",
+            "qwen7b-head_tail-w1-baseline",
+            "qwen7b-head_tail-w1-pim_l1",
+            "qwen7b-head_tail-w1-pim_stlb",
+            "qwen7b-head_tail-w1-pim_pwc",
+            "qwen7b-head_tail-w1-pte_l1d",
+            "qwen7b-head_tail-w1-pte_l2",
+            "qwen7b-head_tail-w1-pte_llc",
+            "smollm17-layer-001-w4-baseline",
+            "smollm17-layer-001-w4-pim_l1",
+            "smollm17-layer-001-w4-pim_stlb",
+            "smollm17-layer-001-w4-pim_pwc",
+            "smollm17-layer-001-w4-pte_l1d",
+            "smollm17-layer-001-w4-pte_l2",
+            "smollm17-layer-001-w4-pte_llc",
+            "smollm17-layer-005-w4-baseline",
+            "smollm17-layer-005-w4-pim_l1",
+            "smollm17-layer-005-w4-pim_stlb",
+            "smollm17-layer-005-w4-pim_pwc",
+            "smollm17-layer-005-w4-pte_l1d",
+            "smollm17-layer-005-w4-pte_l2",
+            "smollm17-layer-005-w4-pte_llc",
+            "smollm17-layer-012-w4-baseline",
+            "smollm17-layer-012-w4-pim_l1",
+            "smollm17-layer-012-w4-pim_stlb",
+            "smollm17-layer-012-w4-pim_pwc",
+            "smollm17-layer-012-w4-pte_l1d",
+            "smollm17-layer-012-w4-pte_l2",
+            "smollm17-layer-012-w4-pte_llc",
+            "smollm17-layer-019-w4-baseline",
+            "smollm17-layer-019-w4-pim_l1",
+            "smollm17-layer-019-w4-pim_stlb",
+            "smollm17-layer-019-w4-pim_pwc",
+            "smollm17-layer-019-w4-pte_l1d",
+            "smollm17-layer-019-w4-pte_l2",
+            "smollm17-layer-019-w4-pte_llc",
+            "smollm17-layer-024-w4-baseline",
+            "smollm17-layer-024-w4-pim_l1",
+            "smollm17-layer-024-w4-pim_stlb",
+            "smollm17-layer-024-w4-pim_pwc",
+            "smollm17-layer-024-w4-pte_l1d",
+            "smollm17-layer-024-w4-pte_l2",
+            "smollm17-layer-024-w4-pte_llc",
+            "smollm17-head_tail-w4-baseline",
+            "smollm17-head_tail-w4-pim_l1",
+            "smollm17-head_tail-w4-pim_stlb",
+            "smollm17-head_tail-w4-pim_pwc",
+            "smollm17-head_tail-w4-pte_l1d",
+            "smollm17-head_tail-w4-pte_l2",
+            "smollm17-head_tail-w4-pte_llc",
+            "qwen7b-layer-001-w4-baseline",
+            "qwen7b-layer-001-w4-pim_l1",
+            "qwen7b-layer-001-w4-pim_stlb",
+            "qwen7b-layer-001-w4-pim_pwc",
+            "qwen7b-layer-001-w4-pte_l1d",
+            "qwen7b-layer-001-w4-pte_l2",
+            "qwen7b-layer-001-w4-pte_llc",
+            "qwen7b-layer-005-w4-baseline",
+            "qwen7b-layer-005-w4-pim_l1",
+            "qwen7b-layer-005-w4-pim_stlb",
+            "qwen7b-layer-005-w4-pim_pwc",
+            "qwen7b-layer-005-w4-pte_l1d",
+            "qwen7b-layer-005-w4-pte_l2",
+            "qwen7b-layer-005-w4-pte_llc",
+            "qwen7b-layer-014-w4-baseline"
+          ],
+          "planned": 168,
+          "deadline": 1794291038.9971867
+        },
+        "activation-window.json": {
+          "started": 1794115770.5444262,
+          "deadline": 1794291038.9971867,
+          "identity": {
+            "pid": 154296,
+            "start_ticks": 232657428,
+            "pgid": 154296,
+            "sid": 154296,
+            "command": "/usr/bin/python3 -B /dev/shm/pim-pt5-resume-20261108-r2/controller.py ",
+            "affinity": [
+              9
+            ],
+            "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service\n"
+          },
+          "unit": "pim-pt5-resume-20261108-r2.service",
+          "invocation_id": "07abda9d44a94796bde81eb2e6c7928b"
+        },
+        "resource-current.json": {
+          "time": 1794187194.5939837,
+          "available": 45083430912,
+          "rss": 2606403584,
+          "ram": 70222985,
+          "vm_swap": 0,
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/app.slice/pim-pt5-resume-20261108-r2.service",
+          "swap_max": "0",
+          "swap_current": 0,
+          "memory_max": "8589934592",
+          "disk_free": 49022488576
+        }
+      },
+      "limits": {
+        "memory.max": "8589934592",
+        "memory.high": "max",
+        "memory.current": "2657689600",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0"
+      }
+    },
+    "thirtytwo": {
+      "unit": {
+        "ActiveState": "active",
+        "InvocationID": "1d70fa37f45144219fc1b618b9f59630",
+        "MainPID": "154679",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service",
+        "LimitAS": "137438953472",
+        "User": "xfy"
+      },
+      "root_exists": true,
+      "workers": [
+        {
+          "pid": 154679,
+          "start_ticks": 232660464,
+          "pgid": 154679,
+          "sid": 154679,
+          "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/controller.py ",
+          "affinity": [
+            2
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 364176,
+          "exe": "/usr/bin/python3.14",
+          "rss": 126943232,
+          "swap": 0
+        },
+        {
+          "pid": 750834,
+          "start_ticks": 239635809,
+          "pgid": 750834,
+          "sid": 750834,
+          "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/runs/layer-053-warm4--pte_l1d/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/runs/layer-053-warm4--pte_l1d/output.json ",
+          "affinity": [
+            6
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 128349,
+          "exe": "/memfd:qwen32b-replay (deleted)",
+          "rss": 10676019200,
+          "swap": 0,
+          "binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+        }
+      ],
+      "files": {
+        "active.json": {
+          "status": "running",
+          "job": "layer-053-warm4--pte_l1d",
+          "started": 1794185554.2872405,
+          "simulator": {
+            "pid": 750834,
+            "start_ticks": 239635809,
+            "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/runs/layer-053-warm4--pte_l1d/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/runs/layer-053-warm4--pte_l1d/output.json ",
+            "pgid": 750834,
+            "sid": 750834,
+            "affinity": [
+              6
+            ],
+            "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n",
+            "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+            "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+          }
+        },
+        "completed.json": {
+          "jobs": [
+            "head_tail-warm4",
+            "layer-053-warm1--pte_l1d",
+            "layer-053-warm1--pte_l2",
+            "layer-053-warm1--pte_llc",
+            "layer-064-warm1--pim_l1",
+            "layer-064-warm1--pim_stlb",
+            "layer-064-warm1--pim_pwc",
+            "layer-064-warm1--pte_l1d",
+            "layer-064-warm1--pte_l2",
+            "layer-064-warm1--pte_llc",
+            "head_tail-warm1--pim_l1",
+            "head_tail-warm1--pim_stlb",
+            "head_tail-warm1--pim_pwc",
+            "head_tail-warm1--pte_l1d",
+            "head_tail-warm1--pte_l2",
+            "head_tail-warm1--pte_llc",
+            "layer-001-warm4--pim_l1",
+            "layer-001-warm4--pim_stlb",
+            "layer-001-warm4--pim_pwc",
+            "layer-001-warm4--pte_l1d",
+            "layer-001-warm4--pte_l2",
+            "layer-001-warm4--pte_llc",
+            "layer-011-warm4--pim_l1",
+            "layer-011-warm4--pim_stlb",
+            "layer-011-warm4--pim_pwc",
+            "layer-011-warm4--pte_l1d",
+            "layer-011-warm4--pte_l2",
+            "layer-011-warm4--pte_llc",
+            "layer-032-warm4--pim_l1",
+            "layer-032-warm4--pim_stlb",
+            "layer-032-warm4--pim_pwc",
+            "layer-032-warm4--pte_l1d",
+            "layer-032-warm4--pte_l2",
+            "layer-032-warm4--pte_llc",
+            "layer-053-warm4--pim_l1",
+            "layer-053-warm4--pim_stlb",
+            "layer-053-warm4--pim_pwc"
+          ],
+          "total": 46
+        },
+        "activation-window.json": {
+          "start_utc": 1794115800.8383853,
+          "deadline_utc": 1794195779.6971931,
+          "baseline_deadline_utc": 1794120039.3404498,
+          "start_monotonic": 2326604.643911,
+          "deadline_monotonic": 2330843.1459755898,
+          "unit": "pim-qwen32b-resume-20261108-r2.service",
+          "invocation": "1d70fa37f45144219fc1b618b9f59630",
+          "controller": {
+            "pid": 154679,
+            "start_ticks": 232660464,
+            "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/controller.py ",
+            "pgid": 154679,
+            "sid": 154679,
+            "affinity": [
+              2
+            ],
+            "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n"
+          }
+        },
+        "pre-case.json": {
+          "job": "layer-053-warm4--pte_l1d",
+          "evidence": {
+            "total_with_allowance": 8272262767,
+            "samples": [
+              {
+                "at": 1794185533.3778448,
+                "available": 55815417856,
+                "rss": 126939136,
+                "swap": 0,
+                "cgroup_current": 536186880,
+                "disk_free": 49029136384,
+                "pids": [
+                  154679
+                ],
+                "active": null
+              },
+              {
+                "at": 1794185543.3788087,
+                "available": 55813496832,
+                "rss": 126939136,
+                "swap": 0,
+                "cgroup_current": 536182784,
+                "disk_free": 49029120000,
+                "pids": [
+                  154679
+                ],
+                "active": null
+              },
+              {
+                "at": 1794185553.380018,
+                "available": 55828873216,
+                "rss": 126939136,
+                "swap": 0,
+                "cgroup_current": 535937024,
+                "disk_free": 49029124096,
+                "pids": [
+                  154679
+                ],
+                "active": null
+              }
+            ]
+          }
+        }
+      },
+      "limits": {
+        "memory.max": "max",
+        "memory.high": "max",
+        "memory.current": "11230953472",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0"
+      }
+    },
+    "full": {
+      "unit": {
+        "ActiveState": "active",
+        "InvocationID": "f92060d04dea4334995e491f0885f147",
+        "MainPID": "155787",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-full-resume-20261108-r2.service",
+        "LimitAS": "12884901888",
+        "User": "xfy"
+      },
+      "root_exists": true,
+      "workers": [
+        {
+          "pid": 155787,
+          "start_ticks": 232667730,
+          "pgid": 155787,
+          "sid": 155787,
+          "command": "/usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py ",
+          "affinity": [
+            10,
+            11
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-full-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 1681,
+          "exe": "/usr/bin/python3.14",
+          "rss": 25112576,
+          "swap": 0
+        },
+        {
+          "pid": 736908,
+          "start_ticks": 239469113,
+          "pgid": 736908,
+          "sid": 736908,
+          "command": "python3 -B /dev/shm/pim-full-resume-20261108-r2/stream_native.py /dev/shm/pim-full-resume-20261108-r2/qwen7b-settings.json /dev/shm/pim-full-resume-20261108-r2/qwen7b-job.json ",
+          "affinity": [
+            11
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-full-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         1073741824           1073741824           bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 56734,
+          "exe": "/usr/bin/python3.14",
+          "rss": 24453120,
+          "swap": 0
+        },
+        {
+          "pid": 736909,
+          "start_ticks": 239469113,
+          "pgid": 736909,
+          "sid": 736909,
+          "command": "/proc/self/fd/3 /dev/shm/pim-full-resume-20261108-r2/cases/qwen7b-tlb64_6144/config.json /dev/shm/pim-full-resume-20261108-r2/cases/qwen7b-tlb64_6144/mmu.cfg - /dev/shm/pim-full-resume-20261108-r2/cases/qwen7b-tlb64_6144/output.json ",
+          "affinity": [
+            10
+          ],
+          "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-full-resume-20261108-r2.service\n",
+          "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         12884901888          12884901888          bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+          "cpu_ticks": 329338,
+          "exe": "/memfd:llm-full-matrix-sim (deleted)",
+          "rss": 2463678464,
+          "swap": 0,
+          "binary_sha256": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a"
+        }
+      ],
+      "files": {
+        "state.json": {
+          "utc": 1794187192.9644127,
+          "active": {
+            "qwen7b-tlb64_6144": {
+              "utc": 1794183887.3312027,
+              "sim": {
+                "pid": 736909,
+                "start_ticks": 239469113,
+                "command": "/proc/self/fd/3 /dev/shm/pim-full-resume-20261108-r2/cases/qwen7b-tlb64_6144/config.json /dev/shm/pim-full-resume-20261108-r2/cases/qwen7b-tlb64_6144/mmu.cfg - /dev/shm/pim-full-resume-20261108-r2/cases/qwen7b-tlb64_6144/output.json ",
+                "pgid": 736909,
+                "sid": 736909,
+                "affinity": [
+                  10
+                ]
+              },
+              "producer": {
+                "pid": 736908,
+                "start_ticks": 239469113,
+                "command": "python3 -B /dev/shm/pim-full-resume-20261108-r2/stream_native.py /dev/shm/pim-full-resume-20261108-r2/qwen7b-settings.json /dev/shm/pim-full-resume-20261108-r2/qwen7b-job.json ",
+                "pgid": 736908,
+                "sid": 736908,
+                "affinity": [
+                  11
+                ]
+              },
+              "model": "qwen7b",
+              "mode": "tlb64_6144",
+              "gate": false
+            }
+          },
+          "finished": [
+            "smollm17-walker16",
+            "qwen7b-mshr1088",
+            "smollm17-mshr1088",
+            "qwen7b-tlb128_1536",
+            "smollm17-tlb128_1536",
+            "qwen7b-tlb64_3072",
+            "smollm17-tlb64_3072",
+            "qwen7b-tlb128_3072",
+            "smollm17-tlb128_3072",
+            "qwen7b-tlb256_1536",
+            "smollm17-tlb256_1536"
+          ],
+          "failed": [],
+          "total": 33,
+          "peak": {
+            "rss": 3520348160,
+            "ram": 11418125,
+            "cgroup": 3505557504,
+            "available": 39620444160,
+            "samples": 14285,
+            "concurrent": 1
+          },
+          "elapsed": 71319.38777387282,
+          "controller": {
+            "pid": 155787,
+            "start_ticks": 232667730,
+            "command": "/usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py ",
+            "pgid": 155787,
+            "sid": 155787,
+            "affinity": [
+              10,
+              11
+            ]
+          }
+        },
+        "activation-window.json": {
+          "started": 1794115873.4858506,
+          "deadline": 1794375073.4858506,
+          "prior_window_unchanged": true
+        }
+      },
+      "limits": {
+        "memory.max": "25165824000",
+        "memory.high": "max",
+        "memory.current": "2499702784",
+        "memory.swap.max": "0",
+        "memory.swap.current": "0"
+      }
+    }
+  },
+  "available": 45073821696,
+  "disk_free": 49022488576
+}

@@ -1,0 +1,71 @@
+{
+  "recorded_beijing": "2026-11-09T09:21:20+08:00",
+  "server_sample_beijing": "2026-11-09T09:19:55.128988+08:00",
+  "counts": {
+    "baseline": [
+      14,
+      14
+    ],
+    "oracle": [
+      57,
+      66
+    ],
+    "full": [
+      32,
+      54
+    ],
+    "pt5": [
+      141,
+      168
+    ]
+  },
+  "new_since_previous": {
+    "thirtytwo": 17,
+    "pt5": 57,
+    "full": 6
+  },
+  "source": "Independent acceptance receipts; no rerun or repeated audit",
+  "previous_receipt_snapshot": "reports/four-route-resume-20261108-r2/progress-20261108-2249/ACCEPTANCE_RECEIPTS.json",
+  "previous_receipt_snapshot_sha256": "b637caea603d54a8a39199e933843bb7fc0a19a3bc9e6d83e546c1b04610c828",
+  "warmup_counts": {
+    "1": 84,
+    "4": 57
+  },
+  "workers": {
+    "pt5": {
+      "pid": 758778,
+      "start_ticks": 239731736,
+      "cpu_ticks_before": 55877,
+      "cpu_ticks_after": 62385,
+      "binary_sha256": "3aee8d58efa701f584063215990ada518fd637178dae36777fc06557b82c4d18",
+      "swap": 0
+    },
+    "thirtytwo": {
+      "pid": 750834,
+      "start_ticks": 239635809,
+      "cpu_ticks_before": 123000,
+      "cpu_ticks_after": 128349,
+      "binary_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3",
+      "swap": 0
+    },
+    "full": {
+      "pid": 736909,
+      "start_ticks": 239469113,
+      "cpu_ticks_before": 322847,
+      "cpu_ticks_after": 329338,
+      "binary_sha256": "2121e6a0ce48fa564413572dcdcec920ee484288bc76b591dc060acd8a95202a",
+      "swap": 0
+    }
+  },
+  "available_gib": 41.978267669677734,
+  "disk_free_gib": 45.6557502746582,
+  "thirtytwo_input_progress": {
+    "job": "layer-053-warm4--pte_l1d",
+    "emitted": 32400000,
+    "expected": 40471856,
+    "seconds": 1726.6089999997057,
+    "plain_bytes": 11735760765,
+    "wire_bytes": 715059592,
+    "at": 1794187276.9459302
+  }
+}
