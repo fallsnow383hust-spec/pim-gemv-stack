@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-09",
+  "status": "assessment_and_reference_tools_verified",
+  "new_repository": "https://github.com/fallsnow383hust-spec/pim-gemv-gem5",
+  "branch": "codex/gem5-bootstrap",
+  "commit": "514c95694de30610f1f38843bb78599137e5dfd3",
+  "gem5_pin": {
+    "repository": "https://github.com/gem5/gem5.git",
+    "release": "v26.0.0.0",
+    "commit": "fed0e07e930fecf1e73dce94dd44e69a5bf70c46",
+    "release_url": "https://github.com/gem5/gem5/releases/tag/v26.0.0.0",
+    "source_audit": "evidence/upstream-audit.json"
+  },
+  "validation": {
+    "date": "2026-11-09",
+    "commands": [
+      "python -B -X utf8 -m unittest discover -s tests -v",
+      "python -B -X utf8 tools/validate_reference.py"
+    ],
+    "unit_tests_passed": 8,
+    "unit_tests_failed": 0,
+    "reference_status": "reference_consistent",
+    "baseline_count": 14,
+    "accepted_oracle_count": 61,
+    "unfinished_oracle_count": 5,
+    "gem5_builds_executed": 0,
+    "gem5_simulations_executed": 0,
+    "large_inputs_read": 0,
+    "scope": "Metadata contract and arithmetic checks, not simulator correctness or performance acceptance"
+  },
+  "server_preflight": {
+    "platform": "Linux",
+    "python": "3.14.4",
+    "python_h": true,
+    "scons": null,
+    "g++": "/usr/bin/g++",
+    "git": "/usr/bin/git",
+    "m4": null,
+    "pkg-config": "/usr/bin/pkg-config",
+    "gcc_version": "15.2.0",
+    "zlib_version": "1.3.1",
+    "mem_available_bytes": 56464109568,
+    "disk_free_bytes": 47382671360,
+    "issues": [
+      "SCons 4+ missing from this Python environment",
+      "git or m4 missing"
+    ],
+    "status": "preflight_blocked",
+    "scope": "Dependency/resource snapshot only; not a build or runtime acceptance",
+    "formal_runs_started": false
+  },
+  "large_inputs_read": 0,
+  "existing_experiments_modified": false,
+  "files": {
+    "reference/qwen32b.json": {
+      "sha256": "b03afcb397b5cb8e02d90fc110d6bfd381a4994b523a4b22ec30c82bd860ea52"
+    },
+    "reference/qwen32b-mmu.cfg": {
+      "sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2"
+    },
+    "docs/PORT_PLAN.md": {
+      "sha256": "fb05aceedd7159f2082f1f964308e6b3f5f7fa3c2d661dd4973db7eb26653892"
+    },
+    "evidence/upstream-audit.json": {
+      "sha256": "da1712511fec857c4a5756182d005d6460d1ebbba048a6ab21994db759d64b73"
+    }
+  }
+}
