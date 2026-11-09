@@ -1,0 +1,95 @@
+{
+  "time": 1794208823.9570348,
+  "root_files": [
+    "resources.jsonl",
+    "manifest.json",
+    "gates-verified.json",
+    "replay_base.py",
+    "activation-window.json",
+    "collect.py",
+    "contract.json",
+    "controller.py",
+    "replay-session.key",
+    "audit_base.py",
+    "active.json",
+    "resources-current.json",
+    "build.json",
+    "abort-request.json",
+    "jobs.json",
+    "gate_base.py",
+    "collect_metrics.py",
+    "stock",
+    "send.py",
+    "start_service.py",
+    "transport.py",
+    "gate.json",
+    "pre-case.json",
+    "stream_native.py",
+    "experiment",
+    "auth_entry.py",
+    "send_base.py",
+    "controller.once",
+    "completed.json",
+    "baseline-index.json",
+    "settings.json",
+    "receive_stream.py",
+    "gate.jsonl.gz",
+    "listener.json",
+    "gates-progress.json",
+    "budget.json",
+    "common.py",
+    "failure.json",
+    "validate_case.py"
+  ],
+  "case_files": [
+    "result.json",
+    "launch.json",
+    "walk-events.bin",
+    "job.json",
+    "layout-ready",
+    "sim.log",
+    "bands.txt",
+    "config.json"
+  ],
+  "evidence": {
+    "failure.json": {
+      "at": 1794195780.467922,
+      "error": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/controller.py\", line 209, in <module>\n    main()\n    ~~~~^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/controller.py\", line 171, in main\n    replay.run_job(stream, job, chosen)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/replay_base.py\", line 95, in run_job\n    if errors or STOP.is_set() or time.monotonic()-started>=7200:raise RuntimeError('feed/guard failed: '+str(errors))\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: feed/guard failed: ['Traceback (most recent call last):\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/replay_base.py\", line 87, in feed\\n    conn.run(consume)\\n    ~~~~~~~~^^^^^^^^^\\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/transport.py\", line 94, in run\\n    assert not self.stop.is_set() and time.monotonic() < self.deadline\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\n']\n"
+    },
+    "activation-window.json": {
+      "start_utc": 1794115800.8383853,
+      "deadline_utc": 1794195779.6971931,
+      "baseline_deadline_utc": 1794120039.3404498,
+      "start_monotonic": 2326604.643911,
+      "deadline_monotonic": 2330843.1459755898,
+      "unit": "pim-qwen32b-resume-20261108-r2.service",
+      "invocation": "1d70fa37f45144219fc1b618b9f59630",
+      "controller": {
+        "pid": 154679,
+        "start_ticks": 232660464,
+        "command": "/usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/controller.py ",
+        "pgid": 154679,
+        "sid": 154679,
+        "affinity": [
+          2
+        ],
+        "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n"
+      }
+    },
+    "runs/layer-064-warm4--pim_stlb/launch.json": {
+      "pid": 823380,
+      "start_ticks": 240520945,
+      "command": "/proc/self/fd/5 /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/runs/layer-064-warm4--pim_stlb/config.json /home/xfy/projects/pim-gemv-stack-stage512-20260927/stage536-smollm17-pilot-v1/smollm2-17b/mmu.cfg - /home/xfy/projects/pim-gemv-stack-stage512-20260927/four-route-resume-20261108-r2/thirtytwo/runs/layer-064-warm4--pim_stlb/output.json ",
+      "pgid": 823380,
+      "sid": 823380,
+      "affinity": [
+        6
+      ],
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-qwen32b-resume-20261108-r2.service\n",
+      "limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    0                    bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             250885               250885               processes \nMax open files            1024                 524288               files     \nMax locked memory         8388608              8388608              bytes     \nMax address space         137438953472         137438953472         bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       250885               250885               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us        \n",
+      "memfd_sha256": "081e042570b2b80d947b42d47de35eaea7b3740bec4a45cefb6da984e5f55da3"
+    }
+  },
+  "unit": "ActiveState=inactive\nSubState=dead\nInactiveEnterTimestamp=\nInvocationID=\nMainPID=0\nResult=success\nExecMainCode=0\nExecMainStatus=0\n",
+  "port17743_listeners": []
+}

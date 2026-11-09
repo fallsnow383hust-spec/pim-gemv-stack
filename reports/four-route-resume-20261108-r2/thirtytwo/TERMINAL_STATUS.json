@@ -1,0 +1,23 @@
+{
+  "status": "failed_near_original_deadline",
+  "recorded_beijing": "2026-11-09T15:24:10+08:00",
+  "accepted": 61,
+  "total": 66,
+  "failed_job": "layer-064-warm4--pim_stlb",
+  "failed_count": 1,
+  "not_started": [
+    "layer-064-warm4--pim_pwc",
+    "layer-064-warm4--pte_l1d",
+    "layer-064-warm4--pte_l2",
+    "layer-064-warm4--pte_llc"
+  ],
+  "original_deadline_utc": 1794195779.697194,
+  "sender_failed_at": 1794195776.9737148,
+  "server_failed_at": 1794195780.4668207,
+  "simulator_returncode": -15,
+  "service": "inactive",
+  "same_process_alive": false,
+  "port17743_listeners": [],
+  "root_cause_boundary": "Sender EOF/reconnect assertion and server stop/deadline assertion occurred around the absolute deadline; no distinct external network root cause established.",
+  "automatic_retry": false
+}
