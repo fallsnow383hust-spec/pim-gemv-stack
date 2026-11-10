@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-10 — gem5 full-system迁移评估与原生O3/PIM验收路线
+
+核查原生walker、FS接口、64GiB地址映射和服务器条件；建议Linux小核、FS PIM和显式数据流分阶段推进。当前用户无KVM读写权限、磁盘保留线以上仅约0.86GiB；未下载镜像或启动FS。原SE首批7项保留。[评估、证据和待办](docs/change-log/2026-11-10-gem5-full-system-assessment.md)
+
 ## 2026-11-10 — gem5原32B单层ROI首批7/7正式完成
 
 保留原layer-001/warm1预热/测量和依赖；接通O3 trace、计时MMU/PTE及PIM。原5项保留，修复PTE Oracle驱逐协议并验收68项后接续2项，合计7/7；历史2次失败保留。自身基线40,214,982周期，L1/STLB加速1.5520×/1.0713×。仅此ROI，非全模型。[完整结果、版本及边界](docs/change-log/2026-11-10-gem5-first-original-roi.md)
