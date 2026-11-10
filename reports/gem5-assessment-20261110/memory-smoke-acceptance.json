@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "scope": "Generic timing-memory smoke; not PTE/PIM/model execution",
+  "checked": "2026-11-10T03:23:57.455107+00:00",
+  "process_returncode": 0,
+  "exit_cause": "maximum number of loads reached",
+  "tick": 20719000,
+  "tick_limit": 100000000,
+  "completed_reads": 1000,
+  "completed_writes": 578,
+  "cache_misses": 1424,
+  "memory_reads": 1422,
+  "memory_writebacks": 462,
+  "config_sha256": "8a4917ff4d0c460880107621f6c74c1cead56f1145cc8994cdd2673f793b55bd",
+  "binary_sha256": "137531a877817eb4ee90cfb08987a4ad9515b13463a10116c1c2d07f243c7fa8",
+  "pte_microtests_passed": 0,
+  "pim_integration_tests_passed": 0,
+  "gem5_model_results": 0
+}

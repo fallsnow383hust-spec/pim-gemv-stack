@@ -1,0 +1,56 @@
+{
+  "time": 1794280602.215827,
+  "unit": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": ""
+  },
+  "files": {
+    "bootstrap-result.json": {
+      "status": "configured",
+      "gem5_commit": "fed0e07e930fecf1e73dce94dd44e69a5bf70c46",
+      "versions": {
+        "scons": [
+          "SCons by Steven Knight et al.:",
+          "\tSCons: v4.11.1.b97f32b9adab83a96af767ec1d7dc8d7a41c7c74, Wed, 26 Aug 2026 21:18:42 -0700, by bdbaddog on M1Dog2021"
+        ],
+        "m4": [
+          "m4 (GNU M4) 1.4.21",
+          "Copyright (C) 2026 Free Software Foundation, Inc."
+        ]
+      },
+      "configure_returncode": 0,
+      "source": "/home/xfy/projects/pim-gemv-gem5-g1/upstream/gem5-fed0e07e930fecf1e73dce94dd44e69a5bf70c46",
+      "formal_simulations": 0
+    },
+    "build-result.json": {
+      "started": 1794273632.0256023,
+      "gem5_commit": "fed0e07e930fecf1e73dce94dd44e69a5bf70c46",
+      "scope": "Upstream no-ISA micro-test build; no PIM/MMU implementation or model simulation",
+      "jobs": 2,
+      "reserve_bytes": 34359738368,
+      "maximum_seconds": 10800,
+      "formal_simulations": 0,
+      "returncode": 0,
+      "status": "built",
+      "finished": 1794277193.997561
+    },
+    "resource-current.json": {
+      "time": 1794277193.9969084,
+      "mem_available": 61641551872,
+      "disk_free": 39719460864,
+      "build_pid": 1182616
+    }
+  },
+  "log_tail": "t/libelf/elf_scn.os\n [    SHCC] ext/libelf/elf_shnum.c -> PIM_MICRO/ext/libelf/elf_shnum.os\n [    SHCC] ext/libelf/elf_shstrndx.c -> PIM_MICRO/ext/libelf/elf_shstrndx.os\n [    SHCC] ext/libelf/elf_strptr.c -> PIM_MICRO/ext/libelf/elf_strptr.os\n [    SHCC] ext/libelf/elf_update.c -> PIM_MICRO/ext/libelf/elf_update.os\n [    SHCC] ext/libelf/elf_version.c -> PIM_MICRO/ext/libelf/elf_version.os\n [    SHCC] ext/libelf/gelf_cap.c -> PIM_MICRO/ext/libelf/gelf_cap.os\n [    SHCC] ext/libelf/gelf_checksum.c -> PIM_MICRO/ext/libelf/gelf_checksum.os\n [    SHCC] ext/libelf/gelf_dyn.c -> PIM_MICRO/ext/libelf/gelf_dyn.os\n [    SHCC] ext/libelf/gelf_ehdr.c -> PIM_MICRO/ext/libelf/gelf_ehdr.os\n [    SHCC] ext/libelf/gelf_fsize.c -> PIM_MICRO/ext/libelf/gelf_fsize.os\n [    SHCC] ext/libelf/gelf_getclass.c -> PIM_MICRO/ext/libelf/gelf_getclass.os\n [    SHCC] ext/libelf/gelf_move.c -> PIM_MICRO/ext/libelf/gelf_move.os\n [    SHCC] ext/libelf/gelf_phdr.c -> PIM_MICRO/ext/libelf/gelf_phdr.os\n [    SHCC] ext/libelf/gelf_rel.c -> PIM_MICRO/ext/libelf/gelf_rel.os\n [    SHCC] ext/libelf/gelf_rela.c -> PIM_MICRO/ext/libelf/gelf_rela.os\n [    SHCC] ext/libelf/gelf_shdr.c -> PIM_MICRO/ext/libelf/gelf_shdr.os\n [    SHCC] ext/libelf/gelf_sym.c -> PIM_MICRO/ext/libelf/gelf_sym.os\n [    SHCC] ext/libelf/gelf_syminfo.c -> PIM_MICRO/ext/libelf/gelf_syminfo.os\n [    SHCC] ext/libelf/gelf_symshndx.c -> PIM_MICRO/ext/libelf/gelf_symshndx.os\n [    SHCC] ext/libelf/gelf_xlate.c -> PIM_MICRO/ext/libelf/gelf_xlate.os\n [    SHCC] ext/libelf/libelf.c -> PIM_MICRO/ext/libelf/libelf.os\n [    SHCC] ext/libelf/libelf_align.c -> PIM_MICRO/ext/libelf/libelf_align.os\n [    SHCC] ext/libelf/libelf_allocate.c -> PIM_MICRO/ext/libelf/libelf_allocate.os\n [    SHCC] ext/libelf/libelf_ar.c -> PIM_MICRO/ext/libelf/libelf_ar.os\n [    SHCC] ext/libelf/libelf_ar_util.c -> PIM_MICRO/ext/libelf/libelf_ar_util.os\n [    SHCC] ext/libelf/libelf_checksum.c -> PIM_MICRO/ext/libelf/libelf_checksum.os\n [    SHCC] ext/libelf/libelf_data.c -> PIM_MICRO/ext/libelf/libelf_data.os\n [    SHCC] ext/libelf/libelf_ehdr.c -> PIM_MICRO/ext/libelf/libelf_ehdr.os\n [    SHCC] ext/libelf/libelf_extended.c -> PIM_MICRO/ext/libelf/libelf_extended.os\n [    SHCC] ext/libelf/libelf_memory.c -> PIM_MICRO/ext/libelf/libelf_memory.os\n [    SHCC] ext/libelf/libelf_open.c -> PIM_MICRO/ext/libelf/libelf_open.os\n [    SHCC] ext/libelf/libelf_phdr.c -> PIM_MICRO/ext/libelf/libelf_phdr.os\n [    SHCC] ext/libelf/libelf_shdr.c -> PIM_MICRO/ext/libelf/libelf_shdr.os\n [    SHCC] ext/libelf/libelf_xlate.c -> PIM_MICRO/ext/libelf/libelf_xlate.os\n [      M4] ext/libelf/elf_types.m4, ext/libelf/libelf_convert.m4 -> PIM_MICRO/ext/libelf/libelf_convert.c\n [      M4] ext/libelf/elf_types.m4, ext/libelf/libelf_fsize.m4 -> PIM_MICRO/ext/libelf/libelf_fsize.c\n [    SHCC] PIM_MICRO/ext/libelf/libelf_convert.c -> .os\n [    SHCC] PIM_MICRO/ext/libelf/libelf_fsize.c -> .os\n [      M4] ext/libelf/elf_types.m4, ext/libelf/libelf_msize.m4 -> PIM_MICRO/ext/libelf/libelf_msize.c\n [    SHCC] PIM_MICRO/ext/libelf/libelf_msize.c -> .os\n [   SHCXX] ext/amba_tlm/src/libarmchi.cpp -> PIM_MICRO/ext/amba_tlm/src/libarmchi.os\n [      AR]  -> PIM_MICRO/ext/libelf/libelf.a\n [  RANLIB]  -> PIM_MICRO/ext/libelf/libelf.a\n [   SHCXX] ext/drampower/src/CommandAnalysis.cc -> PIM_MICRO/ext/drampower/src/CommandAnalysis.os\n [      AR]  -> PIM_MICRO/ext/amba_tlm/libarmtlmchi.a\n [  RANLIB]  -> PIM_MICRO/ext/amba_tlm/libarmtlmchi.a\n [   SHCXX] ext/drampower/src/MemArchitectureSpec.cc -> PIM_MICRO/ext/drampower/src/MemArchitectureSpec.os\n [   SHCXX] ext/drampower/src/MemCommand.cc -> PIM_MICRO/ext/drampower/src/MemCommand.os\n [   SHCXX] ext/drampower/src/MemPowerSpec.cc -> PIM_MICRO/ext/drampower/src/MemPowerSpec.os\n [   SHCXX] ext/drampower/src/MemTimingSpec.cc -> PIM_MICRO/ext/drampower/src/MemTimingSpec.os\n [   SHCXX] ext/drampower/src/MemoryPowerModel.cc -> PIM_MICRO/ext/drampower/src/MemoryPowerModel.os\n [   SHCXX] ext/drampower/src/MemorySpecification.cc -> PIM_MICRO/ext/drampower/src/MemorySpecification.os\n [   SHCXX] ext/drampower/src/Parameter.cc -> PIM_MICRO/ext/drampower/src/Parameter.os\n [   SHCXX] ext/drampower/src/Parametrisable.cc -> PIM_MICRO/ext/drampower/src/Parametrisable.os\n [   SHCXX] ext/drampower/src/libdrampower/LibDRAMPower.cc -> PIM_MICRO/ext/drampower/src/libdrampower/LibDRAMPower.os\n [   SHCXX] ext/drampower/src/CAHelpers.cc -> PIM_MICRO/ext/drampower/src/CAHelpers.os\n [   SHCXX] ext/drampower/src/CmdHandlers.cc -> PIM_MICRO/ext/drampower/src/CmdHandlers.os\n [   SHCXX] ext/drampower/src/MemBankWiseParams.cc -> PIM_MICRO/ext/drampower/src/MemBankWiseParams.os\n [   SHCXX] ext/iostream3/zfstream.cc -> PIM_MICRO/ext/iostream3/zfstream.os\n [      AR]  -> PIM_MICRO/ext/drampower/libdrampower.a\n [  RANLIB]  -> PIM_MICRO/ext/drampower/libdrampower.a\n [      AR]  -> PIM_MICRO/ext/iostream3/libiostream3.a\n [  RANLIB]  -> PIM_MICRO/ext/iostream3/libiostream3.a\n [    LINK]  -> PIM_MICRO/gem5.opt\nscons: done building targets.\n*** Summary of Warnings ***\nWarning: libpng 1.6 or newer was not found.\n         Disabling support for PNG framebuffers.\nWarning: Couldn't find HDF5 1.10 or newer C++ libraries. Disabling HDF5 support.\nWarning: While checking protoc version: [Errno 2] No such file or directory:\n         'protoc'\nWarning: Protocol buffer compiler (protoc) not found.\n         Please install protobuf-compiler for tracing support.\nWarning: Capstone 4.0 or newer was not found.\n         Disabling Capstone disassembly support.\n",
+  "binary": {
+    "exists": true,
+    "bytes": 790890904,
+    "mtime": 1794277189.7844348
+  },
+  "linger": "Linger=yes",
+  "mem_available": 61998227456
+}
