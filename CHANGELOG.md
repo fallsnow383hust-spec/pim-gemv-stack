@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-10 — gem5原生O3/PIM 7/7通过，原32B ROI trace接入推进
+
+21项MMU回归通过；完整layer-001/warm1输入已转换，trace执行/drain已通过。六Oracle首轮18/24，缓冲区修复与正式资格验收继续；32B正式结果0项。[实现、失败和可比性](docs/change-log/2026-11-10-gem5-o3-trace-frontend.md)
+
 ## 2026-11-10 — gem5计时MMU 21/21通过，推进O3/PIM接入
 
 PTE真实timing请求、有限MSHR/PTW/walker、合并与重试微测试通过；x86构建成功，O3/PIM源码进入编译验收。32B正式结果仍0项。[实现与验收边界](docs/change-log/2026-11-10-gem5-timed-mmu-and-o3.md)
