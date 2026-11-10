@@ -1,22 +1,35 @@
 {
- "utc": 1794116190.2211225,
- "status": "running",
- "accepted": 0,
- "total": 33,
- "complete": false,
- "active": [
-  "smollm17-walker16"
- ],
- "controller": {
-  "pid": 155787,
-  "start_ticks": 232667730,
-  "command": "/usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py ",
-  "pgid": 155787,
-  "sid": 155787,
-  "affinity": [
-   10,
-   11
-  ]
- },
- "failure": false
+  "utc": 1794234264.935409,
+  "status": "stopped_user_manager_exit",
+  "accepted": 18,
+  "total": 33,
+  "complete": false,
+  "active": [],
+  "controller": {
+    "pid": 155787,
+    "start_ticks": 232667730,
+    "command": "/usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py ",
+    "pgid": 155787,
+    "sid": 155787,
+    "affinity": [
+      10,
+      11
+    ]
+  },
+  "failure": false,
+  "observation": {
+    "status": "stopped_user_manager_exit",
+    "observed_beijing": "2026-11-10T09:21:00+08:00",
+    "stop_beijing": "2026-11-09T22:24:45+08:00",
+    "accepted": 39,
+    "total": 54,
+    "remaining": 15,
+    "server_reboot": false,
+    "service_load_state": "not-found",
+    "runtime_directory_exists": false,
+    "last_unaccepted_case": "smollm17-fa256",
+    "root_cause": "User systemd manager shutdown; Linger=no observed. Last session end initiator not identified.",
+    "restarted": false,
+    "existing_accepted_preserved": true
+  }
 }

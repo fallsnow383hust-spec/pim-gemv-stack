@@ -1,25 +1,32 @@
 {
-  "time": 1794116182.6639528,
-  "children": {
-    "pt5": null,
-    "full": null,
-    "thirtytwo": null
-  },
   "baseline": {
-    "accepted": 13,
+    "accepted": 14,
     "total": 14
   },
   "oracle": {
-    "accepted": 21,
+    "accepted": 61,
     "total": 66
   },
   "full": {
-    "accepted": 21,
-    "total": 54
+    "accepted": 39,
+    "total": 54,
+    "status": "stopped_user_manager_exit"
   },
   "pt5": {
-    "accepted": 3,
+    "accepted": 168,
     "total": 168
   },
-  "source": "local independent acceptance receipts only"
+  "source": "local independent acceptance receipts only",
+  "previous_owner_snapshot_time": 1794234239.7542605,
+  "observed_beijing": "2026-11-10T09:21:00+08:00",
+  "children_from_previous_owner": {
+    "pt5": 0,
+    "full": null,
+    "thirtytwo": 1
+  },
+  "runtime_status": {
+    "full": "stopped_user_manager_exit",
+    "pt5": "completed",
+    "thirtytwo": "failed_near_original_deadline"
+  }
 }

@@ -1,0 +1,37 @@
+{
+  "time": 1794273212.5326474,
+  "uptime_seconds": 2484016.33,
+  "boot_id": "23dacdf8-de10-46aa-bab8-0e3f56fbe393",
+  "boots": {
+    "rc": 0,
+    "stdout": "IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY\n -3 acfe62bfa60741eca20674d9b4881bc9 Thu 2026-06-18 16:50:20 CST Tue 2026-06-23 00:00:12 CST\n -2 e2fb62ccb994411099489d8220fa31e0 Tue 2026-06-23 11:44:26 CST Thu 2026-09-17 13:21:57 CST\n -1 3abfd1240f5c49c7bb9bed3b17973720 Thu 2026-09-17 13:26:36 CST Sun 2026-10-11 18:17:35 CST\n  0 23dacdf8de1046aabab80e3f56fbe393 Tue 2026-10-13 09:23:31 CST Tue 2026-11-10 09:13:32 CST\n",
+    "stderr": "Hint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.\n      Pass -q to turn off this notice.\n"
+  },
+  "full_unit": {
+    "rc": 0,
+    "stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\nActiveExitTimestamp=\nInactiveEnterTimestamp=\nResult=success\nExecMainStatus=0\n",
+    "stderr": ""
+  },
+  "full_journal": {
+    "rc": 0,
+    "stdout": "2026-11-08T13:31:13+08:00 server-MW54-HP0-000 systemd[153216]: Started pim-full-resume-20261108-r2.service - [systemd-run] /usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py.\n2026-11-08T14:27:23+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-walker16 170047991\n2026-11-08T17:14:34+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-mshr1088 444166527\n2026-11-08T18:08:29+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-mshr1088 167064395\n2026-11-08T20:48:40+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-tlb128_1536 447470437\n2026-11-08T21:41:44+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-tlb128_1536 168730223\n2026-11-09T00:28:10+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-tlb64_3072 448658956\n2026-11-09T01:22:17+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-tlb64_3072 170032395\n2026-11-09T04:01:22+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-tlb128_3072 447468824\n2026-11-09T04:54:14+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-tlb128_3072 168716379\n2026-11-09T07:32:22+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-tlb256_1536 447415220\n2026-11-09T08:24:47+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-tlb256_1536 168520379\n2026-11-09T11:12:05+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-tlb64_6144 448658956\n2026-11-09T12:06:38+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-tlb64_6144 170032395\n2026-11-09T14:44:50+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-tlb256_6144 447419461\n2026-11-09T15:37:20+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-tlb256_6144 168492171\n2026-11-09T18:16:47+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-fa64 448966006\n2026-11-09T19:04:02+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED smollm17-fa64 169496889\n2026-11-09T21:42:47+08:00 server-MW54-HP0-000 python3[155787]: ACCEPTED qwen7b-fa256 447403847\n2026-11-09T22:24:45+08:00 server-MW54-HP0-000 systemd[153216]: Stopping pim-full-resume-20261108-r2.service - [systemd-run] /usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py...\n2026-11-09T22:24:45+08:00 server-MW54-HP0-000 systemd[153216]: Stopped pim-full-resume-20261108-r2.service - [systemd-run] /usr/bin/python3 -B /dev/shm/pim-full-resume-20261108-r2/run.py.\n2026-11-09T22:24:45+08:00 server-MW54-HP0-000 systemd[153216]: pim-full-resume-20261108-r2.service: Consumed 1d 14h 38min 53.988s CPU time over 1d 8h 53min 31.666s wall clock time, 3.5G memory peak.\n",
+    "stderr": ""
+  },
+  "/dev/shm/pim-full-resume-20261108-r2": {
+    "exists": false
+  },
+  "/dev/shm/pim-pt5-resume-20261108-r2": {
+    "exists": false
+  },
+  "disk_root_children": [
+    "start.once",
+    "thirtytwo",
+    "launch-complete.json",
+    "full-start.json",
+    "server_start.py",
+    "authenticated-headroom.json",
+    "pt5-start.json",
+    "thirtytwo-start.json"
+  ],
+  "gem5_paths": []
+}
