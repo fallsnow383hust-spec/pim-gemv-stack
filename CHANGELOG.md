@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-10 — gem5原32B单层ROI首批7/7正式完成
+
+保留原layer-001/warm1预热/测量和依赖；接通O3 trace、计时MMU/PTE及PIM。原5项保留，修复PTE Oracle驱逐协议并验收68项后接续2项，合计7/7；历史2次失败保留。自身基线40,214,982周期，L1/STLB加速1.5520×/1.0713×。仅此ROI，非全模型。[完整结果、版本及边界](docs/change-log/2026-11-10-gem5-first-original-roi.md)
+
 ## 2026-11-10 — gem5原生O3/PIM 7/7通过，原32B ROI trace接入推进
 
 21项MMU回归通过；完整layer-001/warm1输入已转换，trace执行/drain已通过。六Oracle首轮18/24，缓冲区修复与正式资格验收继续；32B正式结果0项。[实现、失败和可比性](docs/change-log/2026-11-10-gem5-o3-trace-frontend.md)

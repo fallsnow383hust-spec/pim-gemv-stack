@@ -64,3 +64,19 @@ trace-oracle-v5同时加入trace地址消歧：只等待与矩阵各列有效字
 
 
 实施检查点已同步至独立仓库分支`codex/gem5-bootstrap`，提交[591e82522d3d](https://github.com/fallsnow383hust-spec/pim-gemv-gem5/commit/591e82522d3d2ec872cbd3136e87a43ee546e6db)并独立核验远端。该提交为开发候选及验收记录；不代表32B正式完成。
+
+
+## 2026-11-10追加：最终二进制55项验收通过，准备冻结首个原ROI矩阵
+
+trace-oracle-v6通过21项MMU、7项原生O3/PIM、24项Oracle和3项trace依赖/地址排序，共55项。3项trace检查包括地址先就绪/累加器后就绪、重叠旧store必须等待、不重叠旧store不等待；后两项明确验证v5的地址消歧修复。
+
+原32B的100k开发前缀第一次遇到AddrRange字符串位置参数与交织关键字不兼容，修正为显式start/size。第二次在页表初始化失败：4KiB functional写跨越64B交织通道，SystemXBar不能确定单一目的地。trace-oracle-v7将初始化写拆成64B片段；只改初始化传输粒度，不减少PTE、改变页表布局或给计时cache预热。两次失败保留为trace-qwen32b-100k-v6及v6-r2。
+
+**最终v7二进制SHA256：6c33f1c27204f150734c0d6f759b149ede04200599935231e624da4ff9be4486。** 它重新通过全部55项，见evidence/20261110/candidate-gates-v7-results.json。同一二进制、完整156区间/15,652,692页布局与双通道64GiB DRAM上的100k基线前缀也通过：100,000逻辑指令、100,096工作微操作、7,713 PIM、所有返回及资源回收守恒。13项本地Python检查通过。
+
+新增run_roi_case/run_roi_matrix/deploy_formal_roi：正式合同固定源码版本、二进制/配置/布局/输入/receipt哈希、原warm及测量计数；必须核验55项及7种100k前缀在同一二进制/配置上通过，才可启动。每个case使用独占目录、不覆盖结果、不自动重试；owner最多3个1CPU/1GiB/零swap通道，单项墙钟6小时，主机内存和磁盘保留32GiB；SSH退出后由已启用linger的用户服务继续运行。owner记录实际服务状态与退休进度，不能只依据PID或launch回执判断运行。
+
+首批范围为**layer-001/warm1的baseline及六Oracle共7项**，保留原27,121,567条逻辑工作、19,027,196条预热和8,094,371条测量，其中测量PIM476,160。它是完整的这个原ROI，**不是80层完整模型或全部旧32B窗口的完成**。PIM数据供给仍理想化，四级4KiB不可变页表、trace地址/依赖回放及自有PA/DDR4基线的边界不变。L2 TLB MSHR和walker容量均不因本次集成放大；后续资源扫描另行记录。此段写入时尚未启动正式7项，启动及结果在后续追加。
+
+
+13:45现场核验：上述7种100k前缀（none、l1、stlb、pwc、pte_l1d、pte_l2、pte_llc）已全部通过，同一v7二进制、同一配置、原虚拟布局及新PA映射，均正常drain且terminal_retired=true、retained=0。所有小样本的formal_32b_results仍为0。完整原ROI首批7项具备启动资格；每项必须完成原测量窗口后才能记为正式结果。
