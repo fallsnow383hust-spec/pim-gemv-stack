@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-10 — gem5 MMU/Oracle实际配置及同ROI差异核查
+
+读取正式config.ini并对照同一layer-001/warm1：PTE逻辑读数244,599/244,589近似相同，L1 Oracle收益6.0723%/35.5654%差异最大。记录FIFO、提交宽度、STLB完成及CPU请求流未对齐；未消融量化，未改配置或重跑。[配置、Oracle干预和证据边界](docs/change-log/2026-11-10-gem5-mmu-oracle-comparison.md)
+
 ## 2026-11-10 — gem5 full-system迁移评估与原生O3/PIM验收路线
 
 核查原生walker、FS接口、64GiB地址映射和服务器条件；建议Linux小核、FS PIM和显式数据流分阶段推进。当前用户无KVM读写权限、磁盘保留线以上仅约0.86GiB；未下载镜像或启动FS。原SE首批7项保留。[评估、证据和待办](docs/change-log/2026-11-10-gem5-full-system-assessment.md)
