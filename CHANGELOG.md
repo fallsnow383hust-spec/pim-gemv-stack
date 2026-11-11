@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-11 — PIM的Linux FS原生MMU及计时数据小核通过
+
+Linux/O3实际执行19条PIM退休、961条64B计时读全部返回，功能性操作数读取0；跨页数值、累加、脏CPU数据、缺页/权限/重映射及drain通过，SE共享接口7/7回归通过。正式32B FS仍0项。[实现、资源和验收记录](docs/change-log/2026-11-11-gem5-full-system-pim-interface.md)
+
 ## 2026-11-11 — Linux full-system＋原生O3/MMU首个验收通过
 
 Linux5.4.49真实启动并切O3；64页、权限SIGSEGV、同VA重映射及32×32 BF16 GEMV检查通过，正常退出/drain。实际配置full_system=true、X86MMU，无trace/自定义MMU。旧SE结果保留；FS PIM和32B性能尚未接入。[结果、源码、资源及边界](docs/change-log/2026-11-11-gem5-full-system-native-bringup.md)
