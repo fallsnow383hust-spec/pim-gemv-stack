@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-11 — 服务器原生MMU配置现场核验
+
+CPU2 CPUID确认Xeon674X的4KiB读TLB96项/6路、两项STLB各1024项/8路；高地址映射确认当前Linux五级页表。walker及翻译MSHR容量仍未知，不能代入模拟器8/16/4配置；未改系统或重跑实验。[原始数据、解码及边界](docs/change-log/2026-11-11-server-native-mmu-inventory.md)
+
 ## 2026-11-11 — 后续ChampSim基线参考固定为8/16 MSHR
 
 按用户要求采用L1 DTLB MSHR8、STLB MSHR16、pending4、walker4；更新通用JSON，新增四/五级显式cfg及当前入口。导出与来源校验通过，旧4/4仅保留为历史条件，未启动或重跑正式实验。[更新、验证和比较规则](docs/change-log/2026-11-11-champsim-baseline-mshr8-16.md)

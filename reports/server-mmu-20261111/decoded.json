@@ -1,0 +1,157 @@
+{
+  "schema": "server-mmu-decoding-v1",
+  "collected_utc": "2026-11-11T06:14:31.478891+00:00",
+  "inventory_sha256": "bb3afbe840cda787a8524878e10f158c913ed967056585b990c75e91a07abb2b",
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "model name": "Intel(R) Xeon(R) 674X",
+    "cpu family": "6",
+    "model": "173",
+    "stepping": "1",
+    "address sizes": "52 bits physical, 57 bits virtual"
+  },
+  "selected_logical_cpu": 2,
+  "tlb_structures": [
+    {
+      "subleaf": 1,
+      "type": "instruction",
+      "level": 1,
+      "page_sizes_bytes": [
+        4096
+      ],
+      "ways": 8,
+      "sets": 32,
+      "entries": 256,
+      "fully_associative": false,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 2,
+      "type": "instruction",
+      "level": 1,
+      "page_sizes_bytes": [
+        2097152,
+        4194304
+      ],
+      "ways": 8,
+      "sets": 4,
+      "entries": 32,
+      "fully_associative": false,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 3,
+      "type": "store_only",
+      "level": 1,
+      "page_sizes_bytes": [
+        4096,
+        2097152,
+        4194304,
+        1073741824
+      ],
+      "ways": 16,
+      "sets": 1,
+      "entries": 16,
+      "fully_associative": true,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 4,
+      "type": "load_only",
+      "level": 1,
+      "page_sizes_bytes": [
+        4096
+      ],
+      "ways": 6,
+      "sets": 16,
+      "entries": 96,
+      "fully_associative": false,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 5,
+      "type": "load_only",
+      "level": 1,
+      "page_sizes_bytes": [
+        2097152,
+        4194304
+      ],
+      "ways": 4,
+      "sets": 8,
+      "entries": 32,
+      "fully_associative": false,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 6,
+      "type": "load_only",
+      "level": 1,
+      "page_sizes_bytes": [
+        1073741824
+      ],
+      "ways": 8,
+      "sets": 1,
+      "entries": 8,
+      "fully_associative": true,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 7,
+      "type": "unified",
+      "level": 2,
+      "page_sizes_bytes": [
+        4096,
+        2097152,
+        4194304
+      ],
+      "ways": 8,
+      "sets": 128,
+      "entries": 1024,
+      "fully_associative": false,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    },
+    {
+      "subleaf": 8,
+      "type": "unified",
+      "level": 2,
+      "page_sizes_bytes": [
+        4096,
+        1073741824
+      ],
+      "ways": 8,
+      "sets": 128,
+      "entries": 1024,
+      "fully_associative": false,
+      "partitioning": 0,
+      "maximum_addressable_logical_processor_ids_sharing": 2
+    }
+  ],
+  "physical_address_bits": 52,
+  "linear_address_bits": 57,
+  "current_linux_five_level_paging": true,
+  "paging_evidence": "LA57 flag plus successful touched anonymous userspace mapping at 0x1000000000000, followed by successful unmap; not a privileged CR4 read",
+  "decode_rule": "CPUID.18H: W=EBX[31:16], S=ECX, entries=W*S; neither W nor S uses +1. Sharing-ID field EDX[25:14] uses +1.",
+  "stlb_scope": "Subleaves 7/8 are distinct 1024-entry, 8-way structures with different page-size sets; preserve their enumeration rather than claim one interchangeable 2048-entry fully shared structure or a per-thread exclusive capacity.",
+  "unknown": {
+    "walker_count": null,
+    "ptw_pending_queue_entries": null,
+    "l1_translation_mshrs": null,
+    "stlb_translation_mshrs": null,
+    "page_walk_cache_capacity": null,
+    "tlb_lookup_latency": null
+  },
+  "historical_scope": "Current snapshot, not proof of October 28 active paging mode; CPU identity agrees with saved October CPU inventory.",
+  "reference_links": [
+    "https://cdrdv2-public.intel.com/812383/253666-sdm-vol-2a.pdf",
+    "https://www.kernel.org/doc/html/v5.18/x86/x86_64/5level-paging.html"
+  ],
+  "formal_experiments_started": 0,
+  "system_configuration_changed": false
+}

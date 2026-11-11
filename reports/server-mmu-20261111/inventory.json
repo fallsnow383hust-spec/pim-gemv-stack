@@ -1,0 +1,159 @@
+{
+  "schema": "server-mmu-inventory-v1",
+  "collected_utc": "2026-11-11T06:14:31.478891+00:00",
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "model name": "Intel(R) Xeon(R) 674X",
+    "cpu family": "6",
+    "model": "173",
+    "stepping": "1",
+    "address sizes": "52 bits physical, 57 bits virtual"
+  },
+  "selected_logical_cpu": 2,
+  "logical_cpus": 56,
+  "physical_cores": 28,
+  "sockets": 1,
+  "cpu2_thread_siblings": "2,30",
+  "mmu_related_flags": [
+    "ept",
+    "invpcid",
+    "la57",
+    "pcid",
+    "pdpe1gb",
+    "pge",
+    "pse",
+    "vpid"
+  ],
+  "kernel": "7.0.0-38-generic",
+  "base_page_bytes": 4096,
+  "thp_enabled": "always [madvise] never",
+  "thp_defrag": "always defer defer+madvise [madvise] never",
+  "perf_event_paranoid": "2",
+  "boot_no5lvl": false,
+  "formal_experiments_started": 0,
+  "system_configuration_changed": false,
+  "kernel_config_x86_5level": null,
+  "hugetlb": {
+    "HugePages_Total": "0",
+    "HugePages_Free": "0",
+    "HugePages_Rsvd": "0",
+    "HugePages_Surp": "0",
+    "Hugepagesize": "2048 kB"
+  },
+  "high_address_probe": {
+    "success": true,
+    "requested_hint": "0x1000000000000",
+    "returned_address": "0x1000000000000",
+    "above_47_bits": true,
+    "touched_bytes": 1,
+    "unmap_success": true
+  },
+  "cpuid_probe_source_sha256": "895c0e891e2fb04d3f089a319c682aa619b6967aa51cc19ba8da397acab8119b",
+  "cpuid_raw": [
+    {
+      "leaf": "0x0",
+      "subleaf": 0,
+      "eax": "0x24",
+      "ebx": "0x756e6547",
+      "ecx": "0x6c65746e",
+      "edx": "0x49656e69"
+    },
+    {
+      "leaf": "0x1",
+      "subleaf": 0,
+      "eax": "0xa06d1",
+      "ebx": "0x4800800",
+      "ecx": "0x7ffefbff",
+      "edx": "0xbfebfbff"
+    },
+    {
+      "leaf": "0x7",
+      "subleaf": 0,
+      "eax": "0x2",
+      "ebx": "0xf3bfb7eb",
+      "ecx": "0xbb417ffe",
+      "edx": "0xffdd4430"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 0,
+      "eax": "0x8",
+      "ebx": "0x0",
+      "ecx": "0x0",
+      "edx": "0x0"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 1,
+      "eax": "0x0",
+      "ebx": "0x80001",
+      "ecx": "0x20",
+      "edx": "0x4022"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 2,
+      "eax": "0x0",
+      "ebx": "0x80006",
+      "ecx": "0x4",
+      "edx": "0x4022"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 3,
+      "eax": "0x0",
+      "ebx": "0x10000f",
+      "ecx": "0x1",
+      "edx": "0x4125"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 4,
+      "eax": "0x0",
+      "ebx": "0x60001",
+      "ecx": "0x10",
+      "edx": "0x4024"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 5,
+      "eax": "0x0",
+      "ebx": "0x40006",
+      "ecx": "0x8",
+      "edx": "0x4024"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 6,
+      "eax": "0x0",
+      "ebx": "0x80008",
+      "ecx": "0x1",
+      "edx": "0x4124"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 7,
+      "eax": "0x0",
+      "ebx": "0x80007",
+      "ecx": "0x80",
+      "edx": "0x4043"
+    },
+    {
+      "leaf": "0x18",
+      "subleaf": 8,
+      "eax": "0x0",
+      "ebx": "0x80009",
+      "ecx": "0x80",
+      "edx": "0x4043"
+    },
+    {
+      "leaf": "0x80000008",
+      "subleaf": 0,
+      "eax": "0x3934",
+      "ebx": "0x200",
+      "ecx": "0x0",
+      "edx": "0x0"
+    }
+  ],
+  "cpuid_probe_source": "\n#include <cpuid.h>\n#include <stdio.h>\nstatic void emit(unsigned int leaf, unsigned int sub) {\n    unsigned int a, b, c, d;\n    __cpuid_count(leaf, sub, a, b, c, d);\n    printf(\"%08x %08x %08x %08x %08x %08x\\n\", leaf, sub, a, b, c, d);\n}\nint main(void) {\n    unsigned int a, b, c, d;\n    __cpuid_count(0, 0, a, b, c, d);\n    unsigned int max = a;\n    emit(0, 0); emit(1, 0);\n    if (max >= 7) emit(7, 0);\n    if (max >= 0x18) {\n        __cpuid_count(0x18, 0, a, b, c, d);\n        unsigned int limit = a < 64 ? a : 64;\n        for (unsigned int sub = 0; sub <= limit; ++sub) emit(0x18, sub);\n    }\n    __cpuid_count(0x80000000, 0, a, b, c, d);\n    if (a >= 0x80000008) emit(0x80000008, 0);\n    return 0;\n}\n"
+}
