@@ -1,0 +1,42 @@
+{
+  "scope": "Frozen finite-resource ChampSim research MMU; four/five-level prototype base; no formal experiment",
+  "base_origin": "C:\\pim_gemv\\reports\\four-route-resume-20261108\\pt5\\source\\native\\mmu",
+  "source_manifest": "reports/four-route-resume-20261108/pt5/source-manifest.json",
+  "files": {
+    "mmu.h": {
+      "bytes": 21197,
+      "sha256": "179d1a8bbffe8f5da2b28e0a78d4e0c3931a80c91dc59a2b5e23b13daf677633"
+    },
+    "mmu.cc": {
+      "bytes": 40665,
+      "sha256": "f2acd7b60aa31ea0f1d1dc48543bd47b7cd3c9ff53f60a4a0b2a6e21eda67876"
+    },
+    "translation_prefetch.cc": {
+      "bytes": 23388,
+      "sha256": "66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85"
+    },
+    "latency_histogram.h": {
+      "bytes": 1363,
+      "sha256": "6a59e1c137a625e756c3b3417b0088bb78a0abcb20087e013e5e2e4b9ed9ad29"
+    },
+    "tests.cc": {
+      "bytes": 62816,
+      "sha256": "159895ccdbfb147f3da6d649a01d250adcc38a6798220154342c62c9fd51e773"
+    }
+  },
+  "paper": {
+    "title": "Neighborhood-Aware Address Translation for Irregular GPU Applications",
+    "doi": "10.1109/MICRO.2018.00036",
+    "local_path": "C:\\Users\\feiya\\Downloads\\Neighborhood-Aware_Address_Translation_for_Irregular_GPU_Applications (1).pdf",
+    "sha256": "60a8db50d46dd3fdd0ea360d58036739ae2cceb50ab4d9a13d43e3164aa491ab",
+    "implementation_pages": [
+      6,
+      7
+    ],
+    "printed_pages": [
+      357,
+      358
+    ]
+  },
+  "original_results_untouched": true
+}

@@ -1,0 +1,402 @@
+{
+  "attempt": "neighborhood-ptw-20261111-v4",
+  "collected_at": 1794374884.1066995,
+  "result.json": {
+    "started": 1794374595.7084181,
+    "scope": "ChampSim research-MMU neighborhood protocol microtests; no O3/cache/32B performance claim",
+    "commands": [
+      {
+        "name": "prepare",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/prepare_variant.py",
+          "--output",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/variant"
+        ],
+        "started": 1794374595.7086048,
+        "finished": 1794374596.209735,
+        "returncode": 0
+      },
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/variant",
+          "-B",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build",
+          "-DCMAKE_BUILD_TYPE=Release"
+        ],
+        "started": 1794374596.2101517,
+        "finished": 1794374596.7113101,
+        "returncode": 0
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build",
+          "-j2"
+        ],
+        "started": 1794374596.7117221,
+        "finished": 1794374611.2259603,
+        "returncode": 0
+      },
+      {
+        "name": "reference_compat4",
+        "command": [
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/reference_compat4"
+        ],
+        "started": 1794374611.227051,
+        "finished": 1794374611.7313719,
+        "returncode": 0
+      },
+      {
+        "name": "compat4",
+        "command": [
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/compat4"
+        ],
+        "started": 1794374611.7323477,
+        "finished": 1794374612.2363746,
+        "returncode": 0
+      },
+      {
+        "name": "neighborhood4",
+        "command": [
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/neighborhood4"
+        ],
+        "started": 1794374612.2373073,
+        "finished": 1794374612.7415802,
+        "returncode": 0
+      },
+      {
+        "name": "neighborhood5",
+        "command": [
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/neighborhood5"
+        ],
+        "started": 1794374612.742631,
+        "finished": 1794374613.2472746,
+        "returncode": 0
+      }
+    ],
+    "metrics": [
+      {
+        "name": "one-walker-baseline",
+        "levels": 4,
+        "cycles": 160,
+        "walks": 8,
+        "pte_references": 11,
+        "transactions": 11,
+        "scanned": 0,
+        "updates": 0,
+        "leaf_completions": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "walker_holds": 0,
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      {
+        "name": "one-walker-neighborhood",
+        "levels": 4,
+        "cycles": 69,
+        "walks": 1,
+        "pte_references": 4,
+        "transactions": 4,
+        "scanned": 28,
+        "updates": 28,
+        "leaf_completions": 7,
+        "nonleaf_updates": 21,
+        "resumed_walks": 0,
+        "walker_holds": 28,
+        "candidates_peak": 7,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "four-four-baseline",
+        "levels": 4,
+        "cycles": 89,
+        "walks": 8,
+        "pte_references": 20,
+        "transactions": 5,
+        "scanned": 0,
+        "updates": 0,
+        "leaf_completions": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "walker_holds": 0,
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      {
+        "name": "four-four-neighborhood",
+        "levels": 4,
+        "cycles": 89,
+        "walks": 2,
+        "pte_references": 5,
+        "transactions": 5,
+        "scanned": 15,
+        "updates": 15,
+        "leaf_completions": 6,
+        "nonleaf_updates": 9,
+        "resumed_walks": 0,
+        "walker_holds": 192,
+        "candidates_peak": 3,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "partial-baseline",
+        "levels": 4,
+        "cycles": 88,
+        "walks": 2,
+        "pte_references": 6,
+        "transactions": 6,
+        "scanned": 0,
+        "updates": 0,
+        "leaf_completions": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "walker_holds": 0,
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      {
+        "name": "partial-neighborhood",
+        "levels": 4,
+        "cycles": 76,
+        "walks": 2,
+        "pte_references": 5,
+        "transactions": 5,
+        "scanned": 4,
+        "updates": 3,
+        "leaf_completions": 0,
+        "nonleaf_updates": 3,
+        "resumed_walks": 1,
+        "walker_holds": 0,
+        "candidates_peak": 1,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "scan-one",
+        "levels": 4,
+        "cycles": 38,
+        "walks": 1,
+        "pte_references": 4,
+        "transactions": 4,
+        "scanned": 22,
+        "updates": 22,
+        "leaf_completions": 7,
+        "nonleaf_updates": 15,
+        "resumed_walks": 0,
+        "walker_holds": 91,
+        "candidates_peak": 7,
+        "scan_jobs_peak": 3
+      },
+      {
+        "name": "scan-eight",
+        "levels": 4,
+        "cycles": 29,
+        "walks": 1,
+        "pte_references": 4,
+        "transactions": 4,
+        "scanned": 22,
+        "updates": 22,
+        "leaf_completions": 7,
+        "nonleaf_updates": 15,
+        "resumed_walks": 0,
+        "walker_holds": 7,
+        "candidates_peak": 7,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "one-walker-baseline",
+        "levels": 5,
+        "cycles": 172,
+        "walks": 8,
+        "pte_references": 12,
+        "transactions": 12,
+        "scanned": 0,
+        "updates": 0,
+        "leaf_completions": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "walker_holds": 0,
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      {
+        "name": "one-walker-neighborhood",
+        "levels": 5,
+        "cycles": 81,
+        "walks": 1,
+        "pte_references": 5,
+        "transactions": 5,
+        "scanned": 35,
+        "updates": 35,
+        "leaf_completions": 7,
+        "nonleaf_updates": 28,
+        "resumed_walks": 0,
+        "walker_holds": 28,
+        "candidates_peak": 7,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "four-four-baseline",
+        "levels": 5,
+        "cycles": 101,
+        "walks": 8,
+        "pte_references": 24,
+        "transactions": 6,
+        "scanned": 0,
+        "updates": 0,
+        "leaf_completions": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "walker_holds": 0,
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      {
+        "name": "four-four-neighborhood",
+        "levels": 5,
+        "cycles": 101,
+        "walks": 2,
+        "pte_references": 6,
+        "transactions": 6,
+        "scanned": 18,
+        "updates": 18,
+        "leaf_completions": 6,
+        "nonleaf_updates": 12,
+        "resumed_walks": 0,
+        "walker_holds": 228,
+        "candidates_peak": 3,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "partial-baseline",
+        "levels": 5,
+        "cycles": 100,
+        "walks": 2,
+        "pte_references": 7,
+        "transactions": 7,
+        "scanned": 0,
+        "updates": 0,
+        "leaf_completions": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "walker_holds": 0,
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      {
+        "name": "partial-neighborhood",
+        "levels": 5,
+        "cycles": 88,
+        "walks": 2,
+        "pte_references": 6,
+        "transactions": 6,
+        "scanned": 5,
+        "updates": 4,
+        "leaf_completions": 0,
+        "nonleaf_updates": 4,
+        "resumed_walks": 1,
+        "walker_holds": 0,
+        "candidates_peak": 1,
+        "scan_jobs_peak": 1
+      },
+      {
+        "name": "scan-one",
+        "levels": 5,
+        "cycles": 45,
+        "walks": 1,
+        "pte_references": 5,
+        "transactions": 5,
+        "scanned": 29,
+        "updates": 29,
+        "leaf_completions": 7,
+        "nonleaf_updates": 22,
+        "resumed_walks": 0,
+        "walker_holds": 126,
+        "candidates_peak": 7,
+        "scan_jobs_peak": 4
+      },
+      {
+        "name": "scan-eight",
+        "levels": 5,
+        "cycles": 31,
+        "walks": 1,
+        "pte_references": 5,
+        "transactions": 5,
+        "scanned": 29,
+        "updates": 29,
+        "leaf_completions": 7,
+        "nonleaf_updates": 22,
+        "resumed_walks": 0,
+        "walker_holds": 7,
+        "candidates_peak": 7,
+        "scan_jobs_peak": 1
+      }
+    ],
+    "accepted": true,
+    "finished": 1794374613.2486107,
+    "resources": {
+      "samples": 43,
+      "minimum_mem_available": 56926142464,
+      "minimum_disk_free": 34547363840
+    }
+  },
+  "source-manifest.json": {
+    "BASE.json": "56ae7959e1a7403f25990c7c5efe703a1f1a28cca2aa165f7e25bd1732f67b24",
+    "prepare_variant.py": "ccacd871d5e9d9c80490227b21e26e0ac3a9783b2412af8dc7c7f6a0a851812e",
+    "neighborhood.cc": "567471233116892683dec1b838a2a959196a00f6e12aeea0d5a9a386bdc546fe",
+    "neighborhood_tests.cc": "2ee8ccc911dea280c1d05b1b38bd3ffd1efc96c8be580748066376253fb7893c",
+    "run_remote.py": "66d942331abb038042c0e89922a78005bba98c97e2864798611912b0616c7594",
+    "reference/latency_histogram.h": "6a59e1c137a625e756c3b3417b0088bb78a0abcb20087e013e5e2e4b9ed9ad29",
+    "reference/mmu.cc": "f2acd7b60aa31ea0f1d1dc48543bd47b7cd3c9ff53f60a4a0b2a6e21eda67876",
+    "reference/mmu.h": "179d1a8bbffe8f5da2b28e0a78d4e0c3931a80c91dc59a2b5e23b13daf677633",
+    "reference/tests.cc": "159895ccdbfb147f3da6d649a01d250adcc38a6798220154342c62c9fd51e773",
+    "reference/translation_prefetch.cc": "66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85"
+  },
+  "variant/source-sha256.json": {
+    "CMakeLists.txt": "3490bdfd86855dc6fcdec0f93cabc706afbd23757f974b5cafb3dfa936e4f872",
+    "latency_histogram.h": "6a59e1c137a625e756c3b3417b0088bb78a0abcb20087e013e5e2e4b9ed9ad29",
+    "mmu.cc": "221a65313c0d02d546c3e24c5eaca6b7765e748f3df249b4bee1f79a0be9cba0",
+    "mmu.h": "472e609d6a6213b855ea178c5a77333a162377496c0559ffd2abff656df4f632",
+    "neighborhood.cc": "567471233116892683dec1b838a2a959196a00f6e12aeea0d5a9a386bdc546fe",
+    "neighborhood.patch": "36e5e1d098e07279e34c693c7f7db9e5784b6db8f44c50fe79493abdea25ee6d",
+    "neighborhood_tests.cc": "2ee8ccc911dea280c1d05b1b38bd3ffd1efc96c8be580748066376253fb7893c",
+    "tests.cc": "159895ccdbfb147f3da6d649a01d250adcc38a6798220154342c62c9fd51e773",
+    "translation_prefetch.cc": "66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85"
+  },
+  "logs": {
+    "configure.log": "-- The CXX compiler identification is GNU 15.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (0.3s)\n-- Generating done (0.0s)\n-- Build files have been written to: /home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build\n",
+    "neighborhood5.log": "METRIC\tone-walker-baseline\t{\"levels\":5,\"cycles\":172,\"walks\":8,\"pte_references\":12,\"transactions\":12,\"scanned\":0,\"updates\":0,\"leaf_completions\":0,\"nonleaf_updates\":0,\"resumed_walks\":0,\"walker_holds\":0,\"candidates_peak\":0,\"scan_jobs_peak\":0}\nMETRIC\tone-walker-neighborhood\t{\"levels\":5,\"cycles\":81,\"walks\":1,\"pte_references\":5,\"transactions\":5,\"scanned\":35,\"updates\":35,\"leaf_completions\":7,\"nonleaf_updates\":28,\"resumed_walks\":0,\"walker_holds\":28,\"candidates_peak\":7,\"scan_jobs_peak\":1}\nPASS\tfull_leaf_line_without_walkers_for_followers\nMETRIC\tfour-four-baseline\t{\"levels\":5,\"cycles\":101,\"walks\":8,\"pte_references\":24,\"transactions\":6,\"scanned\":0,\"updates\":0,\"leaf_completions\":0,\"nonleaf_updates\":0,\"resumed_walks\":0,\"walker_holds\":0,\"candidates_peak\":0,\"scan_jobs_peak\":0}\nMETRIC\tfour-four-neighborhood\t{\"levels\":5,\"cycles\":101,\"walks\":2,\"pte_references\":6,\"transactions\":6,\"scanned\":18,\"updates\":18,\"leaf_completions\":6,\"nonleaf_updates\":12,\"resumed_walks\":0,\"walker_holds\":228,\"candidates_peak\":3,\"scan_jobs_peak\":1}\nPASS\treal_four_mshr_four_walker_scope\nMETRIC\tpartial-baseline\t{\"levels\":5,\"cycles\":100,\"walks\":2,\"pte_references\":7,\"transactions\":7,\"scanned\":0,\"updates\":0,\"leaf_completions\":0,\"nonleaf_updates\":0,\"resumed_walks\":0,\"walker_holds\":0,\"candidates_peak\":0,\"scan_jobs_peak\":0}\nMETRIC\tpartial-neighborhood\t{\"levels\":5,\"cycles\":88,\"walks\":2,\"pte_references\":6,\"transactions\":6,\"scanned\":5,\"updates\":4,\"leaf_completions\":0,\"nonleaf_updates\":4,\"resumed_walks\":1,\"walker_holds\":0,\"candidates_peak\":1,\"scan_jobs_peak\":1}\nPASS\tpartial_coalescing_resumes_from_own_child_pointer\nPASS\tASID_isolation\nPASS\tfive_level_high_VA_partial_coalescing\nPASS\teach_sibling_permission_and_absent_PTE\nPASS\tfaulting_provider_does_not_poison_present_siblings\nPASS\tmixed_huge_leaf_and_nonleaf_in_one_line\nMETRIC\tscan-one\t{\"levels\":5,\"cycles\":45,\"walks\":1,\"pte_references\":5,\"transactions\":5,\"scanned\":29,\"updates\":29,\"leaf_completions\":7,\"nonleaf_updates\":22,\"resumed_walks\":0,\"walker_holds\":126,\"candidates_peak\":7,\"scan_jobs_peak\":4}\nMETRIC\tscan-eight\t{\"levels\":5,\"cycles\":31,\"walks\":1,\"pte_references\":5,\"transactions\":5,\"scanned\":29,\"updates\":29,\"leaf_completions\":7,\"nonleaf_updates\":22,\"resumed_walks\":0,\"walker_holds\":7,\"candidates_peak\":7,\"scan_jobs_peak\":1}\nPASS\tfinite_scan_bandwidth_is_charged\nPASS\tno_progress_before_memory_response_and_scan_latency\nPASS\trejection_reordered_returns_and_random_address_oracle\nPASS\treject_Oracle_and_prefetch_combinations\nSUMMARY\t12\t0\n",
+    "compat4.log": "PASS\tstage522_pim_STLB_retains_L1_miss_latency_capacity_and_CPU_walk\nPASS\tstage522_all_PTE_hit_preserves_all_levels_and_CPU_memory\nPASS\tstage522_STLB_wait_partition_and_independent_holders\nPASS\tstage522_pc_role_stride_has_separate_matrix_vector_history\nPASS\tstage518_stlb_hit_only_congestion\nPASS\tstage518_walk_congestion_and_cpu_pim_merge\nPASS\tstage514_pim_L1_hit_keeps_CPU_cold_and_L1_latency\nPASS\tstage514_pim_L1_hit_keeps_finite_lookup_ports\nPASS\tstage514_pim_L1_hit_retains_faults_ASIDs_and_page_sizes\nPASS\tstage515_PIM_perfect_PWC_reads_only_leaf_and_does_not_warm_CPU_PWC\nPASS\tstage531_PWC_oracle_preserves_real_hit_LRU_at_every_level\nPASS\tstage531_PWC_shallow_hit_completes_deeper_miss_without_finite_insert\nPASS\tstage531_PWC_real_leaf_memory_backpressure_and_TLB_refill_all_page_sizes\nPASS\tstage531_PWC_oracle_retains_leaf_permissions_ASIDs_and_faults\nPASS\tstage515_PIM_leaf_PTE_L1_hit_only_bypasses_the_final_descriptor\nPASS\tstage516_PIM_leaf_PTE_L2_and_LLC_hits_use_selected_latency\nPASS\tstage514_pim_only_CPU_stream_does_not_train_or_trigger\nPASS\tstage514_pim_stride_ignores_CPU_same_PC_history\nPASS\tstage514_CPU_led_merged_walk_preserves_PIM_ATP_trigger\nPASS\tstage514_SBFP_CPU_feedback_does_not_train_PIM_FDT\nPASS\tstage514_scopes_and_counterfactual_combinations_fail_closed\nPASS\tconfig_validation\nPASS\tcold_4096\nPASS\tcold_2097152\nPASS\tcold_1073741824\nPASS\tl1_hit_latency\nPASS\tstlb_hit_latency\nPASS\tprefetch_buffer_hit_promotion\nPASS\tpsc_deepest_skip_12\nPASS\tpsc_deepest_skip_21\nPASS\tpsc_deepest_skip_30\nPASS\tpsc_no_query_on_l1_or_stlb_hit\nPASS\tmapping_overlap_radix_preflight_is_atomic\nPASS\tmapping_large_reverse_order_radix_lookup\nPASS\tpsc_lower_hit_without_upper_hit\nPASS\tpsc_origin_and_late_merged_consumers\nPASS\tpsc_prefetch_origin_survives_demand_upgrade\nPASS\tpsc_asid_and_fault_counts\nPASS\tsame_4k_merge_offsets\nPASS\tlate_prefetch_upgrade\nPASS\thuge_page_no_oracle_merge\nPASS\tasid_isolation\nPASS\tleaf_permissions_per_waiter\nPASS\tmissing_pte_no_negative_tlb_fill\nPASS\tinvalid_and_immutable_mapping\nPASS\tcanonical_upper_and_noncanonical_fault\nPASS\tset_associativity_lru\nPASS\tmixed_page_sizes_share_capacity\nPASS\tinflight_pte_line_merge_not_resident_cache\nPASS\tpte_line_merge_disable\nPASS\tadjacent_pte_not_automatically_prefetched\nPASS\tfinite_ingress_backpressure\nPASS\tbounded_merge_waiters\nPASS\tresource_saturation_0\nPASS\tresource_saturation_1\nPASS\tresource_saturation_2\nPASS\tresource_saturation_3\nPASS\tresource_saturation_4\nPASS\tptw_queue_wait_and_walker_service_are_separate\nPASS\tl1_lookup_bandwidth\nPASS\tbounded_demand_priority_on_warm_hits\nPASS\tlong_mixed_stress_conservation\nPASS\texternal_memory_port_backpressure_and_completion\nPASS\texternal_memory_coalesces_same_PTE_line\nPASS\tstage4_adjacent_leaf_line_and_timely_counter_oracle\nPASS\tstage4_adjacent_mixed_leaf_nonleaf_and_permissions\nPASS\tstage4_next_page_timely_and_fault_are_separate\nPASS\tstage4_known_sibling_VPN_is_not_a_prefetch\nPASS\tstage4_late_prefetch_merge_oracle\nPASS\tstage4_PC_stride_prefix_and_bounded_queue\nPASS\tstage4_prefetch_ASID_and_eviction\nPASS\tstage55_SBFP_is_learned_not_eager\nPASS\tstage55_SBFP_sampler_trains_free_distance\nPASS\tstage55_SBFP_PIM_sibling_is_not_training_or_success\nPASS\tstage55_ATP_trains_only_on_real_STLB_misses\nPASS\tstage57_SBFP_filter_switch_controls_learning_and_same_instruction_use\nPASS\tstage57_ATP_filter_switch_controls_fake_queue_feedback\nPASS\tstage57_known_footprint_is_not_consumer_identity\nPASS\tstage57_late_prefetch_records_all_valid_first_group_consumers\nPASS\tstage57_filter_switch_does_not_change_CPU_admission\nPASS\tstage56_matrix_base_stride_uses_only_PIM_matrix_bases\nPASS\tstage56_matrix_base_accuracy_is_bound_to_intended_occurrence\nPASS\tstage56_matrix_base_semantic_late_is_prediction_time_based\nSUMMARY\t83\t0\nANALYTICAL_COLD_CYCLES\t4KB=213\t2MB=163\t1GB=113\n",
+    "reference_compat4.log": "PASS\tstage522_pim_STLB_retains_L1_miss_latency_capacity_and_CPU_walk\nPASS\tstage522_all_PTE_hit_preserves_all_levels_and_CPU_memory\nPASS\tstage522_STLB_wait_partition_and_independent_holders\nPASS\tstage522_pc_role_stride_has_separate_matrix_vector_history\nPASS\tstage518_stlb_hit_only_congestion\nPASS\tstage518_walk_congestion_and_cpu_pim_merge\nPASS\tstage514_pim_L1_hit_keeps_CPU_cold_and_L1_latency\nPASS\tstage514_pim_L1_hit_keeps_finite_lookup_ports\nPASS\tstage514_pim_L1_hit_retains_faults_ASIDs_and_page_sizes\nPASS\tstage515_PIM_perfect_PWC_reads_only_leaf_and_does_not_warm_CPU_PWC\nPASS\tstage531_PWC_oracle_preserves_real_hit_LRU_at_every_level\nPASS\tstage531_PWC_shallow_hit_completes_deeper_miss_without_finite_insert\nPASS\tstage531_PWC_real_leaf_memory_backpressure_and_TLB_refill_all_page_sizes\nPASS\tstage531_PWC_oracle_retains_leaf_permissions_ASIDs_and_faults\nPASS\tstage515_PIM_leaf_PTE_L1_hit_only_bypasses_the_final_descriptor\nPASS\tstage516_PIM_leaf_PTE_L2_and_LLC_hits_use_selected_latency\nPASS\tstage514_pim_only_CPU_stream_does_not_train_or_trigger\nPASS\tstage514_pim_stride_ignores_CPU_same_PC_history\nPASS\tstage514_CPU_led_merged_walk_preserves_PIM_ATP_trigger\nPASS\tstage514_SBFP_CPU_feedback_does_not_train_PIM_FDT\nPASS\tstage514_scopes_and_counterfactual_combinations_fail_closed\nPASS\tconfig_validation\nPASS\tcold_4096\nPASS\tcold_2097152\nPASS\tcold_1073741824\nPASS\tl1_hit_latency\nPASS\tstlb_hit_latency\nPASS\tprefetch_buffer_hit_promotion\nPASS\tpsc_deepest_skip_12\nPASS\tpsc_deepest_skip_21\nPASS\tpsc_deepest_skip_30\nPASS\tpsc_no_query_on_l1_or_stlb_hit\nPASS\tmapping_overlap_radix_preflight_is_atomic\nPASS\tmapping_large_reverse_order_radix_lookup\nPASS\tpsc_lower_hit_without_upper_hit\nPASS\tpsc_origin_and_late_merged_consumers\nPASS\tpsc_prefetch_origin_survives_demand_upgrade\nPASS\tpsc_asid_and_fault_counts\nPASS\tsame_4k_merge_offsets\nPASS\tlate_prefetch_upgrade\nPASS\thuge_page_no_oracle_merge\nPASS\tasid_isolation\nPASS\tleaf_permissions_per_waiter\nPASS\tmissing_pte_no_negative_tlb_fill\nPASS\tinvalid_and_immutable_mapping\nPASS\tcanonical_upper_and_noncanonical_fault\nPASS\tset_associativity_lru\nPASS\tmixed_page_sizes_share_capacity\nPASS\tinflight_pte_line_merge_not_resident_cache\nPASS\tpte_line_merge_disable\nPASS\tadjacent_pte_not_automatically_prefetched\nPASS\tfinite_ingress_backpressure\nPASS\tbounded_merge_waiters\nPASS\tresource_saturation_0\nPASS\tresource_saturation_1\nPASS\tresource_saturation_2\nPASS\tresource_saturation_3\nPASS\tresource_saturation_4\nPASS\tptw_queue_wait_and_walker_service_are_separate\nPASS\tl1_lookup_bandwidth\nPASS\tbounded_demand_priority_on_warm_hits\nPASS\tlong_mixed_stress_conservation\nPASS\texternal_memory_port_backpressure_and_completion\nPASS\texternal_memory_coalesces_same_PTE_line\nPASS\tstage4_adjacent_leaf_line_and_timely_counter_oracle\nPASS\tstage4_adjacent_mixed_leaf_nonleaf_and_permissions\nPASS\tstage4_next_page_timely_and_fault_are_separate\nPASS\tstage4_known_sibling_VPN_is_not_a_prefetch\nPASS\tstage4_late_prefetch_merge_oracle\nPASS\tstage4_PC_stride_prefix_and_bounded_queue\nPASS\tstage4_prefetch_ASID_and_eviction\nPASS\tstage55_SBFP_is_learned_not_eager\nPASS\tstage55_SBFP_sampler_trains_free_distance\nPASS\tstage55_SBFP_PIM_sibling_is_not_training_or_success\nPASS\tstage55_ATP_trains_only_on_real_STLB_misses\nPASS\tstage57_SBFP_filter_switch_controls_learning_and_same_instruction_use\nPASS\tstage57_ATP_filter_switch_controls_fake_queue_feedback\nPASS\tstage57_known_footprint_is_not_consumer_identity\nPASS\tstage57_late_prefetch_records_all_valid_first_group_consumers\nPASS\tstage57_filter_switch_does_not_change_CPU_admission\nPASS\tstage56_matrix_base_stride_uses_only_PIM_matrix_bases\nPASS\tstage56_matrix_base_accuracy_is_bound_to_intended_occurrence\nPASS\tstage56_matrix_base_semantic_late_is_prediction_time_based\nSUMMARY\t83\t0\nANALYTICAL_COLD_CYCLES\t4KB=213\t2MB=163\t1GB=113\n",
+    "prepare.log": "{\n  \"prepared\": \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/variant\",\n  \"source_sha256\": {\n    \"CMakeLists.txt\": \"3490bdfd86855dc6fcdec0f93cabc706afbd23757f974b5cafb3dfa936e4f872\",\n    \"latency_histogram.h\": \"6a59e1c137a625e756c3b3417b0088bb78a0abcb20087e013e5e2e4b9ed9ad29\",\n    \"mmu.cc\": \"221a65313c0d02d546c3e24c5eaca6b7765e748f3df249b4bee1f79a0be9cba0\",\n    \"mmu.h\": \"472e609d6a6213b855ea178c5a77333a162377496c0559ffd2abff656df4f632\",\n    \"neighborhood.cc\": \"567471233116892683dec1b838a2a959196a00f6e12aeea0d5a9a386bdc546fe\",\n    \"neighborhood.patch\": \"36e5e1d098e07279e34c693c7f7db9e5784b6db8f44c50fe79493abdea25ee6d\",\n    \"neighborhood_tests.cc\": \"2ee8ccc911dea280c1d05b1b38bd3ffd1efc96c8be580748066376253fb7893c\",\n    \"tests.cc\": \"159895ccdbfb147f3da6d649a01d250adcc38a6798220154342c62c9fd51e773\",\n    \"translation_prefetch.cc\": \"66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85\"\n  }\n}\n",
+    "build.log": "[  5%] Building CXX object CMakeFiles/reference4.dir/reference/mmu.cc.o\n[ 10%] Building CXX object CMakeFiles/mmu4.dir/mmu.cc.o\n[ 15%] Building CXX object CMakeFiles/mmu4.dir/translation_prefetch.cc.o\n[ 21%] Building CXX object CMakeFiles/reference4.dir/reference/translation_prefetch.cc.o\n[ 26%] Building CXX object CMakeFiles/mmu4.dir/neighborhood.cc.o\n[ 31%] Linking CXX static library libreference4.a\n[ 31%] Built target reference4\n[ 36%] Building CXX object CMakeFiles/mmu5.dir/mmu.cc.o\n[ 42%] Linking CXX static library libmmu4.a\n[ 42%] Built target mmu4\n[ 47%] Building CXX object CMakeFiles/reference_compat4.dir/reference/tests.cc.o\n[ 52%] Building CXX object CMakeFiles/mmu5.dir/translation_prefetch.cc.o\n[ 57%] Building CXX object CMakeFiles/mmu5.dir/neighborhood.cc.o\n[ 63%] Linking CXX static library libmmu5.a\n[ 63%] Built target mmu5\n[ 68%] Building CXX object CMakeFiles/neighborhood4.dir/neighborhood_tests.cc.o\n[ 73%] Linking CXX executable reference_compat4\n[ 73%] Built target reference_compat4\n[ 78%] Building CXX object CMakeFiles/compat4.dir/tests.cc.o\n[ 84%] Linking CXX executable neighborhood4\n[ 84%] Built target neighborhood4\n[ 89%] Building CXX object CMakeFiles/neighborhood5.dir/neighborhood_tests.cc.o\n[ 94%] Linking CXX executable neighborhood5\n[ 94%] Built target neighborhood5\n[100%] Linking CXX executable compat4\n[100%] Built target compat4\n",
+    "neighborhood4.log": "METRIC\tone-walker-baseline\t{\"levels\":4,\"cycles\":160,\"walks\":8,\"pte_references\":11,\"transactions\":11,\"scanned\":0,\"updates\":0,\"leaf_completions\":0,\"nonleaf_updates\":0,\"resumed_walks\":0,\"walker_holds\":0,\"candidates_peak\":0,\"scan_jobs_peak\":0}\nMETRIC\tone-walker-neighborhood\t{\"levels\":4,\"cycles\":69,\"walks\":1,\"pte_references\":4,\"transactions\":4,\"scanned\":28,\"updates\":28,\"leaf_completions\":7,\"nonleaf_updates\":21,\"resumed_walks\":0,\"walker_holds\":28,\"candidates_peak\":7,\"scan_jobs_peak\":1}\nPASS\tfull_leaf_line_without_walkers_for_followers\nMETRIC\tfour-four-baseline\t{\"levels\":4,\"cycles\":89,\"walks\":8,\"pte_references\":20,\"transactions\":5,\"scanned\":0,\"updates\":0,\"leaf_completions\":0,\"nonleaf_updates\":0,\"resumed_walks\":0,\"walker_holds\":0,\"candidates_peak\":0,\"scan_jobs_peak\":0}\nMETRIC\tfour-four-neighborhood\t{\"levels\":4,\"cycles\":89,\"walks\":2,\"pte_references\":5,\"transactions\":5,\"scanned\":15,\"updates\":15,\"leaf_completions\":6,\"nonleaf_updates\":9,\"resumed_walks\":0,\"walker_holds\":192,\"candidates_peak\":3,\"scan_jobs_peak\":1}\nPASS\treal_four_mshr_four_walker_scope\nMETRIC\tpartial-baseline\t{\"levels\":4,\"cycles\":88,\"walks\":2,\"pte_references\":6,\"transactions\":6,\"scanned\":0,\"updates\":0,\"leaf_completions\":0,\"nonleaf_updates\":0,\"resumed_walks\":0,\"walker_holds\":0,\"candidates_peak\":0,\"scan_jobs_peak\":0}\nMETRIC\tpartial-neighborhood\t{\"levels\":4,\"cycles\":76,\"walks\":2,\"pte_references\":5,\"transactions\":5,\"scanned\":4,\"updates\":3,\"leaf_completions\":0,\"nonleaf_updates\":3,\"resumed_walks\":1,\"walker_holds\":0,\"candidates_peak\":1,\"scan_jobs_peak\":1}\nPASS\tpartial_coalescing_resumes_from_own_child_pointer\nPASS\tASID_isolation\nPASS\teach_sibling_permission_and_absent_PTE\nPASS\tfaulting_provider_does_not_poison_present_siblings\nPASS\tmixed_huge_leaf_and_nonleaf_in_one_line\nMETRIC\tscan-one\t{\"levels\":4,\"cycles\":38,\"walks\":1,\"pte_references\":4,\"transactions\":4,\"scanned\":22,\"updates\":22,\"leaf_completions\":7,\"nonleaf_updates\":15,\"resumed_walks\":0,\"walker_holds\":91,\"candidates_peak\":7,\"scan_jobs_peak\":3}\nMETRIC\tscan-eight\t{\"levels\":4,\"cycles\":29,\"walks\":1,\"pte_references\":4,\"transactions\":4,\"scanned\":22,\"updates\":22,\"leaf_completions\":7,\"nonleaf_updates\":15,\"resumed_walks\":0,\"walker_holds\":7,\"candidates_peak\":7,\"scan_jobs_peak\":1}\nPASS\tfinite_scan_bandwidth_is_charged\nPASS\tno_progress_before_memory_response_and_scan_latency\nPASS\trejection_reordered_returns_and_random_address_oracle\nPASS\treject_Oracle_and_prefetch_combinations\nSUMMARY\t11\t0\n"
+  },
+  "binaries": {
+    "compat4": {
+      "bytes": 497768,
+      "sha256": "5f82808ceaa4f17137bd9380b4fc244003395bfad7791a2fd1af07b0eb30b4cd"
+    },
+    "reference_compat4": {
+      "bytes": 479112,
+      "sha256": "95dcf17e1da3078b53186bf48b9098c352ce8b444ab3db197d9b03d28fd6f2f2"
+    },
+    "neighborhood5": {
+      "bytes": 260920,
+      "sha256": "cfefc3d72c93b4679edb6a4b90e0aa8997c4a1819273dac0e5f91eff8fec9f05"
+    },
+    "neighborhood4": {
+      "bytes": 256312,
+      "sha256": "e9cf508c3958228412a78d1a12d4660ccfed8962ec1013cfea39ac06a455a643"
+    }
+  },
+  "service": "ActiveState=inactive\nSubState=dead\nMainPID=0\n",
+  "journal_tail": "11\u6708 11 13:23:15 server-MW54-HP0-000 systemd[1182240]: Started pim-neighborhood-ptw-20261111-v4.service - [systemd-run] /usr/bin/python3 -B /home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/run_remote.py.\n11\u6708 11 13:23:33 server-MW54-HP0-000 python3[1419435]: {\"started\": 1794374595.7084181, \"scope\": \"ChampSim research-MMU neighborhood protocol microtests; no O3/cache/32B performance claim\", \"commands\": [{\"name\": \"prepare\", \"command\": [\"/usr/bin/python3\", \"-B\", \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/prepare_variant.py\", \"--output\", \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/variant\"], \"started\": 1794374595.7086048, \"finished\": 1794374596.209735, \"returncode\": 0}, {\"name\": \"configure\", \"command\": [\"cmake\", \"-S\", \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/variant\", \"-B\", \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build\", \"-DCMAKE_BUILD_TYPE=Release\"], \"started\": 1794374596.2101517, \"finished\": 1794374596.7113101, \"returncode\": 0}, {\"name\": \"build\", \"command\": [\"cmake\", \"--build\", \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build\", \"-j2\"], \"started\": 1794374596.7117221, \"finished\": 1794374611.2259603, \"returncode\": 0}, {\"name\": \"reference_compat4\", \"command\": [\"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/reference_compat4\"], \"started\": 1794374611.227051, \"finished\": 1794374611.7313719, \"returncode\": 0}, {\"name\": \"compat4\", \"command\": [\"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/compat4\"], \"started\": 1794374611.7323477, \"finished\": 1794374612.2363746, \"returncode\": 0}, {\"name\": \"neighborhood4\", \"command\": [\"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/neighborhood4\"], \"started\": 1794374612.2373073, \"finished\": 1794374612.7415802, \"returncode\": 0}, {\"name\": \"neighborhood5\", \"command\": [\"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/build/neighborhood5\"], \"started\": 1794374612.742631, \"finished\": 1794374613.2472746, \"returncode\": 0}], \"metrics\": [{\"name\": \"one-walker-baseline\", \"levels\": 4, \"cycles\": 160, \"walks\": 8, \"pte_references\": 11, \"transactions\": 11, \"scanned\": 0, \"updates\": 0, \"leaf_completions\": 0, \"nonleaf_updates\": 0, \"resumed_walks\": 0, \"walker_holds\": 0, \"candidates_peak\": 0, \"scan_jobs_peak\": 0}, {\"name\": \"one-walker-neighborhood\", \"levels\": 4, \"cycles\": 69, \"walks\": 1, \"pte_references\": 4, \"transactions\": 4, \"scanned\": 28, \"updates\": 28, \"leaf_completions\": 7, \"nonleaf_updates\": 21, \"resumed_walks\": 0, \"walker_holds\": 28, \"candidates_peak\": 7, \"scan_jobs_peak\": 1}, {\"name\": \"four-four-baseline\", \"levels\": 4, \"cycles\": 89, \"walks\": 8, \"pte_references\": 20, \"transactions\": 5, \"scanned\": 0, \"updates\": 0, \"leaf_completions\": 0, \"nonleaf_updates\": 0, \"resumed_walks\": 0, \"walker_holds\": 0, \"candidates_peak\": 0, \"scan_jobs_peak\": 0}, {\"name\": \"four-four-neighborhood\", \"levels\": 4, \"cycles\": 89, \"walks\": 2, \"pte_references\": 5, \"transactions\": 5, \"scanned\": 15, \"updates\": 15, \"leaf_completions\": 6, \"nonleaf_updates\": 9, \"resumed_walks\": 0, \"walker_holds\": 192, \"candidates_peak\": 3, \"scan_jobs_peak\": 1}, {\"name\": \"partial-baseline\", \"levels\": 4, \"cycles\": 88, \"walks\": 2, \"pte_references\": 6, \"transactions\": 6, \"scanned\": 0, \"updates\": 0, \"leaf_completions\": 0, \"nonleaf_updates\": 0, \"resumed_walks\": 0, \"walker_holds\": 0, \"candidates_peak\": 0, \"scan_jobs_peak\": 0}, {\"name\": \"partial-neighborhood\", \"levels\": 4, \"cycles\": 76, \"walks\": 2, \"pte_references\": 5, \"transactions\": 5, \"scanned\": 4, \"updates\": 3, \"leaf_completions\": 0, \"nonleaf_updates\": 3, \"resumed_walks\": 1, \"walker_holds\": 0, \"candidates_peak\": 1, \"scan_jobs_peak\": 1}, {\"name\": \"scan-one\", \"levels\": 4, \"cycles\": 38, \"walks\": 1, \"pte_references\": 4, \"transactions\": 4, \"scanned\": 22, \"updates\": 22, \"leaf_completions\": 7, \"nonleaf_updates\": 15, \"resumed_walks\": 0, \"walker_holds\": 91, \"candidates_peak\": 7, \"scan_jobs_peak\": 3}, {\"name\": \"scan-eight\", \"levels\": 4, \"cycles\": 29, \"walks\": 1, \"pte_references\": 4, \"transactions\": 4, \"scanned\": 22, \"updates\": 22, \"leaf_completions\": 7, \"nonleaf_updates\": 15, \"resumed_walks\": 0, \"walker_holds\": 7, \"candidates_peak\": 7, \"scan_jobs_peak\": 1}, {\"name\": \"one-walker-baseline\", \"levels\": 5, \"cycles\": 172, \"walks\": 8, \"pte_references\": 12, \"transactions\": 12, \"scanned\": 0, \"updates\": 0, \"leaf_completions\": 0, \"nonleaf_updates\": 0, \"resumed_walks\": 0, \"walker_holds\": 0, \"candidates_peak\": 0, \"scan_jobs_peak\": 0}, {\"name\": \"one-walker-neighborhood\", \"levels\": 5, \"cycles\": 81, \"walks\": 1, \"pte_references\": 5, \"transactions\": 5, \"scanned\": 35, \"updates\": 35, \"leaf_completions\": 7, \"nonleaf_updates\": 28, \"resumed_walks\": 0, \"walker_holds\": 28, \"candidates_peak\": 7, \"scan_jobs_peak\": 1}, {\"name\": \"four-four-baseline\", \"levels\": 5, \"cycles\": 101, \"walks\": 8, \"pte_references\": 24, \"transactions\": 6, \"scanned\": 0, \"updates\": 0, \"leaf_completions\": 0, \"nonleaf_updates\": 0, \"resumed_walks\": 0, \"walker_holds\": 0, \"candidates_peak\": 0, \"scan_jobs_peak\": 0}, {\"name\": \"four-four-neighborhood\", \"levels\": 5, \"cycles\": 101, \"walks\": 2, \"pte_references\": 6, \"transactions\": 6, \"scanned\": 18, \"updates\": 18, \"leaf_completions\": 6, \"nonleaf_updates\": 12, \"resumed_walks\": 0, \"walker_holds\": 228, \"candidates_peak\": 3, \"scan_jobs_peak\": 1}, {\"name\": \"partial-baseline\", \"levels\": 5, \"cycles\": 100, \"walks\": 2, \"pte_references\": 7, \"transactions\": 7, \"scanned\": 0, \"updates\": 0, \"leaf_completions\": 0, \"nonleaf_updates\": 0, \"resumed_walks\": 0, \"walker_holds\": 0, \"candidates_peak\": 0, \"scan_jobs_peak\": 0}, {\"name\": \"partial-neighborhood\", \"levels\": 5, \"cycles\": 88, \"walks\": 2, \"pte_references\": 6, \"transactions\": 6, \"scanned\": 5, \"updates\": 4, \"leaf_completions\": 0, \"nonleaf_updates\": 4, \"resumed_walks\": 1, \"walker_holds\": 0, \"candidates_peak\": 1, \"scan_jobs_peak\": 1}, {\"name\": \"scan-one\", \"levels\": 5, \"cycles\": 45, \"walks\": 1, \"pte_references\": 5, \"transactions\": 5, \"scanned\": 29, \"updates\": 29, \"leaf_completions\": 7, \"nonleaf_updates\": 22, \"resumed_walks\": 0, \"walker_holds\": 126, \"candidates_peak\": 7, \"scan_jobs_peak\": 4}, {\"name\": \"scan-eight\", \"levels\": 5, \"cycles\": 31, \"walks\": 1, \"pte_references\": 5, \"transactions\": 5, \"scanned\": 29, \"updates\": 29, \"leaf_completions\": 7, \"nonleaf_updates\": 22, \"resumed_walks\": 0, \"walker_holds\": 7, \"candidates_peak\": 7, \"scan_jobs_peak\": 1}], \"accepted\": true, \"finished\": 1794374613.2486107, \"resources\": {\"samples\": 43, \"minimum_mem_available\": 56926142464, \"minimum_disk_free\": 34547363840}}\n11\u6708 11 13:23:33 server-MW54-HP0-000 systemd[1182240]: pim-neighborhood-ptw-20261111-v4.service: Consumed 27.898s CPU time over 17.604s wall clock time, 497.5M memory peak.\n"
+}

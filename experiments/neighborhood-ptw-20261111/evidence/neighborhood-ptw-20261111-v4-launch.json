@@ -1,0 +1,38 @@
+{
+  "time": 1794374595.6685266,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--collect",
+    "--unit=pim-neighborhood-ptw-20261111-v4",
+    "-p",
+    "MemoryMax=8G",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "CPUQuota=200%",
+    "-p",
+    "LimitCORE=0",
+    "-p",
+    "RuntimeMaxSec=1000",
+    "/usr/bin/python3",
+    "-B",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4/run_remote.py"
+  ],
+  "sha256": {
+    "BASE.json": "56ae7959e1a7403f25990c7c5efe703a1f1a28cca2aa165f7e25bd1732f67b24",
+    "prepare_variant.py": "ccacd871d5e9d9c80490227b21e26e0ac3a9783b2412af8dc7c7f6a0a851812e",
+    "neighborhood.cc": "567471233116892683dec1b838a2a959196a00f6e12aeea0d5a9a386bdc546fe",
+    "neighborhood_tests.cc": "2ee8ccc911dea280c1d05b1b38bd3ffd1efc96c8be580748066376253fb7893c",
+    "run_remote.py": "66d942331abb038042c0e89922a78005bba98c97e2864798611912b0616c7594",
+    "reference/latency_histogram.h": "6a59e1c137a625e756c3b3417b0088bb78a0abcb20087e013e5e2e4b9ed9ad29",
+    "reference/mmu.cc": "f2acd7b60aa31ea0f1d1dc48543bd47b7cd3c9ff53f60a4a0b2a6e21eda67876",
+    "reference/mmu.h": "179d1a8bbffe8f5da2b28e0a78d4e0c3931a80c91dc59a2b5e23b13daf677633",
+    "reference/tests.cc": "159895ccdbfb147f3da6d649a01d250adcc38a6798220154342c62c9fd51e773",
+    "reference/translation_prefetch.cc": "66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85"
+  },
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Running as unit: pim-neighborhood-ptw-20261111-v4.service; invocation ID: 087eefcf46844e3990e38d9e6138bfa0\n",
+  "directory": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v4"
+}

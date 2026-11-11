@@ -1,0 +1,60 @@
+{
+  "time": 1794374119.8946486,
+  "service": "ActiveState=inactive\nMemoryCurrent=[not set]\nCPUUsageNSec=[not set]\n",
+  "result": {
+    "started": 1794374033.4926615,
+    "scope": "ChampSim research-MMU neighborhood protocol microtests; no O3/cache/32B performance claim",
+    "commands": [
+      {
+        "name": "prepare",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/prepare_variant.py",
+          "--output",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant"
+        ],
+        "started": 1794374033.4928267,
+        "finished": 1794374033.9939134,
+        "returncode": 0
+      },
+      {
+        "name": "configure",
+        "command": [
+          "cmake",
+          "-S",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant",
+          "-B",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/build",
+          "-DCMAKE_BUILD_TYPE=Release"
+        ],
+        "started": 1794374033.9947379,
+        "finished": 1794374034.496627,
+        "returncode": 0
+      },
+      {
+        "name": "build",
+        "command": [
+          "cmake",
+          "--build",
+          "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/build",
+          "-j2"
+        ],
+        "started": 1794374034.4974353,
+        "finished": 1794374048.509399,
+        "returncode": 2
+      }
+    ],
+    "accepted": false,
+    "error": "('build', 2)",
+    "finished": 1794374048.5099149,
+    "resources": {
+      "samples": 34,
+      "minimum_mem_available": 57044107264,
+      "minimum_disk_free": 34565763072
+    }
+  },
+  "prepare": "{\n  \"prepared\": \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant\",\n  \"source_sha256\": {\n    \"CMakeLists.txt\": \"d4d40612bf1dbae20de417af617c71c5bad01ab272cf68d532e416b28dc99ec6\",\n    \"latency_histogram.h\": \"6a59e1c137a625e756c3b3417b0088bb78a0abcb20087e013e5e2e4b9ed9ad29\",\n    \"mmu.cc\": \"221a65313c0d02d546c3e24c5eaca6b7765e748f3df249b4bee1f79a0be9cba0\",\n    \"mmu.h\": \"472e609d6a6213b855ea178c5a77333a162377496c0559ffd2abff656df4f632\",\n    \"neighborhood.cc\": \"567471233116892683dec1b838a2a959196a00f6e12aeea0d5a9a386bdc546fe\",\n    \"neighborhood.patch\": \"36e5e1d098e07279e34c693c7f7db9e5784b6db8f44c50fe79493abdea25ee6d\",\n    \"neighborhood_tests.cc\": \"07718dbae3852929f32dec729d7fd74b832126db15917757352a6af78c129d42\",\n    \"tests.cc\": \"159895ccdbfb147f3da6d649a01d250adcc38a6798220154342c62c9fd51e773\",\n    \"translation_prefetch.cc\": \"66d705f7b45639e36dfb25b5fbd8a68a78b7f5f4edf29b2f5367a050794ccb85\"\n  }\n}\n",
+  "configure": "-- The CXX compiler identification is GNU 15.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (0.3s)\n-- Generating done (0.0s)\n-- Build files have been written to: /home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/build\n",
+  "build": " reference4\n[ 23%] Building CXX object CMakeFiles/mmu5.dir/mmu.cc.o\n[ 26%] Building CXX object CMakeFiles/mmu4.dir/neighborhood.cc.o\n[ 30%] Linking CXX static library libmmu4.a\n[ 30%] Built target mmu4\n[ 34%] Building CXX object CMakeFiles/reference5.dir/reference/mmu.cc.o\n[ 38%] Building CXX object CMakeFiles/mmu5.dir/translation_prefetch.cc.o\n[ 42%] Building CXX object CMakeFiles/reference5.dir/reference/translation_prefetch.cc.o\n[ 46%] Building CXX object CMakeFiles/mmu5.dir/neighborhood.cc.o\n[ 50%] Linking CXX static library libreference5.a\n[ 53%] Linking CXX static library libmmu5.a\n[ 53%] Built target reference5\n[ 53%] Built target mmu5\n[ 57%] Building CXX object CMakeFiles/compat4.dir/tests.cc.o\n[ 61%] Building CXX object CMakeFiles/neighborhood4.dir/neighborhood_tests.cc.o\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc: In lambda function:\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc:81:2: error: this \u2018for\u2019 clause does not guard... [-Werror=misleading-indentation]\n   81 |  for(u64 i=0;i<5;++i)check(m.submit({i,0,i*4096}),\"submit\");auto r=done(m);\n      |  ^~~\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc:81:61: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018for\u2019\n   81 |  for(u64 i=0;i<5;++i)check(m.submit({i,0,i*4096}),\"submit\");auto r=done(m);\n      |                                                             ^~~~\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc: In lambda function:\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc:96:2: error: this \u2018for\u2019 clause does not guard... [-Werror=misleading-indentation]\n   96 |  for(u64 i=0;i<4;++i)check(m.submit({i,0,i*4096}),\"submit\");tick_until(m,[&]{return !port.inflight.empty();});\n      |  ^~~\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc:96:61: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018for\u2019\n   96 |  for(u64 i=0;i<4;++i)check(m.submit({i,0,i*4096}),\"submit\");tick_until(m,[&]{return !port.inflight.empty();});\n      |                                                             ^~~~~~~~~~\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc:97:2: error: this \u2018for\u2019 clause does not guard... [-Werror=misleading-indentation]\n   97 |  for(unsigned i=0;i<30;++i)m.tick();check(m.take_completed().empty()&&m.neighborhood_stats().updates==0,\"PA discovered before response\");\n      |  ^~~\n/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-ptw-20261111-v1/variant/neighborhood_tests.cc:97:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u2018for\u2019\n   97 |  for(unsigned i=0;i<30;++i)m.tick();check(m.take_completed().empty()&&m.neighborhood_stats().updates==0,\"PA discovered before response\");\n      |                                     ^~~~~\ncc1plus: all warnings being treated as errors\ngmake[2]: *** [CMakeFiles/neighborhood4.dir/build.make:79\uff1aCMakeFiles/neighborhood4.dir/neighborhood_tests.cc.o] \u9519\u8bef 1\ngmake[1]: *** [CMakeFiles/Makefile2:178\uff1aCMakeFiles/neighborhood4.dir/all] \u9519\u8bef 2\ngmake[1]: *** \u6b63\u5728\u7b49\u5f85\u672a\u5b8c\u6210\u7684\u4efb\u52a1....\n[ 65%] Linking CXX executable compat4\n[ 65%] Built target compat4\ngmake: *** [Makefile:101\uff1aall] \u9519\u8bef 2\n"
+}

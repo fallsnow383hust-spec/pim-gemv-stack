@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-11 — ChampSim邻域遍历合并：缓冲映射与原型验收
+
+核对论文PL/PA/CL，候选限定PTWQueueWait/WalkWait；独立MMU原型默认关闭，83项旧回归及23项新协议用例通过。4/4/4微测试PTE请求20→5但事务5、周期89不变；最终门控与来源见记录，未改旧正式实验或gem5。[实现、验收与边界](docs/change-log/2026-11-11-champsim-neighborhood-walk-coalescing.md)
+
 ## 2026-11-11 — PIM的Linux FS原生MMU及计时数据小核通过
 
 Linux/O3实际执行19条PIM退休、961条64B计时读全部返回，功能性操作数读取0；跨页数值、累加、脏CPU数据、缺页/权限/重映射及drain通过，SE共享接口7/7回归通过。正式32B FS仍0项。[实现、资源和验收记录](docs/change-log/2026-11-11-gem5-full-system-pim-interface.md)
