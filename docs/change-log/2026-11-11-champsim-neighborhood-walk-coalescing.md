@@ -48,3 +48,9 @@ neighborhood-ptw-20261111-v4正常退出，accepted=true；service inactive/Main
 v4共43次资源采样，最低可用内存56,926,142,464字节、最低磁盘34,547,363,840字节，均高于32GiB；没有扩大资源上限。二进制neighborhood4 SHA `e9cf508c3958228412a78d1a12d4660ccfed8962ec1013cfea39ac06a455a643`，neighborhood5 SHA `cfefc3d72c93b4679edb6a4b90e0aa8997c4a1819273dac0e5f91eff8fec9f05`；生成mmu.cc SHA `221a65313c0d02d546c3e24c5eaca6b7765e748f3df249b4bee1f79a0be9cba0`。源码包、补丁、全部二进制SHA以及逐项命令/输出/资源见experiments/neighborhood-ptw-20261111/RESULTS.json和evidence/neighborhood-ptw-20261111-v4-final.json。
 
 收尾仅提交本任务独立目录和日志/索引到新的codex分支，未暂存主工作区其他源码修改；GitHub同步回执另存本地reports/champsim-neighborhood-20261111/PUBLICATION.json。原正式实验均不恢复或重跑。
+
+## 同日追加更正：后续基线参考改为8/16
+
+用户明确要求后续基线采用之前较新的、更大STLB MSHR配置。当前参考更新为L1 DTLB MSHR8、STLB MSHR16、PTW pending queue4、walker4、walk发起1/cycle，来源为既有五级批次采用的资源参数。入口configs/champsim_mmu_baseline_current.json，细节见2026-11-11-champsim-baseline-mshr8-16.md。
+
+本文原4/4/4小核及其“最多3个其他不同VPN候选”仅是历史配置结果，不再作为后续默认前提或对8/16基线的瓶颈判断；16/16/1是专项小核，也不冒充当前默认资源。原数据和负/零收益保留，不改写成新配置结果。本次只更新配置参考与说明，未重跑正式实验。

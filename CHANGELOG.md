@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-11 — 后续ChampSim基线参考固定为8/16 MSHR
+
+按用户要求采用L1 DTLB MSHR8、STLB MSHR16、pending4、walker4；更新通用JSON，新增四/五级显式cfg及当前入口。导出与来源校验通过，旧4/4仅保留为历史条件，未启动或重跑正式实验。[更新、验证和比较规则](docs/change-log/2026-11-11-champsim-baseline-mshr8-16.md)
+
 ## 2026-11-11 — ChampSim邻域遍历合并：缓冲映射与原型验收
 
 核对论文PL/PA/CL，候选限定PTWQueueWait/WalkWait；独立MMU原型默认关闭，83项旧回归及23项新协议用例通过。4/4/4微测试PTE请求20→5但事务5、周期89不变；最终门控与来源见记录，未改旧正式实验或gem5。[实现、验收与边界](docs/change-log/2026-11-11-champsim-neighborhood-walk-coalescing.md)

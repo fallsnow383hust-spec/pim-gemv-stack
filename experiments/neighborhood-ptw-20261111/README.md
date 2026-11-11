@@ -1,5 +1,7 @@
 # ChampSim MMU邻域页表遍历合并原型
 
+**2026-11-11基线参考更新：** 后续默认使用L1/STLB MSHR **8/16**、PTW pending queue4、walker4，入口见[当前基线](../../configs/champsim_mmu_baseline_current.json)。下文4/4/4及16/16/1为已保存的历史/专项微测试条件，不能作为新基线的结果或瓶颈结论。
+
 这份原型将MICRO 2018论文的“返回PTE cacheline更新尚未领取walker的请求”移植到项目接入ChampSim的有限资源MMU。不是gem5改动，也不是完整GPU/IOMMU复现。默认关闭；代码位于独立实验目录，原canonical工作区的既有未提交改动、旧冻结二进制、布局和正式结果保留。
 
 论文：Neighborhood-Aware Address Translation for Irregular GPU Applications，DOI `10.1109/MICRO.2018.00036`。重点核对原PDF第6–7页（印刷页357–358），图7/8和IV-A/IV-B。原文不上传仓库。BASE.json记录用户提供文件的SHA和来源；reference/保存已逐文件核验的项目四/五级MMU快照，用于独立复现，不能把本地dirty源码或移动分支当成原正式二进制。
@@ -10,7 +12,7 @@
 
 |现有记录|含义|本原型的角色|
 |---|---|---|
-|PTWQueueWait|持有L1/STLB MSHR，等待PTW pending queue空位|候选；尚未占walker|
+|PTWQueueWait|持有L1/STLB MSHR，等待入队仲裁或PTW pending queue空位|候选；尚未占walker|
 |WalkWait|已经进入有限PTW pending queue，等待walker|候选；最直接对应论文IOMMU buffer|
 |PSCProbe / MemoryWait / MemoryPending|已占walker的进度、VA、ASID、当前level|复用为论文PWST的信息来源|
 |memory_.consumers|已推进到PTE发起阶段的在途同物理cacheline访问|保留原有合并，不代替新的pending扫描|
@@ -19,6 +21,8 @@
 实现通过state_ids_选出两类候选，实际匹配只触及已持有STLB MSHR的未启动操作，不扫描未来trace、已完成结果或输出诊断日志。一个操作可能包含多个同VPN waiters，扫描的是不同VPN的操作记录；权限和offset仍对每个waiter分别完成。
 
 四级原配置的L1 MSHR/STLB MSHR/walker都是4项。自然调度下，4个walker占满时可能已用完所有可启动操作；不能只看PTW queue容量4或ingress1088便认定有大量候选。不过CL调度会主动暂缓相邻请求领取walker，留下最多3个其他不同VPN操作供一个leader更新，因此也不能断言“4/4/4完全无法合并”。要扩大不同VPN候选池，需要明确改变MSHR容量或设计资源所有权解耦；只扩大PTW queue不会绕开前面的MSHR上限。
+
+上述4项限制只适用于旧配置。按当前8/16资源，沿用本模型两级MSHR持有到完成的规则，STLB阶段不同VPN操作的容量上界为min(8,16)=8。已有4个active walker时最多另外4个未启动操作；若CL主动只启动1个leader，最多另外7个候选，可能分布在4项pending queue和队外的PTWQueueWait中。这是配置下的理论上界，不能当作实测候选数或排队瓶颈；需要在8/16新基线上另外核验。
 
 ## 论文机制及对应实现
 

@@ -21,13 +21,13 @@
     "entries": 64,
     "ways": 4,
     "latency_cycles": 1,
-    "mshrs": 4
+    "mshrs": 8
   },
   "stlb": {
     "entries": 1536,
     "ways": 6,
     "latency_cycles": 8,
-    "mshrs": 4
+    "mshrs": 16
   },
   "page_table_walker": {
     "max_concurrent_misses": 4,
