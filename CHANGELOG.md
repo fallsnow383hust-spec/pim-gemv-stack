@@ -2,9 +2,9 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
-## 2026-11-11 — neighborhood-aware接入实际ChampSim并启动32B配对
+## 2026-11-11 — neighborhood-aware32B baseline通过，接续磁盘保护中断项
 
-当前8/16 MSHR、同布局/原layer-001 warm1，新增有限扫描开关与ROI统计，功能门控通过，两个正式case按原32B专用预算串行推进。输入明文SHA与旧验收完全一致，正式加速比待两项完成；旧结果保留。[实现、失败证据与运行合同](docs/change-log/2026-11-11-neighborhood-speedup.md)
+8/16 MSHR原layer-001 warm1 baseline为29,471,587周期；开启版在磁盘低于32GiB时受保护中断，原证据保留。增加余量后仅接续该项，同程序/配置/输入，正式加速比待完整验收。[实现、失败及接续记录](docs/change-log/2026-11-11-neighborhood-speedup.md)
 
 ## 2026-11-11 — 服务器原生MMU配置现场核验
 

@@ -1,0 +1,35 @@
+{
+  "time": 1794384795.960222,
+  "directory": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-speedup-20261111-v1/neighborhood-recovery-r1",
+  "retained_baseline_cycles": 29471587,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--collect",
+    "--unit=pim-neighborhood-speedup-formal-20261111-r1",
+    "-p",
+    "CPUQuota=100%",
+    "-p",
+    "MemoryMax=infinity",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "LimitAS=128G",
+    "-p",
+    "LimitCORE=0",
+    "-p",
+    "RuntimeMaxSec=7350",
+    "/usr/bin/python3",
+    "-B",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-speedup-20261111-v1/neighborhood-recovery-r1/run_remote.py",
+    "--neighborhood-only"
+  ],
+  "stderr": "Running as unit: pim-neighborhood-speedup-formal-20261111-r1.service; invocation ID: 462c3a1ad4804106b2478ba5cd407cb0\n",
+  "mem_available": 55547269120,
+  "disk_free": 35570327552,
+  "ram_compressed_archives_removed": [
+    "/dev/shm/pim-neighborhood-cache-20261111/objects.tar.gz",
+    "/dev/shm/pim-neighborhood-cache-20261111-r1/objects.tar.gz"
+  ],
+  "controller_sha256": "09da7b82385cf0d601259ca62e99d195432e28f11bea8dd865b3146e272ffba0"
+}

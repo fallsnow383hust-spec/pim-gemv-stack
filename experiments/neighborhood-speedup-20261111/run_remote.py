@@ -1,5 +1,5 @@
 """One 32B simulator at a time, preserving the existing dedicated host reserve."""
-import hashlib,json,os,pathlib,resource,shutil,signal,subprocess,time,traceback
+import hashlib,json,os,pathlib,resource,shutil,signal,subprocess,time,traceback,sys
 ROOT=pathlib.Path(__file__).resolve().parent;GIB=1024**3;start=time.time();rows=[];samples=[]
 result=dict(scope='original 32B layer-001/warm1, four levels, MSHR8/16; fresh matched baseline',cases=rows)
 def read(name):return json.loads((ROOT/name).read_text())
@@ -43,12 +43,19 @@ try:
  assert not (ROOT/'formal.once').exists();(ROOT/'formal.once').write_text(str(start))
  build=read('build-result.json');assert build['accepted']
  assert sha(ROOT/'pim_ooo')==build['binary']['sha256']
+ modes=['baseline','neighborhood']
+ if '--neighborhood-only' in sys.argv:
+  retained=read('retained-baseline.json');assert retained['accepted'] and retained['name']=='baseline'
+  assert retained['binary_sha256']==build['binary']['sha256']
+  assert sha(ROOT/'formal-baseline/output.json')==retained['output_sha256']
+  rows.append(retained);modes=['neighborhood'];result['retained_baseline']=True
  receipt=read('input-receipt.json');cache=pathlib.Path('/dev/shm/pim-neighborhood-speedup-20261111/layer001-warm1.jsonl.gz')
  assert cache.stat().st_size==receipt['compressed_bytes']
  assert sha(cache)==receipt['compressed_sha256']
  off,on=read('baseline.json'),read('neighborhood.json');off['neighborhood']['enabled']=True;assert off==on
  guard();assert samples[-1]['mem_available']>=50*GIB,'original 32B admission reserve'
- for mode in ['baseline','neighborhood']:
+ assert samples[-1]['disk_free']>=33*GIB,'need 1GiB headroom above the fixed 32GiB runtime disk reserve'
+ for mode in modes:
   guard();folder=ROOT/('formal-'+mode);folder.mkdir(exist_ok=False)
   argv=['taskset','-c','6',str(ROOT/'pim_ooo'),str(ROOT/(mode+'.json')),str(ROOT/'mmu4.cfg'),str(cache),str(folder/'output.json')]
   env=dict(os.environ,PIM_HOST_INSTRUCTION_LIMIT='27121567',PIM_HOST_ASYNC_TRACE='0',PIM_HOST_TYPED_TRACE='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
@@ -68,6 +75,7 @@ try:
    except BaseException:
     if child.poll() is None and identity(child.pid)['start_ticks']==ident['start_ticks']:
      os.killpg(child.pid,signal.SIGTERM);child.wait(timeout=15)
+    row.update(interrupted=True,returncode=child.returncode,seconds=time.time()-row['started'],peak_rss=peak_rss)
     raise
   row.update(returncode=child.returncode,seconds=time.time()-row['started'],peak_rss=peak_rss)
   assert child.returncode==0,(mode,child.returncode)

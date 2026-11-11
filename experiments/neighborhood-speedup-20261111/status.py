@@ -2,9 +2,10 @@ import json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'reports/neighborhood-speedup-20261111'
 sys.path.insert(0,str(ROOT/'experiments/four-route-resume-20261108'));from prepare import remote
-data=remote(r'''
+data=remote('recovery='+repr('--recovery' in sys.argv)+'\n'+r'''
 import json,pathlib,subprocess,time,os
 root=pathlib.Path('/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-speedup-20261111-v1')
+if recovery:root=root/'neighborhood-recovery-r1'
 out=dict(time=time.time())
 for name in ['build-result.json','formal-state.json','formal-result.json']:
  p=root/name
@@ -27,7 +28,7 @@ if state.exists():
        position=int((proc/'fdinfo'/fd.name).read_text().split('pos:')[1].split()[0]);out['live_process']['compressed_input_read_bytes']=position
      except OSError:pass
   except OSError:pass
-out['formal_service']=subprocess.run(['systemctl','--user','show','pim-neighborhood-speedup-formal-20261111-v1','-p','ActiveState','-p','MainPID','-p','CPUQuotaPerSecUSec','-p','MemorySwapMax','-p','LimitAS'],capture_output=True,text=True).stdout
+out['formal_service']=subprocess.run(['systemctl','--user','show','pim-neighborhood-speedup-formal-20261111-r1' if recovery else 'pim-neighborhood-speedup-formal-20261111-v1','-p','ActiveState','-p','MainPID','-p','CPUQuotaPerSecUSec','-p','MemorySwapMax','-p','LimitAS'],capture_output=True,text=True).stdout
 old=pathlib.Path('/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/resources.jsonl')
 if old.exists():
  rows=[json.loads(s) for s in old.read_text().splitlines() if s.strip()];out['legacy_32b_peak_rss']=max(r.get('rss',0) for r in rows)
