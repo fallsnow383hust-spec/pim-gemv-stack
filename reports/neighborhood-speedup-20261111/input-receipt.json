@@ -1,0 +1,31 @@
+{
+  "accepted": true,
+  "job": {
+    "name": "layer-001-warm1",
+    "unit": "layer-001",
+    "case": "baseline",
+    "begin": 535946479,
+    "end": 544040850,
+    "warmup_begin": 516919283,
+    "warmup_layers": 1,
+    "expected_pim": 476160,
+    "producer_result": "producer.json"
+  },
+  "emitted": 27121568,
+  "counts": {
+    "warm_cpu": 17790716,
+    "warm_pim": 1236480,
+    "measured_cpu": 7618211,
+    "measured_pim": 476160,
+    "lookahead": 1
+  },
+  "plain_bytes": 9873304803,
+  "plain_sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+  "compressed_bytes": 595440594,
+  "compressed_sha256": "b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa",
+  "seconds": 108.37094187736511,
+  "original_inputs_rehashed": false,
+  "gzip_members": 2,
+  "preparation_failure_preserved": true,
+  "new_derived_input_cap_bytes": 805306368
+}

@@ -1,0 +1,156 @@
+--- a/native/mmu/mmu.h
++++ b/native/mmu/mmu.h
+@@ -324,18 +324,31 @@
+   pim::metrics::ExactLatency ptw_admission_wait_samples, ptw_queue_wait_samples, walk_service_samples;
+ };
+ 
++struct NeighborhoodConfig {
++  bool enabled = false;
++  unsigned scan_width = 1, scan_latency = 1;
++};
++struct NeighborhoodStats {
++  u64 line_events = 0, candidates = 0, scanned = 0, updates = 0;
++  u64 nonleaf_updates = 0, leaf_completions = 0, faults = 0, levels_advanced = 0;
++  u64 walker_holds = 0, resumed_walks = 0, slot_stalls = 0;
++  u64 scan_jobs_peak = 0, candidates_peak = 0, scan_cycles = 0;
++  std::array<u64, page_table_levels> by_level{};
++};
++
+ class Model {
+  public:
+-  explicit Model(Config config = {}, MemoryPort* memory_port = nullptr, PrefetchConfig prefetch = {});
++  explicit Model(Config config = {}, MemoryPort* memory_port = nullptr, PrefetchConfig prefetch = {}, NeighborhoodConfig neighborhood = {});
+   void map(const Entry& entry) { table_.map(entry); }
+   void map_at(const Entry& entry, const std::array<u64,page_table_levels>& ptes) { table_.map_at(entry, ptes); }
+   bool submit(Request request);
+   void tick();
+   void run(u64 maximum_ticks = 1000000);
+-  bool idle() const { return operations_.empty() && prefetch_queue_.empty(); }
++  bool idle() const { return operations_.empty() && prefetch_queue_.empty() && neighbor_scans_.empty(); }
+   u64 cycle() const { return cycle_; }
+   std::vector<Response> take_completed();
+   const Stats& stats() const { return stats_; }
++  const NeighborhoodStats& neighborhood_stats() const { return neighbor_stats_; }
+   const PrefetchStats& prefetch_stats() const { return prefetch_stats_; }
+   const std::deque<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
+   void stop_prefetch();
+@@ -359,6 +372,7 @@
+     State state = State::L1Wait;
+     u64 ready = 0, table = 0, ptw_wait_started = 0, ptw_enqueued = 0, walk_started = 0;
+     unsigned level = page_table_levels;
++    bool neighbor_progress = false;
+     unsigned psc_hit_mask = 0; // output-only instrumentation, captured at probe
+     unsigned diagnostic_origin = 0;
+     unsigned accounting_origin = 0;
+@@ -379,6 +393,23 @@
+     std::vector<std::pair<u64, u64>> consumers;
+     unsigned accounting_origin = 0;
+   };
++  // PWST information is reused from active walker records, not the ingress.
++  struct NeighborProvider { u64 asid, va; unsigned level; };
++  struct NeighborScan {
++    u64 line, ready;
++    std::array<Descriptor, 8> descriptors;
++    std::vector<NeighborProvider> providers;
++    std::vector<u64> candidates;
++    std::size_t next = 0;
++  };
++  NeighborhoodConfig neighborhood_;
++  NeighborhoodStats neighbor_stats_;
++  std::deque<NeighborScan> neighbor_scans_;
++  bool neighbor_pending(const Operation&) const;
++  bool neighbor_match(const Operation&, const NeighborProvider&) const;
++  bool neighbor_blocked(const Operation&);
++  void capture_neighbor_line(const MemoryRead&);
++  void scan_neighbors();
+   Config config_;
+   PageTable table_;
+   Cache l1_, stlb_, pb_;
+--- a/native/mmu/mmu.cc
++++ b/native/mmu/mmu.cc
+@@ -191,9 +191,15 @@
+ u64 PageTable::root(u64 asid) const { auto it = roots_.find(asid); return it == roots_.end() ? 0 : it->second; }
+ Descriptor PageTable::read(u64 pa) const { auto it = entries_.find(pa); return it == entries_.end() ? Descriptor{} : it->second; }
+ 
+-Model::Model(Config c, MemoryPort* memory_port, PrefetchConfig prefetch) : config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
++Model::Model(Config c, MemoryPort* memory_port, PrefetchConfig prefetch, NeighborhoodConfig neighborhood) : neighborhood_(neighborhood), config_(c), l1_(c.l1), stlb_(c.stlb), pb_(c.pb),
+     memory_port_(memory_port), prefetch_(prefetch) {
+   config_.validate(); prefetch_.validate();
++  require(neighborhood_.scan_width && neighborhood_.scan_latency, "positive neighborhood scan resources required");
++  require(!neighborhood_.enabled || (prefetch_.policy == "none" && !config_.pim_perfect_l1 &&
++      !config_.pim_perfect_stlb && !config_.pim_perfect_pwc && config_.pim_all_pte_hit == "none" &&
++      config_.pim_pte_cache_hit == "none" && !config_.pim_leaf_pte_l1_hit &&
++      !config_.pim_leaf_pte_l2_hit && !config_.pim_leaf_pte_llc_hit),
++      "neighborhood prototype cannot be mixed with prefetch/Oracle");
+   for (const auto& p : c.psc) psc_.emplace_back(p);
+   require(config_.pim_pte_cache_hit == "none" || memory_port_, "hierarchical PTE oracle needs real memory port");
+   require((!config_.pim_perfect_l1 && !config_.pim_perfect_stlb && config_.pim_all_pte_hit == "none" && config_.pim_pte_cache_hit == "none" &&
+@@ -233,7 +239,7 @@
+ }
+ std::array<u64, 5> Model::occupancy() const {
+   return {l1_reserved_count_, stlb_reserved_count_, state_counts_[state_index(State::WalkWait)],
+-          walker_reserved_count_, memory_.size()};
++          walker_reserved_count_, memory_.size() + neighbor_scans_.size()};
+ }
+ void Model::set_state(Operation& op, State state) {
+   if (op.state == state) return;
+@@ -405,6 +411,7 @@
+   stats_.memory_latency_sum += latency;
+   stats_.memory_latency_max = std::max(stats_.memory_latency_max, latency);
+   account_memory(*it, service_level, forced);
++  if (neighborhood_.enabled) capture_neighbor_line(*it);
+   for (auto [id, pte] : it->consumers) consume_pte(operations_.at(id), pte);
+   memory_.erase(it);
+ }
+@@ -555,6 +562,7 @@
+   // real hierarchy response above.
+   for (auto it = memory_.begin(); it != memory_.end();) {
+     if (it->ready > cycle_) { ++it; continue; }
++    if (neighborhood_.enabled) capture_neighbor_line(*it);
+     const auto read = std::move(*it);
+     it = memory_.erase(it);
+     const u64 latency = cycle_ - read.issued;
+@@ -563,6 +571,7 @@
+     account_memory(read, read.forced_leaf_hit ? 5 : 4, read.forced_leaf_hit);
+     for (auto [id, pte] : read.consumers) consume_pte(operations_.at(id), pte);
+   }
++  if (neighborhood_.enabled) scan_neighbors();
+   unsigned fill_used = 0;
+   for (; fill_used < config_.fill_ports; ++fill_used) {
+     auto* op = select(State::FillWait, 8); if (!op) break;
+@@ -645,20 +654,23 @@
+   };
+   enqueue_ptw();
+   for (unsigned n = 0; n < config_.walk_ports && occupancy()[3] < config_.walkers; ++n) {
+-    auto* op = select(State::WalkWait, 6); if (!op) break;
++    auto* op = select(State::WalkWait, 6, [&](const Operation& c) { return !neighborhood_.enabled || !neighbor_blocked(c); }); if (!op) break;
+     const u64 queue_wait = cycle_ - op->ptw_enqueued;
+     ++stats_.ptw_queue_wait_count;
+     stats_.ptw_queue_wait_sum += queue_wait;
+     stats_.ptw_queue_wait_max = std::max(stats_.ptw_queue_wait_max, queue_wait);
+     stats_.ptw_queue_wait_samples.push_back(queue_wait);
+     op->walker_reserved = true; ++walker_reserved_count_;
+-    set_state(*op, State::PSCProbe); op->table = table_.root(op->asid); op->level = page_table_levels;
++    set_state(*op, State::PSCProbe);
++    if (!op->neighbor_progress) { op->table = table_.root(op->asid); op->level = page_table_levels; }
++    else ++neighbor_stats_.resumed_walks;
+     op->walk_started = cycle_;
+     op->result.reset();
+     // Probe each real finite PWC exactly once, including PIM oracle walks.
+     // A real hit must retain its ordinary LRU effect on shared CPU/PIM state.
+     for (unsigned i = 0; i < psc_.size(); ++i) if (auto entry = psc_[i].find(op->asid, op->va)) {
+-      op->result = entry;
++      // A cached pointer may advance the saved progress, never roll it back.
++      if (!op->neighbor_progress || (entry->shift - 12) / 9 < op->level) op->result = entry;
+       op->psc_hit_mask |= 1u << i;
+     }
+     const bool force_pwc = config_.pim_perfect_pwc && has_pim_demand(*op);
+@@ -698,7 +710,7 @@
+       // MMU owns one outstanding transaction per line. The isolated model
+       // retains the configurable merge switch used by Stage 2 experiments.
+       const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
+-      return memory_.size() < config_.memory_slots || (merge &&
++      return occupancy()[4] < config_.memory_slots || (merge &&
+         std::any_of(memory_.begin(), memory_.end(), [&](auto& m) {
+           return m.line == base(pte, 6) && m.forced_leaf_hit == forced_leaf;
+         }));

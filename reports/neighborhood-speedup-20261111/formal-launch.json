@@ -1,0 +1,26 @@
+{
+  "time": 1794382031.8003256,
+  "command": [
+    "systemd-run",
+    "--user",
+    "--collect",
+    "--unit=pim-neighborhood-speedup-formal-20261111-v1",
+    "-p",
+    "CPUQuota=100%",
+    "-p",
+    "MemoryMax=infinity",
+    "-p",
+    "MemorySwapMax=0",
+    "-p",
+    "LimitAS=128G",
+    "-p",
+    "LimitCORE=0",
+    "-p",
+    "RuntimeMaxSec=14700",
+    "/usr/bin/python3",
+    "-B",
+    "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-speedup-20261111-v1/run_remote.py"
+  ],
+  "stderr": "Running as unit: pim-neighborhood-speedup-formal-20261111-v1.service; invocation ID: 99e251453135488bba836d0006b51320\n",
+  "scope": "one serial 32B lane; original special 32B host reserve and AS limit, not gem5 small-kernel 1GiB budget"
+}

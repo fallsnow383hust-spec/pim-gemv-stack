@@ -1,0 +1,39 @@
+# 2026-11-11：neighborhood-aware接入ChampSim并检测原32B ROI加速比
+
+## 用户目标、范围和比较规则
+
+用户要求检测neighborhood-aware加速比。原实现仅完成独立MMU协议/固定延迟小核，本次将同一机制接入实际ChampSim O3/cache/DRAM runner，建立新的8/16 MSHR baseline与开启版本。首批范围为原32B layer-001/warm1的完整连续ROI，只运行两个新case；不恢复旧Oracle矩阵，不称为完整32B模型或全部窗口结果，也不改gem5或服务器硬件MMU。
+
+两项使用同一二进制、同一四级4KiB页表布局和cache/DRAM/PIM配置，L1/STLB MSHR8/16、PTW pending4、walker4；neighborhood scan_width=1、scan_latency=1，仅enabled不同。关闭预取和Oracle，机制作用于共享CPU/PIM翻译。加速比定义为本次baseline测量周期/本次neighborhood测量周期，不能使用旧4/4分母或较大MSHR/单walker合成小核的结果。
+
+## 实现、版本和来源
+
+- 冻结基于reports/four-route-resume-20261108/pt5/source/native/champsim_stage3，以及已通过门控的experiments/neighborhood-ptw-20261111 MMU。source-manifest.json逐文件记录来源与输出SHA；当前canonical dirty目录、旧正式程序和结果未覆盖。
+- 原型生成mmu.cc SHA为`221a65313c0d02d546c3e24c5eaca6b7765e748f3df249b4bee1f79a0be9cba0`；机制逻辑未改。新增Config.neighborhood、JSON解析和Pipeline到Model构造参数，默认关闭。runner-integration.patch SHA为`d055c78b45df149f151d9807cc445e132f25e73565e966674a61f80a438ada56`。
+- 增加预热边界快照与测量差分的邻域计数、各层更新、原walker occupancy sum及memory line merges、最终MSHR/PTW资源归零和有效资源配置输出。峰值明确为全程峰值，未把全程peak相减当成测量peak。
+- 沿用原64GiB双通道布局、bounded_v2计算/返回/合并与CPU/PTE共享层级。PIM矩阵/向量数据供给仍是原模型理想化假设，取指/已记录路径等边界保留，不宣称新增PIM操作数DRAM流量或原生数值执行。
+- 新二进制2,686,736字节，SHA`42366a1acebc5a99e9d63ae087e129c6f7543154bb400f561c64791df4013738`。按原Ninja配方重编所有本地及ChampSim核心对象，避免Config/Model ABI混用；原配方及全部命令见evidence。
+
+## 输入与预热/测量窗口
+
+原逻辑区间[516919283,544040850)，共27,121,567条，另含1条原有分支lookahead。预热19,027,196条（PIM1,236,480），测量8,094,371条（PIM476,160、CPU7,618,211）。全部VA、依赖、矩阵范围和156段/15,652,692页的全局inventory保留。
+
+新派生输入595,440,594字节，压缩SHA`b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa`。解压后9,873,304,803字节，SHA`3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1`，与旧已验收layer-001/warm1 producer.json完全一致。原trace只为本次输入生成读取，已有大输入未为日志重新hash；新输入及残留前缀不上传GitHub。
+
+首次输入准备在19,000,000条时触及脚本沿用的小核384MiB临时cache限制，尚未启动正式模拟；保留input-failure.json和有效gzip前缀。重新核对前缀实际18,998,335条后，新文件复用此前缀并接续余下记录，形成合法双member gzip；派生输入限额改为768MiB，完整计数、连续seq、解压SHA及原文件元数据复核通过。没有缩短窗口、更改依赖或覆盖失败证据。
+
+## 资源核验与开发验收
+
+现场无旧simulator活跃，磁盘34,122,080,256字节低于32GiB，未直接启动。先将111项可重建gem5 .o缓存共539,897,280字节归档到本地；压缩归档192,597,827字节，SHA`3d0ad0f266d54266a6b3dcd7f9f184fccbe658d9a9850256a603cacb7f7213cd`，逐member大小/哈希验证后，服务器原路径改为指向RAM副本的链接。源码、最终程序、输入与旧结果未改；磁盘恢复到34,617,532,416字节。归档本地保存，重启后须先恢复这些构建缓存再增量编译，不据此推断实验进程仍活跃。
+
+构建采用2 jobs/CPU200%/MemoryMax8GiB、零swap、禁止core、32GiB内存/磁盘保留线；完成用时41.60秒。通过既有O3/AMX/wide/Oracle回归、layout检查、19项bounded检查，以及真实trace小gate关闭/开启验证。两项均正常退出、翻译/数据请求返回平衡、MMU资源全部归零、相同布局、当前8/16配置，启用时实际发生邻域更新。
+
+gate全程周期68,880→67,719；其自身测量窗口周期62,287→61,877，约1.006626×。全程与测量口径分开；上述小样本不作为正式32B结果。gate测量walker启动452→247，逻辑PTE458→250，MMU line事务264→250；queue等待样本均值24.12→0.0648周期，仅是该小样本。
+
+## 首批正式运行及状态
+
+neighborhood-speedup-20261111-v1独立目录，formal服务invocation为`99e251453135488bba836d0006b51320`。先baseline，再neighborhood，均单通道CPU100%/CPU6、每项7200秒、不自动重试。
+
+资源沿用已有**32B专用**通道合同：LimitAS128GiB、MemoryMax=infinity、零swap，开始前MemAvailable至少50GiB，运行时内存/磁盘各保留32GiB；这是此前真实32B配方，不套用gem5小核的1GiB限制。历史该通道RSS峰值16,961,802,240字节，本次为单个模拟器，未增加并行度或宿主上限。owner逐0.5秒核验资源，异常时只终止具有匹配start_ticks的自身子进程。
+
+已现场核验service active、真实PID/cgroup/起始tick、CPU时间持续增长、零swap；首次快照RSS约9.94GiB并进入trace仿真。PID只作为本次快照证据，后续必须重新核验。正式加速比需两项验收后追加，不能用“已启动”代替完成。

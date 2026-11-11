@@ -1,0 +1,116 @@
+--- a/pim_pipeline.h
++++ b/pim_pipeline.h
+@@ -48,6 +48,7 @@
+   // Empty for legacy traces. Memory AMX latency is post-cache/DRAM overhead.
+   std::map<std::string, AmxTiming> amx_timing;
+   mmu::PrefetchConfig prefetch;
++  mmu::NeighborhoodConfig neighborhood;
+   bool bounded() const { return execution_model == "bounded_v1" || execution_model == "bounded_v2"; }
+   bool split_pim() const { return execution_model == "bounded_v2"; }
+   void validate() const;
+--- a/pim_pipeline.h
++++ b/pim_pipeline.h
+@@ -185,6 +185,8 @@
+   std::string head_reason(const Record& record) const;
+   const Stats& stats() const { return stats_; }
+   const mmu::Stats& mmu_stats() const { return mmu_.stats(); }
++  const mmu::NeighborhoodStats& neighborhood_stats() const { return mmu_.neighborhood_stats(); }
++  std::array<u64,5> mmu_occupancy() const { return mmu_.occupancy(); }
+   const mmu::PrefetchStats& prefetch_stats() const { return mmu_.prefetch_stats(); }
+   const std::deque<mmu::PrefetchAudit>& prefetch_audit() const { return mmu_.prefetch_audit(); }
+   void stop_prefetch() { mmu_.stop_prefetch(); }
+--- a/pim_pipeline.cc
++++ b/pim_pipeline.cc
+@@ -166,7 +166,7 @@
+   known_vpns = std::move(instruction_vpns);
+ }
+ Pipeline::Pipeline(Config config, mmu::Config mmu_config, mmu::MemoryPort* pte_memory, DataPort* data_memory)
+-    : config_(config), dtlb_request_width_(mmu_config.l1_ports), mmu_(scoped_mmu(config, mmu_config), pte_memory, config.prefetch),
++    : config_(config), dtlb_request_width_(mmu_config.l1_ports), mmu_(scoped_mmu(config, mmu_config), pte_memory, config.prefetch, config.neighborhood),
+       data_memory_(data_memory), next_engine_issue_(config.engines, 0) {
+   config_.validate();
+   if (config_.bounded()) {
+--- a/runner.cc
++++ b/runner.cc
+@@ -1036,6 +1036,12 @@
+     if (argc != 5) throw std::invalid_argument("usage: pim_ooo PIPELINE_JSON MMU_CONFIG TRACE_JSONL OUTPUT_JSON | --self-test");
+     std::ifstream cfgfile(argv[1]); const auto j = json::parse(cfgfile);
+     Config c; CoreConfig core;
++    if (j.contains("neighborhood")) {
++      const auto& n = j.at("neighborhood");
++      c.neighborhood.enabled = n.value("enabled", false);
++      c.neighborhood.scan_width = n.value("scan_width", 1u);
++      c.neighborhood.scan_latency = n.value("scan_latency", 1u);
++    }
+     const auto& p = j.at("pim");
+     c.translation_queue = p.at("translation_queue"); c.ready_queue = p.at("ready_queue");
+     c.data_ports = p.value("data_ports", 1u);
+--- a/runner.cc
++++ b/runner.cc
+@@ -323,6 +323,7 @@
+   Stats warm_stats;
+   bounded::Stats warm_bounded;
+   mmu::Stats warm_mmu;
++  mmu::NeighborhoodStats warm_neighborhood;
+   mmu::PrefetchStats warm_prefetch;
+   HierarchyStats warm_hierarchy;
+   std::array<CacheTrafficStats, 3> warm_caches{};
+--- a/runner.cc
++++ b/runner.cc
+@@ -338,6 +338,7 @@
+         cpu.pim_backend->drained() && (!hierarchy || hierarchy->idle())) {
+       // Drain only in-flight work. Never invoke fast warmup or clear cache/TLB/PSC.
+       warm_stats = cpu.pim_backend->stats(); warm_mmu = cpu.pim_backend->mmu_stats();
++      warm_neighborhood = cpu.pim_backend->neighborhood_stats();
+       if (config.bounded()) warm_bounded = cpu.pim_backend->bounded_stats();
+       warm_prefetch = cpu.pim_backend->prefetch_stats();
+       if (hierarchy) {
+--- a/runner.cc
++++ b/runner.cc
+@@ -462,6 +462,34 @@
+                                                                        "shared L1D/L2/LLC/DRAM hierarchy"},
+     {"summary_only", summary_only},
+     {"ideal_translation_oracle", config.ideal_translation}, {"early_translation", config.early_translation}};
++  const auto neighborhood_json = [&](const mmu::NeighborhoodStats& all, const mmu::NeighborhoodStats& before) {
++    json result = {{"enabled", config.neighborhood.enabled}, {"scan_width", config.neighborhood.scan_width},
++      {"scan_latency", config.neighborhood.scan_latency}};
++    result["line_events"] = all.line_events - before.line_events;
++    result["candidates"] = all.candidates - before.candidates;
++    result["scanned"] = all.scanned - before.scanned;
++    result["updates"] = all.updates - before.updates;
++    result["nonleaf_updates"] = all.nonleaf_updates - before.nonleaf_updates;
++    result["leaf_completions"] = all.leaf_completions - before.leaf_completions;
++    result["faults"] = all.faults - before.faults;
++    result["levels_advanced"] = all.levels_advanced - before.levels_advanced;
++    result["walker_holds"] = all.walker_holds - before.walker_holds;
++    result["resumed_walks"] = all.resumed_walks - before.resumed_walks;
++    result["slot_stalls"] = all.slot_stalls - before.slot_stalls;
++    result["scan_cycles"] = all.scan_cycles - before.scan_cycles;
++
++    result["updates_by_level"] = json::array();
++    for (unsigned i=0; i<mmu::page_table_levels; ++i) result["updates_by_level"].push_back(all.by_level[i]-before.by_level[i]);
++    return result;
++  };
++  run.summary["neighborhood"] = neighborhood_json(cpu.pim_backend->neighborhood_stats(), {});
++  run.summary["neighborhood"]["candidates_peak"] = cpu.pim_backend->neighborhood_stats().candidates_peak;
++  run.summary["neighborhood"]["scan_jobs_peak"] = cpu.pim_backend->neighborhood_stats().scan_jobs_peak;
++  run.summary["mmu_final_occupancy"] = cpu.pim_backend->mmu_occupancy();
++  run.summary["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum;
++  run.summary["mmu"]["memory_line_merges"] = m.memory_line_merges;
++  run.summary["mmu_resources"] = {{"l1_mshrs", mmu_config.l1_mshrs}, {"stlb_mshrs", mmu_config.stlb_mshrs},
++    {"pending_queue", mmu_config.ptw_queue_entries}, {"walkers", mmu_config.walkers}, {"page_table_levels", mmu::page_table_levels}};
+   if (config.pim_perfect_l1) run.summary["pim_perfect_l1_counterfactual"] = true;
+   if (config.pim_perfect_pwc) run.summary["pim_perfect_pwc_counterfactual"] = true;
+   if (config.pim_leaf_pte_l1_hit) run.summary["pim_leaf_pte_l1_hit_counterfactual"] = true;
+--- a/runner.cc
++++ b/runner.cc
+@@ -874,6 +874,9 @@
+     }
+     if (config.split_pim()) measured["translation_accounting"] = accounting::report(
+         m.accounting, warm_mmu.accounting, static_cast<u64>(cpu.num_retired) - measurement_begin);
++    measured["neighborhood"] = neighborhood_json(cpu.pim_backend->neighborhood_stats(), warm_neighborhood);
++    measured["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum - warm_mmu.walker_occupancy_sum;
++    measured["mmu"]["memory_line_merges"] = m.memory_line_merges - warm_mmu.memory_line_merges;
+     run.summary["measurement"] = std::move(measured);
+     run.summary["amx_opcode_issues"] = s.amx_opcode_issues;
+     run.summary["amx_timing"] = json::object();

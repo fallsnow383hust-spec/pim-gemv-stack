@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-11 — neighborhood-aware接入实际ChampSim并启动32B配对
+
+当前8/16 MSHR、同布局/原layer-001 warm1，新增有限扫描开关与ROI统计，功能门控通过，两个正式case按原32B专用预算串行推进。输入明文SHA与旧验收完全一致，正式加速比待两项完成；旧结果保留。[实现、失败证据与运行合同](docs/change-log/2026-11-11-neighborhood-speedup.md)
+
 ## 2026-11-11 — 服务器原生MMU配置现场核验
 
 CPU2 CPUID确认Xeon674X的4KiB读TLB96项/6路、两项STLB各1024项/8路；高地址映射确认当前Linux五级页表。walker及翻译MSHR容量仍未知，不能代入模拟器8/16/4配置；未改系统或重跑实验。[原始数据、解码及边界](docs/change-log/2026-11-11-server-native-mmu-inventory.md)
