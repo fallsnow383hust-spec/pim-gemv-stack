@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-11 — Linux full-system＋原生O3/MMU首个验收通过
+
+Linux5.4.49真实启动并切O3；64页、权限SIGSEGV、同VA重映射及32×32 BF16 GEMV检查通过，正常退出/drain。实际配置full_system=true、X86MMU，无trace/自定义MMU。旧SE结果保留；FS PIM和32B性能尚未接入。[结果、源码、资源及边界](docs/change-log/2026-11-11-gem5-full-system-native-bringup.md)
+
 ## 2026-11-10 — gem5 MMU/Oracle实际配置及同ROI差异核查
 
 读取正式config.ini并对照同一layer-001/warm1：PTE逻辑读数244,599/244,589近似相同，L1 Oracle收益6.0723%/35.5654%差异最大。记录FIFO、提交宽度、STLB完成及CPU请求流未对齐；未消融量化，未改配置或重跑。[配置、Oracle干预和证据边界](docs/change-log/2026-11-10-gem5-mmu-oracle-comparison.md)
