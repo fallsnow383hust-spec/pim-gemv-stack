@@ -49,3 +49,32 @@ v1整个owner在2,256.48秒时因磁盘降至34,264,653,824字节（约31.91GiB�
 控制器增加启动磁盘至少33GiB的余量检查，保留运行期32GiB线；补充中断case退出元数据及显式--neighborhood-only接续入口。不改C++模拟器、模型配置、ROI、布局或预热定义。新目录neighborhood-recovery-r1硬链接复用已通过baseline及同SHA程序/配置，逐项验hash；新owner源码SHA`09da7b82385cf0d601259ca62e99d195432e28f11bea8dd865b3146e272ffba0`，formal invocation为`462c3a1ad4804106b2478ba5cd407cb0`。
 
 重试仅运行开启版一个case，仍单CPU100%、CPU6、LimitAS128GiB/零swap/原宿主保留线；从相同完整预热起点运行，不把部分前缀拼成性能结果。baseline周期29,471,587及其输出保持原样，最终配对须待新开启版完整验收。该修复针对实际磁盘保护失败，不是无条件自动重试，也没有将旧已通过项重新执行。
+
+
+## 同日追加：最终完整配对通过
+
+仅重试中断的neighborhood项后，baseline与neighborhood均完成原27,121,567条退休，测量8,094,371条/476,160条PIM；全部翻译/数据请求返回平衡、MMU资源归零，相同布局SHA和8/16资源通过。使用原validate_case再次独立复核两项，原baseline输出SHA保持不变。
+
+**本次正式加速比为1.008911906×，测量周期减少0.883319%。** 分母仅为本次新baseline，结果范围为四级、原32B layer-001/warm1单ROI，不能外推全部层、全模型或五级配置。
+
+|测量窗口指标|baseline|neighborhood|
+|---|---:|---:|
+|测量周期|29,471,587|29,211,259|
+|实际walker启动|243,746|161,524|
+|逻辑PTE读取|244,770|162,081|
+|MMU cacheline事务|165,681|162,081|
+|LLC的PTE miss|29,899|29,899|
+|总DRAM读请求（CPU＋PTE）|68,701|68,701|
+|ROB头部translation周期|1,392,883|1,165,381|
+
+neighborhood测量期扫描248,564项，更新83,911项，其中叶层完成82,222、非叶推进1,689；各自读取自己的PTE。全程候选峰值7，与L1 MSHR8下至多7个其他候选的边界一致，不是额外的16项GPU buffer。
+
+少启动walker、逻辑PTE数量、MMU line事务、LLC miss和DRAM读分别列出，不能互相替代。原基线已有活动walk同line合并；全部DRAM请求还包括CPU数据，不能当作单独PTE DRAM统计。queue-wait样本数随实际walker启动减少而变化，不将其均值直接当作所有原请求等待改善的证明；满walker周期也不等于CPU停顿。slot_stalls未独立实现采样，不用其0值推断没有反压。
+
+同一开启版重试前后的0/10M/20M退休前缀，模拟周期和状态逐项一致。C++程序与模型/输入未改，修复仅涉及空间和控制器；首次磁盘保护中断仍保留，合计3次模拟器启动、2个有效配置结果、1次中断，没有重跑已通过baseline。
+
+成功重试的资源采样2,328次，最低MemAvailable39,281,696,768字节、磁盘35,544,907,776字节、最大cgroup memory16,334,155,776字节；两个有效case的RSS峰值16,773,267,456字节。首次失败的31.91GiB磁盘低点单独保留，未混写成整次运行始终高于32GiB。重试完成后现场service inactive/MainPID0，无继续运行的本次simulator。
+
+完整结果在reports/neighborhood-speedup-20261111/RESULTS.json、evidence/final.json及SHA256SUMS.txt；失败在formal-v1-closed.json。原型小gate、正式单ROI与历史合成结果保持独立。PIM数据供给等模型假设仍按本记录前文，未加入压缩、预取、Oracle或改变资源定义以追求正收益。
+
+流量解释：walker启动减少82,222次，恰与邻域叶层直接完成82,222次对应；逻辑PTE读取减少82,689次。原baseline已有79,089次活动walk的同物理line合并，因此后端事务实际仅减少3,600次（约2.17%），而非减少8万次DRAM访问。LLC的PTE miss仍29,899，总DRAM读仍68,701，较大的逻辑请求削减没有转化为同等内存流量或总周期削减。此结论来自该完整配对的计数关系，不凭walker满槽或位置缓存命中率单独判定瓶颈。

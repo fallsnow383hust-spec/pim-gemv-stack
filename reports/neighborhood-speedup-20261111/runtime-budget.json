@@ -1,0 +1,20 @@
+{
+  "active_services": {
+    "pim-neighborhood-speedup-build-20261111-v1": "ActiveState=inactive\nInvocationID=\nMainPID=0\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\nMemorySwapMax=infinity\nLimitAS=infinity\n",
+    "pim-neighborhood-speedup-formal-20261111-v1": "ActiveState=active\nInvocationID=99e251453135488bba836d0006b51320\nMainPID=1427473\nCPUQuotaPerSecUSec=1s\nMemoryMax=infinity\nMemorySwapMax=0\nLimitAS=137438953472\n"
+  },
+  "state_at_capture": {
+    "status": "running",
+    "case": "neighborhood",
+    "pid": 1428074,
+    "identity": {
+      "pid": 1428074,
+      "start_ticks": 259402045,
+      "pgid": 1428074,
+      "sid": 1428074,
+      "command": "",
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-neighborhood-speedup-formal-20261111-v1.service\n"
+    },
+    "started": 1794383216.6464071
+  }
+}

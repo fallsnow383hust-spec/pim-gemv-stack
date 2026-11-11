@@ -2,9 +2,9 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
-## 2026-11-11 — neighborhood-aware32B baseline通过，接续磁盘保护中断项
+## 2026-11-11 — neighborhood-aware32B正式配对完成：1.008912×
 
-8/16 MSHR原layer-001 warm1 baseline为29,471,587周期；开启版在磁盘低于32GiB时受保护中断，原证据保留。增加余量后仅接续该项，同程序/配置/输入，正式加速比待完整验收。[实现、失败及接续记录](docs/change-log/2026-11-11-neighborhood-speedup.md)
+当前8/16 MSHR、同程序/布局/原layer-001 warm1，baseline 29,471,587周期、开启版29,211,259周期，周期减少0.8833%。保留磁盘保护中断，仅重试失败项，2个有效配置结果通过；限定本单ROI。[结果、证据和边界](docs/change-log/2026-11-11-neighborhood-speedup.md)
 
 ## 2026-11-11 — 服务器原生MMU配置现场核验
 

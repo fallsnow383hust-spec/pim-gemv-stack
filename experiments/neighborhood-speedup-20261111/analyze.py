@@ -5,6 +5,8 @@ ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'reports/neighborhood-speedup-
 sys.path.insert(0,str(ROOT/'reports/four-route-resume-20261108/thirtytwo'))
 from validate_case import validate
 evidence=json.loads((OUT/'evidence/final.json').read_text());files=evidence['json_files'];formal=files['formal-result.json'];assert formal['accepted']
+prior=json.loads((OUT/'evidence/formal-v1-closed.json').read_text())
+assert evidence['pim_ooo_sha256']==files['build-result.json']['binary']['sha256']
 settings=json.loads((OUT/'settings.json').read_text());job=json.loads((OUT/'job.json').read_text());rows=[]
 for mode in ['baseline','neighborhood']:
  output=files['formal-'+mode+'/output.json'];s=output['summary'];m=s['measurement']
@@ -12,6 +14,7 @@ for mode in ['baseline','neighborhood']:
  assert s['mmu_final_occupancy']==[0]*5
  assert s['neighborhood']['enabled']==(mode=='neighborhood')
  assert m['cycles']==next(row['metrics']['cycles'] for row in formal['cases'] if row['name']==mode)
+ assert evidence['json_sha256']['formal-'+mode+'/output.json']==next(row['output_sha256'] for row in formal['cases'] if row['name']==mode)
  hierarchy=m['memory_hierarchy'];mmu=m['mmu']
  row=dict(mode=mode,cycles=m['cycles'],retired=m['retired'],pim=m['pim_instructions'],
   walker_starts=mmu['walks'],logical_pte_reads=mmu['pte_references'],mmu_line_transactions=mmu['memory_transactions'],
@@ -26,8 +29,14 @@ for mode in ['baseline','neighborhood']:
   validated_existing_accounting=metrics)
  rows.append(row)
 b,n=rows;speedup=b['cycles']/n['cycles'];reduction=(b['cycles']-n['cycles'])/b['cycles'];assert speedup==formal['speedup']
+def progress(log):return [json.loads(line.split(' ',1)[1]) for line in log.splitlines() if line.startswith('STAGE511_PROGRESS ')]
+old_progress=progress(prior['logs']['formal-neighborhood/sim.log'])
+new_progress=progress(evidence['logs']['formal-neighborhood/sim.log'])
+assert old_progress and new_progress[:len(old_progress)]==old_progress,'recovery changed deterministic simulated-prefix behavior'
 result=dict(accepted=True,scope='ChampSim four-level original 32B layer-001/warm1 only; shared CPU/PIM neighborhood; no whole-model extrapolation',
  formal_experiments=2,baseline_cycles=b['cycles'],neighborhood_cycles=n['cycles'],speedup=speedup,cycle_reduction_fraction=reduction,
+ simulator_launches=3,interrupted_attempts=1,retained_baseline=True,recovery_prefix_matches=old_progress,
+ prior_interruption={k:v for k,v in prior['json_files']['formal-result.json'].items() if k in ['accepted','error','seconds','resources']},
  resources=dict(l1_dtlb_mshrs=8,stlb_mshrs=16,ptw_pending=4,walkers=4,scan_width=1,scan_latency=1),
  input_plain_sha256=files['input-receipt.json']['plain_sha256'],binary=files['build-result.json']['binary'],
  layout_sha256=settings['expected_layout_sha256'],measurement_instructions=8094371,measurement_pim=476160,

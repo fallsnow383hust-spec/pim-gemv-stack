@@ -1,0 +1,322 @@
+{
+  "accepted": true,
+  "scope": "ChampSim four-level original 32B layer-001/warm1 only; shared CPU/PIM neighborhood; no whole-model extrapolation",
+  "formal_experiments": 2,
+  "baseline_cycles": 29471587,
+  "neighborhood_cycles": 29211259,
+  "speedup": 1.0089119061934304,
+  "cycle_reduction_fraction": 0.008833185671338296,
+  "simulator_launches": 3,
+  "interrupted_attempts": 1,
+  "retained_baseline": true,
+  "recovery_prefix_matches": [
+    {
+      "cycles": 0,
+      "fed": 8,
+      "measuring": false,
+      "retired": 0
+    },
+    {
+      "cycles": 37019809,
+      "fed": 10000009,
+      "measuring": false,
+      "retired": 9999617
+    },
+    {
+      "cycles": 81739729,
+      "fed": 20000010,
+      "measuring": true,
+      "retired": 19999934
+    }
+  ],
+  "prior_interruption": {
+    "accepted": false,
+    "error": "AssertionError('host reserve or swap guard')",
+    "seconds": 2256.4794981479645,
+    "resources": {
+      "samples": 4508,
+      "minimum_mem_available": 40834359296,
+      "minimum_disk_free": 34264653824,
+      "maximum_cgroup_memory": 16811651072
+    }
+  },
+  "resources": {
+    "l1_dtlb_mshrs": 8,
+    "stlb_mshrs": 16,
+    "ptw_pending": 4,
+    "walkers": 4,
+    "scan_width": 1,
+    "scan_latency": 1
+  },
+  "input_plain_sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+  "binary": {
+    "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-speedup-20261111-v1/pim_ooo",
+    "bytes": 2686736,
+    "sha256": "42366a1acebc5a99e9d63ae087e129c6f7543154bb400f561c64791df4013738"
+  },
+  "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+  "measurement_instructions": 8094371,
+  "measurement_pim": 476160,
+  "warmup_instructions": 19027196,
+  "rows": [
+    {
+      "mode": "baseline",
+      "cycles": 29471587,
+      "retired": 8094371,
+      "pim": 476160,
+      "walker_starts": 243746,
+      "logical_pte_reads": 244770,
+      "mmu_line_transactions": 165681,
+      "active_walk_line_merges": 79089,
+      "pte_llc_misses": 29899,
+      "total_dram_read_requests": 68701,
+      "walker_occupancy_sum": 9374411,
+      "mean_active_walkers": 0.318083006524216,
+      "walker_busy_cycles": 2614253,
+      "walker_saturated_cycles": 2083236,
+      "ptw_queue_wait": {
+        "avg": 29.492044997661502,
+        "count": 243746,
+        "max": 396,
+        "p50": 0,
+        "p95": 125,
+        "sum": 7188568
+      },
+      "pte_memory_full_cycles": 0,
+      "l1_mshr_full_cycles": 12674315,
+      "stlb_mshr_full_cycles": 0,
+      "translation_head_cycles": 1392883,
+      "cycle_partition": {
+        "data_memory": 3523572,
+        "execution_or_completion": 319776,
+        "front_end_or_empty": 86166,
+        "pim_compute": 17177099,
+        "pim_cpu_merge": 1151197,
+        "pim_group_queue": 184983,
+        "pim_return_transfer": 2835858,
+        "queue_or_issue": 292106,
+        "rename_or_schedule": 29050,
+        "retirement_progress": 2478897,
+        "translation": 1392883
+      },
+      "neighborhood": {
+        "candidates": 0,
+        "enabled": false,
+        "faults": 0,
+        "leaf_completions": 0,
+        "levels_advanced": 0,
+        "line_events": 0,
+        "nonleaf_updates": 0,
+        "resumed_walks": 0,
+        "scan_cycles": 0,
+        "scan_latency": 1,
+        "scan_width": 1,
+        "scanned": 0,
+        "slot_stalls": 0,
+        "updates": 0,
+        "updates_by_level": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "walker_holds": 0
+      },
+      "neighborhood_whole_run_peaks": {
+        "candidates_peak": 0,
+        "scan_jobs_peak": 0
+      },
+      "validated_existing_accounting": {
+        "model": "qwen32b",
+        "unit": "layer-001",
+        "warmup_layers": 1,
+        "case": "baseline",
+        "cycles": 29471587,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2746499874608042,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 242741,
+        "walk_cycles": 9348466,
+        "mean_walk_cycles": 38.51210137554018,
+        "merged_pim_waiters": 308341,
+        "merged_pim_walk_path": 187292,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 12325444,
+        "pim_l1_tag_misses_mpki": 1522.7179480653901,
+        "pim_l1_effective_misses": 12325444,
+        "pim_l1_effective_misses_mpki": 1522.7179480653901,
+        "pim_stlb_tag_misses": 242741,
+        "pim_stlb_tag_misses_mpki": 29.98886510143901,
+        "pim_stlb_effective_misses": 242741,
+        "pim_stlb_effective_misses_mpki": 29.98886510143901,
+        "pte_references": {
+          "dram": 70876,
+          "l1d": 172751,
+          "l2": 22,
+          "legacy_timer_oracle": 0,
+          "llc": 20,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29818,
+          "l1d": 134760,
+          "l2": 9,
+          "legacy_timer_oracle": 0,
+          "llc": 8,
+          "unattributed_or_fixed_backing": 0
+        }
+      }
+    },
+    {
+      "mode": "neighborhood",
+      "cycles": 29211259,
+      "retired": 8094371,
+      "pim": 476160,
+      "walker_starts": 161524,
+      "logical_pte_reads": 162081,
+      "mmu_line_transactions": 162081,
+      "active_walk_line_merges": 0,
+      "pte_llc_misses": 29899,
+      "total_dram_read_requests": 68701,
+      "walker_occupancy_sum": 5197231,
+      "mean_active_walkers": 0.17791876070798593,
+      "walker_busy_cycles": 2350634,
+      "walker_saturated_cycles": 331441,
+      "ptw_queue_wait": {
+        "avg": 5.8647074119016365,
+        "count": 161524,
+        "max": 373,
+        "p50": 0,
+        "p95": 18,
+        "sum": 947291
+      },
+      "pte_memory_full_cycles": 13334,
+      "l1_mshr_full_cycles": 12387907,
+      "stlb_mshr_full_cycles": 0,
+      "translation_head_cycles": 1165381,
+      "cycle_partition": {
+        "data_memory": 3526447,
+        "execution_or_completion": 319887,
+        "front_end_or_empty": 86169,
+        "pim_compute": 17602103,
+        "pim_cpu_merge": 1009335,
+        "pim_group_queue": 225121,
+        "pim_merge_queue": 10,
+        "pim_return_transfer": 2498399,
+        "queue_or_issue": 292229,
+        "rename_or_schedule": 29050,
+        "retirement_progress": 2457128,
+        "translation": 1165381
+      },
+      "neighborhood": {
+        "candidates": 248564,
+        "enabled": true,
+        "faults": 0,
+        "leaf_completions": 82222,
+        "levels_advanced": 330769,
+        "line_events": 162081,
+        "nonleaf_updates": 1689,
+        "resumed_walks": 627,
+        "scan_cycles": 248564,
+        "scan_latency": 1,
+        "scan_width": 1,
+        "scanned": 248564,
+        "slot_stalls": 0,
+        "updates": 83911,
+        "updates_by_level": [
+          82222,
+          1655,
+          25,
+          9
+        ],
+        "walker_holds": 5884862
+      },
+      "neighborhood_whole_run_peaks": {
+        "candidates_peak": 7,
+        "scan_jobs_peak": 3
+      },
+      "validated_existing_accounting": {
+        "model": "qwen32b",
+        "unit": "layer-001",
+        "warmup_layers": 1,
+        "case": "baseline",
+        "cycles": 29211259,
+        "retired": 8094371,
+        "pim_instructions": 476160,
+        "ipc": 0.2770976423850817,
+        "layout_sha256": "094768688022f3cbd18efc5ca4e142772113938bfe0eb44668a21be1383c6f81",
+        "pim_translation_requests": 15721856,
+        "cpu_translation_requests": 1095389,
+        "independent_pim_walks": 160519,
+        "walk_cycles": 5171624,
+        "mean_walk_cycles": 32.21814240058809,
+        "merged_pim_waiters": 296248,
+        "merged_pim_walk_path": 184112,
+        "prefetch_issued": 0,
+        "prefetch_outcomes": {
+          "cancelled": 0,
+          "evicted": 0,
+          "fault": 0,
+          "late": 0,
+          "not_admitted": 0,
+          "redundant": 0,
+          "resident": 0,
+          "timely": 0
+        },
+        "prefetch_completed_walks": 0,
+        "pim_l1_tag_misses": 12346278,
+        "pim_l1_tag_misses_mpki": 1525.2918355237239,
+        "pim_l1_effective_misses": 12346278,
+        "pim_l1_effective_misses_mpki": 1525.2918355237239,
+        "pim_stlb_tag_misses": 242741,
+        "pim_stlb_tag_misses_mpki": 29.98886510143901,
+        "pim_stlb_effective_misses": 242741,
+        "pim_stlb_effective_misses_mpki": 29.98886510143901,
+        "pte_references": {
+          "dram": 29818,
+          "l1d": 131158,
+          "l2": 9,
+          "legacy_timer_oracle": 0,
+          "llc": 8,
+          "unattributed_or_fixed_backing": 0
+        },
+        "pte_transactions": {
+          "dram": 29818,
+          "l1d": 131158,
+          "l2": 9,
+          "legacy_timer_oracle": 0,
+          "llc": 8,
+          "unattributed_or_fixed_backing": 0
+        }
+      }
+    }
+  ],
+  "host_resources": {
+    "samples": 2328,
+    "minimum_mem_available": 39281696768,
+    "minimum_disk_free": 35544907776,
+    "maximum_cgroup_memory": 16334155776
+  },
+  "limits": [
+    "matrix/vector data supply remains the established idealized PIM model",
+    "MMU line transactions and LLC PTE misses are not interchangeable with DRAM reads",
+    "queue wait samples count actual walker allocations; follower bypass changes that cohort",
+    "walker_occupancy_sum includes the model walker lifetime; not a native demand-load-only PMU event",
+    "slot_stalls has no independent instrumentation in the prototype; use pte_memory_full_cycles",
+    "candidate peaks are whole-run peaks, not differenced measurement peaks"
+  ]
+}

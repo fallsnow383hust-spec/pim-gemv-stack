@@ -1,0 +1,142 @@
+{
+  "time": 1794383353.4777362,
+  "build-result.json": {
+    "scope": "ChampSim runner integration gates, not formal ROI",
+    "binary": {
+      "path": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/neighborhood-speedup-20261111-v1/pim_ooo",
+      "bytes": 2686736,
+      "sha256": "42366a1acebc5a99e9d63ae087e129c6f7543154bb400f561c64791df4013738"
+    },
+    "accepted": true,
+    "gate_cycles": [
+      68880,
+      67719
+    ],
+    "gate_neighborhood": {
+      "candidates": 751,
+      "candidates_peak": 7,
+      "enabled": true,
+      "faults": 0,
+      "leaf_completions": 316,
+      "levels_advanced": 1279,
+      "line_events": 343,
+      "nonleaf_updates": 27,
+      "resumed_walks": 5,
+      "scan_cycles": 751,
+      "scan_jobs_peak": 3,
+      "scan_latency": 1,
+      "scan_width": 1,
+      "scanned": 751,
+      "slot_stalls": 0,
+      "updates": 343,
+      "updates_by_level": [
+        316,
+        13,
+        7,
+        7
+      ],
+      "walker_holds": 22817
+    },
+    "seconds": 41.60047459602356
+  },
+  "formal-state.json": {
+    "status": "running",
+    "case": "neighborhood",
+    "pid": 1428074,
+    "identity": {
+      "pid": 1428074,
+      "start_ticks": 259402045,
+      "pgid": 1428074,
+      "sid": 1428074,
+      "command": "",
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-neighborhood-speedup-formal-20261111-v1.service\n"
+    },
+    "started": 1794383216.6464071
+  },
+  "formal-result.json": {
+    "scope": "original 32B layer-001/warm1, four levels, MSHR8/16; fresh matched baseline",
+    "cases": [
+      {
+        "name": "baseline",
+        "started": 1794382032.3329241,
+        "binary_sha256": "42366a1acebc5a99e9d63ae087e129c6f7543154bb400f561c64791df4013738",
+        "returncode": 0,
+        "seconds": 1184.3059375286102,
+        "peak_rss": 16773267456,
+        "output_sha256": "48c01e749a2cb2c32fac0907c6e7360a90fa703f2b4869103eff716ec71a0fa7",
+        "accepted": true,
+        "cycles": 29471587
+      },
+      {
+        "name": "neighborhood",
+        "started": 1794383216.6464071,
+        "binary_sha256": "42366a1acebc5a99e9d63ae087e129c6f7543154bb400f561c64791df4013738",
+        "cycles": null
+      }
+    ]
+  },
+  "service": "ActiveState=inactive\nMainPID=0\n",
+  "recent_logs": {
+    "formal-neighborhood/sim.log": [
+      "STAGE511_PROGRESS {\"cycles\":0,\"fed\":8,\"measuring\":false,\"retired\":0}"
+    ],
+    "formal-baseline/sim.log": [
+      "STAGE511_PROGRESS {\"cycles\":37373362,\"fed\":10000009,\"measuring\":false,\"retired\":9999617}",
+      "STAGE511_PROGRESS {\"cycles\":82573619,\"fed\":20000010,\"measuring\":true,\"retired\":19999934}"
+    ]
+  },
+  "live_process": {
+    "pid": 1428074,
+    "start_ticks": 259402045,
+    "cpu_ticks": 13661,
+    "memory_lines": [
+      "VmRSS:\t10426580 kB",
+      "VmSwap:\t       0 kB"
+    ],
+    "compressed_input_read_bytes": 70254592
+  },
+  "formal_service": "ActiveState=active\nMainPID=1427473\nCPUQuotaPerSecUSec=1s\nMemorySwapMax=0\nLimitAS=137438953472\n",
+  "legacy_32b_peak_rss": 16961802240,
+  "input-progress.json": {
+    "emitted": 27000000,
+    "seconds": 107.03404426574707,
+    "compressed_bytes": 592893790,
+    "attempt": "resume-r2"
+  },
+  "input-receipt.json": {
+    "accepted": true,
+    "job": {
+      "name": "layer-001-warm1",
+      "unit": "layer-001",
+      "case": "baseline",
+      "begin": 535946479,
+      "end": 544040850,
+      "warmup_begin": 516919283,
+      "warmup_layers": 1,
+      "expected_pim": 476160,
+      "producer_result": "producer.json"
+    },
+    "emitted": 27121568,
+    "counts": {
+      "warm_cpu": 17790716,
+      "warm_pim": 1236480,
+      "measured_cpu": 7618211,
+      "measured_pim": 476160,
+      "lookahead": 1
+    },
+    "plain_bytes": 9873304803,
+    "plain_sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+    "compressed_bytes": 595440594,
+    "compressed_sha256": "b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa",
+    "seconds": 108.37094187736511,
+    "original_inputs_rehashed": false,
+    "gzip_members": 2,
+    "preparation_failure_preserved": true,
+    "new_derived_input_cap_bytes": 805306368
+  },
+  "input-failure.json": {
+    "error": "AssertionError()",
+    "emitted": 19000000,
+    "seconds": 170.52134823799133
+  }
+}

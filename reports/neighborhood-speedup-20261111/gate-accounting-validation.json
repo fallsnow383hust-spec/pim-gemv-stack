@@ -1,0 +1,113 @@
+{
+  "accepted": true,
+  "results": {
+    "baseline": {
+      "model": "qwen32b",
+      "unit": "gate-real-prefix",
+      "warmup_layers": 0,
+      "case": "baseline",
+      "cycles": 62287,
+      "retired": 15872,
+      "pim_instructions": 1235,
+      "ipc": 0.2548204280186877,
+      "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+      "pim_translation_requests": 40775,
+      "cpu_translation_requests": 626,
+      "independent_pim_walks": 451,
+      "walk_cycles": 14291,
+      "mean_walk_cycles": 31.687361419068736,
+      "merged_pim_waiters": 737,
+      "merged_pim_walk_path": 336,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 33687,
+      "pim_l1_tag_misses_mpki": 2122.4168346774195,
+      "pim_l1_effective_misses": 33687,
+      "pim_l1_effective_misses_mpki": 2122.4168346774195,
+      "pim_stlb_tag_misses": 451,
+      "pim_stlb_tag_misses_mpki": 28.414818548387096,
+      "pim_stlb_effective_misses": 451,
+      "pim_stlb_effective_misses_mpki": 28.414818548387096,
+      "pte_references": {
+        "dram": 119,
+        "l1d": 336,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 40,
+        "l1d": 221,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      }
+    },
+    "neighborhood": {
+      "model": "qwen32b",
+      "unit": "gate-real-prefix",
+      "warmup_layers": 0,
+      "case": "baseline",
+      "cycles": 61877,
+      "retired": 15872,
+      "pim_instructions": 1235,
+      "ipc": 0.25650888052103366,
+      "layout_sha256": "a0950e061997c1b6a7b04b82c225558ecab3cf0aa65f9d92490c72516b1f2454",
+      "pim_translation_requests": 40775,
+      "cpu_translation_requests": 626,
+      "independent_pim_walks": 246,
+      "walk_cycles": 6609,
+      "mean_walk_cycles": 26.865853658536587,
+      "merged_pim_waiters": 737,
+      "merged_pim_walk_path": 336,
+      "prefetch_issued": 0,
+      "prefetch_outcomes": {
+        "cancelled": 0,
+        "evicted": 0,
+        "fault": 0,
+        "late": 0,
+        "not_admitted": 0,
+        "redundant": 0,
+        "resident": 0,
+        "timely": 0
+      },
+      "prefetch_completed_walks": 0,
+      "pim_l1_tag_misses": 33689,
+      "pim_l1_tag_misses_mpki": 2122.5428427419356,
+      "pim_l1_effective_misses": 33689,
+      "pim_l1_effective_misses_mpki": 2122.5428427419356,
+      "pim_stlb_tag_misses": 451,
+      "pim_stlb_tag_misses_mpki": 28.414818548387096,
+      "pim_stlb_effective_misses": 451,
+      "pim_stlb_effective_misses_mpki": 28.414818548387096,
+      "pte_references": {
+        "dram": 40,
+        "l1d": 207,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      },
+      "pte_transactions": {
+        "dram": 40,
+        "l1d": 207,
+        "l2": 0,
+        "legacy_timer_oracle": 0,
+        "llc": 0,
+        "unattributed_or_fixed_backing": 0
+      }
+    }
+  }
+}
