@@ -13,3 +13,23 @@
 正式合同SHA256 `b4ebeeeac9c0befbc64287a259e630c6ecf8e8bf3381c702755d968b91adc8f1`，series `g6-pwc-leaf-20261112-v1`，按2lane先跑baseline与pwc_release，再跑handoff，不扩大原最多3lane上限。现场发现其他用户gem5.fast负载，不操作其任务；主机保留线不变。初步旧preflight只筛选本项目gem5.opt，其无进程结论不能外推整台服务器。
 
 首两项实际config.ini已核验26项profile及3项设计开关，full_system=false、page_levels=4、L1压缩及其他Oracle关闭，输入/布局/原ROI不变。新Oracle并未提前绕过walker入口：仍先取得walker再查PWC，命中最深非叶位置时才交接给L2。正式任务现场有持续退休进度，目前尚未形成完整结果。源码及门控已普通push至`codex/pwc-leaf-release-20261112`，结果完成后追加复核及最终发布版本。
+
+## 首对结果（第三项对照待收尾）
+
+baseline与新Oracle各正式运行一次并通过worker验收，28,513,391→27,629,879周期，1.031976687×，周期减少3.0985862%。同ROI内walker平均持有45.453→2.923周期，容量等待事件8,195,203→98,068；PTE逻辑读244,793→244,766近似不变，cache拒收2,920→4,464。该结果支持提前释放能缓解walker等待，但总周期收益约3.10%，不能将阻塞事件减少直接当作CPU stall减少。handoff对照仍在运行，完整独立复核与最终发布随后追加，首对不重跑。
+
+## 最终独立复核与资源中断
+
+核心baseline/Oracle两项完整通过独立复核，**1.031976687×、周期减少3.0985862%**。两项都完整退休原27,121,567逻辑/28,201,694 uop/1,712,640 PIM、测量476,160 PIM，原布局15,652,692数据页/30,669页表页不变，正常退出/drain，提交/PTE/末级交接守恒，无非取消翻译错误或剩余请求。三个已启动项的实际26项MMU profile及3项设计开关均匹配。
+
+额外handoff在预热约16,300,000条逻辑退休时，因外部负载持续增长导致主机可用内存低于32GiB，owner触发`host_reserve_below_32GiB`停止。计划3项、有效2项、资源中断1项；未到测量ROI，不计加速比，未自动重跑或提高上限。原owner active字段留有被停止unit的旧名称；现场进程及systemd均确认本项目已无模拟进程。服务器另存独立`reviews/g6-pwc-leaf-20261112-v1/REVIEWED_STATUS.json`，不改原合同/输出/owner。历史handoff 1.032328×仅作上一批参考，不冒充本批新结果；资格集合不同，不能归因两者约0.034%的周期差。
+
+为保留内存余量，重新验证归档后仅回收旧FS及stride两份非运行debug ELF的tmpfs副本，共2,012,711,768B，原compact运行二进制和实验输出均保留，本地gzip可恢复且SHA已核验。外部负载增长仍触发控制保护；没有操作其他用户任务，归档结束也未恢复控制。归档本体不上传GitHub，仅保存小型收据。
+
+[完整报告](../../reports/pwc-leaf-oracle-20261112/REPORT.md)与[分析JSON](../../reports/pwc-leaf-oracle-20261112/RESULTS.json)已本地保存；独立仓库保留全部小型原始证据、首轮协议验证器KeyError、修正和控制中断。212项有效门控中30项逐项核对复用，13项本地单元测试通过。结论限SE trace/O3研究MMU、理想PIM操作数和该32B单ROI，不外推官方原生MMU、FS或整模型。旧结果完整保留，没有重新扫描/hash大型输入写日志。
+
+## 发布
+
+独立实验仓库分支`codex/pwc-leaf-release-20261112`，最终记录提交`a02f14000e929931f7642f2615cb10cf8f12312e`，普通push后独立核对远端一致。[源码、结果与完整日志](https://github.com/fallsnow383hust-spec/pim-gemv-gem5/blob/a02f14000e929931f7642f2615cb10cf8f12312e/docs/change-log/2026-11-12-pwc-leaf-release-oracle.md)。运行时仍为冻结的`3b2e794`源码及前述二进制，最终提交增加分析/日志/证据，不重编译或重跑性能。
+
+Windows最后一次直连GitHub暂时失败；改用临时SSH转发完成普通Git HTTPS推送与远端核验，凭据留本机，结束后关闭转发，没有修改全局网络配置。根项目通过隔离的`codex/gem5-pwc-leaf-oracle-20261112`分支只发布本次索引/日志及三个精简报告文件，不带主工作区其他改动或大型归档。
