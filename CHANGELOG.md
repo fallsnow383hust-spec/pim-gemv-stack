@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-12 — gem5自然PWC末级命中提前释放walker Oracle
+
+新增默认关闭通路：自然PWC命中且仅剩末级即释放walker，原L2承接发起/重试/返回，保留真实计时PTE访存。212项有效门控通过，按2lane运行四级8/16原32B单ROI的baseline、新Oracle和既有handoff三项。[定义、实现、验收与结果](docs/change-log/2026-11-12-gem5-pwc-leaf-oracle.md)
+
 ## 2026-11-12 — gem5 L1 stride压缩＋L2末级交接四组完成
 
 同一32B原ROI：仅压缩1.017379×、仅交接1.032328×、组合1.073750×（周期减6.8684%）。176项门控及四项独立复核，原Cancelled误拒收记录保留、无重跑；同时报告状态成本与cache压力。SE/单ROI/非等面积，当前无模拟进程。[实现、结果和复核](docs/change-log/2026-11-12-gem5-stride-leaf.md)
