@@ -1,0 +1,36 @@
+name: Four-level ChampSim instruction translation
+on:
+  push:
+    branches: [codex/champsim-itlb-4level-20261113]
+    paths:
+      - 'experiments/champsim-itlb-4level-20261113/**'
+      - 'configs/champsim_mmu_4level_itlb_8_16.cfg'
+      - '.github/workflows/champsim-itlb-four-level.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run MMU unit and regression tests
+        run: bash experiments/champsim-itlb-4level-20261113/qualify.sh mmu
+      - name: Restore pinned simulator sources and headers
+        run: |
+          python3 experiments/champsim-itlb-4level-20261113/restore_core.py --output "$RUNNER_TEMP/champsim-core"
+          git clone -q --branch 12.1.0 --depth 1 https://github.com/fmtlib/fmt.git "$RUNNER_TEMP/fmt"
+          git clone -q --branch v3.12.0 --depth 1 https://github.com/nlohmann/json.git "$RUNNER_TEMP/json"
+          mkdir -p "$RUNNER_TEMP/headers"
+          ln -s "$RUNNER_TEMP/fmt/include/fmt" "$RUNNER_TEMP/headers/fmt"
+          ln -s "$RUNNER_TEMP/json/single_include/nlohmann" "$RUNNER_TEMP/headers/nlohmann"
+      - name: Build four-level simulator
+        run: |
+          if ! python3 experiments/champsim-itlb-4level-20261113/build.py --champsim "$RUNNER_TEMP/champsim-core" --include "$RUNNER_TEMP/headers" --build "$RUNNER_TEMP/build-itlb" --jobs 2; then
+            grep -n -E 'error:|fatal:' "$RUNNER_TEMP"/build-itlb/*.log | head -60
+            exit 1
+          fi
+      - name: Run O3, layout, and mixed fetch tests
+        run: bash experiments/champsim-itlb-4level-20261113/qualify.sh frontend

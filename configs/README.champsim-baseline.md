@@ -1,5 +1,7 @@
 # 后续ChampSim基线参考
 
+2026-11-13 起，新实验采用[四级取指与数据共享 STLB 配置](champsim_mmu_4level_itlb_8_16.cfg)和[对应 runner](../experiments/champsim-itlb-4level-20261113/README.md)。ITLB 为 128 项、8 路、1 周期、4 项 MSHR，独立查询端口每周期接受 1 项。DTLB 保持 64 项和 8 项 MSHR。两侧共用 STLB 的 16 项 MSHR 及 4 个 walker。同页订阅还要匹配 ASID。PIM 计算在内存侧完成。性能对照需要匹配代码页布局、取指方式和 ROI。下文记录此前数据侧基线。
+
 2026-11-11用户更新：后续机制讨论和新实验默认采用较新的资源配置。入口为[champsim_mmu_baseline_current.json](champsim_mmu_baseline_current.json)。
 
 |资源|当前参考|
@@ -17,6 +19,6 @@
 
 通用四级JSON `xeon6_mmu_baseline.json`的数据侧两级MSHR也已更新为8/16，保持ITLB MSHR及其他既有字段。库的`Config{}`默认值、冻结source/reference和历史测试仍可能保留4/4；新增baseline应显式加载当前cfg，不能从这些兼容默认值猜测当前实验基线。较旧公开Stage2传输器/库版本是否支持该cfg仍须按相应版本核验。
 
-在当前接入ChampSim的MMU中，L1与STLB MSHR均持有至翻译完成，因此STLB阶段不同VPN操作总数的配置上界为min(8,16)=8。4个walker活跃时最多另有4个未启动操作；CL保留1个leader时最多另有7个候选，可分布在pending queue和队外等待入队记录中。上述上界不等于实测占用，不据此预判L1/STLB MSHR或walker是实际瓶颈。
+在此前仅数据侧接入的配置中，L1与STLB MSHR均持有至翻译完成，因而来自数据侧、到达STLB的不同VPN操作数上界为min(8,16)=8。该推导不覆盖取指侧。新配置另有4项ITLB MSHR；在普通需求路径上，I/D两侧到达共享STLB的不同未完成页数上界为min(4+8,16)=12，同页合并、端口和其他资源都会影响实际占用。不能用配置上限推定瓶颈。
 
 旧4/4以及16/16/1专项微测试和旧正式结果保留原定义；不用于计算8/16新基线的加速比。旧五级本来就是8/16，配置相同仍不自动证明其源码版本、布局、输入和窗口与未来机制实验可直接比较。每项新对照须同时匹配这些条件。本次更新不启动、恢复或补跑正式实验，不修改宿主资源上限。

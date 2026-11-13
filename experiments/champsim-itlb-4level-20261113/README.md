@@ -1,0 +1,9 @@
+# Four-level ChampSim instruction and data translation
+
+Use the project O3 runner with `configs/champsim_mmu_4level_itlb_8_16.cfg`. The frozen November 11 runner is a data-translation-only control. The new sources override the identically named files under `reports/neighborhood-speedup-20261111/source/native`; unchanged sources are staged by `build.py`. The new binary is compiled for four levels.
+
+Real O3 instruction-line requests go through a private 128-entry, eight-way ITLB (one-cycle lookup, one lookup/cycle, four MSHRs). The DTLB retains eight MSHRs. Both consult the same STLB (one lookup/cycle, 16 MSHRs), four-entry walk queue, four walkers and shared timed page-table-read path. Distinct address spaces do not merge. Data/execute access semantics remain those of the static trace model, not an operating-system MMU. Translation gates instruction availability; instruction-byte fetch latency and internal PIM array operand timing are outside this change.
+
+The code-page inventory is collected before measurement from instruction PCs (or declared by the trace header). Existing data mapping is preserved and code-only pages are appended; the same mapping is used by both sides. Record the layout manifest, binary, cfg, warmup and ROI for every comparison. The old 32B results remain historical.
+
+For a Linux qualification run, set `RUNNER_TEMP` to a scratch directory, then run `bash qualify.sh mmu`. Restore and hash-check the pinned public ChampSim source with `python3 restore_core.py --output DIR`; build with `python3 build.py --champsim DIR --include HEADERS --build "$RUNNER_TEMP/build-itlb" --jobs 2`. HEADERS contains fmt 12.1.0 and nlohmann/json 3.12.0; linking requires zlib and liblzma. Then run `bash qualify.sh frontend`. The branch-specific workflow runs these small gates, with no model or 32B trace.

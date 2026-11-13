@@ -1,8 +1,14 @@
 {
   "schema": "champsim-baseline-selection-v1",
-  "id": "mshr8-16-q4-w4-20261111",
+  "id": "four-level-shared-itlb-dtlb-20261113",
+  "default_page_table_levels": 4,
+  "runner_source": "experiments/champsim-itlb-4level-20261113",
   "status": "default reference for future ChampSim analyses and new matched-baseline experiments; not a launch request",
   "resources": {
+    "l1_itlb_entries": 128,
+    "l1_itlb_ways": 8,
+    "l1_itlb_mshrs": 4,
+    "l1_itlb_ports": 1,
     "l1_dtlb_mshrs": 8,
     "stlb_mshrs": 16,
     "ptw_pending_entries": 4,
@@ -12,10 +18,12 @@
   },
   "profiles": {
     "4": {
-      "path": "configs/champsim_mmu_4level_8_16.cfg",
-      "sha256": "378838f4a2efd209a67faad051889438cf15243a88cfa9b4c2cc8e659e9b215a"
+      "path": "configs/champsim_mmu_4level_itlb_8_16.cfg",
+      "sha256": "807a87d6aaebef9023ff7bc0baf3621926a5fea0ab150d52b5fd785a07c5da97",
+      "model_itlb": true
     },
     "5": {
+      "scope": "historical data-side comparison",
       "path": "configs/champsim_mmu_5level_8_16.cfg",
       "sha256": "8d04b4327c5e2e358d2a6ef2ca69cb5d5af125dde711bd944e876ccc8cf8d80a"
     }
@@ -25,7 +33,7 @@
     "sha256": "8d04b4327c5e2e358d2a6ef2ca69cb5d5af125dde711bd944e876ccc8cf8d80a",
     "note": "MSHR values previously adopted from the user-provided CROSS column; not a complete CROSS reproduction"
   },
-  "four_level_derivation": {
+  "historical_data_only_four_level_derivation": {
     "source": "reports/four-route-resume-20261108/pt5/mmu4.cfg",
     "source_sha256": "2b53770a3a6747f4024bd42564558cb465541bd6f4236c925b4052cbdbba49d2",
     "only_changed_fields": {
@@ -39,9 +47,10 @@
       ]
     }
   },
-  "canonical_four_level_json": "configs/xeon6_mmu_baseline.json",
-  "comparison_rule": "Keep historical results and original configs; no old 4/4 denominator for 8/16; page-table levels/layout/ROI/version must also match",
+  "historical_data_side_json": "configs/xeon6_mmu_baseline.json",
+  "comparison_rule": "Both sides must match in fetch translation, code and data page layout, page table depth, ROI, warmup, capacities and simulator version. Do not use historical data-only denominators.",
   "historical_controls": {
+    "data_only_four_level": "configs/champsim_mmu_4level_8_16.cfg",
     "old_four_level_mshrs": [
       4,
       4
@@ -52,6 +61,6 @@
       1
     ]
   },
-  "runtime_changes": false,
+  "runtime_changes": true,
   "formal_experiments_started": 0
 }

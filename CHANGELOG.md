@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-13 — 四级 ChampSim 基线加入取指翻译
+
+真实 O3 取指请求经独立 ITLB，与数据侧共用 STLB、PTW 及计时 PTE 访存。冻结旧结果；新旧配置不共用性能分母。[实现、门控与结论边界](docs/change-log/2026-11-13-champsim-itlb-four-level.md)
+
 ## 2026-11-13 — ChampSim 官方与项目 MMU 微架构对照图
 
 按一次数据地址翻译的顺序绘制两套结构，标出 TLB、MSHR、页表缓存和在途 PTE 请求的主要字段。项目图采用四级 8/16 配置，按源码核实 STLB、PB、PTW 的先后顺序。[PPT、来源与核对说明](docs/change-log/2026-11-13-champsim-mmu-architecture.md)
