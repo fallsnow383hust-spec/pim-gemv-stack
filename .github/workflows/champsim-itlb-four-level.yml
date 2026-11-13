@@ -20,6 +20,8 @@ jobs:
         run: bash experiments/champsim-itlb-4level-20261113/qualify.sh mmu
       - name: Restore pinned simulator sources and headers
         run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends -y liblzma-dev zlib1g-dev
           python3 experiments/champsim-itlb-4level-20261113/restore_core.py --output "$RUNNER_TEMP/champsim-core"
           git clone -q --branch 12.1.0 --depth 1 https://github.com/fmtlib/fmt.git "$RUNNER_TEMP/fmt"
           git clone -q --branch v3.12.0 --depth 1 https://github.com/nlohmann/json.git "$RUNNER_TEMP/json"

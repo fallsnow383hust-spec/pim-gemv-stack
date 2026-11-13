@@ -595,7 +595,10 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     fi["fetch_channel_entries"]=core_config.buffer;
     fi["final_itlb_mshrs"]=cpu.pim_backend->itlb_occupancy();
     fi["instruction_bytes"]="ideal after timed address translation";
-    fi["cpu_accounting"]="Shared MMU CPU-origin traffic includes fetch and CPU data. DTLB probe counters exclude fetch.";
+    fi["permissions"]="instruction fetch uses the leaf read permission; the page model has no execute/NX bit";
+    fi["request_unit"]="accepted O3 instruction-fetch packet; one packet may cover several instructions on a virtual cache line; DIB hits can skip fetch";
+    fi["walk_attribution"]="walks count launches led by instruction fetch; stlb_cross_merges count joins in either I/D direction";
+    fi["cpu_accounting"]="CPU-origin MMU accounting and Stage522 CPU L1 probes include instruction fetches and CPU data. mmu.l1_hits, mmu.demand_l1_misses and the first mmu_final_occupancy element cover only the data side.";
     fi["stlb_miss_path"]="instruction fetch proceeds to shared STLB MSHR; the data prefetch buffer is data-side only";
   }
   run.summary["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum;
