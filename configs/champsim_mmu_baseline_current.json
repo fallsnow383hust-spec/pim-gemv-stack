@@ -3,6 +3,7 @@
   "id": "four-level-shared-itlb-dtlb-20261113",
   "default_page_table_levels": 4,
   "runner_source": "experiments/champsim-itlb-4level-20261113",
+  "pipeline_config": "configs/champsim_pipeline_4level_itlb.json",
   "status": "default reference for future ChampSim analyses and new matched-baseline experiments; not a launch request",
   "resources": {
     "l1_itlb_entries": 128,

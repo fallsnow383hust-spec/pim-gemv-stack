@@ -94,6 +94,60 @@ def compare(runner, profile, disabled_cfg, enabled_cfg, directory):
                      sort_keys=True))
 
 
+def pim_translation(runner, profile, cfg, directory):
+    matrix, vector = 0x800000, 0xc00000
+    rows = [
+        {"event": "TRACE_HEADER", "schema": "pim-mixed-trace-v12",
+         "decode_windows": [], "measurement_begin_event_seq": 1},
+        {"event": "VM_PAGES", "asid": 1, "segments": [
+            {"va_base": matrix, "length": 8192, "page_size": 4096},
+            {"va_base": vector, "length": 4096, "page_size": 4096}]},
+        {"event": "CPU_OP", "operation": "VXORPS", "pc": 0x200000,
+         "event_seq": 0, "asid": 1, "source_registers": [],
+         "destination_registers": [64, 65], "address_source_registers": []},
+        {"event": "PIM_OP", "operation": "PIM_VMM_ACC", "pc": 0x400000,
+         "event_seq": 1, "asid": 1, "source_registers": [64, 65],
+         "destination_registers": [64, 65], "address_source_registers": [128, 129, 130],
+         "matrix_va": matrix, "vector_va": vector, "matrix_layout": "column-major",
+         "matrix_column_stride_bytes": 4096, "valid_m": 32, "valid_outputs": 2},
+    ]
+    trace, config, output = (directory / name for name in ("pim.jsonl", "pim_cfg.json", "pim_out.json"))
+    trace.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    settings = json.loads(profile.read_text(encoding="utf-8"))
+    settings["simulation"] = {"summary_only": False, "max_cycles": 100000}
+    settings["physical_layout"] = {"policy": "champsim"}
+    config.write_text(json.dumps(settings), encoding="utf-8")
+    result = subprocess.run([str(runner), str(config), str(cfg), str(trace), str(output)],
+                            text=True, capture_output=True, timeout=120)
+    if result.returncode:
+        raise RuntimeError(f"PIM trace exited {result.returncode}: {result.stderr[-1600:]}")
+    data = json.loads(output.read_text(encoding="utf-8"))
+    summary, pim = data["summary"], data["instructions"][1]
+    roi = summary["measurement"]
+    assert summary["status"] == "passed" and summary["retired"] == 2 and summary["pim_issued"] == 1
+    assert roi["retired"] == 1 and pim["pc"] == 0x400000 and not pim["fault"]
+    # Only the PIM instruction is admitted after the drained boundary. Its PC
+    # is on a different code page than the register-producing CPU instruction.
+    fetch = roi["instruction_translation"]
+    assert fetch["requests"] == fetch["completed"] == fetch["misses"] == fetch["walks"] == 1
+    assert fetch["hits"] == 0 and summary["physical_layout"]["code_only_pages"] == 2
+    assert {a["va"] for a in pim["addresses"]} == {matrix, matrix + 4096, vector}
+    assert all(a["returned"] and not a["fault"] and a["path"] == "walk" for a in pim["addresses"])
+    owners = roi["translation_accounting"]["by_owner"]
+    for kind, count in (("pim_matrix", 2), ("pim_vector", 1)):
+        assert owners[kind]["requests"] == owners[kind]["completed"] == owners[kind]["completed_walks"] == count
+        assert sum(owners[kind]["pte_references"][level] for level in ("l1d", "l2", "llc", "dram")) > 0
+    matrix_pte_reads = sum(owners["pim_matrix"]["pte_transactions"][level]
+                           for level in ("l1d", "l2", "llc", "dram"))
+    mem = summary["memory_hierarchy"]
+    assert matrix_pte_reads > 0 and mem["pte_issued"] == mem["pte_completed"] > 0
+    assert pim["data_accesses"] == [] and mem["data_issued"] == mem["data_completed"] == 0
+    print("PASS PIM instruction fetch and matrix/vector PTE reads with zero CPU payload reads")
+    print(json.dumps({"pim_fetch_walks": fetch["walks"], "matrix_pages": 2, "vector_pages": 1,
+                      "matrix_pte_transactions": matrix_pte_reads, "cpu_payload_reads": mem["data_issued"]},
+                     sort_keys=True))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("runner", "pipeline_json", "data_cfg", "itlb_cfg"):
@@ -101,3 +155,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with TemporaryDirectory(prefix="champsim-itlb-gate-") as tmp:
         compare(args.runner.resolve(), args.pipeline_json, args.data_cfg, args.itlb_cfg, Path(tmp))
+        pim_translation(args.runner.resolve(), args.pipeline_json, args.itlb_cfg, Path(tmp))

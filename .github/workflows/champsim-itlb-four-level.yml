@@ -5,6 +5,7 @@ on:
     paths:
       - 'experiments/champsim-itlb-4level-20261113/**'
       - 'configs/champsim_mmu_4level_itlb_8_16.cfg'
+      - 'configs/champsim_pipeline_4level_itlb.json'
       - '.github/workflows/champsim-itlb-four-level.yml'
 permissions:
   contents: read

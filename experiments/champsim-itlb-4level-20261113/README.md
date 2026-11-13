@@ -1,6 +1,6 @@
 # Four-level ChampSim instruction and data translation
 
-Use the project O3 runner with `configs/champsim_mmu_4level_itlb_8_16.cfg`. The frozen November 11 runner is a data-translation-only control. The new sources override the identically named files under `reports/neighborhood-speedup-20261111/source/native`; unchanged sources are staged by `build.py`. The new binary is compiled for four levels.
+Use the project O3 runner with `configs/champsim_pipeline_4level_itlb.json` and `configs/champsim_mmu_4level_itlb_8_16.cfg`. Run `pim_ooo PIPELINE_JSON MMU_CFG TRACE_JSONL OUTPUT_JSON`; the same runner with the historical data-only MMU cfg remains available for a fetch-translation ablation. The frozen November 11 runner is a data-translation-only control. The new sources override the identically named files under `reports/neighborhood-speedup-20261111/source/native`; unchanged sources are staged by `build.py`. The new binary is compiled for four levels.
 
 Real O3 instruction-line requests go through a private 128-entry, eight-way ITLB (one-cycle lookup, one lookup/cycle, four MSHRs). The DTLB retains eight MSHRs. Both consult the same STLB (one lookup/cycle, 16 MSHRs), four-entry walk queue, four walkers and shared timed page-table-read path. Distinct address spaces do not merge. Data/execute access semantics remain those of the static trace model, not an operating-system MMU. Translation gates instruction availability; instruction-byte fetch latency and internal PIM array operand timing are outside this change.
 

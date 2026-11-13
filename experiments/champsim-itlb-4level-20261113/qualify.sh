@@ -20,7 +20,7 @@ elif [[ "$1" == frontend ]]; then
   mkdir -p "$scratch/frontend-itlb"
   cd "$scratch/frontend-itlb"
   for suite in --layout-self-test --bounded-self-test --self-test; do "$sim" "$suite"; done
-  python3 "$here/tests/frontend_gate.py" "$sim" "$root/reports/neighborhood-speedup-20261111/baseline.json" "$root/configs/champsim_mmu_4level_8_16.cfg" "$root/configs/champsim_mmu_4level_itlb_8_16.cfg"
+  python3 "$here/tests/frontend_gate.py" "$sim" "$root/configs/champsim_pipeline_4level_itlb.json" "$root/configs/champsim_mmu_4level_8_16.cfg" "$root/configs/champsim_mmu_4level_itlb_8_16.cfg"
 else
   exit 2
 fi
