@@ -4,7 +4,7 @@
 
 ## 2026-11-13 — 四级 ChampSim 基线加入取指翻译
 
-真实 O3 取指请求经独立 ITLB，与数据侧共用 STLB、PTW 及计时 PTE 访存。冻结旧结果；新旧配置不共用性能分母。[实现、门控与结论边界](docs/change-log/2026-11-13-champsim-itlb-four-level.md)
+真实 O3 取指请求经独立 ITLB，与数据侧共用 STLB、PTW 及计时 PTE 访存。Linux 门控通过：同一条数据 load 从 walk 变为共享 STLB 命中；单条 PIM GEMV 翻译了 2 个矩阵页和 1 个向量页，主机操作数读取为 0。未启动新 32B 正式批次。[实现、门控与结论边界](docs/change-log/2026-11-13-champsim-itlb-four-level.md)
 
 ## 2026-11-13 — ChampSim 官方与项目 MMU 微架构对照图
 
