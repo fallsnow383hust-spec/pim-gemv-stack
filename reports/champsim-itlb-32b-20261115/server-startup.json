@@ -1,0 +1,172 @@
+{
+  "build": {
+    "accepted": true,
+    "source_commit": "6f0e3d256647f2826bb9b436e513988ebf8f5ae2",
+    "core_files": 81,
+    "binary_sha256": "9faeaa67a01f93e75106c2db65bdc2c823a8690fc76cefb03109fad783d20e68",
+    "cfg_sha256": "807a87d6aaebef9023ff7bc0baf3621926a5fea0ab150d52b5fd785a07c5da97",
+    "baseline_sha256": "029af32e4263c208151722f506397748b53f08ab0e2f1473e4bbfd10bc549af7",
+    "neighborhood_sha256": "26d5ffe43854de791205942b210f59711e160cc9892c41843644ca6ee09f4b68",
+    "gates": [
+      {
+        "case": "baseline",
+        "layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+        "retired": 16384,
+        "itlb_requests": 3296,
+        "walks": 1,
+        "updates": 0
+      },
+      {
+        "case": "neighborhood",
+        "layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+        "retired": 16384,
+        "itlb_requests": 3296,
+        "walks": 1,
+        "updates": 343
+      }
+    ],
+    "time": 1794711909.9152691
+  },
+  "launch": {
+    "time": 1794712160.8570716,
+    "command": [
+      "systemd-run",
+      "--user",
+      "--collect",
+      "--unit=pim-itlb32b-formal-20261115-v2",
+      "-p",
+      "CPUQuota=100%",
+      "-p",
+      "MemoryMax=infinity",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "LimitAS=128G",
+      "-p",
+      "LimitCORE=0",
+      "-p",
+      "RuntimeMaxSec=14700",
+      "/usr/bin/python3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/formal.py"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Running as unit: pim-itlb32b-formal-20261115-v2.service; invocation ID: 925ee4d3f9a1400aa39ee81322781b91\n"
+  },
+  "original_roi": {
+    "accepted": true,
+    "job": {
+      "name": "layer-001-warm1",
+      "unit": "layer-001",
+      "case": "baseline",
+      "begin": 535946479,
+      "end": 544040850,
+      "warmup_begin": 516919283,
+      "warmup_layers": 1,
+      "expected_pim": 476160,
+      "producer_result": "producer.json"
+    },
+    "emitted": 27121568,
+    "counts": {
+      "warm_cpu": 17790716,
+      "warm_pim": 1236480,
+      "measured_cpu": 7618211,
+      "measured_pim": 476160,
+      "lookahead": 1
+    },
+    "plain_bytes": 9873304803,
+    "plain_sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+    "compressed_bytes": 595440594,
+    "compressed_sha256": "b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa",
+    "seconds": 108.37094187736511,
+    "original_inputs_rehashed": false,
+    "gzip_members": 2,
+    "preparation_failure_preserved": true,
+    "new_derived_input_cap_bytes": 805306368
+  },
+  "startup_source_archive": "04fdddbd844d99ea427fe208e6ba79bf73e052ce27131515f0b70c8fcb80d340",
+  "cache_files": {
+    "before": {
+      "mem_available": 50053550080,
+      "disk_free": 44687507456
+    },
+    "restored_files": 1642,
+    "restored_bytes": 4597646552,
+    "after": {
+      "mem_available": 53950844928,
+      "disk_free": 40092884992
+    },
+    "time": 1794712015.689298
+  },
+  "cache_executables": {
+    "before": [
+      53424689152,
+      40091090944
+    ],
+    "records": [
+      {
+        "bytes": 795871512,
+        "sha256": "4c4692257e3f7d447e559afee2d85c3f1dd5245d9261575cd57c435830c61e43",
+        "disk": "/home/xfy/projects/pim-gemv-gem5-g1/build-attempts/x86-base-v1/previous-gem5.opt",
+        "ram": "/dev/shm/pim-mmu-aligned-cache-20261111/files/build-attempts/x86-base-v1/previous-gem5.opt",
+        "matched_previous_manifest": true
+      },
+      {
+        "bytes": 1005939360,
+        "sha256": "9ea6b72803487e15fd3e6cf41d8f85a235f1076434ec4041b9ba37311a36ed01",
+        "disk": "/home/xfy/projects/pim-gemv-gem5-g1/deployment-g3-layer001-warm1-20261110-v2/gem5.opt",
+        "ram": "/dev/shm/pim-mmu-aligned-cache-20261111/files/deployment-g3-layer001-warm1-20261110-v2/gem5.opt",
+        "matched_previous_manifest": true
+      },
+      {
+        "bytes": 1006001560,
+        "sha256": "6c33f1c27204f150734c0d6f759b149ede04200599935231e624da4ff9be4486",
+        "disk": "/home/xfy/projects/pim-gemv-gem5-g1/deployment-g3-layer001-warm1-20261110-v1/gem5.opt",
+        "ram": "/dev/shm/pim-mmu-aligned-cache-20261111/files/deployment-g3-layer001-warm1-20261110-v1/gem5.opt",
+        "matched_previous_manifest": true
+      }
+    ],
+    "after": [
+      53398044672,
+      37283270656
+    ],
+    "time": 1794712318.2469969
+  },
+  "cache_debug": {
+    "before": [
+      53337313280,
+      37281755136
+    ],
+    "after": [
+      53992656896,
+      36275675136
+    ],
+    "file": {
+      "bytes": 1006066288,
+      "sha256": "d49c0918b87fed35921d3e1d15848cd229b0eb7766e02e33becbb85ed2d92d21",
+      "disk": "/home/xfy/projects/pim-gemv-gem5-g1/restored-link-cache-20261115/mmu-aligned-gem5.opt.full",
+      "ram": "/dev/shm/pim-gem5-link-extension-mmu-aligned-20261111-v1/gem5.opt.full",
+      "matched_previous_manifest": true
+    },
+    "time": 1794712612.9692569
+  },
+  "cache_advice": {
+    "time": 1794712424.6476038,
+    "files": 1645,
+    "bytes": 7405458984,
+    "mem_before": 53064949760,
+    "mem_after": 53138771968
+  },
+  "build_v1": {
+    "accepted": false,
+    "traceback": "Traceback (most recent call last):\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v1/prepare.py\", line 117, in <module>\n    result = prepare()\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v1/prepare.py\", line 81, in prepare\n    check(sha(CFG) == '807a87d6aaebef9023ff7bc0baf3621926a5fea0ab150d52b5fd785a07c5da97', 'MMU cfg')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v1/prepare.py\", line 50, in check\n    raise RuntimeError(message)\nRuntimeError: MMU cfg\n",
+    "time": 1794711745.7040982
+  },
+  "source_scripts": {
+    "prepare.py": "d22d1d83912808047c2cd06321792d3673cc157d4a558fb509246f9c2da81f72",
+    "formal.py": "e25255c6532a96d7fdac13522d9466762330b89b8d0c4fc7c2c5195b292a6c4c",
+    "restore_cache.py": "510e17527b424eb12eb0ff0fea27c5481c8bf48edbddb35c89f4c7e364eeff36",
+    "restore_linked_build.py": "8a321fd0761ea007a4b15a62d86a1de22effa305c345c018521f50271d08e1c5"
+  }
+}

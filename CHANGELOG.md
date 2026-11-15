@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-15 — 四级共享 STLB 的 ChampSim 32B 正式对照启动
+
+原 layer-001/warm1 先跑新 baseline，再跑 neighborhood。服务器小样本 2/2 通过，11:16:52 基线取得资源并启动，已核实模拟器进程、CPU 推进与零 swap。[范围、启动证据和比较规则](docs/change-log/2026-11-15-champsim-itlb-32b-pair.md)
+
 ## 2026-11-13 — 四级 ChampSim 基线加入取指翻译
 
 真实 O3 取指请求经独立 ITLB，与数据侧共用 STLB、PTW 及计时 PTE 访存。Linux 门控通过：同一条数据 load 从 walk 变为共享 STLB 命中；单条 PIM GEMV 翻译了 2 个矩阵页和 1 个向量页，主机操作数读取为 0。未启动新 32B 正式批次。[实现、门控与结论边界](docs/change-log/2026-11-13-champsim-itlb-four-level.md)

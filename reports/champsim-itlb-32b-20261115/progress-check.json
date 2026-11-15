@@ -1,0 +1,128 @@
+{
+  "first": {
+    "time_beijing": "2026-11-15T11:21:32+08:00",
+    "owner": {
+      "case": "baseline",
+      "status": "running",
+      "started": 1794712612.6009433,
+      "command": [
+        "taskset",
+        "-c",
+        "6",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/build-itlb/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/source/configs/champsim_pipeline_4level_itlb.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/source/configs/champsim_mmu_4level_itlb_8_16.cfg",
+        "/dev/shm/pim-neighborhood-speedup-20261111/layer001-warm1.jsonl.gz",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/formal-baseline/output.json"
+      ],
+      "start_mem_available": 54346489856,
+      "start_disk_free": 36275683328,
+      "peak_rss": 16190881792,
+      "samples": 541,
+      "pid": 2796460,
+      "start_ticks": 292341640,
+      "min_mem_available": 38182965248,
+      "min_disk_free": 36275212288,
+      "cpu_ticks": 26995,
+      "read_chars": 600177611,
+      "time": 1794712883.0013926
+    },
+    "unit": {
+      "ActiveState": "active",
+      "InvocationID": "925ee4d3f9a1400aa39ee81322781b91",
+      "MainPID": "2782532",
+      "MemorySwapCurrent": "0",
+      "CPUQuotaPerSecUSec": "1s",
+      "LimitAS": "137438953472"
+    },
+    "process": {
+      "pid": 2796460,
+      "start_ticks": 292341640,
+      "cpu_ticks": 27977,
+      "executable": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/build-itlb/pim_ooo",
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-itlb32b-formal-20261115-v2.service",
+      "matched": true
+    },
+    "phases": {
+      "baseline": {
+        "started": true,
+        "output_exists": false,
+        "progress": [
+          {
+            "cycles": 0,
+            "fed": 8,
+            "measuring": false,
+            "retired": 0
+          }
+        ]
+      },
+      "neighborhood": {
+        "started": false,
+        "output_exists": false
+      }
+    }
+  },
+  "second": {
+    "time_beijing": "2026-11-15T11:21:35+08:00",
+    "owner": {
+      "case": "baseline",
+      "status": "running",
+      "started": 1794712612.6009433,
+      "command": [
+        "taskset",
+        "-c",
+        "6",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/build-itlb/pim_ooo",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/source/configs/champsim_pipeline_4level_itlb.json",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/source/configs/champsim_mmu_4level_itlb_8_16.cfg",
+        "/dev/shm/pim-neighborhood-speedup-20261111/layer001-warm1.jsonl.gz",
+        "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/formal-baseline/output.json"
+      ],
+      "start_mem_available": 54346489856,
+      "start_disk_free": 36275683328,
+      "peak_rss": 16190881792,
+      "samples": 561,
+      "pid": 2796460,
+      "start_ticks": 292341640,
+      "min_mem_available": 38182965248,
+      "min_disk_free": 36275208192,
+      "cpu_ticks": 27994,
+      "read_chars": 602536907,
+      "time": 1794712893.0111036
+    },
+    "unit": {
+      "ActiveState": "active",
+      "InvocationID": "925ee4d3f9a1400aa39ee81322781b91",
+      "MainPID": "2782532",
+      "MemorySwapCurrent": "0",
+      "CPUQuotaPerSecUSec": "1s",
+      "LimitAS": "137438953472"
+    },
+    "process": {
+      "pid": 2796460,
+      "start_ticks": 292341640,
+      "cpu_ticks": 28279,
+      "executable": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-pair-20261115-v2/build-itlb/pim_ooo",
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-itlb32b-formal-20261115-v2.service",
+      "matched": true
+    },
+    "phases": {
+      "baseline": {
+        "started": true,
+        "output_exists": false,
+        "progress": [
+          {
+            "cycles": 0,
+            "fed": 8,
+            "measuring": false,
+            "retired": 0
+          }
+        ]
+      },
+      "neighborhood": {
+        "started": false,
+        "output_exists": false
+      }
+    }
+  }
+}
