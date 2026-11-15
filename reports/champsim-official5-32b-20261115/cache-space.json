@@ -1,0 +1,629 @@
+{
+  "before": {
+    "mem": 54119501824,
+    "disk": 35014389760
+  },
+  "archive_sha256": "e3d6807d23e409e80c4626cd41d4f9f0ead47570a66833ea03733d9382b20889",
+  "rows": [
+    {
+      "path": "mem/coherent_xbar.o",
+      "bytes": 3862288,
+      "sha256": "54a0a452797d6657625adbff86463bc3af6b75f00694affbb2ef329c867c7296"
+    },
+    {
+      "path": "base/remote_gdb.o",
+      "bytes": 3861016,
+      "sha256": "ef24f6cac93c8295967ab98c250d83c51a4ce1899eec66c3cc7081b60ea01608"
+    },
+    {
+      "path": "mem/cache/cache.o",
+      "bytes": 3759416,
+      "sha256": "4c6f02c8b225e3e31bf0b16ee89b5d706a784377d9f513f9847f15cdce2e1420"
+    },
+    {
+      "path": "sim/init.o",
+      "bytes": 3747544,
+      "sha256": "89f56cc0bb9c11002d1747a817e04f462c28073208a698d7ffd9cb81267eb9b0"
+    },
+    {
+      "path": "systemc/core/sc_main_python.o",
+      "bytes": 3681648,
+      "sha256": "aad6a28cefa51684cae6509ed3421ed3da95fa5a000de7f3cd33ebebb9083852"
+    },
+    {
+      "path": "python/embedded.o",
+      "bytes": 3562072,
+      "sha256": "2e0d606858263caa19fb8b97eff93082bb6d8a857ab1d6d37864cc7f0251df3b"
+    },
+    {
+      "path": "arch/x86/kvm/x86_cpu.o",
+      "bytes": 3540608,
+      "sha256": "8d3fc4bbc3e0863ec0e4989ff5f7c7d46c69b686fc941c1977239bac4f2b9237"
+    },
+    {
+      "path": "sim/main.o",
+      "bytes": 3525072,
+      "sha256": "ce8a787e13413134d6b3059c77046d011d81db2a692e29042ebb65b34af0025e"
+    },
+    {
+      "path": "dev/dma_device.o",
+      "bytes": 3519472,
+      "sha256": "24f15c6913234b84c1f87e675a4e1f3248719081597084ab2e41780150fb69da"
+    },
+    {
+      "path": "mem/physical.o",
+      "bytes": 3507736,
+      "sha256": "9f22ab440498853c87b22cc9ceee14bed9f316ba18b61e37ce387f6664edb606"
+    },
+    {
+      "path": "mem/nvm_interface.o",
+      "bytes": 3503912,
+      "sha256": "45eb9cbda49136c5508b1d4f101b4005b53b247ef634d2f3e85a4f11ef1392a4"
+    },
+    {
+      "path": "python/importer.o",
+      "bytes": 3482680,
+      "sha256": "c0d24c0da94e3a82d33aee3edf83b4e6631d73998e3442f54003198c856d0fdd"
+    },
+    {
+      "path": "systemc/core/python.o",
+      "bytes": 3478928,
+      "sha256": "101d664490d1aa699ff99f0c270898d7f04e75adaba324d4531c800dc1e9e1a8"
+    },
+    {
+      "path": "arch/x86/interrupts.o",
+      "bytes": 3477696,
+      "sha256": "9bc114e4ac0d8b25018cf1119841fa4aa4715ba2bba484db43a80e3db06b5d64"
+    },
+    {
+      "path": "python/gem5/resources/resource.py.o",
+      "bytes": 3455720,
+      "sha256": "7467dd7472545d955236b9ee99dd7d7ee6ad43e182901e98725fbb433bd30957"
+    },
+    {
+      "path": "python/m5/SimObject.py.o",
+      "bytes": 3453048,
+      "sha256": "a65990d120d76c0bcb8d04f7b9a8e88adeb3b661f788662eb21846bfdb2fe5df"
+    },
+    {
+      "path": "python/m5/ext/pyfdt/pyfdt.py.o",
+      "bytes": 3449016,
+      "sha256": "3758543898e148ee83c39b2590afa55e59a680ef7bb91c750a64d262be4cc19c"
+    },
+    {
+      "path": "python/gem5/components/boards/riscv_board.py.o",
+      "bytes": 3444216,
+      "sha256": "c193839f927a2ffed3d67dc033ca5b58a2cc257acd65d1f4ad383fab62f2e3d4"
+    },
+    {
+      "path": "python/gem5/simulate/exit_handler.py.o",
+      "bytes": 3440176,
+      "sha256": "9352c2e7e04db75834140c91c0a2eedfa50cccae4b57513fa377ed1c0d556fa0"
+    },
+    {
+      "path": "cpu/testers/spatter_gen/spatter_gen.o",
+      "bytes": 3440152,
+      "sha256": "b699b0438a5de0c84a2baa5aa48b6953677f72a1c606ee41945646ec0b9a7731"
+    },
+    {
+      "path": "python/m5/params/param_types.py.o",
+      "bytes": 3436624,
+      "sha256": "1883cb8ea95402451521b159b6ff8ab379b1ea482e75316761aab8dfc100e9c9"
+    },
+    {
+      "path": "cpu/pred/BranchPredictor.py.o",
+      "bytes": 3436480,
+      "sha256": "4625fe344fafa27082e7390101558378bbd47d8629e2e212dc8d6adff6354894"
+    },
+    {
+      "path": "python/gem5/resources/downloader.py.o",
+      "bytes": 3434496,
+      "sha256": "cf81a50884d9a054cf66526ea30f6f574006d45204abf5430262bbf5699d9da5"
+    },
+    {
+      "path": "python/m5/stats/gem5stats.py.o",
+      "bytes": 3433392,
+      "sha256": "e485856ea6f25dedf30fe5fe6736016dc29013199a2d75adddf46d43201af881"
+    },
+    {
+      "path": "mem/cache/prefetch/Prefetcher.py.o",
+      "bytes": 3431080,
+      "sha256": "bd6f719fa89e47076590e8c9f5036ebb0b52a737e906f097e1f8137bdf5bc83f"
+    },
+    {
+      "path": "python/gem5/prebuilt/riscvmatched/riscvmatched_board.py.o",
+      "bytes": 3430776,
+      "sha256": "2746553972b302a173dc4c7698013747a1f9f1af67760b616500c55bd4f2031a"
+    },
+    {
+      "path": "python/gem5/simulate/simulator.py.o",
+      "bytes": 3430704,
+      "sha256": "bbe8b589dbad39f54668b6736a7d16ae33a0560d5961c9a64342006ea6b72acf"
+    },
+    {
+      "path": "python/m5/params/base_params.py.o",
+      "bytes": 3428624,
+      "sha256": "1b4cb31a1a5e9c06fa657918bc969b0c0d55c1233729b5b555575fd1fd5fd4eb"
+    },
+    {
+      "path": "python/gem5/resources/looppoint.py.o",
+      "bytes": 3426760,
+      "sha256": "5fe64f6796da568e22f16487e9eac781a59c47774770010b310d81dcb376f20d"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/ruby/topologies/custom_mesh.py.o",
+      "bytes": 3426520,
+      "sha256": "37a21cbfd88fe24f093e8a50ac4907f73758b8051b87d804316818077a6a0821"
+    },
+    {
+      "path": "python/gem5/components/boards/experimental/lupv_board.py.o",
+      "bytes": 3426432,
+      "sha256": "47f287019e99c4ed547417806fff4fd2e4a4cb098e0899600c20502993220126"
+    },
+    {
+      "path": "python/m5/simulate.py.o",
+      "bytes": 3426384,
+      "sha256": "d0cf9ef3b3e0ec4214c0dc43830e778e2d881a5ae719afff55e9ddb40a420923"
+    },
+    {
+      "path": "python/m5/main.py.o",
+      "bytes": 3425744,
+      "sha256": "28fe85de2491b6ca627d64ea9637321b2a4499a0b7db0e63b64973dfed3c9570"
+    },
+    {
+      "path": "python/gem5/components/boards/abstract_board.py.o",
+      "bytes": 3422224,
+      "sha256": "0c4772745f6333d74a64ee9e56c8faa5eab921b0837ad48caac91e68b21c14bf"
+    },
+    {
+      "path": "python/m5/stats/__init__.py.o",
+      "bytes": 3421984,
+      "sha256": "53a01c5bf9a0a05d4f7c65fedfcb23704490049e54ba8498a3a682081ffc8dec"
+    },
+    {
+      "path": "mem/DRAMInterface.py.o",
+      "bytes": 3421888,
+      "sha256": "5557ea6019f2e3353534171376256f8bc163d2e8e50d44009125cca662dc97e3"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/chi/private_l1_private_l2_mesh_cache_hierarchy.py.o",
+      "bytes": 3421696,
+      "sha256": "f0a2d42e81e7a7ed9df67f8ef9e4f4ea2b058d8b6c07aab96e8bbc4e55e70ade"
+    },
+    {
+      "path": "python/gem5/components/boards/arm_board.py.o",
+      "bytes": 3421016,
+      "sha256": "aa6b178e8fed2833c2980e3e2a56a1e38ac99a11e14383b1ecf283a0637f02e7"
+    },
+    {
+      "path": "cpu/BaseCPU.py.o",
+      "bytes": 3420152,
+      "sha256": "458cb84e7542149502ef19f0666f049ddb63bcd01aeb861da6289704a4822ef8"
+    },
+    {
+      "path": "python/gem5/components/boards/x86_board.py.o",
+      "bytes": 3420088,
+      "sha256": "28da49b44be4d20719e9cc8e979aaed33b0b9eac9c73697e668d48ee0612a70f"
+    },
+    {
+      "path": "python/gem5/utils/multisim/multisim.py.o",
+      "bytes": 3420080,
+      "sha256": "d4ccd9cd63b009cf00785b78219d987c4a8387378e00d2732736760357141be0"
+    },
+    {
+      "path": "python/m5/params/network_params.py.o",
+      "bytes": 3419968,
+      "sha256": "34dfb0f08c55cf4fb2585ea09fad50c1944dac1985be8b0d2d173a76d803af2c"
+    },
+    {
+      "path": "python/gem5/components/boards/se_binary_workload.py.o",
+      "bytes": 3419912,
+      "sha256": "0c362652b5d366575ff3139b4633c2102883363e01c57b0f1207854696678640"
+    },
+    {
+      "path": "python/m5/params/port_params.py.o",
+      "bytes": 3419384,
+      "sha256": "77f75c9f1c5026d4369ff79867b8edfd406f181ae1c08ee63d2e1fbf495059ce"
+    },
+    {
+      "path": "python/m5/ext/pystats/statistic.py.o",
+      "bytes": 3419376,
+      "sha256": "87ecaa06b0266a835c931dbc3d5402df974be1a368b6edc17ba043bfa39426b0"
+    },
+    {
+      "path": "python/gem5/components/processors/spatter_gen/spatter_kernel.py.o",
+      "bytes": 3419096,
+      "sha256": "9eacc58c7148d7652bcda6389aa7227bf7a9d379b68863b7771d36bd2c3ac5f6"
+    },
+    {
+      "path": "cpu/minor/BaseMinorCPU.py.o",
+      "bytes": 3418968,
+      "sha256": "d1aaae2349ea4f9647995771b3b871681c567dc79ba8ca693bc2c88777978341"
+    },
+    {
+      "path": "python/gem5/resources/client.py.o",
+      "bytes": 3418880,
+      "sha256": "34123dda1a9ad8d3f1b96c9c9f923b9eb0f2d18d0e0b36ca93dbc5767191d9fe"
+    },
+    {
+      "path": "python/gem5/components/devices/gpus/viper_shader.py.o",
+      "bytes": 3418864,
+      "sha256": "43a9e9e55eeeae73dc945414b2503e43d2cc32aa5f0707a07357896af53d4515"
+    },
+    {
+      "path": "python/m5/util/dot_writer.py.o",
+      "bytes": 3417800,
+      "sha256": "77744e52264ad97e3b2cec070cfccf8822fc55e32d64961405a9991a71963012"
+    },
+    {
+      "path": "python/m5/util/fdthelper.py.o",
+      "bytes": 3417728,
+      "sha256": "429d3bc383208b9ff5b8502ea767ff9d767e0ded76f846cb0c53e224961c38e9"
+    },
+    {
+      "path": "python/m5/util/convert.py.o",
+      "bytes": 3417528,
+      "sha256": "366640059da78ac29f28412c9da08f50e83b75d0b550e098b3a734d0f2b87d48"
+    },
+    {
+      "path": "dev/net/Ethernet.py.o",
+      "bytes": 3417232,
+      "sha256": "a9fca931729979c1cb86279e5623333e7d141b059985453111aa671ebf1950f3"
+    },
+    {
+      "path": "python/gem5/components/memory/memory.py.o",
+      "bytes": 3416888,
+      "sha256": "fed63364400f41534e168dd01e266298add4dbb8d04afecd96f7c202856b1eac"
+    },
+    {
+      "path": "python/gem5/prebuilt/viper/board.py.o",
+      "bytes": 3416888,
+      "sha256": "86f2e71204ade3d2e2e900dbf20bd238370c556220599b5cc92e0608619c484d"
+    },
+    {
+      "path": "python/gem5/components/devices/gpus/amdgpu.py.o",
+      "bytes": 3416680,
+      "sha256": "81995fb7ab8a13b364ebfaad68de2161049dfab52d8395ec46420e4fe8656b25"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/chi/private_l1_private_l2_cache_hierarchy.py.o",
+      "bytes": 3416672,
+      "sha256": "fb0947e9be59335d5f2dfca9204300c9872f640767540c261d71403e13293c44"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/ruby/caches/prebuilt/octopi_cache/octopi.py.o",
+      "bytes": 3416408,
+      "sha256": "189b5ee1c34eba0c621cfecb96b85bb74925bccbc9f1621913f4180a363f3202"
+    },
+    {
+      "path": "cpu/kvm/base.o",
+      "bytes": 3416040,
+      "sha256": "6ca6b6ffab021dbaacddd4bd646f1debdaa3edc0397b00c50fe9da803f386f7a"
+    },
+    {
+      "path": "python/gem5/resources/client_api/azure_functions_client.py.o",
+      "bytes": 3415880,
+      "sha256": "c2aff6753c3203eac4562b73dd7a5a556c1bd02347ed68b99ce043154342f5a7"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/chi/private_l1_cache_hierarchy.py.o",
+      "bytes": 3415840,
+      "sha256": "2f399cf9ec636bbcf5c89e38b4ff906064a4c1bb9d31493d18cf0f9f81b43765"
+    },
+    {
+      "path": "python/gem5/components/boards/kernel_disk_workload.py.o",
+      "bytes": 3415816,
+      "sha256": "ab99ccd53bf5f199874e432828b6af37c0f750625b6559ec7c5ab7051c35f1fe"
+    },
+    {
+      "path": "python/gem5/components/memory/simple.py.o",
+      "bytes": 3415640,
+      "sha256": "16c46041a8423b0069f5e18b8b69d0369e40871c4587ff2f82f9054316590e2c"
+    },
+    {
+      "path": "python/m5/proxy.py.o",
+      "bytes": 3415576,
+      "sha256": "742f716cbc170d11863889bb44e34ce2facd2dad3f516234b9688091c094eb90"
+    },
+    {
+      "path": "python/gem5/prebuilt/viper/gpu_cache_hierarchy.py.o",
+      "bytes": 3415496,
+      "sha256": "4454c48a6bac2027ea007a904926aedbfd3f40384ca07b6f7388f54341259b3d"
+    },
+    {
+      "path": "python/gem5/components/processors/complex_generator_core.py.o",
+      "bytes": 3415128,
+      "sha256": "95b23901584b74705c0978e6e8d7f85233c12cc8cd55855eb340f71fc1ab82d5"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/chi/nodes/abstract_node.py.o",
+      "bytes": 3415112,
+      "sha256": "39899f265fa01fc0edd2d93b69a75fcd18b8310bcd673f3b2020022e5e105d9d"
+    },
+    {
+      "path": "python/gem5/resources/client_api/jsonclient.py.o",
+      "bytes": 3415096,
+      "sha256": "99db390223ba68e2c632c303b793519d9f75e659968b966426f4de07831a16cb"
+    },
+    {
+      "path": "python/gem5/components/memory/hbm.py.o",
+      "bytes": 3414736,
+      "sha256": "884450c50a9a449aec0dc036be0be4d9a17a4a2db814e89e96f645779f93c9db"
+    },
+    {
+      "path": "python/gem5/prebuilt/viper/cpu_cache_hierarchy.py.o",
+      "bytes": 3414640,
+      "sha256": "a25f54fd91872a4ced399a5f26fe75758d6896b79233d4e1f402a7f3d6edaa11"
+    },
+    {
+      "path": "cpu/o3/BaseO3CPU.py.o",
+      "bytes": 3414592,
+      "sha256": "a94e50b1404c8cc319e8d9ca68a7625def94a9cd0c05b59878f9eaadae02bb4b"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/classic/private_l1_shared_l2_cache_hierarchy.py.o",
+      "bytes": 3414352,
+      "sha256": "a36d6f6acca3d457aad6f0ad5435bd9a68152d54d6144792eb9531d6d42a0625"
+    },
+    {
+      "path": "python/gem5/components/memory/dramsim_3.py.o",
+      "bytes": 3414344,
+      "sha256": "fa282c09344f6879b8957e0f80472d13f040339689043b03b73fddd35cf05661"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/ruby/caches/prebuilt/octopi_cache/core_complex.py.o",
+      "bytes": 3414320,
+      "sha256": "f3fd021366d331fbcdc27ccfefefb13516ca85e0f78f1975a7874120d44a3cb6"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/ruby/mesi_three_level_cache_hierarchy.py.o",
+      "bytes": 3414304,
+      "sha256": "9411d42caa2f0b111a4d867f5f053fa76f3b75bf93d4fc6f7504ce376e8fb8ad"
+    },
+    {
+      "path": "python/m5/util/__init__.py.o",
+      "bytes": 3413912,
+      "sha256": "25885d229960417506c6e27e8090202d70b22ad07815c22d48d91ed06ea3d6cf"
+    },
+    {
+      "path": "python/gem5/components/processors/switchable_processor.py.o",
+      "bytes": 3413864,
+      "sha256": "0272b6239ca6c5c06f8ed921a5650800082f1a27b631a74f6ae56106c5dcf29d"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/ruby/mesi_two_level_cache_hierarchy.py.o",
+      "bytes": 3413832,
+      "sha256": "01bd632115f091f0cfe35fc8745d063c670424437be2256440270769b52d06ea"
+    },
+    {
+      "path": "arch/x86/bios/IntelMP.py.o",
+      "bytes": 3413752,
+      "sha256": "66d00bc328241cdcbaffe7b17b9157103172cbd8bd902e3cb6df74000ec54862"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/abstract_cache_hierarchy.py.o",
+      "bytes": 3413704,
+      "sha256": "beb13f9591d04374e339718cf8bdc4a0b443092cfda4c61925a2f50d63293d2b"
+    },
+    {
+      "path": "dev/pci/PciDevice.py.o",
+      "bytes": 3413680,
+      "sha256": "3b81b7fb0f6e99ef488fc149baf5cb0bf4c7cce4c638994e9bb6405b780f34b3"
+    },
+    {
+      "path": "python/m5/ext/pystats/group.py.o",
+      "bytes": 3413544,
+      "sha256": "46dae85024e53a1ece434c4c738f1c8ced73d6e557032544dc5005fb3bddb96c"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/classic/private_l1_private_l2_cache_hierarchy.py.o",
+      "bytes": 3413264,
+      "sha256": "5c5ef79cf3457e719bc1e1b77249bda057a3f07ed9ecf423ecc5924ad84d4ee3"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/classic/private_l1_cache_hierarchy.py.o",
+      "bytes": 3413256,
+      "sha256": "bba71271dfa46b1cc7e766b13b582e70488f7dc449ec3d00ed2ede87602738c4"
+    },
+    {
+      "path": "python/gem5/prebuilt/riscvmatched/riscvmatched_cache.py.o",
+      "bytes": 3413256,
+      "sha256": "da08b08258a041fe203916e10e6c66c667e4f0338fd469a4e589a7f79e904dc0"
+    },
+    {
+      "path": "python/gem5/utils/simpoint.py.o",
+      "bytes": 3413208,
+      "sha256": "ba1b2c3a6fe99a013592fceef951787d78d29f2e4e04f7ece408608fa1344fe2"
+    },
+    {
+      "path": "python/gem5/resources/client_api/abstract_client.py.o",
+      "bytes": 3413208,
+      "sha256": "c10a2664c08abbe0b62e6e7214b89bf1b96d18157838f52bc3868535528f2c15"
+    },
+    {
+      "path": "python/gem5/simulate/exit_event_generators.py.o",
+      "bytes": 3413160,
+      "sha256": "fce597285ada008776df3c1e09aa27c06e1ccd87866915714815ebdd4e384019"
+    },
+    {
+      "path": "python/m5/info.py.o",
+      "bytes": 3413016,
+      "sha256": "264047a8d76f64d497a2eb4e3e86aa95955bda730c0434e20e31799c3e357dd6"
+    },
+    {
+      "path": "mem/cache/compressors/Compressors.py.o",
+      "bytes": 3412792,
+      "sha256": "78d32349e06cc9a419eece290ef7067d4d881fed917dc0672f648029fa057427"
+    },
+    {
+      "path": "python/gem5/components/processors/base_cpu_core.py.o",
+      "bytes": 3412752,
+      "sha256": "2322fc581a8fc0f298b6732e42afefec4d5e19718074bca30347466b2e427199"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/ruby/mi_example_cache_hierarchy.py.o",
+      "bytes": 3412728,
+      "sha256": "b7df0b14b382efb1a0e379626d70e796c277311fe5876e4afd5e1c2fed56ecaa"
+    },
+    {
+      "path": "python/gem5/components/processors/abstract_core.py.o",
+      "bytes": 3412616,
+      "sha256": "5df4dce252acfe9e11162158cea647118b855ef0ff1f4ceab9fb4235f31d30ce"
+    },
+    {
+      "path": "python/m5/params/enum_params.py.o",
+      "bytes": 3412432,
+      "sha256": "8c974dc1669741668f70b34801867ca6eea6ab02e6d9bd616a3abbc1d2a3eb8b"
+    },
+    {
+      "path": "python/gem5/prebuilt/riscvmatched/riscvmatched_core.py.o",
+      "bytes": 3412320,
+      "sha256": "da4705e43a39ba86b92648735ae71d5c43ee222e683a8a308c58d3e74f140294"
+    },
+    {
+      "path": "dev/pci/PciHost.py.o",
+      "bytes": 3412056,
+      "sha256": "091347a55c89cf7eb2e1ccee71189ded31dd0c09b280f76e01c2e09beb6fa921"
+    },
+    {
+      "path": "sim/Workload.py.o",
+      "bytes": 3412032,
+      "sha256": "c11bd1a36b4129859c05a006b1024faa6ec596f855e018c9d6cfbd43d28d44e5"
+    },
+    {
+      "path": "python/m5/citations.py.o",
+      "bytes": 3412008,
+      "sha256": "75903284bcbb4e87ea6cc6d75b954af008c96f166dc30a89e176ab7fc1507d3a"
+    },
+    {
+      "path": "python/m5/util/custom_mesh_dot_writer.py.o",
+      "bytes": 3411944,
+      "sha256": "e012093c596fb0680d26b5125f03bc544eda6cc178b496d6c88be57435189804"
+    },
+    {
+      "path": "python/m5/util/multidict.py.o",
+      "bytes": 3411800,
+      "sha256": "aee90c0d781b7f76d365699968cd8ffc57f3b2561c16583281bf26a703f8e80f"
+    },
+    {
+      "path": "python/m5/ext/pystats/abstract_stat.py.o",
+      "bytes": 3411752,
+      "sha256": "61b2a9b94be483801018f2522604318fc05e2d169bab49befb039e5621f472e4"
+    },
+    {
+      "path": "python/gem5/components/processors/base_cpu_processor.py.o",
+      "bytes": 3411624,
+      "sha256": "44d5493b1f274a36262994fab2691ba6f1c48effc13f4982c5463298799c9ba4"
+    },
+    {
+      "path": "python/m5/util/dot_writer_ruby.py.o",
+      "bytes": 3411616,
+      "sha256": "82b4b2e7af4d67142fff7782b2f0b4c32d5008da78854abe8998174f88737b55"
+    },
+    {
+      "path": "python/gem5/components/processors/abstract_processor.py.o",
+      "bytes": 3411584,
+      "sha256": "481a8f6f82636efb966924732ba20d163074eceee857976d3eac5fd3c197decd"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/classic/no_cache.py.o",
+      "bytes": 3411568,
+      "sha256": "c596f361ec017a18a7c8d5d6b564e963e60871a01d82666f3baf633554ab264f"
+    },
+    {
+      "path": "python/gem5/components/processors/spatter_gen/spatter_generator.py.o",
+      "bytes": 3411544,
+      "sha256": "492955044a72ce8b8d2fcf50e1275197430a1ca51339f4923268ae6f4b574f7a"
+    },
+    {
+      "path": "python/gem5/components/cachehierarchies/chi/nodes/directory.py.o",
+      "bytes": 3411512,
+      "sha256": "339ee9a7db69889c59896668f9b3c2093d84de3f06329c7114ad15d2dd946a4d"
+    },
+    {
+      "path": "python/m5/options.py.o",
+      "bytes": 3411424,
+      "sha256": "7885d67ff084ee5071e5f39960f3d8f7ade5c318ae68704da0916d4a7a60ab1c"
+    },
+    {
+      "path": "dev/Device.py.o",
+      "bytes": 3411376,
+      "sha256": "d6d671d95a99eafbfd7ecaa1eb781260c92d840c0864d5dd84dbf43538ea4322"
+    },
+    {
+      "path": "python/gem5/components/processors/simple_core.py.o",
+      "bytes": 3411296,
+      "sha256": "706eeea3bc9d7ba3a1e2978491cb21a7ac13d46322b606780521752060374566"
+    },
+    {
+      "path": "python/gem5/utils/filelock.py.o",
+      "bytes": 3411152,
+      "sha256": "335e6caaf438d33185545c3eed5cc6f94bd52959e86d5c460656a976c53b2797"
+    },
+    {
+      "path": "mem/cache/Cache.py.o",
+      "bytes": 3411024,
+      "sha256": "3b0dfddf8b57e6207d0ffaa5e8cc21f951f9c5b11c59c776e06c8ce820101b00"
+    },
+    {
+      "path": "sim/power/ThermalModel.py.o",
+      "bytes": 3411016,
+      "sha256": "bcc3507d5125c90f9d6b03318329de10b5ad660cd2ac804a75733b30b487175e"
+    },
+    {
+      "path": "python/m5/params/time_params.py.o",
+      "bytes": 3411016,
+      "sha256": "fffa4251ef5cb15990fc2b8438e3bd5d11430199df5e4b7f466ebe09a43bde90"
+    },
+    {
+      "path": "python/gem5/components/boards/test_board.py.o",
+      "bytes": 3410984,
+      "sha256": "a4a1a88de93960c80354c9ab6eb74571187cf20798f03eea5704d9cd3dd836b5"
+    },
+    {
+      "path": "sim/System.py.o",
+      "bytes": 3410888,
+      "sha256": "20e663a76f8ec92121a4302c6d4341a1e1862d24418917e61c81542f583accf8"
+    },
+    {
+      "path": "python/gem5/components/processors/complex_generator.py.o",
+      "bytes": 3410640,
+      "sha256": "d8d73b4130ccc760bd45cd496c396c8a6e4f60eb25686effb91a1a34b5c32a93"
+    },
+    {
+      "path": "python/gem5/resources/md5_utils.py.o",
+      "bytes": 3410632,
+      "sha256": "1749bf1bc63639e2297cdab9949d5ec58c1870afca7823b9c616b786d65f2ab7"
+    },
+    {
+      "path": "cpu/testers/spatter_gen/SpatterGen.py.o",
+      "bytes": 3410576,
+      "sha256": "252c172788e9aded1d427084d79c1b811a9ec2b47be62e94725b169931704038"
+    },
+    {
+      "path": "python/gem5/components/memory/dram_interfaces/hbm.py.o",
+      "bytes": 3410520,
+      "sha256": "fc49bca9e2e0fc1b9bc5927da4789da5da85e0141f1c7754552dfb47a51ce67f"
+    },
+    {
+      "path": "python/gem5/components/processors/simple_switchable_processor.py.o",
+      "bytes": 3410472,
+      "sha256": "bee5d12cf851cb8454dcb1518ccb663c54c36c3fbdf131d8eec6d23206c18a21"
+    },
+    {
+      "path": "python/m5/util/terminal.py.o",
+      "bytes": 3410440,
+      "sha256": "675b512f2a404114d77e4c2e2ae1c3f6933db9f3a807b433176e841e2acc35ad"
+    },
+    {
+      "path": "cpu/o3/FuncUnitConfig.py.o",
+      "bytes": 3410432,
+      "sha256": "b668b76b8e2ca67a6d24aff6bceaa097145de3ee86611ac1868a0d0cfc8aecf8"
+    }
+  ],
+  "after": {
+    "mem": 53716561920,
+    "disk": 35422023680
+  },
+  "updated": 1794725087.236817
+}

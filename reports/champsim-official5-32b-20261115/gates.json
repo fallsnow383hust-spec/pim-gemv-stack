@@ -1,0 +1,77 @@
+{
+  "accepted": true,
+  "upstream_commit": "cc508a563345eeceece3b3f8a36449ece3b83878",
+  "upstream_config_sha256": "34ecaffaf022890b850729c606bca1d909cc09d70d51a7dead92bfe8fb741217",
+  "source_commit": "6f0e3d256647f2826bb9b436e513988ebf8f5ae2",
+  "binary_sha256": "08e80ddbc49f26333c2c10488e2f1aea1004f2e068961a8adb60603bf4edea22",
+  "cfg_sha256": "36afb263d004b85dcf9b047c81995ba0cdc0c6636e84ac3adfbf9404bc7d24d9",
+  "baseline_sha256": "7e6b143e3a6f3165b982a201fd917a69bde2c5749abd2b54ea2d1823d98b954e",
+  "neighborhood_sha256": "983a0397b1d9780dccddc321a60431556913f75e8b43b094d311d33473f47f8e",
+  "parsed": {
+    "depth": [
+      5,
+      1
+    ],
+    "ITLB": [
+      16,
+      4,
+      1,
+      8,
+      2
+    ],
+    "DTLB": [
+      16,
+      4,
+      1,
+      8,
+      2
+    ],
+    "STLB": [
+      128,
+      12,
+      8,
+      16,
+      1
+    ],
+    "PSCL5": [
+      1,
+      2
+    ],
+    "PSCL4": [
+      1,
+      4
+    ],
+    "PSCL3": [
+      2,
+      4
+    ],
+    "PSCL2": [
+      4,
+      8
+    ],
+    "PTW": [
+      16,
+      2,
+      4,
+      4,
+      1,
+      1
+    ]
+  },
+  "gates": [
+    {
+      "case": "baseline",
+      "retired": 16384,
+      "fetches": 3297,
+      "updates": 0,
+      "layout": "ed5e28aac94879a91d3d3fbb3eb44879f8640e1f89dfca143dd899a017b0b8a4"
+    },
+    {
+      "case": "neighborhood",
+      "retired": 16384,
+      "fetches": 3298,
+      "updates": 342,
+      "layout": "ed5e28aac94879a91d3d3fbb3eb44879f8640e1f89dfca143dd899a017b0b8a4"
+    }
+  ]
+}

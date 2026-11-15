@@ -1,0 +1,60 @@
+{
+  "build": {
+    "binary": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-official5-20261115-v1/build/pim_ooo",
+    "sha256": "08e80ddbc49f26333c2c10488e2f1aea1004f2e068961a8adb60603bf4edea22",
+    "page_table_levels": 5,
+    "vmem": {
+      "CC": "318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343",
+      "H": "c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff"
+    },
+    "build_script_sha256": "e0a46ad095de55997542d2c4603ec28185500988b1aff8448410b8a221dd853c",
+    "frozen_source_commit": "6f0e3d256647f2826bb9b436e513988ebf8f5ae2"
+  },
+  "launch": {
+    "time": 1794724816.614263,
+    "returncode": 0,
+    "unit_response": "Running as unit: pim-itlb32b-official5-formal-20261115.service; invocation ID: e451d0c0231d40dfac4ebcaeec6f6893",
+    "args": [
+      "systemd-run",
+      "--user",
+      "--collect",
+      "--unit=pim-itlb32b-official5-formal-20261115",
+      "-p",
+      "CPUQuota=100%",
+      "-p",
+      "MemoryMax=infinity",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "LimitAS=128G",
+      "-p",
+      "LimitCORE=0",
+      "-p",
+      "RuntimeMaxSec=14850",
+      "/usr/bin/python3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-official5-20261115-v1/formal.py",
+      "--official-five"
+    ]
+  },
+  "frontend_log": [
+    "PASS O3 mixed-trace fetch, separate address spaces, data hit in shared STLB, code inventory/layout, physical PTE path, warmup boundaries and drain",
+    "{\"code_pages\": 2, \"data_pa\": 1069073, \"fetch\": {\"code_pages\": 3, \"completed\": 6, \"cpu_accounting\": \"CPU-origin MMU accounting and Stage522 CPU L1 probes include instruction fetches and CPU data. mmu.l1_hits, mmu.demand_l1_misses and the first mmu_final_occupancy element cover only the data side.\", \"fetch_channel_entries\": 64, \"final_itlb_mshrs\": 0, \"hits\": 1, \"instruction_bytes\": \"ideal after timed address translation\", \"itlb_entries\": 64, \"itlb_latency\": 1, \"itlb_mshrs\": 8, \"itlb_ports\": 2, \"itlb_ways\": 4, \"misses\": 5, \"peak_itlb_mshrs\": 2, \"permissions\": \"instruction fetch uses the leaf read permission; the page model has no execute/NX bit\", \"request_unit\": \"accepted O3 instruction-fetch packet; one packet may cover several instructions on a virtual cache line; DIB hits can skip fetch\", \"requests\": 6, \"stlb_cross_merges\": 0, \"stlb_miss_path\": \"instruction fetch proceeds to shared STLB MSHR; the data prefetch buffer is data-side only\", \"walk_attribution\": \"walks count launches led by instruction fetch; stlb_cross_merges count joins in either I/D direction\", \"walks\": 3}, \"pte_reads\": 11, \"roi\": {\"completed\": 4, \"hits\": 1, \"misses\": 3, \"requests\": 4, \"stlb_cross_merges\": 0, \"walks\": 2}}",
+    "PASS PIM instruction fetch and matrix/vector PTE reads with zero CPU payload reads",
+    "{\"cpu_payload_reads\": 0, \"matrix_pages\": 2, \"matrix_pte_transactions\": 2, \"pim_fetch_walks\": 1, \"vector_pages\": 1}"
+  ],
+  "space": {
+    "before": {
+      "mem": 54119501824,
+      "disk": 35014389760
+    },
+    "after": {
+      "mem": 53716561920,
+      "disk": 35422023680
+    },
+    "objects": 123,
+    "bytes": 423099968,
+    "local_archive_sha256": "e3d6807d23e409e80c4626cd41d4f9f0ead47570a66833ea03733d9382b20889"
+  },
+  "cache_files_source": "cache-space.json on the experiment host"
+}

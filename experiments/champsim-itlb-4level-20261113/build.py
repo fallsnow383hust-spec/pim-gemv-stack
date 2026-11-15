@@ -1,4 +1,4 @@
-"""Build the four-level ChampSim runner against the November 11 frozen sources."""
+"""Build the shared-ITLB ChampSim runner against the November 11 frozen sources."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--champsim', type=Path, required=True, help='Patched Stage 534 ChampSim tree')
     parser.add_argument('--include', type=Path, required=True, help='fmt and nlohmann include directory')
     parser.add_argument('--build', type=Path, required=True)
+    parser.add_argument('--page-table-levels', type=int, choices=(4, 5), default=4)
     parser.add_argument('--compiler', default='c++')
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--cygwin', action='store_true', help='Drive paths for local Cygwin validation')
@@ -60,7 +61,7 @@ def main():
     includes = [root/'inc', mmu, root/'prefetcher/no', root/'replacement/lru',
                 args.include, runner, build]
     flags = ['-std=c++17','-O1','-DNDEBUG','-DCHAMPSIM_PIM_STAGE3',
-             '-DPIM_PAGE_TABLE_LEVELS=4','-DFMT_HEADER_ONLY']
+             f'-DPIM_PAGE_TABLE_LEVELS={args.page_table_levels}','-DFMT_HEADER_ONLY']
     flags += [f'-DPIM_VMEM_{k}_SHA256="{v}"' for k, v in vm_hash.items()]
     flags += ['-I' + argpath(p) for p in includes]
     sources = [runner/(name+'.cc') for name in LOCAL]
@@ -79,7 +80,7 @@ def main():
     subprocess.run([args.compiler,*map(argpath,objects),'-lz','-llzma','-o',argpath(binary)],
                    env=env,check=True)
     print(json.dumps({'binary':str(binary),'sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),
-                      'page_table_levels':4,'vmem':vm_hash}))
+                      'page_table_levels':args.page_table_levels,'vmem':vm_hash}))
 
 
 if __name__ == '__main__':

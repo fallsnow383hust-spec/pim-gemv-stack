@@ -1,4 +1,4 @@
-"""Exercise the ordinary four-level runner with a six-instruction trace.
+"""Exercise the shared-ITLB runner with a six-instruction trace.
 
 Usage: python frontend_gate.py RUNNER PIPELINE_JSON DATA_CFG ITLB_CFG
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def compare(runner, profile, disabled_cfg, enabled_cfg, directory):
+def compare(runner, profile, disabled_cfg, enabled_cfg, directory, levels=4):
     code_a = 0x200000
     code_b = 0x400000
     header = {
@@ -77,16 +77,16 @@ def compare(runner, profile, disabled_cfg, enabled_cfg, directory):
     assert 0 < roi["requests"] == roi["completed"] < fi["requests"]
     assert fi["walks"] == 3 and roi["walks"] == 2 and roi["hits"] >= 1
     assert fi["final_itlb_mshrs"] == 0 and list(run_summary["mmu_final_occupancy"]) == [0] * 5
-    assert run_summary["mmu_resources"]["page_table_levels"] == 4
+    assert run_summary["mmu_resources"]["page_table_levels"] == levels
     for run_result in [legacy, enabled]:
         data = run_result["instructions"][2]["data_accesses"]
         assert len(data) == 1 and data[0]["pa"] == old_map["rows"][0][2] + 17
     assert enabled["instructions"][2]["addresses"][0]["path"] == "stlb"
     assert legacy["instructions"][2]["addresses"][0]["path"] == "walk"
     timed = run_summary["memory_hierarchy"]
-    assert timed["pte_issued"] == timed["pte_completed"] and timed["pte_issued"] > 4
+    assert timed["pte_issued"] == timed["pte_completed"] and timed["pte_issued"] > levels
     assert timed["data_issued"] == timed["data_completed"] == 1
-    assert legacy["summary"]["memory_hierarchy"]["pte_issued"] == 4
+    assert legacy["summary"]["memory_hierarchy"]["pte_issued"] == levels
     print("PASS O3 mixed-trace fetch, separate address spaces, data hit in shared STLB,"
           " code inventory/layout, physical PTE path, warmup boundaries and drain")
     print(json.dumps({"fetch": fi, "roi": roi, "code_pages": layout["code_only_pages"],
@@ -152,7 +152,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("runner", "pipeline_json", "data_cfg", "itlb_cfg"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument('--page-table-levels', choices=(4, 5), type=int, default=4)
     args = parser.parse_args()
     with TemporaryDirectory(prefix="champsim-itlb-gate-") as tmp:
-        compare(args.runner.resolve(), args.pipeline_json, args.data_cfg, args.itlb_cfg, Path(tmp))
+        compare(args.runner.resolve(), args.pipeline_json, args.data_cfg, args.itlb_cfg, Path(tmp), args.page_table_levels)
         pim_translation(args.runner.resolve(), args.pipeline_json, args.itlb_cfg, Path(tmp))

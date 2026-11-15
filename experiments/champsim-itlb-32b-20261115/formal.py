@@ -47,7 +47,11 @@ def verify_memory_balance(summary):
           'logical data response balance')
 
 
-def accepted_metrics(summary, mode):
+def accepted_metrics(summary, mode, *, resources=None, itlb=None):
+    if resources is None:
+        resources = dict(l1_mshrs=8, stlb_mshrs=16, pending_queue=4, walkers=4, page_table_levels=4)
+    if itlb is None:
+        itlb = [128, 8, 1, 4, 1]
     measured = summary['measurement']
     layout = summary['physical_layout']
     fetch = summary['instruction_translation']
@@ -55,11 +59,11 @@ def accepted_metrics(summary, mode):
     check(measured['warmup_instructions']==19027196 and measured['instructions']==measured['retired']==8094371,
           'warmup/measurement boundary')
     check(measured['pim_instructions']==measured['pim_isa']['completed']==476160,'measured PIM work')
-    check(layout['data_pages']==15652692 and layout['page_table_levels']==4
+    check(layout['data_pages']==15652692 and layout['page_table_levels']==resources['page_table_levels']
           and layout['instruction_pages']==fetch['code_pages']>0, 'code/data inventory')
-    check(summary['mmu_resources']==dict(l1_mshrs=8,stlb_mshrs=16,pending_queue=4,walkers=4,page_table_levels=4),
+    check(summary['mmu_resources']==resources,
           'shared MMU resources')
-    check([fetch[k] for k in ('itlb_entries','itlb_ways','itlb_latency','itlb_mshrs','itlb_ports')]==[128,8,1,4,1],
+    check([fetch[k] for k in ('itlb_entries','itlb_ways','itlb_latency','itlb_mshrs','itlb_ports')]==itlb,
           'ITLB configuration')
     check(summary['mmu_final_occupancy']==[0]*5 and fetch['final_itlb_mshrs']==0,'undrained MMU')
     check(measured['prefetch']['issued']==0,'prefetch unexpectedly issued')
@@ -102,13 +106,26 @@ def recover_baseline(prior, contract):
                 simulator_returncode=None,acceptance='complete passed output and matching final stdout; prior controller did not capture exit status')
 
 
-def main(retain_baseline=False):
+def main(retain_baseline=False, official5=False):
     (ROOT/'formal.once').open('x').close()
     build = read(ROOT/'build-result.json')
-    check(build['accepted'] and sha(SIM)==build['binary_sha256'] and sha(CFG)==build['cfg_sha256'],'build identity')
-    for (name,file) in CASES:
+    sim, cfg, cases = SIM, CFG, CASES
+    unit = 'pim-itlb32b-formal-20261115-r1.service' if retain_baseline else RUN_UNIT
+    expected = {}
+    scope = 'four-level shared I/D STLB'
+    if official5:
+        check(not retain_baseline, 'official-reference pair requires its own baseline')
+        sim = ROOT/'build/pim_ooo'
+        cfg = ROOT/'champsim_mmu_5level_itlb_official_reference.cfg'
+        cases = [('baseline', ROOT/'baseline.json'), ('neighborhood', ROOT/'neighborhood.json')]
+        unit = 'pim-itlb32b-official5-formal-20261115.service'
+        scope = 'five-level shared I/D STLB, mapped ChampSim single-core example'
+        expected = dict(resources=dict(l1_mshrs=8, stlb_mshrs=16, pending_queue=16, walkers=4, page_table_levels=5),
+                        itlb=[64, 4, 1, 8, 2])
+    check(build['accepted'] and sha(sim)==build['binary_sha256'] and sha(cfg)==build['cfg_sha256'],'build identity')
+    for (name,file) in cases:
         check(sha(file)==build[name+'_sha256'],'pipeline identity: '+name)
-    off,on = (read(file) for _,file in CASES)
+    off,on = (read(file) for _,file in cases)
     off['neighborhood']['enabled']=True
     check(off==on,'mode configs differ beyond neighborhood enable')
     job,receipt = read(HIST/'job.json'),read(HIST/'input-receipt.json')
@@ -121,22 +138,21 @@ def main(retain_baseline=False):
     trace_identity=(TRACE.stat().st_dev,TRACE.stat().st_ino,TRACE.stat().st_size,TRACE.stat().st_mtime_ns)
     cgroup_text=Path('/proc/self/cgroup').read_text().strip().split('::')[-1]
     cg=Path('/sys/fs/cgroup')/cgroup_text.lstrip('/')
-    unit = 'pim-itlb32b-formal-20261115-r1.service' if retain_baseline else RUN_UNIT
     check(cg.name==unit and (cg/'memory.swap.max').read_text().strip()=='0','formal unit or swap limit')
     env=dict(os.environ, PIM_HOST_INSTRUCTION_LIMIT='27121567',PIM_HOST_ASYNC_TRACE='0',
              PIM_HOST_TYPED_TRACE='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
     os.nice(10)
-    result=dict(accepted=False,status='preparing',scope='32B layer-001/warm1, four-level shared I/D STLB',
+    result=dict(accepted=False,status='preparing',scope='32B layer-001/warm1, '+scope,
                 input_sha256=INPUT_SHA,binary_sha256=build['binary_sha256'],source_commit=build['source_commit'],
-                cfg_sha256=sha(CFG),trace_identity=trace_identity,cases=[])
+                cfg_sha256=sha(cfg),trace_identity=trace_identity,cases=[])
     try:
-        modes=CASES
+        modes=cases
         if retain_baseline:
             prior=ROOT.parent/'itlb32b-pair-20261115-v2'
             check(ROOT!=prior and not (prior/'formal-neighborhood').exists(),'original campaign already ran neighborhood')
             result['cases'].append(recover_baseline(prior,result))
             save(ROOT/'formal-result.json',result)
-            modes=CASES[1:]
+            modes=cases[1:]
         for mode,pipeline in modes:
             # Keep a completed first case if the second needs to wait for resources.
             while True:
@@ -151,7 +167,7 @@ def main(retain_baseline=False):
             folder=ROOT/('formal-'+mode)
             folder.mkdir()
             output=folder/'output.json'
-            cmd=['taskset','-c','6',str(SIM),str(pipeline),str(CFG),str(TRACE),str(output)]
+            cmd=['taskset','-c','6',str(sim),str(pipeline),str(cfg),str(TRACE),str(output)]
             row=dict(case=mode,status='running',started=time.time(),command=cmd,
                      start_mem_available=mem,start_disk_free=disk,peak_rss=0,samples=0)
             result['cases'].append(row)
@@ -173,7 +189,7 @@ def main(retain_baseline=False):
                 if row['samples']%20==1:
                     state()
             monitored(cmd,folder/'sim.log',cwd=folder,env=env,monitor=sample,on_start=started,timeout=7200)
-            row['metrics']=accepted_metrics(read(output)['summary'],mode)
+            row['metrics']=accepted_metrics(read(output)['summary'],mode,**expected)
             row.update(status='accepted',simulator_returncode=0,output_sha256=sha(output),seconds=time.time()-row['started'])
             save(ROOT/'formal-result.json',result)
         b,n=[c['metrics'] for c in result['cases']]
@@ -194,8 +210,8 @@ def main(retain_baseline=False):
 
 if __name__=='__main__':
     try:
-        check(sys.argv[1:] in ([],['--retain-baseline']), 'usage: formal.py [--retain-baseline]')
-        main(bool(sys.argv[1:]))
+        check(sys.argv[1:] in ([],['--retain-baseline'],['--official-five']), 'usage: formal.py [--retain-baseline | --official-five]')
+        main(retain_baseline=sys.argv[1:]==['--retain-baseline'], official5=sys.argv[1:]==['--official-five'])
     except BaseException:
         if not (ROOT/'formal-result.json').exists():
             save(ROOT/'formal-state.json',dict(status='failed',traceback=traceback.format_exc(),time=time.time()))

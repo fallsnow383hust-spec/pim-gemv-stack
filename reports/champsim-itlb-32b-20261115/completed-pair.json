@@ -1,0 +1,36 @@
+{
+  "finished_beijing": "2026-11-15T14:25:20.569000+08:00",
+  "cases": {
+    "baseline": {
+      "sha256": "10c0526e76063836f9dea79194afaa160d25d7052059ce4305732ced8784d530",
+      "exit_code": null,
+      "cycles": 29554469,
+      "retired": 8094371,
+      "pim": 476160,
+      "inventory": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+      "layout": "67aad2206713959b812c5af7caa6ed747806e8b497dca70276eaa07aa79f8687",
+      "roi_pte_refs": 244759,
+      "roi_pte_transactions": 165770,
+      "dram_reads": 68701,
+      "updates": 0,
+      "leaf_completions": 0
+    },
+    "neighborhood": {
+      "sha256": "d80f71a453f839e336e0adc8060b49bc0ffeba0035dbfb8e76273753643409e9",
+      "exit_code": 0,
+      "cycles": 29292616,
+      "retired": 8094371,
+      "pim": 476160,
+      "inventory": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+      "layout": "67aad2206713959b812c5af7caa6ed747806e8b497dca70276eaa07aa79f8687",
+      "roi_pte_refs": 162109,
+      "roi_pte_transactions": 162109,
+      "dram_reads": 68701,
+      "updates": 83876,
+      "leaf_completions": 82193
+    }
+  },
+  "speedup": 1.0089392152616208,
+  "cycles_saved": 261853,
+  "cycle_reduction_pct": 0.886001369200712
+}

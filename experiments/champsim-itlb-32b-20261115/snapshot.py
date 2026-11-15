@@ -15,6 +15,10 @@ def snapshot(root):
               owner=owner)
     unit=('pim-itlb32b-formal-20261115-r1.service' if root.name=='itlb32b-pair-20261115-r1'
           else 'pim-itlb32b-formal-20261115-v2.service')
+    binary = root/'build-itlb/pim_ooo'
+    if root.name == 'itlb32b-official5-20261115-v1':
+        unit = 'pim-itlb32b-official5-formal-20261115.service'
+        binary = root/'build/pim_ooo'
     command=['systemctl','--user','show',unit]
     for key in ('ActiveState','MainPID','InvocationID','MemorySwapCurrent','LimitAS','CPUQuotaPerSecUSec'):
         command.extend(['-p',key])
@@ -27,7 +31,7 @@ def snapshot(root):
             cgroup=(proc/'cgroup').read_text().strip()
             info['process']=dict(pid=owner['pid'],start_ticks=int(stat[19]),cpu_ticks=int(stat[11])+int(stat[12]),
                 executable=exe,cgroup=cgroup,matched=int(stat[19])==owner['start_ticks'] and
-                Path(exe).samefile(root/'build-itlb/pim_ooo') and cgroup.endswith('/'+unit))
+                Path(exe).samefile(binary) and cgroup.endswith('/'+unit))
         except (OSError,IndexError):
             pass
     info['phases']={}
