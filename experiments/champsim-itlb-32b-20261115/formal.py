@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import sys
 import time
 import traceback
 
@@ -12,6 +13,38 @@ TRACE = Path('/dev/shm/pim-neighborhood-speedup-20261111/layer001-warm1.jsonl.gz
 INPUT_SHA = 'b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa'
 RUN_UNIT = 'pim-itlb32b-formal-20261115-v2.service'
 CASES = [('baseline',PIPE),('neighborhood',ROOT/'neighborhood.json')]
+
+
+def process_sample(pid):
+    """Read optional /proc counters independently; access can change as a child exits."""
+    proc = Path('/proc') / str(pid)
+    def optional(name):
+        try:
+            return (proc/name).read_text()
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            return ''
+    values = {}
+    for line in optional('status').splitlines():
+        if line.startswith('VmRSS:'):
+            values['rss'] = int(line.split()[1])*1024
+            break
+    fields = optional('stat').rsplit(')',1)[-1].split()
+    if len(fields) > 12:
+        values['cpu_ticks'] = int(fields[11])+int(fields[12])
+    for line in optional('io').splitlines():
+        if line.startswith('rchar:'):
+            values['read_chars'] = int(line.split()[1])
+            break
+    return values
+
+
+def verify_memory_balance(summary):
+    h=summary['memory_hierarchy']
+    # Each new cache-line transaction can accept more logical data requests.
+    # issue_data counts them in data_merges; take_data_completed returns every token.
+    check(h['pte_issued']==h['pte_completed']>0, 'PTE transaction balance')
+    check(h['data_issued']+h['data_merges']==h['data_completed']==summary['data_responses'],
+          'logical data response balance')
 
 
 def accepted_metrics(summary, mode):
@@ -38,15 +71,38 @@ def accepted_metrics(summary, mode):
         check(window['neighborhood']['enabled']==(mode=='neighborhood'),'mode')
     n = measured['neighborhood']
     check(n['updates']>0 and n['faults']==0 if mode=='neighborhood' else n['updates']==0,'neighborhood behavior')
-    h = summary['memory_hierarchy']
-    check(h['pte_issued']==h['pte_completed']>0 and h['data_issued']==h['data_completed'],'memory balance')
+    verify_memory_balance(summary)
     return dict(cycles=measured['cycles'],retired=measured['retired'],pim=measured['pim_instructions'],
                 layout_sha256=layout['layout_sha256'],inventory_sha256=layout['inventory_sha256'],
                 data_pages=layout['data_pages'],code_pages=fetch['code_pages'],measurement_ifetch=measured['instruction_translation'],
                 mmu=measured['mmu'],neighborhood=n,cycle_partition=measured['cycle_partition'])
 
 
-def main():
+def recover_baseline(prior, contract):
+    prior_result = read(prior/'formal-result.json')
+    check(prior_result['status']=='failed' and not prior_result['accepted']
+          and len(prior_result['cases'])==1, 'prior campaign is not an interrupted baseline')
+    row=prior_result['cases'][0]
+    check(row['case']=='baseline' and row['status']=='failed' and 'PermissionError' in prior_result['traceback']
+          and f"/proc/{row['pid']}/io" in prior_result['traceback'], 'unexpected prior stop reason')
+    for key in ('source_commit','binary_sha256','input_sha256','cfg_sha256'):
+        check(prior_result[key]==contract[key], 'prior provenance mismatch: '+key)
+    check(tuple(prior_result['trace_identity'])==tuple(contract['trace_identity']), 'prior input identity')
+    check(row['min_mem_available']>=32*GIB and row['min_disk_free']>=32*GIB, 'prior resource samples')
+    path=prior/'formal-baseline/output.json'
+    output_sha=sha(path)
+    check(output_sha=='10c0526e76063836f9dea79194afaa160d25d7052059ce4305732ced8784d530',
+          'previously inspected baseline output has changed')
+    summary=read(path)['summary']
+    log=(path.parent/'sim.log').read_text().splitlines()
+    check(log and json.loads(log[-1])==summary, 'simulator stdout disagrees with full saved output')
+    metrics=accepted_metrics(summary,'baseline')
+    return dict(row,status='accepted',retained=True,metrics=metrics,output_sha256=output_sha,
+                previous_report=str(prior/'formal-result.json'),output=str(path),
+                simulator_returncode=None,acceptance='complete passed output and matching final stdout; prior controller did not capture exit status')
+
+
+def main(retain_baseline=False):
     (ROOT/'formal.once').open('x').close()
     build = read(ROOT/'build-result.json')
     check(build['accepted'] and sha(SIM)==build['binary_sha256'] and sha(CFG)==build['cfg_sha256'],'build identity')
@@ -65,7 +121,8 @@ def main():
     trace_identity=(TRACE.stat().st_dev,TRACE.stat().st_ino,TRACE.stat().st_size,TRACE.stat().st_mtime_ns)
     cgroup_text=Path('/proc/self/cgroup').read_text().strip().split('::')[-1]
     cg=Path('/sys/fs/cgroup')/cgroup_text.lstrip('/')
-    check(cg.name==RUN_UNIT and (cg/'memory.swap.max').read_text().strip()=='0','formal unit or swap limit')
+    unit = 'pim-itlb32b-formal-20261115-r1.service' if retain_baseline else RUN_UNIT
+    check(cg.name==unit and (cg/'memory.swap.max').read_text().strip()=='0','formal unit or swap limit')
     env=dict(os.environ, PIM_HOST_INSTRUCTION_LIMIT='27121567',PIM_HOST_ASYNC_TRACE='0',
              PIM_HOST_TYPED_TRACE='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
     os.nice(10)
@@ -73,7 +130,14 @@ def main():
                 input_sha256=INPUT_SHA,binary_sha256=build['binary_sha256'],source_commit=build['source_commit'],
                 cfg_sha256=sha(CFG),trace_identity=trace_identity,cases=[])
     try:
-        for mode,pipeline in CASES:
+        modes=CASES
+        if retain_baseline:
+            prior=ROOT.parent/'itlb32b-pair-20261115-v2'
+            check(ROOT!=prior and not (prior/'formal-neighborhood').exists(),'original campaign already ran neighborhood')
+            result['cases'].append(recover_baseline(prior,result))
+            save(ROOT/'formal-result.json',result)
+            modes=CASES[1:]
+        for mode,pipeline in modes:
             # Keep a completed first case if the second needs to wait for resources.
             while True:
                 mem,disk=available()
@@ -103,21 +167,14 @@ def main():
                 row['min_mem_available']=min(row.get('min_mem_available',mem),mem)
                 row['min_disk_free']=min(row.get('min_disk_free',disk),disk)
                 check(int((cg/'memory.swap.current').read_text())==0,'simulation swapped')
-                try:
-                    status=Path(f'/proc/{proc.pid}/status').read_text().splitlines()
-                    rss=next((int(l.split()[1])*1024 for l in status if l.startswith('VmRSS:')),0)
-                    row['peak_rss']=max(row['peak_rss'],rss)
-                    fields=Path(f'/proc/{proc.pid}/stat').read_text().rsplit(')',1)[1].split()
-                    row['cpu_ticks']=int(fields[11])+int(fields[12])
-                    io=Path(f'/proc/{proc.pid}/io').read_text().splitlines()
-                    row['read_chars']=int(next(l.split()[1] for l in io if l.startswith('rchar:')))
-                except FileNotFoundError:
-                    pass
+                counters=process_sample(proc.pid)
+                row['peak_rss']=max(row['peak_rss'],counters.pop('rss',0))
+                row.update(counters)
                 if row['samples']%20==1:
                     state()
             monitored(cmd,folder/'sim.log',cwd=folder,env=env,monitor=sample,on_start=started,timeout=7200)
             row['metrics']=accepted_metrics(read(output)['summary'],mode)
-            row.update(status='accepted',output_sha256=sha(output),seconds=time.time()-row['started'])
+            row.update(status='accepted',simulator_returncode=0,output_sha256=sha(output),seconds=time.time()-row['started'])
             save(ROOT/'formal-result.json',result)
         b,n=[c['metrics'] for c in result['cases']]
         check(all(b[k]==n[k] for k in ('retired','pim','layout_sha256','inventory_sha256','data_pages','code_pages')),
@@ -137,7 +194,8 @@ def main():
 
 if __name__=='__main__':
     try:
-        main()
+        check(sys.argv[1:] in ([],['--retain-baseline']), 'usage: formal.py [--retain-baseline]')
+        main(bool(sys.argv[1:]))
     except BaseException:
         if not (ROOT/'formal-result.json').exists():
             save(ROOT/'formal-state.json',dict(status='failed',traceback=traceback.format_exc(),time=time.time()))

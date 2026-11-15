@@ -13,7 +13,9 @@ def snapshot(root):
     owner=json.loads(path.read_text()) if path.exists() else {}
     info=dict(time_beijing=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec='seconds'),
               owner=owner)
-    command=['systemctl','--user','show','pim-itlb32b-formal-20261115-v2.service']
+    unit=('pim-itlb32b-formal-20261115-r1.service' if root.name=='itlb32b-pair-20261115-r1'
+          else 'pim-itlb32b-formal-20261115-v2.service')
+    command=['systemctl','--user','show',unit]
     for key in ('ActiveState','MainPID','InvocationID','MemorySwapCurrent','LimitAS','CPUQuotaPerSecUSec'):
         command.extend(['-p',key])
     info['unit']=dict(l.split('=',1) for l in subprocess.check_output(command,text=True).splitlines() if '=' in l)
@@ -25,7 +27,7 @@ def snapshot(root):
             cgroup=(proc/'cgroup').read_text().strip()
             info['process']=dict(pid=owner['pid'],start_ticks=int(stat[19]),cpu_ticks=int(stat[11])+int(stat[12]),
                 executable=exe,cgroup=cgroup,matched=int(stat[19])==owner['start_ticks'] and
-                Path(exe)==root/'build-itlb/pim_ooo' and cgroup.endswith('/pim-itlb32b-formal-20261115-v2.service'))
+                Path(exe).samefile(root/'build-itlb/pim_ooo') and cgroup.endswith('/'+unit))
         except (OSError,IndexError):
             pass
     info['phases']={}
