@@ -1,0 +1,300 @@
+{
+  "verified": "2026-11-15T17:08:50+08:00",
+  "status": "completed",
+  "binary_sha256": "958dc010b9c116b1099816041248e50f3d83734621c9ca4a6cc3da923d39270b",
+  "input_sha256": "b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa",
+  "pipeline_sha256": "029af32e4263c208151722f506397748b53f08ab0e2f1473e4bbfd10bc549af7",
+  "layout_sha256": "67aad2206713959b812c5af7caa6ed747806e8b497dca70276eaa07aa79f8687",
+  "cases": {
+    "original-hold": {
+      "cycles": 29554469,
+      "output_sha256": "f8bcdf169219199c0deccabf765a354a9b9cc566d8e61debd5ea3adc9de73915",
+      "mmu_cfg_sha256": "ebc3a482c1a284a24a3f4e4eef6704b2f353061820e5a10185fad49c2a7e60e6",
+      "walks": 243749,
+      "pte_refs": 244759,
+      "pte_lines": 165770,
+      "walker_slot_cycles": 9373140,
+      "leaf_held_cycles": 8750768,
+      "leaf_held_percent": 93.36004796684996,
+      "eligible_leaf_held_cycles": 8617451,
+      "leaf_percent_available": 7.402237543161408,
+      "dram_held_cycles": 7954044,
+      "dram_percent_occupied": 84.85997221848815,
+      "detached_leaf_wait": 0,
+      "detached_after_return": 0,
+      "sources": {
+        "dram": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 7954044,
+          "leaf_requests": 70695,
+          "upper_pending_cycles": 22189
+        },
+        "l1d": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 789355,
+          "leaf_requests": 172823,
+          "upper_pending_cycles": 3029
+        },
+        "l2": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 3590,
+          "leaf_requests": 171,
+          "upper_pending_cycles": 1169
+        },
+        "legacy_timer_oracle": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        },
+        "llc": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 3779,
+          "leaf_requests": 60,
+          "upper_pending_cycles": 2423
+        },
+        "unattributed_or_fixed_backing": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        }
+      },
+      "full_queued": 1956263,
+      "full_queued_with_held_leaf": 1944082,
+      "release_count": 0,
+      "mean_walk_queue": 29.485019425720722,
+      "walk_queue_sum": 7186944,
+      "queued_dtlb_full": 12697773,
+      "queued_stlb_full": 0,
+      "pte_slots_blocked": 0,
+      "translation_rob_head": [
+        166408,
+        1237582
+      ],
+      "start": "2026-11-15T15:33:35+08:00",
+      "end": "2026-11-15T15:58:46+08:00"
+    },
+    "original-release": {
+      "cycles": 28884917,
+      "output_sha256": "af40c4b71aa38dcae0b3ea71c91e9a1c370b7863c6adc9b049057af3b4b59d66",
+      "mmu_cfg_sha256": "864ba95f2ec4607a848838c4cb804c56b8ddc9fd8f640855c92038e3db0e428c",
+      "walks": 243749,
+      "pte_refs": 245289,
+      "pte_lines": 164029,
+      "walker_slot_cycles": 1480306,
+      "leaf_held_cycles": 209468,
+      "leaf_held_percent": 14.1503175694755,
+      "eligible_leaf_held_cycles": 0,
+      "leaf_percent_available": 0.18129531062872709,
+      "dram_held_cycles": 207326,
+      "dram_percent_occupied": 14.005617757409617,
+      "detached_leaf_wait": 9380413,
+      "detached_after_return": 110811,
+      "sources": {
+        "dram": {
+          "leaf_detached_cycles": 8599506,
+          "leaf_held_cycles": 207326,
+          "leaf_requests": 74155,
+          "upper_pending_cycles": 27573
+        },
+        "l1d": {
+          "leaf_detached_cycles": 775680,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 169363,
+          "upper_pending_cycles": 4712
+        },
+        "l2": {
+          "leaf_detached_cycles": 2582,
+          "leaf_held_cycles": 1008,
+          "leaf_requests": 171,
+          "upper_pending_cycles": 1141
+        },
+        "legacy_timer_oracle": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        },
+        "llc": {
+          "leaf_detached_cycles": 2645,
+          "leaf_held_cycles": 1134,
+          "leaf_requests": 60,
+          "upper_pending_cycles": 2467
+        },
+        "unattributed_or_fixed_backing": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        }
+      },
+      "full_queued": 55788,
+      "full_queued_with_held_leaf": 49446,
+      "release_count": 242236,
+      "mean_walk_queue": 0.6652540112985079,
+      "walk_queue_sum": 162155,
+      "queued_dtlb_full": 11996540,
+      "queued_stlb_full": 0,
+      "pte_slots_blocked": 246730,
+      "translation_rob_head": [
+        166193,
+        614728
+      ],
+      "start": "2026-11-15T15:58:46+08:00",
+      "end": "2026-11-15T16:22:15+08:00"
+    },
+    "expanded-hold": {
+      "cycles": 29552419,
+      "output_sha256": "5b5ce15f2392f2a92bd3d5abf240e459af90c284469c57742db18b5b277f1d3e",
+      "mmu_cfg_sha256": "65ad1e81b4ab3d3e8636c6b587f1a02bd6b13b95541ae5461d248e9f19b6c097",
+      "walks": 243749,
+      "pte_refs": 245034,
+      "pte_lines": 165399,
+      "walker_slot_cycles": 9419041,
+      "leaf_held_cycles": 8796012,
+      "leaf_held_percent": 93.38543063991334,
+      "eligible_leaf_held_cycles": 8626068,
+      "leaf_percent_available": 7.44102538611137,
+      "dram_held_cycles": 7986755,
+      "dram_percent_occupied": 84.79371732217749,
+      "detached_leaf_wait": 0,
+      "detached_after_return": 0,
+      "sources": {
+        "dram": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 7986755,
+          "leaf_requests": 70717,
+          "upper_pending_cycles": 22112
+        },
+        "l1d": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 801888,
+          "leaf_requests": 172801,
+          "upper_pending_cycles": 4026
+        },
+        "l2": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 3590,
+          "leaf_requests": 171,
+          "upper_pending_cycles": 1169
+        },
+        "legacy_timer_oracle": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        },
+        "llc": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 3779,
+          "leaf_requests": 60,
+          "upper_pending_cycles": 2342
+        },
+        "unattributed_or_fixed_backing": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        }
+      },
+      "full_queued": 2145122,
+      "full_queued_with_held_leaf": 2132635,
+      "release_count": 0,
+      "mean_walk_queue": 34.6997895375981,
+      "walk_queue_sum": 8458039,
+      "queued_dtlb_full": 2071048,
+      "queued_stlb_full": 0,
+      "pte_slots_blocked": 0,
+      "translation_rob_head": [
+        166299,
+        1237484
+      ],
+      "start": "2026-11-15T16:22:15+08:00",
+      "end": "2026-11-15T16:46:26+08:00"
+    },
+    "expanded-release": {
+      "cycles": 28554282,
+      "output_sha256": "66d9da9947c63c8ef1bdcb017d9155d7026c10d6b32bcc55bd2369d1212ffd2a",
+      "mmu_cfg_sha256": "0217525332585994c92461d985a888f9c311e5fde15493f93aa8cb4b360e1a36",
+      "walks": 243749,
+      "pte_refs": 245539,
+      "pte_lines": 160619,
+      "walker_slot_cycles": 3388400,
+      "leaf_held_cycles": 243468,
+      "leaf_held_percent": 7.18533821272577,
+      "eligible_leaf_held_cycles": 0,
+      "leaf_percent_available": 0.213162425166215,
+      "dram_held_cycles": 241326,
+      "dram_percent_occupied": 7.122122535710069,
+      "detached_leaf_wait": 10793193,
+      "detached_after_return": 119896,
+      "sources": {
+        "dram": {
+          "leaf_detached_cycles": 10008581,
+          "leaf_held_cycles": 241326,
+          "leaf_requests": 75087,
+          "upper_pending_cycles": 31077
+        },
+        "l1d": {
+          "leaf_detached_cycles": 779385,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 168431,
+          "upper_pending_cycles": 5380
+        },
+        "l2": {
+          "leaf_detached_cycles": 2582,
+          "leaf_held_cycles": 1008,
+          "leaf_requests": 171,
+          "upper_pending_cycles": 1216
+        },
+        "legacy_timer_oracle": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        },
+        "llc": {
+          "leaf_detached_cycles": 2645,
+          "leaf_held_cycles": 1134,
+          "leaf_requests": 60,
+          "upper_pending_cycles": 2483
+        },
+        "unattributed_or_fixed_backing": {
+          "leaf_detached_cycles": 0,
+          "leaf_held_cycles": 0,
+          "leaf_requests": 0,
+          "upper_pending_cycles": 0
+        }
+      },
+      "full_queued": 310656,
+      "full_queued_with_held_leaf": 73985,
+      "release_count": 241989,
+      "mean_walk_queue": 5.096016804171504,
+      "walk_queue_sum": 1242149,
+      "queued_dtlb_full": 1038418,
+      "queued_stlb_full": 0,
+      "pte_slots_blocked": 828746,
+      "translation_rob_head": [
+        166012,
+        347891
+      ],
+      "start": "2026-11-15T16:46:26+08:00",
+      "end": "2026-11-15T17:08:23+08:00"
+    }
+  },
+  "comparison": {
+    "original": {
+      "release_speedup": 1.0231799869807485,
+      "cycles_saved": 669552,
+      "cycles_saved_pct": 2.265484790134446
+    },
+    "expanded": {
+      "release_speedup": 1.0349557730080554,
+      "cycles_saved": 998137,
+      "cycles_saved_pct": 3.3775136986248064
+    },
+    "interaction_cycles": 328585,
+    "expanded_only_speedup": 1.0000693682638975
+  }
+}
