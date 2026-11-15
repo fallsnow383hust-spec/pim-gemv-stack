@@ -1,0 +1,36 @@
+{
+  "asof": "2026-11-15T15:32:15.349408+08:00",
+  "status": "completed",
+  "cases": {
+    "baseline": {
+      "cycles": 29554644,
+      "pim": 476160,
+      "retired": 8094371,
+      "sha256": "08579d36598d5c5c683bfce278f57ec38e1305961dd2b33194010381f2ac65e5",
+      "layout": "05173a18fb251798240485d7b8a01512fae5c7d97efe9cdd6e8e6fc4bc3dbb76",
+      "inventory": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+      "updates": 0,
+      "walks": 244720,
+      "pte_refs": 245704,
+      "pte_lines": 166588,
+      "dram_reads": 68701
+    },
+    "neighborhood": {
+      "cycles": 28888743,
+      "pim": 476160,
+      "retired": 8094371,
+      "sha256": "7535849c38451ce23dc908121b2315668ee3508ac70c96372e516ab1e97892ff",
+      "layout": "05173a18fb251798240485d7b8a01512fae5c7d97efe9cdd6e8e6fc4bc3dbb76",
+      "inventory": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+      "updates": 84300,
+      "walks": 162328,
+      "pte_refs": 162867,
+      "pte_lines": 162860,
+      "dram_reads": 68701
+    }
+  },
+  "speedup": 1.0230505356359743,
+  "cycle_reduction_percent": 2.2531179871427276,
+  "binary_sha256": "08e80ddbc49f26333c2c10488e2f1aea1004f2e068961a8adb60603bf4edea22",
+  "input_sha256": "b37d9ce9a0dcc418a977dbf198bee738eb6164fa8aec98f52b443c24f490d8aa"
+}

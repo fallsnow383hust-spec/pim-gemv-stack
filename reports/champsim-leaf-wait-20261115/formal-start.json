@@ -1,0 +1,26 @@
+{
+  "unit": {
+    "ActiveState": "active",
+    "InvocationID": "b9fcd08f66e34e87825e278a98ab30d1",
+    "MemorySwapCurrent": "0",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemorySwapMax": "0"
+  },
+  "case": "original-hold",
+  "started": "2026-11-15T15:33:35+08:00",
+  "pid": 3270056,
+  "first": {
+    "time": "2026-11-15T15:36:55+08:00",
+    "start_ticks": 293881916,
+    "cpu_ticks": 20011,
+    "exe": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/build4/pim_ooo",
+    "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-leaf-wait-formal4-20261115.service"
+  },
+  "second": {
+    "time": "2026-11-15T15:36:58+08:00",
+    "start_ticks": 293881916,
+    "cpu_ticks": 20311,
+    "exe": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/build4/pim_ooo",
+    "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-leaf-wait-formal4-20261115.service"
+  }
+}

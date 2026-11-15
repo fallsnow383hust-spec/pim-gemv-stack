@@ -30,3 +30,5 @@
 正式批次使用原 `layer-001/warm1`，保留 19,027,196 条预热和 8,094,371 条测量指令，其中含 476,160 条 PIM 指令。四级新二进制 SHA256 为 `958dc010b9c116b1099816041248e50f3d83734621c9ca4a6cc3da923d39270b`。流水线 SHA256 为 `029af32e4263c208151722f506397748b53f08ab0e2f1473e4bbfd10bc549af7`。旧正式控制结果保留。新增计数的 8／16 持有版必须复现原控制的周期、walk 数、PTE 引用与事务数、walker 槽位周期，四项均须通过 PTE/请求守恒、排空、相同页清单与布局检查。
 
 正式服务 `pim-leaf-wait-formal4-20261115.service` 的 invocation 为 `b9fcd08f66e34e87825e278a98ab30d1`，在既有五级配对结束后顺序运行。启动内存、磁盘余量分别为 50／33 GiB，运行期各保留 32 GiB，单核、零 swap。正式结果以 `leaf-wait-20261115-v1/formal4/result.json` 中逐项验收的数据为准。每档容量的加速比等于持有版程序周期除以同容量释放版程序周期，另以两种容量下节省周期之差报告交互。[正式控制器](../../experiments/champsim-leaf-wait-20261115/campaign.py) · [提交、构建与门控回执](../../reports/champsim-leaf-wait-20261115/submitted.json)
+
+五级前序配对于 15:32 完成。四级原容量持有版于 15:33:35 启动，15:36:55 与 15:36:58 核对到同一模拟器、启动标识和 cgroup，CPU ticks 增长 300，swap 为零。为达到既定磁盘启动线，将此前已归档的 159 个闲置 gem5 `.o` 编译缓存（541,972,320 字节）放回既有内存盘路径。每个对象均按归档清单验证 SHA256，原路径可通过链接访问，本地持久归档 SHA256 为 `e3d6807d23e409e80c4626cd41d4f9f0ead47570a66833ea03733d9382b20889`。[现场进程采样](../../reports/champsim-leaf-wait-20261115/formal-start.json) · [逐对象清单](../../reports/champsim-leaf-wait-20261115/cache-space.json)
