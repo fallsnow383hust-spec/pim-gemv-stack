@@ -1,0 +1,78 @@
+{
+  "time": "2026-11-15T15:10:44.269164+08:00",
+  "four_build": {
+    "binary": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/build4/pim_ooo",
+    "sha256": "958dc010b9c116b1099816041248e50f3d83734621c9ca4a6cc3da923d39270b",
+    "page_table_levels": 4,
+    "vmem": {
+      "CC": "318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343",
+      "H": "c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff"
+    }
+  },
+  "five_gate_build": {
+    "binary": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/build5/pim_ooo",
+    "sha256": "cb7c4299be92dca7310991c1e87596babb3a5fc10a755c37518a8a00d459b2ac",
+    "page_table_levels": 5,
+    "vmem": {
+      "CC": "318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343",
+      "H": "c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff"
+    }
+  },
+  "protocol_gates": [
+    {
+      "levels": 4,
+      "rc": 0,
+      "stdout": "PASS levels=4 cold and warm paths, refusal, STLB lifetime, line merge, I/D fanout, permissions, occupancy and return attribution\n",
+      "stderr": ""
+    },
+    {
+      "levels": 5,
+      "rc": 0,
+      "stdout": "PASS levels=5 cold and warm paths, refusal, STLB lifetime, line merge, I/D fanout, permissions, occupancy and return attribution\n",
+      "stderr": ""
+    }
+  ],
+  "submission": {
+    "stamp": 1794726540.093314,
+    "returncode": 0,
+    "args": [
+      "systemd-run",
+      "--user",
+      "--collect",
+      "--unit=pim-leaf-wait-formal4-20261115",
+      "-p",
+      "CPUQuota=100%",
+      "-p",
+      "MemorySwapMax=0",
+      "-p",
+      "LimitAS=128G",
+      "-p",
+      "LimitCORE=0",
+      "-p",
+      "Nice=10",
+      "-p",
+      "RuntimeMaxSec=44400",
+      "/usr/bin/python3",
+      "-B",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/campaign.py",
+      "formal",
+      "4"
+    ],
+    "service": "Running as unit: pim-leaf-wait-formal4-20261115.service; invocation ID: b9fcd08f66e34e87825e278a98ab30d1",
+    "predecessor": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/itlb32b-official5-20261115-v1"
+  },
+  "current": {
+    "time": "2026-11-15T15:10:40+08:00",
+    "status": "waiting_for_existing_five_level_pair"
+  },
+  "predecessor": {
+    "status": "running",
+    "case": "neighborhood"
+  },
+  "unit": [
+    "ActiveState=active",
+    "InvocationID=b9fcd08f66e34e87825e278a98ab30d1",
+    "CPUQuotaPerSecUSec=1s",
+    "MemorySwapMax=0"
+  ]
+}

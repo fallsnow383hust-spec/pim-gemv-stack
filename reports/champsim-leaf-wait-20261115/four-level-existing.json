@@ -1,0 +1,35 @@
+{
+  "output_sha256": "10c0526e76063836f9dea79194afaa160d25d7052059ce4305732ced8784d530",
+  "cycles": 29554469,
+  "retired": 8094371,
+  "walks": 243749,
+  "walker_slot_cycles": 9373140,
+  "available_walker_slot_cycles": 118217876,
+  "all_pte_pending_cycles": 8779578,
+  "full_walker_cycles": 2082421,
+  "walker_queue": {
+    "avg": 29.485019425720722,
+    "count": 243749,
+    "max": 485,
+    "p50": 0,
+    "p95": 125,
+    "sum": 7186944
+  },
+  "stlb_mshr_full_cycles": 0,
+  "dtlb_mshr_full_cycles": 12697773,
+  "exact": false,
+  "nonleaf_logical_reads": 1010,
+  "maximum_full_run_line_latency": 413,
+  "leaf_slot_cycle_bounds": [
+    8362448,
+    8779578
+  ],
+  "leaf_percent_of_occupied_bounds": [
+    89.21714601510273,
+    93.66741561525807
+  ],
+  "leaf_percent_of_total_capacity_bounds": [
+    7.073759301850424,
+    7.426607799991263
+  ]
+}

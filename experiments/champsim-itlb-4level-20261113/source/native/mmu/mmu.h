@@ -70,6 +70,7 @@ struct Config {
   unsigned l1_ports = 1, pb_ports = 1, stlb_ports = 1;
   unsigned walk_ports = 1, memory_ports = 1, fill_ports = 1;
   bool merge_memory_lines = true;
+  bool pwc_leaf_wait_release = false;
   // Counterfactual only: mapped PIM demands hit after real L1 arbitration and
   // lookup latency. CPU demands and shared finite ports remain unchanged.
   bool pim_perfect_l1 = false;
@@ -294,7 +295,15 @@ struct TranslationAccounting {
   std::array<std::array<u64, 6>, 5> pte_transactions{}, pte_references{};
   std::array<u64, 6> pte_cpu_consumers{}, pte_pim_consumers{}, pte_shared_consumers{}, forced_transactions{};
 };
+struct LeafWaitStats {
+  // Per logical walk, including late merges into an already in-flight line.
+  std::array<u64, 6> held{}, detached{}, upper{}, leaf_returns{};
+  u64 eligible_held = 0, releases = 0, releases_completed = 0;
+  u64 queued_with_held_leaf = 0;
+};
+
 struct Stats {
+  LeafWaitStats leaf_wait;
   u64 itlb_requests = 0, itlb_hits = 0, itlb_misses = 0, itlb_completed = 0;
   u64 itlb_walks = 0, peak_itlb_mshrs = 0, stlb_cross_merges = 0;
   TranslationAccounting accounting;
@@ -388,6 +397,7 @@ class Model {
     u64 l1_acquired = 0, l1_full_at_acquire = 0;
     u64 stlb_full_at_wait = 0, stlb_acquired = 0;
     bool l1_reserved = false, stlb_reserved = false, walker_reserved = false;
+    bool eligible_leaf_release = false, leaf_detached = false;
     bool ifetch = false;
     // One subscriber per other L1 MSHR. Each L1 keeps its own waiters until response.
     std::vector<u64> stlb_subscribers;
@@ -429,6 +439,7 @@ class Model {
   std::array<u64, kStateCount> state_counts_{};
   std::array<std::set<u64>, kStateCount> state_ids_;
   u64 l1_reserved_count_ = 0, stlb_reserved_count_ = 0, walker_reserved_count_ = 0;
+  u64 held_leaf_pending_ = 0;
   u64 itlb_reserved_count_ = 0;
   u64 diagnostic_l1_acquired_sum_ = 0;
   std::map<std::pair<u64, u64>, std::set<u64>> l1_leaders_;

@@ -72,6 +72,9 @@ Config Config::read(const std::string& path) {
     if (key == "model_itlb") {
       require(value <= 1, "model_itlb must be boolean");
       c.model_itlb = value != 0;
+    } else if (key == "pwc_leaf_wait_release") {
+      require(value <= 1, "pwc_leaf_wait_release must be boolean");
+      c.pwc_leaf_wait_release = value != 0;
     } else if (auto it = instruction_keys.find(key); it != instruction_keys.end()) {
       *it->second = static_cast<unsigned>(value);
     } else if (key == "merge_memory_lines") {
@@ -323,7 +326,7 @@ void Model::finish(Operation& op) {
       stats_.l1_full_cycles - op.l1_full_at_acquire);
     diagnostic_l1_acquired_sum_ -= op.l1_acquired;
   }
-  if (op.walker_reserved) {
+  if (op.walker_reserved || op.leaf_detached) {
     const auto [cpu, pim] = demand_consumers(op);
     if (cpu) stats_.psc_by_demand_consumer[0].record(op.psc_hit_mask);
     if (pim) stats_.psc_by_demand_consumer[1].record(op.psc_hit_mask);
@@ -335,6 +338,7 @@ void Model::finish(Operation& op) {
     stats_.walk_service_sum += service;
     stats_.walk_service_max = std::max(stats_.walk_service_max, service);
     stats_.walk_service_samples.push_back(service);
+    stats_.leaf_wait.releases_completed += op.leaf_detached;
   }
   for (auto& w : op.waiters) {
     const auto& r = w.request;
@@ -423,6 +427,20 @@ void Model::account_memory(const MemoryRead& read, unsigned service_level, bool 
   for (auto [id, pte] : read.consumers) {
     (void)pte;
     const auto& op = operations_.at(id);
+    const u64 pending = cycle_ - op.state_since;
+    if (op.level == 1) {
+      ++stats_.leaf_wait.leaf_returns[service_level];
+      if (op.leaf_detached) {
+        stats_.leaf_wait.detached[service_level] += pending;
+      } else {
+        require(op.walker_reserved && held_leaf_pending_ > 0, "unowned terminal PTE wait");
+        --held_leaf_pending_;
+        stats_.leaf_wait.held[service_level] += pending;
+        if (op.eligible_leaf_release) stats_.leaf_wait.eligible_held += pending;
+      }
+    } else {
+      stats_.leaf_wait.upper[service_level] += pending;
+    }
     ++stats_.accounting.pte_references[op.accounting_origin][service_level];
     const auto [has_cpu, has_pim] = demand_consumers(op);
     cpu |= has_cpu; pim |= has_pim;
@@ -589,6 +607,7 @@ void Model::record_occupancy() {
   stats_.stlb_full_cycles += n[1] == config_.stlb_mshrs && has(State::STMiss);
   stats_.ptw_queue_full_cycles += n[2] == config_.ptw_queue_entries && has(State::PTWQueueWait);
   stats_.walker_full_cycles += n[3] == config_.walkers && has(State::WalkWait);
+  stats_.leaf_wait.queued_with_held_leaf += n[3] == config_.walkers && has(State::WalkWait) && held_leaf_pending_ != 0;
   stats_.walker_busy_cycles += n[3] != 0;
   stats_.walker_saturated_cycles += n[3] == config_.walkers;
   stats_.memory_full_cycles += n[4] == config_.memory_slots && has(State::MemoryWait);
@@ -766,6 +785,7 @@ void Model::tick() {
       if (!op->neighbor_progress || (entry->shift - 12) / 9 < op->level) op->result = entry;
       op->psc_hit_mask |= 1u << i;
     }
+    op->eligible_leaf_release = op->stlb_reserved && !op->neighbor_progress && (op->psc_hit_mask & (1u << (psc_levels - 1)));
     const bool force_pwc = config_.pim_perfect_pwc && has_pim_demand(*op);
     if (force_pwc) {
       unsigned oracle_hit_mask = 0;
@@ -842,6 +862,19 @@ void Model::tick() {
       stats_.pim_leaf_pte_l1_hits += forced_leaf && config_.pim_leaf_pte_l1_hit;
       stats_.pim_leaf_pte_l2_hits += forced_leaf && config_.pim_leaf_pte_l2_hit;
       stats_.pim_leaf_pte_llc_hits += forced_leaf && config_.pim_leaf_pte_llc_hit;
+    }
+    // The cache accepted the physical request, or the walk joined a real pending line.
+    // Its STLB MSHR and return association remain live through normal validation and fill.
+    if (op->level == 1) {
+      if (config_.pwc_leaf_wait_release && op->eligible_leaf_release) {
+        require(op->walker_reserved && walker_reserved_count_ > 0, "terminal PTE handoff without walker");
+        op->leaf_detached = true;
+        op->walker_reserved = false;
+        --walker_reserved_count_;
+        ++stats_.leaf_wait.releases;
+      } else {
+        ++held_leaf_pending_;
+      }
     }
     ++stats_.pte_references; set_state(*op, State::MemoryPending);
     if (op->demand()) ++stats_.demand_pte_references; else ++stats_.prefetch_pte_references;

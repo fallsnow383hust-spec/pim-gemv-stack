@@ -1,0 +1,386 @@
+{
+  "phase": "gate",
+  "depth": 4,
+  "started": "2026-11-15T15:08:11+08:00",
+  "cases": {
+    "original-hold": {
+      "metrics": {
+        "output_sha256": "c304a565bae344fb1183d67d6cbef6aa9ebbc3c21cd43ba2ad8528f594aa4c49",
+        "cycles": 62289,
+        "retired": 15872,
+        "walks": 452,
+        "walker_slot_cycles": 14692,
+        "available_walker_slot_cycles": 249156,
+        "all_pte_pending_cycles": 13541,
+        "full_walker_cycles": 3137,
+        "walker_queue": {
+          "avg": 24.121681415929203,
+          "count": 452,
+          "max": 136,
+          "p50": 0,
+          "p95": 125,
+          "sum": 10903
+        },
+        "stlb_mshr_full_cycles": 0,
+        "dtlb_mshr_full_cycles": 31977,
+        "leaf_held_cycles": 13261,
+        "leaf_detached_cycles": 0,
+        "exact": true,
+        "leaf_percent_of_occupied": 90.26000544514021,
+        "leaf_percent_of_total_capacity": 5.322368315432901,
+        "dram_return_leaf_percent_of_occupied": 80.61530084399674,
+        "detail": {
+          "by_return_source": {
+            "dram": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 11844,
+              "leaf_requests": 120,
+              "upper_pending_cycles": 266
+            },
+            "l1d": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 1417,
+              "leaf_requests": 332,
+              "upper_pending_cycles": 14
+            },
+            "l2": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "legacy_timer_oracle": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "llc": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "unattributed_or_fixed_backing": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            }
+          },
+          "eligible_leaf_held_cycles": 12599,
+          "full_with_queue_and_held_leaf_cycles": 2946,
+          "full_with_queue_cycles": 2963,
+          "held_slot_cycles": 14692,
+          "release_completed": 0,
+          "release_count": 0,
+          "release_on_accept": false
+        }
+      },
+      "cfg_sha256": "ebc3a482c1a284a24a3f4e4eef6704b2f353061820e5a10185fad49c2a7e60e6",
+      "layout_sha256": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+      "inventory_sha256": "c62d677d1d43ea8fd3883122a241858e01f9500a04aaa39c1e6153e0413fb5b6",
+      "pim": 1235,
+      "pte_refs": 458,
+      "exit_code": 0,
+      "ended": "2026-11-15T15:08:12+08:00",
+      "runtime": {
+        "pid": 3267591,
+        "start_ticks": 293729512,
+        "started": "2026-11-15T15:08:11+08:00",
+        "min_mem": 42581606400,
+        "min_disk": 35494711296,
+        "sample_epoch": 293729,
+        "rss": 245760,
+        "cpu_ticks": 0,
+        "read_chars": 1748
+      }
+    },
+    "original-release": {
+      "metrics": {
+        "output_sha256": "6a021506a140ba6e0acd9ebabb37ae75ede4e3499f399c39fe9acb97644d40ca",
+        "cycles": 61209,
+        "retired": 15872,
+        "walks": 452,
+        "walker_slot_cycles": 1857,
+        "available_walker_slot_cycles": 244836,
+        "all_pte_pending_cycles": 15145,
+        "full_walker_cycles": 139,
+        "walker_queue": {
+          "avg": 1.2035398230088497,
+          "count": 452,
+          "max": 136,
+          "p50": 0,
+          "p95": 0,
+          "sum": 544
+        },
+        "stlb_mshr_full_cycles": 0,
+        "dtlb_mshr_full_cycles": 30897,
+        "leaf_held_cycles": 662,
+        "leaf_detached_cycles": 14203,
+        "exact": true,
+        "leaf_percent_of_occupied": 35.64889606892838,
+        "leaf_percent_of_total_capacity": 0.2703850740904115,
+        "dram_return_leaf_percent_of_occupied": 35.64889606892838,
+        "detail": {
+          "by_return_source": {
+            "dram": {
+              "leaf_detached_cycles": 12824,
+              "leaf_held_cycles": 662,
+              "leaf_requests": 127,
+              "upper_pending_cycles": 266
+            },
+            "l1d": {
+              "leaf_detached_cycles": 1379,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 325,
+              "upper_pending_cycles": 14
+            },
+            "l2": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "legacy_timer_oracle": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "llc": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "unattributed_or_fixed_backing": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            }
+          },
+          "eligible_leaf_held_cycles": 0,
+          "full_with_queue_and_held_leaf_cycles": 135,
+          "full_with_queue_cycles": 138,
+          "held_slot_cycles": 1857,
+          "release_completed": 447,
+          "release_count": 447,
+          "release_on_accept": true
+        }
+      },
+      "cfg_sha256": "864ba95f2ec4607a848838c4cb804c56b8ddc9fd8f640855c92038e3db0e428c",
+      "layout_sha256": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+      "inventory_sha256": "c62d677d1d43ea8fd3883122a241858e01f9500a04aaa39c1e6153e0413fb5b6",
+      "pim": 1235,
+      "pte_refs": 458,
+      "exit_code": 0,
+      "ended": "2026-11-15T15:08:14+08:00",
+      "runtime": {
+        "pid": 3267593,
+        "start_ticks": 293729663,
+        "started": "2026-11-15T15:08:12+08:00",
+        "min_mem": 42582990848,
+        "min_disk": 35494256640,
+        "sample_epoch": 293729,
+        "rss": 385024,
+        "cpu_ticks": 0,
+        "read_chars": 4260
+      }
+    },
+    "expanded-hold": {
+      "metrics": {
+        "output_sha256": "9659f5c274ab88b783f1f19b9767cba38a7dc62a7a6ba11319a1a2717e4d1696",
+        "cycles": 62285,
+        "retired": 15872,
+        "walks": 452,
+        "walker_slot_cycles": 14782,
+        "available_walker_slot_cycles": 249140,
+        "all_pte_pending_cycles": 13626,
+        "full_walker_cycles": 3367,
+        "walker_queue": {
+          "avg": 28.23230088495575,
+          "count": 452,
+          "max": 142,
+          "p50": 2,
+          "p95": 135,
+          "sum": 12761
+        },
+        "stlb_mshr_full_cycles": 0,
+        "dtlb_mshr_full_cycles": 3159,
+        "leaf_held_cycles": 13346,
+        "leaf_detached_cycles": 0,
+        "exact": true,
+        "leaf_percent_of_occupied": 90.28548234339061,
+        "leaf_percent_of_total_capacity": 5.356827486553745,
+        "dram_return_leaf_percent_of_occupied": 80.40860506020836,
+        "detail": {
+          "by_return_source": {
+            "dram": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 11886,
+              "leaf_requests": 120,
+              "upper_pending_cycles": 266
+            },
+            "l1d": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 1460,
+              "leaf_requests": 332,
+              "upper_pending_cycles": 14
+            },
+            "l2": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "legacy_timer_oracle": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "llc": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "unattributed_or_fixed_backing": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            }
+          },
+          "eligible_leaf_held_cycles": 12684,
+          "full_with_queue_and_held_leaf_cycles": 3216,
+          "full_with_queue_cycles": 3236,
+          "held_slot_cycles": 14782,
+          "release_completed": 0,
+          "release_count": 0,
+          "release_on_accept": false
+        }
+      },
+      "cfg_sha256": "65ad1e81b4ab3d3e8636c6b587f1a02bd6b13b95541ae5461d248e9f19b6c097",
+      "layout_sha256": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+      "inventory_sha256": "c62d677d1d43ea8fd3883122a241858e01f9500a04aaa39c1e6153e0413fb5b6",
+      "pim": 1235,
+      "pte_refs": 458,
+      "exit_code": 0,
+      "ended": "2026-11-15T15:08:15+08:00",
+      "runtime": {
+        "pid": 3267595,
+        "start_ticks": 293729815,
+        "started": "2026-11-15T15:08:14+08:00",
+        "min_mem": 42584330240,
+        "min_disk": 35493797888,
+        "sample_epoch": 293729,
+        "rss": 294912,
+        "cpu_ticks": 0,
+        "read_chars": 1748
+      }
+    },
+    "expanded-release": {
+      "metrics": {
+        "output_sha256": "3b04e44265a84fe95db7083ff654ceeca1edb87aa01e54e9e9c1d3b51b38dacf",
+        "cycles": 60606,
+        "retired": 15872,
+        "walks": 452,
+        "walker_slot_cycles": 4467,
+        "available_walker_slot_cycles": 242424,
+        "all_pte_pending_cycles": 17813,
+        "full_walker_cycles": 295,
+        "walker_queue": {
+          "avg": 1.2964601769911503,
+          "count": 452,
+          "max": 136,
+          "p50": 0,
+          "p95": 0,
+          "sum": 586
+        },
+        "stlb_mshr_full_cycles": 0,
+        "dtlb_mshr_full_cycles": 1435,
+        "leaf_held_cycles": 662,
+        "leaf_detached_cycles": 16871,
+        "exact": true,
+        "leaf_percent_of_occupied": 14.81978956794269,
+        "leaf_percent_of_total_capacity": 0.2730752730752731,
+        "dram_return_leaf_percent_of_occupied": 14.81978956794269,
+        "detail": {
+          "by_return_source": {
+            "dram": {
+              "leaf_detached_cycles": 15463,
+              "leaf_held_cycles": 662,
+              "leaf_requests": 127,
+              "upper_pending_cycles": 266
+            },
+            "l1d": {
+              "leaf_detached_cycles": 1408,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 325,
+              "upper_pending_cycles": 14
+            },
+            "l2": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "legacy_timer_oracle": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "llc": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            },
+            "unattributed_or_fixed_backing": {
+              "leaf_detached_cycles": 0,
+              "leaf_held_cycles": 0,
+              "leaf_requests": 0,
+              "upper_pending_cycles": 0
+            }
+          },
+          "eligible_leaf_held_cycles": 0,
+          "full_with_queue_and_held_leaf_cycles": 135,
+          "full_with_queue_cycles": 138,
+          "held_slot_cycles": 4467,
+          "release_completed": 447,
+          "release_count": 447,
+          "release_on_accept": true
+        }
+      },
+      "cfg_sha256": "0217525332585994c92461d985a888f9c311e5fde15493f93aa8cb4b360e1a36",
+      "layout_sha256": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+      "inventory_sha256": "c62d677d1d43ea8fd3883122a241858e01f9500a04aaa39c1e6153e0413fb5b6",
+      "pim": 1235,
+      "pte_refs": 458,
+      "exit_code": 0,
+      "ended": "2026-11-15T15:08:17+08:00",
+      "runtime": {
+        "pid": 3267597,
+        "start_ticks": 293729966,
+        "started": "2026-11-15T15:08:15+08:00",
+        "min_mem": 42585456640,
+        "min_disk": 35493339136,
+        "sample_epoch": 293730,
+        "rss": 439324672,
+        "cpu_ticks": 49,
+        "read_chars": 888864
+      }
+    }
+  },
+  "status": "completed",
+  "binary_sha256": "958dc010b9c116b1099816041248e50f3d83734621c9ca4a6cc3da923d39270b",
+  "pipeline_sha256": "029af32e4263c208151722f506397748b53f08ab0e2f1473e4bbfd10bc549af7",
+  "release_speedup_original": 1.0176444640494045,
+  "release_speedup_expanded": 1.0277035277035278,
+  "expanded_only_speedup": 1.0000642209199646,
+  "interaction_saved_cycles": 599
+}

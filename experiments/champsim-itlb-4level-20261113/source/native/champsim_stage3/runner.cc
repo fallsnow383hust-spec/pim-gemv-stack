@@ -602,6 +602,24 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     fi["stlb_miss_path"]="instruction fetch proceeds to shared STLB MSHR; the data prefetch buffer is data-side only";
   }
   run.summary["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum;
+  const auto leaf_wait_report = [&](const mmu::Stats& prior) {
+    const auto& a = m.leaf_wait;
+    const auto& b = prior.leaf_wait;
+    json out = {{"release_on_accept", mmu_config.pwc_leaf_wait_release},
+      {"held_slot_cycles", m.walker_occupancy_sum - prior.walker_occupancy_sum},
+      {"eligible_leaf_held_cycles", a.eligible_held - b.eligible_held},
+      {"release_count", a.releases - b.releases}, {"release_completed", a.releases_completed - b.releases_completed},
+      {"full_with_queue_cycles", m.walker_full_cycles - prior.walker_full_cycles},
+      {"full_with_queue_and_held_leaf_cycles", a.queued_with_held_leaf - b.queued_with_held_leaf}};
+    const char* names[] = {"dram", "l1d", "l2", "llc", "unattributed_or_fixed_backing", "legacy_timer_oracle"};
+    for (unsigned i = 0; i < a.held.size(); ++i) {
+      out["by_return_source"][names[i]] = {{"leaf_requests", a.leaf_returns[i] - b.leaf_returns[i]},
+        {"leaf_held_cycles", a.held[i] - b.held[i]}, {"leaf_detached_cycles", a.detached[i] - b.detached[i]},
+        {"upper_pending_cycles", a.upper[i] - b.upper[i]}};
+    }
+    return out;
+  };
+  run.summary["mmu"]["leaf_wait"] = leaf_wait_report({});
   run.summary["mmu"]["memory_line_merges"] = m.memory_line_merges;
   run.summary["mmu_resources"] = {{"l1_mshrs", mmu_config.l1_mshrs}, {"stlb_mshrs", mmu_config.stlb_mshrs},
     {"pending_queue", mmu_config.ptw_queue_entries}, {"walkers", mmu_config.walkers}, {"page_table_levels", mmu::page_table_levels}};
@@ -991,6 +1009,7 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
         m.accounting, warm_mmu.accounting, static_cast<u64>(cpu.num_retired) - measurement_begin);
     measured["neighborhood"] = neighborhood_json(cpu.pim_backend->neighborhood_stats(), warm_neighborhood);
     measured["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum - warm_mmu.walker_occupancy_sum;
+    measured["mmu"]["leaf_wait"] = leaf_wait_report(warm_mmu);
     measured["mmu"]["memory_line_merges"] = m.memory_line_merges - warm_mmu.memory_line_merges;
     if(mmu_config.model_itlb) measured["instruction_translation"]=ifetch_counts(m,warm_mmu);
     run.summary["measurement"] = std::move(measured);
