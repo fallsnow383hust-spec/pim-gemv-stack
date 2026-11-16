@@ -38,16 +38,16 @@ def process_sample(pid):
     return values
 
 
-def verify_memory_balance(summary):
+def verify_memory_balance(summary, *, expect_pte=True):
     h=summary['memory_hierarchy']
     # Each new cache-line transaction can accept more logical data requests.
     # issue_data counts them in data_merges; take_data_completed returns every token.
-    check(h['pte_issued']==h['pte_completed']>0, 'PTE transaction balance')
+    check(h['pte_issued']==h['pte_completed'] and (h['pte_issued']>0)==expect_pte, 'PTE transaction balance')
     check(h['data_issued']+h['data_merges']==h['data_completed']==summary['data_responses'],
           'logical data response balance')
 
 
-def accepted_metrics(summary, mode, *, resources=None, itlb=None):
+def accepted_metrics(summary, mode, *, resources=None, itlb=None, expect_pte=True):
     if resources is None:
         resources = dict(l1_mshrs=8, stlb_mshrs=16, pending_queue=4, walkers=4, page_table_levels=4)
     if itlb is None:
@@ -75,7 +75,7 @@ def accepted_metrics(summary, mode, *, resources=None, itlb=None):
         check(window['neighborhood']['enabled']==(mode=='neighborhood'),'mode')
     n = measured['neighborhood']
     check(n['updates']>0 and n['faults']==0 if mode=='neighborhood' else n['updates']==0,'neighborhood behavior')
-    verify_memory_balance(summary)
+    verify_memory_balance(summary, expect_pte=expect_pte)
     return dict(cycles=measured['cycles'],retired=measured['retired'],pim=measured['pim_instructions'],
                 layout_sha256=layout['layout_sha256'],inventory_sha256=layout['inventory_sha256'],
                 data_pages=layout['data_pages'],code_pages=fetch['code_pages'],measurement_ifetch=measured['instruction_translation'],

@@ -1,0 +1,36 @@
+{
+  "time": "2026-11-16T09:49:35+08:00",
+  "state": {
+    "status": "running",
+    "case": "mshr-release",
+    "sample": "2026-11-16T09:49:27+0800",
+    "start": "2026-11-16T09:49:07+0800",
+    "min_mem_available": 56040099840,
+    "max_swap": 0,
+    "peak_process_rss": 634089472,
+    "pid": 366333,
+    "start_ticks": 300455134
+  },
+  "fs": "tmpfs tmpfs rw,nosuid,nodev,size=32137452k,nr_inodes=1048576,inode64,usrquota",
+  "persistent_free": 22400524288,
+  "unit": {
+    "ActiveState": "active",
+    "InvocationID": "e94e08284e5b4260aaed8f73e6a61251",
+    "MemorySwapCurrent": "0",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0"
+  },
+  "first": {
+    "start_ticks": 300455134,
+    "cpu_ticks": 2813,
+    "exe": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/build4/pim_ooo",
+    "unit": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-tlb-oracles-formal-20261116.service"
+  },
+  "second": {
+    "start_ticks": 300455134,
+    "cpu_ticks": 3012,
+    "exe": "/home/xfy/projects/pim-gemv-stack-stage512-20260927/leaf-wait-20261115-v1/build4/pim_ooo",
+    "unit": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-tlb-oracles-formal-20261116.service"
+  }
+}

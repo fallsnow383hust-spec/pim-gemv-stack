@@ -1,0 +1,117 @@
+{
+  "start": "2026-11-16T09:46:58+0800",
+  "binary_control_sha256": "958dc010b9c116b1099816041248e50f3d83734621c9ca4a6cc3da923d39270b",
+  "pipeline_sha256": "029af32e4263c208151722f506397748b53f08ab0e2f1473e4bbfd10bc549af7",
+  "compile": {
+    "start": "2026-11-16T09:46:58+0800",
+    "min_mem_available": 56076972032,
+    "max_swap": 0,
+    "peak_process_rss": 23334912,
+    "pid": 366010,
+    "start_ticks": 300442221,
+    "exit_code": 0,
+    "end": "2026-11-16T09:47:49+0800"
+  },
+  "binary_sha256": "bcf4a0dc734a809ac3e25cef3abfcc21cf491fb19ef0295411ed646ca73e3115",
+  "source_sha256": {
+    "runner.cc": "b9e1b045124d36430a4de30861d7105b92e2b0de3682cd8ac89d6c34f370ac29",
+    "mmu.cc": "5baf1dcd828c4882acf971f7d27e1993d16e9915d301c0bf36d13f4ad90aa3c1",
+    "mmu.h": "7c02766b018a9658fc8d3d6672d681937bdff4e070629fc2716aa81a28bec5c5"
+  },
+  "oracles": "PASS: both profiles, timed I/D ports, CPU and PIM, ASIDs, huge page, faults, off control",
+  "leaf": "PASS levels=4 cold and warm paths, refusal, STLB lifetime, line merge, I/D fanout, permissions, occupancy and return attribution",
+  "pilots": {
+    "control": {
+      "cycles": 62289,
+      "sha256": "c304a565bae344fb1183d67d6cbef6aa9ebbc3c21cd43ba2ad8528f594aa4c49"
+    },
+    "mshr-release": {
+      "cycles": 60588,
+      "cycles_saved": 1701,
+      "speedup": 1.0280748663101604,
+      "retired": 15872,
+      "pim": 1235,
+      "output_sha256": "cdde8fd2017ff6a51771d948a1bd2e3384cf3b9525b2aa056c77d8aa7ec62e1b",
+      "layout_sha256": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+      "inventory_sha256": "c62d677d1d43ea8fd3883122a241858e01f9500a04aaa39c1e6153e0413fb5b6",
+      "walks": 452,
+      "pte_refs": 458,
+      "pte_lines": 249,
+      "dtlb_full": 0,
+      "stlb_full": 0,
+      "peak_dtlb_full_run": 185,
+      "peak_stlb_full_run": 185,
+      "peak_itlb_full_run": 1,
+      "release_count": 447,
+      "walk_queue_avg": 12.504424778761061,
+      "pte_slots_blocked": 1262,
+      "ifetch": {
+        "completed": 3182,
+        "hits": 3182,
+        "misses": 0,
+        "requests": 3182,
+        "stlb_cross_merges": 0,
+        "walks": 0
+      },
+      "effective_l1": {
+        "cpu": 3301,
+        "pim_matrix": 6030,
+        "pim_other": 0,
+        "pim_vector": 760,
+        "prefetch": 0
+      },
+      "l1_probes": {
+        "cpu": 3808,
+        "pim_matrix": 39520,
+        "pim_other": 0,
+        "pim_vector": 1255,
+        "prefetch": 0
+      }
+    },
+    "all-hit": {
+      "cycles": 59677,
+      "cycles_saved": 2612,
+      "speedup": 1.043768956214287,
+      "retired": 15872,
+      "pim": 1235,
+      "output_sha256": "586f2f08ebcbfddacb5ec8be2f652865982d11109597fa202dace17c6310b8cb",
+      "layout_sha256": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442",
+      "inventory_sha256": "c62d677d1d43ea8fd3883122a241858e01f9500a04aaa39c1e6153e0413fb5b6",
+      "walks": 0,
+      "pte_refs": 0,
+      "pte_lines": 0,
+      "dtlb_full": 0,
+      "stlb_full": 0,
+      "peak_dtlb_full_run": 0,
+      "peak_stlb_full_run": 0,
+      "peak_itlb_full_run": 0,
+      "release_count": 0,
+      "walk_queue_avg": 0.0,
+      "pte_slots_blocked": 0,
+      "ifetch": {
+        "completed": 3108,
+        "hits": 3108,
+        "misses": 0,
+        "requests": 3108,
+        "stlb_cross_merges": 0,
+        "walks": 0
+      },
+      "effective_l1": {
+        "cpu": 3734,
+        "pim_matrix": 39520,
+        "pim_other": 0,
+        "pim_vector": 1255,
+        "prefetch": 0
+      },
+      "l1_probes": {
+        "cpu": 3734,
+        "pim_matrix": 39520,
+        "pim_other": 0,
+        "pim_vector": 1255,
+        "prefetch": 0
+      }
+    }
+  },
+  "status": "passed",
+  "end": "2026-11-16T09:47:56+0800"
+}

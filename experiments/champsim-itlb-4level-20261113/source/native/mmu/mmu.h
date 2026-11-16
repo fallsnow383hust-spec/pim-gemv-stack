@@ -76,6 +76,7 @@ struct Config {
   bool pim_perfect_l1 = false;
   bool pim_perfect_stlb = false;
   bool tlb_oracle_normal_lookup = false;
+  bool all_demand_l1_hit = false; // Mapped CPU fetch, CPU data and PIM demand use their normal L1 port.
   std::string pim_pte_cache_hit = "none"; // Actual cache path; never the legacy timer.
   bool stage522_diagnostics = false;
   std::string pim_all_pte_hit = "none";

@@ -624,6 +624,7 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
   run.summary["mmu_resources"] = {{"l1_mshrs", mmu_config.l1_mshrs}, {"stlb_mshrs", mmu_config.stlb_mshrs},
     {"pending_queue", mmu_config.ptw_queue_entries}, {"walkers", mmu_config.walkers}, {"page_table_levels", mmu::page_table_levels}};
   if (config.pim_perfect_l1) run.summary["pim_perfect_l1_counterfactual"] = true;
+  if (mmu_config.all_demand_l1_hit) run.summary["all_demand_l1_hit"] = true;
   if (config.pim_perfect_pwc) run.summary["pim_perfect_pwc_counterfactual"] = true;
   if (config.pim_leaf_pte_l1_hit) run.summary["pim_leaf_pte_l1_hit_counterfactual"] = true;
   if (config.pim_leaf_pte_l2_hit) run.summary["pim_leaf_pte_l2_hit_counterfactual"] = true;

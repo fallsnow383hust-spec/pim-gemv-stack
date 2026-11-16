@@ -75,6 +75,9 @@ Config Config::read(const std::string& path) {
     } else if (key == "pwc_leaf_wait_release") {
       require(value <= 1, "pwc_leaf_wait_release must be boolean");
       c.pwc_leaf_wait_release = value != 0;
+    } else if (key == "all_demand_l1_hit") {
+      require(value <= 1, "all_demand_l1_hit must be boolean");
+      c.all_demand_l1_hit = value != 0;
     } else if (auto it = instruction_keys.find(key); it != instruction_keys.end()) {
       *it->second = static_cast<unsigned>(value);
     } else if (key == "merge_memory_lines") {
@@ -207,18 +210,18 @@ Model::Model(Config c, MemoryPort* memory_port, PrefetchConfig prefetch, Neighbo
     memory_port_(memory_port), prefetch_(prefetch) {
   config_.validate(); prefetch_.validate();
   require(neighborhood_.scan_width && neighborhood_.scan_latency, "positive neighborhood scan resources required");
-  require(!neighborhood_.enabled || (prefetch_.policy == "none" && !config_.pim_perfect_l1 &&
+  require(!neighborhood_.enabled || (prefetch_.policy == "none" && !config_.all_demand_l1_hit && !config_.pim_perfect_l1 &&
       !config_.pim_perfect_stlb && !config_.pim_perfect_pwc && config_.pim_all_pte_hit == "none" &&
       config_.pim_pte_cache_hit == "none" && !config_.pim_leaf_pte_l1_hit &&
       !config_.pim_leaf_pte_l2_hit && !config_.pim_leaf_pte_llc_hit),
       "neighborhood prototype cannot be mixed with prefetch/Oracle");
   for (const auto& p : c.psc) psc_.emplace_back(p);
   require(config_.pim_pte_cache_hit == "none" || memory_port_, "hierarchical PTE oracle needs real memory port");
-  require((!config_.pim_perfect_l1 && !config_.pim_perfect_stlb && config_.pim_all_pte_hit == "none" && config_.pim_pte_cache_hit == "none" &&
+  require((!config_.all_demand_l1_hit && !config_.pim_perfect_l1 && !config_.pim_perfect_stlb && config_.pim_all_pte_hit == "none" && config_.pim_pte_cache_hit == "none" &&
            !config_.pim_perfect_pwc && !config_.pim_leaf_pte_l1_hit &&
            !config_.pim_leaf_pte_l2_hit && !config_.pim_leaf_pte_llc_hit) ||
           prefetch_.policy == "none", "PIM translation counterfactual must disable prefetch");
-  require(unsigned(config_.pim_perfect_l1) + unsigned(config_.pim_perfect_pwc) +
+  require(unsigned(config_.all_demand_l1_hit) + unsigned(config_.pim_perfect_l1) + unsigned(config_.pim_perfect_pwc) +
           unsigned(config_.pim_perfect_stlb) + unsigned(config_.pim_all_pte_hit != "none") + unsigned(config_.pim_pte_cache_hit != "none") +
           unsigned(config_.pim_leaf_pte_l1_hit) + unsigned(config_.pim_leaf_pte_l2_hit) +
           unsigned(config_.pim_leaf_pte_llc_hit) <= 1, "choose one PIM translation counterfactual");
@@ -501,11 +504,13 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
       ? select(waiting, arbiter, [&](const Operation& candidate) { return candidate.ifetch == (&cache == &itlb_); })
       : select(waiting, arbiter);
     if (!op) break;
-    op->forced_l1 = waiting == State::L1Wait && config_.pim_perfect_l1 && has_pim_demand(*op);
+    op->forced_l1 = waiting == State::L1Wait && ((config_.all_demand_l1_hit && op->demand()) ||
+                                               (config_.pim_perfect_l1 && has_pim_demand(*op)));
     op->forced_stlb = waiting == State::STWait && config_.pim_perfect_stlb && has_pim_demand(*op);
-    const bool tag_lookup = config_.tlb_oracle_normal_lookup || !(op->forced_l1 || op->forced_stlb);
+    const bool normal_lookup = config_.tlb_oracle_normal_lookup || config_.all_demand_l1_hit;
+    const bool tag_lookup = normal_lookup || !(op->forced_l1 || op->forced_stlb);
     bool tag_hit = false;
-    if (config_.tlb_oracle_normal_lookup) {
+    if (normal_lookup) {
       op->result = cache.find(op->asid, op->va);
       tag_hit = op->result.has_value();
       if (!op->result && (op->forced_l1 || op->forced_stlb)) op->result = perfect_entry(op->asid, op->va);
