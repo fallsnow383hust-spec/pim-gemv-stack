@@ -1,5 +1,7 @@
 # 后续ChampSim基线参考
 
+2026-11-16 起，ChampSim 与 gem5 的默认汇报范围为 **DTLB MSHR 至少 8 项且 STLB MSHR 至少 16 项**，标准基线为 8/16。两个下限分别判断，8/16、16/32、1088/1088 等配置均可纳入。ITLB MSHR 作为单独参数说明。小于任一下限的原始结果和历史报告归档保留，后续进展、总结及横向比较从符合范围的结果中选取。[用户要求与验证记录](../docs/change-log/2026-11-16-mmu-report-scope.md)
+
 2026-11-13 起，新实验采用[四级取指与数据共享 STLB 配置](champsim_mmu_4level_itlb_8_16.cfg)和[对应 runner](../experiments/champsim-itlb-4level-20261113/README.md)。ITLB 为 128 项、8 路、1 周期、4 项 MSHR，独立查询端口每周期接受 1 项。DTLB 保持 64 项和 8 项 MSHR。两侧共用 STLB 的 16 项 MSHR 及 4 个 walker。同页订阅还要匹配 ASID。PIM 计算在内存侧完成。性能对照需要匹配代码页布局、取指方式和 ROI。下文记录此前数据侧基线。
 
 2026-11-11用户更新：后续机制讨论和新实验默认采用较新的资源配置。入口为[champsim_mmu_baseline_current.json](champsim_mmu_baseline_current.json)。

@@ -62,6 +62,17 @@
       1
     ]
   },
+  "reporting_policy": {
+    "updated": "2026-11-16",
+    "simulators": ["ChampSim", "gem5"],
+    "minimum_l1_dtlb_mshrs": 8,
+    "minimum_stlb_mshrs": 16,
+    "threshold_operator": "both_greater_than_or_equal",
+    "historical_results_below_threshold": "archive_only",
+    "apply_to": ["progress_reports", "result_summaries", "comparisons"],
+    "itlb_mshrs": "separate_parameter",
+    "matching_baseline_required": true
+  },
   "runtime_changes": true,
   "formal_experiments_started": 0
 }
