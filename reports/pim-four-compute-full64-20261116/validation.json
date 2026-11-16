@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "formal_experiments": 0,
+  "scope": "local source build and small functional gates",
+  "steps": {
+    "backend-build": {
+      "returncode": 0,
+      "seconds": 3.003692638128996,
+      "output": ""
+    },
+    "backend-four-compute": {
+      "returncode": 0,
+      "seconds": 1.0033893417567015,
+      "output": "{\"status\":\"passed\",\"computing_peak\":4,\"return_lanes\":2,\"same_group_peak\":1}\n"
+    },
+    "runner-build": {
+      "returncode": 0,
+      "seconds": 52.022470409981906,
+      "output": "{\"binary\": \"/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo\", \"sha256\": \"a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85\", \"page_table_levels\": 4, \"vmem\": {\"CC\": \"318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343\", \"H\": \"c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff\"}}\n"
+    },
+    "bounded-self-test": {
+      "returncode": 0,
+      "seconds": 1.0028791236691177,
+      "output": "PASS bounded same_group_serial\nPASS bounded different_groups_parallel\nPASS bounded return_backpressure\nPASS bounded bounded_request_queue\nPASS bounded inflight_until_core_completion\nPASS bounded merge_and_core_readiness\nPASS bounded fixed_data_service\nPASS bounded ingress_bandwidth\nPASS bounded fixed_route\nPASS bounded sensitivity_9_profiles\nPASS bounded return_rounds_up\nPASS bounded config_rejections\nPASS bounded no_early_completion\nPASS bounded measurement_counter_delta\nPASS bounded v2_finite_compute_pipeline\nPASS bounded v2_pipeline_return_backpressure\nPASS bounded v2_delayed_accumulator_does_not_block_independent_addition\nPASS bounded v2_data_path_not_free_when_compute_pipelined\nPASS bounded v2_strict_config\nbounded tests: 19 passed, 0 failed\n"
+    },
+    "layout-self-test": {
+      "returncode": 0,
+      "seconds": 1.0027175922878087,
+      "output": "y size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\n[VMEM] WARNING: physical memory size is smaller than virtual memory size.\nPASS\tall_eight_cases_two_models_share_identical_layout\nRUN\tconfigured_canonical_width_and_all_five_PTE_addresses\nPASS\tconfigured_canonical_width_and_all_five_PTE_addresses\nRUN\tfive_level_Oracle_preserves_CPU_walk_and_leaf_permissions\nPASS\tfive_level_Oracle_preserves_CPU_walk_and_leaf_permissions\nLAYOUT_SUMMARY\t11\t0\n"
+    },
+    "self-test": {
+      "returncode": 0,
+      "seconds": 1.0026194620877504,
+      "output": "e_zero\nWIDE_SUMMARY\t15\t0\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_cold_targets_traverse_real_levels_and_install_lines\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_llc_oracle_retains_natural_L1_and_L2_hits\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_finite_input_fill_bandwidth_and_MSHRs\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_walk_all_page_sizes_fills_both_TLBs_and_preserves_permissions\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_real_PWC_skips_upper_descriptors_but_keeps_leaf\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_CPU_only_reads_are_not_oracles_and_late_PIM_does_not_rewrite_issued_read\nOff-chip DRAM Size: 256 MiB Channels: 2 Width: 64-bit Data Rate: 2000 MT/s\nPASS\tstage524_same_line_descriptor_merge_conserves_reads_and_replies\nPASS\tstage524_TLB_oracles_retain_ports_mapping_and_STLB_refill\nORACLE_SUMMARY\t8\t0\n"
+    },
+    "o3-four-compute": {
+      "returncode": 0,
+      "seconds": 1.002725807018578,
+      "output": "{\"status\": \"passed\", \"scope\": \"eight-instruction O3 functional gate\", \"distinct_pim_pcs\": 4, \"computing_peak\": 4, \"cycles_with_four_computes\": 93, \"retired\": 8, \"mmu\": {\"l1_mshrs\": 8, \"page_table_levels\": 4, \"pending_queue\": 4, \"stlb_mshrs\": 16, \"walkers\": 4}}\n"
+    }
+  },
+  "source_archive_sha256": "7abc3b3b881587e1d231bb0cbb16880de6828ed17bece449369ee95f57be5c98",
+  "runner_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "minimum_host_available_memory": 57577795584
+}

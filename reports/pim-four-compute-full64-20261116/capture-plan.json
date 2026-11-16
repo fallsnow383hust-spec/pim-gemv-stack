@@ -1,0 +1,101 @@
+{
+  "schema": "full64-four-compute-v1",
+  "capture": {
+    "profile": "full64-four-compute-v1",
+    "run_name": "qwen32b-full64-20261116-v1",
+    "model_sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+    "standalone_launch": false,
+    "reference_run_required": false,
+    "logits_required": false,
+    "selected_only": false,
+    "capture_binary_sha256": "a120c9b22f096770f1e1814b47faff17eb1e55d1bf6708e954ad5a0915c7adb1",
+    "pintool_sha256": "41fb6faa3851bbf7fd42326b64972ed55478f38ef8de47e7cc2e86ada41219e0",
+    "capture_env": {
+      "PIM_STAGE512_NATIVE_GEMV": "1"
+    },
+    "unset_env": [
+      "PIM_STAGE512_VERIFY_GEMV",
+      "PIM_STAGE512_GEMV_DIAGNOSTIC_OUTPUT"
+    ],
+    "capture_argv": [
+      "/home/xfy/projects/deps/pin-external-4.4-99977-g54fbb8814-gcc-linux/pin",
+      "-t",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/source/integrations/champsim/obj-intel64/pim_mix_tracer_v12.so",
+      "-native_boundaries",
+      "1",
+      "-sample_layers",
+      "0",
+      "-inventory_output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-full64-20261116-v1/full64/inventory.json",
+      "-t",
+      "4000000000",
+      "-o",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-full64-20261116-v1/full64/selected.fifo",
+      "-marker_output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-full64-20261116-v1/full64/markers.jsonl",
+      "--",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/capture-build/stage513-decode",
+      "--model",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/Qwen2.5-32B-Instruct-bf16.gguf",
+      "--prompt-token-ids",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-prompt.ids",
+      "--teacher-forcing-file",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-capture-20261102-v1/qwen32b-teacher.ids",
+      "--expected-prompt-tokens",
+      "55",
+      "--warmup",
+      "1",
+      "--measured",
+      "1",
+      "--kv-cache-f32",
+      "--traced",
+      "--output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-full64-20261116-v1/full64/workload.json",
+      "--routing-output",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-full64-20261116-v1/full64/routing.json"
+    ],
+    "expected_pim_instructions": 62469120,
+    "observed_previous_source_instructions": 1064455466
+  },
+  "jobs": [
+    {
+      "name": "full64-warm-layer1",
+      "unit": "full",
+      "case": "baseline",
+      "warmup": "layer1",
+      "warmup_begin": 516919283,
+      "begin": 535482227,
+      "end": 1064455466,
+      "expected_pim": 31234560,
+      "measurement_layers": 64,
+      "measurement_includes_entry_and_head": true
+    },
+    {
+      "name": "full64-warm-layer4",
+      "unit": "full",
+      "case": "baseline",
+      "warmup": "layer4",
+      "warmup_begin": 492636170,
+      "begin": 535482227,
+      "end": 1064455466,
+      "expected_pim": 31234560,
+      "measurement_layers": 64,
+      "measurement_includes_entry_and_head": true
+    },
+    {
+      "name": "full64-warm-token1",
+      "unit": "full",
+      "case": "baseline",
+      "warmup": "token1",
+      "warmup_begin": 0,
+      "begin": 535482227,
+      "end": 1064455466,
+      "expected_pim": 31234560,
+      "measurement_layers": 64,
+      "measurement_includes_entry_and_head": true
+    }
+  ],
+  "existing_input_is_full": false,
+  "default_warmup": "token1",
+  "formal_results": 0
+}

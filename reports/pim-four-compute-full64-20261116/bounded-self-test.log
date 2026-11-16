@@ -1,0 +1,20 @@
+PASS bounded same_group_serial
+PASS bounded different_groups_parallel
+PASS bounded return_backpressure
+PASS bounded bounded_request_queue
+PASS bounded inflight_until_core_completion
+PASS bounded merge_and_core_readiness
+PASS bounded fixed_data_service
+PASS bounded ingress_bandwidth
+PASS bounded fixed_route
+PASS bounded sensitivity_9_profiles
+PASS bounded return_rounds_up
+PASS bounded config_rejections
+PASS bounded no_early_completion
+PASS bounded measurement_counter_delta
+PASS bounded v2_finite_compute_pipeline
+PASS bounded v2_pipeline_return_backpressure
+PASS bounded v2_delayed_accumulator_does_not_block_independent_addition
+PASS bounded v2_data_path_not_free_when_compute_pipelined
+PASS bounded v2_strict_config
+bounded tests: 19 passed, 0 failed

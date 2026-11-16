@@ -1,9 +1,12 @@
 {
   "schema": "champsim-baseline-selection-v1",
-  "id": "four-level-shared-itlb-dtlb-20261113",
+  "id": "four-level-shared-itlb-dtlb-four-compute-full64-20261116",
   "default_page_table_levels": 4,
   "runner_source": "experiments/champsim-itlb-4level-20261113",
-  "pipeline_config": "configs/champsim_pipeline_4level_itlb.json",
+  "pipeline_config": "configs/champsim_pipeline_4level_itlb_4compute.json",
+  "trace_contract": "configs/qwen32b_full64_trace.json",
+  "performance_status": "four-compute full64 reference requires a new matched baseline",
+  "pim_compute_groups": 4,
   "status": "default reference for future ChampSim analyses and new matched-baseline experiments; not a launch request",
   "resources": {
     "l1_itlb_entries": 128,

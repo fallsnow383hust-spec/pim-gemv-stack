@@ -1,0 +1,31 @@
+{
+  "schema": "qwen32b-full64-trace-v1",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "layers": 64,
+  "weight_type": "BF16",
+  "kv_type": "F32",
+  "context_capacity": 256,
+  "prompt_tokens": 55,
+  "threads": 1,
+  "gpu_layers": 0,
+  "pim_accumulator_pairs": 4,
+  "pim_matrix_layout": "column-major",
+  "capture": {
+    "sample_layers": 0,
+    "warmup_decode_tokens": 1,
+    "measured_decode_tokens": 1,
+    "require_contiguous_source_records": true
+  },
+  "measurement": {
+    "scope": "second decode token, all 64 layers, CPU/attention/KV, entry and output head",
+    "layers": 64,
+    "gemv_calls": 449,
+    "pim_instructions": 31234560,
+    "default_warmup": "token1",
+    "warmup_comparison": ["layer1", "layer4", "token1"]
+  },
+  "pipeline_config": "configs/champsim_pipeline_4level_itlb_4compute.json",
+  "mmu_config": "configs/champsim_mmu_4level_itlb_8_16.cfg",
+  "input_status": "requires full contiguous capture; selected-window input is insufficient"
+}

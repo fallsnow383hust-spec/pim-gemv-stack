@@ -1033,7 +1033,8 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
       {"return_lanes_share_cpu_dram_bus", false}, {"full_tile_result_bytes_including_tails", 128},
       {"counters", bounded::counters(s, {}, config.split_pim())},
       {"measurement_counters", bounded::counters(s, warm_bounded, config.split_pim())},
-      {"whole_run_peaks", {{"inflight", s.peak_inflight}, {"queued", s.peak_queued}, {"results", s.peak_results}}},
+      {"whole_run_peaks", {{"inflight", s.peak_inflight}, {"queued", s.peak_queued},
+                           {"results", s.peak_results}, {"computing", s.peak_computing}}},
       {"wait_semantics", "stage sums are per completed instruction, not a global cycle partition; blocked-cycle counters may overlap"}};
     if (config.split_pim()) {
       const auto& ps = cpu.pim_backend->stats();
