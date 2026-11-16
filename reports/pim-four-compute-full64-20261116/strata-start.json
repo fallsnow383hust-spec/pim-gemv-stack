@@ -1,0 +1,81 @@
+{
+  "time": "2026-11-16T19:35:16+08:00",
+  "unit": "pim-four-compute-strata-20261116-v1.service",
+  "service": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "57c768773d834c859141f04bc023b120",
+    "MainPID": "432640",
+    "Result": "success",
+    "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service",
+    "MemoryCurrent": "10725097472",
+    "CPUUsageNSec": "320544820000",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0"
+  },
+  "processes": [
+    {
+      "pid": 432646,
+      "start_ticks": 303940011,
+      "cpu_ticks": 31587,
+      "command": "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo",
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service"
+    }
+  ],
+  "input_ready": true,
+  "memory.current": "10725097472",
+  "memory.peak": "17018212352",
+  "memory.swap.current": "0",
+  "cpu.max": "100000 100000",
+  "state": {
+    "status": "running",
+    "case": "layer-001-warm1",
+    "sample": "2026-11-16T19:35:16+0800",
+    "start": "2026-11-16T19:29:56+0800",
+    "min_mem_available": 42313523200,
+    "max_swap": 0,
+    "peak_process_rss": 4399104,
+    "pid": 432644,
+    "start_ticks": 303940011
+  },
+  "campaign": {
+    "start": "2026-11-16T19:29:56+0800",
+    "order": [
+      "layer-001-warm1",
+      "layer-011-warm1",
+      "layer-032-warm1",
+      "layer-053-warm1",
+      "layer-064-warm1",
+      "entry-warm1",
+      "head_tail-warm1",
+      "layer-001-warm4",
+      "layer-011-warm4",
+      "layer-032-warm4",
+      "layer-053-warm4",
+      "layer-064-warm4",
+      "entry-warm4",
+      "head_tail-warm4"
+    ],
+    "accepted": {},
+    "status": "running",
+    "source_commit": "5ed34257cbeda4c08596b879fcecbef221284a14",
+    "hashes": {
+      "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+      "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/configs/champsim_pipeline_4level_itlb_4compute.json": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/configs/champsim_mmu_4level_itlb_8_16.cfg": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/inventory.json": "8356686574f22641ec5b004ce7bb7b0817800f508a04a696becc9e320031ca83",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/jobs.json": "d4a4b3c9d88553d41797bc2129d9c4005e39580e11d39d259cb6630eb9edb35a",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482"
+    },
+    "global_code_pages": 166,
+    "memory_max": "21474836480",
+    "swap_max": "0",
+    "current": "layer-001-warm1"
+  },
+  "progress": {
+    "cycles": 0,
+    "fed": 8,
+    "measuring": false,
+    "retired": 0
+  }
+}

@@ -42,3 +42,11 @@ python3 experiments/pim-four-compute-full64-20261116/full_decode.py normalize \
 9 项 Python 验收通过，覆盖 64 层及三档预热计划、筛选输入拒绝、断流/缺号、依赖和页面保护，以及资源容量。服务器以专属内存盘、单核构建、2 GiB 地址空间和至少 32 GiB 主机可用内存完成 C++ 与 O3 功能验收。四个不同 PC 经正常 O3/MMU 入口，计算峰值为 4，有 93 个周期处于四条同时计算状态。该短测试使用 PIM-only L1 命中隔离计算容量，CPU ITLB 正常执行。相同组竞争、两条返回路径和回填合并排空均通过。
 
 原有 bounded、layout 和完整 self-test 通过，记录见 reports/pim-four-compute-full64-20261116。正式完整 64 层性能结果为 0 项，当前缺少已验收的全量连续 trace。先补采并验收输入，再为四路配置及每档预热建立匹配基线。
+
+## 已启动的 32B 分层测量
+
+2026-11-16 用户允许用已有连续窗口先开跑。当前分层作业 `pim-four-compute-strata-20261116-v1.service` 在 pim-server 的用户服务中运行。它使用这里的已验收四路配置。七个窗口分别为入口、层 1/11/32/53/64、输出头，按 1 层和 4 层的真实历史各测一次。首项使用现有首层缓存，其余从已核验的 28 块筛选流生成。前后两档均共享所有 166 个代码页和同一份全局数据页库存。
+
+`prepare_strata.py` 从旧输入回执提取每个窗口的字节摘要，`strata_feed.py` 使用既有 Normalizer 和寄存器重映射，`strata_campaign.py` 控制资源与逐项验收。模拟器、窗口清单和全部输入均已在服务器就绪。可用 `systemctl --user status pim-four-compute-strata-20261116-v1` 查看服务，或把 `strata_status.py` 作为 `python3 -B - /tmp/pim-four-compute-strata-20261116-v1` 的标准输入取得实际进程、当前窗口和最近退休记录。日志每新增约 1,000 万条送入的指令记录一次进度。
+
+每项的 `output.json`、`sim.log`、`input.json` 和累计 `campaign.json` 位于作业目录。对收回的 `campaign.json` 运行 `python summarize_strata.py strata-contract.json campaign.json`，获得分窗口结果和已完整覆盖的预热档估计。[采样区间、权重和运行记录](../../docs/change-log/2026-11-16-pim-four-compute-strata.md)

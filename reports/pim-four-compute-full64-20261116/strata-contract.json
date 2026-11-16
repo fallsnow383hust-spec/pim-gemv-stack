@@ -1,0 +1,556 @@
+{
+  "schema": "four-compute-strata-v1",
+  "policy": "edge-plus-three-interior-strata-v1",
+  "profile_commit": "5ed34257cbeda4c08596b879fcecbef221284a14",
+  "sampling": [
+    {
+      "name": "entry",
+      "begin": 535482227,
+      "end": 535946479,
+      "represented_instructions": 464252,
+      "layer": null,
+      "instructions": 464252,
+      "instruction_weight": 0.0008776474229162281,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 516919283,
+        "4": 492636170
+      },
+      "expected_pim": 0,
+      "invocations": []
+    },
+    {
+      "name": "layer-001",
+      "begin": 535946479,
+      "end": 544040850,
+      "represented_instructions": 8094371,
+      "layer": 0,
+      "stratum": {
+        "begin_layer": 0,
+        "end_layer": 1,
+        "selected_layer": 0,
+        "represented_layers": 1
+      },
+      "instructions": 8094371,
+      "instruction_weight": 0.015302042529225188,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 516919283,
+        "4": 492636170
+      },
+      "expected_pim": 476160,
+      "invocations": [
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460
+      ]
+    },
+    {
+      "name": "layer-011",
+      "begin": 616890189,
+      "end": 624984560,
+      "represented_instructions": 161887420,
+      "layer": 10,
+      "stratum": {
+        "begin_layer": 1,
+        "end_layer": 21,
+        "selected_layer": 10,
+        "represented_layers": 20
+      },
+      "instructions": 8094371,
+      "instruction_weight": 0.30604085058450375,
+      "expansion_factor": 20.0,
+      "warmup_begins": {
+        "1": 608795818,
+        "4": 584512705
+      },
+      "expected_pim": 476160,
+      "invocations": [
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530
+      ]
+    },
+    {
+      "name": "layer-032",
+      "begin": 786871980,
+      "end": 794966351,
+      "represented_instructions": 169981791,
+      "layer": 31,
+      "stratum": {
+        "begin_layer": 21,
+        "end_layer": 42,
+        "selected_layer": 31,
+        "represented_layers": 21
+      },
+      "instructions": 8094371,
+      "instruction_weight": 0.32134289311372893,
+      "expansion_factor": 21.0,
+      "warmup_begins": {
+        "1": 778777609,
+        "4": 754494496
+      },
+      "expected_pim": 476160,
+      "invocations": [
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677
+      ]
+    },
+    {
+      "name": "layer-053",
+      "begin": 956853771,
+      "end": 964948142,
+      "represented_instructions": 169981791,
+      "layer": 52,
+      "stratum": {
+        "begin_layer": 42,
+        "end_layer": 63,
+        "selected_layer": 52,
+        "represented_layers": 21
+      },
+      "instructions": 8094371,
+      "instruction_weight": 0.32134289311372893,
+      "expansion_factor": 21.0,
+      "warmup_begins": {
+        "1": 948759400,
+        "4": 924476287
+      },
+      "expected_pim": 476160,
+      "invocations": [
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824
+      ]
+    },
+    {
+      "name": "layer-064",
+      "begin": 1045891852,
+      "end": 1053993229,
+      "represented_instructions": 8101377,
+      "layer": 63,
+      "stratum": {
+        "begin_layer": 63,
+        "end_layer": 64,
+        "selected_layer": 63,
+        "represented_layers": 1
+      },
+      "instructions": 8101377,
+      "instruction_weight": 0.015315287055570689,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 1037797481,
+        "4": 1013514368
+      },
+      "expected_pim": 476160,
+      "invocations": [
+        895,
+        896,
+        897,
+        898,
+        899,
+        900,
+        901
+      ]
+    },
+    {
+      "name": "head_tail",
+      "begin": 1053993229,
+      "end": 1064455466,
+      "represented_instructions": 10462237,
+      "layer": null,
+      "instructions": 10462237,
+      "instruction_weight": 0.01977838618032622,
+      "expansion_factor": 1.0,
+      "warmup_begins": {
+        "1": 1045891852,
+        "4": 1021608739
+      },
+      "expected_pim": 760320,
+      "invocations": [
+        902
+      ]
+    }
+  ],
+  "full_token": {
+    "begin": 535482227,
+    "end": 1064455466,
+    "warmup_begin": 0,
+    "instructions": 528973239,
+    "expected_pim": 31234560
+  },
+  "inputs": {
+    "entry-warm1": {
+      "sha256": "2689473370e6fbb39a83d0a37f2b73a6457abb2c94b5f91ff5a3cc238c89ea0c",
+      "counts": {
+        "warm_cpu": 17326464,
+        "warm_pim": 1236480,
+        "measured_cpu": 464252,
+        "measured_pim": 0,
+        "lookahead": 1
+      },
+      "plain_bytes": 6938474350,
+      "source": "reports/qwen32b-replay-20261104/accepted/entry-warm1/producer.json",
+      "warmup_begin": 516919283,
+      "begin": 535482227,
+      "end": 535946479
+    },
+    "entry-warm4": {
+      "sha256": "cb205286123aae07f1b580aeb359a39705cbad3302d79328174e135798534672",
+      "counts": {
+        "warm_cpu": 40181097,
+        "warm_pim": 2664960,
+        "measured_cpu": 464252,
+        "measured_pim": 0,
+        "lookahead": 1
+      },
+      "plain_bytes": 15742965665,
+      "source": "reports/qwen32b-replay-20261104/accepted/entry-warm4/producer.json",
+      "warmup_begin": 492636170,
+      "begin": 535482227,
+      "end": 535946479
+    },
+    "layer-001-warm1": {
+      "sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+      "counts": {
+        "warm_cpu": 17790716,
+        "warm_pim": 1236480,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 9873304803,
+      "source": "reports/qwen32b-replay-20261104/accepted/layer-001-warm1/producer.json",
+      "warmup_begin": 516919283,
+      "begin": 535946479,
+      "end": 544040850
+    },
+    "layer-001-warm4": {
+      "sha256": "e7cc6235886d8794915bf98a411c141b9eef1309b52119ba68d3b66ccb8ccee0",
+      "counts": {
+        "warm_cpu": 40645349,
+        "warm_pim": 2664960,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 18677796118,
+      "source": "reports/qwen32b-replay-20261104/accepted/layer-001-warm4/producer.json",
+      "warmup_begin": 492636170,
+      "begin": 535946479,
+      "end": 544040850
+    },
+    "layer-011-warm1": {
+      "sha256": "e5f61381c23b5e4b211b8cfe9faaafc7f877785c0ef1a3574a6a72124a0c07ea",
+      "counts": {
+        "warm_cpu": 7618211,
+        "warm_pim": 476160,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 5858559843,
+      "source": "reports/qwen32b-replay-20261104/accepted/layer-011-warm1/producer.json",
+      "warmup_begin": 608795818,
+      "begin": 616890189,
+      "end": 624984560
+    },
+    "layer-011-warm4": {
+      "sha256": "a1d08752ab57f5a682289611dca502b969ff00b49a2694e577c1848a41f9302e",
+      "counts": {
+        "warm_cpu": 30472844,
+        "warm_pim": 1904640,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 14663051164,
+      "source": "reports/qwen32b-replay-continuation-20261104/accepted/layer-011-warm4/producer.json",
+      "warmup_begin": 584512705,
+      "begin": 616890189,
+      "end": 624984560
+    },
+    "layer-032-warm1": {
+      "sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+      "counts": {
+        "warm_cpu": 7618211,
+        "warm_pim": 476160,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 5858559843,
+      "source": "reports/qwen32b-replay-20261104/accepted/layer-032-warm1/producer.json",
+      "warmup_begin": 778777609,
+      "begin": 786871980,
+      "end": 794966351
+    },
+    "layer-032-warm4": {
+      "sha256": "6963255143cd91b2e3539a1fe6b62e15fc8045dcde3bca2b784dcbe68c3c98ab",
+      "counts": {
+        "warm_cpu": 30472844,
+        "warm_pim": 1904640,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 14663051164,
+      "source": "reports/qwen32b-replay-continuation-20261104/accepted/layer-032-warm4/producer.json",
+      "warmup_begin": 754494496,
+      "begin": 786871980,
+      "end": 794966351
+    },
+    "layer-053-warm1": {
+      "sha256": "ffe7a2b6971e96ac8e99738cd98cfa010bcc9e402e2f1e463809d6735e5b4a79",
+      "counts": {
+        "warm_cpu": 7618211,
+        "warm_pim": 476160,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 5858559843,
+      "source": "reports/qwen32b-replay-20261104/accepted/layer-053-warm1/producer.json",
+      "warmup_begin": 948759400,
+      "begin": 956853771,
+      "end": 964948142
+    },
+    "layer-053-warm4": {
+      "sha256": "625c2f4dda42988c1311deb8d942d256663d002b40e3e24d980d3fe441647e3c",
+      "counts": {
+        "warm_cpu": 30472844,
+        "warm_pim": 1904640,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 14663051164,
+      "source": "reports/qwen32b-replay-continuation-20261104/accepted/layer-053-warm4/producer.json",
+      "warmup_begin": 924476287,
+      "begin": 956853771,
+      "end": 964948142
+    },
+    "layer-064-warm1": {
+      "sha256": "8a95165c4db7ce22c3b07fe2cb153dfaea5401c0e9863f847491cf096bedb5df",
+      "counts": {
+        "warm_cpu": 7618211,
+        "warm_pim": 476160,
+        "measured_cpu": 7625217,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 5877300421,
+      "source": "reports/qwen32b-replay-20261104/accepted/layer-064-warm1/producer.json",
+      "warmup_begin": 1037797481,
+      "begin": 1045891852,
+      "end": 1053993229
+    },
+    "layer-064-warm4": {
+      "sha256": "928dd6551ebae3a58e999b78b1c7b4b379645b3483445b34bf4d8d9aac740203",
+      "counts": {
+        "warm_cpu": 30472844,
+        "warm_pim": 1904640,
+        "measured_cpu": 7625217,
+        "measured_pim": 476160,
+        "lookahead": 1
+      },
+      "plain_bytes": 14706074855,
+      "source": "reports/qwen32b-replay-continuation-20261104/accepted/layer-064-warm4/producer.json",
+      "warmup_begin": 1013514368,
+      "begin": 1045891852,
+      "end": 1053993229
+    },
+    "head_tail-warm1": {
+      "sha256": "846d7c77aec71c4081bb924f536b561730711108e2d44aaee8092e84f5d83b94",
+      "counts": {
+        "warm_cpu": 7625217,
+        "warm_pim": 476160,
+        "measured_cpu": 9701917,
+        "measured_pim": 760320,
+        "lookahead": 0
+      },
+      "plain_bytes": 6788760360,
+      "source": "reports/qwen32b-replay-20261104/accepted/head_tail-warm1/producer.json",
+      "warmup_begin": 1045891852,
+      "begin": 1053993229,
+      "end": 1064455466
+    },
+    "head_tail-warm4": {
+      "sha256": "ef15bffacc1bef49569b65ca6f3a8864f60967f3bb27883d7ff97d9b17af7826",
+      "counts": {
+        "warm_cpu": 30479850,
+        "warm_pim": 1904640,
+        "measured_cpu": 9701917,
+        "measured_pim": 760320,
+        "lookahead": 0
+      },
+      "plain_bytes": 15617534789,
+      "source": "reports/four-route-resume-20261108-r2/thirtytwo/accepted/head_tail-warm4/producer.json",
+      "warmup_begin": 1021608739,
+      "begin": 1053993229,
+      "end": 1064455466
+    }
+  },
+  "raw": {
+    "bytes": 3716156622,
+    "sha256": "42410530f51ab079ff9577ada9efe36d4de202db9b30901371884facaf1cc56c",
+    "parts": [
+      {
+        "file": "selected-0000.gzpart",
+        "bytes": 134217728,
+        "sha256": "5a5e2bc39b418808f8f1b22b77861f0ebc9171f4ec7d49e16c26365ef38daf03"
+      },
+      {
+        "file": "selected-0001.gzpart",
+        "bytes": 134217728,
+        "sha256": "675c3bba4a2b703b2962e70e5e5ff221a788c5b65b08b0042235f458cd965b9e"
+      },
+      {
+        "file": "selected-0002.gzpart",
+        "bytes": 134217728,
+        "sha256": "f74186b2f6eea9824c959593660a5574380f329e9700ed4e320150b6cfb9a754"
+      },
+      {
+        "file": "selected-0003.gzpart",
+        "bytes": 134217728,
+        "sha256": "030ffc33736ca01d00cc3df18747f8a44ff5057237e048268f2e75a3ab248618"
+      },
+      {
+        "file": "selected-0004.gzpart",
+        "bytes": 134217728,
+        "sha256": "9d9a5378da78dbbf45863c681801f6204db7f1adacca6dd94be78018c151b829"
+      },
+      {
+        "file": "selected-0005.gzpart",
+        "bytes": 134217728,
+        "sha256": "599b4d11bb9375ce1f49cab3a11fc1813138594a201a7fc690e54e6d03f034e9"
+      },
+      {
+        "file": "selected-0006.gzpart",
+        "bytes": 134217728,
+        "sha256": "8e49b878b5aa53922dac5d19aacfb3607cf8e43b6648be01129db48bdd37d82b"
+      },
+      {
+        "file": "selected-0007.gzpart",
+        "bytes": 134217728,
+        "sha256": "5e83ffaea838894890360694de5959016ff194668eee9c81782d67100022ce91"
+      },
+      {
+        "file": "selected-0008.gzpart",
+        "bytes": 134217728,
+        "sha256": "bb7ee4415ea85627bebdbab2e88b015126b25f09b2ee64536eab2c9d941c1486"
+      },
+      {
+        "file": "selected-0009.gzpart",
+        "bytes": 134217728,
+        "sha256": "08917e03c18b02f33efc3e1012385676014f38e833a3856e0de35a893cd5027a"
+      },
+      {
+        "file": "selected-0010.gzpart",
+        "bytes": 134217728,
+        "sha256": "864d755a70788b2aa81e50ba92c94365aff590150eaa15e7181653e0fbeb18f9"
+      },
+      {
+        "file": "selected-0011.gzpart",
+        "bytes": 134217728,
+        "sha256": "1d78af9665118bbb5fe67184a0aafd27b2443360070ce03639e3c5a1f054d60b"
+      },
+      {
+        "file": "selected-0012.gzpart",
+        "bytes": 134217728,
+        "sha256": "72ff7a822774090cfacb4584fb03185342c97dfd9f22eb6c15cdb7d7d08bcf18"
+      },
+      {
+        "file": "selected-0013.gzpart",
+        "bytes": 134217728,
+        "sha256": "81f39a12aeb52c582d82c4cff1cb4c8ca4d72abe739bc0b457e46bb5df6cba10"
+      },
+      {
+        "file": "selected-0014.gzpart",
+        "bytes": 134217728,
+        "sha256": "1e718277162a100ece3de09f67deda09cf4e7728e312d9cd85703fc9661dc7d6"
+      },
+      {
+        "file": "selected-0015.gzpart",
+        "bytes": 134217728,
+        "sha256": "d0b40f49c297530cd8e2066d32f67db9bcd7bdb83628ba50567ada0a30f7f56d"
+      },
+      {
+        "file": "selected-0016.gzpart",
+        "bytes": 134217728,
+        "sha256": "6453b3835bebf1965473b6e4617c2e66b1b71e3fe72b2b38a3831a25e204faca"
+      },
+      {
+        "file": "selected-0017.gzpart",
+        "bytes": 134217728,
+        "sha256": "f4fb39a071e29697899710428443d562ec5cbfe3505d80e4915d6876b729375f"
+      },
+      {
+        "file": "selected-0018.gzpart",
+        "bytes": 134217728,
+        "sha256": "35bdd7ddf06d351dcd87159ef10d77b5e280a058fe369fa4e35e5530fd4f3fbf"
+      },
+      {
+        "file": "selected-0019.gzpart",
+        "bytes": 134217728,
+        "sha256": "88a65e66c00a7a3b58b4c51e86862d8c0520c66bf6c74dff2a714f788a345759"
+      },
+      {
+        "file": "selected-0020.gzpart",
+        "bytes": 134217728,
+        "sha256": "97cbd97b39bf5ff6cb9b318b0085b8c6d6c3e76a5a0fb5d75160bb0f96cffa78"
+      },
+      {
+        "file": "selected-0021.gzpart",
+        "bytes": 134217728,
+        "sha256": "479fb0840d91e604529a74c110ab058b8514bb1fc02ac44ddbe1e3a2b0b722a7"
+      },
+      {
+        "file": "selected-0022.gzpart",
+        "bytes": 134217728,
+        "sha256": "ce3e8c21ecbd3fdbe7d263ad3422e4dff291ec2b0d6db87d4dc491f67fbd46aa"
+      },
+      {
+        "file": "selected-0023.gzpart",
+        "bytes": 134217728,
+        "sha256": "38501134e8929a0a54ed885248e00e7ab53048cba0999331d450a3acaa8d0739"
+      },
+      {
+        "file": "selected-0024.gzpart",
+        "bytes": 134217728,
+        "sha256": "46c625c8c5de54f9b167e03e11ba6a63874e27b42dfceff92eedf2596be9117f"
+      },
+      {
+        "file": "selected-0025.gzpart",
+        "bytes": 134217728,
+        "sha256": "f23a40250fb4433b14e7cda77b1232554f0c92a53d90d882fa94d66b6d19d834"
+      },
+      {
+        "file": "selected-0026.gzpart",
+        "bytes": 134217728,
+        "sha256": "6bf0da935ecc6db693dd2ca96b39a2feddc3989526b0f1b918c0e486b2e35717"
+      },
+      {
+        "file": "selected-0027.gzpart",
+        "bytes": 92277966,
+        "sha256": "6cc5846349b1afffacbaec85852cb50d2c684591ddd7cca57e22ae390f08d2c3"
+      }
+    ]
+  }
+}
