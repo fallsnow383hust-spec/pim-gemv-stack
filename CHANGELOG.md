@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-16 — DTLB／STLB MSHR 容量 Oracle＋末级释放正式结果
+
+四级 32B 完整 ROI 为 28,559,593 周期，较原基线加速 1.034835×。两级 MSHR 容量阻塞均为 0，相比 16／32 同样开启释放则增加 5,311 周期。全命中组已接续。[同容量与同机制对照](docs/change-log/2026-11-16-champsim-tlb-oracles.md)
+
 ## 2026-11-16 — 四级 32B 的 TLB MSHR 容量＋末级释放及全 TLB 命中 Oracle 启动
 
 真实 trace 小样本与协议门控通过。容量组合放开 DTLB／STLB 的 MSHR 至 1,088 项，ITLB 固定 4 项。全命中覆盖 CPU 取指、CPU 数据和 PIM 数据。用户批准独立内存盘，09:49:07 启动首项完整 ROI。[定义、基线、运行范围与回执](docs/change-log/2026-11-16-champsim-tlb-oracles.md)

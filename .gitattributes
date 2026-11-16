@@ -2,3 +2,8 @@
 *.patch text eol=lf -whitespace
 *.sh text eol=lf
 reports/stage3-server/core_patch.log text eol=lf -whitespace
+# These Linux inputs and outputs are checked byte-for-byte against the formal run receipts.
+/reports/champsim-leaf-wait-20261115/original-hold-output.json text eol=lf
+/reports/champsim-leaf-wait-20261115/original-hold.cfg text eol=lf
+/experiments/champsim-tlb-oracles-20261116/*.cfg text eol=lf
+/reports/champsim-tlb-oracles-20261116/*-output.json text eol=lf
