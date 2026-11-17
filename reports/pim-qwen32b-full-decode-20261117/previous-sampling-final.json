@@ -1,0 +1,112 @@
+{
+  "completed": "2026-11-17T14:02:14+0800",
+  "accepted": 14,
+  "planned": 14,
+  "windows": {
+    "layer-001-warm1": {
+      "cycles": 18570262,
+      "walks": 243749,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5750323285691931
+    },
+    "layer-011-warm1": {
+      "cycles": 18460493,
+      "walks": 243756,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.578252975150772
+    },
+    "layer-032-warm1": {
+      "cycles": 18449871,
+      "walks": 243727,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5789280044288656
+    },
+    "layer-053-warm1": {
+      "cycles": 18513204,
+      "walks": 243773,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5747815991224425
+    },
+    "layer-064-warm1": {
+      "cycles": 18596400,
+      "walks": 243763,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5746236906067841
+    },
+    "entry-warm1": {
+      "cycles": 1949805,
+      "walks": 463,
+      "measured_pim": 0,
+      "four_computing_cycle_fraction": 0
+    },
+    "head_tail-warm1": {
+      "cycles": 30260525,
+      "walks": 380681,
+      "measured_pim": 760320,
+      "four_computing_cycle_fraction": 0.56087341511755
+    },
+    "layer-001-warm4": {
+      "cycles": 18473554,
+      "walks": 243749,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.577822058495079
+    },
+    "layer-011-warm4": {
+      "cycles": 18472205,
+      "walks": 243756,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5778333447468779
+    },
+    "layer-032-warm4": {
+      "cycles": 18466232,
+      "walks": 243727,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5783630358375222
+    },
+    "layer-053-warm4": {
+      "cycles": 18536238,
+      "walks": 243773,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5741111006451255
+    },
+    "layer-064-warm4": {
+      "cycles": 18604348,
+      "walks": 243763,
+      "measured_pim": 476160,
+      "four_computing_cycle_fraction": 0.5743580479143907
+    },
+    "entry-warm4": {
+      "cycles": 1944637,
+      "walks": 463,
+      "measured_pim": 0,
+      "four_computing_cycle_fraction": 0
+    },
+    "head_tail-warm4": {
+      "cycles": 30274171,
+      "walks": 380681,
+      "measured_pim": 760320,
+      "four_computing_cycle_fraction": 0.5606065315545717
+    }
+  },
+  "token_estimates": {
+    "warm1": {
+      "estimated_cycles": 1214811427,
+      "estimated_walks": 15981276,
+      "estimated_four_computing_cycle_fraction": 0.5758914984259528
+    },
+    "warm4": {
+      "estimated_cycles": 1215792680,
+      "estimated_walks": 15981276,
+      "estimated_four_computing_cycle_fraction": 0.5754039973328348
+    }
+  },
+  "four_vs_one_warmup_cycle_change_pct": {
+    "entry": -0.2650521462402633,
+    "layer-001": -0.5207680968636885,
+    "layer-011": 0.06344359275778366,
+    "layer-032": 0.08867812680100062,
+    "layer-053": 0.1244193063502097,
+    "layer-064": 0.04273945494825959,
+    "head_tail": 0.045095053704447
+  }
+}

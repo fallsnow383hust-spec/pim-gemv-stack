@@ -1,0 +1,107 @@
+{
+  "checkpoint": "2026-11-17T16:06:22+08:00",
+  "kind": "launch_checkpoint",
+  "full_formal_accepted": 0,
+  "capturer": {
+    "start": "2026-11-17T15:49:34+0800",
+    "pid": 3556037,
+    "start_ticks": 311257827,
+    "current_cpu": 2,
+    "cpu_seconds": 1006.59,
+    "sample_layers": 0,
+    "launch_argv_sample_layers": "0",
+    "current_executable": "stage513-decode",
+    "instrumentation_and_model_mappings": [
+      "Qwen2.5-32B-Instruct-bf16.gguf",
+      "pim_mix_tracer_v12.so",
+      "pinbin",
+      "stage513-decode"
+    ],
+    "model_loading": "mmap",
+    "tmpfs_raw_bytes": 0,
+    "markers_bytes": 0,
+    "last_marker": null,
+    "last_gemv": null,
+    "compressor_state": "opening_fifo",
+    "host_available_bytes": 54798880768,
+    "min_host_available_bytes": 54586568704,
+    "task_swap_bytes": 0
+  },
+  "units": {
+    "pim-qwen32b-full64-capture-20261117": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "50e67c671af242dd9864f849d4fd65ae",
+      "MainPID": "3556032",
+      "Result": "success",
+      "MemoryCurrent": "19654320128",
+      "MemoryPeak": "19654324224",
+      "MemorySwapCurrent": "0",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "pim-qwen32b-full64-stream-20261117": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "11c6c1de16b648a2a0ef906c4e2487c1",
+      "MainPID": "3556036",
+      "Result": "success",
+      "MemoryCurrent": "10457088",
+      "MemoryPeak": "10747904",
+      "MemorySwapCurrent": "0",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "pim-full64-baseline-timing-20261117": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "3341cd898e364b0fa3fc23fad008478f",
+      "MainPID": "3556832",
+      "Result": "success",
+      "MemoryCurrent": "12963840",
+      "MemoryPeak": "14491648",
+      "MemorySwapCurrent": "0",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "pim-full64-mshr-release-timing-20261117": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "1f4af175ca2e42d9b5ab2a30c19f4dc6",
+      "MainPID": "3556835",
+      "Result": "success",
+      "MemoryCurrent": "13271040",
+      "MemoryPeak": "14487552",
+      "MemorySwapCurrent": "0",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    }
+  },
+  "lanes": {
+    "baseline": {
+      "status": "waiting_for_full_capture",
+      "time": "2026-11-17T15:59:48+0800",
+      "order": [
+        "token1",
+        "layer1",
+        "layer4"
+      ]
+    },
+    "mshr-release": {
+      "status": "waiting_for_full_capture",
+      "time": "2026-11-17T15:59:48+0800",
+      "order": [
+        "token1",
+        "layer1",
+        "layer4"
+      ]
+    }
+  },
+  "deployed_sha256": {
+    "capture": "99f9f032105199c03d82a74a1d68ef290a5a5a43437e51a1fcadf21b57ef2a5d",
+    "capture_plan": "ee1c3b6795bfd69992cfc8853743498d04867cf28c499fbd9f142ecee63ad291",
+    "replay_zip": "67de5b5dc32af8fcfda0b6297175020f7766fa6e98950907ef99d0d708378866",
+    "oracle_config": "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d",
+    "stream_gate": "d5061c84f9f2ef2c8d4382c5d51c2844d02b0250f9f9e7eb82b4fecc7c783b55"
+  }
+}

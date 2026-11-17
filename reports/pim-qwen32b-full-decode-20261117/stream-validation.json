@@ -1,0 +1,50 @@
+{
+  "status": "passed_stream_gate",
+  "time": "2026-11-17T16:03:06+0800",
+  "source_sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+  "submitted_sha256": "87a36e03d2394ec6bfdb1067ef59e8413b82929172bd48f7e34938c6fec8479b",
+  "instruction_pages": 1,
+  "warmup": 512,
+  "measured": 15872,
+  "identical_file_and_stream_statistics": true,
+  "results": {
+    "baseline": {
+      "cycles": 33493,
+      "baseline_cycles": 33493,
+      "speedup": 1.0,
+      "cycle_reduction_pct": 0.0,
+      "walks": 452,
+      "pte_lines": 269,
+      "releases": 0,
+      "itlb": {
+        "completed": 3099,
+        "hits": 3099,
+        "misses": 0,
+        "requests": 3099,
+        "stlb_cross_merges": 0,
+        "walks": 0
+      },
+      "pim": 1235,
+      "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1"
+    },
+    "mshr-release": {
+      "cycles": 31691,
+      "baseline_cycles": 33493,
+      "speedup": 1.0568615695307817,
+      "cycle_reduction_pct": 5.380228704505419,
+      "walks": 452,
+      "pte_lines": 249,
+      "releases": 447,
+      "itlb": {
+        "completed": 3102,
+        "hits": 3102,
+        "misses": 0,
+        "requests": 3102,
+        "stlb_cross_merges": 0,
+        "walks": 0
+      },
+      "pim": 1235,
+      "digest": "08d4086a783639c9ad5df519a5363059d83eb2919bf698305174a1597b524330"
+    }
+  }
+}

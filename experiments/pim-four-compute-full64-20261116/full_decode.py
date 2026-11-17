@@ -1,13 +1,14 @@
 """Prepare a full-capture contract and normalize a completed full decode stream."""
 import argparse
 import bisect
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import gzip
 import hashlib
 import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,9 +23,9 @@ from timing_profile import SERVICE_STREAM_RUN, STACK, capture_plan
 POLICY = "full64-four-compute-v1"
 
 
-def metadata(markers, inventory, workload, contract, *, require_full):
+def metadata(markers, inventory, workload, contract, *, require_full, routing=None):
     check_stream_identity(markers)
-    check_workload(workload, {
+    check_workload(workload, routing if routing is not None else {
         "schema": "stage513-capture-routing", "coverage_source": "Pin native-boundary observer",
         "application_route_counters": False, "greedy_scan_in_roi": False,
     }, contract, traced=True)
@@ -92,7 +93,40 @@ def vm_inventory(inventory, calls):
                           "page_size": 4096} for begin, end in merged]}
 
 
-def normalize_rows(stream, emit, normalizer, job, plan, calls, ends, vm):
+def trace_header(plan, inventory, vm, job, paths):
+    remap = {str(reg): i + 1 for i, reg in enumerate(sorted(inventory["registers"]))}
+    pages = [[1, page * 4096] for begin, end in inventory["code_page_ranges"]
+             for page in range(begin, end)]
+    require(pages and len({base for _, base in pages}) == len(pages), "invalid instruction page inventory")
+    settings = {"plan": plan, "remap": remap, "source": str(paths[0]),
+                "vm_sha256": hashlib.sha256(json.dumps(vm, sort_keys=True, separators=(",", ":")).encode()).hexdigest()}
+    header = make_header(settings, job)
+    header.update(policy_id=POLICY, source_parts=[str(p) for p in paths], instruction_pages=pages)
+    return header
+
+
+@contextmanager
+def raw_input(paths):
+    if len(paths) == 1 and paths[0].suffix == ".zst":
+        with subprocess.Popen(["zstd", "-q", "-dc", "--long=25", "--", str(paths[0])],
+                              stdout=subprocess.PIPE, bufsize=1 << 20) as process:
+            try:
+                yield process.stdout
+                require(process.wait() == 0, "zstd integrity check failed")
+            finally:
+                process.stdout.close()
+                if process.poll() is None:
+                    process.terminate()
+    elif len(paths) == 1 and paths[0].suffix not in (".gz", ".gzpart"):
+        with paths[0].open("rb") as source:
+            yield source
+    else:
+        from receive_stream import ChunkReader
+        with io.BufferedReader(ChunkReader(paths)) as chunks, gzip.GzipFile(fileobj=chunks) as source:
+            yield source
+
+
+def normalize_rows(stream, emit, normalizer, job, plan, calls, ends, vm, *, code_pages=None, progress=None):
     by_id = {call["invocation_id"]: call for call in calls}
     tile_counts = {key: 0 for key in by_id}
     counts = {"warm_cpu": 0, "warm_pim": 0, "measured_cpu": 0, "measured_pim": 0}
@@ -109,6 +143,8 @@ def normalize_rows(stream, emit, normalizer, job, plan, calls, ends, vm):
         require(row["seq"] == source_count, "missing or reordered source instruction")
         event = row["event"]
         require(event in ("CPU_INSTR", "PIM_OP"), "unexpected instruction kind")
+        if code_pages is not None:
+            require(row["pc"] // 4096 in code_pages, "instruction PC outside new capture inventory")
         if previous_cpu is not None:
             require(row["cpu_instruction_index"] == previous_cpu + int(previous_event == "CPU_INSTR"),
                     "CPU instruction index discontinuity")
@@ -134,6 +170,8 @@ def normalize_rows(stream, emit, normalizer, job, plan, calls, ends, vm):
             counts[prefix + kind] += 1
             emit(normalizer.line(raw, source_count, job["warmup_begin"]))
         source_count += 1
+        if progress is not None and source_count % 10000000 == 0:
+            progress(source_count, counts)
     require(source_count == plan["source_total"] == job["end"], "incomplete full-model stream")
     for call_id, count in tile_counts.items():
         call = by_id[call_id]
@@ -150,6 +188,7 @@ def main():
     parser.add_argument("--markers", type=Path, required=True)
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--workload", type=Path, required=True)
+    parser.add_argument("--routing", type=Path)
     parser.add_argument("--contract", type=Path, default=ROOT / "reports/qwen32b-capture-20261102/input-contract.json")
     parser.add_argument("--trace", type=Path, nargs="+")
     parser.add_argument("--warmup", choices=("layer1", "layer4", "token1"), default="token1")
@@ -160,7 +199,9 @@ def main():
     inventory = json.loads(args.inventory.read_bytes())
     workload = json.loads(args.workload.read_bytes())
     contract = json.loads(args.contract.read_bytes())
-    plan, calls, ends = metadata(markers, inventory, workload, contract, require_full=args.mode == "normalize")
+    routing = json.loads((args.routing or args.workload.with_name("routing.json")).read_bytes())
+    plan, calls, ends = metadata(markers, inventory, workload, contract,
+                                 require_full=args.mode == "normalize", routing=routing)
     require(not args.output.exists(), "output already exists")
     if args.mode == "plan":
         spec = {"schema": POLICY, "capture": full_capture_plan(plan), "jobs": jobs(plan),
@@ -176,22 +217,12 @@ def main():
     require(not args.receipt.exists(), "receipt already exists")
     job = next(job for job in jobs(plan) if job["warmup"] == args.warmup)
     vm = vm_inventory(inventory, calls)
-    remap = {str(register): index + 1 for index, register in enumerate(sorted(inventory["registers"]))}
-    settings = {"plan": plan, "remap": remap, "source": str(args.trace[0]),
-                "vm_sha256": hashlib.sha256(json.dumps(vm, sort_keys=True, separators=(",", ":")).encode()).hexdigest()}
-    header = make_header(settings, job)
-    header["policy_id"] = POLICY
-    header["source_parts"] = [str(path) for path in args.trace]
+    header = trace_header(plan, inventory, vm, job, args.trace)
     sources = {str(path): identity(path) for path in args.trace}
     digest = hashlib.sha256()
     partial = args.output.with_name(args.output.name + ".partial")
     with ExitStack() as stack:
-        if len(args.trace) == 1 and args.trace[0].suffix not in (".gz", ".gzpart"):
-            stream = stack.enter_context(args.trace[0].open("rb"))
-        else:
-            from receive_stream import ChunkReader
-            compressed = stack.enter_context(io.BufferedReader(ChunkReader(args.trace)))
-            stream = stack.enter_context(gzip.GzipFile(fileobj=compressed))
+        stream = stack.enter_context(raw_input(args.trace))
         raw_output = stack.enter_context(partial.open("xb"))
         output = stack.enter_context(gzip.GzipFile(fileobj=raw_output, mode="wb", mtime=0, filename="")) \
             if args.output.suffix == ".gz" else raw_output
@@ -200,7 +231,8 @@ def main():
             output.write(row)
         for record in (header, vm):
             emit(json.dumps(record, separators=(",", ":")).encode() + b"\n")
-        counts = normalize_rows(stream, emit, Normalizer(remap), job, plan, calls, ends, vm)
+        counts = normalize_rows(stream, emit, Normalizer(header["register_full_to_dense"]), job,
+                                plan, calls, ends, vm, code_pages={va // 4096 for _, va in header["instruction_pages"]})
         require(all(identity(path) == sources[str(path)] for path in args.trace), "source changed during normalization")
     os.link(partial, args.output)
     partial.unlink()

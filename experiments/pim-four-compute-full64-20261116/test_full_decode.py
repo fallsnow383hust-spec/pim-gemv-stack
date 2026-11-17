@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from full_decode import ROOT, full_capture_plan, jobs, metadata, normalize_rows
+from full_decode import ROOT, full_capture_plan, jobs, metadata, normalize_rows, trace_header, vm_inventory
 from stream_native import Normalizer
 
 
@@ -48,13 +48,29 @@ class FullDecodeTests(unittest.TestCase):
                 "source_registers": [11, 13], "destination_registers": [12],
                 "address_source_registers": [13]}
 
-    def normalize(self, rows):
+    def test_stream_header_carries_the_capture_instruction_pages(self):
+        plan, calls, _ = metadata(self.markers, self.inventory, self.workload, self.contract, require_full=False)
+        vm = vm_inventory(self.inventory, calls)
+        header = trace_header(plan, self.inventory, vm, jobs(plan)[-1], [Path("full.zst")])
+        self.assertEqual(len(header["instruction_pages"]), 166)
+        self.assertEqual({(1, pc // 4096 * 4096) for pc in self.inventory["pcs"]},
+                         {tuple(row) for row in header["instruction_pages"]})
+        self.assertEqual(sum(s["length"] // 4096 for s in vm["segments"]), 15652692)
+        self.assertEqual(header["measurement_begin_event_seq"], plan["full"]["begin"])
+
+    def test_routing_and_actual_pc_are_checked(self):
+        with self.assertRaisesRegex(ValueError, "capture routing note"):
+            metadata(self.markers, self.inventory, self.workload, self.contract, require_full=False, routing={})
+        with self.assertRaisesRegex(ValueError, "instruction PC outside"):
+            self.normalize([self.cpu(n) for n in range(3)], code_pages={2})
+
+    def normalize(self, rows, **options):
         job = {"warmup_begin": 0, "begin": 1, "end": 3, "expected_pim": 0}
         stream = io.BytesIO(b"".join(json.dumps(row, separators=(",", ":")).encode() + b"\n" for row in rows))
         output = []
         counts = normalize_rows(stream, output.append, Normalizer({"11": 1, "12": 2, "13": 3}),
                                 job, {"source_total": 3, "register_names": {}}, [], [],
-                                {"segments": [{"va_base": 4096, "length": 4096}]})
+                                {"segments": [{"va_base": 4096, "length": 4096}]}, **options)
         return counts, [json.loads(row) for row in output]
 
     def test_contiguous_normalization_preserves_dependency_and_roi(self):

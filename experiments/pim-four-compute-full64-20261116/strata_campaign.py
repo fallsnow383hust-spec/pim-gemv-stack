@@ -48,7 +48,7 @@ def reference_jobs():
     return {j['name']: j for j in read(ORIGINAL/'jobs.json')}
 
 
-def inspect_case(directory, job, prior_layout, *, l1_mshrs=8, stlb_mshrs=16):
+def inspect_case(directory, job, prior_layout, *, l1_mshrs=8, stlb_mshrs=16, inventory_counts=None):
     summary = read(directory/'output.json')['summary']
     check(json.loads((directory/'sim.log').read_text().splitlines()[-1]) == summary, 'stdout / output mismatch')
     m = summary['measurement']
@@ -61,7 +61,9 @@ def inspect_case(directory, job, prior_layout, *, l1_mshrs=8, stlb_mshrs=16):
     check(summary['instruction_translation']['itlb_mshrs'] == 4 and summary['mmu_final_occupancy'] == [0]*5
           and summary['instruction_translation']['final_itlb_mshrs'] == 0, 'drain / ITLB')
     layout = summary['physical_layout']
-    check(layout['data_pages'] == 15652692 and layout['instruction_pages'] == len(code_pages()), 'global inventory')
+    if inventory_counts is None:
+        inventory_counts = (15652692, len(code_pages()))
+    check((layout['data_pages'], layout['instruction_pages']) == inventory_counts, 'global inventory')
     if prior_layout:
         check(layout['layout_sha256'] == prior_layout, 'physical mapping changed between samples')
     for window in (summary, m):
