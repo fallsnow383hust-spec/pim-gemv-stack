@@ -1,0 +1,29 @@
+{
+  "model": "Qwen2.5-72B-Instruct-bf16.gguf",
+  "revision": "495f39366efef23836d0cfae4fbe635880d2be31",
+  "shards": 37,
+  "source_bytes": 145412519312,
+  "cache_cap": 17179869184,
+  "tensor_count": 963,
+  "gguf_virtual_bytes": 145422672576,
+  "header_bytes": 5989056,
+  "header_sha256": "0470d98c7633f7cdde08a252db238ef9dab45aaa5d5e9a4f7d5c1f9a5062b699",
+  "tokenizer": {
+    "pre": "qwen2",
+    "vocab_size": 152064,
+    "normal_tokens": 151643,
+    "special_ids": {
+      "eos": 151645,
+      "pad": 151643,
+      "bos": 151643
+    }
+  },
+  "manifest_sha256": "6a7b6deaa09e899743f250aa1e03e417945965dea677ea14ed311a5986efa9c5",
+  "official_files": {
+    "config.json": "14ca217334fe0fd10148413592d68c99eeb33431ed89c1afa130fee560be2a29",
+    "model.safetensors.index.json": "6c1d85cad4513d35273d05a4c7206c04b4c8aea0ebd35ef2b26cb88ec56dfe66",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9"
+  }
+}

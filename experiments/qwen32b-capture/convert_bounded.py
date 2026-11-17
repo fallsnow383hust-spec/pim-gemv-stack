@@ -47,9 +47,9 @@ def header(path):
     return prefix+raw,tensors
 
 
-def tokenizer_metadata(writer, inputs, config):
+def tokenizer_metadata(writer, inputs, config, *, converter_source=None):
     # Execute only the pinned converter's fingerprint function, without importing torch.
-    tree=ast.parse((SOURCE/'conversion/base.py').read_text(encoding='utf-8'))
+    tree=ast.parse(((converter_source or SOURCE)/'conversion/base.py').read_text(encoding='utf-8'))
     methods=[next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name==name)
              for name in ['get_vocab_base_pre','does_token_look_special']]
     module=ast.Module(body=methods,type_ignores=[]);ast.fix_missing_locations(module)
@@ -83,10 +83,10 @@ def tokenizer_metadata(writer, inputs, config):
     return dict(pre=pre,vocab_size=len(tokens),normal_tokens=sum(int(t)==1 for t in types),special_ids=special.special_token_ids)
 
 
-def metadata(writer,config,inputs):
+def metadata(writer,config,inputs, *, model_name='Qwen2.5-32B-Instruct', converter_source=None):
     assert config['architectures']==['Qwen2ForCausalLM'] and config['torch_dtype']=='bfloat16'
     assert not config['tie_word_embeddings'] and not config['use_sliding_window']
-    writer.add_name('Qwen2.5-32B-Instruct')
+    writer.add_name(model_name)
     writer.add_file_type(gguf.LlamaFileType.MOSTLY_BF16)
     writer.add_quantization_version(gguf.GGML_QUANT_VERSION)
     for method,key in [('add_block_count','num_hidden_layers'),('add_context_length','max_position_embeddings'),
@@ -94,7 +94,7 @@ def metadata(writer,config,inputs):
                        ('add_head_count','num_attention_heads'),('add_head_count_kv','num_key_value_heads'),
                        ('add_rope_freq_base','rope_theta'),('add_layer_norm_rms_eps','rms_norm_eps')]:
         getattr(writer,method)(config[key])
-    return tokenizer_metadata(writer,inputs,config)
+    return tokenizer_metadata(writer,inputs,config,converter_source=converter_source)
 
 
 class HashingFile:

@@ -1,0 +1,94 @@
+{
+  "server": {
+    "as_of": "2026-11-17T17:14:51+0800",
+    "server_disk": {
+      "/": {
+        "size": 495145377792,
+        "free": 15428247552
+      },
+      "/tmp": {
+        "size": 32908750848,
+        "free": 24837214208
+      },
+      "/dev/shm": {
+        "size": 32908746752,
+        "free": 30060908544
+      }
+    },
+    "capture32": {
+      "compressed_bytes": 4281860096,
+      "spool_status": "compressing",
+      "finalized": false,
+      "time": "2026-11-17T17:14:48+0800"
+    },
+    "capture72": {
+      "status": "queued",
+      "time": "2026-11-17T17:14:51+0800",
+      "capture_32b": "active",
+      "host_available": 50254471168,
+      "receiver_ready": true,
+      "admission": 35433480192
+    },
+    "stream72": {
+      "time": "2026-11-17T17:00:40+0800",
+      "invocation": "20db4b7ac7604751bfda1710d06b2e5f"
+    },
+    "timing72": {
+      "status": "waiting_for_accepted_72b_trace",
+      "time": "2026-11-17T17:12:39+0800",
+      "windows": [
+        "layer-001",
+        "layer-014",
+        "layer-040",
+        "layer-066",
+        "layer-080",
+        "entry",
+        "head_tail"
+      ],
+      "cases": [
+        "baseline",
+        "mshr-release"
+      ]
+    },
+    "units": {
+      "capture": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "02f39e3dab624121a013b6052a68f4b4",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      },
+      "stream": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "20db4b7ac7604751bfda1710d06b2e5f",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      },
+      "timing": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "InvocationID": "13f25300d89749009bfc069842bfeecc",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      }
+    },
+    "completed_72b_results": 0
+  },
+  "local": {
+    "as_of": "2026-11-17T17:14:46+0800",
+    "free_local": 634867908608,
+    "partial_shard_bytes": 1841953510,
+    "verified_shards": 0,
+    "observed_progress": {
+      "status": "downloading",
+      "shard": "model-00001-of-00037.safetensors",
+      "bytes": 1811939328,
+      "total": 3762345336,
+      "time": 1794906720.2940757
+    },
+    "trace_bytes": 0,
+    "receiver_failed": false
+  },
+  "scope": "Registered sample capture and replay; no model performance measured at this checkpoint."
+}

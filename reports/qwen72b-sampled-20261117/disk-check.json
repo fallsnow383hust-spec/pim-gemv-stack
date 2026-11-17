@@ -1,0 +1,12 @@
+{
+  "observed_time": "2026-11-17T17:17:57+0800",
+  "archive_bytes": 4701552640,
+  "last_marker_seq": 484917908,
+  "marker_type": "PIM_GEMV_END",
+  "historic_source_records": 1064455466,
+  "cgroup_memory": 4773990400,
+  "cgroup_memory_max": "21474836480",
+  "tmpfs_free": 24421175296,
+  "estimate_bytes_if_same_bytes_per_source_record": 10320496158,
+  "estimate_scope": "Uses the last GEMV marker and the prior same-shape full decode instruction count. Compression rate, final code count, buffering and marker time can change the endpoint; this is not a bound or an accepted final size."
+}
