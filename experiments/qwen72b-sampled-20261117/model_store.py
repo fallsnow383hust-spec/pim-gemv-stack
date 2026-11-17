@@ -11,7 +11,7 @@ import shutil
 import struct
 import sys
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 REPO = Path(__file__).resolve().parents[2]
@@ -40,7 +40,14 @@ def save(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp=path.with_name(path.name+'.writing')
     tmp.write_text(json.dumps(obj,indent=2)+'\n',encoding='utf-8',newline='\n')
-    tmp.replace(path)
+    # Windows readers may briefly hold the previous progress file open.
+    for attempt in range(12):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if attempt==11:raise
+            time.sleep(.25)
 
 
 def source():
@@ -148,7 +155,10 @@ class Shards:
             while pos<info['size']:
                 floor=pos;end=min(pos+(32<<20),info['size'])-1
                 try:
-                    request=Request(MODEL_URL+name+f'?range={pos}-{end}',headers={'Range':f'bytes={pos}-{end}'})
+                    query=f'?range={pos}-{end}'
+                    if retries:
+                        query+=f'&retry={int(time.time())}'
+                    request=Request(MODEL_URL+name+query,headers={'Range':f'bytes={pos}-{end}','Cache-Control':'no-cache'})
                     with urlopen(request,timeout=40) as res:
                         need(res.status==206 and res.headers['Content-Range']==f"bytes {pos}-{end}/{info['size']}",
                              'invalid official range response')
@@ -160,10 +170,14 @@ class Shards:
                     save(WORK/'weights-progress.json',dict(status='downloading',shard=name,bytes=pos,total=info['size'],time=time.time()))
                     retries=0
                 except (OSError,URLError) as exc:
+                    if isinstance(exc,HTTPError) and exc.code not in (403,408,425,429) and exc.code<500:
+                        raise
                     retries=0 if pos>floor else retries+1
-                    save(WORK/'weights-progress.json',dict(status='retrying',shard=name,bytes=pos,error=type(exc).__name__,time=time.time()))
-                    if retries>=8:raise
-                    time.sleep(min(2**retries,30))
+                    # A temporary CDN/TLS outage must not become an mmap I/O error in a live decode.
+                    dst.flush()
+                    save(WORK/'weights-progress.json',dict(status='retrying',shard=name,bytes=pos,
+                         retries=retries,error=type(exc).__name__,time=time.time()))
+                    time.sleep(min(2**min(retries,6),60))
             dst.flush();os.fsync(dst.fileno())
         need(pos==info['size'] and h.hexdigest()==info['sha256'],'official LFS digest mismatch '+name)
         # Write proof before publishing the name, including the file identity after rename.

@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "formal": false,
+  "cases": {
+    "walkers": {
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "metrics": {
+        "cycles": 31427,
+        "control_cycles": 31691,
+        "speedup_vs_mshr_release": 1.008400420021001,
+        "peaks": {
+          "peak_l1_mshrs": 160,
+          "peak_stlb_mshrs": 153,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 134,
+          "peak_memory": 4
+        },
+        "walks": 452,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 452,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 452,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1205,
+        "pte_lines": 209,
+        "pte_line_merges": 252,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.00956937799043,
+          "count": 209,
+          "max": 150,
+          "p50": 5,
+          "p95": 133,
+          "sum": 6481
+        },
+        "releases": 444,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      }
+    },
+    "walkers-queue": {
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "metrics": {
+        "cycles": 31427,
+        "control_cycles": 31691,
+        "speedup_vs_mshr_release": 1.008400420021001,
+        "peaks": {
+          "peak_l1_mshrs": 160,
+          "peak_stlb_mshrs": 153,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 134,
+          "peak_memory": 4
+        },
+        "walks": 452,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 452,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 452,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1205,
+        "pte_lines": 209,
+        "pte_line_merges": 252,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.00956937799043,
+          "count": 209,
+          "max": 150,
+          "p50": 5,
+          "p95": 133,
+          "sum": 6481
+        },
+        "releases": 444,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      }
+    },
+    "walkers-queue-pte": {
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "metrics": {
+        "cycles": 31035,
+        "control_cycles": 31691,
+        "speedup_vs_mshr_release": 1.021137425487353,
+        "peaks": {
+          "peak_l1_mshrs": 149,
+          "peak_stlb_mshrs": 141,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 130,
+          "peak_memory": 40
+        },
+        "walks": 452,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 452,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 452,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 217,
+        "pte_line_merges": 244,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 43.953917050691246,
+          "count": 217,
+          "max": 300,
+          "p50": 5,
+          "p95": 259,
+          "sum": 9538
+        },
+        "releases": 444,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      }
+    }
+  }
+}

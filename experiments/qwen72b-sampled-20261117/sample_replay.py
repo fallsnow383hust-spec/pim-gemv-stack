@@ -9,14 +9,17 @@ import sys
 import time
 import traceback
 
-from server_capture import DATA, ROOT, SHAPES, PIM_PER_TOKEN, GIB, available, limits, load, need, now, save, sha
-from build_timing import BIN, CFG, COMBO, PIPE
+from server_capture import ATTEMPT, DATA, ROOT, SHAPES, PIM_PER_TOKEN, GIB, available, limits, load, need, now, save, sha
+from build_timing import BIN, CFG, COMBO, GATE, PIPE
 
 PACKAGE=Path('/tmp/pim-qwen32b-full64-20261117/package')
 OLD=Path('/tmp/pim-four-compute-strata-20261116-v1')
 sys.path[:0]=[str(PACKAGE/'experiments'/name) for name in
              ('pim-four-compute-full64-20261116','champsim-tlb-oracles-20261116','stage541-layer-sampling','qwen32b-capture')]
 sys.path.append(str(OLD))
+sys.path.insert(0,str(ROOT))
+sys.path.append(str(Path(__file__).resolve().parent.parent/'champsim-ptw-capacity-20261117'))
+from ptw_capacity import CASES as PTW_CASES, CAPACITIES, CONTROL, metrics as ptw_metrics, write_config
 from full_decode import vm_inventory
 from policy import build_plan
 from ram_workspace import HostMemoryReserveReached, monitored
@@ -26,9 +29,9 @@ from stream_native import Normalizer, make_header
 from timing_input import check_stream_identity, check_workload
 
 TRACE=ROOT/'trace-mount/selected.jsonl.zst'
-UNIT='pim-qwen72b-sampled-timing-20261117'
+UNIT='pim-qwen72b-sampled-timing-20261117'+ATTEMPT
 WINS=('layer-001','layer-014','layer-040','layer-066','layer-080','entry','head_tail')
-CASES=('baseline','mshr-release')
+CASES=('baseline',CONTROL,'walkers-queue-pte','walkers','walkers-queue')
 OUT=ROOT/'timing'
 
 
@@ -118,25 +121,32 @@ def feed(group,folder):
          inventory=[sum(x['length']//4096 for x in vm['segments']),len(pages)]))
 
 
-def check_case(folder,case,job,base=None):
+def check_case(folder,case,job,base=None,combo=None):
     inp=load(folder/'input.json')
     need(inp['job']==job,'timed wrong window')
     l1,stlb=(8,16) if case=='baseline' else (1088,1088)
-    metrics=inspect_case(folder,job,None,l1_mshrs=l1,stlb_mshrs=stlb,inventory_counts=tuple(inp['inventory']))
+    walkers,queue,_=CAPACITIES[case if case in PTW_CASES else CONTROL]
+    metrics=inspect_case(folder,job,None,l1_mshrs=l1,stlb_mshrs=stlb,inventory_counts=tuple(inp['inventory']),
+                         walkers=walkers,pending_queue=queue)
     summary=load(folder/'output.json')['summary']
     need(summary['physical_layout']['dram_bytes']==256*GIB and not summary.get('pim_perfect_l1_counterfactual')
          and not summary.get('all_demand_l1_hit') and not summary['ideal_translation_oracle']
          and not summary['perfect_l1_counterfactual'],'geometry or oracle scope differs')
     for window in (summary,summary['measurement']):
         leaf=window['mmu']['leaf_wait']
-        need(leaf['release_on_accept']==(case=='mshr-release') and leaf['release_count']==leaf['release_completed'],'leaf completion')
+        need(leaf['release_on_accept']==(case!='baseline') and leaf['release_count']==leaf['release_completed'],'leaf completion')
         if case=='baseline':need(leaf['release_count']==0,'baseline detached leaves')
     if base:
         need(base['input']==inp and base['metrics']['layout_sha256']==metrics['layout_sha256'],'unpaired data or physical layout')
         for key in ('warmup_instructions','measured_instructions','measured_pim'):
             need(base['metrics'][key]==metrics[key],'different work')
-    return dict(status='accepted',time=now(),case=case,attempt=str(folder.relative_to(OUT)),input=inp,metrics=metrics,
-         measured_releases=summary['measurement']['mmu']['leaf_wait']['release_count'])
+    result=dict(status='accepted',time=now(),case=case,attempt=str(folder.relative_to(OUT)),input=inp,metrics=metrics,
+                measured_releases=summary['measurement']['mmu']['leaf_wait']['release_count'])
+    if case in PTW_CASES:
+        need(combo and combo['input']==inp,'MSHR+release input mismatch')
+        original=load(OUT/combo['attempt']/'output.json')['summary']
+        result['ptw']=ptw_metrics(summary,original,case)
+    return result
 
 
 def admit(window,case):
@@ -154,6 +164,16 @@ def run():
     cg=limits(UNIT,18)
     gates=load(ROOT/'replay-gates.json')
     need(gates['status']=='passed' and sha(BIN)==gates['binary_sha256'] and sha(PIPE)==gates['pipeline_sha256'],'replay gate identity')
+    configs={'baseline':CFG,CONTROL:COMBO,**{v:write_config(COMBO,v,ROOT) for v in PTW_CASES}}
+    ref=load(ROOT/'gate-256g-mshr-release-streaming.json')['summary']
+    gates_ptw={}
+    for case in PTW_CASES:
+        dest=OUT/('short-'+case+'.json')
+        monitored([BIN,PIPE,configs[case],GATE,dest],OUT/('short-'+case+'.log'),cg,timeout=300,reserve_bytes=16*GIB)
+        test=load(dest)['summary']
+        need(test['measurement']['retired']==15872 and test['measurement']['warmup_instructions']==512,'short ROI mismatch')
+        gates_ptw[case]=dict(config_sha256=sha(configs[case]),metrics=ptw_metrics(test,ref,case))
+    save(OUT/'short-ptw.json',dict(status='passed',formal=False,cases=gates_ptw))
     save(OUT/'state.json',dict(status='waiting_for_accepted_72b_trace',time=now(),windows=list(WINS),cases=list(CASES)))
     while not (DATA/'capture.json').is_file() or not TRACE.is_file():
         need(not (ROOT/'capture-failure.json').exists() and not (ROOT/'stream-failure.json').exists(),'capture failed')
@@ -181,12 +201,13 @@ def run():
                          'MALLOC_CONF':'narenas:1,background_thread:false,dirty_decay_ms:0,muzzy_decay_ms:0',
                          'PIM_HOST_INSTRUCTION_LIMIT':str(job['end']-job['warmup_begin']),
                          'PIM_HOST_ASYNC_TRACE':'0','PIM_HOST_TYPED_TRACE':'0'}
-                    cmd=[str(BIN),str(PIPE),str(CFG if case=='baseline' else COMBO),'-',str(folder/'output.json')]
+                    cmd=[str(BIN),str(PIPE),str(configs[case]),'-',str(folder/'output.json')]
                     shell='exec '+shlex.join(cmd)+' < '+shlex.quote(str(folder/'input.fifo'))
                     runtime=monitored(['/bin/bash','-c',shell],folder/'sim.log',cg,env=env,state=folder/'runtime.json',
                                       label=window+'/'+case,reserve_bytes=16*GIB,timeout=float('inf'))
                     while not (folder/'input.json').exists() and active(producer):time.sleep(.5)
-                    r=check_case(folder,case,job,results['baseline'].get(window))
+                    r=check_case(folder,case,job,results['baseline'].get(window),results[CONTROL].get(window))
+                    r['config_sha256']=sha(configs[case])
                     r['runtime']=runtime
                     save(proof,r)
                 except HostMemoryReserveReached as exc:
@@ -204,8 +225,9 @@ def run():
              speedup=base/other,cycle_reduction_pct=100*(1-other/base)))
     weighted={case:sum(units[n]['expansion_factor']*r['metrics']['measured_cycles'] for n,r in by_window.items())
               for case,by_window in results.items()}
-    save(OUT/'state.json',dict(status='completed',time=now(),results=14,weighted_cycles=weighted,
-         sampled_token_speedup=weighted['baseline']/weighted['mshr-release'],plan_sha256=sha(OUT/'plan.json')))
+    save(OUT/'state.json',dict(status='completed',time=now(),results=len(WINS)*len(CASES),cases=list(CASES),weighted_cycles=weighted,
+         sampled_token_speedup=weighted['baseline']/weighted[CONTROL],speedup_vs_mshr_release={v:weighted[CONTROL]/weighted[v] for v in PTW_CASES},
+         plan_sha256=sha(OUT/'plan.json')))
 
 
 if __name__=='__main__':

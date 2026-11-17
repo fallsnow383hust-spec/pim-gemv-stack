@@ -38,12 +38,14 @@ def monitor(identity):
                 released=True
             state=read_state(identity,'timing/state.json')
             if (WORK/'trace-receiver-failure.json').is_file() or state and state.get('status')=='failed':
-                save(REPORT/'terminal-failure.json',dict(time=time.time(),timing=state,
+                failure='terminal-failure-r2.json' if (WORK/'attempt-r2.json').is_file() else 'terminal-failure.json'
+                save(REPORT/failure,dict(time=time.time(),timing=state,
                      receiver=json.loads((WORK/'trace-receiver-failure.json').read_bytes())
                      if (WORK/'trace-receiver-failure.json').is_file() else None))
                 return
             if state and state.get('status')=='completed':
-                if state['results']!=14:raise ValueError('incomplete formal result')
+                cases=state.get('cases',['baseline','mshr-release'])
+                if state['results']!=len(WINDOWS)*len(cases):raise ValueError('incomplete formal result')
                 evidence=dict(state=state,windows={})
                 for win in WINDOWS:
                     pair=read_state(identity,'timing/'+win+'/pair.json')
@@ -54,6 +56,12 @@ def monitor(identity):
                             or pair['oracle_cycles']!=oracle['metrics']['measured_cycles']):
                         raise ValueError('mismatched result pair '+win)
                     evidence['windows'][win]=dict(pair=pair,baseline=baseline,oracle=oracle)
+                    for case in cases:
+                        if case in ('baseline','mshr-release'):continue
+                        row=read_state(identity,'timing/'+win+'/'+case+'/accepted.json')
+                        if row['input']!=oracle['input'] or row['metrics']['layout_sha256']!=oracle['metrics']['layout_sha256']:
+                            raise ValueError('PTW capacity input/layout mismatch '+win+'/'+case)
+                        evidence['windows'][win][case]=row
                 save(REPORT/'timing-results.json',evidence)
                 release(identity,'trace-mount')
                 return

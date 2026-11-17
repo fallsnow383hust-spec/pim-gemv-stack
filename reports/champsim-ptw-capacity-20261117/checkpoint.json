@@ -1,0 +1,81 @@
+{
+  "time": "2026-11-17T20:38:19+0800",
+  "refs32": {
+    "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+    "pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+    "scripts": {
+      "run32.py": "1006bc343d466eec75047750f742b3a4b41d748431b8d668a788f25a02d4ce2d",
+      "ptw_capacity.py": "2841d880e198cc5fa9e8c9be6c4bc22a9feb87e4d14954fa063a76df18721e08",
+      "strata_campaign.py": "4a34e40da8179fb366f749a65791e4199b5875160c2f9c36e7b222f1c420d0d5"
+    }
+  },
+  "units": {
+    "ptw32": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "eb9b508e0cd2483daa02f0cb441001b8",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "capture72": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "2b1e84119636499486d67a4ba8e8e32b",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "stream72": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "8837c45f6322411cb5d5333f332e0769",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "timing72": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "03dea5014f024f6eac84fef14f8ed188",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    }
+  },
+  "sample32": {
+    "status": "running",
+    "current": [
+      "layer-011-warm1",
+      "walkers-queue-pte"
+    ],
+    "accepted": [
+      "layer-001-warm1/walkers",
+      "layer-001-warm1/walkers-queue",
+      "layer-001-warm1/walkers-queue-pte"
+    ],
+    "planned": 21,
+    "interruptions": 0
+  },
+  "sample72": {
+    "capture": "capturing",
+    "time": "2026-11-17T20:38:17+0800",
+    "markers_bytes": 0,
+    "timing": "waiting_for_accepted_72b_trace",
+    "windows": [
+      "layer-001",
+      "layer-014",
+      "layer-040",
+      "layer-066",
+      "layer-080",
+      "entry",
+      "head_tail"
+    ],
+    "cases": [
+      "baseline",
+      "mshr-release",
+      "walkers-queue-pte",
+      "walkers",
+      "walkers-queue"
+    ],
+    "accepted": 0,
+    "planned": 35
+  },
+  "available_kib": 36525736
+}
