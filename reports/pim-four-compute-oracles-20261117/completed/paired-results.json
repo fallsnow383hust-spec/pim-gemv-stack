@@ -1,0 +1,392 @@
+{
+  "oracle_completed_at": "2026-11-17T13:04:54+0800",
+  "simulator_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "weight_by_warm1_window": {
+    "entry-warm1": 1,
+    "layer-001-warm1": 1,
+    "layer-011-warm1": 20,
+    "layer-032-warm1": 21,
+    "layer-053-warm1": 21,
+    "layer-064-warm1": 1,
+    "head_tail-warm1": 1
+  },
+  "itlb_mshrs": 4,
+  "pt_levels": 4,
+  "sampling": "Qwen32B decode token 2, sampled windows with one-layer warm-up",
+  "interruptions": 0,
+  "planned": 28,
+  "accepted": 28,
+  "failed": [],
+  "windows": {
+    "pim-l1": {
+      "layer-001-warm1": {
+        "cycles": 16678687,
+        "baseline_cycles": 18570262,
+        "speedup": 1.1134127044892683,
+        "cycle_reduction_pct": 10.186043686405716,
+        "walks": 634,
+        "releases": 0,
+        "digest": "b43788f6e27a57ba68849626dc9f300e3eb03006b7450db67a7a9a179e8782dc",
+        "pte_lines": 645,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-011-warm1": {
+        "cycles": 16347495,
+        "baseline_cycles": 18460493,
+        "speedup": 1.129255154994695,
+        "cycle_reduction_pct": 11.44605401383376,
+        "walks": 539,
+        "releases": 0,
+        "digest": "440b83cd3eaf60591f372698ca7c7b7717ecc2e059116f650f55f7c84c306404",
+        "pte_lines": 546,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-032-warm1": {
+        "cycles": 16353377,
+        "baseline_cycles": 18449871,
+        "speedup": 1.1281994538498072,
+        "cycle_reduction_pct": 11.363190561061375,
+        "walks": 541,
+        "releases": 0,
+        "digest": "53d7bd457c16ab74532dc49679262af0d6f61917026997d64b8690ab3f5e4ccb",
+        "pte_lines": 547,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-053-warm1": {
+        "cycles": 16346914,
+        "baseline_cycles": 18513204,
+        "speedup": 1.132519813831528,
+        "cycle_reduction_pct": 11.701324092793445,
+        "walks": 540,
+        "releases": 0,
+        "digest": "a68a1a4bcfa883bc0d7623ec92f2a89f0c932b5dffa2819237150fbe63cfd8e0",
+        "pte_lines": 546,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-064-warm1": {
+        "cycles": 16704199,
+        "baseline_cycles": 18596400,
+        "speedup": 1.1132769670667837,
+        "cycle_reduction_pct": 10.175093028758255,
+        "walks": 625,
+        "releases": 0,
+        "digest": "56fb7d88037b39c276a699916ffcc4fe0d78027d4ceb47be6d4440abca3ff10a",
+        "pte_lines": 631,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "entry-warm1": {
+        "cycles": 1935496,
+        "baseline_cycles": 1949805,
+        "speedup": 1.0073929370042614,
+        "cycle_reduction_pct": 0.7338682586207339,
+        "walks": 429,
+        "releases": 0,
+        "digest": "c38e1e04f2ae0ea2ee6f01f5360ae08dd27bd8f12c5268fa913e975b4db066db",
+        "pte_lines": 427,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "head_tail-warm1": {
+        "cycles": 26677346,
+        "baseline_cycles": 30260525,
+        "speedup": 1.1343154225311618,
+        "cycle_reduction_pct": 11.841099914823024,
+        "walks": 348,
+        "releases": 0,
+        "digest": "926343fd164d8f4d886b65e4384cbc7ab5086dfef0ed7bb5ff7e6345bfb8b347",
+        "pte_lines": 349,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      }
+    },
+    "mshr-only": {
+      "layer-001-warm1": {
+        "cycles": 18512239,
+        "baseline_cycles": 18570262,
+        "speedup": 1.00313430482396,
+        "cycle_reduction_pct": 0.3124511652016541,
+        "walks": 243749,
+        "releases": 0,
+        "digest": "19e5352e7268820e79b0c30dd18290e351f50060a6bb9993f1373a1be000339b",
+        "pte_lines": 165328,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-011-warm1": {
+        "cycles": 18384441,
+        "baseline_cycles": 18460493,
+        "speedup": 1.0041367589039014,
+        "cycle_reduction_pct": 0.4119716629452962,
+        "walks": 243756,
+        "releases": 0,
+        "digest": "86b731032e5ee18cfe76ab24fb8f3e184b65d25ec602b743c83cebb4e1f36b85",
+        "pte_lines": 168630,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-032-warm1": {
+        "cycles": 18383063,
+        "baseline_cycles": 18449871,
+        "speedup": 1.0036342148204573,
+        "cycle_reduction_pct": 0.3621055128244528,
+        "walks": 243727,
+        "releases": 0,
+        "digest": "32f71b9ae1493e9af020af726007f1613f7db319298cd7d9bececa2be5376fa6",
+        "pte_lines": 167180,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-053-warm1": {
+        "cycles": 18437642,
+        "baseline_cycles": 18513204,
+        "speedup": 1.0040982464026582,
+        "cycle_reduction_pct": 0.40815193307436143,
+        "walks": 243773,
+        "releases": 0,
+        "digest": "e935b00bee4a0cdcb51de595d6e954b2e26de63adf39d9c4a14bc58fbb8e0ec6",
+        "pte_lines": 165838,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-064-warm1": {
+        "cycles": 18527967,
+        "baseline_cycles": 18596400,
+        "speedup": 1.003693497511087,
+        "cycle_reduction_pct": 0.36799057882170744,
+        "walks": 243763,
+        "releases": 0,
+        "digest": "d5a3b2a5dd0116737205c6e0ba615d18485b1776685de3e9e350a357eb3b3ad5",
+        "pte_lines": 167266,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "entry-warm1": {
+        "cycles": 1950063,
+        "baseline_cycles": 1949805,
+        "speedup": 0.9998676965821104,
+        "cycle_reduction_pct": -0.013232092440013232,
+        "walks": 463,
+        "releases": 0,
+        "digest": "49e982a87d14c7e67f9b3019ff20b53a9d2c88c546fd1bd0465bc6377094d6f0",
+        "pte_lines": 464,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "head_tail-warm1": {
+        "cycles": 30214740,
+        "baseline_cycles": 30260525,
+        "speedup": 1.0015153200060634,
+        "cycle_reduction_pct": 0.15130272855477556,
+        "walks": 380681,
+        "releases": 0,
+        "digest": "c3ab5582bf3d0e853ce63252d09ea75b709d79ee91c64e517aee2b29af0127e0",
+        "pte_lines": 204042,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      }
+    },
+    "mshr-release": {
+      "layer-001-warm1": {
+        "cycles": 17520456,
+        "baseline_cycles": 18570262,
+        "speedup": 1.0599188742576107,
+        "cycle_reduction_pct": 5.6531566436704015,
+        "walks": 243749,
+        "releases": 241821,
+        "digest": "c3d9a08cfc19a6028dbe316ab9089cf508fdee589b77395a6070636b62021a2d",
+        "pte_lines": 160398,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-011-warm1": {
+        "cycles": 17400364,
+        "baseline_cycles": 18460493,
+        "speedup": 1.0609256794857855,
+        "cycle_reduction_pct": 5.742690620450928,
+        "walks": 243756,
+        "releases": 241820,
+        "digest": "8990c12a60b3808e143206e4c841809adad5ef7611460c2edb6735af464a344b",
+        "pte_lines": 160935,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-032-warm1": {
+        "cycles": 17398710,
+        "baseline_cycles": 18449871,
+        "speedup": 1.060416030843666,
+        "cycle_reduction_pct": 5.697389428901698,
+        "walks": 243727,
+        "releases": 241907,
+        "digest": "33918126952133b09f8551850ee9e1209cc77997895c1667144bfcd996cc4c3b",
+        "pte_lines": 160577,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-053-warm1": {
+        "cycles": 17406410,
+        "baseline_cycles": 18513204,
+        "speedup": 1.0635854262883615,
+        "cycle_reduction_pct": 5.978403306094396,
+        "walks": 243773,
+        "releases": 241836,
+        "digest": "57fe32a3a991cb2f54b058beb897498a1d1a45ff927938455c0c12fa0e7ecd4a",
+        "pte_lines": 162047,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-064-warm1": {
+        "cycles": 17526157,
+        "baseline_cycles": 18596400,
+        "speedup": 1.0610654691727341,
+        "cycle_reduction_pct": 5.755108515626681,
+        "walks": 243763,
+        "releases": 241841,
+        "digest": "71bd1dfbf64b475e19ae22d1c8fae1271d520dfb8ab3774ed343f7a020a1473e",
+        "pte_lines": 160609,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "entry-warm1": {
+        "cycles": 1949804,
+        "baseline_cycles": 1949805,
+        "speedup": 1.000000512872063,
+        "cycle_reduction_pct": 5.128718000005129e-05,
+        "walks": 463,
+        "releases": 456,
+        "digest": "3461ed0411ba0fd8ee3237e393da9d785321fb995614ad1a8633903fb9cfd523",
+        "pte_lines": 464,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "head_tail-warm1": {
+        "cycles": 27913472,
+        "baseline_cycles": 30260525,
+        "speedup": 1.0840831624242229,
+        "cycle_reduction_pct": 7.75615426368181,
+        "walks": 380681,
+        "releases": 377693,
+        "digest": "13b6d897eb5668e45f9eda41ed6197ad2a094fae1af1ac3eedc4f8d9966253c1",
+        "pte_lines": 194883,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      }
+    },
+    "leaf-release": {
+      "layer-001-warm1": {
+        "cycles": 17891662,
+        "baseline_cycles": 18570262,
+        "speedup": 1.0379282819002504,
+        "cycle_reduction_pct": 3.6542295418341433,
+        "walks": 243749,
+        "releases": 242274,
+        "digest": "bfb9d08a180561f799cfe0d03cbe2618ed0983b8beea985d0cf2ba11d38b582d",
+        "pte_lines": 165824,
+        "dtlb_mshr_full_cycles": 9680611,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-011-warm1": {
+        "cycles": 17774872,
+        "baseline_cycles": 18460493,
+        "speedup": 1.038572485922824,
+        "cycle_reduction_pct": 3.7139907368671032,
+        "walks": 243756,
+        "releases": 242254,
+        "digest": "df39476b3f72afdf7cc1fce1c5549ca3a75df729631c47ff72e1bb6b799cec26",
+        "pte_lines": 165812,
+        "dtlb_mshr_full_cycles": 9682588,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-032-warm1": {
+        "cycles": 17765340,
+        "baseline_cycles": 18449871,
+        "speedup": 1.0385318265791705,
+        "cycle_reduction_pct": 3.710221063334264,
+        "walks": 243727,
+        "releases": 242374,
+        "digest": "6c37f585d1a0072694df0103ae461d3c1073b603e075f9c719d7eee497337767",
+        "pte_lines": 165248,
+        "dtlb_mshr_full_cycles": 9673761,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-053-warm1": {
+        "cycles": 17779909,
+        "baseline_cycles": 18513204,
+        "speedup": 1.0412428994996543,
+        "cycle_reduction_pct": 3.9609297234557563,
+        "walks": 243773,
+        "releases": 242378,
+        "digest": "3a6f4cc3773962b14f067ba72d5003653f34624592cdde20e586d55a3b02bdac",
+        "pte_lines": 167015,
+        "dtlb_mshr_full_cycles": 9638369,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-064-warm1": {
+        "cycles": 17922342,
+        "baseline_cycles": 18596400,
+        "speedup": 1.0376099284345763,
+        "cycle_reduction_pct": 3.624669290830483,
+        "walks": 243763,
+        "releases": 242265,
+        "digest": "f372df42e9822b39859c849e02bec7d70da14a6864f13edfe487fb996700a4a5",
+        "pte_lines": 165236,
+        "dtlb_mshr_full_cycles": 9691301,
+        "stlb_mshr_full_cycles": 0
+      },
+      "entry-warm1": {
+        "cycles": 1948995,
+        "baseline_cycles": 1949805,
+        "speedup": 1.0004155988086167,
+        "cycle_reduction_pct": 0.041542615800041545,
+        "walks": 463,
+        "releases": 456,
+        "digest": "b3c9167aa5a21b23b605749685849f8c8ad50f2770a030d50b6943876e630f6a",
+        "pte_lines": 464,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "head_tail-warm1": {
+        "cycles": 28852436,
+        "baseline_cycles": 30260525,
+        "speedup": 1.0488031235906736,
+        "cycle_reduction_pct": 4.653220656284053,
+        "walks": 380681,
+        "releases": 378656,
+        "digest": "6a7a8422bb51b292b658059b2a54d67fa6093441cbc5995900caa9aa95d34bee",
+        "pte_lines": 204987,
+        "dtlb_mshr_full_cycles": 15764137,
+        "stlb_mshr_full_cycles": 0
+      }
+    }
+  },
+  "token_estimates": {
+    "pim-l1": {
+      "estimated_cycles": 1075651739,
+      "baseline_estimated_cycles": 1214811427,
+      "speedup": 1.1293724380805374,
+      "cycle_reduction_pct": 11.455250165341093
+    },
+    "mshr-only": {
+      "estimated_cycles": 1210128634,
+      "baseline_estimated_cycles": 1214811427,
+      "speedup": 1.003869665478885,
+      "cycle_reduction_pct": 0.385474889017487
+    },
+    "mshr-release": {
+      "estimated_cycles": 1143824689,
+      "baseline_estimated_cycles": 1214811427,
+      "speedup": 1.0620608548518575,
+      "cycle_reduction_pct": 5.843436801981943
+    },
+    "leaf-release": {
+      "estimated_cycles": 1168563104,
+      "baseline_estimated_cycles": 1214811427,
+      "speedup": 1.0395770864591665,
+      "cycle_reduction_pct": 3.80703720528964
+    }
+  }
+}

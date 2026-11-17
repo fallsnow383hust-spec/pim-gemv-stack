@@ -1,0 +1,113 @@
+{
+  "time": "2026-11-17T13:32:03+08:00",
+  "baseline": {
+    "service": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "Result": "success",
+      "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service"
+    },
+    "status": "running",
+    "accepted": 13,
+    "planned": 14,
+    "failed": [],
+    "current": "head_tail-warm4",
+    "end": null,
+    "processes": [
+      {
+        "pid": 3552462,
+        "cpu_ticks": 17474,
+        "start_ticks": 310407909,
+        "affinity": [
+          6
+        ]
+      }
+    ],
+    "state": {
+      "status": "running",
+      "case": "head_tail-warm4",
+      "sample": "2026-11-17T13:31:55+0800",
+      "start": "2026-11-17T13:27:55+0800",
+      "start_available": 55391285248,
+      "min_mem_available": 38319153152,
+      "host_reserve_bytes": 17179869184,
+      "max_swap": 0,
+      "peak_process_rss": 4374528,
+      "pid": 3552460,
+      "start_ticks": 310407908
+    },
+    "last_replay_marker": {
+      "cycles": 0,
+      "fed": 8,
+      "measuring": false,
+      "retired": 0
+    }
+  },
+  "oracles": {
+    "a": {
+      "service": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "ControlGroup": ""
+      },
+      "status": "completed",
+      "accepted": 8,
+      "planned": 8,
+      "failed": [],
+      "current": null,
+      "end": "2026-11-17T12:54:53+0800",
+      "processes": [],
+      "interruptions": 0
+    },
+    "b": {
+      "service": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "ControlGroup": ""
+      },
+      "status": "completed",
+      "accepted": 8,
+      "planned": 8,
+      "failed": [],
+      "current": null,
+      "end": "2026-11-17T13:04:54+0800",
+      "processes": [],
+      "interruptions": 0
+    },
+    "c": {
+      "service": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "ControlGroup": ""
+      },
+      "status": "completed",
+      "accepted": 6,
+      "planned": 6,
+      "failed": [],
+      "current": null,
+      "end": "2026-11-17T12:50:41+0800",
+      "processes": [],
+      "interruptions": 0
+    },
+    "d": {
+      "service": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "Result": "success",
+        "ControlGroup": ""
+      },
+      "status": "completed",
+      "accepted": 6,
+      "planned": 6,
+      "failed": [],
+      "current": null,
+      "end": "2026-11-17T12:55:38+0800",
+      "processes": [],
+      "interruptions": 0
+    }
+  },
+  "host_available_bytes": 44629078016
+}

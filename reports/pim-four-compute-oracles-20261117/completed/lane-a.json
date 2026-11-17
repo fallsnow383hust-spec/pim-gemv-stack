@@ -1,0 +1,324 @@
+{
+  "start": "2026-11-17T11:21:16+0800",
+  "accepted": {
+    "layer-001-warm1/pim-l1": {
+      "attempt": "attempts/layer-001-warm1/pim-l1/1794885676006113120",
+      "metrics": {
+        "cycles": 16678687,
+        "baseline_cycles": 18570262,
+        "speedup": 1.1134127044892683,
+        "cycle_reduction_pct": 10.186043686405716,
+        "walks": 634,
+        "pte_lines": 645,
+        "releases": 0,
+        "itlb": {
+          "completed": 1612640,
+          "hits": 1612626,
+          "misses": 14,
+          "requests": 1612640,
+          "stlb_cross_merges": 0,
+          "walks": 3
+        },
+        "pim": 476160,
+        "digest": "b43788f6e27a57ba68849626dc9f300e3eb03006b7450db67a7a9a179e8782dc"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:22:16+0800",
+        "start_available": 41017753600,
+        "min_mem_available": 23418970112,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4304896,
+        "pid": 3315627,
+        "start_ticks": 309653984,
+        "exit_code": 0,
+        "end": "2026-11-17T11:34:54+0800"
+      },
+      "baseline_digest": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931"
+    },
+    "layer-001-warm1/mshr-only": {
+      "attempt": "attempts/layer-001-warm1/mshr-only/1794886494093079674",
+      "metrics": {
+        "cycles": 18512239,
+        "baseline_cycles": 18570262,
+        "speedup": 1.00313430482396,
+        "cycle_reduction_pct": 0.3124511652016541,
+        "walks": 243749,
+        "pte_lines": 165328,
+        "releases": 0,
+        "itlb": {
+          "completed": 1607073,
+          "hits": 1607058,
+          "misses": 15,
+          "requests": 1607073,
+          "stlb_cross_merges": 0,
+          "walks": 3
+        },
+        "pim": 476160,
+        "digest": "19e5352e7268820e79b0c30dd18290e351f50060a6bb9993f1373a1be000339b"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:34:54+0800",
+        "start_available": 42308894720,
+        "min_mem_available": 22574231552,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4395008,
+        "pid": 3547291,
+        "start_ticks": 309729789,
+        "exit_code": 0,
+        "end": "2026-11-17T11:50:03+0800"
+      },
+      "baseline_digest": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931"
+    },
+    "layer-011-warm1/pim-l1": {
+      "attempt": "attempts/layer-011-warm1/pim-l1/1794887409142101298",
+      "metrics": {
+        "cycles": 16347495,
+        "baseline_cycles": 18460493,
+        "speedup": 1.129255154994695,
+        "cycle_reduction_pct": 11.44605401383376,
+        "walks": 539,
+        "pte_lines": 546,
+        "releases": 0,
+        "itlb": {
+          "completed": 1608398,
+          "hits": 1608398,
+          "misses": 0,
+          "requests": 1608398,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "440b83cd3eaf60591f372698ca7c7b7717ecc2e059116f650f55f7c84c306404"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:51:27+0800",
+        "start_available": 37569298432,
+        "min_mem_available": 22751059968,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4362240,
+        "pid": 3549303,
+        "start_ticks": 309829099,
+        "exit_code": 0,
+        "end": "2026-11-17T12:00:32+0800"
+      },
+      "baseline_digest": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105"
+    },
+    "layer-032-warm1/pim-l1": {
+      "attempt": "attempts/layer-032-warm1/pim-l1/1794888032090294660",
+      "metrics": {
+        "cycles": 16353377,
+        "baseline_cycles": 18449871,
+        "speedup": 1.1281994538498072,
+        "cycle_reduction_pct": 11.363190561061375,
+        "walks": 541,
+        "pte_lines": 547,
+        "releases": 0,
+        "itlb": {
+          "completed": 1610644,
+          "hits": 1610644,
+          "misses": 0,
+          "requests": 1610644,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "53d7bd457c16ab74532dc49679262af0d6f61917026997d64b8690ab3f5e4ccb"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:00:32+0800",
+        "start_available": 37647364096,
+        "min_mem_available": 22362677248,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4419584,
+        "pid": 3550173,
+        "start_ticks": 309883589,
+        "exit_code": 0,
+        "end": "2026-11-17T12:09:47+0800"
+      },
+      "baseline_digest": "55684e1d06ad431958c829299e238b1a014370887241ad715925c14c97824e37"
+    },
+    "layer-053-warm1/pim-l1": {
+      "attempt": "attempts/layer-053-warm1/pim-l1/1794888587498404518",
+      "metrics": {
+        "cycles": 16346914,
+        "baseline_cycles": 18513204,
+        "speedup": 1.132519813831528,
+        "cycle_reduction_pct": 11.701324092793445,
+        "walks": 540,
+        "pte_lines": 546,
+        "releases": 0,
+        "itlb": {
+          "completed": 1608713,
+          "hits": 1608713,
+          "misses": 0,
+          "requests": 1608713,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "a68a1a4bcfa883bc0d7623ec92f2a89f0c932b5dffa2819237150fbe63cfd8e0"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:09:47+0800",
+        "start_available": 37680033792,
+        "min_mem_available": 21939675136,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4333568,
+        "pid": 3550803,
+        "start_ticks": 309939130,
+        "exit_code": 0,
+        "end": "2026-11-17T12:19:11+0800"
+      },
+      "baseline_digest": "c0e8713f588fe30dbc570b8b7ccb0c6944e9b5c1b86e299e1c0cfa758ae44816"
+    },
+    "layer-064-warm1/pim-l1": {
+      "attempt": "attempts/layer-064-warm1/pim-l1/1794889151406326875",
+      "metrics": {
+        "cycles": 16704199,
+        "baseline_cycles": 18596400,
+        "speedup": 1.1132769670667837,
+        "cycle_reduction_pct": 10.175093028758255,
+        "walks": 625,
+        "pte_lines": 631,
+        "releases": 0,
+        "itlb": {
+          "completed": 1614924,
+          "hits": 1614924,
+          "misses": 0,
+          "requests": 1614924,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "56fb7d88037b39c276a699916ffcc4fe0d78027d4ceb47be6d4440abca3ff10a"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:19:56+0800",
+        "start_available": 37541064704,
+        "min_mem_available": 22234464256,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4374528,
+        "pid": 3551054,
+        "start_ticks": 310000023,
+        "exit_code": 0,
+        "end": "2026-11-17T12:29:36+0800"
+      },
+      "baseline_digest": "5dff149f1c297221dba279836819afc8d34a412ec4c4376cf2c2f3b931e6de65"
+    },
+    "entry-warm1/pim-l1": {
+      "attempt": "attempts/entry-warm1/pim-l1/1794889776349832406",
+      "metrics": {
+        "cycles": 1935496,
+        "baseline_cycles": 1949805,
+        "speedup": 1.0073929370042614,
+        "cycle_reduction_pct": 0.7338682586207339,
+        "walks": 429,
+        "pte_lines": 427,
+        "releases": 0,
+        "itlb": {
+          "completed": 206430,
+          "hits": 206126,
+          "misses": 304,
+          "requests": 206430,
+          "stlb_cross_merges": 0,
+          "walks": 55
+        },
+        "pim": 0,
+        "digest": "c38e1e04f2ae0ea2ee6f01f5360ae08dd27bd8f12c5268fa913e975b4db066db"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:31:06+0800",
+        "start_available": 37563240448,
+        "min_mem_available": 22309367808,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4358144,
+        "pid": 3551270,
+        "start_ticks": 310067020,
+        "exit_code": 0,
+        "end": "2026-11-17T12:42:03+0800"
+      },
+      "baseline_digest": "94d2fe968743cc1b153b91953915d612e60b8fbf423ab807470b5ad5632b5473"
+    },
+    "head_tail-warm1/pim-l1": {
+      "attempt": "attempts/head_tail-warm1/pim-l1/1794890523378721526",
+      "metrics": {
+        "cycles": 26677346,
+        "baseline_cycles": 30260525,
+        "speedup": 1.1343154225311618,
+        "cycle_reduction_pct": 11.841099914823024,
+        "walks": 348,
+        "pte_lines": 349,
+        "releases": 0,
+        "itlb": {
+          "completed": 2532770,
+          "hits": 2532656,
+          "misses": 114,
+          "requests": 2532770,
+          "stlb_cross_merges": 0,
+          "walks": 31
+        },
+        "pim": 760320,
+        "digest": "926343fd164d8f4d886b65e4384cbc7ab5086dfef0ed7bb5ff7e6345bfb8b347"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:43:30+0800",
+        "start_available": 37543022592,
+        "min_mem_available": 22379040768,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4411392,
+        "pid": 3551469,
+        "start_ticks": 310141423,
+        "exit_code": 0,
+        "end": "2026-11-17T12:54:53+0800"
+      },
+      "baseline_digest": "b072176d3b87d5e5a45613b8fa2d89735f4b5c1e9cf6059f6cdd494fb1dd591e"
+    }
+  },
+  "failed": {},
+  "interruptions": [],
+  "order": [
+    "layer-001-warm1/pim-l1",
+    "layer-001-warm1/mshr-only",
+    "layer-011-warm1/pim-l1",
+    "layer-032-warm1/pim-l1",
+    "layer-053-warm1/pim-l1",
+    "layer-064-warm1/pim-l1",
+    "entry-warm1/pim-l1",
+    "head_tail-warm1/pim-l1"
+  ],
+  "status": "completed",
+  "lane": "a",
+  "cpu": [
+    4
+  ],
+  "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "config_sha256": {
+    "pim-l1": [
+      "dfcf3f6ec8f4a56597b7d9c76ca950b803ed20070407c281b7e45371571923e2",
+      "807a87d6aaebef9023ff7bc0baf3621926a5fea0ab150d52b5fd785a07c5da97"
+    ],
+    "mshr-only": [
+      "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "a4a00db3846b15a3c4eeee7e25576531a1e73170a6f985100469827caf4dc488"
+    ]
+  },
+  "host_allocator": {
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "narenas:1,background_thread:false,dirty_decay_ms:0,muzzy_decay_ms:0"
+  },
+  "baseline_pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+  "baseline_mmu": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+  "host_reserve_bytes": 17179869184,
+  "admission_bytes": 35433480192,
+  "current": null,
+  "attempt": "attempts/head_tail-warm1/pim-l1/1794890523378721526",
+  "end": "2026-11-17T12:54:53+0800"
+}

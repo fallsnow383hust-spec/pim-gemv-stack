@@ -1,0 +1,248 @@
+{
+  "start": "2026-11-17T11:39:29+0800",
+  "accepted": {
+    "layer-011-warm1/leaf-release": {
+      "attempt": "attempts/layer-011-warm1/leaf-release/1794886769027352721",
+      "metrics": {
+        "cycles": 17774872,
+        "baseline_cycles": 18460493,
+        "speedup": 1.038572485922824,
+        "cycle_reduction_pct": 3.7139907368671032,
+        "walks": 243756,
+        "pte_lines": 165812,
+        "releases": 242254,
+        "itlb": {
+          "completed": 1605871,
+          "hits": 1605871,
+          "misses": 0,
+          "requests": 1605871,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "df39476b3f72afdf7cc1fce1c5549ca3a75df729631c47ff72e1bb6b799cec26"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:40:47+0800",
+        "start_available": 37543264256,
+        "min_mem_available": 22102011904,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4362240,
+        "pid": 3547716,
+        "start_ticks": 309765087,
+        "exit_code": 0,
+        "end": "2026-11-17T11:52:01+0800"
+      },
+      "baseline_digest": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105"
+    },
+    "layer-032-warm1/leaf-release": {
+      "attempt": "attempts/layer-032-warm1/leaf-release/1794887522012103427",
+      "metrics": {
+        "cycles": 17765340,
+        "baseline_cycles": 18449871,
+        "speedup": 1.0385318265791705,
+        "cycle_reduction_pct": 3.710221063334264,
+        "walks": 243727,
+        "pte_lines": 165248,
+        "releases": 242374,
+        "itlb": {
+          "completed": 1607808,
+          "hits": 1607808,
+          "misses": 0,
+          "requests": 1607808,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "6c37f585d1a0072694df0103ae461d3c1073b603e075f9c719d7eee497337767"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:53:29+0800",
+        "start_available": 37686956032,
+        "min_mem_available": 22137339904,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4444160,
+        "pid": 3549599,
+        "start_ticks": 309841286,
+        "exit_code": 0,
+        "end": "2026-11-17T12:04:54+0800"
+      },
+      "baseline_digest": "55684e1d06ad431958c829299e238b1a014370887241ad715925c14c97824e37"
+    },
+    "layer-053-warm1/leaf-release": {
+      "attempt": "attempts/layer-053-warm1/leaf-release/1794888294552385248",
+      "metrics": {
+        "cycles": 17779909,
+        "baseline_cycles": 18513204,
+        "speedup": 1.0412428994996543,
+        "cycle_reduction_pct": 3.9609297234557563,
+        "walks": 243773,
+        "pte_lines": 167015,
+        "releases": 242378,
+        "itlb": {
+          "completed": 1603695,
+          "hits": 1603695,
+          "misses": 0,
+          "requests": 1603695,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "3a6f4cc3773962b14f067ba72d5003653f34624592cdde20e586d55a3b02bdac"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:04:54+0800",
+        "start_available": 37671018496,
+        "min_mem_available": 21826867200,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4362240,
+        "pid": 3550722,
+        "start_ticks": 309909835,
+        "exit_code": 0,
+        "end": "2026-11-17T12:16:30+0800"
+      },
+      "baseline_digest": "c0e8713f588fe30dbc570b8b7ccb0c6944e9b5c1b86e299e1c0cfa758ae44816"
+    },
+    "layer-064-warm1/leaf-release": {
+      "attempt": "attempts/layer-064-warm1/leaf-release/1794888990046472171",
+      "metrics": {
+        "cycles": 17922342,
+        "baseline_cycles": 18596400,
+        "speedup": 1.0376099284345763,
+        "cycle_reduction_pct": 3.624669290830483,
+        "walks": 243763,
+        "pte_lines": 165236,
+        "releases": 242265,
+        "itlb": {
+          "completed": 1608132,
+          "hits": 1608132,
+          "misses": 0,
+          "requests": 1608132,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "f372df42e9822b39859c849e02bec7d70da14a6864f13edfe487fb996700a4a5"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:16:30+0800",
+        "start_available": 37687537664,
+        "min_mem_available": 22119542784,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4354048,
+        "pid": 3550943,
+        "start_ticks": 309979385,
+        "exit_code": 0,
+        "end": "2026-11-17T12:28:10+0800"
+      },
+      "baseline_digest": "5dff149f1c297221dba279836819afc8d34a412ec4c4376cf2c2f3b931e6de65"
+    },
+    "entry-warm1/leaf-release": {
+      "attempt": "attempts/entry-warm1/leaf-release/1794889690553066582",
+      "metrics": {
+        "cycles": 1948995,
+        "baseline_cycles": 1949805,
+        "speedup": 1.0004155988086167,
+        "cycle_reduction_pct": 0.041542615800041545,
+        "walks": 463,
+        "pte_lines": 464,
+        "releases": 456,
+        "itlb": {
+          "completed": 206663,
+          "hits": 206342,
+          "misses": 321,
+          "requests": 206663,
+          "stlb_cross_merges": 0,
+          "walks": 58
+        },
+        "pim": 0,
+        "digest": "b3c9167aa5a21b23b605749685849f8c8ad50f2770a030d50b6943876e630f6a"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:28:10+0800",
+        "start_available": 37683978240,
+        "min_mem_available": 21828034560,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4411392,
+        "pid": 3551214,
+        "start_ticks": 310049435,
+        "exit_code": 0,
+        "end": "2026-11-17T12:41:42+0800"
+      },
+      "baseline_digest": "94d2fe968743cc1b153b91953915d612e60b8fbf423ab807470b5ad5632b5473"
+    },
+    "head_tail-warm1/leaf-release": {
+      "attempt": "attempts/head_tail-warm1/leaf-release/1794890502157781969",
+      "metrics": {
+        "cycles": 28852436,
+        "baseline_cycles": 30260525,
+        "speedup": 1.0488031235906736,
+        "cycle_reduction_pct": 4.653220656284053,
+        "walks": 380681,
+        "pte_lines": 204987,
+        "releases": 378656,
+        "itlb": {
+          "completed": 2522439,
+          "hits": 2522330,
+          "misses": 109,
+          "requests": 2522439,
+          "stlb_cross_merges": 0,
+          "walks": 31
+        },
+        "pim": 760320,
+        "digest": "6a7a8422bb51b292b658059b2a54d67fa6093441cbc5995900caa9aa95d34bee"
+      },
+      "runtime": {
+        "start": "2026-11-17T12:41:42+0800",
+        "start_available": 37680947200,
+        "min_mem_available": 22215483392,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4362240,
+        "pid": 3551450,
+        "start_ticks": 310130596,
+        "exit_code": 0,
+        "end": "2026-11-17T12:55:38+0800"
+      },
+      "baseline_digest": "b072176d3b87d5e5a45613b8fa2d89735f4b5c1e9cf6059f6cdd494fb1dd591e"
+    }
+  },
+  "failed": {},
+  "interruptions": [],
+  "order": [
+    "layer-011-warm1/leaf-release",
+    "layer-032-warm1/leaf-release",
+    "layer-053-warm1/leaf-release",
+    "layer-064-warm1/leaf-release",
+    "entry-warm1/leaf-release",
+    "head_tail-warm1/leaf-release"
+  ],
+  "status": "completed",
+  "lane": "d",
+  "cpu": [
+    20
+  ],
+  "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "config_sha256": {
+    "leaf-release": [
+      "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "864ba95f2ec4607a848838c4cb804c56b8ddc9fd8f640855c92038e3db0e428c"
+    ]
+  },
+  "host_allocator": {
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "narenas:1,background_thread:false,dirty_decay_ms:0,muzzy_decay_ms:0"
+  },
+  "baseline_pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+  "baseline_mmu": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+  "host_reserve_bytes": 17179869184,
+  "admission_bytes": 35433480192,
+  "current": null,
+  "attempt": "attempts/head_tail-warm1/leaf-release/1794890502157781969",
+  "end": "2026-11-17T12:55:38+0800"
+}
