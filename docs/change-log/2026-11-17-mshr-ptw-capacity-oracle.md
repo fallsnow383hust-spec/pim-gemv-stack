@@ -36,6 +36,8 @@
 
 walker 扩容后，即使队列只有 4 项，入队前与入队后等待已均为 0。队列 4 项与 1,088 项的原始测量统计逐项相同。两档都有 1,020,345 个测量周期遇到 4 个在途 PTE 行槽已满且仍有读请求等待。再放宽在途行上限，节省 385,211 周期，占这条逐项扩容路径总节省的 81.23%。这个比例对应第 1 层及此扩容顺序。20:38 已验收首层 3/21 项，第 11 层正在运行。[仅扩 walker](../../reports/champsim-ptw-capacity-20261117/raw/layer-001-warm1--walkers.json.gz) · [另扩队列](../../reports/champsim-ptw-capacity-20261117/raw/layer-001-warm1--walkers-queue.json.gz) · [20:38 现场](../../reports/champsim-ptw-capacity-20261117/checkpoint.json)
 
+20:46 第 11 层三处一起扩容的正式结果通过独立复核。本层同窗口原组合 17,400,364 周期，扩容后 16,689,557 周期，增量加速 1.042590×。入队前和入队后平均等待均为 0，在途 PTE 行峰值 88。20:48 核验该组已完成 4/21，第 11 层的单独 walker 对照运行中，72B 正在采集，正式计时 0/35。[第 11 层正式输出](../../reports/champsim-ptw-capacity-20261117/raw/layer-011-warm1--walkers-queue-pte.json.gz) · [逐窗验收指标](../../reports/champsim-ptw-capacity-20261117/formal32.json)
+
 32B 使用二进制 `a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85`，72B 使用仅改变主机布局初始化的 `dc1e40ec15c98f073377073a95dc6d634748d18614c2f1fc9d12933fd47b0533`。32B 启动大型试验前要求主机可用 33 GiB，运行预留 16 GiB，cgroup 上限 20 GiB、任务 swap 为 0。两端保留原生输入，读取原 SHA 和文件身份回执。
 
 ## 72B 采集恢复与同输入对照

@@ -1,5 +1,5 @@
 {
-  "accepted": 3,
+  "accepted": 4,
   "planned": 21,
   "rows": {
     "layer-001-warm1/walkers-queue-pte": {
@@ -166,6 +166,61 @@
       "input_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
       "output_sha256": "167da935a6b8678b3fd0163df5896b1bda9677e7ab98a793fcf26cf1ca3eb961",
       "control_sha256": "c3d9a08cfc19a6028dbe316ab9089cf508fdee589b77395a6070636b62021a2d"
+    },
+    "layer-011-warm1/walkers-queue-pte": {
+      "window": "layer-011-warm1",
+      "case": "walkers-queue-pte",
+      "time": "2026-11-17T20:46:13+0800",
+      "result": {
+        "cycles": 16689557,
+        "control_cycles": 17400364,
+        "speedup_vs_mshr_release": 1.0425899261436358,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 88
+        },
+        "walks": 243756,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243756,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243756,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 144918,
+        "pte_line_merges": 113084,
+        "cache_issue_rejections": 9907,
+        "pte_latency": {
+          "avg": 57.25524089485088,
+          "count": 144918,
+          "max": 1026,
+          "p50": 5,
+          "p95": 245,
+          "sum": 8297315
+        },
+        "releases": 229968,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "input_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
+      "output_sha256": "0dce8922b987f013d7346aa6f4a639c0f997eb04110aed6f794063caccc6cdcf",
+      "control_sha256": "8990c12a60b3808e143206e4c841809adad5ef7611460c2edb6735af464a344b"
     }
   }
 }
