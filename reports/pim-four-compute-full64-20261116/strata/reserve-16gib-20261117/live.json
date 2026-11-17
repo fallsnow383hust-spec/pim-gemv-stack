@@ -1,0 +1,453 @@
+{
+  "time": "2026-11-17T09:56:30+08:00",
+  "unit": "pim-four-compute-strata-20261116-v1.service",
+  "service": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "5baceb61e1ec41b7b6b03709369ea11c",
+    "MainPID": "1761558",
+    "Result": "success",
+    "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service",
+    "MemoryCurrent": "11074727936",
+    "CPUUsageNSec": "43238355000",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0"
+  },
+  "processes": [
+    {
+      "pid": 1761564,
+      "start_ticks": 309135120,
+      "cpu_ticks": 4308,
+      "command": "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo",
+      "cgroup": "0::/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service"
+    }
+  ],
+  "input_ready": true,
+  "memory.current": "11077611520",
+  "memory.peak": "11077611520",
+  "memory.swap.current": "0",
+  "cpu.max": "100000 100000",
+  "state": {
+    "status": "running",
+    "case": "layer-001-warm4",
+    "sample": "2026-11-17T09:56:27+0800",
+    "start": "2026-11-17T09:55:47+0800",
+    "start_available": 42048040960,
+    "min_mem_available": 32557776896,
+    "host_reserve_bytes": 17179869184,
+    "max_swap": 0,
+    "peak_process_rss": 4419584,
+    "pid": 1761562,
+    "start_ticks": 309135120
+  },
+  "campaign": {
+    "start": "2026-11-16T19:29:56+0800",
+    "order": [
+      "layer-001-warm1",
+      "layer-011-warm1",
+      "layer-032-warm1",
+      "layer-053-warm1",
+      "layer-064-warm1",
+      "entry-warm1",
+      "head_tail-warm1",
+      "layer-001-warm4",
+      "layer-011-warm4",
+      "layer-032-warm4",
+      "layer-053-warm4",
+      "layer-064-warm4",
+      "entry-warm4",
+      "head_tail-warm4"
+    ],
+    "accepted": {
+      "layer-001-warm1": {
+        "runtime": {
+          "start": "2026-11-16T19:29:56+0800",
+          "min_mem_available": 42313523200,
+          "max_swap": 0,
+          "peak_process_rss": 4399104,
+          "pid": 432644,
+          "start_ticks": 303940011,
+          "exit_code": 0,
+          "end": "2026-11-16T19:49:22+0800"
+        },
+        "metrics": {
+          "measured_cycles": 18570262,
+          "measured_instructions": 8094371,
+          "measured_pim": 476160,
+          "warmup_instructions": 19027196,
+          "computing_cycles": {
+            "0": 6637217,
+            "1": 264794,
+            "2": 236688,
+            "3": 753062,
+            "4": 10678501
+          },
+          "computing_sample_cycles": 18570262,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 243749,
+          "pte_lines": 167825,
+          "ifetch": {
+            "completed": 1607053,
+            "hits": 1607038,
+            "misses": 15,
+            "requests": 1607053,
+            "stlb_cross_merges": 0,
+            "walks": 3
+          },
+          "peak_computing": 4,
+          "output_sha256": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931"
+        },
+        "input": {
+          "normalized_original_sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+          "submitted_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
+          "normalized_original_bytes": 9873304803,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 17790716,
+            "warm_pim": 1236480,
+            "measured_cpu": 7618211,
+            "measured_pim": 476160,
+            "lookahead": 1
+          }
+        }
+      },
+      "layer-011-warm1": {
+        "runtime": {
+          "start": "2026-11-16T19:49:22+0800",
+          "min_mem_available": 37756694528,
+          "max_swap": 0,
+          "peak_process_rss": 4378624,
+          "pid": 433658,
+          "start_ticks": 304056631,
+          "exit_code": 0,
+          "end": "2026-11-16T20:02:20+0800"
+        },
+        "metrics": {
+          "measured_cycles": 18460493,
+          "measured_instructions": 8094371,
+          "measured_pim": 476160,
+          "warmup_instructions": 8094371,
+          "computing_cycles": {
+            "0": 6538645,
+            "1": 240007,
+            "2": 249005,
+            "3": 758001,
+            "4": 10674835
+          },
+          "computing_sample_cycles": 18460493,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 243756,
+          "pte_lines": 170976,
+          "ifetch": {
+            "completed": 1604846,
+            "hits": 1604846,
+            "misses": 0,
+            "requests": 1604846,
+            "stlb_cross_merges": 0,
+            "walks": 0
+          },
+          "peak_computing": 4,
+          "output_sha256": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105"
+        },
+        "input": {
+          "normalized_original_sha256": "e5f61381c23b5e4b211b8cfe9faaafc7f877785c0ef1a3574a6a72124a0c07ea",
+          "submitted_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
+          "normalized_original_bytes": 5858559843,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 7618211,
+            "warm_pim": 476160,
+            "measured_cpu": 7618211,
+            "measured_pim": 476160,
+            "lookahead": 1
+          }
+        }
+      },
+      "layer-032-warm1": {
+        "runtime": {
+          "start": "2026-11-16T20:02:20+0800",
+          "min_mem_available": 38780538880,
+          "max_swap": 0,
+          "peak_process_rss": 4358144,
+          "pid": 443246,
+          "start_ticks": 304134382,
+          "exit_code": 0,
+          "end": "2026-11-16T20:15:29+0800"
+        },
+        "metrics": {
+          "measured_cycles": 18449871,
+          "measured_instructions": 8094371,
+          "measured_pim": 476160,
+          "warmup_instructions": 8094371,
+          "computing_cycles": {
+            "0": 6533252,
+            "1": 238142,
+            "2": 243360,
+            "3": 753970,
+            "4": 10681147
+          },
+          "computing_sample_cycles": 18449871,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 243727,
+          "pte_lines": 169212,
+          "ifetch": {
+            "completed": 1608384,
+            "hits": 1608384,
+            "misses": 0,
+            "requests": 1608384,
+            "stlb_cross_merges": 0,
+            "walks": 0
+          },
+          "peak_computing": 4,
+          "output_sha256": "55684e1d06ad431958c829299e238b1a014370887241ad715925c14c97824e37"
+        },
+        "input": {
+          "normalized_original_sha256": "90276c4c5663fda1c2260d2ab91bf7c50d543032d7220504b2b638ec71b1e759",
+          "submitted_sha256": "77a3d0530b6d82c6f56eb74abea72ecfec24c1aa01483993124624af4e385aed",
+          "normalized_original_bytes": 5858559843,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 7618211,
+            "warm_pim": 476160,
+            "measured_cpu": 7618211,
+            "measured_pim": 476160,
+            "lookahead": 1
+          }
+        }
+      },
+      "layer-053-warm1": {
+        "runtime": {
+          "start": "2026-11-16T20:15:29+0800",
+          "min_mem_available": 38620200960,
+          "max_swap": 0,
+          "peak_process_rss": 4403200,
+          "pid": 443720,
+          "start_ticks": 304213332,
+          "exit_code": 0,
+          "end": "2026-11-16T20:28:57+0800"
+        },
+        "metrics": {
+          "measured_cycles": 18513204,
+          "measured_instructions": 8094371,
+          "measured_pim": 476160,
+          "warmup_instructions": 8094371,
+          "computing_cycles": {
+            "0": 6563928,
+            "1": 258155,
+            "2": 261207,
+            "3": 788865,
+            "4": 10641049
+          },
+          "computing_sample_cycles": 18513204,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 243773,
+          "pte_lines": 168317,
+          "ifetch": {
+            "completed": 1604970,
+            "hits": 1604970,
+            "misses": 0,
+            "requests": 1604970,
+            "stlb_cross_merges": 0,
+            "walks": 0
+          },
+          "peak_computing": 4,
+          "output_sha256": "c0e8713f588fe30dbc570b8b7ccb0c6944e9b5c1b86e299e1c0cfa758ae44816"
+        },
+        "input": {
+          "normalized_original_sha256": "ffe7a2b6971e96ac8e99738cd98cfa010bcc9e402e2f1e463809d6735e5b4a79",
+          "submitted_sha256": "387d57b185130f06a3f4a89f80eba21e9442939617103193d351a770e7158f87",
+          "normalized_original_bytes": 5858559843,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 7618211,
+            "warm_pim": 476160,
+            "measured_cpu": 7618211,
+            "measured_pim": 476160,
+            "lookahead": 1
+          }
+        }
+      },
+      "layer-064-warm1": {
+        "runtime": {
+          "start": "2026-11-16T20:28:57+0800",
+          "min_mem_available": 38764052480,
+          "max_swap": 0,
+          "peak_process_rss": 4345856,
+          "pid": 447633,
+          "start_ticks": 304294137,
+          "exit_code": 0,
+          "end": "2026-11-16T20:42:32+0800"
+        },
+        "metrics": {
+          "measured_cycles": 18596400,
+          "measured_instructions": 8101377,
+          "measured_pim": 476160,
+          "warmup_instructions": 8094371,
+          "computing_cycles": {
+            "0": 6679358,
+            "1": 241284,
+            "2": 243130,
+            "3": 746696,
+            "4": 10685932
+          },
+          "computing_sample_cycles": 18596400,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 243763,
+          "pte_lines": 169421,
+          "ifetch": {
+            "completed": 1609852,
+            "hits": 1609852,
+            "misses": 0,
+            "requests": 1609852,
+            "stlb_cross_merges": 0,
+            "walks": 0
+          },
+          "peak_computing": 4,
+          "output_sha256": "5dff149f1c297221dba279836819afc8d34a412ec4c4376cf2c2f3b931e6de65"
+        },
+        "input": {
+          "normalized_original_sha256": "8a95165c4db7ce22c3b07fe2cb153dfaea5401c0e9863f847491cf096bedb5df",
+          "submitted_sha256": "836771109e67719e33827f70a80aa76552e38aec242617970cccc55347de233c",
+          "normalized_original_bytes": 5877300421,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 7618211,
+            "warm_pim": 476160,
+            "measured_cpu": 7625217,
+            "measured_pim": 476160,
+            "lookahead": 1
+          }
+        }
+      },
+      "entry-warm1": {
+        "runtime": {
+          "start": "2026-11-16T20:42:32+0800",
+          "min_mem_available": 38639845376,
+          "max_swap": 0,
+          "peak_process_rss": 4382720,
+          "pid": 448890,
+          "start_ticks": 304375645,
+          "exit_code": 0,
+          "end": "2026-11-16T20:58:31+0800"
+        },
+        "metrics": {
+          "measured_cycles": 1949805,
+          "measured_instructions": 464252,
+          "measured_pim": 0,
+          "warmup_instructions": 18562944,
+          "computing_cycles": {
+            "0": 1949805,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "computing_sample_cycles": 1949805,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 463,
+          "pte_lines": 464,
+          "ifetch": {
+            "completed": 206641,
+            "hits": 206322,
+            "misses": 319,
+            "requests": 206641,
+            "stlb_cross_merges": 0,
+            "walks": 58
+          },
+          "peak_computing": 4,
+          "output_sha256": "94d2fe968743cc1b153b91953915d612e60b8fbf423ab807470b5ad5632b5473"
+        },
+        "input": {
+          "normalized_original_sha256": "2689473370e6fbb39a83d0a37f2b73a6457abb2c94b5f91ff5a3cc238c89ea0c",
+          "submitted_sha256": "23bc1b26ee5360ff3a01c821436074c09bdc2c2c93902866a349689104673e94",
+          "normalized_original_bytes": 6938474350,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 17326464,
+            "warm_pim": 1236480,
+            "measured_cpu": 464252,
+            "measured_pim": 0,
+            "lookahead": 1
+          }
+        }
+      },
+      "head_tail-warm1": {
+        "runtime": {
+          "start": "2026-11-17T09:32:29+0800",
+          "min_mem_available": 38723526656,
+          "max_swap": 0,
+          "peak_process_rss": 4378624,
+          "pid": 1753865,
+          "start_ticks": 308995291,
+          "exit_code": 0,
+          "end": "2026-11-17T09:48:51+0800"
+        },
+        "metrics": {
+          "measured_cycles": 30260525,
+          "measured_instructions": 10462237,
+          "measured_pim": 760320,
+          "warmup_instructions": 8101377,
+          "computing_cycles": {
+            "0": 11126938,
+            "1": 506422,
+            "2": 369521,
+            "3": 1285320,
+            "4": 16972324
+          },
+          "computing_sample_cycles": 30260525,
+          "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+          "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+          "walks": 380681,
+          "pte_lines": 208148,
+          "ifetch": {
+            "completed": 2523161,
+            "hits": 2523052,
+            "misses": 109,
+            "requests": 2523161,
+            "stlb_cross_merges": 0,
+            "walks": 31
+          },
+          "peak_computing": 4,
+          "output_sha256": "b072176d3b87d5e5a45613b8fa2d89735f4b5c1e9cf6059f6cdd494fb1dd591e"
+        },
+        "input": {
+          "normalized_original_sha256": "846d7c77aec71c4081bb924f536b561730711108e2d44aaee8092e84f5d83b94",
+          "submitted_sha256": "0ceaf23f97eec8dd96ade9a811c332353ea924458dff62d30ca4b19a1796b161",
+          "normalized_original_bytes": 6788760360,
+          "global_instruction_pages": 166,
+          "counts": {
+            "warm_cpu": 7625217,
+            "warm_pim": 476160,
+            "measured_cpu": 9701917,
+            "measured_pim": 760320,
+            "lookahead": 0
+          }
+        }
+      }
+    },
+    "status": "running",
+    "source_commit": "5ed34257cbeda4c08596b879fcecbef221284a14",
+    "hashes": {
+      "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+      "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/configs/champsim_pipeline_4level_itlb_4compute.json": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/configs/champsim_mmu_4level_itlb_8_16.cfg": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-timing-input-v4/qwen32b-first-v1/inventory.json": "8356686574f22641ec5b004ce7bb7b0817800f508a04a696becc9e320031ca83",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/jobs.json": "d4a4b3c9d88553d41797bc2129d9c4005e39580e11d39d259cb6630eb9edb35a",
+      "/home/xfy/projects/pim-gemv-stack-stage512-20260927/qwen32b-replay-20261104-v1/settings.json": "bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482"
+    },
+    "global_code_pages": 166,
+    "memory_max": "21474836480",
+    "swap_max": "0",
+    "current": "layer-001-warm4",
+    "host_memory_policy": {
+      "reserve_bytes": 17179869184,
+      "admission_bytes": 35433480192
+    }
+  }
+}

@@ -42,8 +42,9 @@ class RecoveryTest(unittest.TestCase):
         name = log.parent.name
         self.calls.append(name)
         log.write_text('original attempt '+name)
+        self.assertEqual(kwargs['reserve_bytes'],16*ram.GIB)
         if len(self.calls)==1:
-            raise ram.HostMemoryReserveReached(31*ram.GIB,51*ram.GIB)
+            raise ram.HostMemoryReserveReached(16*ram.GIB-1,33*ram.GIB,kwargs['reserve_bytes'])
         (log.parent/'output.json').write_text('complete')
         ram.save(log.parent/'input.json', dict(normalized_original_sha256=name))
         return dict(exit_code=0)
@@ -56,7 +57,8 @@ class RecoveryTest(unittest.TestCase):
         receipt=ram.read(self.work/'campaign.json')
         self.assertEqual((receipt['status'],len(receipt['accepted'])),('completed',4))
         r,=receipt['reserve_interruptions']
-        self.assertEqual(r['available'],31*ram.GIB)
+        self.assertEqual(r['available'],16*ram.GIB-1)
+        self.assertEqual(r['reserve_bytes'],16*ram.GIB)
         self.assertEqual((self.work/r['archive']/'sim.log').read_text(),'original attempt head_tail-warm1')
 
     def test_other_failures_propagate(self):
@@ -71,7 +73,35 @@ class RecoveryTest(unittest.TestCase):
             with self.assertRaises(ram.HostMemoryReserveReached) as ctx:
                 ram.monitored([], self.work/'no-process.log', self.work)
         self.assertEqual(ctx.exception.available,31*ram.GIB)
+        self.assertEqual(ctx.exception.reserve_bytes,32*ram.GIB)
         self.assertFalse((self.work/'no-process.log').exists())
+
+    def test_window_admission_uses_33_gib(self):
+        samples = iter([33*ram.GIB-1, 33*ram.GIB])
+        waits = []
+        def record_wait(seconds):
+            waits.append(ram.read(self.work/'state.json'))
+        with patch.object(campaign,'available_memory',side_effect=lambda:next(samples,33*ram.GIB)), \
+             patch.object(campaign.time,'sleep',side_effect=record_wait), \
+             patch.object(campaign,'monitored',self.simulate):
+            campaign.run()
+        self.assertEqual(len(waits),1)
+        self.assertEqual(waits[0]['required'],33*ram.GIB)
+        self.assertEqual(waits[0]['available'],33*ram.GIB-1)
+        self.assertEqual(ram.read(self.work/'campaign.json')['host_memory_policy'],
+                         dict(reserve_bytes=16*ram.GIB,admission_bytes=33*ram.GIB))
+
+    def test_start_guard_uses_the_requested_reserve(self):
+        for mem in (16*ram.GIB,24*ram.GIB):
+            with self.subTest(mem=mem), patch.object(ram,'available_memory',return_value=mem), \
+                 patch.object(ram.subprocess,'Popen',side_effect=OSError('reached launch')):
+                with self.assertRaisesRegex(OSError,'reached launch'):
+                    ram.monitored([],self.work/f'at-{mem}.log',self.work,reserve_bytes=16*ram.GIB)
+        with patch.object(ram,'available_memory',return_value=16*ram.GIB-1):
+            with self.assertRaises(ram.HostMemoryReserveReached) as ctx:
+                ram.monitored([],self.work/'below.log',self.work,reserve_bytes=16*ram.GIB)
+        self.assertEqual(ctx.exception.reserve_bytes,16*ram.GIB)
+        self.assertFalse((self.work/'below.log').exists())
 
 
 if __name__ == '__main__':

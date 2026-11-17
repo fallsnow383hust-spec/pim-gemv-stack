@@ -1,0 +1,54 @@
+{
+  "time": "2026-11-17T09:55:47+08:00",
+  "preserved_accepted": 7,
+  "sources_sha256": {
+    "strata_campaign.py": [
+      "eef0da011301f0e4f6879f71675174e477b147bdf1ac92366d71f9132f31249e",
+      "a45b5859ff40fac4dced9b47dedf5af6e3c08fffe0cc577909425ed1933fac87"
+    ],
+    "ram_workspace.py": [
+      "d59d04229e347cfb9cefea6549442e522d30def29fea26e221159248df582356",
+      "5dae80b9e627984740cce46871ae8059af569b1d4d6f5ea0787af89424fe38ad"
+    ]
+  },
+  "old_invocation": "fc7519e0ea844a4db851f892058d4b67",
+  "original_start": "2026-11-17T09:48:51+0800",
+  "reserve_bytes": 17179869184,
+  "admission_bytes": 35433480192,
+  "unchanged_window_budget_bytes": 18253611008,
+  "host_available_before_start": 42040385536,
+  "server_unit_tests": [
+    "----------------------------------------------------------------------",
+    "Ran 5 tests in 0.010s",
+    "",
+    "OK"
+  ],
+  "live_guard_test": {
+    "synthetic_memavailable_bytes": [
+      35433480192,
+      25769803776,
+      17179869184,
+      17179869183
+    ],
+    "triggered_at": 17179869183,
+    "exit_at_equal": 0,
+    "separate_swap_guard": true
+  },
+  "started": "2026-11-17T09:55:47+08:00",
+  "service": {
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "SubState": "running",
+    "InvocationID": "5baceb61e1ec41b7b6b03709369ea11c",
+    "MainPID": "1761558",
+    "ExecStart": "{ path=/usr/bin/taskset ; argv[]=/usr/bin/taskset -c 6 /usr/bin/python3 -B /tmp/pim-four-compute-strata-20261116-v1/strata_campaign.py ; ignore_errors=no ; start_time=[Tue 2026-11-17 09:55:47 CST] ; stop_time=[n/a] ; pid=1761558 ; code=(null) ; status=0/0 }",
+    "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0",
+    "UMask": "0077",
+    "LimitCORE": "0",
+    "WorkingDirectory": "/tmp/pim-four-compute-strata-20261116-v1",
+    "Nice": "10"
+  }
+}

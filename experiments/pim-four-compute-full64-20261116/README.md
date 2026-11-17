@@ -50,3 +50,5 @@ python3 experiments/pim-four-compute-full64-20261116/full_decode.py normalize \
 `prepare_strata.py` 从旧输入回执提取每个窗口的字节摘要，`strata_feed.py` 使用既有 Normalizer 和寄存器重映射，`strata_campaign.py` 控制资源与逐项验收。模拟器、窗口清单和全部输入均已在服务器就绪。可用 `systemctl --user status pim-four-compute-strata-20261116-v1` 查看服务，或把 `strata_status.py` 作为 `python3 -B - /tmp/pim-four-compute-strata-20261116-v1` 的标准输入取得实际进程、当前窗口和最近退休记录。日志每新增约 1,000 万条送入的指令记录一次进度。
 
 每项的 `output.json`、`sim.log`、`input.json` 和累计 `campaign.json` 位于作业目录。对收回的 `campaign.json` 运行 `python summarize_strata.py strata-contract.json campaign.json`，获得分窗口结果和已完整覆盖的预热档估计。[采样区间、权重和运行记录](../../docs/change-log/2026-11-16-pim-four-compute-strata.md)
+
+自 2026-11-17 09:55 起，本批以服务器 `MemAvailable` 判断主机内存。新窗口在至少 33 GiB 时启动，运行中低于 16 GiB 时保存中断记录并重新排队。每个窗口的运行回执记录实际停跑线。作业使用单核、20 GiB 内存上限和零 swap。[配置和服务器验证](../../docs/change-log/2026-11-17-pim-four-compute-16gib-reserve.md)

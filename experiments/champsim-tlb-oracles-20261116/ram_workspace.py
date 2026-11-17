@@ -14,13 +14,15 @@ WORK = Path(__file__).resolve().parent
 SERVER = Path.home() / 'projects/pim-gemv-stack-stage512-20260927'
 PREVIOUS = SERVER / 'leaf-wait-20261115-v1'
 GIB = 2**30
+DEFAULT_HOST_RESERVE_BYTES = 32 * GIB
 
 
 class HostMemoryReserveReached(RuntimeError):
-    def __init__(self, available, start_available):
+    def __init__(self, available, start_available, reserve_bytes=DEFAULT_HOST_RESERVE_BYTES):
         self.available = available
         self.start_available = start_available
-        super().__init__(f'host MemAvailable {available} bytes below 32 GiB reserve')
+        self.reserve_bytes = reserve_bytes
+        super().__init__(f'host MemAvailable {available} bytes below reserve of {reserve_bytes} bytes')
 
 
 def check(condition, message):
@@ -95,12 +97,14 @@ def enter(unit):
     return cg
 
 
-def monitored(args, log, cg, *, env=None, state=None, label=None, timeout=7200):
+def monitored(args, log, cg, *, env=None, state=None, label=None, timeout=7200,
+              reserve_bytes=DEFAULT_HOST_RESERVE_BYTES):
     started = time.monotonic()
     start_available = available_memory()
-    info = dict(start=timestamp(), min_mem_available=start_available, max_swap=0, peak_process_rss=0)
-    if start_available < 32*GIB:
-        raise HostMemoryReserveReached(start_available, start_available)
+    info = dict(start=timestamp(), start_available=start_available, min_mem_available=start_available,
+                host_reserve_bytes=reserve_bytes, max_swap=0, peak_process_rss=0)
+    if start_available < reserve_bytes:
+        raise HostMemoryReserveReached(start_available, start_available, reserve_bytes)
     with log.open('x') as stream:
         proc = subprocess.Popen([str(x) for x in args], cwd=log.parent, stdout=stream, stderr=subprocess.STDOUT,
                                 env=env, start_new_session=True)
@@ -114,8 +118,8 @@ def monitored(args, log, cg, *, env=None, state=None, label=None, timeout=7200):
                 info['min_mem_available'] = min(info['min_mem_available'], mem)
                 info['max_swap'] = max(info['max_swap'], swap)
                 check(swap == 0, 'job swap reached')
-                if mem < 32*GIB:
-                    raise HostMemoryReserveReached(mem, start_available)
+                if mem < reserve_bytes:
+                    raise HostMemoryReserveReached(mem, start_available, reserve_bytes)
                 check(time.monotonic()-started < timeout, 'time budget exceeded')
                 if time.monotonic() >= next_sample:
                     try:

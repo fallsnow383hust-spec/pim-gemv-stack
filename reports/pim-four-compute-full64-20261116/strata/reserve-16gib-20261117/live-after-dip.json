@@ -1,0 +1,23 @@
+{
+  "time": "2026-11-17T09:58:01+08:00",
+  "service": {
+    "ActiveState": "active",
+    "InvocationID": "5baceb61e1ec41b7b6b03709369ea11c",
+    "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0"
+  },
+  "case": "layer-001-warm4",
+  "start": "2026-11-17T09:55:47+0800",
+  "lowest_host_available": 25580281856,
+  "host_reserve": 17179869184,
+  "swap_current": 0,
+  "accepted": 7,
+  "simulator": {
+    "pid": 1761564,
+    "start_ticks": 309135120,
+    "cpu_ticks": 12871,
+    "read_chars": 191618659
+  }
+}

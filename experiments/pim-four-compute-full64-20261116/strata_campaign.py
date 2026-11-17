@@ -30,6 +30,8 @@ HASHES = {
     ORIGINAL/'settings.json': 'bd0a252848eb9d8086088c267ee2083d1de4f623537bdc6774657d796b9a2482',
 }
 FIRST = 'layer-001-warm1'
+HOST_RESERVE_BYTES = 16 * GIB
+ADMISSION_BYTES = HOST_RESERVE_BYTES + 17 * GIB
 
 
 def sha(path):
@@ -100,6 +102,7 @@ def run():
         source_commit='5ed34257cbeda4c08596b879fcecbef221284a14', hashes={str(k):v for k,v in HASHES.items()},
         global_code_pages=len(pages), memory_max=(cg/'memory.max').read_text().strip(),
         swap_max=(cg/'memory.swap.max').read_text().strip())
+    data['host_memory_policy'] = dict(reserve_bytes=HOST_RESERVE_BYTES, admission_bytes=ADMISSION_BYTES)
     save(receipt, data)
     layout = next((v['metrics']['layout_sha256'] for v in data['accepted'].values()), None)
     for name, case in data['accepted'].items():
@@ -119,8 +122,9 @@ def run():
                 save(WORK/'state.json',dict(status='waiting_for_source',case=name,time=timestamp()))
                 time.sleep(5)
             check(read(WORK/'input-ready.json')['sha256'] == contract['raw']['sha256'], 'raw source receipt')
-        while available_memory() < 32*GIB + 17*GIB:
-            save(WORK/'state.json',dict(status='waiting_memory',case=name,time=timestamp(),available=available_memory()))
+        while (available := available_memory()) < ADMISSION_BYTES:
+            save(WORK/'state.json',dict(status='waiting_memory',case=name,time=timestamp(),
+                                        available=available, required=ADMISSION_BYTES))
             time.sleep(5)
         directory = WORK/name
         directory.mkdir()
@@ -133,7 +137,7 @@ def run():
         pipe = shlex.join(feed)+' | '+shlex.join(sim)
         try:
             runtime = monitored(['bash','-o','pipefail','-c',pipe],directory/'sim.log',cg,env=env,
-                                state=WORK/'state.json',label=name,timeout=6*3600)
+                                state=WORK/'state.json',label=name,timeout=6*3600,reserve_bytes=HOST_RESERVE_BYTES)
         except HostMemoryReserveReached as exc:
             # monitored() has reaped this process group. Keep the evidence before reusing the window name.
             history = data.setdefault('reserve_interruptions', [])
@@ -141,7 +145,7 @@ def run():
             archive.parent.mkdir(exist_ok=True)
             directory.rename(archive)
             interruption = dict(case=name, time=timestamp(), start_available=exc.start_available,
-                                available=exc.available, reserve_bytes=32*GIB, archive=str(archive.relative_to(WORK)))
+                                available=exc.available, reserve_bytes=exc.reserve_bytes, archive=str(archive.relative_to(WORK)))
             save(archive/'interruption.json', interruption)
             history.append(interruption)
             pending.remove(name)
