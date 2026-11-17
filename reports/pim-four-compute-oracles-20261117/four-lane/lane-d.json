@@ -1,0 +1,72 @@
+{
+  "start": "2026-11-17T11:39:29+0800",
+  "accepted": {
+    "layer-011-warm1/leaf-release": {
+      "attempt": "attempts/layer-011-warm1/leaf-release/1794886769027352721",
+      "metrics": {
+        "cycles": 17774872,
+        "baseline_cycles": 18460493,
+        "speedup": 1.038572485922824,
+        "cycle_reduction_pct": 3.7139907368671032,
+        "walks": 243756,
+        "pte_lines": 165812,
+        "releases": 242254,
+        "itlb": {
+          "completed": 1605871,
+          "hits": 1605871,
+          "misses": 0,
+          "requests": 1605871,
+          "stlb_cross_merges": 0,
+          "walks": 0
+        },
+        "pim": 476160,
+        "digest": "df39476b3f72afdf7cc1fce1c5549ca3a75df729631c47ff72e1bb6b799cec26"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:40:47+0800",
+        "start_available": 37543264256,
+        "min_mem_available": 22102011904,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4362240,
+        "pid": 3547716,
+        "start_ticks": 309765087,
+        "exit_code": 0,
+        "end": "2026-11-17T11:52:01+0800"
+      },
+      "baseline_digest": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105"
+    }
+  },
+  "failed": {},
+  "interruptions": [],
+  "order": [
+    "layer-011-warm1/leaf-release",
+    "layer-032-warm1/leaf-release",
+    "layer-053-warm1/leaf-release",
+    "layer-064-warm1/leaf-release",
+    "entry-warm1/leaf-release",
+    "head_tail-warm1/leaf-release"
+  ],
+  "status": "running",
+  "lane": "d",
+  "cpu": [
+    20
+  ],
+  "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "config_sha256": {
+    "leaf-release": [
+      "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "864ba95f2ec4607a848838c4cb804c56b8ddc9fd8f640855c92038e3db0e428c"
+    ]
+  },
+  "host_allocator": {
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "narenas:1,background_thread:false,dirty_decay_ms:0,muzzy_decay_ms:0"
+  },
+  "baseline_pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+  "baseline_mmu": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+  "host_reserve_bytes": 17179869184,
+  "admission_bytes": 35433480192,
+  "current": "layer-032-warm1/leaf-release",
+  "attempt": "attempts/layer-032-warm1/leaf-release/1794887522012103427"
+}

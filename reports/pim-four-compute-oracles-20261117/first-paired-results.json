@@ -1,0 +1,89 @@
+{
+  "as_of": "2026-11-17T11:54:27+08:00",
+  "planned": 28,
+  "accepted": 6,
+  "failed": [],
+  "windows": {
+    "pim-l1": {
+      "layer-001-warm1": {
+        "cycles": 16678687,
+        "baseline_cycles": 18570262,
+        "speedup": 1.1134127044892683,
+        "cycle_reduction_pct": 10.186043686405716,
+        "walks": 634,
+        "releases": 0,
+        "digest": "b43788f6e27a57ba68849626dc9f300e3eb03006b7450db67a7a9a179e8782dc",
+        "pte_lines": 645,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      }
+    },
+    "mshr-only": {
+      "layer-001-warm1": {
+        "cycles": 18512239,
+        "baseline_cycles": 18570262,
+        "speedup": 1.00313430482396,
+        "cycle_reduction_pct": 0.3124511652016541,
+        "walks": 243749,
+        "releases": 0,
+        "digest": "19e5352e7268820e79b0c30dd18290e351f50060a6bb9993f1373a1be000339b",
+        "pte_lines": 165328,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-011-warm1": {
+        "cycles": 18384441,
+        "baseline_cycles": 18460493,
+        "speedup": 1.0041367589039014,
+        "cycle_reduction_pct": 0.4119716629452962,
+        "walks": 243756,
+        "releases": 0,
+        "digest": "86b731032e5ee18cfe76ab24fb8f3e184b65d25ec602b743c83cebb4e1f36b85",
+        "pte_lines": 168630,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      }
+    },
+    "mshr-release": {
+      "layer-001-warm1": {
+        "cycles": 17520456,
+        "baseline_cycles": 18570262,
+        "speedup": 1.0599188742576107,
+        "cycle_reduction_pct": 5.6531566436704015,
+        "walks": 243749,
+        "releases": 241821,
+        "digest": "c3d9a08cfc19a6028dbe316ab9089cf508fdee589b77395a6070636b62021a2d",
+        "pte_lines": 160398,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0
+      }
+    },
+    "leaf-release": {
+      "layer-001-warm1": {
+        "cycles": 17891662,
+        "baseline_cycles": 18570262,
+        "speedup": 1.0379282819002504,
+        "cycle_reduction_pct": 3.6542295418341433,
+        "walks": 243749,
+        "releases": 242274,
+        "digest": "bfb9d08a180561f799cfe0d03cbe2618ed0983b8beea985d0cf2ba11d38b582d",
+        "pte_lines": 165824,
+        "dtlb_mshr_full_cycles": 9680611,
+        "stlb_mshr_full_cycles": 0
+      },
+      "layer-011-warm1": {
+        "cycles": 17774872,
+        "baseline_cycles": 18460493,
+        "speedup": 1.038572485922824,
+        "cycle_reduction_pct": 3.7139907368671032,
+        "walks": 243756,
+        "releases": 242254,
+        "digest": "df39476b3f72afdf7cc1fce1c5549ca3a75df729631c47ff72e1bb6b799cec26",
+        "pte_lines": 165812,
+        "dtlb_mshr_full_cycles": 9682588,
+        "stlb_mshr_full_cycles": 0
+      }
+    }
+  },
+  "token_estimates": {}
+}

@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-17T11:50:09+0800",
+  "input_sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+  "directory": "pilots/1794887405089278201",
+  "cases": {
+    "native-control": {
+      "cycles": 33493,
+      "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1",
+      "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+    },
+    "allocator-control": {
+      "cycles": 33493,
+      "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1",
+      "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+    },
+    "pim-l1": {
+      "cycles": 30942,
+      "digest": "c77e8d057c8c199a1f47fb94a5a9c30136971700f928fc3c355db8d806e0dad6",
+      "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+    },
+    "mshr-only": {
+      "cycles": 33383,
+      "digest": "59a581cba3a411c1ca8273e7428d8e2e1c4e08ca05d6b9649d37766e967183af",
+      "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+    }
+  }
+}

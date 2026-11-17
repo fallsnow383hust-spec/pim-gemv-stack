@@ -15,13 +15,24 @@ from strata_campaign import (ADMISSION_BYTES, BIN, CACHE, HASHES, HOST_RESERVE_B
 BASE = Path('/tmp/pim-four-compute-strata-20261116-v1')
 SHARED = Path('/tmp/pim-four-oracle-shared-20261117')
 PREFIX = 'pim-four-oracle-'
-LANES = {'a': ('pim-l1', 'mshr-only'), 'b': ('mshr-release', 'leaf-release')}
+LANES = {'a': 'pim-l1', 'b': 'mshr-release', 'c': 'mshr-only', 'd': 'leaf-release'}
 GATE = SERVER/'neighborhood-speedup-20261111-v1/gate.jsonl.gz'
 ALLOCATOR = Path('/usr/lib/x86_64-linux-gnu/libjemalloc.so.2')
 HOST_ENV = {'LD_PRELOAD': str(ALLOCATOR),
             'MALLOC_CONF': 'narenas:1,background_thread:false,dirty_decay_ms:0,muzzy_decay_ms:0'}
 # Readers import the frozen normalizer and transport from the existing baseline job.
 sys.path.append(str(BASE))
+
+
+def schedule(lane):
+    windows=[u+'-warm1' for u in UNITS]
+    variant=LANES[lane]
+    later=[window+'/'+variant for window in windows[1:]]
+    if lane in ('a','b'):
+        # Both first-window comparisons were already assigned to these original workers.
+        second='mshr-only' if lane=='a' else 'leaf-release'
+        return [windows[0]+'/'+variant, windows[0]+'/'+second, *later]
+    return later
 
 
 def capacities(variant):
@@ -137,25 +148,28 @@ def process_start(pid):
     return int(Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()[19])
 
 
-def admit(cg, peer, attempt, key):
+def admit(cg, peers, attempt, key):
     # Serialize reservations until the preceding simulator has actually finished constructing its layout.
-    activity=dict(status='waiting',pid=os.getpid(),start_ticks=process_start(os.getpid()),
+    activity=dict(status='waiting',generation=2,pid=os.getpid(),start_ticks=process_start(os.getpid()),
                   priority=time.time_ns(),case=key,attempt=str(attempt.relative_to(WORK)))
     save(WORK/'activity.json',activity)
-    with (SHARED/'admission.lock').open('rb') as lock:
+    with (SHARED/'admission-v2.lock').open('rb') as lock:
         while True:
-            with_peer=peer/'activity.json'
             fcntl.flock(lock,fcntl.LOCK_EX)
             try:
                 mem=available_memory()
                 busy=False
-                if with_peer.is_file():
-                    other=read(with_peer)
-                    if other.get('status') in ('starting','waiting') and same_process(other):
-                        if other['status']=='starting':
-                            busy=not heartbeat(peer/other['attempt']/'sim.log')
-                        else:
-                            busy=other['priority']<activity['priority']
+                for peer in peers:
+                    path=peer/'activity.json'
+                    if not path.is_file():
+                        continue
+                    other=read(path)
+                    if other.get('status') not in ('starting','waiting') or not same_process(other):
+                        continue
+                    if other['status']=='starting':
+                        busy |= not heartbeat(peer/other['attempt']/'sim.log')
+                    elif other.get('generation')==2:
+                        busy |= other['priority']<activity['priority']
                 baseline_procs=cg.parent/(BASE.name+'.service')/'cgroup.procs'
                 if baseline_procs.is_file() and baseline_procs.read_text().strip():
                     baseline=read(BASE/'state.json')
@@ -178,7 +192,7 @@ def run(lane):
     check(WORK.name==unit,'lane identity')
     cg=enter(unit)
     check((cg/'memory.max').read_text().strip()==str(20*GIB) and len(os.sched_getaffinity(0))==1,'cgroup and core affinity')
-    peer=WORK.parent/(PREFIX+('b' if lane=='a' else 'a')+'-20261117')
+    peers=[WORK.parent/(PREFIX+k+'-20261117') for k in LANES if k!=lane]
     for path,digest in HASHES.items():
         check(sha(path)==digest,'frozen baseline input or binary '+str(path))
     stat=CACHE.stat()
@@ -190,12 +204,12 @@ def run(lane):
     windows=[u+'-warm1' for u in UNITS]
     for window in windows:
         check(sha(BASE/window/'output.json')==controls[window]['metrics']['output_sha256'],'paired control '+window)
-    variants=LANES[lane]
+    order=schedule(lane)
+    variants=tuple(dict.fromkeys(key.split('/')[1] for key in order))
     configs={v:profiles(v) for v in variants}
     save(WORK/'state.json',dict(status='pilots',time=timestamp()))
     pilot(cg,variants,configs)
     jobs=reference_jobs()
-    order=[window+'/'+v for window in windows for v in variants]
     receipt=WORK/'oracle.json'
     data=read(receipt) if receipt.exists() else dict(start=timestamp(),accepted={},failed={},interruptions=[])
     data.update(order=order,status='running',lane=lane,cpu=sorted(os.sched_getaffinity(0)),binary=HASHES[BIN],
@@ -203,6 +217,7 @@ def run(lane):
                 baseline_pipeline=HASHES[PIPE],baseline_mmu=HASHES[MMU],host_reserve_bytes=HOST_RESERVE_BYTES,
                 admission_bytes=ADMISSION_BYTES)
     for key,case in data['accepted'].items():
+        check(key in order,'completed case outside this assignment')
         check(sha(WORK/case['attempt']/'output.json')==case['metrics']['digest'],'accepted output changed')
     pending=[k for k in order if k not in data['accepted'] and k not in data['failed']]
     save(receipt,data)
@@ -212,7 +227,7 @@ def run(lane):
         directory=WORK/'attempts'/window/v/str(time.time_ns())
         directory.mkdir(parents=True)
         relative=str(directory.relative_to(WORK))
-        admit(cg,peer,directory,key)
+        admit(cg,peers,directory,key)
         data.update(current=key,attempt=relative); save(receipt,data)
         job=jobs[window]; pipe,cfg=configs[v]
         env=dict(os.environ,PIM_HOST_INSTRUCTION_LIMIT=str(job['end']-job['warmup_begin']),
@@ -248,7 +263,12 @@ def run(lane):
 if __name__=='__main__':
     if sys.argv[1:2]==['feed']:
         from strata_feed import feed
-        feed(sys.argv[2],source_dir=BASE,evidence_dir=Path(sys.argv[3]))
+        target=Path(sys.argv[3]).resolve()
+        scope=target.relative_to(WORK/'attempts').parts
+        lane=next(k for k in LANES if WORK.name==PREFIX+k+'-20261117')
+        check(len(scope)==3 and scope[0]==sys.argv[2] and '/'.join(scope[:2]) in schedule(lane),
+              'unassigned Oracle window')
+        feed(sys.argv[2],source_dir=BASE,evidence_dir=target)
     else:
         try:
             run(sys.argv[1])

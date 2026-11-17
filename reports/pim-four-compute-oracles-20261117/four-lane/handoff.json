@@ -1,0 +1,75 @@
+{
+  "start": "2026-11-17T11:39:25+08:00",
+  "new_source_sha256": "3582c049ea16569df111989c4b92c4f69989383a4706e690d7862a06d11dcbce",
+  "prior": {
+    "a": "f04b08d1fb4e4e13a56972afda9a3184",
+    "b": "11c6f9b7320b44d5b2f9bcf0c28cecbf"
+  },
+  "cores": {
+    "a": 4,
+    "b": 8,
+    "c": 16,
+    "d": 20
+  },
+  "added": {
+    "c": {
+      "time": "2026-11-17T11:39:25+08:00",
+      "unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "InvocationID": "068ff7279eaa401cab7ca0313220dff3",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-oracle-c-20261117.service",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      }
+    },
+    "d": {
+      "time": "2026-11-17T11:39:25+08:00",
+      "unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "InvocationID": "2f19afd59bd14ea1a15575d383da3f23",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-oracle-d-20261117.service",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      }
+    }
+  },
+  "switched": {
+    "a": {
+      "time": "2026-11-17T11:50:09+08:00",
+      "unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "InvocationID": "cbf40e6e173b45fbaeeb41ec2222c2d8",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-oracle-a-20261117.service",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      },
+      "accepted": [
+        "layer-001-warm1/pim-l1",
+        "layer-001-warm1/mshr-only"
+      ]
+    },
+    "b": {
+      "time": "2026-11-17T11:54:05+08:00",
+      "unit": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "InvocationID": "c69559166e8c454abacb41d6a9cb70cb",
+        "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-oracle-b-20261117.service",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryMax": "21474836480",
+        "MemorySwapMax": "0"
+      },
+      "accepted": [
+        "layer-001-warm1/mshr-release",
+        "layer-001-warm1/leaf-release"
+      ]
+    }
+  },
+  "end": "2026-11-17T11:54:05+08:00"
+}

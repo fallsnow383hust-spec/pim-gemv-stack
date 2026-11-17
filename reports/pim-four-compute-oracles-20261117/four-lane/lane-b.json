@@ -1,0 +1,113 @@
+{
+  "start": "2026-11-17T11:21:16+0800",
+  "accepted": {
+    "layer-001-warm1/mshr-release": {
+      "attempt": "attempts/layer-001-warm1/mshr-release/1794885676017111202",
+      "metrics": {
+        "cycles": 17520456,
+        "baseline_cycles": 18570262,
+        "speedup": 1.0599188742576107,
+        "cycle_reduction_pct": 5.6531566436704015,
+        "walks": 243749,
+        "pte_lines": 160398,
+        "releases": 241821,
+        "itlb": {
+          "completed": 1606182,
+          "hits": 1606167,
+          "misses": 15,
+          "requests": 1606182,
+          "stlb_cross_merges": 0,
+          "walks": 3
+        },
+        "pim": 476160,
+        "digest": "c3d9a08cfc19a6028dbe316ab9089cf508fdee589b77395a6070636b62021a2d"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:23:19+0800",
+        "start_available": 38846775296,
+        "min_mem_available": 23392841728,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4419584,
+        "pid": 3325587,
+        "start_ticks": 309660286,
+        "exit_code": 0,
+        "end": "2026-11-17T11:37:49+0800"
+      },
+      "baseline_digest": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931"
+    },
+    "layer-001-warm1/leaf-release": {
+      "attempt": "attempts/layer-001-warm1/leaf-release/1794886669178512961",
+      "metrics": {
+        "cycles": 17891662,
+        "baseline_cycles": 18570262,
+        "speedup": 1.0379282819002504,
+        "cycle_reduction_pct": 3.6542295418341433,
+        "walks": 243749,
+        "pte_lines": 165824,
+        "releases": 242274,
+        "itlb": {
+          "completed": 1605971,
+          "hits": 1605956,
+          "misses": 15,
+          "requests": 1605971,
+          "stlb_cross_merges": 0,
+          "walks": 3
+        },
+        "pim": 476160,
+        "digest": "bfb9d08a180561f799cfe0d03cbe2618ed0983b8beea985d0cf2ba11d38b582d"
+      },
+      "runtime": {
+        "start": "2026-11-17T11:37:49+0800",
+        "start_available": 42325725184,
+        "min_mem_available": 22606127104,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "peak_process_rss": 4419584,
+        "pid": 3547457,
+        "start_ticks": 309747298,
+        "exit_code": 0,
+        "end": "2026-11-17T11:53:58+0800"
+      },
+      "baseline_digest": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931"
+    }
+  },
+  "failed": {},
+  "interruptions": [],
+  "order": [
+    "layer-001-warm1/mshr-release",
+    "layer-001-warm1/leaf-release",
+    "layer-011-warm1/mshr-release",
+    "layer-032-warm1/mshr-release",
+    "layer-053-warm1/mshr-release",
+    "layer-064-warm1/mshr-release",
+    "entry-warm1/mshr-release",
+    "head_tail-warm1/mshr-release"
+  ],
+  "status": "running",
+  "lane": "b",
+  "cpu": [
+    8
+  ],
+  "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "config_sha256": {
+    "mshr-release": [
+      "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d"
+    ],
+    "leaf-release": [
+      "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "864ba95f2ec4607a848838c4cb804c56b8ddc9fd8f640855c92038e3db0e428c"
+    ]
+  },
+  "host_allocator": {
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2",
+    "MALLOC_CONF": "narenas:1,background_thread:false,dirty_decay_ms:0,muzzy_decay_ms:0"
+  },
+  "baseline_pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+  "baseline_mmu": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+  "host_reserve_bytes": 17179869184,
+  "admission_bytes": 35433480192,
+  "current": "layer-001-warm1/leaf-release",
+  "attempt": "attempts/layer-001-warm1/leaf-release/1794886669178512961"
+}
