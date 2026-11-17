@@ -1,0 +1,87 @@
+{
+  "verified_at": "2026-11-17T09:37:14+08:00",
+  "accepted": 6,
+  "planned": 14,
+  "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+  "checks": [
+    "output sha256 matches server receipt",
+    "stdout equals output summary",
+    "input counts and sha256 match frozen window",
+    "warmup and measurement retirement and PIM count",
+    "timed ITLB and request/response balance",
+    "4/8/16 MSHRs and drained queues",
+    "four compute slots, two return lanes, and full ROI histogram",
+    "global layout and code pages",
+    "zero swap and host reserve"
+  ],
+  "windows": {
+    "layer-001-warm1": {
+      "output_sha256": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931",
+      "measured_cycles": 18570262,
+      "measured_instructions": 8094371,
+      "measured_pim": 476160,
+      "four_active_cycles": 10678501,
+      "four_active_percent": 57.5032,
+      "walks": 243749,
+      "itlb_misses": 15,
+      "ifetch_led_walks": 3
+    },
+    "layer-011-warm1": {
+      "output_sha256": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105",
+      "measured_cycles": 18460493,
+      "measured_instructions": 8094371,
+      "measured_pim": 476160,
+      "four_active_cycles": 10674835,
+      "four_active_percent": 57.8253,
+      "walks": 243756,
+      "itlb_misses": 0,
+      "ifetch_led_walks": 0
+    },
+    "layer-032-warm1": {
+      "output_sha256": "55684e1d06ad431958c829299e238b1a014370887241ad715925c14c97824e37",
+      "measured_cycles": 18449871,
+      "measured_instructions": 8094371,
+      "measured_pim": 476160,
+      "four_active_cycles": 10681147,
+      "four_active_percent": 57.8928,
+      "walks": 243727,
+      "itlb_misses": 0,
+      "ifetch_led_walks": 0
+    },
+    "layer-053-warm1": {
+      "output_sha256": "c0e8713f588fe30dbc570b8b7ccb0c6944e9b5c1b86e299e1c0cfa758ae44816",
+      "measured_cycles": 18513204,
+      "measured_instructions": 8094371,
+      "measured_pim": 476160,
+      "four_active_cycles": 10641049,
+      "four_active_percent": 57.4782,
+      "walks": 243773,
+      "itlb_misses": 0,
+      "ifetch_led_walks": 0
+    },
+    "layer-064-warm1": {
+      "output_sha256": "5dff149f1c297221dba279836819afc8d34a412ec4c4376cf2c2f3b931e6de65",
+      "measured_cycles": 18596400,
+      "measured_instructions": 8101377,
+      "measured_pim": 476160,
+      "four_active_cycles": 10685932,
+      "four_active_percent": 57.4624,
+      "walks": 243763,
+      "itlb_misses": 0,
+      "ifetch_led_walks": 0
+    },
+    "entry-warm1": {
+      "output_sha256": "94d2fe968743cc1b153b91953915d612e60b8fbf423ab807470b5ad5632b5473",
+      "measured_cycles": 1949805,
+      "measured_instructions": 464252,
+      "measured_pim": 0,
+      "four_active_cycles": 0,
+      "four_active_percent": 0.0,
+      "walks": 463,
+      "itlb_misses": 319,
+      "ifetch_led_walks": 58
+    }
+  },
+  "token_estimates": {},
+  "four_vs_one_warmup_cycle_change_pct": {}
+}

@@ -16,6 +16,13 @@ PREVIOUS = SERVER / 'leaf-wait-20261115-v1'
 GIB = 2**30
 
 
+class HostMemoryReserveReached(RuntimeError):
+    def __init__(self, available, start_available):
+        self.available = available
+        self.start_available = start_available
+        super().__init__(f'host MemAvailable {available} bytes below 32 GiB reserve')
+
+
 def check(condition, message):
     if not condition:
         raise RuntimeError(message)
@@ -90,8 +97,10 @@ def enter(unit):
 
 def monitored(args, log, cg, *, env=None, state=None, label=None, timeout=7200):
     started = time.monotonic()
-    info = dict(start=timestamp(), min_mem_available=available_memory(), max_swap=0, peak_process_rss=0)
-    check(info['min_mem_available'] >= 32*GIB, '32 GiB host memory reserve')
+    start_available = available_memory()
+    info = dict(start=timestamp(), min_mem_available=start_available, max_swap=0, peak_process_rss=0)
+    if start_available < 32*GIB:
+        raise HostMemoryReserveReached(start_available, start_available)
     with log.open('x') as stream:
         proc = subprocess.Popen([str(x) for x in args], cwd=log.parent, stdout=stream, stderr=subprocess.STDOUT,
                                 env=env, start_new_session=True)
@@ -104,7 +113,9 @@ def monitored(args, log, cg, *, env=None, state=None, label=None, timeout=7200):
                 swap = int((cg/'memory.swap.current').read_text())
                 info['min_mem_available'] = min(info['min_mem_available'], mem)
                 info['max_swap'] = max(info['max_swap'], swap)
-                check(mem >= 32*GIB and swap == 0, 'host reserve or swap reached')
+                check(swap == 0, 'job swap reached')
+                if mem < 32*GIB:
+                    raise HostMemoryReserveReached(mem, start_available)
                 check(time.monotonic()-started < timeout, 'time budget exceeded')
                 if time.monotonic() >= next_sample:
                     try:

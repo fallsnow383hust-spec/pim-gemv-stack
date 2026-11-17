@@ -1,0 +1,62 @@
+{
+  "time": "2026-11-17T09:28:06+08:00",
+  "service": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "InvocationID": "57c768773d834c859141f04bc023b120",
+    "ExecMainExitTimestamp": "Mon 2026-11-16 21:11:44 CST",
+    "ExecMainStatus": "1",
+    "ControlGroup": "",
+    "MemoryPeak": "17042038784",
+    "MemorySwapPeak": "0",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0"
+  },
+  "state": {
+    "status": "running",
+    "case": "head_tail-warm1",
+    "sample": "2026-11-16T21:11:41+0800",
+    "start": "2026-11-16T20:58:31+0800",
+    "min_mem_available": 37500133376,
+    "max_swap": 0,
+    "peak_process_rss": 4349952,
+    "pid": 449495,
+    "start_ticks": 304471507
+  },
+  "exit": {
+    "time": "2026-11-16T21:11:44+0800",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/pim-four-compute-strata-20261116-v1/strata_campaign.py\", line 141, in <module>\n    run()\n    ~~~^^\n  File \"/tmp/pim-four-compute-strata-20261116-v1/strata_campaign.py\", line 126, in run\n    runtime = monitored(['bash','-o','pipefail','-c',pipe],directory/'sim.log',cg,env=env,\n                        state=WORK/'state.json',label=name,timeout=6*3600)\n  File \"/tmp/pim-four-compute-strata-20261116-v1/ram_workspace.py\", line 107, in monitored\n    check(mem >= 32*GIB and swap == 0, 'host reserve or swap reached')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/pim-four-compute-strata-20261116-v1/ram_workspace.py\", line 21, in check\n    raise RuntimeError(message)\nRuntimeError: host reserve or swap reached\n"
+  },
+  "accepted": {
+    "layer-001-warm1": {
+      "sha256": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931",
+      "bytes": 361357
+    },
+    "layer-011-warm1": {
+      "sha256": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105",
+      "bytes": 361316
+    },
+    "layer-032-warm1": {
+      "sha256": "55684e1d06ad431958c829299e238b1a014370887241ad715925c14c97824e37",
+      "bytes": 361339
+    },
+    "layer-053-warm1": {
+      "sha256": "c0e8713f588fe30dbc570b8b7ccb0c6944e9b5c1b86e299e1c0cfa758ae44816",
+      "bytes": 361325
+    },
+    "layer-064-warm1": {
+      "sha256": "5dff149f1c297221dba279836819afc8d34a412ec4c4376cf2c2f3b931e6de65",
+      "bytes": 361126
+    },
+    "entry-warm1": {
+      "sha256": "94d2fe968743cc1b153b91953915d612e60b8fbf423ab807470b5ad5632b5473",
+      "bytes": 358610
+    }
+  },
+  "partial_files": [
+    "sim.log"
+  ],
+  "simulators": [],
+  "host_available": 56034590720
+}

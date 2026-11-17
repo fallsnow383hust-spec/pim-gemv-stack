@@ -1,0 +1,35 @@
+{
+  "time": "2026-11-17T09:32:11+08:00",
+  "prior_unit": {
+    "ActiveState": "failed",
+    "InvocationID": "57c768773d834c859141f04bc023b120",
+    "ControlGroup": "",
+    "MemorySwapPeak": "0",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "21474836480",
+    "MemorySwapMax": "0"
+  },
+  "retained": {
+    "layer-001-warm1": "707b126c19c36529604ebf96dc0bbbd3859b2e2927d3f8e6e2ec650cbdaaf931",
+    "layer-011-warm1": "53f73d314db787db6248c08424eedabbafbc37f7caf5f893a88737d1a2c73105",
+    "layer-032-warm1": "55684e1d06ad431958c829299e238b1a014370887241ad715925c14c97824e37",
+    "layer-053-warm1": "c0e8713f588fe30dbc570b8b7ccb0c6944e9b5c1b86e299e1c0cfa758ae44816",
+    "layer-064-warm1": "5dff149f1c297221dba279836819afc8d34a412ec4c4376cf2c2f3b931e6de65",
+    "entry-warm1": "94d2fe968743cc1b153b91953915d612e60b8fbf423ab807470b5ad5632b5473"
+  },
+  "prior_case": "head_tail-warm1",
+  "remaining": 8,
+  "source_hashes": {
+    "strata_campaign.py": [
+      "4e5440a4b339c24347758191d535b97636d7549837ab9867fff669302add0105",
+      "eef0da011301f0e4f6879f71675174e477b147bdf1ac92366d71f9132f31249e"
+    ],
+    "ram_workspace.py": [
+      "40aa9ec25a8f42db3a6a08b18bd07e73ee2daee65cc7963bfca6f188104c686c",
+      "d59d04229e347cfb9cefea6549442e522d30def29fea26e221159248df582356"
+    ]
+  },
+  "mem_available": 56058789888,
+  "previous_partial_log_sha256": "c283569c46cda426233b5b507a0b627013ac57c0d7bd45439249c3ecb466af0e",
+  "only_changed": "host reserve handling and controller recovery"
+}

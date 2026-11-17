@@ -1,0 +1,4 @@
+{
+  "time": "2026-11-16T21:11:44+0800",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/pim-four-compute-strata-20261116-v1/strata_campaign.py\", line 141, in <module>\n    run()\n    ~~~^^\n  File \"/tmp/pim-four-compute-strata-20261116-v1/strata_campaign.py\", line 126, in run\n    runtime = monitored(['bash','-o','pipefail','-c',pipe],directory/'sim.log',cg,env=env,\n                        state=WORK/'state.json',label=name,timeout=6*3600)\n  File \"/tmp/pim-four-compute-strata-20261116-v1/ram_workspace.py\", line 107, in monitored\n    check(mem >= 32*GIB and swap == 0, 'host reserve or swap reached')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/pim-four-compute-strata-20261116-v1/ram_workspace.py\", line 21, in check\n    raise RuntimeError(message)\nRuntimeError: host reserve or swap reached\n"
+}

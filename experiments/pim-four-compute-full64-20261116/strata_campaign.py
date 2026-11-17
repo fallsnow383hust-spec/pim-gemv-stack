@@ -9,7 +9,8 @@ import sys
 import time
 import traceback
 
-from ram_workspace import WORK, SERVER, GIB, available_memory, check, enter, monitored, read, save, timestamp
+from ram_workspace import (WORK, SERVER, GIB, HostMemoryReserveReached, available_memory, check,
+                           enter, monitored, read, save, timestamp)
 
 BUILD = Path('/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8')
 BIN = BUILD / 'build/pim_ooo'
@@ -101,9 +102,16 @@ def run():
         swap_max=(cg/'memory.swap.max').read_text().strip())
     save(receipt, data)
     layout = next((v['metrics']['layout_sha256'] for v in data['accepted'].values()), None)
-    for name in order:
-        if name in data['accepted']:
-            check(sha(WORK/name/'output.json') == data['accepted'][name]['metrics']['output_sha256'], 'accepted output changed')
+    for name, case in data['accepted'].items():
+        check(name in order and sha(WORK/name/'output.json') == case['metrics']['output_sha256'], 'accepted output changed')
+    pending = [name for name in order if name not in data['accepted']]
+    retry_at = {}
+    while pending:
+        now = time.monotonic()
+        name = next((key for key in pending if retry_at.get(key, 0) <= now), None)
+        if name is None:
+            save(WORK/'state.json',dict(status='waiting_memory_after_interruption',cases=pending,time=timestamp()))
+            time.sleep(min(5, min(retry_at[key] for key in pending)-now))
             continue
         job = jobs[name]
         if name != FIRST:
@@ -123,14 +131,34 @@ def run():
         feed = [sys.executable, '-B', str(WORK/'strata_feed.py'), name]
         sim = [str(BIN), str(PIPE), str(MMU), '-', str(directory/'output.json')]
         pipe = shlex.join(feed)+' | '+shlex.join(sim)
-        runtime = monitored(['bash','-o','pipefail','-c',pipe],directory/'sim.log',cg,env=env,
-                            state=WORK/'state.json',label=name,timeout=6*3600)
+        try:
+            runtime = monitored(['bash','-o','pipefail','-c',pipe],directory/'sim.log',cg,env=env,
+                                state=WORK/'state.json',label=name,timeout=6*3600)
+        except HostMemoryReserveReached as exc:
+            # monitored() has reaped this process group. Keep the evidence before reusing the window name.
+            history = data.setdefault('reserve_interruptions', [])
+            archive = WORK/'attempts'/f'{name}-{time.time_ns()}'
+            archive.parent.mkdir(exist_ok=True)
+            directory.rename(archive)
+            interruption = dict(case=name, time=timestamp(), start_available=exc.start_available,
+                                available=exc.available, reserve_bytes=32*GIB, archive=str(archive.relative_to(WORK)))
+            save(archive/'interruption.json', interruption)
+            history.append(interruption)
+            pending.remove(name)
+            pending.append(name)
+            attempts = sum(row['case'] == name for row in history)
+            retry_at[name] = time.monotonic() + min(60 * attempts, 900)
+            data.update(status='waiting_memory_after_interruption', current=None)
+            save(receipt, data)
+            save(WORK/'state.json', dict(status=data['status'], **interruption))
+            continue
         source = read(directory/'input.json')
         check(source['normalized_original_sha256'] == contract['inputs'][name]['sha256'], 'input receipt mismatch')
         metrics = inspect_case(directory,job,layout)
         layout = metrics['layout_sha256']
         data['accepted'][name] = dict(runtime=runtime,metrics=metrics,input=source)
         save(receipt, data)
+        pending.remove(name)
     data.update(status='completed',current=None,end=timestamp())
     save(receipt, data)
     save(WORK/'state.json', dict(status='completed',accepted=len(order),time=timestamp()))
@@ -141,4 +169,5 @@ if __name__ == '__main__':
         run()
     except Exception:
         save(WORK/'failure.json',dict(time=timestamp(),traceback=traceback.format_exc()))
+        save(WORK/'state.json',dict(status='failed',time=timestamp(),failure='failure.json'))
         raise
