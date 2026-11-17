@@ -1,0 +1,108 @@
+{
+  "time": "2026-11-17T11:23:23+08:00",
+  "case": "layer-011-warm4",
+  "service": {
+    "ActiveState": "active",
+    "InvocationID": "5baceb61e1ec41b7b6b03709369ea11c"
+  },
+  "snapshot": {
+    "status": "running",
+    "case": "layer-032-warm4",
+    "sample": "2026-11-17T11:23:22+0800",
+    "start": "2026-11-17T11:20:52+0800",
+    "start_available": 51610234880,
+    "min_mem_available": 26049961984,
+    "host_reserve_bytes": 17179869184,
+    "max_swap": 0,
+    "peak_process_rss": 4317184,
+    "pid": 3315499,
+    "start_ticks": 309645621
+  },
+  "accepted": [
+    "layer-001-warm1",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "entry-warm1",
+    "head_tail-warm1",
+    "layer-001-warm4",
+    "layer-011-warm4"
+  ],
+  "order": [
+    "layer-001-warm1",
+    "layer-011-warm1",
+    "layer-032-warm1",
+    "layer-053-warm1",
+    "layer-064-warm1",
+    "entry-warm1",
+    "head_tail-warm1",
+    "layer-001-warm4",
+    "layer-011-warm4",
+    "layer-032-warm4",
+    "layer-053-warm4",
+    "layer-064-warm4",
+    "entry-warm4",
+    "head_tail-warm4"
+  ],
+  "host_memory_policy": {
+    "reserve_bytes": 17179869184,
+    "admission_bytes": 35433480192
+  },
+  "reserve_interruptions": [],
+  "result": {
+    "runtime": {
+      "start": "2026-11-17T10:50:01+0800",
+      "start_available": 50749857792,
+      "min_mem_available": 33676038144,
+      "host_reserve_bytes": 17179869184,
+      "max_swap": 0,
+      "peak_process_rss": 4411392,
+      "pid": 3229524,
+      "start_ticks": 309460501,
+      "exit_code": 0,
+      "end": "2026-11-17T11:20:52+0800"
+    },
+    "metrics": {
+      "measured_cycles": 18472205,
+      "measured_instructions": 8094371,
+      "measured_pim": 476160,
+      "warmup_instructions": 32377484,
+      "computing_cycles": {
+        "0": 6549451,
+        "1": 241144,
+        "2": 248470,
+        "3": 759284,
+        "4": 10673856
+      },
+      "computing_sample_cycles": 18472205,
+      "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+      "inventory_sha256": "39e82b5ce5bc20d56f0864bbbf4963d785712dc6d1a7c02f1a2ade1789d8be30",
+      "walks": 243756,
+      "pte_lines": 171064,
+      "ifetch": {
+        "completed": 1604676,
+        "hits": 1604676,
+        "misses": 0,
+        "requests": 1604676,
+        "stlb_cross_merges": 0,
+        "walks": 0
+      },
+      "peak_computing": 4,
+      "output_sha256": "d68ee0f9de1d29b80a3c60a4a717f5a1720d73cb09140abf372db4534e85658f"
+    },
+    "input": {
+      "normalized_original_sha256": "a1d08752ab57f5a682289611dca502b969ff00b49a2694e577c1848a41f9302e",
+      "submitted_sha256": "8b39929ac4c89c6ea009fcb280095dd1efb40712c7074ace101f44076d700f78",
+      "normalized_original_bytes": 14663051164,
+      "global_instruction_pages": 166,
+      "counts": {
+        "warm_cpu": 30472844,
+        "warm_pim": 1904640,
+        "measured_cpu": 7618211,
+        "measured_pim": 476160,
+        "lookahead": 1
+      }
+    }
+  }
+}

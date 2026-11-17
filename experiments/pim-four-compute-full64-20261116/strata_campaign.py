@@ -48,7 +48,7 @@ def reference_jobs():
     return {j['name']: j for j in read(ORIGINAL/'jobs.json')}
 
 
-def inspect_case(directory, job, prior_layout):
+def inspect_case(directory, job, prior_layout, *, l1_mshrs=8, stlb_mshrs=16):
     summary = read(directory/'output.json')['summary']
     check(json.loads((directory/'sim.log').read_text().splitlines()[-1]) == summary, 'stdout / output mismatch')
     m = summary['measurement']
@@ -56,7 +56,7 @@ def inspect_case(directory, job, prior_layout):
     check(summary['status'] == 'passed' and summary['retired'] == summary['instructions'] == end-warm, 'full window')
     check(m['warmup_instructions'] == begin-warm and m['instructions'] == m['retired'] == end-begin, 'ROI')
     check(m['pim_instructions'] == m['pim_isa']['completed'] == job['expected_pim'], 'PIM work')
-    check(summary['mmu_resources'] == dict(l1_mshrs=8, stlb_mshrs=16, pending_queue=4, walkers=4,
+    check(summary['mmu_resources'] == dict(l1_mshrs=l1_mshrs, stlb_mshrs=stlb_mshrs, pending_queue=4, walkers=4,
                                           page_table_levels=4), 'MMU configuration')
     check(summary['instruction_translation']['itlb_mshrs'] == 4 and summary['mmu_final_occupancy'] == [0]*5
           and summary['instruction_translation']['final_itlb_mshrs'] == 0, 'drain / ITLB')

@@ -33,10 +33,10 @@ def accept_parts():
     save(WORK/'input-ready.json',dict(sha256=full.hexdigest(),identities=identities))
 
 
-def feed(name):
+def feed(name, *, source_dir=WORK, evidence_dir=None):
     jobs = reference_jobs()
     settings = read(ORIGINAL/'settings.json')
-    spec = read(WORK/'strata-contract.json')['inputs'][name]
+    spec = read(source_dir/'strata-contract.json')['inputs'][name]
     job = jobs[name]
     original_header = make_header(settings, job)
     pages = code_pages()
@@ -65,10 +65,10 @@ def feed(name):
                 body(buf)
         counts = spec['counts']
     else:
-        ready = read(WORK/'input-ready.json')
+        ready = read(source_dir/'input-ready.json')
         paths = []
         for filename, length, mtime in ready['identities']:
-            path = WORK/'chunks'/filename
+            path = source_dir/'chunks'/filename
             st = path.stat()
             check((st.st_size, st.st_mtime_ns) == (length,mtime), 'accepted raw part changed')
             paths.append(path)
@@ -101,7 +101,8 @@ def feed(name):
         check(emitted == sum(spec['counts'].values()) and counts == spec['counts'], 'instruction population')
     out.flush()
     check(size == spec['plain_bytes'] and original.hexdigest() == spec['sha256'], 'historical normalized payload digest')
-    save(WORK/name/'input.json',dict(normalized_original_sha256=original.hexdigest(),submitted_sha256=current.hexdigest(),
+    destination = source_dir/name if evidence_dir is None else evidence_dir
+    save(destination/'input.json',dict(normalized_original_sha256=original.hexdigest(),submitted_sha256=current.hexdigest(),
         normalized_original_bytes=size, global_instruction_pages=len(pages), counts=counts))
 
 

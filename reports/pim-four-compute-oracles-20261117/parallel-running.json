@@ -1,0 +1,269 @@
+{
+  "time": "2026-11-17T11:25:44+08:00",
+  "host_mem_available": 35383492608,
+  "baseline": {
+    "unit": "pim-four-compute-strata-20261116-v1.service",
+    "service": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "5baceb61e1ec41b7b6b03709369ea11c",
+      "Result": "success",
+      "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-compute-strata-20261116-v1.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "simulators": [
+      {
+        "pid": 3315501,
+        "start_ticks": 309645622,
+        "cpu_ticks": 23876,
+        "core": 6,
+        "affinity": [
+          6
+        ],
+        "binary": "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo"
+      }
+    ],
+    "state": {
+      "status": "running",
+      "case": "layer-032-warm4",
+      "sample": "2026-11-17T11:25:42+08:00",
+      "start": "2026-11-17T11:20:52+08:00",
+      "start_available": 51610234880,
+      "min_mem_available": 23393333248,
+      "host_reserve_bytes": 17179869184,
+      "max_swap": 0,
+      "peak_process_rss": 4317184,
+      "pid": 3315499,
+      "start_ticks": 309645621
+    },
+    "status": "running",
+    "accepted": [
+      "layer-001-warm1",
+      "layer-011-warm1",
+      "layer-032-warm1",
+      "layer-053-warm1",
+      "layer-064-warm1",
+      "entry-warm1",
+      "head_tail-warm1",
+      "layer-001-warm4",
+      "layer-011-warm4"
+    ],
+    "planned": 14,
+    "current": "layer-032-warm4",
+    "interruptions": [],
+    "failed": {},
+    "memory.current": "10747609088",
+    "memory.peak": "17040470016",
+    "memory.swap.current": "0",
+    "cpu.max": "100000 100000"
+  },
+  "a": {
+    "unit": "pim-four-oracle-a-20261117.service",
+    "service": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "f04b08d1fb4e4e13a56972afda9a3184",
+      "Result": "success",
+      "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-oracle-a-20261117.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "simulators": [
+      {
+        "pid": 3315629,
+        "start_ticks": 309653984,
+        "cpu_ticks": 20432,
+        "core": 4,
+        "affinity": [
+          4
+        ],
+        "binary": "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo"
+      }
+    ],
+    "state": {
+      "status": "running",
+      "case": "layer-001-warm1/pim-l1",
+      "sample": "2026-11-17T11:25:36+08:00",
+      "start": "2026-11-17T11:22:16+08:00",
+      "start_available": 41017753600,
+      "min_mem_available": 23418970112,
+      "host_reserve_bytes": 17179869184,
+      "max_swap": 0,
+      "peak_process_rss": 4304896,
+      "pid": 3315627,
+      "start_ticks": 309653984
+    },
+    "status": "running",
+    "accepted": [],
+    "planned": 14,
+    "current": "layer-001-warm1/pim-l1",
+    "interruptions": [],
+    "failed": {},
+    "results": {},
+    "configs": {
+      "pim-l1": [
+        "dfcf3f6ec8f4a56597b7d9c76ca950b803ed20070407c281b7e45371571923e2",
+        "807a87d6aaebef9023ff7bc0baf3621926a5fea0ab150d52b5fd785a07c5da97"
+      ],
+      "mshr-only": [
+        "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+        "a4a00db3846b15a3c4eeee7e25576531a1e73170a6f985100469827caf4dc488"
+      ]
+    },
+    "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+    "activity": {
+      "status": "starting",
+      "pid": 3315560,
+      "start_ticks": 309647569,
+      "priority": 1794885676006248040,
+      "case": "layer-001-warm1/pim-l1",
+      "attempt": "attempts/layer-001-warm1/pim-l1/1794885676006113120",
+      "admission_available": 41016762368
+    },
+    "progress": {
+      "cycles": 0,
+      "fed": 8,
+      "measuring": false,
+      "retired": 0
+    },
+    "pilots": {
+      "time": "2026-11-17T11:21:16+08:00",
+      "input_sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+      "directory": "pilots/1794885671963577162",
+      "cases": {
+        "native-control": {
+          "cycles": 33493,
+          "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        },
+        "allocator-control": {
+          "cycles": 33493,
+          "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        },
+        "pim-l1": {
+          "cycles": 30942,
+          "digest": "c77e8d057c8c199a1f47fb94a5a9c30136971700f928fc3c355db8d806e0dad6",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        },
+        "mshr-only": {
+          "cycles": 33383,
+          "digest": "59a581cba3a411c1ca8273e7428d8e2e1c4e08ca05d6b9649d37766e967183af",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        }
+      }
+    },
+    "memory.current": "2311331840",
+    "memory.peak": "15869935616",
+    "memory.swap.current": "0",
+    "cpu.max": "100000 100000"
+  },
+  "b": {
+    "unit": "pim-four-oracle-b-20261117.service",
+    "service": {
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "11c6f9b7320b44d5b2f9bcf0c28cecbf",
+      "Result": "success",
+      "ControlGroup": "/user.slice/user-1001.slice/user@1001.service/app.slice/pim-four-oracle-b-20261117.service",
+      "CPUQuotaPerSecUSec": "1s",
+      "MemoryMax": "21474836480",
+      "MemorySwapMax": "0"
+    },
+    "simulators": [
+      {
+        "pid": 3325593,
+        "start_ticks": 309660286,
+        "cpu_ticks": 14307,
+        "core": 8,
+        "affinity": [
+          8
+        ],
+        "binary": "/dev/shm/pim-four-compute-full64-20261116-side-01a1e3e8/build/pim_ooo"
+      }
+    ],
+    "state": {
+      "status": "running",
+      "case": "layer-001-warm1/mshr-release",
+      "sample": "2026-11-17T11:25:39+08:00",
+      "start": "2026-11-17T11:23:19+08:00",
+      "start_available": 38846775296,
+      "min_mem_available": 23392841728,
+      "host_reserve_bytes": 17179869184,
+      "max_swap": 0,
+      "peak_process_rss": 4419584,
+      "pid": 3325587,
+      "start_ticks": 309660286
+    },
+    "status": "running",
+    "accepted": [],
+    "planned": 14,
+    "current": "layer-001-warm1/mshr-release",
+    "interruptions": [],
+    "failed": {},
+    "results": {},
+    "configs": {
+      "mshr-release": [
+        "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+        "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d"
+      ],
+      "leaf-release": [
+        "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+        "864ba95f2ec4607a848838c4cb804c56b8ddc9fd8f640855c92038e3db0e428c"
+      ]
+    },
+    "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+    "activity": {
+      "status": "starting",
+      "pid": 3315562,
+      "start_ticks": 309647571,
+      "priority": 1794885676017240244,
+      "case": "layer-001-warm1/mshr-release",
+      "attempt": "attempts/layer-001-warm1/mshr-release/1794885676017111202",
+      "admission_available": 38846775296
+    },
+    "progress": {
+      "cycles": 0,
+      "fed": 8,
+      "measuring": false,
+      "retired": 0
+    },
+    "pilots": {
+      "time": "2026-11-17T11:21:16+08:00",
+      "input_sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+      "directory": "pilots/1794885671973555239",
+      "cases": {
+        "native-control": {
+          "cycles": 33493,
+          "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        },
+        "allocator-control": {
+          "cycles": 33493,
+          "digest": "21d4102c05d0a420838b537059f52706163168563327325b16be4e8f84920ca1",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        },
+        "mshr-release": {
+          "cycles": 31691,
+          "digest": "08d4086a783639c9ad5df519a5363059d83eb2919bf698305174a1597b524330",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        },
+        "leaf-release": {
+          "cycles": 32402,
+          "digest": "fab81b75f18f1ba2ba8d2bf40a6903bf6e465129943a646544ea4ee203d51f43",
+          "physical_layout": "c864f869fa2d5fe55adb0331cbfb0dc1e455b9fa6bd964f6e4c7fe7135fc2442"
+        }
+      }
+    },
+    "memory.current": "2311888896",
+    "memory.peak": "15869947904",
+    "memory.swap.current": "0",
+    "cpu.max": "100000 100000"
+  }
+}
