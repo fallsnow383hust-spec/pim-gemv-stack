@@ -30,6 +30,8 @@ PTE 与 CPU 数据共享 L1D、L2、LLC 和两通道 64 GiB DRAM。三级缓存�
 
 第一次编译加载通用 ChampSim 头文件，因缺少项目的 PIM 指令字段而失败。修正为按冻结清单验证每份头文件，再复用原二进制对应的其余 28 个目标文件。首次正式启动解析到早期输入回放器，在提交第一条 trace 记录前退出。保留失败回执后，核实并锁定原实验的回放器与 ROI 检查器指纹。13:34:07 在专用内存盘重新启动服务；已核验真实模拟器进程和 CPU 计时。最多三个独立物理核；每通道单核、20 GiB、禁用 swap，入场要求主机可用 33 GiB，运行低于 16 GiB 时保留中断证据并延后重试。[首次启动记录](../../reports/champsim-pte-downstream-20261118/startup-r1.json) · [本次启动](../../reports/champsim-pte-downstream-20261118/launch.json) · [进度检查点](../../reports/champsim-pte-downstream-20261118/checkpoint.json) · [正式结果](../../reports/champsim-pte-downstream-20261118/formal.json)
 
+第 11、32 层的新基线分别于 13:47、13:49 通过完整 ROI 验收。两者分别为 18,460,493、18,449,871 周期，与同窗旧基线逐项相等，峰值均为四条在途 PTE 行。此时两项第 11 层的末级释放 Oracle 正在独立执行。结果接收程序按输入、配置、二进制和每份原始输出的 SHA256 复核；49 项齐全后生成加权表并同步至同一分支。[已验收窗口](../../reports/champsim-pte-downstream-20261118/formal.json) · [收尾与同步程序](../../experiments/champsim-pte-downstream-20261118/archive_completed.py)
+
 ## 旧数字和官方实现
 
 在旧七窗里，三步扩容相对旧“MSHR 扩容＋末级释放”合计 1.041290×。固定 1,088 个 walker 与 1,088 项 pending 后，单把 PTE 行从 4 放到 1,088，分子为 1,138,360,081 周期，分母为 1,098,469,025 周期，增量 1.036315×。旧第 1 层这一步使峰值从 4 条行升到 88 条，缓存入口拒绝由 0 次升至 8,893 次，平均 PTE 响应由 32.03 升至 55.42 周期。下游已有并发与带宽限制。新配置的性能需要本批配对结果。[旧正式结果与分母](2026-11-18-ptw-capacity-complete-and-full64.md)

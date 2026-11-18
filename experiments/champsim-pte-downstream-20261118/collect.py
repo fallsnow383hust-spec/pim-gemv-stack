@@ -143,7 +143,8 @@ def update(identity):
     print(json.dumps(dict(accepted=len(rows),planned=len(keys),failures=list(remote["failures"]),
                           lanes={k:[v["status"],v.get("window"),v.get("case"),v.get("progress",{}).get("retired")]
                                  for k,v in remote["lanes"].items()})),flush=True)
-    return complete or all(v["status"] in ("complete","incomplete") for v in remote["lanes"].values()) and bool(remote["lanes"])
+    lanes = remote["lanes"]
+    return set(lanes) == {"a","b","c"} and all(v["status"] in ("complete","incomplete") for v in lanes.values())
 
 
 if __name__ == "__main__":

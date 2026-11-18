@@ -1,30 +1,24 @@
 {
-  "accepted": 0,
+  "accepted": 3,
   "failures": {},
   "lanes": {
     "a": {
-      "accepted": 0,
-      "attempt": "attempts/layer-001/baseline/1794980047501259042",
-      "available": 41915777024,
-      "case": "baseline",
+      "accepted": 3,
+      "attempt": "attempts/layer-001/mshr-release/1794981110534624849",
+      "available": 35891781632,
+      "case": "mshr-release",
       "lane": "a",
       "pid": 3691103,
-      "progress": {
-        "cycles": 0,
-        "fed": 8,
-        "measuring": false,
-        "retired": 0
-      },
       "start_ticks": 319085121,
       "status": "running",
-      "time": "2026-11-18T13:34:07+0800",
+      "time": "2026-11-18T13:51:50+0800",
       "window": "layer-001"
     },
     "b": {
-      "accepted": 0,
-      "attempt": "attempts/layer-011/baseline/1794980117511201509",
-      "available": 39614976000,
-      "case": "baseline",
+      "accepted": 1,
+      "attempt": "attempts/layer-011/mshr-release/1794980842487070490",
+      "available": 35805986816,
+      "case": "mshr-release",
       "lane": "b",
       "pid": 3691106,
       "progress": {
@@ -35,20 +29,26 @@
       },
       "start_ticks": 319085124,
       "status": "running",
-      "time": "2026-11-18T13:35:17+0800",
+      "time": "2026-11-18T13:47:22+0800",
       "window": "layer-011"
     },
     "c": {
-      "accepted": 0,
-      "attempt": "attempts/layer-032/baseline/1794980207539017251",
-      "available": 36713242624,
-      "case": "baseline",
+      "accepted": 2,
+      "attempt": "attempts/layer-011/leaf-release/1794980947527291586",
+      "available": 35718033408,
+      "case": "leaf-release",
       "lane": "c",
       "pid": 3691109,
+      "progress": {
+        "cycles": 0,
+        "fed": 8,
+        "measuring": false,
+        "retired": 0
+      },
       "start_ticks": 319085125,
       "status": "running",
-      "time": "2026-11-18T13:36:47+0800",
-      "window": "layer-032"
+      "time": "2026-11-18T13:49:07+0800",
+      "window": "layer-011"
     }
   },
   "planned": 49

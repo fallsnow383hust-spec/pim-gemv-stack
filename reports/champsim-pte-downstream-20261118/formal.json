@@ -1,9 +1,149 @@
 {
-  "accepted": 0,
+  "accepted": 3,
   "planned": 49,
-  "rows": {},
+  "rows": {
+    "layer-001--baseline": {
+      "attempt": "attempts/layer-001/baseline/1794980047501259042",
+      "binary_sha256": "87bcec374856856d39ee6c1cf42c676d5bc97c8c79a4b48b2cbaefd3a96cacda",
+      "cache_refusals": 0,
+      "case": "baseline",
+      "config_sha256": "f04740eeb864eddb46524eb3a76124cb173abea3e9e63ea2fccd0053c9f04f7f",
+      "cycles": 18570262,
+      "input_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
+      "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+      "leaf_releases": 0,
+      "output_sha256": "d71f0296804a682e6a4be1ace3057da3d440be0a03f20ec9d2016d3d8ad3dfcd",
+      "peak_lines": 4,
+      "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "pte_full_cycles": 0,
+      "pte_latency": {
+        "avg": 29.173162520482645,
+        "count": 167825,
+        "max": 400,
+        "p50": 5,
+        "p95": 133,
+        "sum": 4895986
+      },
+      "pte_lines": 167825,
+      "pte_merges": 76935,
+      "runtime": {
+        "end": "2026-11-18T13:51:50+0800",
+        "exit_code": 0,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "min_mem_available": 20591022080,
+        "peak_process_rss": 4321280,
+        "pid": 3691113,
+        "start": "2026-11-18T13:34:07+0800",
+        "start_available": 41914785792,
+        "start_ticks": 319085130
+      },
+      "time": "2026-11-18T13:51:50+0800",
+      "weight": 1,
+      "window": "layer-001",
+      "workload": {
+        "pim_instructions": 476160,
+        "retired": 8094371,
+        "warmup_instructions": 19027196
+      }
+    },
+    "layer-011--baseline": {
+      "attempt": "attempts/layer-011/baseline/1794980117511201509",
+      "binary_sha256": "87bcec374856856d39ee6c1cf42c676d5bc97c8c79a4b48b2cbaefd3a96cacda",
+      "cache_refusals": 0,
+      "case": "baseline",
+      "config_sha256": "f04740eeb864eddb46524eb3a76124cb173abea3e9e63ea2fccd0053c9f04f7f",
+      "cycles": 18460493,
+      "input_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
+      "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+      "leaf_releases": 0,
+      "output_sha256": "25a12d8d8dff77372c1e819d17c49fcdd5021c0bab41333d474641933e6bf72a",
+      "peak_lines": 4,
+      "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "pte_full_cycles": 0,
+      "pte_latency": {
+        "avg": 28.475131012539773,
+        "count": 170976,
+        "max": 389,
+        "p50": 5,
+        "p95": 133,
+        "sum": 4868564
+      },
+      "pte_lines": 170976,
+      "pte_merges": 73768,
+      "runtime": {
+        "end": "2026-11-18T13:47:22+0800",
+        "exit_code": 0,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "min_mem_available": 20269338624,
+        "peak_process_rss": 4304896,
+        "pid": 3691248,
+        "start": "2026-11-18T13:35:17+0800",
+        "start_available": 39614976000,
+        "start_ticks": 319092132
+      },
+      "time": "2026-11-18T13:47:22+0800",
+      "weight": 20,
+      "window": "layer-011",
+      "workload": {
+        "pim_instructions": 476160,
+        "retired": 8094371,
+        "warmup_instructions": 8094371
+      }
+    },
+    "layer-032--baseline": {
+      "attempt": "attempts/layer-032/baseline/1794980207539017251",
+      "binary_sha256": "87bcec374856856d39ee6c1cf42c676d5bc97c8c79a4b48b2cbaefd3a96cacda",
+      "cache_refusals": 0,
+      "case": "baseline",
+      "config_sha256": "f04740eeb864eddb46524eb3a76124cb173abea3e9e63ea2fccd0053c9f04f7f",
+      "cycles": 18449871,
+      "input_sha256": "77a3d0530b6d82c6f56eb74abea72ecfec24c1aa01483993124624af4e385aed",
+      "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+      "leaf_releases": 0,
+      "output_sha256": "36a582ec6ab1ce9e970b62af8e446b8a59245adaa45b0672e1f546f2ae68e1e0",
+      "peak_lines": 4,
+      "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "pte_full_cycles": 0,
+      "pte_latency": {
+        "avg": 28.734569652270526,
+        "count": 169212,
+        "max": 389,
+        "p50": 5,
+        "p95": 133,
+        "sum": 4862234
+      },
+      "pte_lines": 169212,
+      "pte_merges": 75404,
+      "runtime": {
+        "end": "2026-11-18T13:49:07+0800",
+        "exit_code": 0,
+        "host_reserve_bytes": 17179869184,
+        "max_swap": 0,
+        "min_mem_available": 20319248384,
+        "peak_process_rss": 4308992,
+        "pid": 3691360,
+        "start": "2026-11-18T13:36:47+0800",
+        "start_available": 36713242624,
+        "start_ticks": 319101135
+      },
+      "time": "2026-11-18T13:49:07+0800",
+      "weight": 21,
+      "window": "layer-032",
+      "workload": {
+        "pim_instructions": 476160,
+        "retired": 8094371,
+        "warmup_instructions": 8094371
+      }
+    }
+  },
   "speedup_vs_new_weighted_baseline": {},
-  "speedup_vs_new_window_baseline": {},
+  "speedup_vs_new_window_baseline": {
+    "layer-001--baseline": 1.0,
+    "layer-011--baseline": 1.0,
+    "layer-032--baseline": 1.0
+  },
   "weighted_cycles": {},
   "weights": {
     "entry": 1,
