@@ -49,3 +49,7 @@ PTE 与 CPU 数据共享 L1D、L2、LLC 和两通道 64 GiB DRAM。三级缓存�
 在旧七窗里，三步扩容相对旧“MSHR 扩容＋末级释放”合计 1.041290×。固定 1,088 个 walker 与 1,088 项 pending 后，单把 PTE 行从 4 放到 1,088，分子为 1,138,360,081 周期，分母为 1,098,469,025 周期，增量 1.036315×。旧第 1 层这一步使峰值从 4 条行升到 88 条，缓存入口拒绝由 0 次升至 8,893 次，平均 PTE 响应由 32.03 升至 55.42 周期。下游已有并发与带宽限制。新配置的性能需要本批配对结果。[旧正式结果与分母](2026-11-18-ptw-capacity-complete-and-full64.md)
 
 项目四行门限位于本项目 MMU。所核对的官方 ChampSim 在每一级向下游通道提交读取，由通道决定是否接收；收到响应时按照物理块号推进已在途的匹配 walk。官方 gem5 x86 timing walker 以 walk 状态对象管理遍历，用端口 retry 和 SenderState 返回；经典缓存可在同一物理块对应的 MSHR 上登记兼容请求。二者在上述路径均未设置项目这种独立四条 PTE 行的门限。[ChampSim PTW](https://github.com/ChampSim/ChampSim/blob/51588e1d6f97875fe8de1a3621d28668bff83fcf/src/ptw.cc#L99-L222) · [gem5 x86 walker](https://github.com/gem5/gem5/blob/fed0e07e930fecf1e73dce94dd44e69a5bf70c46/src/arch/x86/pagetable_walker.cc#L70-L164) · [gem5 classic cache](https://github.com/gem5/gem5/blob/fed0e07e930fecf1e73dce94dd44e69a5bf70c46/src/mem/cache/base.cc#L368-L409)
+
+## 49 项正式重测结果
+
+49/49 次正式重测于 2026-11-18T17:36:48+0800 完成。新基线加权 1,214,811,427 周期；仅末级释放 1.045349×，两级数据 MSHR 扩容加末级释放 1.103513×。[正式配对结果](../../reports/champsim-pte-downstream-20261118/RESULTS.md)
