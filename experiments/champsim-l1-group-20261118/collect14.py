@@ -75,7 +75,7 @@ def report(totals, rows):
     compressed=totals["compression"];combined=totals["compression-release"]
     lines=["# 32B 七窗 L1 DTLB MSHR 压缩结果","",
            "采用四级页表、4 KiB 页、8/16 项 DTLB/STLB MSHR，取消 MMU 独立在途 PTE 行门限。"
-           "七窗按相同权重先累计测量周期，再计算比值。","",
+           "四种配置都按下表的窗口权重累计测量周期，再用参考配置的总周期除以被测配置的总周期。","",
            "| 配置 | 加权周期 | 相对 8/16 基线 |","| --- | ---: | ---: |"]
     for label,value in (("基线",base),("仅 L1 压缩",compressed),("仅释放末级",leaf),("两者组合",combined)):
         lines.append(f"| {label} | {value:,} | {base/value:.6f}× |")
@@ -104,7 +104,9 @@ def report(totals, rows):
         lines.append(f"| {label} | {average} | {peak[0]} | {peak[1]} | {peak[2]} |")
     lines.extend(["","入口窗口在测量段只执行 CPU 指令，保留其预热形成的状态和实际周期。"
                   "计时模型采用原查询端口与时延，比较覆盖固定物理条目数下的并发效果。","",
-                  "[14 项逐窗证据与相同输入的两组参考](formal.json) · [压缩原始输出](raw)"])
+                  "[14 项逐窗证据与对应分母](formal.json) · [压缩原始输出](raw) · "
+                  "[基线及仅末级释放的原始输出](https://github.com/fallsnow383hust-spec/pim-gemv-stack/tree/"
+                  "b54d7d82d3149403291cc806013d5058ead03a1f/reports/champsim-pte-downstream-20261118/raw)"])
     publish(REPORT/"RESULTS.md",("\n".join(lines)+"\n").encode("utf-8"))
 
 def update(identity,controls):
@@ -162,7 +164,7 @@ def close():
           git("remote","get-url","origin")=="https://github.com/fallsnow383hust-spec/pim-gemv-stack.git",
           "only this completed batch can be archived")
     totals=result["weighted_cycles"];base=totals["baseline_cycles"]
-    note=(f'14/14 个正式窗口于 {max(r["time"] for r in result["rows"].values())} 验收。'
+    note=(f'七窗的 14/14 项正式实验于 {max(r["time"] for r in result["rows"].values())} 验收。'
           f'仅 L1 压缩 {base/totals["compression"]:.6f}×，压缩加末级释放 {base/totals["compression-release"]:.6f}×，'
           f'相对已开启末级释放的独立压缩增益为 {totals["leaf_only_cycles"]/totals["compression-release"]:.6f}×。')
     files=[LOG,Path("CHANGELOG.md"),*((REPORT/f).relative_to(REPO) for f in ("RESULTS.md","formal.json","checkpoint.json")),

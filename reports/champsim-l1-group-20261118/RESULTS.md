@@ -1,6 +1,6 @@
 # 32B 七窗 L1 DTLB MSHR 压缩结果
 
-采用四级页表、4 KiB 页、8/16 项 DTLB/STLB MSHR，取消 MMU 独立在途 PTE 行门限。七窗按相同权重先累计测量周期，再计算比值。
+采用四级页表、4 KiB 页、8/16 项 DTLB/STLB MSHR，取消 MMU 独立在途 PTE 行门限。四种配置都按下表的窗口权重累计测量周期，再用参考配置的总周期除以被测配置的总周期。
 
 | 配置 | 加权周期 | 相对 8/16 基线 |
 | --- | ---: | ---: |
@@ -34,4 +34,4 @@
 
 入口窗口在测量段只执行 CPU 指令，保留其预热形成的状态和实际周期。计时模型采用原查询端口与时延，比较覆盖固定物理条目数下的并发效果。
 
-[14 项逐窗证据与相同输入的两组参考](formal.json) · [压缩原始输出](raw)
+[14 项逐窗证据与对应分母](formal.json) · [压缩原始输出](raw) · [基线及仅末级释放的原始输出](https://github.com/fallsnow383hust-spec/pim-gemv-stack/tree/b54d7d82d3149403291cc806013d5058ead03a1f/reports/champsim-pte-downstream-20261118/raw)
