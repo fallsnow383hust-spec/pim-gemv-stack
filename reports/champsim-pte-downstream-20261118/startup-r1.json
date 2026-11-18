@@ -1,0 +1,51 @@
+{
+  "launch": {
+    "available_before": 41917165568,
+    "binary_sha256": "87bcec374856856d39ee6c1cf42c676d5bc97c8c79a4b48b2cbaefd3a96cacda",
+    "sample_cpu_busy": {
+      "14": 0.0,
+      "16": 0.0,
+      "20": 0.0
+    },
+    "time": "2026-11-18T13:29:42.059434+08:00",
+    "units": {
+      "a": {
+        "cpu": 14,
+        "identity": [
+          "ActiveState=active",
+          "InvocationID=5bba541ccb584b06a81bbe7ae212481b",
+          "MainPID=3690559"
+        ]
+      },
+      "b": {
+        "cpu": 16,
+        "identity": [
+          "ActiveState=active",
+          "InvocationID=10366e8d8ec04472b50f6acecba51077",
+          "MainPID=3690563"
+        ]
+      },
+      "c": {
+        "cpu": 20,
+        "identity": [
+          "ActiveState=active",
+          "InvocationID=c7bc813954164edb868fd76a32bce276",
+          "MainPID=3690567"
+        ]
+      }
+    }
+  },
+  "completed": 0,
+  "submitted_records": 0,
+  "affected_attempts": {
+    "entry--baseline": "attempts/entry/baseline/1794979785244114409",
+    "head_tail--baseline": "attempts/head_tail/baseline/1794979784731056037",
+    "layer-001--baseline": "attempts/layer-001/baseline/1794979782159403664",
+    "layer-011--baseline": "attempts/layer-011/baseline/1794979782670806546",
+    "layer-032--baseline": "attempts/layer-032/baseline/1794979783187160524",
+    "layer-053--baseline": "attempts/layer-053/baseline/1794979783702075650",
+    "layer-064--baseline": "attempts/layer-064/baseline/1794979784216262145"
+  },
+  "error": "TypeError: feed() got an unexpected keyword argument source_dir; empty trace",
+  "correction": "Load the digest-pinned extended trace feeder from the four-compute oracle workspace and its capacity-aware ROI checker from the PTW workspace."
+}

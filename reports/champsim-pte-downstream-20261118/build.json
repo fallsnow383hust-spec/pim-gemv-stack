@@ -1,0 +1,93 @@
+{
+  "binary_sha256": "87bcec374856856d39ee6c1cf42c676d5bc97c8c79a4b48b2cbaefd3a96cacda",
+  "changed_sources": {
+    "champsim_stage3/runner.cc": "721b0d7979c268010f1177efd4ffcfb2987852fb72d97d6d962528b6702168e5",
+    "mmu/mmu.cc": "427da52b94087a570f5b65df1f88cc77fc1b9b2d26b8ab9cb07a0ff1a6d3b6d0",
+    "mmu/neighborhood.cc": "0b8794a249f9348c640f108e594e463c6311ff4abde62ab53bb00f9b94b84679"
+  },
+  "fixture": [
+    "limit=4 peak_lines=4 cache_refusals=0 measured_reads=7 translations=8",
+    "limit=0 peak_lines=5 cache_refusals=281 measured_reads=7 translations=8"
+  ],
+  "frozen_binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+  "objects": {
+    "address.o": "e65779068d18785f5d808d5f02565d952cd1c9cb849fb6325f43a86f3dad2cf2",
+    "amx_tests.o": "820163c7e91efe0509fdadadebcc81a023c1b722d19a1453b86be16820127700",
+    "bandwidth.o": "12a873fe4162358d7830863d58c4e91d74ac00c368d6babe433580fb8378606d",
+    "bounded_pim.o": "4b5f20747dc2f6685b9a35bb36e48f2e400888f8adaf16b0a013a8004fd09fb8",
+    "bounded_tests.o": "61a8985b720a9e96f09f00f6aefe2e1f1f549c22c980fa2b4cfd89c5511a3092",
+    "cache.o": "d4309541aba7ab8ac7b339865d9b3ba2321022da2d93281c26f1f29b2e8b2913",
+    "cache_stats.o": "4f552b024e76f8b1e59eb976c4f1e4b00823934b89138d9473c39bb30c1f6946",
+    "channel.o": "a6b1c3b422911ae9ccbd0ea5094e8149e106fd6a5aeba2af2e172189af5e9238",
+    "chrono.o": "d69f0ce93ca40196a641487423988c4216b4929d7d6c9f92f873eb955b108494",
+    "core_stats.o": "a42903bf8cbc6fe8cf75efb55d22ebcb19a103aacf8af7063092068bc700f368",
+    "dram_controller.o": "e7f32b7123b6251c09523e1d344d166c2b6b9b4108791c87f335c34c82e51117",
+    "dram_stats.o": "f0f274ca2289064c8f64d3d59acc60477a9171ce8fd5f0eea8d2f51c66d332ba",
+    "extent.o": "125393ab10164308d9e6693bcd8d40f2b593ecd5a4593b629f652740b846e96a",
+    "layout_tests.o": "49730083de1c07cd7f3cc9cd565e2e11c5fe31f7c9c0cd163a41fb90d92fda61",
+    "lru.o": "80f133e5614a682436835978f57b561f93a6239d8b528732899df9d53c271f42",
+    "mmu.o": "2deb195815e1334685a201c7445a30cb6c4a4fc781424f157d236718e7a6b36b",
+    "modules.o": "a29e6edf925066bf120793c67b682fcdd5caa733d0c16a2efd8f5fcf9dd1fd7b",
+    "neighborhood.o": "de0cdf031abd25d123cf17d9c6f43348e42cab109b602cfd76bcba299368489b",
+    "no.o": "fc88176683f0669cdf914faaa8e59fd7aad6f957d4cccedef978cd84f6917311",
+    "ooo_cpu.o": "504523166dccafb72d519d7ce3d0f84e7ed06e649e62b48bcc8a30cc7116074b",
+    "operable.o": "d8c67194375b698b31e170293c18746b0ae2769c558b00786deeba3d560f66fa",
+    "oracle_tests.o": "0d381bef87b547158e0508de722efa886d4596ce9345a2f04580e74d52de92e1",
+    "physical_layout.o": "4f3b298bc29ad76dcbd0d61d90b6434a9cd69e00423073f4e13893e3b96e3010",
+    "pim_pipeline.o": "4dbbe4cc793028024502e19748d02328d3d3b6d7a19c531a3f9a623afab78637",
+    "register_allocator.o": "7b6ae0a9b26a9fb4522770a8b67bd94dfc8f40709c06eae64d7567f9904e4b7c",
+    "runner.o": "82b4fd575ed805da2588c94e2b8b129d40843767b7bdbfb5d17803734a6e174d",
+    "shared_hierarchy.o": "76a7969dcf5ca8199950c7f483523a6be4e4f51d2ad0b665c91a9592f4b4a10f",
+    "tests.o": "e2cace70446ff6fd528d92b582fdcf08b196329a1e354f3e7b716b8dcd52c9e7",
+    "translation_prefetch.o": "4c6dff1a21b7767d80655378e0f273859e0c287e58d4b7ef8e9329908aa7b02c",
+    "vmem.o": "bd5c262b5b72665bd85c7ae0f22413b40e3d6ff195ada42433a186bec3bb280c",
+    "wide_trace_tests.o": "da9fb903a0cc223841829e6c5bfa7ba2ab47fb80c0cb424368371575c41dd780"
+  },
+  "short_cases": {
+    "baseline": {
+      "cache_refusals": 0,
+      "cycles": 33493,
+      "peak_lines": 3,
+      "trace_records": 15872
+    },
+    "leaf-release": {
+      "cache_refusals": 0,
+      "cycles": 32402,
+      "peak_lines": 4,
+      "trace_records": 15872
+    },
+    "mshr-only": {
+      "cache_refusals": 0,
+      "cycles": 33383,
+      "peak_lines": 3,
+      "trace_records": 15872
+    },
+    "mshr-release": {
+      "cache_refusals": 0,
+      "cycles": 31031,
+      "peak_lines": 40,
+      "trace_records": 15872
+    },
+    "pim-l1": {
+      "cache_refusals": 0,
+      "cycles": 30942,
+      "peak_lines": 1,
+      "trace_records": 15872
+    },
+    "walkers": {
+      "cache_refusals": 0,
+      "cycles": 31035,
+      "peak_lines": 40,
+      "trace_records": 15872
+    },
+    "walkers-queue": {
+      "cache_refusals": 0,
+      "cycles": 31035,
+      "peak_lines": 40,
+      "trace_records": 15872
+    }
+  },
+  "short_input_sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+  "status": "passed",
+  "time": "2026-11-18T13:27:18+0800"
+}

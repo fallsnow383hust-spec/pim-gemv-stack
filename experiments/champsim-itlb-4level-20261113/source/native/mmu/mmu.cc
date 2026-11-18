@@ -30,7 +30,7 @@ void Config::validate() const {
     require(cache.entries && cache.ways && cache.entries % cache.ways == 0 && cache.latency,
             "cache capacity/ways/latency must be positive and divisible");
   for (auto n : {l1_mshrs, itlb_mshrs, itlb_ports, stlb_mshrs, ptw_queue_entries, walkers, ingress, max_waiters, demand_quota,
-                 psc_latency, memory_latency, memory_slots, l1_ports, pb_ports,
+                 psc_latency, memory_latency, l1_ports, pb_ports,
                  stlb_ports, walk_ports, memory_ports, fill_ports, pim_leaf_pte_l1_hit_latency,
                  pim_leaf_pte_l2_hit_latency, pim_leaf_pte_llc_hit_latency})
     require(n > 0, "resource sizes and latencies must be positive");
@@ -615,10 +615,11 @@ void Model::record_occupancy() {
   stats_.leaf_wait.queued_with_held_leaf += n[3] == config_.walkers && has(State::WalkWait) && held_leaf_pending_ != 0;
   stats_.walker_busy_cycles += n[3] != 0;
   stats_.walker_saturated_cycles += n[3] == config_.walkers;
-  stats_.memory_full_cycles += n[4] == config_.memory_slots && has(State::MemoryWait);
+  const bool limited_lines = config_.memory_slots != 0;
+  stats_.memory_full_cycles += limited_lines && n[4] == config_.memory_slots && has(State::MemoryWait);
   stats_.ingress_full_cycles += outstanding_ == config_.ingress;
   if (n[0] > config_.l1_mshrs || n[1] > config_.stlb_mshrs || n[2] > config_.ptw_queue_entries ||
-      n[3] > config_.walkers || n[4] > config_.memory_slots || itlb_reserved_count_ > config_.itlb_mshrs)
+      n[3] > config_.walkers || (limited_lines && n[4] > config_.memory_slots) || itlb_reserved_count_ > config_.itlb_mshrs)
     throw std::logic_error("resource capacity exceeded");
 }
 void Model::tick() {
@@ -828,7 +829,7 @@ void Model::tick() {
       // MMU owns one outstanding transaction per line. The isolated model
       // retains the configurable merge switch used by Stage 2 experiments.
       const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
-      return occupancy()[4] < config_.memory_slots || (merge &&
+      return config_.memory_slots == 0 || occupancy()[4] < config_.memory_slots || (merge &&
         std::any_of(memory_.begin(), memory_.end(), [&](auto& m) {
           return m.line == base(pte, 6) && m.forced_leaf_hit == forced_leaf;
         }));

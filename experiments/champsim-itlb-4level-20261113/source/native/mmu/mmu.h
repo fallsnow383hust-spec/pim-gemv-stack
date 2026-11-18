@@ -66,6 +66,7 @@ struct Config {
 #endif
   unsigned l1_mshrs = 4, stlb_mshrs = 4, ptw_queue_entries = 4, walkers = 4;
   unsigned ingress = 32, max_waiters = 32, demand_quota = 8;
+  // Zero disables the MMU's independent limit on outstanding PTE lines.
   unsigned psc_latency = 2, memory_latency = 50, memory_slots = 4;
   unsigned l1_ports = 1, pb_ports = 1, stlb_ports = 1;
   unsigned walk_ports = 1, memory_ports = 1, fill_ports = 1;

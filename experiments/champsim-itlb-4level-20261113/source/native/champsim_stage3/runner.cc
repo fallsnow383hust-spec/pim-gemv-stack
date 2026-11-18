@@ -561,6 +561,8 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
                                                                        "shared L1D/L2/LLC/DRAM hierarchy"},
     {"summary_only", summary_only},
     {"ideal_translation_oracle", config.ideal_translation}, {"early_translation", config.early_translation}};
+  if (mmu_config.memory_slots == 0)
+    run.summary["mmu_config"]["pte_line_limit"] = nullptr;
   const auto neighborhood_json = [&](const mmu::NeighborhoodStats& all, const mmu::NeighborhoodStats& before) {
     json result = {{"enabled", config.neighborhood.enabled}, {"scan_width", config.neighborhood.scan_width},
       {"scan_latency", config.neighborhood.scan_latency}};
