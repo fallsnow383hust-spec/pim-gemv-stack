@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-19 — 加入 L1 DTLB MSHR 压缩的可编辑时空图
+
+三页 PPT 对照同一个组内成员在末级释放、压缩加释放下的准入过程，附 32B 七窗配对实测和增量加速比。[PPT、时序与验收](docs/change-log/2026-11-19-l1-compression-timeline-pptx.md)
+
 ## 2026-11-18 — PTW 末级等待时空图的可编辑 PowerPoint
 
 一页灰阶 PowerPoint 保留基线与提前释放的事件刻度，含 127 个独立原生图形。[文件与验收记录](docs/change-log/2026-11-18-ptw-leaf-timeline-pptx.md)
