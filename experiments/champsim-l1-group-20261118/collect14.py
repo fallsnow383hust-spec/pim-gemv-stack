@@ -70,7 +70,7 @@ def weighted(rows):
                     totals[key]=totals.get(key,0)+weight*r[key]
     return totals
 
-def report(totals):
+def report(totals, rows):
     base=totals["baseline_cycles"];leaf=totals["leaf_only_cycles"]
     compressed=totals["compression"];combined=totals["compression-release"]
     lines=["# 32B 七窗 L1 DTLB MSHR 压缩结果","",
@@ -81,6 +81,29 @@ def report(totals):
         lines.append(f"| {label} | {value:,} | {base/value:.6f}× |")
     lines.extend(["",f"已开启末级释放时，加入 L1 压缩的独立加速比为 {leaf/combined:.6f}×。"
                   f"已开启压缩时，加入末级释放为 {compressed/combined:.6f}×。","",
+                  "## 按窗口配对","",
+                  "| 窗口 | 权重 | 基线周期 | 仅压缩周期 | 仅释放周期 | 组合周期 | 仅压缩相对基线 | 组合相对基线 |",
+                  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"])
+    for window, weight in WEIGHTS.items():
+        first=rows[window+"--compression"]
+        second=rows[window+"--compression-release"]
+        original=first["baseline_cycles"]
+        lines.append(f'| {window} | {weight} | {original:,} | {first["cycles"]:,} | {first["leaf_only_cycles"]:,} | '
+                     f'{second["cycles"]:,} | {original/first["cycles"]:.6f}× | {original/second["cycles"]:.6f}× |')
+    lines.extend(["","## 每个在用组条目记录了多少成员","",
+                  "按窗口权重累计测量段的成员占用周期和组条目占用周期，再取二者的比值。"
+                  "峰值覆盖预热和测量，各列分别取最大值。","",
+                  "| 配置 | 每个在用组条目的平均成员数 | 组条目数峰值 | 未完成组成员数峰值 | 数据侧并发查询引用峰值 |",
+                  "| --- | ---: | ---: | ---: | ---: |"])
+    for case,label in (("compression","仅压缩"),("compression-release","压缩＋释放")):
+        observed=[(weight,rows[window+"--"+case]) for window,weight in WEIGHTS.items()]
+        member_cycles=sum(weight*r["groups"]["member_cycles"] for weight,r in observed)
+        group_cycles=sum(weight*r["groups"]["group_entry_cycles"] for weight,r in observed)
+        average=f"{member_cycles/group_cycles:.2f}" if group_cycles else "—"
+        peak=[max(r["peaks"][field] for _,r in observed) for field in ("groups","members","shared_lookup_refs")]
+        lines.append(f"| {label} | {average} | {peak[0]} | {peak[1]} | {peak[2]} |")
+    lines.extend(["","入口窗口在测量段只执行 CPU 指令，保留其预热形成的状态和实际周期。"
+                  "计时模型采用原查询端口与时延，比较覆盖固定物理条目数下的并发效果。","",
                   "[14 项逐窗证据与相同输入的两组参考](formal.json) · [压缩原始输出](raw)"])
     publish(REPORT/"RESULTS.md",("\n".join(lines)+"\n").encode("utf-8"))
 
@@ -122,7 +145,7 @@ def update(identity,controls):
     result=dict(accepted=len(rows),planned=14,weights=WEIGHTS,rows=rows)
     if len(rows)==14:
         result["weighted_cycles"]=weighted(rows)
-        report(result["weighted_cycles"])
+        report(result["weighted_cycles"],rows)
     document(REPORT/"formal.json",result)
     lanes=incoming["lanes"];fail=incoming["failures"]
     document(REPORT/"checkpoint.json",dict(accepted=len(rows),planned=14,lanes=lanes,failures=fail))
