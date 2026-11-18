@@ -70,6 +70,7 @@ struct Access {
   unsigned page_shift = 0;
   std::string path;
   int column = -1;
+  unsigned stride_member = 64;
 };
 struct DataAccess {
   u64 token = 0, pa = 0;
@@ -102,6 +103,7 @@ struct Record {
   std::vector<unsigned> footprint_translation;
   bool full_page_translation = false;
   mmu::SharedVpns known_vpns;
+  std::shared_ptr<const mmu::StrideDescriptor> stride_descriptor;
   std::vector<DataAccess> data_accesses;
   std::vector<int> physical_sources, physical_destinations;
   std::vector<u64> producers;

@@ -72,6 +72,7 @@ struct Config {
   unsigned walk_ports = 1, memory_ports = 1, fill_ports = 1;
   bool merge_memory_lines = true;
   bool pwc_leaf_wait_release = false;
+  bool l1_stride_compression = false;
   // Counterfactual only: mapped PIM demands hit after real L1 arbitration and
   // lookup latency. CPU demands and shared finite ports remain unchanged.
   bool pim_perfect_l1 = false;
@@ -171,6 +172,12 @@ class MemoryPort {
   }
 };
 
+struct StrideDescriptor {
+  u64 base, stride;
+  unsigned count, bytes;
+  u64 address(unsigned member) const;
+};
+
 struct Request {
   u64 tag, asid, va; Kind kind = Kind::Demand; bool write = false;
   u64 pc = 0, instruction = 0;
@@ -180,6 +187,8 @@ struct Request {
   // is architectural address-generator metadata, not an inferred oracle.
   bool pim_matrix_base = false;
   unsigned operand_role = 0; // 0 CPU, 1 PIM matrix, 2 PIM vector; ISA metadata
+  std::shared_ptr<const StrideDescriptor> stride_descriptor;
+  unsigned stride_member = 64; // 2 * source lane + split-page part
   // All 4KB VPNs known from this multi-address instruction. Membership says
   // nothing about translation readiness; suppression is an explicit policy.
   SharedVpns known_instruction_vpns;
@@ -304,7 +313,14 @@ struct LeafWaitStats {
   u64 queued_with_held_leaf = 0;
 };
 
+struct GroupStats {
+  u64 tagged = 0, hits = 0, allocations = 0, frees = 0, admitted = 0, completed = 0;
+  u64 expanded = 0, lookup_blocked = 0, ordinary_entry_cycles = 0, group_entry_cycles = 0;
+  u64 member_cycles = 0, lookup_cycles = 0, peak_groups = 0, peak_members = 0, peak_lookups = 0;
+};
+
 struct Stats {
+  GroupStats group;
   LeafWaitStats leaf_wait;
   u64 itlb_requests = 0, itlb_hits = 0, itlb_misses = 0, itlb_completed = 0;
   u64 itlb_walks = 0, peak_itlb_mshrs = 0, stlb_cross_merges = 0;
@@ -362,7 +378,8 @@ class Model {
   bool submit(Request request);
   void tick();
   void run(u64 maximum_ticks = 1000000);
-  bool idle() const { return operations_.empty() && prefetch_queue_.empty() && neighbor_scans_.empty(); }
+  bool idle() const { return operations_.empty() && prefetch_queue_.empty() && neighbor_scans_.empty() &&
+                             groups_.empty() && !grouped_members_ && !data_lookups_; }
   u64 cycle() const { return cycle_; }
   std::vector<Response> take_completed();
   const Stats& stats() const { return stats_; }
@@ -374,10 +391,11 @@ class Model {
   // L1 MSHR, STLB MSHR, pending PTW queue, active walkers, PTE memory lines.
   std::array<u64, 5> occupancy() const;
   u64 itlb_occupancy() const { return itlb_reserved_count_; }
+  bool compresses_l1() const { return config_.l1_stride_compression; }
  private:
   enum class State { L1Wait, L1Probe, L1Miss, PBWait, PBProbe, STWait,
-    STProbe, STMiss, PTWQueueWait, WalkWait, PSCProbe, MemoryWait, MemoryPending, FillWait, Done, SharedWalkWait };
-  static constexpr std::size_t kStateCount = 16;
+    STProbe, STMiss, PTWQueueWait, WalkWait, PSCProbe, MemoryWait, MemoryPending, FillWait, Done, SharedWalkWait, GroupWait };
+  static constexpr std::size_t kStateCount = 17;
   struct Waiter {
     Request request; u64 submitted;
     u64 l1_missed = ~u64{0}, downstream_joined = ~u64{0};
@@ -399,6 +417,7 @@ class Model {
     u64 l1_acquired = 0, l1_full_at_acquire = 0;
     u64 stlb_full_at_wait = 0, stlb_acquired = 0;
     bool l1_reserved = false, stlb_reserved = false, walker_reserved = false;
+    bool grouped = false, lookup_reserved = false;
     bool eligible_leaf_release = false, leaf_detached = false;
     bool ifetch = false;
     // One subscriber per other L1 MSHR. Each L1 keeps its own waiters until response.
@@ -443,6 +462,17 @@ class Model {
   u64 l1_reserved_count_ = 0, stlb_reserved_count_ = 0, walker_reserved_count_ = 0;
   u64 held_leaf_pending_ = 0;
   u64 itlb_reserved_count_ = 0;
+  using GroupKey = std::pair<u64, u64>; // ASID and dynamic instruction identity
+  struct GroupEntry {
+    std::shared_ptr<const StrideDescriptor> descriptor;
+    u64 born, members = 0, expanded = 0, downstream = 0;
+  };
+  std::map<GroupKey, GroupEntry> groups_;
+  u64 grouped_members_ = 0, data_lookups_ = 0;
+  bool can_admit_l1(const Operation&) const;
+  void dispatch_group();
+  void release_lookup(Operation&, bool downstream);
+  u64 post_stlb_holders() const;
   u64 diagnostic_l1_acquired_sum_ = 0;
   std::map<std::pair<u64, u64>, std::set<u64>> l1_leaders_;
   std::map<std::pair<u64, u64>, std::set<u64>> itlb_leaders_;

@@ -1,0 +1,31 @@
+{
+  "accepted": 0,
+  "failures": {},
+  "lanes": {
+    "a": {
+      "available": 35129880576,
+      "lane": "a",
+      "pid": 3702459,
+      "start_ticks": 319735677,
+      "status": "waiting_memory",
+      "time": "2026-11-18T15:27:09+0800"
+    },
+    "b": {
+      "available": 35132055552,
+      "lane": "b",
+      "pid": 3702463,
+      "start_ticks": 319735680,
+      "status": "waiting_for_previous_core",
+      "time": "2026-11-18T15:27:09+0800"
+    },
+    "c": {
+      "available": 35132055552,
+      "lane": "c",
+      "pid": 3702467,
+      "start_ticks": 319735682,
+      "status": "waiting_for_previous_core",
+      "time": "2026-11-18T15:27:09+0800"
+    }
+  },
+  "planned": 14
+}

@@ -90,11 +90,13 @@ void Config::validate() const {
 void Record::expand(const std::string& mode) {
   require(addresses.empty(), "addresses expanded twice");
   std::vector<u64> instruction_vpns;
-  auto append = [&](u64 va, unsigned bytes, bool write, int column = -1) {
+  auto append = [&](u64 va, unsigned bytes, bool write, int column = -1, unsigned lane = 32) {
     require(bytes && va <= NEVER - bytes, "invalid byte range");
+    unsigned part = 0;
     while (bytes) {
       unsigned count = std::min(bytes, 4096u - static_cast<unsigned>(va % 4096));
       addresses.push_back({va, 0, count, write, false, false, NEVER, NEVER, NEVER, 0, {}, column});
+      if (lane < 32) addresses.back().stride_member = 2 * lane + part++;
       va += count; bytes -= count;
     }
   };
@@ -112,7 +114,7 @@ void Record::expand(const std::string& mode) {
         // All padded reduction rows, contiguous live output bytes per row.
         // This is a translation-footprint coalescer, not a numerical reordering.
         for (unsigned i = 0; i < 32; ++i)
-          append(matrix + i * matrix_row_stride, 2 * valid_k, false, 0);
+          append(matrix + i * matrix_row_stride, 2 * valid_k, false, 0, i);
       } else {
         for (unsigned j = 0; j < valid_k; ++j)
           for (unsigned i = 0; i < 32; ++i)
@@ -122,7 +124,7 @@ void Record::expand(const std::string& mode) {
       require(stride >= 64 && stride % 64 == 0, "invalid column stride");
       require(matrix <= NEVER - 64 &&
               (valid_k == 1 || stride <= (NEVER - matrix - 64) / (valid_k - 1)), "tile address overflow");
-      for (unsigned j = 0; j < valid_k; ++j) append(matrix + j * stride, 64, false, static_cast<int>(j));
+      for (unsigned j = 0; j < valid_k; ++j) append(matrix + j * stride, 64, false, static_cast<int>(j), j);
     }
     append(vector, 64, false);
   } else if (memory()) {
@@ -449,6 +451,15 @@ void Pipeline::finish_cycle() {
       request.pim = r.kind == Kind::Pim;
       request.pim_matrix_base = request.pim && a.column == 0 && a.va == r.matrix;
       request.operand_role = request.pim ? (a.column >= 0 ? 1u : 2u) : 0u;
+      if (mmu_.compresses_l1() && request.operand_role == 1 && a.stride_member < 64) {
+        if (!r.stride_descriptor) {
+          mmu::StrideDescriptor shape{r.matrix, r.matrix_row_major ? r.matrix_row_stride : r.stride,
+              r.matrix_row_major ? 32u : r.valid_k, r.matrix_row_major ? 2u * r.valid_k : 64u};
+          r.stride_descriptor = std::make_shared<const mmu::StrideDescriptor>(shape);
+        }
+        request.stride_descriptor = r.stride_descriptor;
+        request.stride_member = a.stride_member;
+      }
       request.known_instruction_vpns = r.known_vpns;
       if (!mmu_.submit(request)) { ++stats_.dtlb_ingress_block_cycles; break; }
       a.submitted = now_;

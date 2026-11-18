@@ -622,6 +622,21 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     return out;
   };
   run.summary["mmu"]["leaf_wait"] = leaf_wait_report({});
+  const auto group_report = [&](const mmu::GroupStats& prior) {
+    const auto& g = m.group;
+    return json{{"tagged_matrix_requests",g.tagged-prior.tagged},{"tagged_l1_hits",g.hits-prior.hits},
+      {"entries_allocated",g.allocations-prior.allocations},{"entries_freed",g.frees-prior.frees},
+      {"members_admitted",g.admitted-prior.admitted},{"members_completed",g.completed-prior.completed},
+      {"members_expanded",g.expanded-prior.expanded},{"lookup_blocked_cycles",g.lookup_blocked-prior.lookup_blocked},
+      {"ordinary_entry_cycles",g.ordinary_entry_cycles-prior.ordinary_entry_cycles},
+      {"group_entry_cycles",g.group_entry_cycles-prior.group_entry_cycles},{"member_cycles",g.member_cycles-prior.member_cycles},
+      {"lookup_cycles",g.lookup_cycles-prior.lookup_cycles}};
+  };
+  if (mmu_config.l1_stride_compression) {
+    run.summary["mmu"]["l1_stride_compression"] = group_report({});
+    run.summary["mmu"]["l1_stride_peaks"] = {{"groups",m.group.peak_groups},
+      {"members",m.group.peak_members},{"shared_lookup_refs",m.group.peak_lookups}};
+  }
   run.summary["mmu"]["memory_line_merges"] = m.memory_line_merges;
   run.summary["mmu_resources"] = {{"l1_mshrs", mmu_config.l1_mshrs}, {"stlb_mshrs", mmu_config.stlb_mshrs},
     {"pending_queue", mmu_config.ptw_queue_entries}, {"walkers", mmu_config.walkers}, {"page_table_levels", mmu::page_table_levels}};
@@ -1013,6 +1028,8 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     measured["neighborhood"] = neighborhood_json(cpu.pim_backend->neighborhood_stats(), warm_neighborhood);
     measured["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum - warm_mmu.walker_occupancy_sum;
     measured["mmu"]["leaf_wait"] = leaf_wait_report(warm_mmu);
+    if (mmu_config.l1_stride_compression)
+      measured["mmu"]["l1_stride_compression"] = group_report(warm_mmu.group);
     measured["mmu"]["memory_line_merges"] = m.memory_line_merges - warm_mmu.memory_line_merges;
     if(mmu_config.model_itlb) measured["instruction_translation"]=ifetch_counts(m,warm_mmu);
     run.summary["measurement"] = std::move(measured);

@@ -18,6 +18,18 @@ unsigned accounting_origin(const Request& r) {
 }
 }
 
+u64 StrideDescriptor::address(unsigned member) const {
+  const u64 limit = std::numeric_limits<u64>::max();
+  require(count && count <= 32 && bytes && bytes <= 64 && stride && member < 2 * count,
+          "invalid matrix stride/member");
+  require(base <= limit - (bytes - 1) &&
+          (count == 1 || stride <= (limit - base - (bytes - 1)) / (count - 1)), "matrix stride overflow");
+  const u64 first = base + (member / 2) * stride;
+  if ((member & 1) == 0) return first;
+  require((first & 4095) + bytes > 4096, "second fragment of a single-page operand");
+  return (first & ~u64{4095}) + 4096;
+}
+
 void Config::validate() const {
   require(pim_pte_cache_hit == "none" || pim_pte_cache_hit == "l1d" ||
           pim_pte_cache_hit == "l2" || pim_pte_cache_hit == "llc", "unknown hierarchical PTE target");
@@ -75,6 +87,9 @@ Config Config::read(const std::string& path) {
     } else if (key == "pwc_leaf_wait_release") {
       require(value <= 1, "pwc_leaf_wait_release must be boolean");
       c.pwc_leaf_wait_release = value != 0;
+    } else if (key == "l1_stride_compression") {
+      require(value <= 1, "l1_stride_compression must be boolean");
+      c.l1_stride_compression = value != 0;
     } else if (key == "all_demand_l1_hit") {
       require(value <= 1, "all_demand_l1_hit must be boolean");
       c.all_demand_l1_hit = value != 0;
@@ -238,6 +253,11 @@ bool Model::submit(Request r) {
     require(r.kind == Kind::Demand && !r.write && !r.pim, "invalid instruction translation request");
   }
   if (outstanding_ >= config_.ingress) { ++stats_.rejected; return false; }
+  if (r.stride_descriptor && config_.l1_stride_compression) {
+    require(!r.ifetch && r.pim && !r.write && r.kind == Kind::Demand && r.operand_role == 1 &&
+            r.stride_descriptor->address(r.stride_member) == r.va, "incorrect PIM matrix member");
+    ++stats_.group.tagged;
+  }
   table_.freeze();
   Operation op{};
   op.id = next_id_++; op.asid = r.asid; op.va = r.va; op.ifetch = r.ifetch;
@@ -327,7 +347,7 @@ void Model::finish(Operation& op) {
     stats_.rootcause.holder_time[op.diagnostic_origin][path].record(cycle_ - op.l1_acquired);
     stats_.rootcause.holder_congested_time[op.diagnostic_origin][path].record(
       stats_.l1_full_cycles - op.l1_full_at_acquire);
-    diagnostic_l1_acquired_sum_ -= op.l1_acquired;
+    if (!op.grouped) diagnostic_l1_acquired_sum_ -= op.l1_acquired;
   }
   if (op.walker_reserved || op.leaf_detached) {
     const auto [cpu, pim] = demand_consumers(op);
@@ -392,7 +412,22 @@ void Model::finish(Operation& op) {
   }
   if (op.l1_reserved) {
     auto& count = op.ifetch ? itlb_reserved_count_ : l1_reserved_count_;
-    --count;
+    release_lookup(op, false);
+    if (op.grouped) {
+      const auto& r = op.waiters.front().request;
+      auto group = groups_.find({op.asid, r.instruction});
+      const u64 bit = u64{1} << r.stride_member;
+      require(group != groups_.end() && (group->second.expanded & bit), "stale compressed completion");
+      auto& entry = group->second;
+      entry.members &= ~bit; entry.expanded &= ~bit; entry.downstream &= ~bit;
+      --grouped_members_; ++stats_.group.completed;
+      if (!entry.members) {
+        diagnostic_l1_acquired_sum_ -= entry.born;
+        groups_.erase(group); --count; ++stats_.group.frees;
+      }
+    } else {
+      --count;
+    }
     auto& bank = op.ifetch ? itlb_leaders_ : l1_leaders_;
     auto leaders = bank.find({op.asid, op.va >> 12});
     if (leaders == bank.end() || leaders->second.erase(op.id) != 1)
@@ -538,26 +573,96 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
     set_state(*op, probing); op->ready = cycle_ + latency;
   }
 }
+bool Model::can_admit_l1(const Operation& op) const {
+  const auto& r = op.waiters.front().request;
+  if (!r.stride_descriptor)
+    return l1_reserved_count_ < config_.l1_mshrs && data_lookups_ < config_.l1_mshrs;
+  const auto group = groups_.find({op.asid, r.instruction});
+  if (group == groups_.end()) return l1_reserved_count_ < config_.l1_mshrs;
+  require(group->second.descriptor == r.stride_descriptor, "dynamic instruction reused with another descriptor");
+  return !(group->second.members & (u64{1} << r.stride_member));
+}
+
 void Model::allocate_first_level(bool ifetch) {
   auto& used = ifetch ? itlb_reserved_count_ : l1_reserved_count_;
-  if (used >= (ifetch ? config_.itlb_mshrs : config_.l1_mshrs)) return;
+  const bool packing = config_.l1_stride_compression && !ifetch;
+  if (!packing && used >= (ifetch ? config_.itlb_mshrs : config_.l1_mshrs)) return;
   const unsigned arbiter = ifetch ? 10 : 3;
-  auto* op = config_.model_itlb
-    ? select(State::L1Miss, arbiter, [ifetch](const Operation& c) { return c.ifetch == ifetch; })
+  auto* op = config_.model_itlb || packing
+    ? select(State::L1Miss, arbiter, [&](const Operation& c) {
+        return c.ifetch == ifetch && (!packing || can_admit_l1(c)); })
     : select(State::L1Miss, arbiter);
   if (!op) return;
   op->l1_reserved = true;
-  ++used;
   op->l1_acquired = cycle_;
   op->l1_full_at_acquire = stats_.l1_full_cycles;
-  if (!ifetch) diagnostic_l1_acquired_sum_ += cycle_;
   for (auto& w : op->waiters) {
     w.downstream_joined = cycle_;
     if (!ifetch) w.l1_capacity_wait = stats_.l1_full_cycles - w.l1_full_at_miss;
   }
   auto& bank = ifetch ? itlb_leaders_ : l1_leaders_;
+  auto& r = op->waiters.front().request;
+  if (packing && r.stride_descriptor) {
+    auto [it, inserted] = groups_.try_emplace({op->asid, r.instruction}, GroupEntry{r.stride_descriptor, cycle_});
+    if (inserted) {
+      ++used; ++stats_.group.allocations; diagnostic_l1_acquired_sum_ += cycle_;
+    }
+    it->second.members |= u64{1} << r.stride_member;
+    ++grouped_members_; ++stats_.group.admitted;
+    op->grouped = true;
+    // The parked member's address is reconstructed from the group's descriptor.
+    // Simulator operation IDs route the existing ingress/response and timestamps.
+    r.stride_descriptor.reset();
+    r.va = 0; op->va = 0;
+    set_state(*op, State::GroupWait);
+    return;
+  }
   bank[{op->asid, op->va >> 12}].insert(op->id);
+  ++used;
+  if (!ifetch) diagnostic_l1_acquired_sum_ += cycle_;
+  if (packing) { ++data_lookups_; op->lookup_reserved = true; }
   set_state(*op, State::STWait);
+}
+
+void Model::dispatch_group() {
+  for (unsigned n = 0; n < config_.stlb_ports; ++n) {
+    if (state_ids_[state_index(State::GroupWait)].empty()) return;
+    if (data_lookups_ >= config_.l1_mshrs) { ++stats_.group.lookup_blocked; return; }
+    auto& op = operations_.at(*state_ids_[state_index(State::GroupWait)].begin());
+    auto& r = op.waiters.front().request;
+    auto& g = groups_.at({op.asid, r.instruction});
+    const u64 bit = u64{1} << r.stride_member;
+    require((g.members & bit) && !(g.expanded & bit), "incorrect compressed dispatch");
+    r.va = op.va = g.descriptor->address(r.stride_member);
+    // This VPN is visible to the ordinary same-page merge only in an actual
+    // lookup/downstream context. A parked mask bit owns no standalone VPN tag.
+    l1_leaders_[{op.asid,op.va >> 12}].insert(op.id);
+    g.expanded |= bit;
+    op.lookup_reserved = true; ++data_lookups_; ++stats_.group.expanded;
+    set_state(op, State::STWait);
+  }
+}
+
+void Model::release_lookup(Operation& op, bool downstream) {
+  if (!op.lookup_reserved) return;
+  require(data_lookups_ > 0, "invalid lookup release");
+  --data_lookups_; op.lookup_reserved = false;
+  if (downstream && op.grouped) {
+    const auto& r = op.waiters.front().request;
+    groups_.at({op.asid, r.instruction}).downstream |= u64{1} << r.stride_member;
+  }
+}
+
+u64 Model::post_stlb_holders() const {
+  u64 ordinary = 0;
+  std::set<GroupKey> past;
+  for (const auto& [id, op] : operations_) {
+    if (op.ifetch || !op.l1_reserved || op.state == State::GroupWait ||
+        op.state == State::STWait || op.state == State::STProbe) continue;
+    if (op.grouped) past.emplace(op.asid, op.waiters.front().request.instruction);
+    else ++ordinary;
+  }
+  return ordinary + past.size();
 }
 
 void Model::handle_shared_miss() {
@@ -573,6 +678,7 @@ void Model::handle_shared_miss() {
   if (config_.model_itlb) {
     auto [it, inserted] = stlb_leaders_.emplace(std::make_pair(op->asid, op->va >> 12), op->id);
     if (!inserted) {
+      release_lookup(*op, true);
       auto& leader = operations_.at(it->second);
       leader.stlb_subscribers.push_back(op->id);
       stats_.stlb_cross_merges += leader.ifetch != op->ifetch;
@@ -581,6 +687,7 @@ void Model::handle_shared_miss() {
       return;
     }
   }
+  release_lookup(*op, true);
   op->stlb_reserved = true;
   ++stlb_reserved_count_;
   op->stlb_acquired = cycle_;
@@ -590,6 +697,15 @@ void Model::handle_shared_miss() {
 
 void Model::record_occupancy() {
   auto n = occupancy();
+  if (config_.l1_stride_compression) {
+    require(groups_.size() <= n[0] && data_lookups_ <= config_.l1_mshrs &&
+            grouped_members_ <= 64 * groups_.size(), "compressed resource overflow");
+    auto& g = stats_.group;
+    g.ordinary_entry_cycles += n[0] - groups_.size();
+    g.group_entry_cycles += groups_.size(); g.member_cycles += grouped_members_; g.lookup_cycles += data_lookups_;
+    g.peak_groups = std::max<u64>(g.peak_groups, groups_.size());
+    g.peak_members = std::max(g.peak_members, grouped_members_); g.peak_lookups = std::max(g.peak_lookups, data_lookups_);
+  }
   stats_.peak_itlb_mshrs = std::max(stats_.peak_itlb_mshrs, itlb_reserved_count_);
   stats_.peak_l1 = std::max(stats_.peak_l1, n[0]); stats_.peak_stlb = std::max(stats_.peak_stlb, n[1]);
   stats_.peak_ptw_queue = std::max(stats_.peak_ptw_queue, n[2]);
@@ -602,10 +718,16 @@ void Model::record_occupancy() {
     const auto& ids = state_ids_[state_index(state)];
     return std::count_if(ids.begin(), ids.end(), [&](u64 id) { return !operations_.at(id).ifetch; });
   };
-  const bool l1_full = n[0] == config_.l1_mshrs && data_count(State::L1Miss) != 0;
+  const auto& misses = state_ids_[state_index(State::L1Miss)];
+  const bool l1_full = n[0] == config_.l1_mshrs && (config_.l1_stride_compression
+    ? std::any_of(misses.begin(), misses.end(), [&](u64 id) {
+        const auto& op = operations_.at(id);
+        return !op.ifetch && !can_admit_l1(op); })
+    : data_count(State::L1Miss) != 0);
   stats_.l1_full_cycles += l1_full;
   if (l1_full) {
-    const u64 post_miss = n[0] - data_count(State::STWait) - data_count(State::STProbe);
+    const u64 post_miss = config_.l1_stride_compression ? post_stlb_holders()
+      : n[0] - data_count(State::STWait) - data_count(State::STProbe);
     ++stats_.rootcause.congested_post_stlb_miss_holders[std::min<u64>(16, post_miss)];
     stats_.rootcause.congested_holder_age_sum += cycle_ * n[0] - diagnostic_l1_acquired_sum_;
   }
@@ -629,6 +751,8 @@ void Model::tick() {
     (void)id;
     if (op.ready > cycle_) continue;
     if (op.state == State::L1Probe) {
+      if (config_.l1_stride_compression && op.result && op.waiters.front().request.stride_descriptor)
+        ++stats_.group.hits;
       if (!PageTable::canonical(op.va)) { op.fault = true; op.path = "noncanonical"; finish(op); }
       else if (op.result) { stats_.l1_hits += !op.ifetch; op.path = op.ifetch ? "itlb" : "l1"; finish(op); }
       else if (op.forced_l1) { op.fault = true; op.path = "page-fault"; finish(op); }
@@ -753,6 +877,7 @@ void Model::tick() {
   }
   allocate_first_level(false);
   if (config_.model_itlb) allocate_first_level(true);
+  if (config_.l1_stride_compression) dispatch_group();
   handle_shared_miss();
   bool queued_this_cycle = false;
   const auto enqueue_ptw = [&]() {

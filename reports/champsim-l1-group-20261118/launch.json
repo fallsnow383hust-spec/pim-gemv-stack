@@ -1,0 +1,27 @@
+{
+  "cases": [
+    "compression",
+    "compression-release"
+  ],
+  "core22_busy": 0.0,
+  "host_admission_gib": 33,
+  "host_reserve_gib": 16,
+  "planned": 14,
+  "runner_sha256": "b275117e7d0337b60688654d3fdaae0cb95a27fc5395af51854e52212a474a0c",
+  "simulator_sha256": "decb3386a32f195252be74dedaca75a3d168df590d2f219e28239f12236981bd",
+  "time": "2026-11-18T15:22:32.950360+08:00",
+  "units": {
+    "a": {
+      "cpu": 22,
+      "invocation": "daac476f68884d2aa50a68d2e2fee742"
+    },
+    "b": {
+      "cpu": 16,
+      "invocation": "256f50259bd844fb860fefdc3afaaeb0"
+    },
+    "c": {
+      "cpu": 20,
+      "invocation": "048a9ddfbb5d46999e8aa029bc2096cb"
+    }
+  }
+}
