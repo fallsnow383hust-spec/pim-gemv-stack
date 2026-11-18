@@ -13,6 +13,8 @@
 | 仅 L1 压缩 | 同窗 8/16 基线 | 衡量普通 walker 上的压缩收益 |
 | L1 压缩＋末级释放 | 同窗 8/16、仅开启末级释放 | 对基线给出组合收益；对仅释放给出压缩增量 |
 
+七窗的两组分母已与原批次的 49 份原始输出一同归档，已核对 GitHub 提交 `b54d7d82d3149403291cc806013d5058ead03a1f`。每个窗口分别取同名的 `baseline` 和 `leaf-release`，本报告的逐项回执同时保留这两份原始输出的 SHA256。[基线与仅末级释放的原始输出](https://github.com/fallsnow383hust-spec/pim-gemv-stack/tree/b54d7d82d3149403291cc806013d5058ead03a1f/reports/champsim-pte-downstream-20261118/raw)
+
 沿用原 32B 四级页表、4 KiB、四路 PIM、CPU 取指、共享缓存/DRAM 与 `memory_slots 0`，相同原生 decode 窗口、物理布局及预热。第 1、11、32、53、64 层、输出头和入口的权重依次为 1、20、21、21、1、1、1；每项对齐同一 `warm1` 原始指令区间。加权加速比按周期的加权和计算。新二进制引入机制开关，用真正关闭开关的短对照逐字段复现前批二进制。正式分母使用同布局、同窗口的前批新测 8/16 周期；1,088/1,088 的容量 Oracle 独立汇报。[两组配置](../../reports/champsim-l1-group-20261118/configs) · [输入权重和验收](../../experiments/champsim-l1-group-20261118/group_profiles.py)
 
 ## 版本与验收
@@ -36,3 +38,7 @@
 ## 与 gem5 的关系
 
 2026-11-12 已在 gem5 32B 第 1 层、一层预热、四级 8/16 的 SE trace/O3 研究 MMU 验证：仅压缩 1.017379×、仅末级交接 1.032328×、组合 1.073750×。它是单窗、另一个模拟器和末级交接实现。当前 ChampSim 的末级释放仅在自然命中最深 PWC 且末级读被接受或合入已发出行时触发，只有同一 ChampSim 配置的配对数据才能给出这次压缩的收益。[gem5 原始结果](https://github.com/fallsnow383hust-spec/pim-gemv-gem5/blob/0a8a2f7c1ed7d866b3bb543a4dce071654dd66c8/docs/change-log/2026-11-12-stride-leaf-handoff.md)
+
+## 七窗正式结果
+
+14/14 个正式窗口于 2026-11-18T18:14:40+0800 验收。仅 L1 压缩 1.002671×，压缩加末级释放 1.081618×，相对已开启末级释放的独立压缩增益为 1.034696×。[逐项与加权结果](../../reports/champsim-l1-group-20261118/RESULTS.md)

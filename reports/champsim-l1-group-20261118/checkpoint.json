@@ -1,30 +1,30 @@
 {
-  "accepted": 2,
+  "accepted": 14,
   "failures": {},
   "lanes": {
     "a": {
-      "available": 38851686400,
+      "available": 43693244416,
       "lane": "a",
       "pid": 3703738,
       "start_ticks": 319787849,
-      "status": "waiting_initialization",
-      "time": "2026-11-18T16:17:12+0800"
+      "status": "complete",
+      "time": "2026-11-18T18:14:43+0800"
     },
     "b": {
-      "available": 38851313664,
+      "available": 43679461376,
       "lane": "b",
       "pid": 3703743,
       "start_ticks": 319787850,
-      "status": "waiting_for_previous_core",
-      "time": "2026-11-18T16:17:06+0800"
+      "status": "complete",
+      "time": "2026-11-18T18:14:41+0800"
     },
     "c": {
-      "available": 38851313664,
+      "available": 43665858560,
       "lane": "c",
       "pid": 3703746,
       "start_ticks": 319787852,
-      "status": "waiting_for_previous_core",
-      "time": "2026-11-18T16:17:06+0800"
+      "status": "complete",
+      "time": "2026-11-18T18:14:40+0800"
     }
   },
   "planned": 14
