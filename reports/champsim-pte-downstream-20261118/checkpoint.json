@@ -1,5 +1,5 @@
 {
-  "accepted": 3,
+  "accepted": 5,
   "failures": {},
   "lanes": {
     "a": {
@@ -9,16 +9,22 @@
       "case": "mshr-release",
       "lane": "a",
       "pid": 3691103,
+      "progress": {
+        "cycles": 48822243,
+        "fed": 20000010,
+        "measuring": true,
+        "retired": 19999934
+      },
       "start_ticks": 319085121,
       "status": "running",
       "time": "2026-11-18T13:51:50+0800",
       "window": "layer-001"
     },
     "b": {
-      "accepted": 1,
-      "attempt": "attempts/layer-011/mshr-release/1794980842487070490",
-      "available": 35805986816,
-      "case": "mshr-release",
+      "accepted": 4,
+      "attempt": "attempts/layer-001/leaf-release/1794981452397146199",
+      "available": 37566111744,
+      "case": "leaf-release",
       "lane": "b",
       "pid": 3691106,
       "progress": {
@@ -29,14 +35,14 @@
       },
       "start_ticks": 319085124,
       "status": "running",
-      "time": "2026-11-18T13:47:22+0800",
-      "window": "layer-011"
+      "time": "2026-11-18T13:57:32+0800",
+      "window": "layer-001"
     },
     "c": {
-      "accepted": 2,
-      "attempt": "attempts/layer-011/leaf-release/1794980947527291586",
-      "available": 35718033408,
-      "case": "leaf-release",
+      "accepted": 5,
+      "attempt": "attempts/layer-001/mshr-only/1794981626492095639",
+      "available": 37579161600,
+      "case": "mshr-only",
       "lane": "c",
       "pid": 3691109,
       "progress": {
@@ -47,8 +53,8 @@
       },
       "start_ticks": 319085125,
       "status": "running",
-      "time": "2026-11-18T13:49:07+0800",
-      "window": "layer-011"
+      "time": "2026-11-18T14:00:26+0800",
+      "window": "layer-001"
     }
   },
   "planned": 49
