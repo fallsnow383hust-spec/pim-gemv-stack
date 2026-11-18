@@ -51,10 +51,15 @@ def verify(summary, case):
           and summary["instruction_translation"]["final_itlb_mshrs"]==0, "MMU drain or ITLB")
     for block in (summary,summary["measurement"]):
         m=block["mmu"]; g=m["l1_stride_compression"]; leaf=m["leaf_wait"]
-        check(g["tagged_matrix_requests"]>0 and g["members_admitted"]==g["members_expanded"]==g["members_completed"]
-              and 0<g["entries_allocated"]==g["entries_freed"]<=g["members_admitted"]
+        matrix=block["translation_accounting"]["by_owner"]["pim_matrix"]["requests"]
+        check(g["tagged_matrix_requests"]==matrix and
+              g["members_admitted"]==g["members_expanded"]==g["members_completed"]
+              and 0<=g["entries_allocated"]==g["entries_freed"]<=g["members_admitted"]<=matrix
               and g["group_entry_cycles"]<=g["member_cycles"] and
               g["member_cycles"]<=64*g["group_entry_cycles"], "group conservation")
+        if matrix==0:
+            check(g["tagged_l1_hits"]==g["member_cycles"]==g["group_entry_cycles"]==0,
+                  "compression attributed to a CPU-only measurement interval")
         check(leaf["release_on_accept"]==release and leaf["release_count"]==leaf["release_completed"]
               and bool(leaf["release_count"])==release and m["pte_memory_full_cycles"]==0, "leaf policy")
         cpu=block["translation_accounting"]["by_owner"]["cpu"]["l1"]

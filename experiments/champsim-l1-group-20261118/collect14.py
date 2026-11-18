@@ -19,6 +19,8 @@ import base64,gzip,json,pathlib,sys
 r=pathlib.Path('/tmp/pim-l1-group-32b-20261118'); cached=set(sys.argv[1:])
 read=lambda p:json.loads(p.read_bytes())
 doc={k:read(r/(k+'.json')) for k in ('build','launch')}
+audit=r/'entry-validation.json'
+if audit.exists():doc['entry-validation']=read(audit)
 doc.update(rows={},raw={},configs={p.name:p.read_text() for p in r.glob('compression*.cfg')},
            failures={p.stem:read(p) for p in (r/'failures').glob('*.json')},lanes={})
 for p in (r/'lanes').glob('*.json'):
@@ -94,6 +96,8 @@ def update(identity,controls):
     check(build["status"]=="passed" and build["reference_binary"]==BASE_BINARY and
           set(build["short"])==set(CASES) and set(rows)<=keys,"unverified reference or case")
     document(REPORT/"build.json",build);document(REPORT/"launch.json",incoming["launch"])
+    if "entry-validation" in incoming:
+        document(REPORT/"entry-validation.json",incoming["entry-validation"])
     for c in CASES:
         cfg=incoming["configs"][c+".cfg"].encode()
         check(hashlib.sha256(cfg).hexdigest()==build["short"][c]["config_sha256"],"config hash")
