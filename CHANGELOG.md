@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-18 — PTW 末级等待时空图的可编辑 PowerPoint
+
+一页灰阶 PowerPoint 保留基线与提前释放的事件刻度，含 127 个独立原生图形。[文件与验收记录](docs/change-log/2026-11-18-ptw-leaf-timeline-pptx.md)
+
 ## 2026-11-18 — 末级 PTE 读取期间的 PTW 占用时空图
 
 两幅灰阶时空图在同一时间轴上对照 walker 与 STLB MSHR 的释放时刻。示例周期按注明条件推演。[图稿、时序与校验](docs/change-log/2026-11-18-ptw-leaf-timeline.md)
