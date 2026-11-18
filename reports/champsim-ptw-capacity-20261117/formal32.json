@@ -1,5 +1,5 @@
 {
-  "accepted": 4,
+  "accepted": 21,
   "planned": 21,
   "rows": {
     "layer-001-warm1/walkers-queue-pte": {
@@ -221,6 +221,952 @@
       "input_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
       "output_sha256": "0dce8922b987f013d7346aa6f4a639c0f997eb04110aed6f794063caccc6cdcf",
       "control_sha256": "8990c12a60b3808e143206e4c841809adad5ef7611460c2edb6735af464a344b"
+    },
+    "layer-011-warm1/walkers": {
+      "window": "layer-011-warm1",
+      "case": "walkers",
+      "time": "2026-11-17T20:56:47+0800",
+      "result": {
+        "cycles": 17316030,
+        "control_cycles": 17400364,
+        "speedup_vs_mshr_release": 1.0048702849325162,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243756,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243756,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243756,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1032831,
+        "pte_lines": 149860,
+        "pte_line_merges": 124816,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.860569865207527,
+          "count": 149860,
+          "max": 389,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4774625
+        },
+        "releases": 213423,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "input_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
+      "output_sha256": "06ac63689927a5a435a3ce4fddfde921c4db13310d941a834abf8ac9583f629a",
+      "control_sha256": "8990c12a60b3808e143206e4c841809adad5ef7611460c2edb6735af464a344b"
+    },
+    "layer-011-warm1/walkers-queue": {
+      "window": "layer-011-warm1",
+      "case": "walkers-queue",
+      "time": "2026-11-17T21:07:20+0800",
+      "result": {
+        "cycles": 17316030,
+        "control_cycles": 17400364,
+        "speedup_vs_mshr_release": 1.0048702849325162,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243756,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243756,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243756,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1032831,
+        "pte_lines": 149860,
+        "pte_line_merges": 124816,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.860569865207527,
+          "count": 149860,
+          "max": 389,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4774625
+        },
+        "releases": 213423,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "input_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
+      "output_sha256": "0dcc2dcdf8d5bffc3e2ced9e23522bab785f7a8e6dd1c93e8b5df8630edfd4e7",
+      "control_sha256": "8990c12a60b3808e143206e4c841809adad5ef7611460c2edb6735af464a344b"
+    },
+    "layer-032-warm1/walkers-queue-pte": {
+      "window": "layer-032-warm1",
+      "case": "walkers-queue-pte",
+      "time": "2026-11-17T21:18:02+0800",
+      "result": {
+        "cycles": 16687592,
+        "control_cycles": 17398710,
+        "speedup_vs_mshr_release": 1.0426135778007994,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 88
+        },
+        "walks": 243726,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243726,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243726,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 144210,
+        "pte_line_merges": 112202,
+        "cache_issue_rejections": 10698,
+        "pte_latency": {
+          "avg": 57.493343041397964,
+          "count": 144210,
+          "max": 1013,
+          "p50": 5,
+          "p95": 244,
+          "sum": 8291115
+        },
+        "releases": 231245,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "input_sha256": "77a3d0530b6d82c6f56eb74abea72ecfec24c1aa01483993124624af4e385aed",
+      "output_sha256": "8a29c0d2a21a50f3549a4cee30dfcb0f13d18eddea82e8744c1d2af4ad62197f",
+      "control_sha256": "33918126952133b09f8551850ee9e1209cc77997895c1667144bfcd996cc4c3b"
+    },
+    "layer-032-warm1/walkers": {
+      "window": "layer-032-warm1",
+      "case": "walkers",
+      "time": "2026-11-17T21:29:00+0800",
+      "result": {
+        "cycles": 17305162,
+        "control_cycles": 17398710,
+        "speedup_vs_mshr_release": 1.0054057858574221,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243727,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243727,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243727,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1037695,
+        "pte_lines": 148553,
+        "pte_line_merges": 124630,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 32.056949371604745,
+          "count": 148553,
+          "max": 392,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4762156
+        },
+        "releases": 214503,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "input_sha256": "77a3d0530b6d82c6f56eb74abea72ecfec24c1aa01483993124624af4e385aed",
+      "output_sha256": "475fa58e114dd449d7241fd8c034b2a1a5ca6c77fe23153f52bb7b3573fd66bf",
+      "control_sha256": "33918126952133b09f8551850ee9e1209cc77997895c1667144bfcd996cc4c3b"
+    },
+    "layer-032-warm1/walkers-queue": {
+      "window": "layer-032-warm1",
+      "case": "walkers-queue",
+      "time": "2026-11-17T21:40:01+0800",
+      "result": {
+        "cycles": 17305162,
+        "control_cycles": 17398710,
+        "speedup_vs_mshr_release": 1.0054057858574221,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243727,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243727,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243727,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1037695,
+        "pte_lines": 148553,
+        "pte_line_merges": 124630,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 32.056949371604745,
+          "count": 148553,
+          "max": 392,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4762156
+        },
+        "releases": 214503,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "input_sha256": "77a3d0530b6d82c6f56eb74abea72ecfec24c1aa01483993124624af4e385aed",
+      "output_sha256": "885fce6cf4fd981459df5c02ef9c47df4accc3eb77e8e869626cd74a696284bb",
+      "control_sha256": "33918126952133b09f8551850ee9e1209cc77997895c1667144bfcd996cc4c3b"
+    },
+    "layer-053-warm1/walkers-queue-pte": {
+      "window": "layer-053-warm1",
+      "case": "walkers-queue-pte",
+      "time": "2026-11-17T21:51:10+0800",
+      "result": {
+        "cycles": 16704077,
+        "control_cycles": 17406410,
+        "speedup_vs_mshr_release": 1.0420456035972536,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 88
+        },
+        "walks": 243773,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243773,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243773,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 146211,
+        "pte_line_merges": 112287,
+        "cache_issue_rejections": 9142,
+        "pte_latency": {
+          "avg": 56.67947008091046,
+          "count": 146211,
+          "max": 1052,
+          "p50": 5,
+          "p95": 239,
+          "sum": 8287162
+        },
+        "releases": 229347,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "input_sha256": "387d57b185130f06a3f4a89f80eba21e9442939617103193d351a770e7158f87",
+      "output_sha256": "80d3b28e5c7b023ce933647fd7ac808f1d8c766f7ae65c9a56bcef55422157ed",
+      "control_sha256": "57fe32a3a991cb2f54b058beb897498a1d1a45ff927938455c0c12fa0e7ecd4a"
+    },
+    "layer-053-warm1/walkers": {
+      "window": "layer-053-warm1",
+      "case": "walkers",
+      "time": "2026-11-17T22:02:28+0800",
+      "result": {
+        "cycles": 17333411,
+        "control_cycles": 17406410,
+        "speedup_vs_mshr_release": 1.004211461898642,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243773,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243773,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243773,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1042977,
+        "pte_lines": 150730,
+        "pte_line_merges": 123532,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.770888343395477,
+          "count": 150730,
+          "max": 391,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4788826
+        },
+        "releases": 213775,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "input_sha256": "387d57b185130f06a3f4a89f80eba21e9442939617103193d351a770e7158f87",
+      "output_sha256": "55b105a9e73c4f7ca2a93d43a99f7d89edb4443fbf28932521ee1e6a7f8ed0a5",
+      "control_sha256": "57fe32a3a991cb2f54b058beb897498a1d1a45ff927938455c0c12fa0e7ecd4a"
+    },
+    "layer-053-warm1/walkers-queue": {
+      "window": "layer-053-warm1",
+      "case": "walkers-queue",
+      "time": "2026-11-17T22:13:49+0800",
+      "result": {
+        "cycles": 17333411,
+        "control_cycles": 17406410,
+        "speedup_vs_mshr_release": 1.004211461898642,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243773,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243773,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243773,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1042977,
+        "pte_lines": 150730,
+        "pte_line_merges": 123532,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.770888343395477,
+          "count": 150730,
+          "max": 391,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4788826
+        },
+        "releases": 213775,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "input_sha256": "387d57b185130f06a3f4a89f80eba21e9442939617103193d351a770e7158f87",
+      "output_sha256": "bca4ce0bcea7a022c4fe0e613bd87671009ab8326b7d3ecdea1de15ef97f8604",
+      "control_sha256": "57fe32a3a991cb2f54b058beb897498a1d1a45ff927938455c0c12fa0e7ecd4a"
+    },
+    "layer-064-warm1/walkers-queue-pte": {
+      "window": "layer-064-warm1",
+      "case": "walkers-queue-pte",
+      "time": "2026-11-17T22:25:22+0800",
+      "result": {
+        "cycles": 17034159,
+        "control_cycles": 17526157,
+        "speedup_vs_mshr_release": 1.0288830226370436,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 88
+        },
+        "walks": 243763,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243763,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243763,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 147936,
+        "pte_line_merges": 110146,
+        "cache_issue_rejections": 8844,
+        "pte_latency": {
+          "avg": 55.84178293316029,
+          "count": 147936,
+          "max": 1057,
+          "p50": 5,
+          "p95": 244,
+          "sum": 8261010
+        },
+        "releases": 229511,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "input_sha256": "836771109e67719e33827f70a80aa76552e38aec242617970cccc55347de233c",
+      "output_sha256": "eaccd3d3aff93be6a1d9d04fbd0948ff833afce1bb24721db3acbab0eda1aba0",
+      "control_sha256": "71bd1dfbf64b475e19ae22d1c8fae1271d520dfb8ab3774ed343f7a020a1473e"
+    },
+    "layer-064-warm1/walkers": {
+      "window": "layer-064-warm1",
+      "case": "walkers",
+      "time": "2026-11-17T22:37:04+0800",
+      "result": {
+        "cycles": 17450563,
+        "control_cycles": 17526157,
+        "speedup_vs_mshr_release": 1.0043318946213942,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243763,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243763,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243763,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1042895,
+        "pte_lines": 148684,
+        "pte_line_merges": 124256,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 32.19666541120766,
+          "count": 148684,
+          "max": 388,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4787129
+        },
+        "releases": 214653,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "input_sha256": "836771109e67719e33827f70a80aa76552e38aec242617970cccc55347de233c",
+      "output_sha256": "ced480e4065e5043c687d10096d26cc9af6de8bcac1ada5145085ba0b158534e",
+      "control_sha256": "71bd1dfbf64b475e19ae22d1c8fae1271d520dfb8ab3774ed343f7a020a1473e"
+    },
+    "layer-064-warm1/walkers-queue": {
+      "window": "layer-064-warm1",
+      "case": "walkers-queue",
+      "time": "2026-11-17T22:48:49+0800",
+      "result": {
+        "cycles": 17450563,
+        "control_cycles": 17526157,
+        "speedup_vs_mshr_release": 1.0043318946213942,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 243763,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 243763,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 243763,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1042895,
+        "pte_lines": 148684,
+        "pte_line_merges": 124256,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 32.19666541120766,
+          "count": 148684,
+          "max": 388,
+          "p50": 5,
+          "p95": 133,
+          "sum": 4787129
+        },
+        "releases": 214653,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "input_sha256": "836771109e67719e33827f70a80aa76552e38aec242617970cccc55347de233c",
+      "output_sha256": "2c7f1b37aadffb228d2e4607049e0bff28be0405435fcbd25faf37d9598e52af",
+      "control_sha256": "71bd1dfbf64b475e19ae22d1c8fae1271d520dfb8ab3774ed343f7a020a1473e"
+    },
+    "head_tail-warm1/walkers-queue-pte": {
+      "window": "head_tail-warm1",
+      "case": "walkers-queue-pte",
+      "time": "2026-11-17T23:02:27+0800",
+      "result": {
+        "cycles": 27424368,
+        "control_cycles": 27913472,
+        "speedup_vs_mshr_release": 1.0178346498267525,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 88
+        },
+        "walks": 380681,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 380681,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 380681,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 174758,
+        "pte_line_merges": 224893,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 60.269939001361884,
+          "count": 174758,
+          "max": 549,
+          "p50": 5,
+          "p95": 219,
+          "sum": 10532654
+        },
+        "releases": 361801,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "input_sha256": "0ceaf23f97eec8dd96ade9a811c332353ea924458dff62d30ca4b19a1796b161",
+      "output_sha256": "3d8748924feeb9c2d8177cdf68106e4080498742e29fd1012158c9e0e7849e90",
+      "control_sha256": "13b6d897eb5668e45f9eda41ed6197ad2a094fae1af1ac3eedc4f8d9966253c1"
+    },
+    "head_tail-warm1/walkers": {
+      "window": "head_tail-warm1",
+      "case": "walkers",
+      "time": "2026-11-17T23:16:06+0800",
+      "result": {
+        "cycles": 27797086,
+        "control_cycles": 27913472,
+        "speedup_vs_mshr_release": 1.0041869856430274,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 380681,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 380681,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 380681,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1532466,
+        "pte_lines": 167372,
+        "pte_line_merges": 260240,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 42.63045192744306,
+          "count": 167372,
+          "max": 451,
+          "p50": 5,
+          "p95": 133,
+          "sum": 7135144
+        },
+        "releases": 333934,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "input_sha256": "0ceaf23f97eec8dd96ade9a811c332353ea924458dff62d30ca4b19a1796b161",
+      "output_sha256": "446a5c69ac1e14b3a309dee6056cabcdf7e285c8b2be8c8942b7cb491b2ac889",
+      "control_sha256": "13b6d897eb5668e45f9eda41ed6197ad2a094fae1af1ac3eedc4f8d9966253c1"
+    },
+    "head_tail-warm1/walkers-queue": {
+      "window": "head_tail-warm1",
+      "case": "walkers-queue",
+      "time": "2026-11-17T23:29:48+0800",
+      "result": {
+        "cycles": 27797086,
+        "control_cycles": 27913472,
+        "speedup_vs_mshr_release": 1.0041869856430274,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 380681,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 380681,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 380681,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 1532466,
+        "pte_lines": 167372,
+        "pte_line_merges": 260240,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 42.63045192744306,
+          "count": 167372,
+          "max": 451,
+          "p50": 5,
+          "p95": 133,
+          "sum": 7135144
+        },
+        "releases": 333934,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "input_sha256": "0ceaf23f97eec8dd96ade9a811c332353ea924458dff62d30ca4b19a1796b161",
+      "output_sha256": "1ccaa787f226fc8a61c98c5d07b9f25664cccba7b20beb89955c590746cd930e",
+      "control_sha256": "13b6d897eb5668e45f9eda41ed6197ad2a094fae1af1ac3eedc4f8d9966253c1"
+    },
+    "entry-warm1/walkers-queue-pte": {
+      "window": "entry-warm1",
+      "case": "walkers-queue-pte",
+      "time": "2026-11-17T23:42:04+0800",
+      "result": {
+        "cycles": 1948097,
+        "control_cycles": 1949804,
+        "speedup_vs_mshr_release": 1.0008762397354958,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 88
+        },
+        "walks": 463,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 463,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 463,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 464,
+        "pte_line_merges": 10,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.80387931034483,
+          "count": 464,
+          "max": 285,
+          "p50": 5,
+          "p95": 133,
+          "sum": 14757
+        },
+        "releases": 456,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "936d4fa971eda2b8a161f40ccf8c826f2a559a95cc4fb34742ab0384080ed6ba",
+      "input_sha256": "23bc1b26ee5360ff3a01c821436074c09bdc2c2c93902866a349689104673e94",
+      "output_sha256": "43503a9b365ac2af5317446bc55b1bff171dbd18827971a00b55fa1adc145b07",
+      "control_sha256": "3461ed0411ba0fd8ee3237e393da9d785321fb995614ad1a8633903fb9cfd523"
+    },
+    "entry-warm1/walkers": {
+      "window": "entry-warm1",
+      "case": "walkers",
+      "time": "2026-11-17T23:54:31+0800",
+      "result": {
+        "cycles": 1950376,
+        "control_cycles": 1949804,
+        "speedup_vs_mshr_release": 0.9997067232164465,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 463,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 463,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 463,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 464,
+        "pte_line_merges": 10,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.217672413793103,
+          "count": 464,
+          "max": 170,
+          "p50": 5,
+          "p95": 133,
+          "sum": 14485
+        },
+        "releases": 456,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "564dd229f380dda7d3efd315e76f901fb1cbd0dae853988ced5b11935e04c809",
+      "input_sha256": "23bc1b26ee5360ff3a01c821436074c09bdc2c2c93902866a349689104673e94",
+      "output_sha256": "65856b8780711c2ed75a8aa7a15cc6c042d1cc31c4febc28894b869cb73cc1b5",
+      "control_sha256": "3461ed0411ba0fd8ee3237e393da9d785321fb995614ad1a8633903fb9cfd523"
+    },
+    "entry-warm1/walkers-queue": {
+      "window": "entry-warm1",
+      "case": "walkers-queue",
+      "time": "2026-11-18T00:06:57+0800",
+      "result": {
+        "cycles": 1950376,
+        "control_cycles": 1949804,
+        "speedup_vs_mshr_release": 0.9997067232164465,
+        "peaks": {
+          "peak_l1_mshrs": 193,
+          "peak_stlb_mshrs": 193,
+          "peak_ptw_queue": 0,
+          "peak_walkers": 193,
+          "peak_memory": 4
+        },
+        "walks": 463,
+        "queue_admission": {
+          "avg": 0.0,
+          "count": 463,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "wait_for_walker": {
+          "avg": 0.0,
+          "count": 463,
+          "max": 0,
+          "p50": 0,
+          "p95": 0,
+          "sum": 0
+        },
+        "queue_full_cycles": 0,
+        "walker_full_with_queue_cycles": 0,
+        "pte_full_cycles": 0,
+        "pte_lines": 464,
+        "pte_line_merges": 10,
+        "cache_issue_rejections": 0,
+        "pte_latency": {
+          "avg": 31.217672413793103,
+          "count": 464,
+          "max": 170,
+          "p50": 5,
+          "p95": 133,
+          "sum": 14485
+        },
+        "releases": 456,
+        "dtlb_full_cycles": 0,
+        "stlb_full_cycles": 0
+      },
+      "config_sha256": "9530f0929b954dce50a2ab0eb49d01465fa2c019e93e5292d34b1161ed154ef2",
+      "input_sha256": "23bc1b26ee5360ff3a01c821436074c09bdc2c2c93902866a349689104673e94",
+      "output_sha256": "50b98a3e4a287f9f2d868f620fa4a17dd84244c4185137562f09afc05872850c",
+      "control_sha256": "3461ed0411ba0fd8ee3237e393da9d785321fb995614ad1a8633903fb9cfd523"
     }
+  },
+  "weighted_control_cycles": 1143824689,
+  "weighted_cycles": {
+    "walkers": 1138360081,
+    "walkers-queue": 1138360081,
+    "walkers-queue-pte": 1098469025
+  },
+  "speedup_vs_mshr_release": {
+    "walkers": 1.0048004213176551,
+    "walkers-queue": 1.0048004213176551,
+    "walkers-queue-pte": 1.0412898888978686
   }
 }

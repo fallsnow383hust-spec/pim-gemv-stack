@@ -1,0 +1,160 @@
+{
+  "pair": {
+    "warmup": "token1",
+    "measurement_layers": 64,
+    "time": "2026-11-18T06:46:37+0800",
+    "cycles": 1148362182,
+    "baseline_cycles": 1219842112,
+    "speedup": 1.0622451097052934,
+    "cycle_reduction_pct": 5.8597690059088565,
+    "walks": 15981390,
+    "pte_lines": 10513619,
+    "releases": 15856542,
+    "itlb": {
+      "completed": 105505276,
+      "hits": 105504962,
+      "misses": 314,
+      "requests": 105505276,
+      "stlb_cross_merges": 0,
+      "walks": 48
+    },
+    "pim": 31234560,
+    "digest": "706614bed84eb1de5f4eaebcd328a94f6c83d23205208d60e3a96748cbe561bc",
+    "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+    "baseline_output_sha256": "57a9d38d466bf0351416e84057a5bfb34a12b4d52928b5417234b017c590a933"
+  },
+  "variants": {
+    "baseline": {
+      "time": "2026-11-18T06:46:37+0800",
+      "input": {
+        "job": {
+          "name": "full64-warm-token1",
+          "unit": "full",
+          "case": "baseline",
+          "warmup": "token1",
+          "warmup_begin": 0,
+          "begin": 535355594,
+          "end": 1064328905,
+          "expected_pim": 31234560,
+          "measurement_layers": 64,
+          "measurement_includes_entry_and_head": true
+        },
+        "counts": {
+          "warm_cpu": 504121034,
+          "warm_pim": 31234560,
+          "measured_cpu": 497738751,
+          "measured_pim": 31234560
+        },
+        "submitted_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "compressed_sha256": "899d97f12485cc799d63904aed15a249d1330ac9f2e00dd5459ef9068087820f",
+        "source_identity": {
+          "bytes": 10290735708,
+          "mtime_ns": 1794909572797740249,
+          "inode": 592891,
+          "device": 47
+        },
+        "inventory_counts": [
+          15652692,
+          166
+        ]
+      },
+      "metrics": {
+        "measured_cycles": 1219842112,
+        "measured_instructions": 528973311,
+        "measured_pim": 31234560,
+        "warmup_instructions": 535355594,
+        "computing_cycles": {
+          "0": 436656544,
+          "1": 16744532,
+          "2": 17194616,
+          "3": 49601684,
+          "4": 699644736
+        },
+        "computing_sample_cycles": 1219842112,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "inventory_sha256": "610378ed04a2c38207d92f4f5532953ddaf256edd6eb0b7650e3e3255bbe5245",
+        "walks": 15981390,
+        "pte_lines": 11065784,
+        "ifetch": {
+          "completed": 105492040,
+          "hits": 105491726,
+          "misses": 314,
+          "requests": 105492040,
+          "stlb_cross_merges": 0,
+          "walks": 48
+        },
+        "peak_computing": 4,
+        "output_sha256": "57a9d38d466bf0351416e84057a5bfb34a12b4d52928b5417234b017c590a933"
+      },
+      "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+      "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "mmu_sha256": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0"
+    },
+    "mshr-release": {
+      "time": "2026-11-18T04:42:58+0800",
+      "input": {
+        "job": {
+          "name": "full64-warm-token1",
+          "unit": "full",
+          "case": "baseline",
+          "warmup": "token1",
+          "warmup_begin": 0,
+          "begin": 535355594,
+          "end": 1064328905,
+          "expected_pim": 31234560,
+          "measurement_layers": 64,
+          "measurement_includes_entry_and_head": true
+        },
+        "counts": {
+          "warm_cpu": 504121034,
+          "warm_pim": 31234560,
+          "measured_cpu": 497738751,
+          "measured_pim": 31234560
+        },
+        "submitted_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "compressed_sha256": "899d97f12485cc799d63904aed15a249d1330ac9f2e00dd5459ef9068087820f",
+        "source_identity": {
+          "bytes": 10290735708,
+          "mtime_ns": 1794909572797740249,
+          "inode": 592891,
+          "device": 47
+        },
+        "inventory_counts": [
+          15652692,
+          166
+        ]
+      },
+      "metrics": {
+        "measured_cycles": 1148362182,
+        "measured_instructions": 528973311,
+        "measured_pim": 31234560,
+        "warmup_instructions": 535355594,
+        "computing_cycles": {
+          "0": 370148686,
+          "1": 15472080,
+          "2": 13097106,
+          "3": 41725772,
+          "4": 707918538
+        },
+        "computing_sample_cycles": 1148362182,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "inventory_sha256": "610378ed04a2c38207d92f4f5532953ddaf256edd6eb0b7650e3e3255bbe5245",
+        "walks": 15981390,
+        "pte_lines": 10513619,
+        "ifetch": {
+          "completed": 105505276,
+          "hits": 105504962,
+          "misses": 314,
+          "requests": 105505276,
+          "stlb_cross_merges": 0,
+          "walks": 48
+        },
+        "peak_computing": 4,
+        "output_sha256": "706614bed84eb1de5f4eaebcd328a94f6c83d23205208d60e3a96748cbe561bc"
+      },
+      "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+      "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+      "mmu_sha256": "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d"
+    }
+  }
+}

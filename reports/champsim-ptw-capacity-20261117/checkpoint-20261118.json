@@ -1,0 +1,105 @@
+{
+  "checked": "2026-11-18T09:31:10+0800",
+  "capacity32": {
+    "status": "completed",
+    "current": [
+      null,
+      null
+    ],
+    "accepted": [
+      "entry-warm1/walkers",
+      "entry-warm1/walkers-queue",
+      "entry-warm1/walkers-queue-pte",
+      "head_tail-warm1/walkers",
+      "head_tail-warm1/walkers-queue",
+      "head_tail-warm1/walkers-queue-pte",
+      "layer-001-warm1/walkers",
+      "layer-001-warm1/walkers-queue",
+      "layer-001-warm1/walkers-queue-pte",
+      "layer-011-warm1/walkers",
+      "layer-011-warm1/walkers-queue",
+      "layer-011-warm1/walkers-queue-pte",
+      "layer-032-warm1/walkers",
+      "layer-032-warm1/walkers-queue",
+      "layer-032-warm1/walkers-queue-pte",
+      "layer-053-warm1/walkers",
+      "layer-053-warm1/walkers-queue",
+      "layer-053-warm1/walkers-queue-pte",
+      "layer-064-warm1/walkers",
+      "layer-064-warm1/walkers-queue",
+      "layer-064-warm1/walkers-queue-pte"
+    ],
+    "planned": 21,
+    "interruptions": 0
+  },
+  "full64": {
+    "baseline": {
+      "state": "starting",
+      "warmup": "layer1",
+      "unit": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "CPUUsageNSec": "42902322074000"
+      },
+      "accepted": [
+        "token1"
+      ],
+      "tail": [
+        "STAGE511_PROGRESS {\"cycles\":397855968,\"fed\":170000033,\"measuring\":true,\"retired\":169999641}",
+        "STAGE511_PROGRESS {\"cycles\":420528529,\"fed\":180000036,\"measuring\":true,\"retired\":179999644}"
+      ],
+      "progress": {}
+    },
+    "mshr-release": {
+      "state": "starting",
+      "warmup": "layer1",
+      "unit": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "CPUUsageNSec": "40917345092000"
+      },
+      "accepted": [
+        "token1"
+      ],
+      "tail": [
+        "STAGE511_PROGRESS {\"cycles\":892520113,\"fed\":410000064,\"measuring\":true,\"retired\":409999672}",
+        "STAGE511_PROGRESS {\"cycles\":913865965,\"fed\":420000064,\"measuring\":true,\"retired\":419999672}"
+      ],
+      "progress": {}
+    }
+  },
+  "capture72": {
+    "capture": "capturing",
+    "time": "2026-11-18T09:31:09+0800",
+    "markers_bytes": 0,
+    "timing": "waiting_for_accepted_72b_trace",
+    "windows": [
+      "layer-001",
+      "layer-014",
+      "layer-040",
+      "layer-066",
+      "layer-080",
+      "entry",
+      "head_tail"
+    ],
+    "cases": [
+      "baseline",
+      "mshr-release",
+      "walkers-queue-pte",
+      "walkers",
+      "walkers-queue"
+    ],
+    "accepted": 0,
+    "planned": 35
+  },
+  "available_kib": 40842068,
+  "versions": {
+    "binary": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+    "pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+    "scripts": {
+      "run32.py": "1006bc343d466eec75047750f742b3a4b41d748431b8d668a788f25a02d4ce2d",
+      "ptw_capacity.py": "2841d880e198cc5fa9e8c9be6c4bc22a9feb87e4d14954fa063a76df18721e08",
+      "strata_campaign.py": "4a34e40da8179fb366f749a65791e4199b5875160c2f9c36e7b222f1c420d0d5"
+    }
+  }
+}
