@@ -1,6 +1,7 @@
 # Unified patches contain a literal space on blank context lines.
 *.patch text eol=lf -whitespace
 *.sh text eol=lf
+/configs/champsim_mmu_4level_shared_ptw_8_16.cfg text eol=lf
 reports/stage3-server/core_patch.log text eol=lf -whitespace
 # These Linux inputs and outputs are checked byte-for-byte against the formal run receipts.
 /reports/champsim-leaf-wait-20261115/original-hold-output.json text eol=lf

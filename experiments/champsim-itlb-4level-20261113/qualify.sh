@@ -15,6 +15,8 @@ if [[ "$1" == mmu ]]; then
     c++ "${opts[@]}" "$file" mmu.o translation_prefetch.o neighborhood.o -o "$out/test"
     "$out/test"
   done
+  c++ "${opts[@]}" "$here/tests/shared_ptw_test.cc" mmu.o translation_prefetch.o neighborhood.o -o "$out/shared_ptw_test"
+  "$out/shared_ptw_test" "$root/configs/champsim_mmu_4level_shared_ptw_8_16.cfg"
 elif [[ "$1" == frontend ]]; then
   sim="$scratch/build-itlb/pim_ooo"
   mkdir -p "$scratch/frontend-itlb"

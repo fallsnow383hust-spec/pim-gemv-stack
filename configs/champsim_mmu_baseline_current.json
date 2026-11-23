@@ -1,11 +1,12 @@
 {
   "schema": "champsim-baseline-selection-v1",
-  "id": "four-level-shared-itlb-dtlb-four-compute-full64-20261116",
+  "id": "four-level-four-compute-shared-ptw-20261123",
   "default_page_table_levels": 4,
   "runner_source": "experiments/champsim-itlb-4level-20261113",
   "pipeline_config": "configs/champsim_pipeline_4level_itlb_4compute.json",
   "trace_contract": "configs/qwen32b_full64_trace.json",
-  "performance_status": "four-compute full64 reference requires a new matched baseline",
+  "trace_contract_scope": "capture and ROI; use the MMU profile selected here for new timing runs",
+  "performance_status": "shared PTW profile requires a newly measured matched baseline",
   "pim_compute_groups": 4,
   "status": "default reference for future ChampSim analyses and new matched-baseline experiments; not a launch request",
   "resources": {
@@ -16,14 +17,16 @@
     "l1_dtlb_mshrs": 8,
     "stlb_mshrs": 16,
     "ptw_pending_entries": 4,
-    "walkers": 4,
+    "walkers": 1,
+    "ptw_concurrent_walks": 4,
+    "ptw_mshr_size": 4,
     "walks_started_per_cycle": 1,
-    "pte_transaction_slots": 4
+    "pte_transaction_slots": 0
   },
   "profiles": {
     "4": {
-      "path": "configs/champsim_mmu_4level_itlb_8_16.cfg",
-      "sha256": "807a87d6aaebef9023ff7bc0baf3621926a5fea0ab150d52b5fd785a07c5da97",
+      "path": "configs/champsim_mmu_4level_shared_ptw_8_16.cfg",
+      "sha256": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
       "model_itlb": true
     },
     "5": {
@@ -54,6 +57,7 @@
   "historical_data_side_json": "configs/xeon6_mmu_baseline.json",
   "comparison_rule": "Both sides must match in fetch translation, code and data page layout, page table depth, ROI, warmup, capacities and simulator version. Do not use historical data-only denominators.",
   "historical_controls": {
+    "four_level_itlb_full64_original": "configs/champsim_mmu_4level_itlb_8_16.cfg",
     "data_only_four_level": "configs/champsim_mmu_4level_8_16.cfg",
     "old_four_level_mshrs": [
       4,

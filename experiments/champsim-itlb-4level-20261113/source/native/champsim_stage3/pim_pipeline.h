@@ -191,6 +191,7 @@ class Pipeline {
   const mmu::Stats& mmu_stats() const { return mmu_.stats(); }
   const mmu::NeighborhoodStats& neighborhood_stats() const { return mmu_.neighborhood_stats(); }
   std::array<u64,5> mmu_occupancy() const { return mmu_.occupancy(); }
+  std::size_t ptw_mshr_occupancy() const { return mmu_.ptw_mshr_occupancy(); }
   u64 itlb_occupancy() const { return mmu_.itlb_occupancy(); }
   const mmu::PrefetchStats& prefetch_stats() const { return mmu_.prefetch_stats(); }
   const std::deque<mmu::PrefetchAudit>& prefetch_audit() const { return mmu_.prefetch_audit(); }

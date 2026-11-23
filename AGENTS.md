@@ -14,9 +14,9 @@
 
 当前最新工作以 `CHANGELOG.md` 最上面的条目为准；这些规则不授权启动新的正式实验或提高资源上限。
 
-## 后续ChampSim基线参考（2026-11-11用户更新）
+## 后续 ChampSim 基线参考（2026-11-23 用户更新）
 
-- 新实验和机制讨论默认参考较新的资源配置：L1 DTLB MSHR 8项、STLB MSHR 16项、PTW pending queue 4项、walker 4个、walk发起1/cycle。入口文件为`configs/champsim_mmu_baseline_current.json`，四/五级分别使用其指定cfg。
+- 四级新实验与机制讨论以共享 PTW 为参考。单个引擎支持最多 4 个活动 walk，PTW MSHR 硬上限 4 项，pending 4 项，每周期启动 1 个 walk。ITLB/DTLB/STLB MSHR 为 4/8/16。入口为 `configs/champsim_mmu_baseline_current.json`，五级条目保存历史配置。
 - 旧4/4 MSHR仅作为明确标注的历史配置或兼容性回归；不得继续把“前面只有4项MSHR”当成当前基线前提，也不得把STLB 16项直接等同于16个可同时扫描或遍历的不同VPN。
 - 页表级数、布局、窗口及其他参数仍需明确选择。新基线必须使用匹配配置/布局/窗口的分母；保留所有旧结果，不因默认参考更新自动补跑或启动正式实验。不能仅凭配置上限断言实际瓶颈。
 

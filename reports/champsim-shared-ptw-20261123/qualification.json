@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+  "old_binary_sha256": "decb3386a32f195252be74dedaca75a3d168df590d2f219e28239f12236981bd",
+  "shared_config_sha256": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+  "source_sha256": {
+    "mmu/mmu.cc": "12dfe4ba98d07e3516090be1faa5a5afce23f321bb1f9a95cd24de47ac341d01",
+    "mmu/mmu.h": "d96e7e8ab9d19106cb80028cfbc89dbbe492150f55c3db32a552f1a0063c6f9a",
+    "champsim_stage3/runner.cc": "19a74f02ed6f51bbd121926b587583023c2e53c2cd2a0302dc2aee211c406683",
+    "champsim_stage3/pim_pipeline.h": "ac9a12b368d0f179b471fd8f3230dc9120f54106322bbd16c2572e1da139e7e1"
+  },
+  "pipeline_config_sha256": "22645d00722e305edb10c5863919bd1d6f5b1ab943675c71aa1e25b49a3eca3b",
+  "short_input_sha256": "7893696a8cd55568b07dc9f91108fe4286d141b042b941b7fdb37a9597cc4e39",
+  "cases": {
+    "baseline": {
+      "cycles": 33493,
+      "retired": 15872,
+      "peak_active_walks": 4,
+      "peak_ptw_mshrs": 4,
+      "peak_pte_lines": 3,
+      "leaf_releases": 0,
+      "blocked_cycles": 0,
+      "resources": {
+        "l1_mshrs": 8,
+        "page_table_levels": 4,
+        "pending_queue": 4,
+        "ptw_concurrent_walks": 4,
+        "ptw_mshr_size": 4,
+        "stlb_mshrs": 16,
+        "walkers": 1
+      }
+    },
+    "release": {
+      "cycles": 32402,
+      "retired": 15872,
+      "peak_active_walks": 4,
+      "peak_ptw_mshrs": 4,
+      "peak_pte_lines": 4,
+      "leaf_releases": 636,
+      "blocked_cycles": 0,
+      "resources": {
+        "l1_mshrs": 8,
+        "page_table_levels": 4,
+        "pending_queue": 4,
+        "ptw_concurrent_walks": 4,
+        "ptw_mshr_size": 4,
+        "stlb_mshrs": 16,
+        "walkers": 1
+      }
+    },
+    "compression": {
+      "cycles": 33424,
+      "retired": 15872,
+      "peak_active_walks": 4,
+      "peak_ptw_mshrs": 4,
+      "peak_pte_lines": 3,
+      "leaf_releases": 0,
+      "blocked_cycles": 0,
+      "resources": {
+        "l1_mshrs": 8,
+        "page_table_levels": 4,
+        "pending_queue": 4,
+        "ptw_concurrent_walks": 4,
+        "ptw_mshr_size": 4,
+        "stlb_mshrs": 16,
+        "walkers": 1
+      }
+    },
+    "combined": {
+      "cycles": 31499,
+      "retired": 15872,
+      "peak_active_walks": 4,
+      "peak_ptw_mshrs": 4,
+      "peak_pte_lines": 7,
+      "leaf_releases": 636,
+      "blocked_cycles": 0,
+      "resources": {
+        "l1_mshrs": 8,
+        "page_table_levels": 4,
+        "pending_queue": 4,
+        "ptw_concurrent_walks": 4,
+        "ptw_mshr_size": 4,
+        "stlb_mshrs": 16,
+        "walkers": 1
+      }
+    }
+  },
+  "cpp_gate_pass_lines": 236,
+  "shared_ptw_fixtures": [
+    "shared engine: 4 active walks, 4 PTW MSHRs, 3 outstanding lines before drain",
+    "2-MSHR test: full table blocks new walks, upper-level retry reuses its entry",
+    "early release: 6 STLB entries await 5 PTE lines with 0 retained PTW entries"
+  ],
+  "previous_attempt_failure": "incomplete config",
+  "previous_attempt_failure_sha256": "e5a6598156c420b8210cb89c5d5385c3f05114063edaebef24d6830b515ce647",
+  "warmup_instructions": 512,
+  "measured_instructions": 15872,
+  "legacy_summary_equal": true,
+  "shared_summary_equal_excluding_new_ptw_fields": true,
+  "server_gate_receipt_sha256": "11438a1b7072fc13718fe03e6357150725718470cbb81dc2d75f6fbf012d7803",
+  "pipeline_comparison": {
+    "frozen_pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+    "checked_pipeline_sha256": "22645d00722e305edb10c5863919bd1d6f5b1ab943675c71aa1e25b49a3eca3b",
+    "canonical_text_equal": true,
+    "config_values_equal": true
+  }
+}

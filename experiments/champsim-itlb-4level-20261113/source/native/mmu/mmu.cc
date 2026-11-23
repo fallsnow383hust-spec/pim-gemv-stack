@@ -36,6 +36,9 @@ void Config::validate() const {
   require(pim_all_pte_hit == "none" || pim_all_pte_hit == "l1d" ||
           pim_all_pte_hit == "l2" || pim_all_pte_hit == "llc", "unknown PTE ideal cache level");
   require(pim_all_pte_hit_latency > 0, "PTE ideal hit latency must be positive");
+  require((ptw_concurrent_walks == 0) == (ptw_mshr_size == 0),
+          "shared PTW requires both a walk concurrency limit and an MSHR size");
+  require(!ptw_concurrent_walks || walkers == 1, "shared PTW uses one engine");
   auto caches = std::vector<CacheConfig>{l1, stlb, pb, itlb};
   caches.insert(caches.end(), psc.begin(), psc.end());
   for (auto cache : caches)
@@ -68,7 +71,8 @@ Config Config::read(const std::string& path) {
     keys.emplace("pml5_entries", &c.psc[0].entries);
     keys.emplace("pml5_ways", &c.psc[0].ways);
   }
-  const std::map<std::string, unsigned*> instruction_keys{
+  const std::map<std::string, unsigned*> optional_keys{
+    {"ptw_concurrent_walks", &c.ptw_concurrent_walks}, {"ptw_mshr_size", &c.ptw_mshr_size},
     {"itlb_entries", &c.itlb.entries}, {"itlb_ways", &c.itlb.ways}, {"itlb_latency", &c.itlb.latency},
     {"itlb_mshrs", &c.itlb_mshrs}, {"itlb_ports", &c.itlb_ports}};
   std::ifstream input(path);
@@ -93,7 +97,7 @@ Config Config::read(const std::string& path) {
     } else if (key == "all_demand_l1_hit") {
       require(value <= 1, "all_demand_l1_hit must be boolean");
       c.all_demand_l1_hit = value != 0;
-    } else if (auto it = instruction_keys.find(key); it != instruction_keys.end()) {
+    } else if (auto it = optional_keys.find(key); it != optional_keys.end()) {
       *it->second = static_cast<unsigned>(value);
     } else if (key == "merge_memory_lines") {
       require(value <= 1, "merge_memory_lines must be boolean");
@@ -439,9 +443,16 @@ void Model::finish(Operation& op) {
     if (config_.model_itlb && stlb_leaders_.erase({op.asid, op.va >> 12}) != 1)
       throw std::logic_error("missing shared STLB reservation");
   }
-  if (op.walker_reserved) --walker_reserved_count_;
-  op.l1_reserved = op.stlb_reserved = op.walker_reserved = false;
+  release_walk_context(op);
+  op.l1_reserved = op.stlb_reserved = false;
   set_state(op, State::Done);
+}
+
+void Model::release_walk_context(Operation& op) {
+  if (!op.walker_reserved) return;
+  ptw_mshrs_.erase(op.id);
+  op.walker_reserved = false;
+  --walker_reserved_count_;
 }
 void Model::consume_pte(Operation& op, u64 address) {
   auto descriptor = table_.read(address);
@@ -733,17 +744,152 @@ void Model::record_occupancy() {
   }
   stats_.stlb_full_cycles += n[1] == config_.stlb_mshrs && has(State::STMiss);
   stats_.ptw_queue_full_cycles += n[2] == config_.ptw_queue_entries && has(State::PTWQueueWait);
-  stats_.walker_full_cycles += n[3] == config_.walkers && has(State::WalkWait);
-  stats_.leaf_wait.queued_with_held_leaf += n[3] == config_.walkers && has(State::WalkWait) && held_leaf_pending_ != 0;
+  const auto walk_limit = config_.walk_context_limit();
+  const bool walk_blocked = n[3] == walk_limit && has(State::WalkWait);
+  stats_.walker_full_cycles += walk_blocked;
+  stats_.leaf_wait.queued_with_held_leaf += walk_blocked && held_leaf_pending_ != 0;
   stats_.walker_busy_cycles += n[3] != 0;
-  stats_.walker_saturated_cycles += n[3] == config_.walkers;
+  stats_.walker_saturated_cycles += n[3] == walk_limit;
+  const auto ptw_used = ptw_mshrs_.size();
+  if (config_.ptw_mshr_size && ptw_used == config_.ptw_mshr_size) {
+    const auto& ready = state_ids_[state_index(State::MemoryWait)];
+    stats_.ptw_mshr_blocked_cycles += std::any_of(ready.begin(), ready.end(),
+                                                  [&](u64 id) { return !ptw_mshrs_.count(id); });
+  }
   const bool limited_lines = config_.memory_slots != 0;
   stats_.memory_full_cycles += limited_lines && n[4] == config_.memory_slots && has(State::MemoryWait);
   stats_.ingress_full_cycles += outstanding_ == config_.ingress;
   if (n[0] > config_.l1_mshrs || n[1] > config_.stlb_mshrs || n[2] > config_.ptw_queue_entries ||
-      n[3] > config_.walkers || (limited_lines && n[4] > config_.memory_slots) || itlb_reserved_count_ > config_.itlb_mshrs)
+      n[3] > walk_limit || ptw_used > config_.ptw_mshr_size || ptw_used > n[3] ||
+      (limited_lines && n[4] > config_.memory_slots) || itlb_reserved_count_ > config_.itlb_mshrs)
     throw std::logic_error("resource capacity exceeded");
 }
+void Model::start_walks() {
+  for (unsigned n = 0; n < config_.walk_ports && walker_reserved_count_ < config_.walk_context_limit(); ++n) {
+    auto* op = select(State::WalkWait, 6, [&](const Operation& c) { return !neighborhood_.enabled || !neighbor_blocked(c); }); if (!op) break;
+    const u64 queue_wait = cycle_ - op->ptw_enqueued;
+    ++stats_.ptw_queue_wait_count;
+    stats_.ptw_queue_wait_sum += queue_wait;
+    stats_.ptw_queue_wait_max = std::max(stats_.ptw_queue_wait_max, queue_wait);
+    stats_.ptw_queue_wait_samples.push_back(queue_wait);
+    op->walker_reserved = true; ++walker_reserved_count_;
+    stats_.itlb_walks += op->ifetch;
+    set_state(*op, State::PSCProbe);
+    if (!op->neighbor_progress) { op->table = table_.root(op->asid); op->level = page_table_levels; }
+    else ++neighbor_stats_.resumed_walks;
+    op->walk_started = cycle_;
+    op->result.reset();
+    // Probe each real finite PWC exactly once, including PIM oracle walks.
+    // A real hit must retain its ordinary LRU effect on shared CPU/PIM state.
+    for (unsigned i = 0; i < psc_.size(); ++i) if (auto entry = psc_[i].find(op->asid, op->va)) {
+      // A cached pointer may advance the saved progress, never roll it back.
+      if (!op->neighbor_progress || (entry->shift - 12) / 9 < op->level) op->result = entry;
+      op->psc_hit_mask |= 1u << i;
+    }
+    op->eligible_leaf_release = op->stlb_reserved && !op->neighbor_progress && (op->psc_hit_mask & (1u << (psc_levels - 1)));
+    const bool force_pwc = config_.pim_perfect_pwc && has_pim_demand(*op);
+    if (force_pwc) {
+      unsigned oracle_hit_mask = 0;
+      if (auto entry = perfect_pwc_entry(op->asid, op->va, oracle_hit_mask)) {
+        // Smaller shift means a deeper non-leaf pointer. Keep an equally deep
+        // real hit; synthesize only missing depth, without a finite-PWC insert.
+        if (!op->result || entry->shift < op->result->shift) op->result = entry;
+        op->psc_hit_mask |= oracle_hit_mask;
+        // Preserve the existing effective-oracle-walk counter and hit masks.
+        ++stats_.pim_perfect_pwc_walks;
+      }
+    }
+    stats_.psc_all.record(op->psc_hit_mask);
+    const auto& origin = op->waiters.front().request;
+    const unsigned origin_index = origin.kind == Kind::Prefetch ? 2 : (origin.pim ? 1 : 0);
+    stats_.psc_by_origin[origin_index].record(op->psc_hit_mask);
+    stats_.psc_hits += op->result.has_value();
+    op->ready = cycle_ + config_.psc_latency; op->path = "walk";
+    // Exact output-only launch-order invariant, without retaining every timestamp.
+    if (stats_.walks && cycle_ <= stats_.walk_launch_last_cycle) ++stats_.walk_launch_nonincreasing;
+    stats_.walk_launch_last_cycle = cycle_; ++stats_.walks;
+    if (op->demand()) ++stats_.demand_walks; else ++stats_.prefetch_walks;
+  }
+}
+
+void Model::issue_walk_steps() {
+  for (unsigned n = 0; n < config_.memory_ports; ++n) {
+    auto* op = select(State::MemoryWait, 7, [&](const Operation& candidate) {
+      if (config_.ptw_mshr_size && ptw_mshrs_.size() >= config_.ptw_mshr_size &&
+          !ptw_mshrs_.count(candidate.id)) return false;
+      u64 pte = candidate.table + ((candidate.va >> level_shift(candidate.level)) & 511) * 8;
+      const bool forced_leaf = config_.pim_all_pte_hit != "none" ? has_pim_demand(candidate) :
+                              (config_.pim_leaf_pte_l1_hit || config_.pim_leaf_pte_l2_hit ||
+                                config_.pim_leaf_pte_llc_hit) &&
+                               has_pim_demand(candidate) && table_.read(pte).leaf;
+      // An external cache hierarchy returns a physical line identity, so the
+      // MMU owns one outstanding transaction per line. The isolated model
+      // retains the configurable merge switch used by Stage 2 experiments.
+      const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
+      return config_.memory_slots == 0 || occupancy()[4] < config_.memory_slots || (merge &&
+        std::any_of(memory_.begin(), memory_.end(), [&](auto& m) {
+          return m.line == base(pte, 6) && m.forced_leaf_hit == forced_leaf;
+        }));
+    });
+    if (!op) break;
+    u64 pte = op->table + ((op->va >> level_shift(op->level)) & 511) * 8;
+    const u64 line = base(pte, 6);
+    const bool forced_leaf = config_.pim_all_pte_hit != "none" ? has_pim_demand(*op) :
+                            (config_.pim_leaf_pte_l1_hit || config_.pim_leaf_pte_l2_hit ||
+                              config_.pim_leaf_pte_llc_hit) &&
+                             has_pim_demand(*op) && table_.read(pte).leaf;
+    const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
+    auto it = std::find_if(memory_.begin(), memory_.end(), [&](auto& m) {
+      return merge && m.line == line && m.forced_leaf_hit == forced_leaf;
+    });
+    if (it != memory_.end()) { it->consumers.emplace_back(op->id, pte); ++stats_.memory_line_merges; }
+    else {
+      const unsigned oracle_target = config_.pim_pte_cache_hit == "none" || !has_pim_demand(*op) ? 0 :
+        config_.pim_pte_cache_hit == "l1d" ? 1 : config_.pim_pte_cache_hit == "l2" ? 2 : 3;
+      if (memory_port_ != nullptr && !forced_leaf &&
+          !(oracle_target ? memory_port_->issue_oracle(line, oracle_target) : memory_port_->issue(line))) {
+        ++stats_.memory_port_rejections;
+        break;
+      }
+      const unsigned forced_latency = config_.pim_all_pte_hit != "none" ? config_.pim_all_pte_hit_latency :
+                                      config_.pim_leaf_pte_l1_hit ? config_.pim_leaf_pte_l1_hit_latency :
+                                      config_.pim_leaf_pte_l2_hit ? config_.pim_leaf_pte_l2_hit_latency :
+                                      config_.pim_leaf_pte_llc_hit_latency;
+      const u64 ready = forced_leaf ? cycle_ + forced_latency :
+        (memory_port_ == nullptr ? cycle_ + config_.memory_latency : std::numeric_limits<u64>::max());
+      memory_.push_back({line, cycle_, ready, forced_leaf, {{op->id, pte}}, op->accounting_origin});
+      ++stats_.memory_transactions;
+      if (forced_leaf && config_.pim_all_pte_hit != "none")
+        ++stats_.pim_all_pte_hit_transactions[config_.pim_all_pte_hit == "l1d" ? 0 :
+                                             config_.pim_all_pte_hit == "l2" ? 1 : 2];
+      stats_.pim_leaf_pte_l1_hits += forced_leaf && config_.pim_leaf_pte_l1_hit;
+      stats_.pim_leaf_pte_l2_hits += forced_leaf && config_.pim_leaf_pte_l2_hit;
+      stats_.pim_leaf_pte_llc_hits += forced_leaf && config_.pim_leaf_pte_llc_hit;
+    }
+    // Keep one PTW MSHR per walk after acceptance, including when several walks
+    // join the same line. Subsequent levels reuse the same entry.
+    if (config_.ptw_mshr_size) {
+      require(op->walker_reserved, "PTE issue without an active walk context");
+      ptw_mshrs_.insert(op->id);
+      stats_.peak_ptw_mshrs = std::max<u64>(stats_.peak_ptw_mshrs, ptw_mshrs_.size());
+    }
+    // The cache accepted the physical request, or the walk joined a real pending line.
+    // Its STLB MSHR and return association remain live through normal validation and fill.
+    if (op->level == 1) {
+      if (config_.pwc_leaf_wait_release && op->eligible_leaf_release) {
+        require(op->walker_reserved && walker_reserved_count_ > 0, "terminal PTE handoff without walker");
+        op->leaf_detached = true;
+        release_walk_context(*op);
+        ++stats_.leaf_wait.releases;
+      } else {
+        ++held_leaf_pending_;
+      }
+    }
+    ++stats_.pte_references; set_state(*op, State::MemoryPending);
+    if (op->demand()) ++stats_.demand_pte_references; else ++stats_.prefetch_pte_references;
+  }
+}
+
 void Model::tick() {
   // All events due at C complete before new stage issues at C; every stage has
   // positive latency. Sampling is after dispatch. Responses/fill fanout ideal.
@@ -895,121 +1041,11 @@ void Model::tick() {
     queued_this_cycle = true;
   };
   enqueue_ptw();
-  for (unsigned n = 0; n < config_.walk_ports && occupancy()[3] < config_.walkers; ++n) {
-    auto* op = select(State::WalkWait, 6, [&](const Operation& c) { return !neighborhood_.enabled || !neighbor_blocked(c); }); if (!op) break;
-    const u64 queue_wait = cycle_ - op->ptw_enqueued;
-    ++stats_.ptw_queue_wait_count;
-    stats_.ptw_queue_wait_sum += queue_wait;
-    stats_.ptw_queue_wait_max = std::max(stats_.ptw_queue_wait_max, queue_wait);
-    stats_.ptw_queue_wait_samples.push_back(queue_wait);
-    op->walker_reserved = true; ++walker_reserved_count_;
-    stats_.itlb_walks += op->ifetch;
-    set_state(*op, State::PSCProbe);
-    if (!op->neighbor_progress) { op->table = table_.root(op->asid); op->level = page_table_levels; }
-    else ++neighbor_stats_.resumed_walks;
-    op->walk_started = cycle_;
-    op->result.reset();
-    // Probe each real finite PWC exactly once, including PIM oracle walks.
-    // A real hit must retain its ordinary LRU effect on shared CPU/PIM state.
-    for (unsigned i = 0; i < psc_.size(); ++i) if (auto entry = psc_[i].find(op->asid, op->va)) {
-      // A cached pointer may advance the saved progress, never roll it back.
-      if (!op->neighbor_progress || (entry->shift - 12) / 9 < op->level) op->result = entry;
-      op->psc_hit_mask |= 1u << i;
-    }
-    op->eligible_leaf_release = op->stlb_reserved && !op->neighbor_progress && (op->psc_hit_mask & (1u << (psc_levels - 1)));
-    const bool force_pwc = config_.pim_perfect_pwc && has_pim_demand(*op);
-    if (force_pwc) {
-      unsigned oracle_hit_mask = 0;
-      if (auto entry = perfect_pwc_entry(op->asid, op->va, oracle_hit_mask)) {
-        // Smaller shift means a deeper non-leaf pointer. Keep an equally deep
-        // real hit; synthesize only missing depth, without a finite-PWC insert.
-        if (!op->result || entry->shift < op->result->shift) op->result = entry;
-        op->psc_hit_mask |= oracle_hit_mask;
-        // Preserve the existing effective-oracle-walk counter and hit masks.
-        ++stats_.pim_perfect_pwc_walks;
-      }
-    }
-    stats_.psc_all.record(op->psc_hit_mask);
-    const auto& origin = op->waiters.front().request;
-    const unsigned origin_index = origin.kind == Kind::Prefetch ? 2 : (origin.pim ? 1 : 0);
-    stats_.psc_by_origin[origin_index].record(op->psc_hit_mask);
-    stats_.psc_hits += op->result.has_value();
-    op->ready = cycle_ + config_.psc_latency; op->path = "walk";
-    // Exact output-only launch-order invariant, without retaining every timestamp.
-    if (stats_.walks && cycle_ <= stats_.walk_launch_last_cycle) ++stats_.walk_launch_nonincreasing;
-    stats_.walk_launch_last_cycle = cycle_; ++stats_.walks;
-    if (op->demand()) ++stats_.demand_walks; else ++stats_.prefetch_walks;
-  }
+  start_walks();
   // A launch can free a full pending queue. Reuse that entry for one admission
   // in this cycle, without inserting a spurious one-cycle full-queue bubble.
   enqueue_ptw();
-  for (unsigned n = 0; n < config_.memory_ports; ++n) {
-    auto* op = select(State::MemoryWait, 7, [&](const Operation& candidate) {
-      u64 pte = candidate.table + ((candidate.va >> level_shift(candidate.level)) & 511) * 8;
-      const bool forced_leaf = config_.pim_all_pte_hit != "none" ? has_pim_demand(candidate) :
-                              (config_.pim_leaf_pte_l1_hit || config_.pim_leaf_pte_l2_hit ||
-                                config_.pim_leaf_pte_llc_hit) &&
-                               has_pim_demand(candidate) && table_.read(pte).leaf;
-      // An external cache hierarchy returns a physical line identity, so the
-      // MMU owns one outstanding transaction per line. The isolated model
-      // retains the configurable merge switch used by Stage 2 experiments.
-      const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
-      return config_.memory_slots == 0 || occupancy()[4] < config_.memory_slots || (merge &&
-        std::any_of(memory_.begin(), memory_.end(), [&](auto& m) {
-          return m.line == base(pte, 6) && m.forced_leaf_hit == forced_leaf;
-        }));
-    });
-    if (!op) break;
-    u64 pte = op->table + ((op->va >> level_shift(op->level)) & 511) * 8;
-    const u64 line = base(pte, 6);
-    const bool forced_leaf = config_.pim_all_pte_hit != "none" ? has_pim_demand(*op) :
-                            (config_.pim_leaf_pte_l1_hit || config_.pim_leaf_pte_l2_hit ||
-                              config_.pim_leaf_pte_llc_hit) &&
-                             has_pim_demand(*op) && table_.read(pte).leaf;
-    const bool merge = memory_port_ != nullptr || config_.merge_memory_lines;
-    auto it = std::find_if(memory_.begin(), memory_.end(), [&](auto& m) {
-      return merge && m.line == line && m.forced_leaf_hit == forced_leaf;
-    });
-    if (it != memory_.end()) { it->consumers.emplace_back(op->id, pte); ++stats_.memory_line_merges; }
-    else {
-      const unsigned oracle_target = config_.pim_pte_cache_hit == "none" || !has_pim_demand(*op) ? 0 :
-        config_.pim_pte_cache_hit == "l1d" ? 1 : config_.pim_pte_cache_hit == "l2" ? 2 : 3;
-      if (memory_port_ != nullptr && !forced_leaf &&
-          !(oracle_target ? memory_port_->issue_oracle(line, oracle_target) : memory_port_->issue(line))) {
-        ++stats_.memory_port_rejections;
-        break;
-      }
-      const unsigned forced_latency = config_.pim_all_pte_hit != "none" ? config_.pim_all_pte_hit_latency :
-                                      config_.pim_leaf_pte_l1_hit ? config_.pim_leaf_pte_l1_hit_latency :
-                                      config_.pim_leaf_pte_l2_hit ? config_.pim_leaf_pte_l2_hit_latency :
-                                      config_.pim_leaf_pte_llc_hit_latency;
-      const u64 ready = forced_leaf ? cycle_ + forced_latency :
-        (memory_port_ == nullptr ? cycle_ + config_.memory_latency : std::numeric_limits<u64>::max());
-      memory_.push_back({line, cycle_, ready, forced_leaf, {{op->id, pte}}, op->accounting_origin});
-      ++stats_.memory_transactions;
-      if (forced_leaf && config_.pim_all_pte_hit != "none")
-        ++stats_.pim_all_pte_hit_transactions[config_.pim_all_pte_hit == "l1d" ? 0 :
-                                             config_.pim_all_pte_hit == "l2" ? 1 : 2];
-      stats_.pim_leaf_pte_l1_hits += forced_leaf && config_.pim_leaf_pte_l1_hit;
-      stats_.pim_leaf_pte_l2_hits += forced_leaf && config_.pim_leaf_pte_l2_hit;
-      stats_.pim_leaf_pte_llc_hits += forced_leaf && config_.pim_leaf_pte_llc_hit;
-    }
-    // The cache accepted the physical request, or the walk joined a real pending line.
-    // Its STLB MSHR and return association remain live through normal validation and fill.
-    if (op->level == 1) {
-      if (config_.pwc_leaf_wait_release && op->eligible_leaf_release) {
-        require(op->walker_reserved && walker_reserved_count_ > 0, "terminal PTE handoff without walker");
-        op->leaf_detached = true;
-        op->walker_reserved = false;
-        --walker_reserved_count_;
-        ++stats_.leaf_wait.releases;
-      } else {
-        ++held_leaf_pending_;
-      }
-    }
-    ++stats_.pte_references; set_state(*op, State::MemoryPending);
-    if (op->demand()) ++stats_.demand_pte_references; else ++stats_.prefetch_pte_references;
-  }
+  issue_walk_steps();
   probe(State::STWait, State::STProbe, stlb_, config_.stlb_ports, config_.stlb.latency, 2);
   probe(State::PBWait, State::PBProbe, pb_, config_.pb_ports, config_.pb.latency, 1);
   probe(State::L1Wait, State::L1Probe, l1_, config_.l1_ports, config_.l1.latency, 0);

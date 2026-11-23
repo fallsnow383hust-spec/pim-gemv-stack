@@ -65,6 +65,9 @@ struct Config {
   std::array<CacheConfig, psc_levels> psc{{{2, 2, 2}, {4, 4, 2}, {32, 4, 2}}};
 #endif
   unsigned l1_mshrs = 4, stlb_mshrs = 4, ptw_queue_entries = 4, walkers = 4;
+  // In shared-PTW mode, walkers counts engines and the two limits count
+  // accepted walk contexts and outstanding per-walk step records.
+  unsigned ptw_concurrent_walks = 0, ptw_mshr_size = 0;
   unsigned ingress = 32, max_waiters = 32, demand_quota = 8;
   // Zero disables the MMU's independent limit on outstanding PTE lines.
   unsigned psc_latency = 2, memory_latency = 50, memory_slots = 4;
@@ -97,6 +100,7 @@ struct Config {
   unsigned pim_leaf_pte_l1_hit_latency = 4;
   unsigned pim_leaf_pte_l2_hit_latency = 14;
   unsigned pim_leaf_pte_llc_hit_latency = 40;
+  unsigned walk_context_limit() const { return ptw_concurrent_walks ? ptw_concurrent_walks : walkers; }
   void validate() const;
   static Config read(const std::string& path);
 };
@@ -349,6 +353,7 @@ struct Stats {
   u64 memory_full_cycles = 0, ingress_full_cycles = 0;
   u64 l1_occupancy_sum = 0, stlb_occupancy_sum = 0, ptw_queue_occupancy_sum = 0, walker_occupancy_sum = 0;
   u64 peak_l1 = 0, peak_stlb = 0, peak_ptw_queue = 0, peak_walkers = 0, peak_memory = 0, peak_ingress = 0;
+  u64 peak_ptw_mshrs = 0, ptw_mshr_blocked_cycles = 0;
   u64 ptw_queue_enqueues = 0, ptw_queue_wait_count = 0, ptw_queue_wait_sum = 0, ptw_queue_wait_max = 0;
   u64 ptw_admission_wait_count = 0, ptw_admission_wait_sum = 0, ptw_admission_wait_max = 0;
   u64 walk_service_count = 0, walk_service_sum = 0, walk_service_max = 0;
@@ -379,7 +384,7 @@ class Model {
   void tick();
   void run(u64 maximum_ticks = 1000000);
   bool idle() const { return operations_.empty() && prefetch_queue_.empty() && neighbor_scans_.empty() &&
-                             groups_.empty() && !grouped_members_ && !data_lookups_; }
+                             groups_.empty() && !grouped_members_ && !data_lookups_ && ptw_mshrs_.empty(); }
   u64 cycle() const { return cycle_; }
   std::vector<Response> take_completed();
   const Stats& stats() const { return stats_; }
@@ -388,8 +393,9 @@ class Model {
   const std::deque<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
   void stop_prefetch();
   void clear_translation_caches(bool l1 = true, bool stlb = true, bool pb = true, bool psc = true);
-  // L1 MSHR, STLB MSHR, pending PTW queue, active walkers, PTE memory lines.
+  // L1 MSHR, STLB MSHR, pending PTW queue, active walks, PTE memory lines.
   std::array<u64, 5> occupancy() const;
+  std::size_t ptw_mshr_occupancy() const { return ptw_mshrs_.size(); }
   u64 itlb_occupancy() const { return itlb_reserved_count_; }
   bool compresses_l1() const { return config_.l1_stride_compression; }
  private:
@@ -460,6 +466,9 @@ class Model {
   std::array<u64, kStateCount> state_counts_{};
   std::array<std::set<u64>, kStateCount> state_ids_;
   u64 l1_reserved_count_ = 0, stlb_reserved_count_ = 0, walker_reserved_count_ = 0;
+  // Each entry refers to one Operation, which stores the VPN, current level
+  // and page-table pointer. A merged physical read can serve several entries.
+  std::set<u64> ptw_mshrs_;
   u64 held_leaf_pending_ = 0;
   u64 itlb_reserved_count_ = 0;
   using GroupKey = std::pair<u64, u64>; // ASID and dynamic instruction identity
@@ -539,6 +548,9 @@ class Model {
   std::pair<bool, bool> demand_consumers(const Operation& owner) const;
   void allocate_first_level(bool ifetch);
   void handle_shared_miss();
+  void start_walks();
+  void issue_walk_steps();
+  void release_walk_context(Operation& op);
   void consume_pte(Operation& op, u64 address);
   void complete_memory_line(u64 line, unsigned service_level, bool forced);
   void account_memory(const MemoryRead& read, unsigned service_level, bool forced);

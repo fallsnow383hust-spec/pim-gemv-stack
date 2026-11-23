@@ -640,6 +640,14 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
   run.summary["mmu"]["memory_line_merges"] = m.memory_line_merges;
   run.summary["mmu_resources"] = {{"l1_mshrs", mmu_config.l1_mshrs}, {"stlb_mshrs", mmu_config.stlb_mshrs},
     {"pending_queue", mmu_config.ptw_queue_entries}, {"walkers", mmu_config.walkers}, {"page_table_levels", mmu::page_table_levels}};
+  if (mmu_config.ptw_mshr_size) {
+    auto& resources = run.summary["mmu_resources"];
+    resources["ptw_concurrent_walks"] = mmu_config.ptw_concurrent_walks;
+    resources["ptw_mshr_size"] = mmu_config.ptw_mshr_size;
+    run.summary["mmu"]["peak_ptw_mshrs"] = m.peak_ptw_mshrs;
+    run.summary["mmu"]["ptw_mshr_blocked_cycles"] = m.ptw_mshr_blocked_cycles;
+    run.summary["mmu"]["final_ptw_mshrs"] = cpu.pim_backend->ptw_mshr_occupancy();
+  }
   if (config.pim_perfect_l1) run.summary["pim_perfect_l1_counterfactual"] = true;
   if (mmu_config.all_demand_l1_hit) run.summary["all_demand_l1_hit"] = true;
   if (config.pim_perfect_pwc) run.summary["pim_perfect_pwc_counterfactual"] = true;
@@ -1028,6 +1036,8 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     measured["neighborhood"] = neighborhood_json(cpu.pim_backend->neighborhood_stats(), warm_neighborhood);
     measured["mmu"]["walker_occupancy_sum"] = m.walker_occupancy_sum - warm_mmu.walker_occupancy_sum;
     measured["mmu"]["leaf_wait"] = leaf_wait_report(warm_mmu);
+    if (mmu_config.ptw_mshr_size)
+      measured["mmu"]["ptw_mshr_blocked_cycles"] = m.ptw_mshr_blocked_cycles - warm_mmu.ptw_mshr_blocked_cycles;
     if (mmu_config.l1_stride_compression)
       measured["mmu"]["l1_stride_compression"] = group_report(warm_mmu.group);
     measured["mmu"]["memory_line_merges"] = m.memory_line_merges - warm_mmu.memory_line_merges;
