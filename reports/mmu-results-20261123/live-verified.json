@@ -1,0 +1,257 @@
+{
+  "checked_at": "2026-11-23T19:15:50+08:00",
+  "capture": "Qwen2.5-32B-Instruct continuous decode",
+  "full64": [
+    {
+      "warmup": "token1",
+      "variants": {
+        "baseline": {
+          "accepted_at": "2026-11-18T06:46:37+0800",
+          "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+          "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+          "receipt_sha256": "44429bf38d64e846255f8791c40ceabe980ccb91b0df3b8fa49d4ee0894cc3c3",
+          "output_sha256": "57a9d38d466bf0351416e84057a5bfb34a12b4d52928b5417234b017c590a933",
+          "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+          "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+          "mmu_sha256": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+          "stats": {
+            "cycles": 1219842112,
+            "instructions": 528973311,
+            "pim": 31234560,
+            "warmup": 535355594,
+            "leaf_releases": 0,
+            "mmu_resources": {
+              "l1_mshrs": 8,
+              "page_table_levels": 4,
+              "pending_queue": 4,
+              "stlb_mshrs": 16,
+              "walkers": 4
+            },
+            "mmu_config": {
+              "l1_ports": 4,
+              "pim_leaf_pte_l1_hit_latency": 4,
+              "pim_leaf_pte_l2_hit_latency": 14,
+              "pim_leaf_pte_llc_hit_latency": 40
+            },
+            "itlb_mshrs": 4,
+            "itlb_misses": 314,
+            "itlb_walks": 48,
+            "walker_full_with_queue": 130920547,
+            "walks": 15981390,
+            "pte_lines": 11065784
+          }
+        },
+        "mshr-release": {
+          "accepted_at": "2026-11-18T04:42:58+0800",
+          "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+          "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+          "receipt_sha256": "25c2affcac2962ed229716220aacb9c7d79435f555626276eb80b2a343ac4d5f",
+          "output_sha256": "706614bed84eb1de5f4eaebcd328a94f6c83d23205208d60e3a96748cbe561bc",
+          "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+          "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+          "mmu_sha256": "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d",
+          "stats": {
+            "cycles": 1148362182,
+            "instructions": 528973311,
+            "pim": 31234560,
+            "warmup": 535355594,
+            "leaf_releases": 15856542,
+            "mmu_resources": {
+              "l1_mshrs": 1088,
+              "page_table_levels": 4,
+              "pending_queue": 4,
+              "stlb_mshrs": 1088,
+              "walkers": 4
+            },
+            "mmu_config": {
+              "l1_ports": 4,
+              "pim_leaf_pte_l1_hit_latency": 4,
+              "pim_leaf_pte_l2_hit_latency": 14,
+              "pim_leaf_pte_llc_hit_latency": 40
+            },
+            "itlb_mshrs": 4,
+            "itlb_misses": 314,
+            "itlb_walks": 48,
+            "walker_full_with_queue": 61755281,
+            "walks": 15981390,
+            "pte_lines": 10513619
+          }
+        }
+      },
+      "speedup": 1.0622451097052934,
+      "cycle_reduction_pct": 5.859769005908855
+    },
+    {
+      "warmup": "layer1",
+      "variants": {
+        "baseline": {
+          "accepted_at": "2026-11-18T13:55:36+0800",
+          "input_sha256": "0b0e39ad788f7a9e939d0ceb04a4f3fb34c39d56ae7732a0b4a3147c731d9a22",
+          "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+          "receipt_sha256": "74281d2a32d0837d77419651fa0d36380c0ec5295ce5bf3b6439ff1e77e2c9cd",
+          "output_sha256": "deeb1b31d41621cda6d6064c8a8413106e5b9fec3ef76cd22029f53e90340c89",
+          "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+          "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+          "mmu_sha256": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+          "stats": {
+            "cycles": 1219946393,
+            "instructions": 528973311,
+            "pim": 31234560,
+            "warmup": 18562824,
+            "leaf_releases": 0,
+            "mmu_resources": {
+              "l1_mshrs": 8,
+              "page_table_levels": 4,
+              "pending_queue": 4,
+              "stlb_mshrs": 16,
+              "walkers": 4
+            },
+            "mmu_config": {
+              "l1_ports": 4,
+              "pim_leaf_pte_l1_hit_latency": 4,
+              "pim_leaf_pte_l2_hit_latency": 14,
+              "pim_leaf_pte_llc_hit_latency": 40
+            },
+            "itlb_mshrs": 4,
+            "itlb_misses": 392,
+            "itlb_walks": 70,
+            "walker_full_with_queue": 130942069,
+            "walks": 15981412,
+            "pte_lines": 11065822
+          }
+        },
+        "mshr-release": {
+          "accepted_at": "2026-11-18T10:44:24+0800",
+          "input_sha256": "0b0e39ad788f7a9e939d0ceb04a4f3fb34c39d56ae7732a0b4a3147c731d9a22",
+          "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+          "receipt_sha256": "064584cf8f85350bec96e72edc07f601069a3693ab3bd893e42d021aac08977d",
+          "output_sha256": "a529393a70e69320d9c094f3a8a155b66a3d81d9f4a34a5bb25809132413c4dd",
+          "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+          "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+          "mmu_sha256": "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d",
+          "stats": {
+            "cycles": 1148446191,
+            "instructions": 528973311,
+            "pim": 31234560,
+            "warmup": 18562824,
+            "leaf_releases": 15856565,
+            "mmu_resources": {
+              "l1_mshrs": 1088,
+              "page_table_levels": 4,
+              "pending_queue": 4,
+              "stlb_mshrs": 1088,
+              "walkers": 4
+            },
+            "mmu_config": {
+              "l1_ports": 4,
+              "pim_leaf_pte_l1_hit_latency": 4,
+              "pim_leaf_pte_l2_hit_latency": 14,
+              "pim_leaf_pte_llc_hit_latency": 40
+            },
+            "itlb_mshrs": 4,
+            "itlb_misses": 392,
+            "itlb_walks": 70,
+            "walker_full_with_queue": 61758807,
+            "walks": 15981412,
+            "pte_lines": 10513646
+          }
+        }
+      },
+      "speedup": 1.062258208142727,
+      "cycle_reduction_pct": 5.8609298252993
+    },
+    {
+      "warmup": "layer4",
+      "variants": {
+        "baseline": {
+          "accepted_at": "2026-11-18T21:21:08+0800",
+          "input_sha256": "04e353279c826f36c2b439fb968ded3fecde47e565e63471ab250d1bd421bfcb",
+          "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+          "receipt_sha256": "ce4c9363e5da2bf04dd46a9c8740f774a9c38c4e18996c059152171b8ac377f9",
+          "output_sha256": "dab5d1bbad4b2d8426b3648176c64c1a03c7bc37487102f3865daea2a183553f",
+          "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+          "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+          "mmu_sha256": "e735ed60986786bd5f84ac43433960ed7fd2dcda777df72f96891ce604f164a0",
+          "stats": {
+            "cycles": 1219852694,
+            "instructions": 528973311,
+            "pim": 31234560,
+            "warmup": 42845937,
+            "leaf_releases": 0,
+            "mmu_resources": {
+              "l1_mshrs": 8,
+              "page_table_levels": 4,
+              "pending_queue": 4,
+              "stlb_mshrs": 16,
+              "walkers": 4
+            },
+            "mmu_config": {
+              "l1_ports": 4,
+              "pim_leaf_pte_l1_hit_latency": 4,
+              "pim_leaf_pte_l2_hit_latency": 14,
+              "pim_leaf_pte_llc_hit_latency": 40
+            },
+            "itlb_mshrs": 4,
+            "itlb_misses": 402,
+            "itlb_walks": 70,
+            "walker_full_with_queue": 130925077,
+            "walks": 15981412,
+            "pte_lines": 11065761
+          }
+        },
+        "mshr-release": {
+          "accepted_at": "2026-11-18T17:00:00+0800",
+          "input_sha256": "04e353279c826f36c2b439fb968ded3fecde47e565e63471ab250d1bd421bfcb",
+          "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+          "receipt_sha256": "d441659d6656d2863915b1b4461e98f067d84682bfaf3a016ef1e7611edd72b0",
+          "output_sha256": "0cd1d7a3e643106abf6b4e205fa98f0004d2c648397840d5c334fbbb33b65013",
+          "binary_sha256": "a78fb833b1c38d9a00b7acac9e2f43eac240022ce662a6913bcf7cd668543c85",
+          "pipeline_sha256": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+          "mmu_sha256": "16dc6aac95d19d5791714b71db1f5daf0a393da5175355e99ae5bdb8a527197d",
+          "stats": {
+            "cycles": 1148370403,
+            "instructions": 528973311,
+            "pim": 31234560,
+            "warmup": 42845937,
+            "leaf_releases": 15856565,
+            "mmu_resources": {
+              "l1_mshrs": 1088,
+              "page_table_levels": 4,
+              "pending_queue": 4,
+              "stlb_mshrs": 1088,
+              "walkers": 4
+            },
+            "mmu_config": {
+              "l1_ports": 4,
+              "pim_leaf_pte_l1_hit_latency": 4,
+              "pim_leaf_pte_l2_hit_latency": 14,
+              "pim_leaf_pte_llc_hit_latency": 40
+            },
+            "itlb_mshrs": 4,
+            "itlb_misses": 403,
+            "itlb_walks": 70,
+            "walker_full_with_queue": 61756618,
+            "walks": 15981412,
+            "pte_lines": 10513674
+          }
+        }
+      },
+      "speedup": 1.062246720059364,
+      "cycle_reduction_pct": 5.859911721439371
+    }
+  ],
+  "qwen72b": {
+    "status": "failed",
+    "planned": 35,
+    "accepted": 0,
+    "pin": "[pim_mix_tracer_v10] ERROR: native PIM padded matrix column is not readable",
+    "capture_error_at": "2026-11-18T22:10:34+0800",
+    "capture_error": "ValueError: archive receiver failed",
+    "stream_error_at": "2026-11-18T22:10:31+0800",
+    "stream_error": "BrokenPipeError: [Errno 32] Broken pipe",
+    "timing_error_at": "2026-11-18T22:10:40+0800",
+    "timing_error": "ValueError: capture failed",
+    "batch_processes": 0
+  },
+  "full64_batch_processes": 0
+}
