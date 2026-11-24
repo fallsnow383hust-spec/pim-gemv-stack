@@ -1,0 +1,283 @@
+{
+  "campaign": "champsim-shared-ptw-32b-20261124",
+  "source_commit": "77078cf28e58d35f569a5c5045f632da494a91f2",
+  "server_directory": "/tmp/pim-shared-ptw-32b-20261124",
+  "time": "2026-11-24T10:29:34+0800",
+  "units": {
+    "a": "pim-sharedptw-32b-a-20261124",
+    "b": "pim-sharedptw-32b-b-20261124"
+  },
+  "planned": 36,
+  "plan_sha256": "67fbc9f6d05c18d74db7eee2dd4b0032d56ad253a1cd488004db99e7067ae9ae",
+  "driver_sha256": "d4885291e0821fc65eaf3f4c37410588c54e315a0769aad441016a874495191a",
+  "invocations": {
+    "a": "faac6ee945eb4b6db80a809334ca555d",
+    "b": "7832253aeba34ea29b91b457aaa07d8a"
+  },
+  "configs": {
+    "baseline": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+    "compression": "d8da0129de028cfc1a1965c68fe299978d76d55e02d91dc6e6cf98f8beec49a2",
+    "leaf-release": "efbc72d9d6ab592457cffbb191ae2585db12b086e0bfd31a109153f43a651beb",
+    "combined": "4d3410f05b8fea9fe12c3dfa18808512d21de5f0b534a72c9f6c65d6d822cc82"
+  },
+  "control": {
+    "profile": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+    "binary": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+    "pipeline": "a43e61b81a4e0e7511508e225959644a84d236dcaccc9fe2670dce1491018af3",
+    "envelope": "5dae80b9e627984740cce46871ae8059af569b1d4d6f5ea0787af89424fe38ad",
+    "sampled_feeder": "f9519cbc0d60e9206adb1511ed9bcdb8e212a35f24fb616d103c0d09b045891b",
+    "sampled_jobs": "4a34e40da8179fb366f749a65791e4199b5875160c2f9c36e7b222f1c420d0d5",
+    "continuous_feeder": "d5acf0777a52de4ba388c4e74633d752f548819e9fb9581f7860b41d7723af59",
+    "continuous_capture": "899d97f12485cc799d63904aed15a249d1330ac9f2e00dd5459ef9068087820f",
+    "weights": {
+      "layer-001": 1,
+      "layer-011": 20,
+      "layer-032": 21,
+      "layer-053": 21,
+      "layer-064": 1,
+      "head_tail": 1,
+      "entry": 1
+    },
+    "cores": {
+      "a": 16,
+      "b": 20
+    },
+    "admission": 35433480192,
+    "reserve": 17179869184,
+    "memory_max": 21474836480,
+    "windows": {
+      "layer-001": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 535946479,
+        "end_exclusive": 544040850,
+        "warmup_begin": 516919283,
+        "expected_measured_pim": 476160,
+        "input_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "layer-011": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 616890189,
+        "end_exclusive": 624984560,
+        "warmup_begin": 608795818,
+        "expected_measured_pim": 476160,
+        "input_sha256": "512e8d7cdefb69ffad4ba908409e7a94435373f539b6386e0158761ec5557bff",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "layer-032": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 786871980,
+        "end_exclusive": 794966351,
+        "warmup_begin": 778777609,
+        "expected_measured_pim": 476160,
+        "input_sha256": "77a3d0530b6d82c6f56eb74abea72ecfec24c1aa01483993124624af4e385aed",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "layer-053": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 956853771,
+        "end_exclusive": 964948142,
+        "warmup_begin": 948759400,
+        "expected_measured_pim": 476160,
+        "input_sha256": "387d57b185130f06a3f4a89f80eba21e9442939617103193d351a770e7158f87",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "layer-064": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 1045891852,
+        "end_exclusive": 1053993229,
+        "warmup_begin": 1037797481,
+        "expected_measured_pim": 476160,
+        "input_sha256": "836771109e67719e33827f70a80aa76552e38aec242617970cccc55347de233c",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "head_tail": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 1053993229,
+        "end_exclusive": 1064455466,
+        "warmup_begin": 1045891852,
+        "expected_measured_pim": 760320,
+        "input_sha256": "0ceaf23f97eec8dd96ade9a811c332353ea924458dff62d30ca4b19a1796b161",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "entry": {
+        "modes": [
+          "baseline",
+          "compression",
+          "leaf-release",
+          "combined"
+        ],
+        "begin": 535482227,
+        "end_exclusive": 535946479,
+        "warmup_begin": 516919283,
+        "expected_measured_pim": 0,
+        "input_sha256": "23bc1b26ee5360ff3a01c821436074c09bdc2c2c93902866a349689104673e94",
+        "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca"
+      },
+      "full-token1": {
+        "modes": [
+          "baseline",
+          "combined",
+          "compression",
+          "leaf-release"
+        ],
+        "begin": 535355594,
+        "end_exclusive": 1064328905,
+        "warmup_begin": 0,
+        "expected_measured_pim": 31234560,
+        "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46"
+      },
+      "full-layer1": {
+        "modes": [
+          "baseline",
+          "combined"
+        ],
+        "begin": 535355594,
+        "end_exclusive": 1064328905,
+        "warmup_begin": 516792770,
+        "expected_measured_pim": 31234560,
+        "input_sha256": "0b0e39ad788f7a9e939d0ceb04a4f3fb34c39d56ae7732a0b4a3147c731d9a22",
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46"
+      },
+      "full-layer4": {
+        "modes": [
+          "baseline",
+          "combined"
+        ],
+        "begin": 535355594,
+        "end_exclusive": 1064328905,
+        "warmup_begin": 492509657,
+        "expected_measured_pim": 31234560,
+        "input_sha256": "04e353279c826f36c2b439fb968ded3fecde47e565e63471ab250d1bd421bfcb",
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46"
+      }
+    }
+  },
+  "live_snapshot": {
+    "time": "2026-11-24T10:34:28+0800",
+    "planned": 36,
+    "accepted": [],
+    "failures": {},
+    "available": 41370443776,
+    "lanes": {
+      "a": {
+        "pid": 122533,
+        "start_ticks": 369817877,
+        "status": "running",
+        "window": "layer-001",
+        "mode": "baseline",
+        "attempt": "attempts/layer-001/baseline/1795487445071237565",
+        "time": "2026-11-24T10:30:45+0800",
+        "worker_live": true,
+        "pipeline_live": true,
+        "progress": {
+          "cycles": 0,
+          "fed": 8,
+          "measuring": false,
+          "retired": 0
+        }
+      },
+      "b": {
+        "pid": 122535,
+        "start_ticks": 369817878,
+        "status": "running",
+        "window": "full-token1",
+        "mode": "baseline",
+        "attempt": "attempts/full-token1/baseline/1795487375051997939",
+        "time": "2026-11-24T10:29:35+0800",
+        "worker_live": true,
+        "pipeline_live": true,
+        "progress": {
+          "cycles": 0,
+          "fed": 8,
+          "measuring": false,
+          "retired": 0
+        }
+      }
+    },
+    "units": {
+      "a": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "122533",
+        "Result": "success",
+        "simulators": [
+          {
+            "pid": 122638,
+            "state": "R",
+            "cpu_ticks": 21930,
+            "start_ticks": 369824888,
+            "read_chars": 1777632406
+          }
+        ],
+        "memory_max": 21474836480,
+        "memory_current": 2309177344,
+        "swap_max": 0,
+        "swap_current": 0
+      },
+      "b": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "122535",
+        "Result": "success",
+        "simulators": [
+          {
+            "pid": 122539,
+            "state": "R",
+            "cpu_ticks": 23280,
+            "start_ticks": 369817886,
+            "read_chars": 2551022663
+          }
+        ],
+        "memory_max": 21474836480,
+        "memory_current": 2348220416,
+        "swap_max": 0,
+        "swap_current": 0
+      }
+    },
+    "observation": "Both registered simulator processes were alive and reading normalized input; STAGE511_PROGRESS is emitted once per 10,000,000 additional fed instructions."
+  },
+  "validation": {
+    "sampled_raw_identities_checked": 28,
+    "fixture_set": "2026-11-23 qualified short-trace outputs",
+    "fixture_results": {
+      "baseline": 33493,
+      "compression": 33424,
+      "leaf-release": 32402,
+      "combined": 31499
+    },
+    "fixture_result_units": "cycles; launch validator passed each retained short output",
+    "formal_accepted": 0
+  }
+}
