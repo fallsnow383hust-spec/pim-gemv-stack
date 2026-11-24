@@ -1,0 +1,95 @@
+"""Schedule independent full-length optimization cases during their baseline runs."""
+
+import fcntl
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import campaign
+
+CORES = {"d": 24, "e": 26}
+MEMORY_MAX = 17 * campaign.GIB
+
+
+def claim(_lane, plan, state, identity):
+    root = campaign.ROOT
+    with (root / "admission.lock").open("a+b") as admission:
+        fcntl.flock(admission, fcntl.LOCK_EX)
+        done = {p.stem for p in (root / "results").glob("*.json")}
+        failed = {p.stem for p in (root / "failures").glob("*.json")}
+        pending = [(window, mode)
+                   for window, row in plan["windows"].items() for mode in row["modes"]
+                   if campaign.key(window, mode) not in done | failed
+                   and campaign.key(window, "baseline") not in failed]
+        if not pending:
+            return ("complete" if len(done) == plan["planned"] else "incomplete"), None
+        if campaign.available_memory() < max(campaign.ADMISSION, campaign.RESERVE + MEMORY_MAX):
+            return "waiting_memory", None
+        if any(not campaign.initialized(campaign.read(peer)) for peer in (root / "lanes").glob("*.json")
+               if peer != state):
+            return "waiting_peer_init", None
+        for window, mode in pending:
+            if not window.startswith("full-") or mode == "baseline":
+                continue
+            lease = (root / "locks" / (campaign.key(window, mode) + ".lock")).open("a+b")
+            try:
+                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                lease.close()
+                continue
+            folder = root / "attempts" / window / mode / str(time.time_ns())
+            try:
+                folder.mkdir(parents=True)
+                campaign.save(state, dict(**identity, status="running", window=window, mode=mode,
+                                          attempt=str(folder.relative_to(root)), time=campaign.timestamp()))
+            except BaseException:
+                lease.close()
+                raise
+            return "running", (window, mode, folder, lease)
+        return "waiting_peer", None
+
+
+def start():
+    root = campaign.ROOT
+    plan = campaign.read(root / "plan.json")
+    prev = campaign.read(root / "additional-lane-launch.json")
+    plan_hash = campaign.sha(root / "plan.json")
+    campaign.check(root == campaign.SERVER_ROOT and plan_hash == prev["plan_sha256"]
+                   and campaign.sha(Path(campaign.__file__)) == plan["driver_sha256"], "registered plan changed")
+    topology = Path("/sys/devices/system/cpu")
+    cpus = [*plan["cores"].values(), prev["cpu"], *CORES.values()]
+    siblings = [(topology / f"cpu{cpu}/topology/thread_siblings_list").read_text() for cpu in cpus]
+    campaign.check(set(cpus) <= os.sched_getaffinity(0) and len(set(siblings)) == len(cpus),
+                   "physical core bindings overlap or are unavailable")
+    names = {lane: campaign.unit(lane) for lane in CORES}
+    for name in names.values():
+        existing = subprocess.check_output(["systemctl", "--user", "show", "-p", "LoadState", "--value",
+                                            name + ".service"], text=True).strip()
+        campaign.check(existing == "not-found", "independent worker already exists")
+    for lane, name in names.items():
+        subprocess.run(["systemd-run", "--user", "--unit=" + name, "-p", "CPUQuota=100%",
+                        "-p", f"MemoryMax={MEMORY_MAX}", "-p", "MemorySwapMax=0", "-p", "LimitCORE=0",
+                        "-p", f"LimitAS={128 * campaign.GIB}", "-p", "UMask=0077", "-p", "Nice=10",
+                        "-p", "WorkingDirectory=" + str(root), "/usr/bin/taskset", "-c", str(CORES[lane]),
+                        "/usr/bin/python3", "-B", str(Path(__file__).resolve()), "worker", lane], check=True)
+    campaign.save(root / "independent-lanes-launch.json", dict(time=campaign.timestamp(), cores=CORES, units=names,
+                  memory_max=MEMORY_MAX, admission=campaign.ADMISSION, reserve=campaign.RESERVE,
+                  plan_sha256=plan_hash, driver_sha256=plan["driver_sha256"],
+                  launcher_sha256=campaign.sha(Path(__file__))))
+
+
+if __name__ == "__main__":
+    campaign.LANES["c"] = 22
+    campaign.LANES.update(CORES)
+    if sys.argv[1:] == ["start"]:
+        start()
+    elif len(sys.argv) == 3 and sys.argv[1] == "worker" and sys.argv[2] in CORES:
+        campaign.MEMORY_MAX = MEMORY_MAX
+        campaign.claim = claim
+        campaign.worker(sys.argv[2])
+    elif sys.argv[1:] == ["status"]:
+        campaign.status()
+    else:
+        raise SystemExit("use start, worker <lane>, or status")

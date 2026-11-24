@@ -1,0 +1,134 @@
+{
+  "time": "2026-11-24T20:33:46+0800",
+  "cores": {
+    "d": 24,
+    "e": 26
+  },
+  "units": {
+    "d": "pim-sharedptw-32b-d-20261124",
+    "e": "pim-sharedptw-32b-e-20261124"
+  },
+  "memory_max": 18253611008,
+  "admission": 35433480192,
+  "reserve": 17179869184,
+  "plan_sha256": "67fbc9f6d05c18d74db7eee2dd4b0032d56ad253a1cd488004db99e7067ae9ae",
+  "driver_sha256": "d4885291e0821fc65eaf3f4c37410588c54e315a0769aad441016a874495191a",
+  "launcher_sha256": "3142337da39ffb47247db1d703279765668c6ad3465326b23f6056ac76816c66",
+  "observation_time": "2026-11-24T20:38:37+0800",
+  "accepted": 28,
+  "planned": 36,
+  "failures": {},
+  "observation_available": 32466685952,
+  "pending_cases": [
+    "full-token1--leaf-release",
+    "full-layer1--combined",
+    "full-layer4--combined"
+  ],
+  "lanes": {
+    "a": {
+      "window": "full-layer1",
+      "mode": "baseline",
+      "status": "running",
+      "attempt": "attempts/full-layer1/baseline/1795509862065609855",
+      "time": "2026-11-24T16:44:22+0800",
+      "progress": {
+        "cycles": 649814203,
+        "fed": 280000053,
+        "measuring": true,
+        "retired": 280000040
+      },
+      "affinity": [
+        "16"
+      ],
+      "memory_current": 2363559936,
+      "memory_peak": 15921815552,
+      "memory_max": 21474836480,
+      "swap_current": 0,
+      "unit_active": true
+    },
+    "b": {
+      "window": "full-token1",
+      "mode": "baseline",
+      "status": "running",
+      "attempt": "attempts/full-token1/baseline/1795487375051997939",
+      "time": "2026-11-24T10:29:35+0800",
+      "progress": {
+        "cycles": 1935659729,
+        "fed": 840000121,
+        "measuring": true,
+        "retired": 839999729
+      },
+      "affinity": [
+        "20"
+      ],
+      "memory_current": 2350612480,
+      "memory_peak": 15875452928,
+      "memory_max": 21474836480,
+      "swap_current": 0,
+      "unit_active": true
+    },
+    "c": {
+      "window": "full-layer4",
+      "mode": "baseline",
+      "status": "running",
+      "attempt": "attempts/full-layer4/baseline/1795522138819688146",
+      "time": "2026-11-24T20:08:58+0800",
+      "progress": {
+        "cycles": 0,
+        "fed": 8,
+        "measuring": false,
+        "retired": 0
+      },
+      "affinity": [
+        "22"
+      ],
+      "memory_current": 2346430464,
+      "memory_peak": 15906508800,
+      "memory_max": 21474836480,
+      "swap_current": 0,
+      "unit_active": true
+    },
+    "d": {
+      "window": "full-token1",
+      "mode": "compression",
+      "status": "running",
+      "attempt": "attempts/full-token1/compression/1795523906738826527",
+      "time": "2026-11-24T20:38:26+0800",
+      "affinity": [
+        "24"
+      ],
+      "memory_current": 4121911296,
+      "memory_peak": 4121915392,
+      "memory_max": 18253611008,
+      "swap_current": 0,
+      "unit_active": true
+    },
+    "e": {
+      "window": "full-token1",
+      "mode": "combined",
+      "status": "running",
+      "attempt": "attempts/full-token1/combined/1795523836726395631",
+      "time": "2026-11-24T20:37:16+0800",
+      "progress": {
+        "cycles": 0,
+        "fed": 8,
+        "measuring": false,
+        "retired": 0
+      },
+      "affinity": [
+        "26"
+      ],
+      "memory_current": 2346078208,
+      "memory_peak": 15874170880,
+      "memory_max": 18253611008,
+      "swap_current": 0,
+      "unit_active": true
+    }
+  },
+  "checks": [
+    "33 GiB admission",
+    "serial initialization",
+    "optimization before baseline receipt",
+    "distinct case locks"
+  ]
+}
