@@ -1,0 +1,161 @@
+{
+  "time": "2026-11-24T20:52:07+0800",
+  "cores": {
+    "f": 18
+  },
+  "units": {
+    "f": "pim-sharedptw-32b-f-20261124"
+  },
+  "memory_max": 16642998272,
+  "admission": 16106127360,
+  "reserve": 17179869184,
+  "effective_admission": 33822867456,
+  "plan_sha256": "67fbc9f6d05c18d74db7eee2dd4b0032d56ad253a1cd488004db99e7067ae9ae",
+  "driver_sha256": "d4885291e0821fc65eaf3f4c37410588c54e315a0769aad441016a874495191a",
+  "launcher_sha256": "d2802dc621b3722c11b0a9ee5f98bc7453848506c0b1db777b8b9c5461f1cd68",
+  "observation": "2026-11-24T20:53:59+0800",
+  "planned": 36,
+  "accepted": 28,
+  "failures": {},
+  "observation_available": 31878107136,
+  "available_at_case_start": 34209935360,
+  "min_available_sampled": 19366584320,
+  "pending_cases": [
+    "full-layer1--combined",
+    "full-layer4--combined"
+  ],
+  "lane_states": {
+    "a": {
+      "window": "full-layer1",
+      "mode": "baseline",
+      "status": "running",
+      "time": "2026-11-24T16:44:22+0800",
+      "attempt": "attempts/full-layer1/baseline/1795509862065609855",
+      "progress": {
+        "cycles": 695822128,
+        "fed": 300000054,
+        "measuring": true,
+        "retired": 299999662
+      },
+      "live": true,
+      "affinity": [
+        "16"
+      ],
+      "memory_max": 21474836480,
+      "memory_peak": 15921815552,
+      "memory_swap_current": 0,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "b": {
+      "window": "full-token1",
+      "mode": "baseline",
+      "status": "running",
+      "time": "2026-11-24T10:29:35+0800",
+      "attempt": "attempts/full-token1/baseline/1795487375051997939",
+      "progress": {
+        "cycles": 1980969277,
+        "fed": 860000124,
+        "measuring": true,
+        "retired": 859999732
+      },
+      "live": true,
+      "affinity": [
+        "20"
+      ],
+      "memory_max": 21474836480,
+      "memory_peak": 15875452928,
+      "memory_swap_current": 0,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "c": {
+      "window": "full-layer4",
+      "mode": "baseline",
+      "status": "running",
+      "time": "2026-11-24T20:08:58+0800",
+      "attempt": "attempts/full-layer4/baseline/1795522138819688146",
+      "progress": {
+        "cycles": 46597439,
+        "fed": 20000011,
+        "measuring": false,
+        "retired": 19999619
+      },
+      "live": true,
+      "affinity": [
+        "22"
+      ],
+      "memory_max": 21474836480,
+      "memory_peak": 15906508800,
+      "memory_swap_current": 0,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "d": {
+      "window": "full-token1",
+      "mode": "compression",
+      "status": "running",
+      "time": "2026-11-24T20:38:26+0800",
+      "attempt": "attempts/full-token1/compression/1795523906738826527",
+      "progress": {
+        "cycles": 48513131,
+        "fed": 20000009,
+        "measuring": false,
+        "retired": 19999617
+      },
+      "live": true,
+      "affinity": [
+        "24"
+      ],
+      "memory_max": 18253611008,
+      "memory_peak": 15874248704,
+      "memory_swap_current": 0,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "e": {
+      "window": "full-token1",
+      "mode": "combined",
+      "status": "running",
+      "time": "2026-11-24T20:37:16+0800",
+      "attempt": "attempts/full-token1/combined/1795523836726395631",
+      "progress": {
+        "cycles": 46328939,
+        "fed": 20000009,
+        "measuring": false,
+        "retired": 19999617
+      },
+      "live": true,
+      "affinity": [
+        "26"
+      ],
+      "memory_max": 18253611008,
+      "memory_peak": 15874170880,
+      "memory_swap_current": 0,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    },
+    "f": {
+      "window": "full-token1",
+      "mode": "leaf-release",
+      "status": "running",
+      "time": "2026-11-24T20:52:07+0800",
+      "attempt": "attempts/full-token1/leaf-release/1795524727609424862",
+      "progress": {
+        "cycles": 0,
+        "fed": 8,
+        "measuring": false,
+        "retired": 0
+      },
+      "live": true,
+      "affinity": [
+        "18"
+      ],
+      "memory_max": 16642998272,
+      "memory_peak": 15874412544,
+      "memory_swap_current": 0,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+    }
+  },
+  "admission_test": {
+    "configured_gib": 15,
+    "effective_gib": 31.5,
+    "old_independent_lane_gib": 33,
+    "exclusive_case_test": "passed"
+  }
+}
