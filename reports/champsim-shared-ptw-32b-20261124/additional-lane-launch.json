@@ -1,0 +1,105 @@
+{
+  "time": "2026-11-24T20:08:58+0800",
+  "lane": "c",
+  "cpu": 22,
+  "unit": "pim-sharedptw-32b-c-20261124",
+  "available_before": 41279016960,
+  "launcher_sha256": "984603a2298f14ee2f79830ec481d81a75c797a515877c538b189d49853c1ed0",
+  "driver_sha256": "d4885291e0821fc65eaf3f4c37410588c54e315a0769aad441016a874495191a",
+  "plan_sha256": "67fbc9f6d05c18d74db7eee2dd4b0032d56ad253a1cd488004db99e7067ae9ae",
+  "observation_time": "2026-11-24T20:10:44+0800",
+  "planned": 36,
+  "accepted": 28,
+  "failure_count": 0,
+  "available_at_observation": 40579989504,
+  "previous_worker_memory_peaks": {
+    "a": 15921815552,
+    "b": 15875452928
+  },
+  "lanes": {
+    "a": {
+      "window": "full-layer1",
+      "mode": "baseline",
+      "start": "2026-11-24T16:44:22+0800",
+      "producer": {
+        "time": "2026-11-24T20:10:12+0800",
+        "source_records": 760000000,
+        "counts": {
+          "warm_cpu": 17326344,
+          "warm_pim": 1236480,
+          "measured_cpu": 211493989,
+          "measured_pim": 13150417
+        }
+      },
+      "progress": {
+        "cycles": 558366611,
+        "fed": 240000047,
+        "measuring": true,
+        "retired": 239999655
+      },
+      "attempt": "attempts/full-layer1/baseline/1795509862065609855",
+      "service_active": true,
+      "invocation": "faac6ee945eb4b6db80a809334ca555d",
+      "observed_affinity": [
+        "16"
+      ],
+      "memory_max": 21474836480,
+      "memory_swap_max": 0,
+      "cpu_max": "100000 100000"
+    },
+    "b": {
+      "window": "full-token1",
+      "mode": "baseline",
+      "start": "2026-11-24T10:29:35+0800",
+      "producer": {
+        "time": "2026-11-24T20:05:06+0800",
+        "source_records": 800000000,
+        "counts": {
+          "warm_cpu": 504121034,
+          "warm_pim": 31234560,
+          "measured_cpu": 249149607,
+          "measured_pim": 15494799
+        }
+      },
+      "progress": {
+        "cycles": 1843925687,
+        "fed": 800000118,
+        "measuring": true,
+        "retired": 799999726
+      },
+      "attempt": "attempts/full-token1/baseline/1795487375051997939",
+      "service_active": true,
+      "invocation": "7832253aeba34ea29b91b457aaa07d8a",
+      "observed_affinity": [
+        "20"
+      ],
+      "memory_max": 21474836480,
+      "memory_swap_max": 0,
+      "cpu_max": "100000 100000"
+    },
+    "c": {
+      "window": "full-layer4",
+      "mode": "baseline",
+      "start": "2026-11-24T20:08:58+0800",
+      "producer": {
+        "time": "2026-11-24T20:10:38+0800",
+        "source_records": 30000000,
+        "counts": {
+          "warm_cpu": 0,
+          "warm_pim": 0,
+          "measured_cpu": 0,
+          "measured_pim": 0
+        }
+      },
+      "attempt": "attempts/full-layer4/baseline/1795522138819688146",
+      "service_active": true,
+      "invocation": "59e5752a28bb4c45a52756d1c828123b",
+      "observed_affinity": [
+        "22"
+      ],
+      "memory_max": 21474836480,
+      "memory_swap_max": 0,
+      "cpu_max": "100000 100000"
+    }
+  }
+}
