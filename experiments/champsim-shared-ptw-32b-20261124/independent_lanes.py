@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import time
+from contextlib import ExitStack
 from pathlib import Path
 
 import campaign
@@ -43,21 +44,24 @@ def claim(lane, plan, state, identity):
         for window, mode in pending:
             if not window.startswith("full-") or mode == "baseline":
                 continue
-            lease = (root / "locks" / (campaign.key(window, mode) + ".lock")).open("a+b")
-            try:
-                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                lease.close()
-                continue
-            folder = root / "attempts" / window / mode / str(time.time_ns())
-            try:
+            case = campaign.key(window, mode)
+            with ExitStack() as lease:
+                try:
+                    # Keep the legacy suffix locked while older supplemental workers can still be active.
+                    for lock in (case, case + ".lock"):
+                        handle = lease.enter_context((root / "locks" / lock).open("a+b"))
+                        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                if ((root / "results" / (case + ".json")).is_file() or
+                    (root / "failures" / (case + ".json")).is_file() or
+                    (root / "failures" / (campaign.key(window, "baseline") + ".json")).is_file()):
+                    continue
+                folder = root / "attempts" / window / mode / str(time.time_ns())
                 folder.mkdir(parents=True)
                 campaign.save(state, dict(**identity, status="running", window=window, mode=mode,
                                           attempt=str(folder.relative_to(root)), time=campaign.timestamp()))
-            except BaseException:
-                lease.close()
-                raise
-            return "running", (window, mode, folder, lease)
+                return "running", (window, mode, folder, lease.pop_all())
         return "waiting_peer", None
 
 

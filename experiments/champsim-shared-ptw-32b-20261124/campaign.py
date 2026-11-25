@@ -295,10 +295,16 @@ def claim(lane, plan, state, identity):
         for window, mode in remaining:
             if mode != "baseline" and key(window, "baseline") not in done:
                 continue
-            lease = (ROOT / "locks" / key(window, mode)).open("a+b")
+            case = key(window, mode)
+            lease = (ROOT / "locks" / case).open("a+b")
             try:
                 fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
+                lease.close()
+                continue
+            # Another worker may have published its result since the directory scan.
+            if ((ROOT / "results" / (case + ".json")).is_file() or
+                (ROOT / "failures" / (case + ".json")).is_file()):
                 lease.close()
                 continue
             folder = ROOT / "attempts" / window / mode / str(time.time_ns())
