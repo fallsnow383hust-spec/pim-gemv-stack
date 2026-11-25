@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-25 — gem5 原生 x86 FS Leaf-Handoff 微基准验收
+
+实际 Linux/O3 四对 8/8 和请求压力 1/1 通过。8/16、PWQ 8 的微基准为 1.001498×，16/32、PWQ 8 为 1.018603×，PWQ 4 组为 0.998451×。[四对结果与证据](docs/change-log/2026-11-25-gem5-fs-leaf-handoff.md)
+
 ## 2026-11-25 — 实现 gem5 原生 x86 FS Leaf-Handoff
 
 新一轮接入原生 x86 FS 共享 STLB/PWQ、有限响应流水线和接受后叶项交接。两个 x86 对象及小型 guest 镜像通过，完整构建和同镜像功能对照已安排。[阶段记录](docs/change-log/2026-11-25-gem5-fs-leaf-handoff.md)
