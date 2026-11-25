@@ -1,0 +1,243 @@
+{
+  "source_job": {
+    "name": "layer-001-warm1",
+    "begin": 535946479,
+    "end": 544040850,
+    "warmup_begin": 516919283,
+    "expected_pim": 476160
+  },
+  "champ_original_normalized_sha256": "3db33dfaef8801927320bcf262a9405f7cc200da79690a6be76b0f3b3f25ddd1",
+  "gem5_normalized_instruction_sha256": "6dd95704a3ddb6339f216f870f202c61d30cbe710c1e67974eeeafe92ab3ce29",
+  "retained_champsim_results": {
+    "baseline": {
+      "cycles": 18570262,
+      "measured": 8094371,
+      "warmup": 19027196,
+      "pim": 476160,
+      "input_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
+      "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+      "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+      "output_sha256": "2e0a8c54ac459efab137c29298281eee65d2790e56c53f328c37d22dffd14d5d",
+      "config_sha256": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+      "leaf_releases": 0
+    },
+    "leaf-release": {
+      "cycles": 17788398,
+      "measured": 8094371,
+      "warmup": 19027196,
+      "pim": 476160,
+      "input_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
+      "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+      "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+      "output_sha256": "4fee72e619ec521dfb14925c50c2d540629a0b85dc87deb68e19dff4a5423dac",
+      "config_sha256": "efbc72d9d6ab592457cffbb191ae2585db12b086e0bfd31a109153f43a651beb",
+      "leaf_releases": 242571
+    }
+  },
+  "gem5_cycles": {
+    "fs-base": 975764,
+    "fs-oracle": 742982,
+    "se-base": 28513391,
+    "se-release": 27629879,
+    "se-matrix_oracle": 25912519
+  },
+  "short_qualification": {
+    "accepted": true,
+    "closed_oracle_controls": [
+      "baseline",
+      "release"
+    ],
+    "matrix_scope": {
+      "cpu": {
+        "effective_hits": 3722,
+        "effective_misses": 8,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 3730,
+        "tag_hits": 3722,
+        "tag_lookups": 3730,
+        "tag_miss_mpki": 0.5040322580645161,
+        "tag_misses": 8
+      },
+      "pim_matrix": {
+        "effective_hits": 39520,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 39520,
+        "probes": 39520,
+        "tag_hits": 0,
+        "tag_lookups": 39520,
+        "tag_miss_mpki": 2489.9193548387098,
+        "tag_misses": 39520
+      },
+      "pim_other": {
+        "effective_hits": 0,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 0,
+        "tag_hits": 0,
+        "tag_lookups": 0,
+        "tag_miss_mpki": 0,
+        "tag_misses": 0
+      },
+      "pim_vector": {
+        "effective_hits": 1253,
+        "effective_misses": 2,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 1255,
+        "tag_hits": 1253,
+        "tag_lookups": 1255,
+        "tag_miss_mpki": 0.12600806451612903,
+        "tag_misses": 2
+      },
+      "prefetch": {
+        "effective_hits": 0,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 0,
+        "tag_hits": 0,
+        "tag_lookups": 0,
+        "tag_miss_mpki": 0,
+        "tag_misses": 0
+      }
+    },
+    "binary_sha256": "5003f1349107554a758606bd8114fbbd3c0ca07f6f499dbdfb9329085cfb418d",
+    "config_sha256": "6a1b9b8465825a12dfed8fbaf6569033e761809217be322a636eae2b95093066",
+    "wall_seconds": 3.038739528041333
+  },
+  "champsim_matrix_oracle": {
+    "accepted": true,
+    "cycles": 16678687,
+    "measured": 8094371,
+    "pim": 476160,
+    "warm": 19027196,
+    "input_sha256": "21aeab932ee7a9d1f4128ce74a7085350d32f2de3c309d8cf7472bc3f69430a5",
+    "layout_sha256": "9e4f0b0ef2afcc13d343559cfd94adb92f93c65c9f86042052a5f29e756a0eca",
+    "output_sha256": "667669d599a10f39e2786ba3557c576be07eebcb8e5b3016826944560d784920",
+    "matrix_scope": {
+      "cpu": {
+        "effective_hits": 2703786,
+        "effective_misses": 4243,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 2708029,
+        "tag_hits": 2703786,
+        "tag_lookups": 2708029,
+        "tag_miss_mpki": 0.5241914411879565,
+        "tag_misses": 4243
+      },
+      "pim_matrix": {
+        "effective_hits": 15237120,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 15237120,
+        "probes": 15237120,
+        "tag_hits": 0,
+        "tag_lookups": 15237120,
+        "tag_miss_mpki": 1882.4341014267816,
+        "tag_misses": 15237120
+      },
+      "pim_other": {
+        "effective_hits": 0,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 0,
+        "tag_hits": 0,
+        "tag_lookups": 0,
+        "tag_miss_mpki": 0,
+        "tag_misses": 0
+      },
+      "pim_vector": {
+        "effective_hits": 484736,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 484736,
+        "tag_hits": 484736,
+        "tag_lookups": 484736,
+        "tag_miss_mpki": 0,
+        "tag_misses": 0
+      },
+      "prefetch": {
+        "effective_hits": 0,
+        "effective_misses": 0,
+        "oracle_bypasses": 0,
+        "oracle_resolved_misses": 0,
+        "probes": 0,
+        "tag_hits": 0,
+        "tag_lookups": 0,
+        "tag_miss_mpki": 0,
+        "tag_misses": 0
+      }
+    },
+    "binary_sha256": "5003f1349107554a758606bd8114fbbd3c0ca07f6f499dbdfb9329085cfb418d",
+    "config_sha256": "6a1b9b8465825a12dfed8fbaf6569033e761809217be322a636eae2b95093066",
+    "wall_seconds": 866.2920834436081
+  },
+  "build": {
+    "sha256": "5003f1349107554a758606bd8114fbbd3c0ca07f6f499dbdfb9329085cfb418d",
+    "page_table_levels": 4,
+    "vmem": {
+      "CC": "318f763b38b8e0cd66282528ad595e99442a1caf8514839f929d62cbd8277343",
+      "H": "c1495a28eb6bcbfec259c0ff1326f8fdb66ad4d58cae6037f2fec997505e73ff"
+    }
+  },
+  "new_mmu_source_sha256": {
+    "mmu.cc": "281323bad5b0eababc80bf7d41b2534a64a88a1155ad19a198e4c2cf1f07de8e",
+    "mmu.h": "59967ed1752cd3c1e59bd6f2e6b5eca4c1ca2d212cf88ced6578554ef8e362be",
+    "run_matrix_oracle_v2.py": "f800d0f5cbceb6edf3272b0b77398ddd17e73a06bec53d2eac04a04721d19c8d"
+  },
+  "failed_first_attempt": {
+    "status": "rejected before simulated input",
+    "reason": "old campaign CLI rejected the isolated destination",
+    "result_sha256": "0d62b592310404f80bbf3585e193c62a31413d95b4fe510e3fcb66701d0cb327"
+  },
+  "new_admission": "Running as unit: pim-layer-matrix-champsim-full2-20261125.service; invocation ID: f719e960522846d6b9d608376f1d97bb",
+  "running_units": 0,
+  "comparison": {
+    "champsim_release": {
+      "base": 18570262,
+      "mode": 17788398,
+      "saved": 781864,
+      "speedup": 1.043953592673157,
+      "cycle_reduction": 4.210301394778383
+    },
+    "champsim_matrix": {
+      "base": 18570262,
+      "mode": 16678687,
+      "saved": 1891575,
+      "speedup": 1.1134127044892683,
+      "cycle_reduction": 10.186043686405716
+    },
+    "gem5": {
+      "native_matrix": {
+        "base": 975764,
+        "mode": 742982,
+        "saved": 232782,
+        "speedup": 1.313307724817021,
+        "cycle_reduction": 23.856383305799355
+      },
+      "replay_release": {
+        "base": 28513391,
+        "mode": 27629879,
+        "saved": 883512,
+        "speedup": 1.0319766872667087,
+        "cycle_reduction": 3.0985862046362707
+      },
+      "replay_matrix": {
+        "base": 28513391,
+        "mode": 25912519,
+        "saved": 2600872,
+        "speedup": 1.1003712529839342,
+        "cycle_reduction": 9.121580803910696
+      }
+    },
+    "baseline_relative_difference_percent": 53.54328872689034,
+    "release_percentage_point_difference": 1.111715190142112,
+    "matrix_percentage_point_difference": 1.06446288249502
+  }
+}

@@ -97,6 +97,9 @@ Config Config::read(const std::string& path) {
     } else if (key == "all_demand_l1_hit") {
       require(value <= 1, "all_demand_l1_hit must be boolean");
       c.all_demand_l1_hit = value != 0;
+    } else if (key == "pim_matrix_l1_hit") {
+      require(value <= 1, "pim_matrix_l1_hit must be boolean");
+      c.pim_matrix_l1_hit = value != 0;
     } else if (auto it = optional_keys.find(key); it != optional_keys.end()) {
       *it->second = static_cast<unsigned>(value);
     } else if (key == "merge_memory_lines") {
@@ -550,10 +553,16 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
       ? select(waiting, arbiter, [&](const Operation& candidate) { return candidate.ifetch == (&cache == &itlb_); })
       : select(waiting, arbiter);
     if (!op) break;
-    op->forced_l1 = waiting == State::L1Wait && ((config_.all_demand_l1_hit && op->demand()) ||
-                                               (config_.pim_perfect_l1 && has_pim_demand(*op)));
+    const bool matrix_hit = waiting == State::L1Wait && config_.pim_matrix_l1_hit &&
+      op->demand() && std::all_of(op->waiters.begin(), op->waiters.end(), [](const auto& waiter) {
+        const auto& req = waiter.request;
+        return req.pim && !req.ifetch && req.kind == Kind::Demand && req.operand_role == 1;
+      });
+    op->forced_l1 = matrix_hit || (waiting == State::L1Wait &&
+      ((config_.all_demand_l1_hit && op->demand()) ||
+       (config_.pim_perfect_l1 && has_pim_demand(*op))));
     op->forced_stlb = waiting == State::STWait && config_.pim_perfect_stlb && has_pim_demand(*op);
-    const bool normal_lookup = config_.tlb_oracle_normal_lookup || config_.all_demand_l1_hit;
+    const bool normal_lookup = config_.tlb_oracle_normal_lookup || config_.all_demand_l1_hit || matrix_hit;
     const bool tag_lookup = normal_lookup || !(op->forced_l1 || op->forced_stlb);
     bool tag_hit = false;
     if (normal_lookup) {

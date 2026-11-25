@@ -79,6 +79,7 @@ struct Config {
   // Counterfactual only: mapped PIM demands hit after real L1 arbitration and
   // lookup latency. CPU demands and shared finite ports remain unchanged.
   bool pim_perfect_l1 = false;
+  bool pim_matrix_l1_hit = false; // PIM matrix-only demand, preserving the L1 probe.
   bool pim_perfect_stlb = false;
   bool tlb_oracle_normal_lookup = false;
   bool all_demand_l1_hit = false; // Mapped CPU fetch, CPU data and PIM demand use their normal L1 port.
