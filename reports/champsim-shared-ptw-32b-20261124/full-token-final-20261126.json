@@ -1,0 +1,152 @@
+{
+  "accepted": 36,
+  "failed_records": 0,
+  "active_units": [],
+  "verified_cst": "2026-11-26T08:27:53+08:00",
+  "cases": {
+    "full-layer1": {
+      "baseline": {
+        "cycles": 1219946393,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 18562824,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "0b0e39ad788f7a9e939d0ceb04a4f3fb34c39d56ae7732a0b4a3147c731d9a22",
+        "output_sha256": "63626a53318bd9f62710049018890668adc9b69a352bdb232be321ae021f1fc8",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+        "leaf_releases": 0,
+        "ended_cst": "2026-11-24T23:51:02+0800"
+      },
+      "combined": {
+        "cycles": 1127967543,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 18562824,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "0b0e39ad788f7a9e939d0ceb04a4f3fb34c39d56ae7732a0b4a3147c731d9a22",
+        "output_sha256": "fc2d1b4b8f7ffb34dabce173f5dedf2ee3ef964c94930709b2fab30724f7f738",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "4d3410f05b8fea9fe12c3dfa18808512d21de5f0b534a72c9f6c65d6d822cc82",
+        "leaf_releases": 15904400,
+        "ended_cst": "2026-11-25T14:37:34+0800"
+      }
+    },
+    "full-layer4": {
+      "baseline": {
+        "cycles": 1219852694,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 42845937,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "04e353279c826f36c2b439fb968ded3fecde47e565e63471ab250d1bd421bfcb",
+        "output_sha256": "de55ef15dac7605abc7c2c625ddaa7ab39962858129cecc64d8cb6494de373b0",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+        "leaf_releases": 0,
+        "ended_cst": "2026-11-25T03:43:13+0800"
+      },
+      "combined": {
+        "cycles": 1127880887,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 42845937,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "04e353279c826f36c2b439fb968ded3fecde47e565e63471ab250d1bd421bfcb",
+        "output_sha256": "5ef95f6861510a98953854f421de6745e7c094a89c67fd16873443c56f8a2990",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "4d3410f05b8fea9fe12c3dfa18808512d21de5f0b534a72c9f6c65d6d822cc82",
+        "leaf_releases": 15905094,
+        "ended_cst": "2026-11-25T15:18:49+0800"
+      }
+    },
+    "full-token1": {
+      "baseline": {
+        "cycles": 1219842112,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 535355594,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "output_sha256": "a60051b0403ef0afebfe3189c910936e1e0198ff70ed0b1952258ceda71cfae6",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "93599f3de0055eac87f8297b061eb331aafd13a39782ee0145c9a7efcc93ebf9",
+        "leaf_releases": 0,
+        "ended_cst": "2026-11-24T23:16:07+0800"
+      },
+      "combined": {
+        "cycles": 1127857516,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 535355594,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "output_sha256": "5ae76376934e6eccc7e976f2436fac11ad4889828b7b5a130b825c1a64ef5d52",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "4d3410f05b8fea9fe12c3dfa18808512d21de5f0b534a72c9f6c65d6d822cc82",
+        "leaf_releases": 15905019,
+        "ended_cst": "2026-11-25T07:34:51+0800"
+      },
+      "leaf-release": {
+        "cycles": 1167572283,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 535355594,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "output_sha256": "4a8fe25ab2d61ec26ee54a060864fdcbb566a82672621247fc59f2eb87896347",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "efbc72d9d6ab592457cffbb191ae2585db12b086e0bfd31a109153f43a651beb",
+        "leaf_releases": 15904539,
+        "ended_cst": "2026-11-25T08:51:03+0800"
+      },
+      "compression": {
+        "cycles": 1216151600,
+        "measured": 528973311,
+        "pim": 31234560,
+        "warmup": 535355594,
+        "layout_sha256": "9ec3add3e4c7f38b237af899bfce9419f4f94f985ac205eeb4550571cc8d8e46",
+        "input_sha256": "3d007658d73d8068009d36b04b0db622bce18802aaf662c408329cfac1bd4b82",
+        "output_sha256": "95d881821783341d5661f3a8e14ba6ba1c86eb90955aacafd6816fe23371b8d5",
+        "binary_sha256": "b2d8c34f8401c2d648779bbce7c8eb0860591d28a2b1fb03209a7805ee843f23",
+        "config_sha256": "d8da0129de028cfc1a1965c68fe299978d76d55e02d91dc6e6cf98f8beec49a2",
+        "leaf_releases": 0,
+        "ended_cst": "2026-11-25T08:27:50+0800"
+      }
+    }
+  },
+  "comparison": {
+    "full-layer1": {
+      "combined": {
+        "saved": 91978850,
+        "reduction_percent": 7.539581290437899,
+        "speedup": 1.0815438800263422
+      }
+    },
+    "full-layer4": {
+      "combined": {
+        "saved": 91971807,
+        "reduction_percent": 7.539583053951922,
+        "speedup": 1.0815439006548215
+      }
+    },
+    "full-token1": {
+      "combined": {
+        "saved": 91984596,
+        "reduction_percent": 7.540696873399956,
+        "speedup": 1.0815569295722989
+      },
+      "leaf-release": {
+        "saved": 52269829,
+        "reduction_percent": 4.284966758058603,
+        "speedup": 1.044767959775215
+      },
+      "compression": {
+        "saved": 3690512,
+        "reduction_percent": 0.3025401372599932,
+        "speedup": 1.0030345822017583
+      }
+    }
+  },
+  "combined_reduction_spread_percentage_points": 0.0011155829620577151
+}
