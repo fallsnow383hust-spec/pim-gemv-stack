@@ -4,7 +4,7 @@
 
 ## 2026-11-27 — gem5 原生 FS 32B 完整首层四组
 
-在原生 Linux/O3 跑完整首层，与仅压缩、仅末级释放和组合对照。[输入、配置与验收](docs/change-log/2026-11-27-gem5-native-fs-qwen32-layer.md)
+原生 Linux/O3 完整首层四组 4/4 通过。仅压缩降 2.55%，仅末级释放降 2.91%，两者组合降 7.31%。[输入、配置与验收](docs/change-log/2026-11-27-gem5-native-fs-qwen32-layer.md)
 
 ## 2026-11-26 — 32B 共享 PTW 36/36 收尾
 
