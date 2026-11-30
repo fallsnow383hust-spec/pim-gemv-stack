@@ -10,7 +10,9 @@
 #include "host_async.h"
 #include "xz_lines.h"
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
+#include <deque>
 #include <functional>
 #include <fstream>
 #include <iostream>
@@ -1029,12 +1031,25 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
         {"faults", ps.exact_faults - warm_prefetch.exact_faults},
         {"queue_cancelled", ps.exact_cancelled - warm_prefetch.exact_cancelled},
         {"batches_at_depth_8_16_24", depths}};
+      if (config.prefetch.exact_timing == "cross") {
+        auto& cross = measured["prefetch"]["perfect_pim_sequence"];
+        cross["dynamic_pim_distance"] = config.prefetch.cross_distance;
+        cross["same_loop_next_pc"] = config.prefetch.cross_loop_only;
+        cross["anchor_count"] = ps.cross_batches - warm_prefetch.cross_batches;
+        cross["already_covered_pages"] = ps.cross_resident_skips - warm_prefetch.cross_resident_skips;
+        cross["pb_hits_ready_by_demand"] = ps.cross_pb_before_demand - warm_prefetch.cross_pb_before_demand;
+        cross["pb_hits_filled_after_submit"] = ps.cross_pb_after_submit - warm_prefetch.cross_pb_after_submit;
+      }
       require(ps.candidates == ps.exact_confirmed && ps.invalid == 0 && ps.exact_faults == 0,
               "perfect PIM sequence candidate did not match actual later demand");
       require(ps.issued == ps.exact_completed &&
               ps.candidates == ps.issued + ps.duplicate + ps.queue_dropped + ps.exact_cancelled,
               "perfect PIM sequence queue accounting did not drain");
     }
+    if (config.prefetch.policy == "ideal_pim_pb")
+      measured["prefetch"]["ideal_pim_pb"] = {
+        {"fills", ps.ideal_pb_fills - warm_prefetch.ideal_pb_fills},
+        {"fill_blocked", ps.ideal_pb_fill_blocked - warm_prefetch.ideal_pb_fill_blocked}};
     measured["rootcause"] = stage518::rootcause(m.rootcause, warm_mmu.rootcause);
     if (config.stage522_diagnostics) {
       measured["stage522"] = {{"mshr_waits", stage522::waits(m, warm_mmu)},
@@ -1112,6 +1127,67 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
 
 #include "stage537_parametric.inc"
 
+class CrossPimSequence {
+public:
+  CrossPimSequence(unsigned distance, bool loop_only, u64 warm)
+      : distance_(distance), loop_only_(loop_only), warm_(warm) {
+    const char* path = std::getenv("PIM_CROSS_HINTS");
+    require(path && *path, "cross-instruction oracle requires PIM_CROSS_HINTS");
+    input_.open(path);
+    require(input_.is_open(), "cannot open cross-instruction oracle hints");
+    refill();
+  }
+
+  void attach(Record& record) {
+    if (record.kind != Kind::Pim) return;
+    require(!rows_.empty(), "cross-instruction oracle ended before PIM demand");
+    const auto& current = rows_.front();
+    require(current.id == record.id && current.pc == record.pc && current.asid == record.asid &&
+            current.matrix == record.matrix && current.vector == record.vector &&
+            current.stride == record.stride && current.rows == record.valid_m &&
+            current.columns == record.valid_k && !record.matrix_row_major,
+            "cross-instruction oracle hint does not match actual PIM record");
+    if (rows_.size() > distance_) {
+      const auto& future = rows_[distance_];
+      const bool same_loop_next_pc = future.pc != current.pc && future.vector == current.vector &&
+        future.stride == current.stride && future.rows == current.rows &&
+        future.matrix > current.matrix && future.matrix - current.matrix == 32 * current.stride;
+      if (future.asid == current.asid && (future.id <= warm_) == (current.id <= warm_) &&
+          (!loop_only_ || same_loop_next_pc))
+        record.cross_hint = future;
+    }
+    rows_.pop_front();
+    refill();
+  }
+
+  void verify_drained() const {
+    require(rows_.empty() && input_.eof(), "unused cross-instruction oracle hints");
+  }
+
+private:
+  void refill() {
+    while (rows_.size() <= distance_) {
+      CrossPimHint row{};
+      if (!(input_ >> row.id)) {
+        require(input_.eof(), "invalid cross-instruction oracle sequence ID");
+        break;
+      }
+      require(bool(input_ >> row.pc >> row.asid >> row.matrix >> row.vector >> row.stride >>
+                   row.rows >> row.columns), "truncated cross-instruction oracle row");
+      require(row.id > last_id_, "cross-instruction oracle IDs must be ordered");
+      last_id_ = row.id;
+      rows_.push_back(row);
+    }
+  }
+
+  std::ifstream input_;
+  std::deque<CrossPimHint> rows_;
+  unsigned distance_;
+  bool loop_only_;
+  u64 warm_;
+  u64 last_id_ = 0;
+};
+
 Run simulate_trace(const std::string& path, Config config, mmu::Config mmu_config,
                    CoreConfig core_config, MemoryConfig memory_config,
                    bool summary_only, u64 max_cycles, unsigned measured_decode_tokens) {
@@ -1177,12 +1253,17 @@ Run simulate_trace(const std::string& path, Config config, mmu::Config mmu_confi
     read_json = [background] { return background->next(); };
   }
   *pending = read_json();
-  auto source = [event_seq, pending, read_json, wide, instruction_limit]() mutable -> std::optional<ooo_model_instr> {
+  std::shared_ptr<CrossPimSequence> cross;
+  if (config.prefetch.policy == "perfect_pim_sequence" && config.prefetch.exact_timing == "cross")
+    cross = std::make_shared<CrossPimSequence>(config.prefetch.cross_distance, config.prefetch.cross_loop_only,
+                                              header.at("measurement_begin_event_seq").get<u64>());
+  auto source = [event_seq, pending, read_json, wide, instruction_limit, cross]() mutable -> std::optional<ooo_model_instr> {
     if (*event_seq == instruction_limit) return std::nullopt;
     if (!*pending) return std::nullopt;
     json current = std::move(**pending);
     *pending = read_json();
     auto result = trace_instruction(current, *event_seq, true, wide);
+    if (cross) cross->attach(*result.pim_record);
     if (result.is_branch && result.branch_taken && *pending)
       result.branch_target = champsim::address{(**pending).at("pc").get<u64>()};
     ++*event_seq;
@@ -1198,6 +1279,7 @@ Run simulate_trace(const std::string& path, Config config, mmu::Config mmu_confi
   auto run = simulate_source(std::move(mappings), instruction_source, config, mmu_config, core_config,
                             memory_config, summary_only, max_cycles,
                             wide ? header.at("measurement_begin_event_seq").get<u64>() : NEVER,code);
+  if (cross) cross->verify_drained();
   if (measured_decode_tokens) {
     require(*event_seq == instruction_limit, "trace ended before requested complete decode window");
     require(run.summary.at("retired").get<u64>() == instruction_limit, "decode prefix retirement mismatch");
@@ -1303,6 +1385,8 @@ int main(int argc, char** argv) {
       c.prefetch.policy = f.at("policy"); c.prefetch.distance = f.at("distance"); c.prefetch.queue = f.at("queue");
       c.prefetch.scope = f.value("scope", std::string("all"));
       c.prefetch.exact_timing = f.value("exact_timing", std::string("fixed"));
+      c.prefetch.cross_distance = f.value("cross_distance", 1u);
+      c.prefetch.cross_loop_only = f.value("cross_loop_only", false);
       c.prefetch.outstanding = f.at("outstanding"); c.prefetch.issue_ports = f.at("issue_ports");
       c.prefetch.history = f.at("history"); c.prefetch.adjacent_latency = f.at("adjacent_latency");
       c.prefetch.fpq_entries = f.value("fpq_entries", c.prefetch.fpq_entries);

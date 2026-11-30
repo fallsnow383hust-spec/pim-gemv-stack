@@ -117,8 +117,9 @@ def cg_path():
     return Path("/sys/fs/cgroup") / entry.lstrip("/")
 
 
-def run(profile, source, folder, warm, retired, pim, cpu=None):
-    assert available() >= RESERVE + CAP
+def run(profile, source, folder, warm, retired, pim, cpu=None, *,
+        validate_result=validation, cap=CAP, extra_env=None):
+    assert available() >= RESERVE + cap
     manifest = read(ROOT / "profiles/manifest.json")
     binary = BINARY
     config = ROOT / f"profiles/{profile}.json"
@@ -128,18 +129,18 @@ def run(profile, source, folder, warm, retired, pim, cpu=None):
     if cpu is not None:
         cgroup = cg_path()
         assert os.sched_getaffinity(0) == {cpu}
-        assert int((cgroup / "memory.max").read_text()) == CAP
+        assert int((cgroup / "memory.max").read_text()) == cap
         assert int((cgroup / "memory.swap.max").read_text()) == 0
     folder.mkdir(parents=True, exist_ok=False)
     command = [str(binary), str(config), str(mmu), str(source), str(folder / "output.json")]
-    save(folder / "launch.json", dict(command=command, cpu=cpu, reserve=RESERVE, cap=CAP,
+    save(folder / "launch.json", dict(command=command, cpu=cpu, reserve=RESERVE, cap=cap,
                                      config_sha256=sha(config), binary_sha256=sha(binary)))
     start = time.monotonic()
     result = {"accepted": False}
     try:
         with (folder / "sim.log").open("xb") as output:
             child = subprocess.Popen(command, stdout=output, stderr=subprocess.STDOUT,
-                                     env=os.environ | ENV, start_new_session=True)
+                                     env=os.environ | ENV | (extra_env or {}), start_new_session=True)
             try:
                 while child.poll() is None:
                     if available() < RESERVE:
@@ -157,7 +158,7 @@ def run(profile, source, folder, warm, retired, pim, cpu=None):
                     except subprocess.TimeoutExpired:
                         os.killpg(child.pid, signal.SIGKILL)
                         child.wait()
-        result = validation(read(folder / "output.json")["summary"], profile, warm, retired, pim)
+        result = validate_result(read(folder / "output.json")["summary"], profile, warm, retired, pim)
         result.update(output_sha256=sha(folder / "output.json"))
     except BaseException as error:
         result.update(error=repr(error))

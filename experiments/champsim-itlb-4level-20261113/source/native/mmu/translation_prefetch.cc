@@ -45,7 +45,8 @@ void PrefetchConfig::validate() const {
   if (scope != "all" && scope != "pim") throw std::invalid_argument("unknown prefetch scope");
   if (policy != "none" && policy != "next_page" && policy != "pc_stride" && policy != "pc_role_stride" &&
       policy != "pim_matrix_base_stride" && policy != "adjacent_pte" && policy != "atp" &&
-      policy != "sbfp" && policy != "atp_sbfp" && policy != "perfect_pim_sequence")
+      policy != "sbfp" && policy != "atp_sbfp" && policy != "perfect_pim_sequence" &&
+      policy != "ideal_pim_pb")
     throw std::invalid_argument("unknown translation prefetch policy");
   if (!distance || distance > 32 || !queue || !outstanding || !issue_ports || !history ||
       !adjacent_latency || !fpq_entries || !sampler_entries || fdt_threshold > 1023 ||
@@ -53,9 +54,13 @@ void PrefetchConfig::validate() const {
     throw std::invalid_argument("invalid prefetch resources/distance/counters");
   if (policy == "perfect_pim_sequence" &&
       (scope != "pim" || suppress_known_pim_pages ||
-       (exact_timing != "fixed" && exact_timing != "adaptive" && exact_timing != "rolling") ||
+       (exact_timing != "fixed" && exact_timing != "adaptive" && exact_timing != "rolling" &&
+        exact_timing != "cross") ||
        (distance != 8 && distance != 16 && distance != 24)))
     throw std::invalid_argument("invalid perfect PIM prefetch experiment settings");
+  if (exact_timing == "cross" &&
+      (!cross_distance || cross_distance > 16 || (cross_loop_only && cross_distance != 1)))
+    throw std::invalid_argument("invalid cross-instruction prediction distance");
 }
 
 bool Model::suppress_known_page(const Request& trigger, u64 vpn) const {
@@ -134,16 +139,32 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
 
 void Model::exact_expanded_candidates(const Request& trigger, const std::vector<u64>& addresses,
                                       unsigned ahead) {
+  if (prefetch_.exact_timing == "cross") {
+    ++prefetch_stats_.cross_batches;
+    for (u64 address : addresses) candidate(trigger, address);
+    return;
+  }
   if (ahead != 8 && ahead != 16 && ahead != 24)
     throw std::logic_error("incorrect perfect prefetch lookahead depth");
   ++prefetch_stats_.exact_batches_at_depth[ahead / 8 - 1];
   for (u64 address : addresses) candidate(trigger, address);
 }
 
+bool Model::cross_prefetch_candidate(u64 asid, u64 va) {
+  if (l1_.find(asid, va, false) || stlb_.find(asid, va, false) ||
+      pb_.find(asid, va, false) || l1_leaders_.count({asid, va >> 12}) ||
+      stlb_leaders_.count({asid, va >> 12})) {
+    ++prefetch_stats_.cross_resident_skips;
+    return false;
+  }
+  return true;
+}
+
 void Model::observe_demand(const Request& r) {
   if (prefetch_.scope == "pim" && !r.pim) return;
   if (prefetch_stopped_ || prefetch_.policy == "none" || prefetch_.policy == "adjacent_pte" ||
       prefetch_.policy == "perfect_pim_sequence" ||
+      prefetch_.policy == "ideal_pim_pb" ||
       atp_policy(prefetch_.policy) || sbfp_policy(prefetch_.policy)) return;
   if (prefetch_.policy == "pim_matrix_base_stride") {
     if (r.pim && r.pim_matrix_base) observe_matrix_base(r);
@@ -453,7 +474,10 @@ void Model::sbfp_line(const Operation& op, u64 pte, const Descriptor& descriptor
 }
 
 void Model::insert_pb(const Entry& entry) {
-  auto old = pb_.insert(entry);
+  auto value = entry;
+  if (prefetch_.policy == "perfect_pim_sequence" && prefetch_.exact_timing == "cross")
+    value.cross_prefetch_ready = cycle_;
+  auto old = pb_.insert(value);
   if (old && old->prefetch_ticket && old->prefetch_ticket != entry.prefetch_ticket) {
     auto& audit = prefetch_audit_.at(old->prefetch_ticket - 1);
     if (audit.outcome == "resident") audit.outcome = "evicted";

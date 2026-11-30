@@ -83,6 +83,11 @@ struct CpuOperand {
   unsigned bytes = 1;
   bool write = false;
 };
+struct CrossPimHint {
+  u64 id, pc, asid, matrix, vector, stride;
+  unsigned rows, columns;
+};
+
 struct Record {
   std::shared_ptr<bounded::Ticket> bounded_ticket;
   u64 id = 0, pc = 0, asid = 0;
@@ -114,6 +119,7 @@ struct Record {
   unsigned next_address = 0, returned = 0, next_data = 0, data_returned = 0, engine = 0;
   u64 exact_targets = 0;
   unsigned exact_adaptive_depth = 0;
+  std::optional<CrossPimHint> cross_hint;
   bool tq = false, rq = false, running = false, fault = false;
   bool memory() const { return kind != Kind::Alu; }
   bool amx() const { return is_amx_opcode(cpu_opcode); }
@@ -210,6 +216,7 @@ class Pipeline {
   DataPort* data_memory_ = nullptr;
   mmu::PageTable ideal_table_;
   std::map<u64, std::shared_ptr<Record>> records_;
+  std::map<u64, u64> cross_targets_;
   std::unordered_map<u64, std::pair<u64, unsigned>> pending_;
   std::unordered_map<u64, std::pair<u64, unsigned>> pending_data_;
   std::vector<std::pair<u64, unsigned>> perfect_pending_;
@@ -227,6 +234,7 @@ class Pipeline {
   std::array<std::array<u64*, 8>, 4> tq_counter_cache_{};
   void count_tq(unsigned bank, unsigned reason);
   void response(Record& record, unsigned index, const mmu::Response& response);
+  void predict_cross(const Record& trigger, const CrossPimHint& future);
   void prepare_data(Record& record);
   bool data_done(const Record& record) const;
   bool store_visible(const Record& record) const;

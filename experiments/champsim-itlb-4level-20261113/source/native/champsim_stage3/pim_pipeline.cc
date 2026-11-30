@@ -61,7 +61,7 @@ void Config::validate() const {
                     initiation_interval, engines, inflight, cpu_memory_latency})
     require(value > 0, "PIM resource sizes and latencies must be positive");
   prefetch.validate();
-  if (prefetch.policy == "perfect_pim_sequence")
+  if (prefetch.policy == "perfect_pim_sequence" || prefetch.policy == "ideal_pim_pb")
     require(pim_address_mode == "full_pages" && !perfect_l1 && !ideal_translation,
             "perfect sequence prefetch needs the full timed PIM demand path");
   require(pim_address_mode == "expanded" || pim_address_mode == "full_pages" || pim_address_mode == "matrix_base_vector" ||
@@ -232,6 +232,38 @@ void Pipeline::admit(const std::shared_ptr<Record>& r) {
     if (r->memory()) ++stats_.cpu_memory_instructions;
   }
   records_.emplace(r->id, r); ++stats_.admitted;
+  if (r->cross_hint) predict_cross(*r, *r->cross_hint);
+}
+
+void Pipeline::predict_cross(const Record& trigger, const CrossPimHint& future) {
+  require(future.id > trigger.id && trigger.asid == future.asid &&
+          !records_.count(future.id), "cross prefetch must target an undispatched younger PIM instruction");
+  Record target{};
+  target.kind = Kind::Pim;
+  target.matrix = future.matrix;
+  target.vector = future.vector;
+  target.stride = future.stride;
+  target.valid_m = future.rows;
+  target.valid_k = future.columns;
+  target.expand(config_.pim_address_mode);
+  std::vector<u64> pages;
+  u64 mask = 0;
+  for (unsigned i = 0; i < target.addresses.size() && pages.size() < 8; ++i) {
+    const auto& page = target.addresses[i];
+    if (page.column < 0) break;
+    require(i < 64, "cross-target index overflow");
+    if (!mmu_.cross_prefetch_candidate(future.asid, page.va)) continue;
+    pages.push_back(page.va);
+    mask |= u64{1} << i;
+  }
+  if (pages.empty()) return;
+  require(cross_targets_.emplace(future.id, mask).second, "duplicate dynamic cross target");
+  mmu::Request source{0, trigger.asid, trigger.matrix};
+  source.pc = trigger.pc;
+  source.instruction = trigger.id;
+  source.pim = true;
+  source.operand_role = 1;
+  mmu_.exact_expanded_candidates(source, pages, 0);
 }
 void Pipeline::response(Record& r, unsigned index, const mmu::Response& reply) {
   auto& a = r.addresses.at(index);
@@ -465,7 +497,20 @@ void Pipeline::finish_cycle() {
       }
       request.known_instruction_vpns = r.known_vpns;
       if (!mmu_.submit(request)) { ++stats_.dtlb_ingress_block_cycles; break; }
-      if (config_.prefetch.policy == "perfect_pim_sequence" && request.operand_role == 1) {
+      if (config_.prefetch.exact_timing == "cross" && request.operand_role == 1) {
+        auto target = cross_targets_.find(r.id);
+        if (target != cross_targets_.end()) {
+          require(r.next_address < 64, "cross-target confirmation index overflow");
+          const u64 bit = u64{1} << r.next_address;
+          if (target->second & bit) {
+            mmu_.exact_confirm_demand();
+            target->second &= ~bit;
+            if (!target->second) cross_targets_.erase(target);
+          }
+        }
+      }
+      if (config_.prefetch.policy == "perfect_pim_sequence" &&
+          config_.prefetch.exact_timing != "cross" && request.operand_role == 1) {
         const unsigned submitted = r.next_address + 1;
         require(r.next_address < 64, "PIM matrix sequence exceeds exact target mask");
         const u64 bit = u64{1} << r.next_address;
@@ -530,7 +575,8 @@ void Pipeline::finish_cycle() {
     if (r.kind == Kind::Pim && a.column == 0 && a.va == r.matrix)
       ++stats_.pim_matrix_base_translation.requests;
     if (r.next_address == r.addresses.size()) {
-      require(!r.exact_targets, "exact prefetch target missing in the demand sequence");
+      require(!r.exact_targets && !cross_targets_.count(r.id),
+              "exact prefetch target missing in the demand sequence");
       r.translation_issue_done = now_;
       translation_owner_ = 0;
     }

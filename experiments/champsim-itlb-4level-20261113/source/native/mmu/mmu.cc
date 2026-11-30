@@ -122,13 +122,13 @@ Cache::Cache(CacheConfig config) : config_(config) {
   require(config.entries && config.ways && config.entries % config.ways == 0, "bad cache geometry");
   sets_.resize(config.entries / config.ways);
 }
-std::optional<Entry> Cache::find(u64 asid, u64 va) {
+std::optional<Entry> Cache::find(u64 asid, u64 va, bool refresh) {
   // PSC uses shifts 39/30/21; TLB uses 30/21/12. Unsupported tags cannot match.
   for (unsigned shift = 12; shift < virtual_address_bits; shift += 9) {
     auto& set = sets_[(va >> shift) % sets_.size()];
     for (auto& slot : set)
       if (slot.entry.asid == asid && slot.entry.shift == shift && slot.entry.va == base(va, shift)) {
-        slot.age = ++age_;
+        if (refresh) slot.age = ++age_;
         return slot.entry;
       }
   }
@@ -552,7 +552,8 @@ std::optional<Entry> Model::perfect_pwc_entry(u64 asid, u64 va, unsigned& hit_ma
   }
   return deepest;
 }
-void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency, unsigned arbiter) {
+void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency,
+                  unsigned arbiter, unsigned* fill_used) {
   for (unsigned n = 0; n < ports; ++n) {
     auto* op = waiting == State::L1Wait && config_.model_itlb
       ? select(waiting, arbiter, [&](const Operation& candidate) { return candidate.ifetch == (&cache == &itlb_); })
@@ -577,6 +578,24 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
     } else {
       op->result = op->forced_l1 || op->forced_stlb ? perfect_entry(op->asid, op->va) : cache.find(op->asid, op->va);
       tag_hit = tag_lookup && op->result.has_value();
+    }
+    if (fill_used && prefetch_.policy == "ideal_pim_pb" && !op->result &&
+        std::any_of(op->waiters.begin(), op->waiters.end(), [](const Waiter& w) {
+          return w.request.kind == Kind::Demand && w.request.pim && w.request.operand_role == 1;
+        })) {
+      // Counterfactual residency: functional PA, but the normal PB lookup,
+      // port/count/latency and shared fill budget remain in force.
+      if (*fill_used < config_.fill_ports) {
+        const auto entry = perfect_entry(op->asid, op->va);
+        if (entry) {
+          ++*fill_used;
+          ++prefetch_stats_.ideal_pb_fills;
+          insert_pb(*entry);
+          op->result = pb_.find(op->asid, op->va);
+        }
+      } else {
+        ++prefetch_stats_.ideal_pb_fill_blocked;
+      }
     }
     if (waiting == State::L1Wait || waiting == State::STWait) {
       auto& count = stats_.accounting.lookups[op->accounting_origin][waiting == State::L1Wait ? 0 : 1];
@@ -925,6 +944,16 @@ void Model::tick() {
             return w.request.kind == Kind::Demand && (w.request.write ? op.result->writable : op.result->readable);
           });
           if (usable) use_prefetch(op.result->prefetch_ticket, cycle_, op);
+          if (op.result->cross_prefetch_ready != ~u64{0})
+            for (const auto& w : op.waiters) {
+              const auto& r = w.request;
+              if (r.kind != Kind::Demand || !r.pim || r.operand_role != 1 ||
+                  !op.result->readable) continue;
+              if (op.result->cross_prefetch_ready <= w.submitted)
+                ++prefetch_stats_.cross_pb_before_demand;
+              else
+                ++prefetch_stats_.cross_pb_after_submit;
+            }
           l1_.insert(*op.result); stlb_.insert(*op.result); pb_.erase(*op.result);
           if (op.result->prefetch_ticket) {
             auto& a = prefetch_audit_.at(op.result->prefetch_ticket - 1);
@@ -1061,7 +1090,7 @@ void Model::tick() {
   enqueue_ptw();
   issue_walk_steps();
   probe(State::STWait, State::STProbe, stlb_, config_.stlb_ports, config_.stlb.latency, 2);
-  probe(State::PBWait, State::PBProbe, pb_, config_.pb_ports, config_.pb.latency, 1);
+  probe(State::PBWait, State::PBProbe, pb_, config_.pb_ports, config_.pb.latency, 1, &fill_used);
   probe(State::L1Wait, State::L1Probe, l1_, config_.l1_ports, config_.l1.latency, 0);
   if (config_.model_itlb) probe(State::L1Wait, State::L1Probe, itlb_, config_.itlb_ports, config_.itlb.latency, 9);
   service_prefetch(fill_used);

@@ -111,6 +111,7 @@ struct Entry {
   unsigned shift = 12;
   bool readable = true, writable = true;
   u64 prefetch_ticket = 0; // audit provenance; not part of the translation tag
+  u64 cross_prefetch_ready = ~u64{0};
 };
 
 // Shared capacity across page sizes. Probe the candidate set for each supported
@@ -118,7 +119,7 @@ struct Entry {
 class Cache {
  public:
   explicit Cache(CacheConfig config);
-  std::optional<Entry> find(u64 asid, u64 va);
+  std::optional<Entry> find(u64 asid, u64 va, bool refresh = true);
   std::optional<Entry> insert(const Entry& entry);
   void erase(const Entry& entry);
   void clear();
@@ -205,6 +206,8 @@ struct Request {
 struct PrefetchConfig {
   std::string policy = "none";
   std::string exact_timing = "fixed";
+  unsigned cross_distance = 1;
+  bool cross_loop_only = false;
   std::string scope = "all"; // "pim" excludes CPU training and triggering.
   unsigned distance = 4, queue = 32, outstanding = 4, issue_ports = 1;
   unsigned history = 64, adjacent_latency = 2;
@@ -244,6 +247,8 @@ struct PrefetchStats {
   u64 exact_confirmed = 0, exact_completed = 0, exact_faults = 0;
   u64 exact_cancelled = 0;
   std::array<u64, 3> exact_batches_at_depth{};
+  u64 cross_batches = 0, cross_pb_before_demand = 0, cross_pb_after_submit = 0;
+  u64 cross_resident_skips = 0, ideal_pb_fills = 0, ideal_pb_fill_blocked = 0;
 };
 struct Response {
   u64 tag, va, pa, submitted, completed;
@@ -398,6 +403,7 @@ class Model {
   const std::deque<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
   void exact_expanded_candidates(const Request& trigger, const std::vector<u64>& addresses,
                                  unsigned ahead);
+  bool cross_prefetch_candidate(u64 asid, u64 va);
   void exact_confirm_demand() { ++prefetch_stats_.exact_confirmed; }
   void stop_prefetch();
   void clear_translation_caches(bool l1 = true, bool stlb = true, bool pb = true, bool psc = true);
@@ -566,7 +572,8 @@ class Model {
   void consume_pte(Operation& op, u64 address);
   void complete_memory_line(u64 line, unsigned service_level, bool forced);
   void account_memory(const MemoryRead& read, unsigned service_level, bool forced);
-  void probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency, unsigned arbiter);
+  void probe(State waiting, State probing, Cache& cache, unsigned ports, unsigned latency,
+             unsigned arbiter, unsigned* fill_used = nullptr);
   std::optional<Entry> perfect_entry(u64 asid, u64 va) const;
   std::optional<Entry> perfect_pwc_entry(u64 asid, u64 va, unsigned& hit_mask) const;
   void record_occupancy();
