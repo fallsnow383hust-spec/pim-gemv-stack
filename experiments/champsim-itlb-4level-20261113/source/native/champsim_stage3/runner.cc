@@ -1036,6 +1036,10 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
         cross["dynamic_pim_distance"] = config.prefetch.cross_distance;
         cross["same_loop_next_pc"] = config.prefetch.cross_loop_only;
         cross["anchor_count"] = ps.cross_batches - warm_prefetch.cross_batches;
+        cross["trigger"] = "after_last_demand_translation_submit";
+        cross["demand_groups_triggered"] = s.cross_demand_groups - warm_stats.cross_demand_groups;
+        cross["current_instruction_page_skips"] = s.cross_same_page_skips - warm_stats.cross_same_page_skips;
+        cross["submitted_target_page_skips"] = s.cross_submitted_target_skips - warm_stats.cross_submitted_target_skips;
         cross["already_covered_pages"] = ps.cross_resident_skips - warm_prefetch.cross_resident_skips;
         cross["pb_hits_ready_by_demand"] = ps.cross_pb_before_demand - warm_prefetch.cross_pb_before_demand;
         cross["pb_hits_filled_after_submit"] = ps.cross_pb_after_submit - warm_prefetch.cross_pb_after_submit;

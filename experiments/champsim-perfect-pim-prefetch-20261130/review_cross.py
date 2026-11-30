@@ -12,6 +12,9 @@ def main():
     gate = read(ROOT / "gate-pass.json")
     assert sha(BINARY) == manifest["binary"] == launches["binary"] == gate["binary"]
     historical = read(previous / "formal/baseline/result.json")
+    prior_cross = read(ROOT.parent / "cross-pim-prefetch-20261130-v1/paired-review.json")
+    assert prior_cross["input"] == inp and prior_cross["profiles"]["profile"] == manifest["profile"]
+    assert prior_cross["hints"] == read(ROOT / "inputs/manifest.json")
     assert launches["cap_per_lane"] == CAP
     data = {}
     base_parameters = read(ROOT / "profiles/baseline.json")
@@ -40,10 +43,12 @@ def main():
     assert baseline["cycles"] == historical["cycles"]
     assert baseline["mmu"] == historical["mmu"]
     assert baseline["matrix_translation"] == historical["matrix_translation"]
-    for row in data.values():
+    assert data["ideal_pb"]["cycles"] == prior_cross["results"]["ideal_pb"]["cycles"]
+    for name, row in data.items():
         row["cycles_saved"] = baseline["cycles"] - row["cycles"]
         row["cycle_reduction_pct"] = 100 * row["cycles_saved"] / baseline["cycles"]
         row["speedup"] = baseline["cycles"] / row["cycles"]
+        row["cycles_with_dispatch_trigger"] = prior_cross["results"][name]["cycles"]
     save(ROOT / "paired-review.json", {
         "binary": sha(BINARY), "input": inp, "hints": read(ROOT / "inputs/manifest.json"),
         "profiles": manifest, "launches": launches, "verified_baseline": baseline["cycles"],

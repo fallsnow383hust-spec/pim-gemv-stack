@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-11-30 — ChampSim 跨指令预取改在当前翻译提交后
+
+触发推迟到当前 PIM 的最后一个需求翻译请求被 MMU 接收，排除当前指令已使用的同页。用原首层输入重测六组。[触发规则与验收](docs/change-log/2026-11-30-champsim-pim-prefetch-after-demand.md)
+
 ## 2026-11-30 — ChampSim 跨动态 PIM 指令的准确翻译预取
 
 首层六组 6/6 通过。下一条动态 PIM 降 1.32%，同循环跨 PC 降 0.85%，提前 16 条并走真实 MMU 降 2.51%，理想及时缓冲降 9.17%。[配置、验收与结果](docs/change-log/2026-11-30-champsim-cross-pim-prefetch.md)

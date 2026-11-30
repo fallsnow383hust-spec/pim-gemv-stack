@@ -163,6 +163,7 @@ struct Stats {
   u64 peak_tq = 0, peak_rq = 0, peak_inflight = 0;
   u64 tq_full_cycles = 0, rq_full_cycles = 0, engine_blocked_cycles = 0;
   u64 dtlb_request_slots = 0, dtlb_ingress_block_cycles = 0, translation_groups_started = 0;
+  u64 cross_demand_groups = 0, cross_same_page_skips = 0, cross_submitted_target_skips = 0;
   std::map<std::string, u64> tq_entry_cycles, tq_blocked_entry_cycles;
   std::map<std::string, u64> cpu_tq_entry_cycles, pim_tq_entry_cycles;
   u64 cpu_instructions = 0, cpu_memory_instructions = 0, pim_instructions = 0;

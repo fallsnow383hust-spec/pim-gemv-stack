@@ -24,6 +24,30 @@ def sidecar(source, output, expected_sha, expected_count):
     return {"file": output.name, "sha256": sha(output), "pim_count": count, "source_sha256": expected_sha}
 
 
+def prepare_overlap_gate(out):
+    """Each even tile shares one page with the following odd tile."""
+    out.mkdir(exist_ok=False)
+    gate = out / "gate.jsonl.gz"
+    warm, count = 16, 128
+    with gate.open("xb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as stream:
+        stream.write(encoded(header(warm, count, {0x400000})))
+        stream.write(encoded(mapping([
+            dict(va_base=0x400000, length=PAGE, page_size=PAGE),
+            dict(va_base=0x10000000, length=(count // 2) * 0x10000, page_size=PAGE),
+            dict(va_base=0x50000000, length=PAGE, page_size=PAGE),
+        ])))
+        for seq in range(count):
+            pair, member = divmod(seq, 2)
+            base = 0x10000000 + pair * 0x10000 + member * (PAGE - 64)
+            acc = 64 + member * 2
+            stream.write(encoded(pim(seq, 0x400008 + member * 8, base, 0x50000000,
+                64, 32, 32, [18, 19, 20, 21, 22], [acc, acc + 1], [acc, acc + 1])))
+    info = sidecar(gate, out / "gate.hints", sha(gate), count)
+    info.update(warmup=warm, measured=count - warm, measured_pim=count - warm)
+    (out / "manifest.json").write_text(json.dumps(info, indent=2) + "\n")
+    return info
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)

@@ -22,7 +22,7 @@ def main():
     receipt = dict(binary=gate["binary"], available=free, cap_per_lane=CAP,
                    reserve=RESERVE, lanes={})
     for profile, cpu in zip(PROFILES, CORES):
-        unit = f"pim-cross-prefetch-{profile.replace('_', '-')}-20261130"
+        unit = f"pim-after-demand-{profile.replace('_', '-')}-20261130"
         command = ["systemd-run", "--user", f"--unit={unit}", "-p", f"MemoryMax={CAP}",
                    "-p", "MemorySwapMax=0", "-p", "LimitCORE=0", "-p", "CPUQuota=100%",
                    f"--working-directory={ROOT}",

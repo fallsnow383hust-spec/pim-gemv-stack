@@ -232,12 +232,16 @@ void Pipeline::admit(const std::shared_ptr<Record>& r) {
     if (r->memory()) ++stats_.cpu_memory_instructions;
   }
   records_.emplace(r->id, r); ++stats_.admitted;
-  if (r->cross_hint) predict_cross(*r, *r->cross_hint);
 }
 
 void Pipeline::predict_cross(const Record& trigger, const CrossPimHint& future) {
-  require(future.id > trigger.id && trigger.asid == future.asid &&
-          !records_.count(future.id), "cross prefetch must target an undispatched younger PIM instruction");
+  require(trigger.next_address == trigger.addresses.size() && trigger.translation_issue_done == now_,
+          "cross prefetch must follow the current PIM's last accepted translation request");
+  require(future.id > trigger.id && trigger.asid == future.asid,
+          "cross prefetch must target a younger PIM instruction in the same ASID");
+  ++stats_.cross_demand_groups;
+  const auto existing = records_.find(future.id);
+  const auto submitted = existing == records_.end() ? 0u : existing->second->next_address;
   Record target{};
   target.kind = Kind::Pim;
   target.matrix = future.matrix;
@@ -252,6 +256,15 @@ void Pipeline::predict_cross(const Record& trigger, const CrossPimHint& future) 
     const auto& page = target.addresses[i];
     if (page.column < 0) break;
     require(i < 64, "cross-target index overflow");
+    const u64 vpn = page.va >> 12;
+    if (std::find(trigger.known_vpns.begin(), trigger.known_vpns.end(), vpn) != trigger.known_vpns.end()) {
+      ++stats_.cross_same_page_skips;
+      continue;
+    }
+    if (i < submitted) {
+      ++stats_.cross_submitted_target_skips;
+      continue;
+    }
     if (!mmu_.cross_prefetch_candidate(future.asid, page.va)) continue;
     pages.push_back(page.va);
     mask |= u64{1} << i;
@@ -579,6 +592,7 @@ void Pipeline::finish_cycle() {
               "exact prefetch target missing in the demand sequence");
       r.translation_issue_done = now_;
       translation_owner_ = 0;
+      if (r.cross_hint) predict_cross(r, *r.cross_hint);
     }
   }
   // Ordinary CPU data enters the same finite cache/DRAM hierarchy as PTE
