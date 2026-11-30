@@ -4,7 +4,7 @@
 
 ## 2026-11-30 — ChampSim 跨动态 PIM 指令的准确翻译预取
 
-增加下一条动态指令、同循环跨 PC、提前 4/16 条的真实预取，以及按需求供应映射的预取缓冲对照。六组功能门控通过，首层正式回放使用六个独立物理核。[配置、验收与结果](docs/change-log/2026-11-30-champsim-cross-pim-prefetch.md)
+首层六组 6/6 通过。下一条动态 PIM 降 1.32%，同循环跨 PC 降 0.85%，提前 16 条并走真实 MMU 降 2.51%，理想及时缓冲降 9.17%。[配置、验收与结果](docs/change-log/2026-11-30-champsim-cross-pim-prefetch.md)
 
 ## 2026-11-30 — ChampSim 完全准确的 PIM 页翻译预取
 
