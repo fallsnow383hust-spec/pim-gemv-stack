@@ -208,6 +208,7 @@ struct PrefetchConfig {
   std::string exact_timing = "fixed";
   unsigned cross_distance = 1;
   bool cross_loop_only = false;
+  bool cross_disjoint = false;
   std::string scope = "all"; // "pim" excludes CPU training and triggering.
   unsigned distance = 4, queue = 32, outstanding = 4, issue_ports = 1;
   unsigned history = 64, adjacent_latency = 2;

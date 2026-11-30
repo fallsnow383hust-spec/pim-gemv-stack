@@ -242,6 +242,8 @@ void Pipeline::predict_cross(const Record& trigger, const CrossPimHint& future) 
   ++stats_.cross_demand_groups;
   const auto existing = records_.find(future.id);
   const auto submitted = existing == records_.end() ? 0u : existing->second->next_address;
+  const auto prior = cross_targets_.find(future.id);
+  const u64 selected = prior == cross_targets_.end() ? 0 : prior->second;
   Record target{};
   target.kind = Kind::Pim;
   target.matrix = future.matrix;
@@ -252,17 +254,30 @@ void Pipeline::predict_cross(const Record& trigger, const CrossPimHint& future) 
   target.expand(config_.pim_address_mode);
   std::vector<u64> pages;
   u64 mask = 0;
-  for (unsigned i = 0; i < target.addresses.size() && pages.size() < 8; ++i) {
+  for (unsigned i = 0; i < target.addresses.size(); ++i) {
     const auto& page = target.addresses[i];
     if (page.column < 0) break;
     require(i < 64, "cross-target index overflow");
     const u64 vpn = page.va >> 12;
     if (std::find(trigger.known_vpns.begin(), trigger.known_vpns.end(), vpn) != trigger.known_vpns.end()) {
+      if (config_.prefetch.cross_disjoint)
+        require(std::none_of(trigger.addresses.begin(), trigger.addresses.end(), [&](const Access& access) {
+          return access.column >= 0 && (access.va >> 12) == vpn;
+        }), "disjoint prefetch target shares a matrix VPN with the trigger");
+      if (pages.size() == 8) continue;
       ++stats_.cross_same_page_skips;
       continue;
     }
+    if (pages.size() == 8) {
+      if (config_.prefetch.cross_disjoint) continue;
+      break;
+    }
     if (i < submitted) {
       ++stats_.cross_submitted_target_skips;
+      continue;
+    }
+    if (selected & (u64{1} << i)) {
+      ++stats_.cross_repeated_target_skips;
       continue;
     }
     if (!mmu_.cross_prefetch_candidate(future.asid, page.va)) continue;
@@ -270,7 +285,7 @@ void Pipeline::predict_cross(const Record& trigger, const CrossPimHint& future) 
     mask |= u64{1} << i;
   }
   if (pages.empty()) return;
-  require(cross_targets_.emplace(future.id, mask).second, "duplicate dynamic cross target");
+  cross_targets_[future.id] |= mask;
   mmu::Request source{0, trigger.asid, trigger.matrix};
   source.pc = trigger.pc;
   source.instruction = trigger.id;

@@ -12,9 +12,12 @@ def main():
     gate = read(ROOT / "gate-pass.json")
     assert sha(BINARY) == manifest["binary"] == launches["binary"] == gate["binary"]
     historical = read(previous / "formal/baseline/result.json")
-    prior_cross = read(ROOT.parent / "cross-pim-prefetch-20261130-v1/paired-review.json")
-    assert prior_cross["input"] == inp and prior_cross["profiles"]["profile"] == manifest["profile"]
+    prior_root = ROOT.parent / "cross-pim-prefetch-after-demand-20261130-v1"
+    prior_cross = read(prior_root / "paired-review.json")
+    assert prior_cross["input"] == inp
     assert prior_cross["hints"] == read(ROOT / "inputs/manifest.json")
+    targets = read(ROOT / "targets/full/manifest.json")
+    assert targets["source_sha256"] == prior_cross["hints"]["full"]["sha256"]
     assert launches["cap_per_lane"] == CAP
     data = {}
     base_parameters = read(ROOT / "profiles/baseline.json")
@@ -27,8 +30,11 @@ def main():
         assert sha(path) == stored["output_sha256"]
         assert sha(config) == manifest["profile"][name]
         other = read(config)
-        other.pop("translation_prefetch")
-        assert other == base_parameters
+        compare = read(prior_root / "profiles" / f"{name}.json")
+        if PROFILES[name]:
+            compare["translation_prefetch"]["cross_disjoint"] = True
+        assert other == compare
+        assert {k: v for k, v in other.items() if k != "translation_prefetch"} == base_parameters
         assert launches["lanes"][name]["returncode"] == 0
         peak = stored["cgroup_memory_peak"]
         assert 0 < peak <= CAP
@@ -37,6 +43,8 @@ def main():
         row = validate(read(path)["summary"], name, inp["warmup"], inp["measured"],
                        inp["counts"]["measured_pim"])
         assert all(stored[key] == value for key, value in row.items())
+        if PROFILES[name]:
+            assert row["oracle"]["demand_groups_triggered"] == targets["profiles"][name]["measured_anchors"]
         assert row["layout"] == historical["layout"] and row["backend"] == historical["backend"]
         data[name] = stored
     baseline = data["baseline"]
@@ -48,11 +56,11 @@ def main():
         row["cycles_saved"] = baseline["cycles"] - row["cycles"]
         row["cycle_reduction_pct"] = 100 * row["cycles_saved"] / baseline["cycles"]
         row["speedup"] = baseline["cycles"] / row["cycles"]
-        row["cycles_with_dispatch_trigger"] = prior_cross["results"][name]["cycles"]
+        row["cycles_with_fixed_dynamic_offset"] = prior_cross["results"][name]["cycles"]
     save(ROOT / "paired-review.json", {
         "binary": sha(BINARY), "input": inp, "hints": read(ROOT / "inputs/manifest.json"),
         "profiles": manifest, "launches": launches, "verified_baseline": baseline["cycles"],
-        "gate": gate, "results": data,
+        "gate": gate, "targets": targets, "results": data,
     })
 
 

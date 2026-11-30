@@ -1035,11 +1035,13 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
         auto& cross = measured["prefetch"]["perfect_pim_sequence"];
         cross["dynamic_pim_distance"] = config.prefetch.cross_distance;
         cross["same_loop_next_pc"] = config.prefetch.cross_loop_only;
+        cross["target_selection"] = config.prefetch.cross_disjoint ? "distinct_disjoint_matrix_pages" : "dynamic_offset";
         cross["anchor_count"] = ps.cross_batches - warm_prefetch.cross_batches;
         cross["trigger"] = "after_last_demand_translation_submit";
         cross["demand_groups_triggered"] = s.cross_demand_groups - warm_stats.cross_demand_groups;
         cross["current_instruction_page_skips"] = s.cross_same_page_skips - warm_stats.cross_same_page_skips;
         cross["submitted_target_page_skips"] = s.cross_submitted_target_skips - warm_stats.cross_submitted_target_skips;
+        cross["repeated_target_page_skips"] = s.cross_repeated_target_skips - warm_stats.cross_repeated_target_skips;
         cross["already_covered_pages"] = ps.cross_resident_skips - warm_prefetch.cross_resident_skips;
         cross["pb_hits_ready_by_demand"] = ps.cross_pb_before_demand - warm_prefetch.cross_pb_before_demand;
         cross["pb_hits_filled_after_submit"] = ps.cross_pb_after_submit - warm_prefetch.cross_pb_after_submit;
@@ -1133,12 +1135,18 @@ Run simulate(Workload w, Config config, mmu::Config mmu_config, CoreConfig core_
 
 class CrossPimSequence {
 public:
-  CrossPimSequence(unsigned distance, bool loop_only, u64 warm)
-      : distance_(distance), loop_only_(loop_only), warm_(warm) {
+  CrossPimSequence(unsigned distance, bool loop_only, u64 warm, bool disjoint)
+      : distance_(distance), loop_only_(loop_only), warm_(warm), disjoint_(disjoint) {
     const char* path = std::getenv("PIM_CROSS_HINTS");
     require(path && *path, "cross-instruction oracle requires PIM_CROSS_HINTS");
     input_.open(path);
     require(input_.is_open(), "cannot open cross-instruction oracle hints");
+    if (disjoint_) {
+      const char* targets = std::getenv("PIM_DISJOINT_HINTS");
+      require(targets && *targets, "disjoint oracle requires PIM_DISJOINT_HINTS");
+      targets_.open(targets);
+      require(targets_.is_open(), "cannot open disjoint oracle targets");
+    }
     refill();
   }
 
@@ -1151,7 +1159,19 @@ public:
             current.stride == record.stride && current.rows == record.valid_m &&
             current.columns == record.valid_k && !record.matrix_row_major,
             "cross-instruction oracle hint does not match actual PIM record");
-    if (rows_.size() > distance_) {
+    if (disjoint_) {
+      u64 anchor = 0;
+      CrossPimHint future{};
+      require(bool(targets_ >> anchor >> future.id) && anchor == current.id,
+              "disjoint oracle target row does not match current PIM record");
+      if (future.id) {
+        read_shape(targets_, future);
+        require(future.id > current.id && future.asid == current.asid &&
+                (future.id <= warm_) == (current.id <= warm_),
+                "disjoint oracle target must be younger and in same ASID and phase");
+        record.cross_hint = future;
+      }
+    } else if (rows_.size() > distance_) {
       const auto& future = rows_[distance_];
       const bool same_loop_next_pc = future.pc != current.pc && future.vector == current.vector &&
         future.stride == current.stride && future.rows == current.rows &&
@@ -1164,20 +1184,26 @@ public:
     refill();
   }
 
-  void verify_drained() const {
+  void verify_drained() {
     require(rows_.empty() && input_.eof(), "unused cross-instruction oracle hints");
+    if (disjoint_)
+      require((targets_ >> std::ws).eof(), "unused disjoint oracle targets");
   }
 
 private:
+  static void read_shape(std::istream& input, CrossPimHint& row) {
+    require(bool(input >> row.pc >> row.asid >> row.matrix >> row.vector >> row.stride >>
+                 row.rows >> row.columns), "truncated cross-instruction oracle row");
+  }
+
   void refill() {
-    while (rows_.size() <= distance_) {
+    while (rows_.size() <= (disjoint_ ? 0u : distance_)) {
       CrossPimHint row{};
       if (!(input_ >> row.id)) {
         require(input_.eof(), "invalid cross-instruction oracle sequence ID");
         break;
       }
-      require(bool(input_ >> row.pc >> row.asid >> row.matrix >> row.vector >> row.stride >>
-                   row.rows >> row.columns), "truncated cross-instruction oracle row");
+      read_shape(input_, row);
       require(row.id > last_id_, "cross-instruction oracle IDs must be ordered");
       last_id_ = row.id;
       rows_.push_back(row);
@@ -1185,10 +1211,12 @@ private:
   }
 
   std::ifstream input_;
+  std::ifstream targets_;
   std::deque<CrossPimHint> rows_;
   unsigned distance_;
   bool loop_only_;
   u64 warm_;
+  bool disjoint_;
   u64 last_id_ = 0;
 };
 
@@ -1260,7 +1288,8 @@ Run simulate_trace(const std::string& path, Config config, mmu::Config mmu_confi
   std::shared_ptr<CrossPimSequence> cross;
   if (config.prefetch.policy == "perfect_pim_sequence" && config.prefetch.exact_timing == "cross")
     cross = std::make_shared<CrossPimSequence>(config.prefetch.cross_distance, config.prefetch.cross_loop_only,
-                                              header.at("measurement_begin_event_seq").get<u64>());
+                                              header.at("measurement_begin_event_seq").get<u64>(),
+                                              config.prefetch.cross_disjoint);
   auto source = [event_seq, pending, read_json, wide, instruction_limit, cross]() mutable -> std::optional<ooo_model_instr> {
     if (*event_seq == instruction_limit) return std::nullopt;
     if (!*pending) return std::nullopt;
@@ -1391,6 +1420,7 @@ int main(int argc, char** argv) {
       c.prefetch.exact_timing = f.value("exact_timing", std::string("fixed"));
       c.prefetch.cross_distance = f.value("cross_distance", 1u);
       c.prefetch.cross_loop_only = f.value("cross_loop_only", false);
+      c.prefetch.cross_disjoint = f.value("cross_disjoint", false);
       c.prefetch.outstanding = f.at("outstanding"); c.prefetch.issue_ports = f.at("issue_ports");
       c.prefetch.history = f.at("history"); c.prefetch.adjacent_latency = f.at("adjacent_latency");
       c.prefetch.fpq_entries = f.value("fpq_entries", c.prefetch.fpq_entries);

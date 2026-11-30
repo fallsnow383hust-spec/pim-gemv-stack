@@ -5,7 +5,6 @@ import hashlib
 import shutil
 
 import run_experiment as common
-from prepare_cross import prepare_overlap_gate
 
 
 ROOT = common.ROOT
@@ -35,7 +34,7 @@ def setup():
         if mode:
             distance, loop_only = mode
             config.update(policy="perfect_pim_sequence", scope="pim", exact_timing="cross",
-                          distance=8, cross_distance=distance, cross_loop_only=loop_only,
+                          distance=8, cross_distance=distance, cross_loop_only=loop_only, cross_disjoint=True,
                           suppress_known_pim_pages=False)
         if name == "ideal_pb":
             config.update(policy="ideal_pim_pb", scope="pim")
@@ -59,16 +58,24 @@ def validate(summary, profile, warm, retired, pim):
         row = result["oracle"]
         assert (row["dynamic_pim_distance"], row["same_loop_next_pc"]) == (distance, loop_only)
         assert row["trigger"] == "after_last_demand_translation_submit"
+        assert row["target_selection"] == "distinct_disjoint_matrix_pages"
         assert 0 < row["anchor_count"] <= row["demand_groups_triggered"] <= pim
     return result
 
 
-def measure(profile, source, folder, warm, retired, pim, hints, hint_dir, cpu=None):
+def measure(profile, source, folder, warm, retired, pim, hints, hint_dir, target_set, cpu=None):
     env = {}
     if PROFILES[profile]:
         path = hint_dir / hints["file"]
         assert common.sha(path) == hints["sha256"]
         env["PIM_CROSS_HINTS"] = str(path)
+        targets = ROOT / "targets" / target_set
+        manifest = common.read(targets / "manifest.json")
+        entry = manifest["profiles"][profile]
+        target_path = targets / entry["file"]
+        assert manifest["source_sha256"] == hints["sha256"]
+        assert common.sha(target_path) == entry["sha256"]
+        env["PIM_DISJOINT_HINTS"] = str(target_path)
     common.run(profile, source, folder, warm, retired, pim, cpu,
                validate_result=validate, cap=CAP, extra_env=env)
 
@@ -85,17 +92,18 @@ def gate():
     assert common.sha(source) == inp["source_sha256"]
     for name in PROFILES:
         measure(name, source, ROOT / "gates" / name, inp["warmup"],
-                inp["measured"], inp["measured_pim"], inp, hint_dir)
+                inp["measured"], inp["measured_pim"], inp, hint_dir, "gate")
     results = {name: common.read(ROOT / "gates" / name / "result.json") for name in PROFILES}
     assert any(row["prefetch_owner"]["completed_walks"] > 0 for row in results.values())
     assert any(row["prefetch_owner"]["pte_transactions"]["l1d"] > 0 for row in results.values())
     overlap_dir = ROOT / "overlap-input"
-    overlap = prepare_overlap_gate(overlap_dir)
+    overlap = common.read(overlap_dir / "manifest.json")
     overlap_result = ROOT / "gates-overlap" / "next_dynamic"
     measure("next_dynamic", overlap_dir / "gate.jsonl.gz", overlap_result, overlap["warmup"],
-            overlap["measured"], overlap["measured_pim"], overlap, overlap_dir)
+            overlap["measured"], overlap["measured_pim"], overlap, overlap_dir, "overlap")
     overlap_oracle = common.read(overlap_result / "result.json")["oracle"]
-    assert 0 < overlap_oracle["current_instruction_page_skips"] <= overlap["measured_pim"] // 2
+    assert overlap_oracle["current_instruction_page_skips"] == 0
+    assert overlap_oracle["repeated_target_page_skips"] > 0
     common.save(ROOT / "gate-pass.json", {"pass": list(PROFILES), "binary": common.sha(common.BINARY),
                                         "overlap_input": overlap, "overlap": overlap_oracle})
 
@@ -109,7 +117,7 @@ def full(profile, cpu):
     source = previous / inp["file"]
     assert common.sha(source) == inp["sha256"] == hints["source_sha256"]
     measure(profile, source, ROOT / "formal" / profile, inp["warmup"], inp["measured"],
-            inp["counts"]["measured_pim"], hints, ROOT / "inputs", cpu)
+            inp["counts"]["measured_pim"], hints, ROOT / "inputs", "full", cpu)
 
 
 def main():
