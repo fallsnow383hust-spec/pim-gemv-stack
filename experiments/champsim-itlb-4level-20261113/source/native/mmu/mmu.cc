@@ -402,7 +402,12 @@ void Model::finish(Operation& op) {
     if (r.kind == Kind::Demand) ++stats_.demand_completed;
     else {
       ++stats_.prefetch_completed;
-      if (r.prefetch_ticket) {
+      if (prefetch_.policy == "perfect_pim_sequence") {
+        require(prefetch_inflight_ > 0, "perfect prefetch completion underflow");
+        --prefetch_inflight_;
+        ++prefetch_stats_.exact_completed;
+        prefetch_stats_.exact_faults += fault;
+      } else if (r.prefetch_ticket) {
         --prefetch_inflight_;
         auto& audit = prefetch_audit_.at(r.prefetch_ticket - 1);
         if (fault) audit.outcome = "fault";

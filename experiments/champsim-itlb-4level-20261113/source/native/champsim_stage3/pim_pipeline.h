@@ -112,6 +112,8 @@ struct Record {
   u64 translations_done = NEVER, ready_queued = NEVER, issued = NEVER, completed = NEVER, retired = NEVER;
   u64 translation_only_wait = 0, raw_only_wait = 0, joint_wait = 0;
   unsigned next_address = 0, returned = 0, next_data = 0, data_returned = 0, engine = 0;
+  u64 exact_targets = 0;
+  unsigned exact_adaptive_depth = 0;
   bool tq = false, rq = false, running = false, fault = false;
   bool memory() const { return kind != Kind::Alu; }
   bool amx() const { return is_amx_opcode(cpu_opcode); }

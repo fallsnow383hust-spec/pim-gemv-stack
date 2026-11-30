@@ -204,6 +204,7 @@ struct Request {
 };
 struct PrefetchConfig {
   std::string policy = "none";
+  std::string exact_timing = "fixed";
   std::string scope = "all"; // "pim" excludes CPU training and triggering.
   unsigned distance = 4, queue = 32, outstanding = 4, issue_ports = 1;
   unsigned history = 64, adjacent_latency = 2;
@@ -240,6 +241,9 @@ struct PrefetchStats {
   u64 base_observations = 0, base_raw_predictions = 0, base_queued_predictions = 0;
   u64 base_evaluated = 0, base_correct = 0, base_wrong = 0;
   u64 base_timely = 0, base_late = 0, base_unresolved = 0;
+  u64 exact_confirmed = 0, exact_completed = 0, exact_faults = 0;
+  u64 exact_cancelled = 0;
+  std::array<u64, 3> exact_batches_at_depth{};
 };
 struct Response {
   u64 tag, va, pa, submitted, completed;
@@ -392,6 +396,9 @@ class Model {
   const NeighborhoodStats& neighborhood_stats() const { return neighbor_stats_; }
   const PrefetchStats& prefetch_stats() const { return prefetch_stats_; }
   const std::deque<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
+  void exact_expanded_candidates(const Request& trigger, const std::vector<u64>& addresses,
+                                 unsigned ahead);
+  void exact_confirm_demand() { ++prefetch_stats_.exact_confirmed; }
   void stop_prefetch();
   void clear_translation_caches(bool l1 = true, bool stlb = true, bool pb = true, bool psc = true);
   // L1 MSHR, STLB MSHR, pending PTW queue, active walks, PTE memory lines.
@@ -495,7 +502,11 @@ class Model {
   Stats stats_;
   PrefetchConfig prefetch_;
   PrefetchStats prefetch_stats_;
-  struct Candidate { u64 ticket, ready; std::optional<Entry> entry; };
+  struct Candidate {
+    u64 ticket, ready;
+    std::optional<Entry> entry;
+    std::optional<Request> exact_request = {};
+  };
   struct History {
     u64 asid = 0, pc = 0, vpn = 0;
     std::int64_t delta = 0;

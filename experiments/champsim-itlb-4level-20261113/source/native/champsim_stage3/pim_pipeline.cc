@@ -61,6 +61,9 @@ void Config::validate() const {
                     initiation_interval, engines, inflight, cpu_memory_latency})
     require(value > 0, "PIM resource sizes and latencies must be positive");
   prefetch.validate();
+  if (prefetch.policy == "perfect_pim_sequence")
+    require(pim_address_mode == "full_pages" && !perfect_l1 && !ideal_translation,
+            "perfect sequence prefetch needs the full timed PIM demand path");
   require(pim_address_mode == "expanded" || pim_address_mode == "full_pages" || pim_address_mode == "matrix_base_vector" ||
           pim_address_mode == "matrix_base_only", "unknown PIM address mode");
   require(pim_all_pte_hit == "none" || pim_all_pte_hit == "l1d" ||
@@ -462,6 +465,57 @@ void Pipeline::finish_cycle() {
       }
       request.known_instruction_vpns = r.known_vpns;
       if (!mmu_.submit(request)) { ++stats_.dtlb_ingress_block_cycles; break; }
+      if (config_.prefetch.policy == "perfect_pim_sequence" && request.operand_role == 1) {
+        const unsigned submitted = r.next_address + 1;
+        require(r.next_address < 64, "PIM matrix sequence exceeds exact target mask");
+        const u64 bit = u64{1} << r.next_address;
+        if (r.exact_targets & bit) {
+          mmu_.exact_confirm_demand();
+          r.exact_targets &= ~bit;
+        }
+        if (submitted % 8 == 0) {
+          // Expansion emits all matrix addresses before the vector. The PIM
+          // demand path has already deduplicated split fragments by 4 KiB page.
+          unsigned count = r.addresses.size();
+          while (count && r.addresses[count - 1].column < 0) --count;
+          require(count <= 64, "PIM matrix sequence exceeds exact target mask");
+          const auto& policy = config_.prefetch;
+          unsigned depth = policy.distance, first = count, stop = count;
+          const unsigned block = 8;
+          if (policy.exact_timing == "rolling") {
+            depth = block;
+            first = submitted;
+            stop = std::min(count, first + block);
+          } else if (count >= 4 * block) {
+            if (policy.exact_timing == "adaptive") {
+              if (submitted == block) {
+                const auto used = mmu_.occupancy();
+                r.exact_adaptive_depth = used[0] >= 6 || used[2] >= 3 || used[3] >= 3
+                    ? 3 * block : block;
+              }
+              depth = r.exact_adaptive_depth;
+            }
+            // Fixed and adaptive cases predict the same final eight pages.
+            // Align the trigger to an eight-page submission boundary even
+            // when page splitting gives a nonmultiple-of-eight footprint.
+            const unsigned trigger = ((count - depth) / block) * block;
+            if (submitted == trigger) first = count - block;
+          }
+          if (first < stop) {
+            std::vector<u64> targets;
+            targets.reserve(stop - first);
+            for (unsigned index = first; index < stop; ++index) {
+              const auto& target = r.addresses[index];
+              require(index >= submitted && target.column >= 0 &&
+                      target.submitted == NEVER && !(r.exact_targets & (u64{1} << index)),
+                      "perfect prefetch targeted a nonfuture or nonmatrix page");
+              r.exact_targets |= u64{1} << index;
+              targets.push_back(target.va);
+            }
+            mmu_.exact_expanded_candidates(request, targets, depth);
+          }
+        }
+      }
       a.submitted = now_;
       pending_.emplace(next_tag_++, std::make_pair(r.id, r.next_address));
     }
@@ -476,6 +530,7 @@ void Pipeline::finish_cycle() {
     if (r.kind == Kind::Pim && a.column == 0 && a.va == r.matrix)
       ++stats_.pim_matrix_base_translation.requests;
     if (r.next_address == r.addresses.size()) {
+      require(!r.exact_targets, "exact prefetch target missing in the demand sequence");
       r.translation_issue_done = now_;
       translation_owner_ = 0;
     }

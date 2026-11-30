@@ -1018,6 +1018,23 @@ Run simulate_source(std::vector<mmu::Entry> mappings,
     measured["prefetch"]["suppress_known_pim_pages"] = config.prefetch.suppress_known_pim_pages;
     if (config.prefetch.scope != "all") measured["prefetch"]["scope"] = config.prefetch.scope;
     measured["prefetch"]["event_counters"] = stage511::prefetch_delta(ps, warm_prefetch);
+    if (config.prefetch.policy == "perfect_pim_sequence") {
+      auto depths = ps.exact_batches_at_depth;
+      for (std::size_t i = 0; i < depths.size(); ++i)
+        depths[i] -= warm_prefetch.exact_batches_at_depth[i];
+      measured["prefetch"]["perfect_pim_sequence"] = {
+        {"timing", config.prefetch.exact_timing}, {"depth", config.prefetch.distance},
+        {"confirmed_demand", ps.exact_confirmed - warm_prefetch.exact_confirmed},
+        {"completed", ps.exact_completed - warm_prefetch.exact_completed},
+        {"faults", ps.exact_faults - warm_prefetch.exact_faults},
+        {"queue_cancelled", ps.exact_cancelled - warm_prefetch.exact_cancelled},
+        {"batches_at_depth_8_16_24", depths}};
+      require(ps.candidates == ps.exact_confirmed && ps.invalid == 0 && ps.exact_faults == 0,
+              "perfect PIM sequence candidate did not match actual later demand");
+      require(ps.issued == ps.exact_completed &&
+              ps.candidates == ps.issued + ps.duplicate + ps.queue_dropped + ps.exact_cancelled,
+              "perfect PIM sequence queue accounting did not drain");
+    }
     measured["rootcause"] = stage518::rootcause(m.rootcause, warm_mmu.rootcause);
     if (config.stage522_diagnostics) {
       measured["stage522"] = {{"mshr_waits", stage522::waits(m, warm_mmu)},
@@ -1285,6 +1302,7 @@ int main(int argc, char** argv) {
       const auto& f = j.at("translation_prefetch");
       c.prefetch.policy = f.at("policy"); c.prefetch.distance = f.at("distance"); c.prefetch.queue = f.at("queue");
       c.prefetch.scope = f.value("scope", std::string("all"));
+      c.prefetch.exact_timing = f.value("exact_timing", std::string("fixed"));
       c.prefetch.outstanding = f.at("outstanding"); c.prefetch.issue_ports = f.at("issue_ports");
       c.prefetch.history = f.at("history"); c.prefetch.adjacent_latency = f.at("adjacent_latency");
       c.prefetch.fpq_entries = f.value("fpq_entries", c.prefetch.fpq_entries);
