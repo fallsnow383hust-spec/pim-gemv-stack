@@ -4,7 +4,7 @@
 
 ## 2026-11-30 — ChampSim 完全准确的 PIM 页翻译预取
 
-真实未来矩阵页经正常预取队列和共享 MMU，用同一目标比较不同提前量，并验证低内存六路对照。[方案、输入和验收](docs/change-log/2026-11-30-champsim-perfect-pim-prefetch.md)
+首层六组 6/6 通过。固定最远提前量降 1.04%，拥塞自适应降 0.96%，滚动预取慢 0.43%。所有候选均获真实后续需求确认。[方案、资源争用和实测](docs/change-log/2026-11-30-champsim-perfect-pim-prefetch.md)
 
 ## 2026-11-27 — gem5 原生 FS 32B 完整首层四组
 
