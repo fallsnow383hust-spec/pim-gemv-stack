@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -101,7 +102,13 @@ def run_profile(profile):
     raise AssertionError(profile)
 
 
-def campaign():
+def campaign(await_assets=False):
+    if await_assets:
+        deadline = time.monotonic() + 7200
+        while not (ASSET / "payload.json").is_file():
+            if time.monotonic() >= deadline:
+                raise TimeoutError("72B input transfer")
+            time.sleep(5)
     assert memory_available() >= 28 * GIB and shutil.disk_usage(ROOT).free > 32 * GIB
     if not (ROOT / "qualification.json").exists():
         prepare()
@@ -133,8 +140,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--lane", choices=LANES)
     ap.add_argument("--cap", type=int, choices=(2, 3))
+    ap.add_argument("--await-assets", action="store_true")
     args = ap.parse_args()
     if args.lane:
         lane(args.lane, args.cap)
     else:
-        campaign()
+        campaign(args.await_assets)
