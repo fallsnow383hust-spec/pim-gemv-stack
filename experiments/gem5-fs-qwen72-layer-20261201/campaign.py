@@ -104,10 +104,7 @@ def run_profile(profile):
 
 def campaign(await_assets=False):
     if await_assets:
-        deadline = time.monotonic() + 7200
         while not (ASSET / "payload.json").is_file():
-            if time.monotonic() >= deadline:
-                raise TimeoutError("72B input transfer")
             time.sleep(5)
     assert memory_available() >= 28 * GIB and shutil.disk_usage(ROOT).free > 32 * GIB
     if not (ROOT / "qualification.json").exists():
