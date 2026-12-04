@@ -1,0 +1,160 @@
+{
+  "1c1t-B0": {
+    "cycles": 457780,
+    "measured_pim": 2048,
+    "measured_translations": 67584,
+    "committed_at_20000_cycles": {
+      "system.cpu.commit.committedInstType_0::total": 38347
+    },
+    "counters": [
+      {
+        "pteSent": 269,
+        "pteReturned": 269,
+        "compressedMisses": 0,
+        "leafHandoffs": 0,
+        "walkerEntryCycles": 24405
+      }
+    ],
+    "sha256": {
+      "stats.txt": "5526b9bd3eb4037b3b7cbbfec45e632605a32d80aadf4f7760101a01d50dbb1a",
+      "config.ini": "c8a02e9edfcedad83c37cf2f3a011a3d6918b0d9eda59a264d79441fb70f16fc",
+      "summary.json": "db33759d12d36f89be678b7b2018674cc1203fff2a16eaa8847229f82d860fa0",
+      "engine-0.json": "e673e67a204181f2e37525c61de02d14c0294a51db498cfcf4e05af88c9a5d81"
+    }
+  },
+  "1c2t-B0": {
+    "cycles": 424487,
+    "measured_pim": 2048,
+    "measured_translations": 67584,
+    "committed_at_20000_cycles": {
+      "system.cpu.commit.committedInstType_0::total": 19571,
+      "system.cpu.commit.committedInstType_1::total": 19125
+    },
+    "counters": [
+      {
+        "pteSent": 269,
+        "pteReturned": 269,
+        "compressedMisses": 0,
+        "leafHandoffs": 0,
+        "walkerEntryCycles": 24136
+      }
+    ],
+    "sha256": {
+      "stats.txt": "db3b96923551d797cc9e08dba1a86347caed8389ebfb7db1a9a1558caaa1f733",
+      "config.ini": "b3b946274ea36b2a4ad6e7b0a3b639f245bfea59cc89bed84e00683146764a84",
+      "summary.json": "957999622d8edf831c392a67e997133661b27c6dc5a5000fc1452a6496784929",
+      "engine-0.json": "1a7e39e4af77762e19128b3866fd3f6b7f71a96867b4f7cf97edb42fff127cf9"
+    }
+  },
+  "2c1t-B0": {
+    "cycles": 229966,
+    "measured_pim": 2048,
+    "measured_translations": 67584,
+    "committed_at_20000_cycles": {
+      "system.cpu0.commit.committedInstType_0::total": 38352,
+      "system.cpu1.commit.committedInstType_0::total": 38212
+    },
+    "counters": [
+      {
+        "pteSent": 141,
+        "pteReturned": 141,
+        "compressedMisses": 0,
+        "leafHandoffs": 0,
+        "walkerEntryCycles": 13269
+      },
+      {
+        "pteSent": 141,
+        "pteReturned": 141,
+        "compressedMisses": 0,
+        "leafHandoffs": 0,
+        "walkerEntryCycles": 13161
+      }
+    ],
+    "sha256": {
+      "stats.txt": "b6d8db9c1bb092a9f5774cd60f9b18e74f3a6fd7c7be33d24f1a6ef8f247e0a3",
+      "config.ini": "ae2f2c936787de005425b929d2372f10c0f14d6dfdfd28d0a85e8fa8f3460749",
+      "summary.json": "a2780591a9881de9a36148ba5f044608786f09147376dd02af99ea4bd763a112",
+      "engine-0.json": "294f03668a319d5cf5478bbac25adcf9c8c6ac8584c5c4c5001ee658c61950ce",
+      "engine-1.json": "af4f2aca16fcf9bcb680278f7b3d470a1732d227f7f2dbce0f8cd058749c0f2a"
+    }
+  },
+  "1c1t-X0": {
+    "cycles": 454742,
+    "measured_pim": 2048,
+    "measured_translations": 67584,
+    "committed_at_20000_cycles": {
+      "system.cpu.commit.committedInstType_0::total": 42557
+    },
+    "counters": [
+      {
+        "pteSent": 269,
+        "pteReturned": 269,
+        "compressedMisses": 65536,
+        "leafHandoffs": 257,
+        "walkerEntryCycles": 2467
+      }
+    ],
+    "sha256": {
+      "stats.txt": "d0d3842020e96b1a4b17085c070036836de06d6380c1029fa1833291d90a3c72",
+      "config.ini": "1dba05c07c49d4a6a642e1b9d9133d1b526cd3f763912bdd85c4b74fc1814975",
+      "summary.json": "c79c2552d654a49850ea5050dd950f13dea0c6bfed37cfc46b7a1b4633fd82e2",
+      "engine-0.json": "8b27716848d994c5203ccc7656a6f0242434efc41311d3007ed69caca7f29e8e"
+    }
+  },
+  "1c2t-X0": {
+    "cycles": 421770,
+    "measured_pim": 2048,
+    "measured_translations": 67584,
+    "committed_at_20000_cycles": {
+      "system.cpu.commit.committedInstType_0::total": 23130,
+      "system.cpu.commit.committedInstType_1::total": 22671
+    },
+    "counters": [
+      {
+        "pteSent": 269,
+        "pteReturned": 269,
+        "compressedMisses": 65536,
+        "leafHandoffs": 257,
+        "walkerEntryCycles": 2373
+      }
+    ],
+    "sha256": {
+      "stats.txt": "7ff94e48cd21973393fbfea58dc3e3513dde421f727f0832b42e9db9633ed315",
+      "config.ini": "b38e02ff1c31d408b3c5c297c1208ad70e127a9afd4db7e016ee04cf3c283a6a",
+      "summary.json": "3abef3288afc13514d8cf9fd5cf1f15d720bd39a0db526c5db650e42c48654bc",
+      "engine-0.json": "e79aba25841d665d97f1776d26f9a042a5c454922647bc5c5fc5543af7221a93"
+    }
+  },
+  "2c1t-X0": {
+    "cycles": 228404,
+    "measured_pim": 2048,
+    "measured_translations": 67584,
+    "committed_at_20000_cycles": {
+      "system.cpu0.commit.committedInstType_0::total": 42563,
+      "system.cpu1.commit.committedInstType_0::total": 42182
+    },
+    "counters": [
+      {
+        "pteSent": 141,
+        "pteReturned": 141,
+        "compressedMisses": 32768,
+        "leafHandoffs": 129,
+        "walkerEntryCycles": 2204
+      },
+      {
+        "pteSent": 141,
+        "pteReturned": 141,
+        "compressedMisses": 32768,
+        "leafHandoffs": 129,
+        "walkerEntryCycles": 2188
+      }
+    ],
+    "sha256": {
+      "stats.txt": "6db22f84a88a6433e4aa1b5a0cba1e323b23595cbe7a88515535f163ed1e9824",
+      "config.ini": "5da5d279b88b39d79967c2193d1286ba1843ce639b6777144e8ee32065b17f58",
+      "summary.json": "70d9a0902c076b50fe617aaa6bb5e0f918278e4d44b70fc84b34965bcd643c3b",
+      "engine-0.json": "544863198ab6d63d016f67a0cf06021e12b0503e739effd5f6ce3f42d76efeb4",
+      "engine-1.json": "03d606420805524a0c8404cc8b0633496f7c1c7da70a0cf55bb3627d24835808"
+    }
+  }
+}

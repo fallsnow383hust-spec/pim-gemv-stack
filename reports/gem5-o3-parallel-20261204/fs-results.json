@@ -1,0 +1,254 @@
+{
+  "profiles": {
+    "1c-B0": {
+      "cycles": 76184814,
+      "numeric_outputs": 32768,
+      "pim_operations": 1714176,
+      "parent_console_pass": true,
+      "retired_translation_demand": 56567808,
+      "issued_translations": 56567808,
+      "cancelled_pim_operations": 16,
+      "counters": [
+        {
+          "pwq_alloc_stall_cycles": 6575120,
+          "dtlb_mshr_full_cycles": 15299393,
+          "stlb_mshr_full_cycles": 0,
+          "leaf_handoff_successes": 0,
+          "pim_l1_compressed_members": 0,
+          "pte_reads": 883793
+        }
+      ],
+      "input_ready": 3225935029500,
+      "instructions": 31684298,
+      "launch": {
+        "binary": "9860edba2e641b8b4230e6d7b424ad740766e5692b8f8cdc0e75f6b37e70a0a5",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "disk": "423052468ca434f6b210b4a8221ac664c603496080b0e65d75e7e25a47a930cc",
+        "payload": "fc119e3ed8123e1469b6c794d70db1f787656f2b1292a879f24e87c19659eb0f",
+        "config": "7d3bdf26266e1694448ae5b028e22b1b678843ab645738bae02a060e70492c31"
+      },
+      "host": {
+        "exit": 0,
+        "peak": 2069045248,
+        "events": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0",
+          "sock_throttled": "0"
+        }
+      },
+      "raw_sha256": {
+        "config.ini": "69ddfece0bd2721b927a37aa7b9404a0342ede6d740bc241b251869c57999134",
+        "pim-warmup-0.json": "3a13909a6edccd557c279bbff043475d208ba563575015cd50036ff8e3f56b48",
+        "launch.json": "f298ee11db57ac13618aef01dfae449beba8f15a7332e70b87cf68173a25dfb2",
+        "fs-events.json": "1cbcae850475d73006475c0bfa47e0d163f81a923e0f9982595044d4b816c898",
+        "sim.log": "4d38616d16426b1ef356c0353e5e1b595b9e5ac8948d9b00369a22a10f5deb7a",
+        "fs-exit.json": "5d75615ec93a02f91e32d8d87ee615b96f25484b39f4ec41db8ad83fb4603258",
+        "citations.bib": "107591e44a9aaf00921aa25e1ff6542570e2a7eb81536764c828f6646f2a8dd5",
+        "host.json": "e3bc9a06ebe37ef2f3032ea97cebc9ff194e3e83d02e753b140a84fd4aa21960",
+        "pim-engine-0.json": "e50842d77e2b5674290f87e577d49f52b9fd940a18fa10bc55d40ea443872a33",
+        "stats.txt": "213e583c060ac26f20d20b47f10df2a9b5772de70fa7f873ce71a6b52fc84551",
+        "config.json": "962a2c04f986a0cba3239d3123c54d7669ee8e61eb630f71ebf949eff17beb9a",
+        "board.pc.com_1.device": "c097040bfbfd482aaff6a56018138e35abf469c6076357a24f1f97df9e4db0ee",
+        "pim-roi-0.json": "e50842d77e2b5674290f87e577d49f52b9fd940a18fa10bc55d40ea443872a33"
+      }
+    },
+    "1c-X0": {
+      "cycles": 70369585,
+      "numeric_outputs": 32768,
+      "pim_operations": 1714176,
+      "parent_console_pass": true,
+      "retired_translation_demand": 56567808,
+      "issued_translations": 56567808,
+      "cancelled_pim_operations": 12,
+      "counters": [
+        {
+          "pwq_alloc_stall_cycles": 450201,
+          "dtlb_mshr_full_cycles": 0,
+          "stlb_mshr_full_cycles": 2326885,
+          "leaf_handoff_successes": 877388,
+          "pim_l1_compressed_members": 52927540,
+          "pte_reads": 883469
+        }
+      ],
+      "input_ready": 3225935029500,
+      "instructions": 31677904,
+      "launch": {
+        "binary": "9860edba2e641b8b4230e6d7b424ad740766e5692b8f8cdc0e75f6b37e70a0a5",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "disk": "423052468ca434f6b210b4a8221ac664c603496080b0e65d75e7e25a47a930cc",
+        "payload": "fc119e3ed8123e1469b6c794d70db1f787656f2b1292a879f24e87c19659eb0f",
+        "config": "7d3bdf26266e1694448ae5b028e22b1b678843ab645738bae02a060e70492c31"
+      },
+      "host": {
+        "exit": 0,
+        "peak": 2069168128,
+        "events": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0",
+          "sock_throttled": "0"
+        }
+      },
+      "raw_sha256": {
+        "config.ini": "fe3d2ca14db4335aefce1666b1c6755f08cc1ae67d2c4139837184e6bc4f98c6",
+        "pim-warmup-0.json": "43b5b999b72bab172e6fcc1e3ae13c4a1e8cd9d3d615748a88b97a792dc7f08b",
+        "launch.json": "d973741fe59bc05dc3872d0812e7a48cf76e53a74f2b1d5fc955905fce06c317",
+        "fs-events.json": "ee3b76efd7a52fbe9dd055660ec400771281ab1d3fe37da39cee62045a8f3a34",
+        "sim.log": "1c5a43dc2bf4ba1944fd26d4a3e80f529c3d57e472322db02f61758fff90de5a",
+        "fs-exit.json": "4bb2217cd04029e24d5d1ac482b786a1957c80f89c9fa0c6d59bed56f5d35f4b",
+        "citations.bib": "107591e44a9aaf00921aa25e1ff6542570e2a7eb81536764c828f6646f2a8dd5",
+        "host.json": "91d697d951835db8f19d38f842bdf5df363d7e72e6cbb8bf88c52d61ff4515c5",
+        "pim-engine-0.json": "24595f770afd1e3924eb9b4374206372430d879c9b38c279f712bca5ead53400",
+        "stats.txt": "d27508617d1d9123411cc2b8cdf8535987f065336f6fd9bfccecd2bbd7de6ed3",
+        "config.json": "4f93b633d8186d42e44a5ecc5a732724978e394a72d2df91ab29455e015703cc",
+        "board.pc.com_1.device": "c097040bfbfd482aaff6a56018138e35abf469c6076357a24f1f97df9e4db0ee",
+        "pim-roi-0.json": "24595f770afd1e3924eb9b4374206372430d879c9b38c279f712bca5ead53400"
+      }
+    },
+    "2c-B0": {
+      "cycles": 47299427,
+      "numeric_outputs": 32768,
+      "pim_operations": 1714176,
+      "parent_console_pass": false,
+      "retired_translation_demand": 56567808,
+      "issued_translations": 56567808,
+      "cancelled_pim_operations": 4,
+      "counters": [
+        {
+          "pwq_alloc_stall_cycles": 3332636,
+          "dtlb_mshr_full_cycles": 9696339,
+          "stlb_mshr_full_cycles": 0,
+          "leaf_handoff_successes": 0,
+          "pim_l1_compressed_members": 0,
+          "pte_reads": 441071
+        },
+        {
+          "pwq_alloc_stall_cycles": 3347297,
+          "dtlb_mshr_full_cycles": 9707281,
+          "stlb_mshr_full_cycles": 0,
+          "leaf_handoff_successes": 0,
+          "pim_l1_compressed_members": 0,
+          "pte_reads": 441641
+        }
+      ],
+      "input_ready": 3244976887500,
+      "instructions": 31687754,
+      "launch": {
+        "binary": "9860edba2e641b8b4230e6d7b424ad740766e5692b8f8cdc0e75f6b37e70a0a5",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "disk": "423052468ca434f6b210b4a8221ac664c603496080b0e65d75e7e25a47a930cc",
+        "payload": "fc119e3ed8123e1469b6c794d70db1f787656f2b1292a879f24e87c19659eb0f",
+        "config": "7d3bdf26266e1694448ae5b028e22b1b678843ab645738bae02a060e70492c31"
+      },
+      "host": {
+        "exit": 0,
+        "peak": 2132320256,
+        "events": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0",
+          "sock_throttled": "0"
+        }
+      },
+      "raw_sha256": {
+        "config.ini": "5a884a17744e9a03c822a743e170442a535292e05330c4508915778c64ee95ae",
+        "pim-warmup-0.json": "c0e42260c6c8f956399b8dea080eaa2d1decaf25fa362d386636624d6f652c9d",
+        "launch.json": "a3f09c709afe6ea389cded793a1a4b3b753b75c6688992056b36089f1da2e73c",
+        "pim-roi-1.json": "17775cbfcaf69953d132ff70a68aed6a60ad7ca2dfa4a756977a71edfbc57b2f",
+        "pim-engine-1.json": "17775cbfcaf69953d132ff70a68aed6a60ad7ca2dfa4a756977a71edfbc57b2f",
+        "pim-warmup-1.json": "7d522aeb99eadfa5ddd906d9885e5496d0f706d4ba48a261eb35a8d7bdd1cd7b",
+        "fs-events.json": "6b061158e24bc1602cf5f6a7bd5a4a01036aa1484c73abf11e6bb355053d4c5a",
+        "sim.log": "5ddf5fb9d43ed3051d6735d323bf867c583f6e66d2ff224759459d7df1688877",
+        "fs-exit.json": "ed078e5c11feb8f957c7bd23e3288a17daf036ff16e57c109f67dc8d91ce6ae8",
+        "citations.bib": "107591e44a9aaf00921aa25e1ff6542570e2a7eb81536764c828f6646f2a8dd5",
+        "host.json": "2ce6e3524ad9b3981dc8c7dc03f65417cb33fd2664d1493c99986ba5f8e47471",
+        "pim-engine-0.json": "23af2c4af0c34b159a68682149e284e138b09068c6cbf26d740658875b5668b6",
+        "stats.txt": "9d3bf50d8ca526dcff1ac1e0fda1de15cf0c8ede7c6aca70b48a72f2d66b73ca",
+        "config.json": "d4bba38c938915729810a80b13880f35ca74a7c27906c5b50ba4f0e40a8349c2",
+        "board.pc.com_1.device": "dac9570cd8976eff676705baf10bd3fd525480798480c2ef9478367e1de91cf8",
+        "pim-roi-0.json": "23af2c4af0c34b159a68682149e284e138b09068c6cbf26d740658875b5668b6"
+      }
+    },
+    "2c-X0": {
+      "cycles": 44927761,
+      "numeric_outputs": 32768,
+      "pim_operations": 1714176,
+      "parent_console_pass": false,
+      "retired_translation_demand": 56567808,
+      "issued_translations": 56567808,
+      "cancelled_pim_operations": 4,
+      "counters": [
+        {
+          "pwq_alloc_stall_cycles": 224001,
+          "dtlb_mshr_full_cycles": 0,
+          "stlb_mshr_full_cycles": 1132525,
+          "leaf_handoff_successes": 438572,
+          "pim_l1_compressed_members": 26476073,
+          "pte_reads": 441735
+        },
+        {
+          "pwq_alloc_stall_cycles": 223759,
+          "dtlb_mshr_full_cycles": 0,
+          "stlb_mshr_full_cycles": 1134284,
+          "leaf_handoff_successes": 438458,
+          "pim_l1_compressed_members": 26474424,
+          "pte_reads": 442315
+        }
+      ],
+      "input_ready": 3244976887500,
+      "instructions": 31684855,
+      "launch": {
+        "binary": "9860edba2e641b8b4230e6d7b424ad740766e5692b8f8cdc0e75f6b37e70a0a5",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "disk": "423052468ca434f6b210b4a8221ac664c603496080b0e65d75e7e25a47a930cc",
+        "payload": "fc119e3ed8123e1469b6c794d70db1f787656f2b1292a879f24e87c19659eb0f",
+        "config": "7d3bdf26266e1694448ae5b028e22b1b678843ab645738bae02a060e70492c31"
+      },
+      "host": {
+        "exit": 0,
+        "peak": 2132312064,
+        "events": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0",
+          "sock_throttled": "0"
+        }
+      },
+      "raw_sha256": {
+        "config.ini": "9269f6dba92741ec9024c3c03b5f0b202610624419e34011982a5e10811b3fc2",
+        "pim-warmup-0.json": "fce28c1729c69c8a00fa89cf457331b844554c1ee94db59237e4c57c98ee5dd4",
+        "launch.json": "acb3add1a829613f464c94da6b102aa6d164f4e727e37e379bf6085432447a45",
+        "pim-roi-1.json": "52ac14d27c5c538eede089f9e62f1f6ca2a8b6938ff21a52f1a7ad727653dd3e",
+        "pim-engine-1.json": "52ac14d27c5c538eede089f9e62f1f6ca2a8b6938ff21a52f1a7ad727653dd3e",
+        "pim-warmup-1.json": "d6ac7b6a5e3bdaa18f5704206b5a69a0e5577f497bf351f39085abdedd883060",
+        "fs-events.json": "620514c2e14a7dbe88a55fa56e25766921679c5d988ed49ef4ca21357fa3ba52",
+        "sim.log": "3c5f076b7c8e2d2dcdcb41a6ffb776008e2bdfbde01fde39bbca721380bf909e",
+        "fs-exit.json": "997fcb585cff41e2786ff0f1326097b53503f645cd1c2236959b374c767ed52d",
+        "citations.bib": "107591e44a9aaf00921aa25e1ff6542570e2a7eb81536764c828f6646f2a8dd5",
+        "host.json": "f86e1301dd3475ce7c23710c51dcd0b6192b8b1b15f74dfafbbcbd734a0aec09",
+        "pim-engine-0.json": "1fef2f43ea7e9a3423de3c395b5fa4de042e0d453a064a3ed579103a9bd5ae2d",
+        "stats.txt": "a26fed71917220befaeebb6f4dfe9d1162c236abeb237a933a89e84218d25f97",
+        "config.json": "41b23c7d7c87828e7ab2b3aac3d2a0d7214d1fae1c90cae6c4c517131ebd003c",
+        "board.pc.com_1.device": "dac9570cd8976eff676705baf10bd3fd525480798480c2ef9478367e1de91cf8",
+        "pim-roi-0.json": "1fef2f43ea7e9a3423de3c395b5fa4de042e0d453a064a3ed579103a9bd5ae2d"
+      }
+    }
+  },
+  "speedups": {
+    "B0": 1.610692112612696,
+    "X0": 1.566282926941318
+  }
+}
