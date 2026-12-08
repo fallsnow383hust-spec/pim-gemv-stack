@@ -215,6 +215,9 @@ struct PrefetchConfig {
   unsigned fpq_entries = 16, sampler_entries = 64, fdt_threshold = 100;
   unsigned atp_enable_init = 0, atp_select1_init = 0, atp_select2_init = 0;
   bool suppress_known_pim_pages = true;
+  // Diagnostic fixtures only. The retention oracle assumes static 4 KiB mappings.
+  bool audit_prefetch_lifecycle = false;
+  bool retain_evicted_4k = false;
   void validate() const;
 };
 struct PrefetchAudit {
@@ -233,6 +236,11 @@ struct PrefetchAudit {
   std::string source, outcome = "queued", semantic_outcome = "not_applicable";
   SharedVpns known_instruction_vpns;
 };
+struct PrefetchTimeline {
+  u64 ptw_wait = ~u64{0}, ptw_admitted = ~u64{0}, walk_started = ~u64{0};
+  u64 capacity_evicted = ~u64{0};
+};
+
 struct PrefetchStats {
   u64 candidates = 0, duplicate = 0, known_demand_duplicate = 0, queue_dropped = 0, invalid = 0;
   u64 issued = 0, walk_requests = 0, adjacent_installs = 0, peak_queue = 0, peak_outstanding = 0;
@@ -402,6 +410,7 @@ class Model {
   const NeighborhoodStats& neighborhood_stats() const { return neighbor_stats_; }
   const PrefetchStats& prefetch_stats() const { return prefetch_stats_; }
   const std::deque<PrefetchAudit>& prefetch_audit() const { return prefetch_audit_; }
+  const std::deque<PrefetchTimeline>& prefetch_timeline() const { return prefetch_timeline_; }
   void exact_expanded_candidates(const Request& trigger, const std::vector<u64>& addresses,
                                  unsigned ahead);
   bool cross_prefetch_candidate(u64 asid, u64 va);
@@ -411,6 +420,7 @@ class Model {
   // L1 MSHR, STLB MSHR, pending PTW queue, active walks, PTE memory lines.
   std::array<u64, 5> occupancy() const;
   std::size_t ptw_mshr_occupancy() const { return ptw_mshrs_.size(); }
+  std::size_t retained_prefetch_entries() const { return retained_prefetch_.size(); }
   u64 itlb_occupancy() const { return itlb_reserved_count_; }
   bool compresses_l1() const { return config_.l1_stride_compression; }
  private:
@@ -537,6 +547,8 @@ class Model {
   // address-space limit on long traces. A deque preserves stable ticket
   // indexing and every audit event without that transient contiguous copy.
   std::deque<PrefetchAudit> prefetch_audit_;
+  std::deque<PrefetchTimeline> prefetch_timeline_;
+  std::map<std::pair<u64, u64>, Entry> retained_prefetch_;
   std::map<std::pair<u64, u64>, u64> base_occurrences_;
   std::map<std::tuple<u64, u64, u64>, std::vector<u64>> base_pending_;
   u64 prefetch_inflight_ = 0;

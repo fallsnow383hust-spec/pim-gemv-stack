@@ -1,0 +1,3 @@
+shared engine: 4 active walks, 4 PTW MSHRs, 3 outstanding lines before drain
+2-MSHR test: full table blocks new walks, upper-level retry reuses its entry
+early release: 6 STLB entries await 5 PTE lines with 0 retained PTW entries

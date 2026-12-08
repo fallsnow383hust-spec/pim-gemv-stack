@@ -96,6 +96,7 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
     audit.outcome = outcome;
     if (entry) { audit.shift = entry->shift; entry->prefetch_ticket = audit.ticket; }
     prefetch_audit_.push_back(std::move(audit));
+    if (prefetch_.audit_prefetch_lifecycle) prefetch_timeline_.emplace_back();
     if (target_occurrence != kNoCycle)
       base_pending_[{trigger.asid, trigger.pc, target_occurrence}].push_back(prefetch_audit_.back().ticket);
     return prefetch_audit_.back().ticket;
@@ -108,14 +109,20 @@ bool Model::candidate(const Request& trigger, u64 va, std::optional<Entry> entry
   if (suppress_known_page(trigger, target_vpn)) {
     ++prefetch_stats_.duplicate;
     ++prefetch_stats_.known_demand_duplicate;
+    if (prefetch_.audit_prefetch_lifecycle && !ticket) append_audit("known_demand_duplicate");
     return false;
   }
   const auto key = std::make_pair(trigger.asid, target_vpn);
   if (std::find(recent_prefetch_.begin(), recent_prefetch_.end(), key) != recent_prefetch_.end()) {
     ++prefetch_stats_.duplicate;
+    if (prefetch_.audit_prefetch_lifecycle && !ticket) append_audit("recent_duplicate");
     return false;
   }
-  if (prefetch_queue_.size() == prefetch_.queue) { ++prefetch_stats_.queue_dropped; return false; }
+  if (prefetch_queue_.size() == prefetch_.queue) {
+    ++prefetch_stats_.queue_dropped;
+    if (prefetch_.audit_prefetch_lifecycle && !ticket) append_audit("queue_full");
+    return false;
+  }
 
   if (prefetch_.policy == "perfect_pim_sequence") {
     // Its target has already been validated against this dynamic instruction.
@@ -477,10 +484,20 @@ void Model::insert_pb(const Entry& entry) {
   auto value = entry;
   if (prefetch_.policy == "perfect_pim_sequence" && prefetch_.exact_timing == "cross")
     value.cross_prefetch_ready = cycle_;
+  if (prefetch_.retain_evicted_4k && value.shift == 12) retained_prefetch_.erase({value.asid, value.va});
   auto old = pb_.insert(value);
   if (old && old->prefetch_ticket && old->prefetch_ticket != entry.prefetch_ticket) {
     auto& audit = prefetch_audit_.at(old->prefetch_ticket - 1);
-    if (audit.outcome == "resident") audit.outcome = "evicted";
+    if (audit.outcome == "resident") {
+      audit.outcome = "evicted";
+      const bool same_mapping = old->asid == value.asid && old->va == value.va && old->shift == value.shift;
+      if (!same_mapping) {
+        if (prefetch_.audit_prefetch_lifecycle)
+          prefetch_timeline_.at(old->prefetch_ticket - 1).capacity_evicted = cycle_;
+        if (prefetch_.retain_evicted_4k && old->shift == 12)
+          retained_prefetch_[{old->asid, old->va}] = *old;
+      }
+    }
   }
   if (entry.prefetch_ticket) {
     auto& audit = prefetch_audit_.at(entry.prefetch_ticket - 1);

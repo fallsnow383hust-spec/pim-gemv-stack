@@ -399,7 +399,11 @@ void Model::finish(Operation& op) {
     responses_.push_back({r.tag, r.va, pa, w.submitted, cycle_, op.result ? op.result->shift : 0, r.kind, fault, op.path, r.ifetch});
     stats_.itlb_completed += r.ifetch;
     ++stats_.completed; stats_.faults += fault; --outstanding_;
-    if (r.kind == Kind::Demand) ++stats_.demand_completed;
+    if (r.kind == Kind::Demand) {
+      ++stats_.demand_completed;
+      if (prefetch_.retain_evicted_4k && !r.ifetch && !fault)
+        retained_prefetch_.erase({r.asid, base(r.va, 12)});
+    }
     else {
       ++stats_.prefetch_completed;
       if (prefetch_.policy == "perfect_pim_sequence") {
@@ -579,6 +583,11 @@ void Model::probe(State waiting, State probing, Cache& cache, unsigned ports, un
       op->result = op->forced_l1 || op->forced_stlb ? perfect_entry(op->asid, op->va) : cache.find(op->asid, op->va);
       tag_hit = tag_lookup && op->result.has_value();
     }
+    if (waiting == State::PBWait && prefetch_.retain_evicted_4k &&
+        op->demand() && !op->ifetch && !op->result) {
+      const auto old = retained_prefetch_.find({op->asid, base(op->va, 12)});
+      if (old != retained_prefetch_.end()) op->result = old->second;
+    }
     if (fill_used && prefetch_.policy == "ideal_pim_pb" && !op->result &&
         std::any_of(op->waiters.begin(), op->waiters.end(), [](const Waiter& w) {
           return w.request.kind == Kind::Demand && w.request.pim && w.request.operand_role == 1;
@@ -737,6 +746,8 @@ void Model::handle_shared_miss() {
   op->stlb_acquired = cycle_;
   set_state(*op, State::PTWQueueWait);
   op->ptw_wait_started = cycle_;
+  if (prefetch_.audit_prefetch_lifecycle && op->prefetch_leader)
+    prefetch_timeline_.at(op->prefetch_leader - 1).ptw_wait = cycle_;
 }
 
 void Model::record_occupancy() {
@@ -811,6 +822,8 @@ void Model::start_walks() {
     if (!op->neighbor_progress) { op->table = table_.root(op->asid); op->level = page_table_levels; }
     else ++neighbor_stats_.resumed_walks;
     op->walk_started = cycle_;
+    if (prefetch_.audit_prefetch_lifecycle && op->prefetch_leader)
+      prefetch_timeline_.at(op->prefetch_leader - 1).walk_started = cycle_;
     op->result.reset();
     // Probe each real finite PWC exactly once, including PIM oracle walks.
     // A real hit must retain its ordinary LRU effect on shared CPU/PIM state.
@@ -1080,6 +1093,8 @@ void Model::tick() {
     stats_.ptw_admission_wait_samples.push_back(admission_wait);
     set_state(*op, State::WalkWait);
     op->ptw_enqueued = cycle_;
+    if (prefetch_.audit_prefetch_lifecycle && op->prefetch_leader)
+      prefetch_timeline_.at(op->prefetch_leader - 1).ptw_admitted = cycle_;
     ++stats_.ptw_queue_enqueues;
     queued_this_cycle = true;
   };
@@ -1115,6 +1130,7 @@ void Model::clear_translation_caches(bool l1, bool stlb, bool pb, bool psc) {
   if (stlb) stlb_.clear();
   if (pb) {
     pb_.clear();
+    retained_prefetch_.clear();
     for (auto& a : prefetch_audit_) if (a.outcome == "resident") a.outcome = "evicted";
   }
   if (psc) for (auto& cache : psc_) cache.clear();
