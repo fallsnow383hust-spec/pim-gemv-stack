@@ -1,0 +1,74 @@
+{
+  "matrixOffset": 1984,
+  "rows": [
+    {
+      "projection": "attn_q",
+      "reduction": 5120,
+      "output": 5120,
+      "commands": 25440,
+      "matrixPages": 814080,
+      "sameLinePeersMin": 534240,
+      "sameLinePeersMax": 554720
+    },
+    {
+      "projection": "attn_k",
+      "reduction": 5120,
+      "output": 1024,
+      "commands": 5088,
+      "matrixPages": 162816,
+      "sameLinePeersMin": 106848,
+      "sameLinePeersMax": 110944
+    },
+    {
+      "projection": "attn_v",
+      "reduction": 5120,
+      "output": 1024,
+      "commands": 5088,
+      "matrixPages": 162816,
+      "sameLinePeersMin": 106848,
+      "sameLinePeersMax": 110944
+    },
+    {
+      "projection": "attn_output",
+      "reduction": 5120,
+      "output": 5120,
+      "commands": 25440,
+      "matrixPages": 814080,
+      "sameLinePeersMin": 534240,
+      "sameLinePeersMax": 554720
+    },
+    {
+      "projection": "ffn_gate",
+      "reduction": 5120,
+      "output": 27648,
+      "commands": 137376,
+      "matrixPages": 4396032,
+      "sameLinePeersMin": 2884896,
+      "sameLinePeersMax": 2995488
+    },
+    {
+      "projection": "ffn_up",
+      "reduction": 5120,
+      "output": 27648,
+      "commands": 137376,
+      "matrixPages": 4396032,
+      "sameLinePeersMin": 2884896,
+      "sameLinePeersMax": 2995488
+    },
+    {
+      "projection": "ffn_down",
+      "reduction": 27648,
+      "output": 5120,
+      "commands": 138080,
+      "matrixPages": 4418560,
+      "sameLinePeersMin": 0,
+      "sameLinePeersMax": 0
+    }
+  ],
+  "all": {
+    "commands": 473888,
+    "matrixPages": 15164416,
+    "sameLinePeersMin": 7051968,
+    "sameLinePeersMax": 7322304
+  }
+}
