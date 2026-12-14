@@ -1,0 +1,19 @@
+{
+  "kind": "extracted C++ state-machine checks with stubbed interfaces",
+  "source_sha256": "40fbc8ebe260896031937870d24d95de879135d3b7b14c3356287505f77ab515",
+  "generated_sha256": "1b737d055b2a56a9c4c5554f7139d8dd8e5b13d1acb51c7f50e1f29c82ede93b",
+  "accepted": true,
+  "cases": [
+    "pure marked fill",
+    "full bank retry and coalescing",
+    "missing PTE",
+    "leaf permission",
+    "upper permission",
+    "accessed bit clear",
+    "CR3 switch and restore",
+    "epoch invalidation",
+    "promoted invalidation",
+    "promoted missing PTE"
+  ],
+  "test_script_sha256": "82fedc1990bd7b9c6876600bba15bea6ff26f95270bc6dd932e57afbe0f2ba64"
+}

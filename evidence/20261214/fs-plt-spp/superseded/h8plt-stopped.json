@@ -1,0 +1,30 @@
+{
+  "scope": "layer",
+  "arm": "h8plt",
+  "profile": "P0",
+  "variant": "all-v2",
+  "settings": {
+    "PIM_FS_SBFP": "0",
+    "PIM_FS_DP": "0",
+    "PIM_FS_DP_ON_PREFETCH_HIT": "0",
+    "PIM_FS_DP_LATE_ORACLE": "0",
+    "PIM_FS_MATRIX_L1_ORACLE": "0",
+    "PIM_FS_L1_COMPRESSION": "0",
+    "PIM_FS_DTLB_MSHRS": "8",
+    "PIM_FS_STLB_MSHRS": "16",
+    "PIM_FS_STLB_ORACLE": "0",
+    "PIM_FS_SPP": "1",
+    "PIM_FS_PLT": "1",
+    "PIM_FS_MEASURE_VECTOR_BASE": "0000000000404000"
+  },
+  "binary_sha256": "fbf7e21c6bb1b3a35f1daf538f525277d125766c79b3b43d9136d8049b6fc629",
+  "disk_sha256": "7f462ed41570a38625284a42b3257eec3ee2c8b30ef398d784ce29024922cc3e",
+  "config_sha256": "fc44802724bcbc76db7f5d357cb643c572bfc741a04e0ad8aaf7dcea8114e840",
+  "payload_sha256_from_verified_manifest": "151b6e4714ec5a78bf7db57058521691d0661ae9c9234ecde58428e93461fe98",
+  "started": 1797243429.38959,
+  "accepted": false,
+  "reason": "Stopped before warmup completion for the required demand MSHR binding",
+  "warmup_complete": false,
+  "measurement_complete": false,
+  "launch_sha256": "50bdbc16180aa9077c179b77eec170ce0d53d31787f023e5a91b3423e76f471c"
+}
