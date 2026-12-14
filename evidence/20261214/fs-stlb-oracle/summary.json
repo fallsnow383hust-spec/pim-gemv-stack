@@ -1,0 +1,126 @@
+{
+  "8/16/4": {
+    "baseline_cycles": 21390402,
+    "oracle_cycles": 19105667,
+    "cycles_saved": 2284735,
+    "speedup": 1.1195841527019181,
+    "speedup_pct": 11.958415270191823,
+    "cycle_reduction_pct": 10.681122308968293,
+    "paired_counters_baseline_then_oracle": {
+      "pim_stlb_miss_groups": [
+        243636,
+        243704
+      ],
+      "pim_stlb_oracle_hits": [
+        0,
+        243704
+      ],
+      "pim_stlb_oracle_fallback": [
+        0,
+        0
+      ],
+      "pim_stlb_mixed_groups": [
+        0,
+        0
+      ],
+      "pim_stlb_oracle_reads": [
+        0,
+        974816
+      ],
+      "walk_starts": [
+        244404,
+        732
+      ],
+      "pte_reads": [
+        245593,
+        814
+      ],
+      "pwq_alloc_stall_cycles": [
+        1860826,
+        0
+      ],
+      "dtlb_mshr_full_cycles": [
+        4277895,
+        1921305
+      ],
+      "stlb_mshr_full_cycles": [
+        0,
+        0
+      ],
+      "all_stlb_misses": [
+        244404,
+        244436
+      ],
+      "m_zero_stlb_misses": [
+        72143,
+        72143
+      ],
+      "m_gt_zero_stlb_misses": [
+        171028,
+        171028
+      ]
+    }
+  },
+  "16/16/4": {
+    "baseline_cycles": 20638229,
+    "oracle_cycles": 18382693,
+    "cycles_saved": 2255536,
+    "speedup": 1.1226988885687206,
+    "speedup_pct": 12.26988885687206,
+    "cycle_reduction_pct": 10.928922244248767,
+    "paired_counters_baseline_then_oracle": {
+      "pim_stlb_miss_groups": [
+        243639,
+        243689
+      ],
+      "pim_stlb_oracle_hits": [
+        0,
+        243689
+      ],
+      "pim_stlb_oracle_fallback": [
+        0,
+        0
+      ],
+      "pim_stlb_mixed_groups": [
+        0,
+        0
+      ],
+      "pim_stlb_oracle_reads": [
+        0,
+        974756
+      ],
+      "walk_starts": [
+        244393,
+        730
+      ],
+      "pte_reads": [
+        245519,
+        813
+      ],
+      "pwq_alloc_stall_cycles": [
+        2138987,
+        0
+      ],
+      "dtlb_mshr_full_cycles": [
+        2246635,
+        132221
+      ],
+      "stlb_mshr_full_cycles": [
+        1415360,
+        0
+      ],
+      "all_stlb_misses": [
+        244393,
+        244419
+      ],
+      "m_zero_stlb_misses": [
+        72145,
+        72143
+      ],
+      "m_gt_zero_stlb_misses": [
+        171026,
+        171028
+      ]
+    }
+  }
+}
