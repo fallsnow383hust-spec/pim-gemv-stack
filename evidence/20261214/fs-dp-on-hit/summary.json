@@ -1,0 +1,90 @@
+{
+  "cycles": {
+    "h8dp": 20566994,
+    "h16dp": 19292413,
+    "h8dp-ideal": 20496507,
+    "h16dp-ideal": 19284697
+  },
+  "pairs": {
+    "capacity_handoff_dp": {
+      "from": "h8dp",
+      "to": "h16dp",
+      "cycles_saved": 1274581,
+      "cycles_reduced_pct": 6.197215791476382,
+      "speedup": 1.0660664376198041,
+      "speedup_pct": 6.606643761980422
+    },
+    "late_8": {
+      "from": "h8dp",
+      "to": "h8dp-ideal",
+      "cycles_saved": 70487,
+      "cycles_reduced_pct": 0.34271901863733706,
+      "speedup": 1.003438976211898,
+      "speedup_pct": 0.3438976211897959
+    },
+    "late_16": {
+      "from": "h16dp",
+      "to": "h16dp-ideal",
+      "cycles_saved": 7716,
+      "cycles_reduced_pct": 0.039994996997006024,
+      "speedup": 1.0004001099939501,
+      "speedup_pct": 0.040010999395012535
+    },
+    "joint": {
+      "from": "h8dp",
+      "to": "h16dp-ideal",
+      "cycles_saved": 1282297,
+      "cycles_reduced_pct": 6.2347322122036894,
+      "speedup": 1.0664929814557107,
+      "speedup_pct": 6.649298145571072
+    },
+    "capacity_after_late": {
+      "from": "h8dp-ideal",
+      "to": "h16dp-ideal",
+      "cycles_saved": 1211810,
+      "cycles_reduced_pct": 5.912275686779216,
+      "speedup": 1.0628379071758296,
+      "speedup_pct": 6.283790717582963
+    }
+  },
+  "joint_minus_sum_cycles": -62771,
+  "vs_plain8": {},
+  "diagnostics": {
+    "h8dp": {
+      "dtlb_full_pct_roi": 16.50445855140523,
+      "pct_full_with_dp_late": 19.347609686457773,
+      "pct_full_with_pending": 99.8550878767266,
+      "dp_late_other": 0,
+      "pct_late_already_handed_off": 98.93361076793029,
+      "mean_dtlb_slot_cycles_per_merge": 81.93022953377982,
+      "stlb_other_initial_misses": 1117
+    },
+    "h16dp": {
+      "dtlb_full_pct_roi": 5.257403519196899,
+      "pct_full_with_dp_late": 3.331032850889301,
+      "pct_full_with_pending": 94.94528138186693,
+      "dp_late_other": 0,
+      "pct_late_already_handed_off": 84.8936170212766,
+      "mean_dtlb_slot_cycles_per_merge": 121.40957446808511,
+      "stlb_other_initial_misses": 1123
+    },
+    "h8dp-ideal": {
+      "dtlb_full_pct_roi": 16.19278836145105,
+      "pct_full_with_dp_late": 0.0,
+      "pct_full_with_pending": 99.83033821478803,
+      "dp_late_other": 0,
+      "pct_late_already_handed_off": 99.01477832512315,
+      "mean_dtlb_slot_cycles_per_merge": null,
+      "stlb_other_initial_misses": 1115
+    },
+    "h16dp-ideal": {
+      "dtlb_full_pct_roi": 5.244298108495041,
+      "pct_full_with_dp_late": 0.0,
+      "pct_full_with_pending": 94.99162997467734,
+      "dp_late_other": 0,
+      "pct_late_already_handed_off": 87.45519713261649,
+      "mean_dtlb_slot_cycles_per_merge": null,
+      "stlb_other_initial_misses": 1122
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "layer",
+  "arm": "h8dp-ideal",
+  "profile": "P0",
+  "variant": "all-v2",
+  "settings": {
+    "PIM_FS_SBFP": "0",
+    "PIM_FS_DP": "1",
+    "PIM_FS_DTLB_MSHRS": "8",
+    "PIM_FS_DP_LATE_ORACLE": "1",
+    "PIM_FS_MEASURE_VECTOR_BASE": "0000000000404000"
+  },
+  "binary_sha256": "a434e999ebed0550d3eb874c66a2e381a3d8299594ff4fb4f858cfc3e4689dd6",
+  "disk_sha256": "7f462ed41570a38625284a42b3257eec3ee2c8b30ef398d784ce29024922cc3e",
+  "config_sha256": "bb8a618467b24e84c09719624715e364995c8c9fbe32e71cf767ec117e65dd9f",
+  "payload_sha256_from_verified_manifest": "151b6e4714ec5a78bf7db57058521691d0661ae9c9234ecde58428e93461fe98",
+  "started": 1797215844.4947567,
+  "accepted": false,
+  "error": "AssertionError()",
+  "ended": 1797216771.7502444
+}
