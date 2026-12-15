@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "training and counter decay",
+    "quarter confidence inclusive",
+    "global credit and decay",
+    "one lookup per tick and depth cap",
+    "exact interior anchor and normalized depth",
+    "signature mismatch rejection",
+    "modular prefix subtraction",
+    "epoch mismatch rejection",
+    "local first hop then recursive confidence stop",
+    "queue hole never memoized",
+    "tracked targets still advance the chain",
+    "history discontinuity flush"
+  ],
+  "walker_sha256": "d686a77d2a35c7200001a2ee509c7398236febf6b2b102f5831ae8cd391c4f50",
+  "fixture_sha256": "bfe27306f8cd6e461df4f00282dd9dec4bf81483b20ef107b250e339849c28f3"
+}
