@@ -1,0 +1,32 @@
+{
+  "dram_avgMemAccLat": 28297.85,
+  "dram_avgQLat": 10805.85,
+  "dram_busUtil": 1.49,
+  "dram_readBursts": 42294.0,
+  "stride_pfIssued": 204413.0,
+  "stride_pfUseful": 33896.0,
+  "l2_walker": {
+    "Hits": 174093,
+    "Misses": 71450,
+    "Accesses": 245543,
+    "MshrHits": 41397,
+    "MshrMisses": 30053,
+    "MshrMissLatency": 1923202500,
+    "avg_mshr_miss_cycles": 127.98738894619505,
+    "avg_mshr_miss_ns": 63.99369447309753
+  },
+  "llc_walker": {
+    "Hits": 185,
+    "Misses": 29868,
+    "Accesses": 30053,
+    "MshrHits": 0,
+    "MshrMisses": 29868,
+    "MshrMissLatency": 1726563000,
+    "avg_mshr_miss_cycles": 115.61289674568098,
+    "avg_mshr_miss_ns": 57.80644837284049
+  },
+  "arm": "historical B8 at 2 GHz",
+  "clock_period_ticks": 500,
+  "cycles": 21390402,
+  "stats_sha256": "c0ce00d9b4e5e13fa03526dfc351f32d4233a54126d0d74b644d09749c4255bc"
+}
