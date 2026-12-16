@@ -1,0 +1,107 @@
+{
+  "predictors": {
+    "bundle_sha256": "8cd7589cf5efb1e61da57997578088f610e3a2428bd887317bc428d1918c268f",
+    "elf_sha256": "377911a744f7a0ad7cea2a19c07968e47f6da0db4697a97c7f98a573360febcf",
+    "raw_input_manifest": "e9416fecd68c7a6fd86dd595a802635382eb8c564d637d4d12078ac9c909c74d",
+    "started": "2026-12-16T21:31:35+08:00",
+    "ended": "2026-12-16T21:55:13+08:00",
+    "gates": [
+      "exclusive dispatch and unknown mode rejection",
+      "integer, reverse and alternating VPN strides through depth 32",
+      "learned non-adjacent successor distances and rolling DP path",
+      "confirmed prefix reuse, discontinuity and address limits",
+      "ATP shadow training continues during suppression",
+      "Berti latency-sensitive offsets, overflow and operand isolation",
+      "one step per tick and dedup against L1 fronts, STLB, shared MSHRs and queue",
+      "no PLT escape and stale pre-issue candidate removal",
+      "full queue stops the path without covering a hole",
+      "address-space epoch cancels pending and queued work"
+    ],
+    "smoke": {
+      "arm_cycles": {
+        "stride": 567117,
+        "dp": 551526,
+        "atp": 550836,
+        "berti": 551264
+      },
+      "common_concurrent_s": 395.095,
+      "config_sha256": "8021335f4caf4b648300443e8c105ebb47efe0c1ca79043ecc5805f6cc36dd62",
+      "confirmed_matched_fields": 461
+    },
+    "layer": {
+      "arm_cycles": {
+        "stride": 20014001,
+        "dp": 19999329,
+        "atp": 20033453,
+        "berti": 20231487
+      },
+      "common_concurrent_s": 997.268,
+      "config_sha256": "8021335f4caf4b648300443e8c105ebb47efe0c1ca79043ecc5805f6cc36dd62",
+      "confirmed_matched_fields": 461
+    }
+  },
+  "controls": {
+    "bundle_sha256": "83958a480c250a78a119af5b3f38433089f416ea751dd7501264f14e517a65a7",
+    "elf_sha256": "234cf82a6652022d95251ab0cc8f8cb46ab578c6a1163cc9a0e43493675dd9dd",
+    "raw_input_manifest": "e9416fecd68c7a6fd86dd595a802635382eb8c564d637d4d12078ac9c909c74d",
+    "started": "2026-12-16T21:57:31+08:00",
+    "ended": "2026-12-16T22:21:06+08:00",
+    "gates": [
+      "2 MiB subpage coverage and both boundaries",
+      "duplicate mark, invalidation and 4 KiB tag isolation",
+      "both page sizes consume the same twelve ways",
+      "ninth prefetch waits in FIFO without consuming shared MSHR",
+      "late merge preserves the original walk and frees quota",
+      "unlimited admission stops at the physical shared-bank limit"
+    ],
+    "smoke": {
+      "arm_cycles": {
+        "thpb": 493495,
+        "thps": 493652,
+        "pwq16": 571440,
+        "quota8": 551212
+      },
+      "common_concurrent_s": 395.094,
+      "config_sha256": "8021335f4caf4b648300443e8c105ebb47efe0c1ca79043ecc5805f6cc36dd62",
+      "confirmed_matched_fields": 461
+    },
+    "layer": {
+      "arm_cycles": {
+        "thpb": 13528120,
+        "thps": 13516552,
+        "pwq16": 21413580,
+        "quota8": 20057568
+      },
+      "common_concurrent_s": 661.155,
+      "config_sha256": "8021335f4caf4b648300443e8c105ebb47efe0c1ca79043ecc5805f6cc36dd62",
+      "confirmed_matched_fields": 461
+    }
+  },
+  "h8": {
+    "source": "evidence/20261215/fs-spp-ablation/layer/h8/result.json",
+    "result_sha256": "e071af621a784ac83dc776840e2668a01d622ca5178872abf7559d148f614759",
+    "cycles": 21411133,
+    "stlb_full": 0,
+    "pte_reads": 245545,
+    "walker_l2_mshr_misses": 30016,
+    "walker_llc_mshr_misses": 28753
+  },
+  "h8spp": {
+    "source": "evidence/20261215/fs-spp-ablation/layer/h8spp/result.json",
+    "result_sha256": "6c4d78b7f450551d6b5bc72bfeeb65cc02b338f7137b90b56054efd7c9756e66",
+    "cycles": 20074181,
+    "stlb_full": 849413,
+    "pte_reads": 257372,
+    "walker_l2_mshr_misses": 30129,
+    "walker_llc_mshr_misses": 28733
+  },
+  "h8plt": {
+    "source": "evidence/20261215/fs-spp-ablation/layer/h8plt/result.json",
+    "result_sha256": "129e95810d8e3020fb559fd1ea3cb821826f1f07de9bb70c6de5db4480dfdf0d",
+    "cycles": 19849427,
+    "stlb_full": 0,
+    "pte_reads": 257544,
+    "walker_l2_mshr_misses": 30121,
+    "walker_llc_mshr_misses": 28728
+  }
+}

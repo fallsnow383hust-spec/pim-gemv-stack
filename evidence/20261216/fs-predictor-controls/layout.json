@@ -1,0 +1,57 @@
+{
+  "scope": "Independent alignment and rounding illustration only. Actual THP can mix page sizes.",
+  "sources": {
+    "fs_qwen32_layer.c": "88d391d4bda852d30a6425ccea3e680b64fa4915a3d818587ee5f9c41f976695",
+    "layer_input.h": "e27d22ae0e8c00807d58dc3f122125b219d68e6c29fe7826291bd8f38aedcf45"
+  },
+  "projections": {
+    "q": {
+      "matrix_bytes": 52428800,
+      "skew": 1984,
+      "rounded_separate_4k": 52432896,
+      "rounded_separate_2m": 54525952
+    },
+    "k": {
+      "matrix_bytes": 10485760,
+      "skew": 1984,
+      "rounded_separate_4k": 10489856,
+      "rounded_separate_2m": 12582912
+    },
+    "v": {
+      "matrix_bytes": 10485760,
+      "skew": 1984,
+      "rounded_separate_4k": 10489856,
+      "rounded_separate_2m": 12582912
+    },
+    "o": {
+      "matrix_bytes": 52428800,
+      "skew": 1984,
+      "rounded_separate_4k": 52432896,
+      "rounded_separate_2m": 54525952
+    },
+    "gate": {
+      "matrix_bytes": 283115520,
+      "skew": 1984,
+      "rounded_separate_4k": 283119616,
+      "rounded_separate_2m": 285212672
+    },
+    "up": {
+      "matrix_bytes": 283115520,
+      "skew": 1984,
+      "rounded_separate_4k": 283119616,
+      "rounded_separate_2m": 285212672
+    },
+    "down": {
+      "matrix_bytes": 283115520,
+      "skew": 1984,
+      "rounded_separate_4k": 283119616,
+      "rounded_separate_2m": 285212672
+    }
+  },
+  "totals": {
+    "matrix_bytes": 975175680,
+    "skew": 13888,
+    "rounded_separate_4k": 975204352,
+    "rounded_separate_2m": 989855744
+  }
+}
