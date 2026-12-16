@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-16",
+  "cause": "Remote node key expired. SSH closed before authentication.",
+  "remote_live_jobs": "unverified",
+  "remote_submissions_this_task": 0,
+  "full_gem5_build": "not_started",
+  "smoke": "not_started",
+  "layer": "not_started",
+  "host_cpu_plan": {
+    "stride": 16,
+    "dp": 18,
+    "atp": 20,
+    "berti": 22
+  },
+  "verified_local_only": true,
+  "simulated_cores_per_run": 1,
+  "plt": false,
+  "profile": "P0",
+  "files": {
+    "analyze.py": "d78047702a2247c7bc22c3f6dcc1265e0d7fdf92de9e6306d51c449dc6c58e77",
+    "build_classic.py": "bb0b9bb1e050bbdccccc0dd5039444e767d720a0d416f8ba416b0c09cdd9838e",
+    "campaign.py": "ea6694ae469d926c9ffb83021130191773119ba006e8d2f42cf8820fff768e17",
+    "collect.py": "c4b2d2370c3610e5f2f1a547bb02da4985b2068f4e2e4bfe2ba3cce82926a0e0",
+    "launch.py": "b2e49ebdab9b22093ac7492ec1308e221072cd9ad5f83f01d5abf459f8e92701",
+    "manifest.json": "359d2b495a727faf3462d941b36e2af763a7f2c396bf09e88a4d547c740464d1",
+    "predictors.patch": "fbc675094e7c5005d89779f576cf05461cd913489a2a3e523d0186fa16fd2924",
+    "prepare.py": "b08b7083ab7c9043761de125335eda065c2c5959318d914300e6c555d5c51b68",
+    "README.md": "e8e84190356db22c3511b713464384fe9e907c24e26dd1ea72eb3687b63a72d3",
+    "reference-hashes.json": "672dadb9371fefa847846c62eafec37d1f32085a9f8b5d391277116bc46f4921",
+    "replay.py": "2102c704887c44c14dec29aba9805095c11e04eff1b1badfad0222cc15f1cb7a",
+    "run.py": "f876c3bd7993cc3277c0232520c5e0937a58e15b6e8eaf8246f524eb98d62d6c",
+    "stream.cc": "840420087b89539e92df3835a78376ae1f622c89a4a51efcb802df9dcffd2b72",
+    "test_harness.py": "8b4caae3d427007401714e3d1db3503522518e72515a5d997f6f1b0294df0969",
+    "test_predictors.py": "2a0a150c7f4d7750fb4d9e82e011831eac9107863d2b562367c6de898b369e8a",
+    "tlb_pim_predictors.hh": "df3c1f19425e10b6d59bea0d5f8133861e56f31a74b5ae04a3f20e89b588bd48",
+    "verify_layer.py": "0fba206212c636ff7d7e98c7a1f6383f0c8fa219c3f9a10b14d716e355a5aeb0",
+    "wasi.cjs": "8f377487eb3dfda7213aff92b346c4cd0cc3fc0d2eb1b77b7d38b2e51bbb24ae"
+  }
+}

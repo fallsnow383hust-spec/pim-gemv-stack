@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    "exclusive dispatch and unknown mode rejection",
+    "integer, reverse and alternating VPN strides through depth 32",
+    "learned non-adjacent successor distances and rolling DP path",
+    "confirmed prefix reuse, discontinuity and address limits",
+    "ATP shadow training continues during suppression",
+    "Berti latency-sensitive offsets, overflow and operand isolation",
+    "one step per tick and dedup against L1 fronts, STLB, shared MSHRs and queue",
+    "no PLT escape and stale pre-issue candidate removal",
+    "full queue stops the path without covering a hole",
+    "address-space epoch cancels pending and queued work"
+  ],
+  "walker_sha256": "3542e8c4e587b009cbea1601ef26368561a32948c9fef6a3cce80bc8a85f5596",
+  "header_sha256": "df3c1f19425e10b6d59bea0d5f8133861e56f31a74b5ae04a3f20e89b588bd48",
+  "fixture_sha256": "20077c5a51f2d438c5ff49dd4d10a564a49e88746f9c5b4164c040666c84579b",
+  "target": "wasm32-wasi",
+  "compiler": "clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)"
+}

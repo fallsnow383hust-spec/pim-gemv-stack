@@ -1,0 +1,94 @@
+{
+  "synthetic": true,
+  "gem5": false,
+  "parallel_workers": 4,
+  "input": "first VPN per matrix, aligned synthetic bases, two ticks per event",
+  "files": {
+    "tlb_pim_predictors.hh": "df3c1f19425e10b6d59bea0d5f8133861e56f31a74b5ae04a3f20e89b588bd48",
+    "stream.cc": "840420087b89539e92df3835a78376ae1f622c89a4a51efcb802df9dcffd2b72",
+    "replay.py": "2102c704887c44c14dec29aba9805095c11e04eff1b1badfad0222cc15f1cb7a",
+    "wasi.cjs": "8f377487eb3dfda7213aff92b346c4cd0cc3fc0d2eb1b77b7d38b2e51bbb24ae"
+  },
+  "trials": {
+    "stride": [
+      {
+        "delay": 12,
+        "first_pages": 238080,
+        "edges": 328919,
+        "distinct_offers": 239522,
+        "ahead_by_delay": 237373,
+        "ahead_but_short": 550,
+        "unpredicted": 157
+      },
+      {
+        "delay": 48,
+        "first_pages": 238080,
+        "edges": 328919,
+        "distinct_offers": 239522,
+        "ahead_by_delay": 179176,
+        "ahead_but_short": 58747,
+        "unpredicted": 157
+      }
+    ],
+    "dp": [
+      {
+        "delay": 12,
+        "first_pages": 238080,
+        "edges": 335810,
+        "distinct_offers": 239610,
+        "ahead_by_delay": 237461,
+        "ahead_but_short": 550,
+        "unpredicted": 69
+      },
+      {
+        "delay": 48,
+        "first_pages": 238080,
+        "edges": 335810,
+        "distinct_offers": 239610,
+        "ahead_by_delay": 185989,
+        "ahead_but_short": 52022,
+        "unpredicted": 69
+      }
+    ],
+    "atp": [
+      {
+        "delay": 12,
+        "first_pages": 238080,
+        "edges": 373803,
+        "distinct_offers": 239282,
+        "ahead_by_delay": 237389,
+        "ahead_but_short": 639,
+        "unpredicted": 52
+      },
+      {
+        "delay": 48,
+        "first_pages": 238080,
+        "edges": 373803,
+        "distinct_offers": 239282,
+        "ahead_by_delay": 153868,
+        "ahead_but_short": 84160,
+        "unpredicted": 52
+      }
+    ],
+    "berti": [
+      {
+        "delay": 12,
+        "first_pages": 238080,
+        "edges": 441352,
+        "distinct_offers": 229985,
+        "ahead_by_delay": 192004,
+        "ahead_but_short": 37520,
+        "unpredicted": 8556
+      },
+      {
+        "delay": 48,
+        "first_pages": 238080,
+        "edges": 388902,
+        "distinct_offers": 171671,
+        "ahead_by_delay": 130409,
+        "ahead_but_short": 40124,
+        "unpredicted": 67547
+      }
+    ]
+  }
+}
