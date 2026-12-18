@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-12-18 — 8 GiB FS 统一 STLB Oracle、文件 mmap 和 32×32 BSR
+
+首次接入 INPUT_READY 存档、文件支持的 Qwen 首层、三维七点 32×32 BSR 和支持大页的统一 O8。已完成编译与组件检查。正在验证 Linux FS。[设计与测量记录](docs/change-log/2026-12-18-gem5-fs-thp-file-bsr.md)
+
 ## 2026-12-16 — 32B 首层 THP、四种预测器、PWQ16 与共享 MSHR 限额
 
 两批各四组，8 个小样本与 8 个完整首层通过。THP 矩阵翻译覆盖 98.495%，H8+SPP 周期降幅为 0.086%。4 KiB 无 PLT 时 DP 用时最低。PWQ16 与 H8 相差 2,447 周期，限额 8 比不限额节省 16,613 周期。[完整结果与证据边界](docs/change-log/2026-12-16-gem5-fs-predictor-controls.md)
