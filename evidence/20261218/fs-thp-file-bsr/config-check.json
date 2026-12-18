@@ -1,0 +1,18 @@
+{
+  "qwen": {
+    "fields": 3184,
+    "differing_fields": [
+      "board.pim_engine.result_file"
+    ],
+    "source": "config.ini",
+    "env_change": "PIM_FS_STLB_ORACLE 0 -> 1"
+  },
+  "bsr": {
+    "fields": 3184,
+    "differing_fields": [
+      "board.pim_engine.result_file"
+    ],
+    "source": "config.ini",
+    "env_change": "PIM_FS_STLB_ORACLE 0 -> 1"
+  }
+}

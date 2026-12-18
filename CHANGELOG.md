@@ -4,7 +4,7 @@
 
 ## 2026-12-18 — 8 GiB FS 统一 STLB Oracle、文件 mmap 和 32×32 BSR
 
-首次接入 INPUT_READY 存档、文件支持的 Qwen 首层、三维七点 32×32 BSR 和支持大页的统一 O8。已完成编译与组件检查。正在验证 Linux FS。[设计与测量记录](docs/change-log/2026-12-18-gem5-fs-thp-file-bsr.md)
+THP 全程开启。Qwen-32B 文件映射矩阵的 2 MiB 翻译占比 0%，B8/O8 为 22,324,963 和 19,171,037 周期，加速 1.1645×。生成式三维七点 BSR 的 2 MiB 占比 99.5413%，两组计时段 PIM STLB 缺失均为零，观测比值 1.0026×。[设计与测量记录](docs/change-log/2026-12-18-gem5-fs-thp-file-bsr.md)
 
 ## 2026-12-16 — 32B 首层 THP、四种预测器、PWQ16 与共享 MSHR 限额
 

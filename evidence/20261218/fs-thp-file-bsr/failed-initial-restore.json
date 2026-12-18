@@ -1,0 +1,32 @@
+{
+  "B8": {
+    "events": [
+      {
+        "name": "input_ready",
+        "tick": 6457548570902
+      },
+      {
+        "name": "o3_started",
+        "tick": 6457548570902
+      }
+    ],
+    "status": "failed",
+    "sha": "773eeae1dd506871fe0710715c6b0bd41293e622eafffc89335109370224b0d6",
+    "failure": "O3 Fetch::startupStage priorityList.empty() assertion at restored tick"
+  },
+  "O8": {
+    "events": [
+      {
+        "name": "input_ready",
+        "tick": 6457548570902
+      },
+      {
+        "name": "o3_started",
+        "tick": 6457548570902
+      }
+    ],
+    "status": "failed",
+    "sha": "aa90ffe44dbe6e736935975954342534741accba4927a18029ed7634349f3569",
+    "failure": "O3 Fetch::startupStage priorityList.empty() assertion at restored tick"
+  }
+}

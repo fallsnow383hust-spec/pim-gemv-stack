@@ -1,0 +1,84 @@
+{
+  "guest": {
+    "kind": "qwen",
+    "init_sha": "1063c39a084ab8167d016fba0848a131e3d0110ea70c483c8b9fc1ba58e4ab90",
+    "sources": {
+      "qwen_file.c": "66ba45cb018e923366604b8699b0389f5f3c5c25b6af4b0234e07a258442182e",
+      "gemv-fs.S": "1c8d573dada04c830d77cfd217f2793f0338c14029ea1eaa54d543228ea2c5b0"
+    },
+    "vector": "0000000000404000",
+    "guest_bytes": 8589934592,
+    "device_bytes": 17179869184,
+    "lengths": [
+      52428800,
+      10485760,
+      10485760,
+      52428800,
+      283115520,
+      283115520,
+      283115520
+    ],
+    "skew": 1984,
+    "payload_manifest": "151b6e4714ec5a78bf7db57058521691d0661ae9c9234ecde58428e93461fe98",
+    "disk_allocated": 977416192,
+    "disk_mtime": 1797601279368196088
+  },
+  "save": {
+    "kind": "qwen",
+    "arm": "save",
+    "started": 1797601278.2714396,
+    "params": {
+      "SBFP": 0,
+      "DP": 0,
+      "DP_ON_PREFETCH_HIT": 0,
+      "DP_LATE_ORACLE": 0,
+      "MATRIX_L1_ORACLE": 0,
+      "L1_COMPRESSION": 0,
+      "DTLB_MSHRS": 8,
+      "STLB_MSHRS": 16,
+      "STLB_ORACLE": 0,
+      "EARLY_TRANSLATE": 1,
+      "SPP": 0,
+      "PLT": 0,
+      "MAX_PREFETCH_QUOTA": 16,
+      "THP": 1,
+      "PWQ": 4,
+      "MEASURE_VECTOR_BASE": "0000000000404000"
+    },
+    "elf": "c0cd9c06d00c6d043ffd94d47dc8e59178c6b94f6b958c6ea9372204e37a0865",
+    "boot": "c95f173b504e82510615b02c47c53068c2e062b0db8c0a1722c2bed8ff8010fb",
+    "checkpoint": "qwen-cp",
+    "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+    "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+    "status": "exited",
+    "host_cpus": [
+      16
+    ],
+    "checkpoint_sha": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+    "ended": 1797604274.6244583
+  },
+  "input_dma_write_bytes": 976230400,
+  "proof": {
+    "cpt": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+    "ranges": [
+      3221225472,
+      5368709120
+    ],
+    "store_bytes": {
+      "board.physmem.store0.pmem": 60773469,
+      "board.physmem.store1.pmem": 791707966
+    }
+  },
+  "cp_seal": {
+    "elf": "c0cd9c06d00c6d043ffd94d47dc8e59178c6b94f6b958c6ea9372204e37a0865",
+    "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+    "boot": "c95f173b504e82510615b02c47c53068c2e062b0db8c0a1722c2bed8ff8010fb",
+    "cpt": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+    "input": {
+      "tick": 6457548570902,
+      "input_exit_tick": 6457548570902
+    }
+  },
+  "simulated_cpu_count": 1,
+  "clock_ticks": 286
+}
