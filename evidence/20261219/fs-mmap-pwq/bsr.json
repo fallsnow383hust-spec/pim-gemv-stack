@@ -1,0 +1,334 @@
+{
+  "B8": {
+    "kind": "bsr",
+    "arm": "B8",
+    "cycles": 12129198,
+    "ticks": 3468950628,
+    "events": [
+      {
+        "name": "input_ready",
+        "tick": 4051874301332
+      },
+      {
+        "name": "o3_started",
+        "tick": 4051874301332
+      },
+      {
+        "name": "warmup_complete",
+        "tick": 4055262637426
+      },
+      {
+        "name": "measurement_complete",
+        "tick": 4058731588054
+      },
+      {
+        "name": "numeric_check_complete",
+        "tick": 4061476465904
+      }
+    ],
+    "ops": 223232,
+    "page4k_pct": 100.0,
+    "page2m_pct": 0.0,
+    "stats": {
+      "matrix_4k": 223232,
+      "matrix_2m": 0,
+      "matrix_other": 0,
+      "huge_walks": 17,
+      "huge_stlb_hits": 0,
+      "pim_stlb_miss_groups": 111622,
+      "all_stlb_misses": 111966,
+      "m_zero_stlb_misses": 111616,
+      "m_gt_zero_stlb_misses": 0,
+      "pim_stlb_oracle_reads": 0,
+      "pim_stlb_oracle_hits": 0,
+      "pim_stlb_oracle_2m": 0,
+      "pim_stlb_oracle_1g": 0,
+      "pim_stlb_oracle_fallback": 0,
+      "pwq_alloc_stall_cycles": 1681589,
+      "pte_reads": 112511,
+      "peak_pwq": 4,
+      "dtlb_mshr_full_cycles": 776413,
+      "stlb_mshr_full_cycles": 0,
+      "leaf_handoff_successes": 0,
+      "pim_l1_compressed_members": 0,
+      "pwq_occupied_cycles": 9702718,
+      "pwq_full_cycles": 1956336,
+      "pf_distance": 0,
+      "spp_pattern_updates": 0,
+      "spp_started": 0,
+      "spp_hits": 0,
+      "spp_fills": 0,
+      "spp_late_in_flight": 0,
+      "spp_handoffs": 0,
+      "spp_blocking_leaf_returns": 0,
+      "spp_demand_pwq_full_cycles": 0,
+      "spp_pwq_slot_cycles": 0
+    },
+    "disk": {
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+    },
+    "preload_dma_bytes": 457693184,
+    "seal": {
+      "elf": "a143aa70342abe7e065d2b8fecb1e96eb49b217ff384d876e7fba9a081309148",
+      "layout": "491e37eb66c34bd1c1cdee90a82ffe9765898bff0a49b8ccc33ecaed7bcb1060",
+      "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+      "cpt": "f1c381ca4b7c37bf6055123bd2c2b2fb434c530e14bc79340001816786e16953",
+      "input": {
+        "tick": 4051874301332,
+        "input_exit_tick": 4051874301332
+      }
+    },
+    "receipt": {
+      "kind": "bsr",
+      "arm": "B8",
+      "started": 1797662214.4989219,
+      "params": {
+        "SBFP": 0,
+        "DP": 0,
+        "DP_ON_PREFETCH_HIT": 0,
+        "DP_LATE_ORACLE": 0,
+        "MATRIX_L1_ORACLE": 0,
+        "L1_COMPRESSION": 0,
+        "DTLB_MSHRS": 8,
+        "STLB_MSHRS": 16,
+        "STLB_ORACLE": 0,
+        "EARLY_TRANSLATE": 1,
+        "PREDICTOR": "",
+        "SPP": 0,
+        "PLT": 0,
+        "MAX_PREFETCH_QUOTA": 16,
+        "THP": 1,
+        "PWQ": 4,
+        "MEASURE_VECTOR_BASE": "0000000001403000"
+      },
+      "elf": "a143aa70342abe7e065d2b8fecb1e96eb49b217ff384d876e7fba9a081309148",
+      "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+      "checkpoint": "bsr-cp",
+      "layout": "491e37eb66c34bd1c1cdee90a82ffe9765898bff0a49b8ccc33ecaed7bcb1060",
+      "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+      "status": "exited",
+      "host_cpus": [
+        16
+      ],
+      "checkpoint_sha": "f1c381ca4b7c37bf6055123bd2c2b2fb434c530e14bc79340001816786e16953",
+      "ended": 1797662358.148226
+    },
+    "checked_outputs": 2097152,
+    "audit": [
+      {
+        "retired": 223232,
+        "retired_translation_requests": 446464,
+        "peak_queue": 14,
+        "max_computing": 4,
+        "native_translation_faults": 0,
+        "functional_data_bytes": 471465984,
+        "cancelled": 1327,
+        "remaining": 0
+      },
+      {
+        "retired": 446464,
+        "retired_translation_requests": 892928,
+        "peak_queue": 14,
+        "max_computing": 4,
+        "native_translation_faults": 0,
+        "functional_data_bytes": 942931968,
+        "cancelled": 2616,
+        "remaining": 0
+      }
+    ],
+    "pre_roi_history": [],
+    "roi_delta": {
+      "accepted": 224521,
+      "completed": 224521,
+      "retired": 223232,
+      "cancelled": 1289,
+      "translated_operations": 223232,
+      "translation_requests": 446464,
+      "retired_translation_requests": 446464,
+      "cancelled_translation_requests": 0,
+      "cancelled_translated": 0,
+      "functional_data_bytes": 471465984,
+      "cancelled_functional_bytes": 0
+    },
+    "hashes": {
+      "board.pc.com_1.device": "1d493152ab69d560a371c3700dda7038fe89ac260ac144471afcfde4bdbbde65",
+      "config.ini": "b120be6049ecee55faf577a2e36078ef012b426419b04c1c636991474aaa6ade",
+      "fs-exit.json": "ff4bcc7faa2a39d58663310b5820679b59a91ceead9dfff35b000478b30c36ea",
+      "pim-roi.json": "1f749d493f8efb4d4a6282c6d6416f2fd6005ddc00b0572aa273f085607a1fc4",
+      "pim-warmup.json": "245b74c35c296e65e7f3617bb598a593938db367ac6bbbec74523641209c7e0d",
+      "stats.txt": "410ad2b85b4ecce2380ab31e23615f9d4774a1c86f4658d02e26016d95b878dc"
+    }
+  },
+  "O8": {
+    "kind": "bsr",
+    "arm": "O8",
+    "cycles": 10053869,
+    "ticks": 2875406534,
+    "events": [
+      {
+        "name": "input_ready",
+        "tick": 4051874301332
+      },
+      {
+        "name": "o3_started",
+        "tick": 4051874301332
+      },
+      {
+        "name": "warmup_complete",
+        "tick": 4054666747560
+      },
+      {
+        "name": "measurement_complete",
+        "tick": 4057542154094
+      },
+      {
+        "name": "numeric_check_complete",
+        "tick": 4060299184084
+      }
+    ],
+    "ops": 223232,
+    "page4k_pct": 100.0,
+    "page2m_pct": 0.0,
+    "stats": {
+      "matrix_4k": 223232,
+      "matrix_2m": 0,
+      "matrix_other": 0,
+      "huge_walks": 13,
+      "huge_stlb_hits": 0,
+      "pim_stlb_miss_groups": 111622,
+      "all_stlb_misses": 111946,
+      "m_zero_stlb_misses": 111616,
+      "m_gt_zero_stlb_misses": 0,
+      "pim_stlb_oracle_reads": 446488,
+      "pim_stlb_oracle_hits": 111622,
+      "pim_stlb_oracle_2m": 0,
+      "pim_stlb_oracle_1g": 0,
+      "pim_stlb_oracle_fallback": 0,
+      "pwq_alloc_stall_cycles": 0,
+      "pte_reads": 323,
+      "peak_pwq": 2,
+      "dtlb_mshr_full_cycles": 85,
+      "stlb_mshr_full_cycles": 0,
+      "leaf_handoff_successes": 0,
+      "pim_l1_compressed_members": 0,
+      "pwq_occupied_cycles": 16832,
+      "pwq_full_cycles": 0,
+      "pf_distance": 0,
+      "spp_pattern_updates": 0,
+      "spp_started": 0,
+      "spp_hits": 0,
+      "spp_fills": 0,
+      "spp_late_in_flight": 0,
+      "spp_handoffs": 0,
+      "spp_blocking_leaf_returns": 0,
+      "spp_demand_pwq_full_cycles": 0,
+      "spp_pwq_slot_cycles": 0
+    },
+    "disk": {
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+      "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+    },
+    "preload_dma_bytes": 457693184,
+    "seal": {
+      "elf": "a143aa70342abe7e065d2b8fecb1e96eb49b217ff384d876e7fba9a081309148",
+      "layout": "491e37eb66c34bd1c1cdee90a82ffe9765898bff0a49b8ccc33ecaed7bcb1060",
+      "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+      "cpt": "f1c381ca4b7c37bf6055123bd2c2b2fb434c530e14bc79340001816786e16953",
+      "input": {
+        "tick": 4051874301332,
+        "input_exit_tick": 4051874301332
+      }
+    },
+    "receipt": {
+      "kind": "bsr",
+      "arm": "O8",
+      "started": 1797662214.5009673,
+      "params": {
+        "SBFP": 0,
+        "DP": 0,
+        "DP_ON_PREFETCH_HIT": 0,
+        "DP_LATE_ORACLE": 0,
+        "MATRIX_L1_ORACLE": 0,
+        "L1_COMPRESSION": 0,
+        "DTLB_MSHRS": 8,
+        "STLB_MSHRS": 16,
+        "STLB_ORACLE": 1,
+        "EARLY_TRANSLATE": 1,
+        "PREDICTOR": "",
+        "SPP": 0,
+        "PLT": 0,
+        "MAX_PREFETCH_QUOTA": 16,
+        "THP": 1,
+        "PWQ": 4,
+        "MEASURE_VECTOR_BASE": "0000000001403000"
+      },
+      "elf": "a143aa70342abe7e065d2b8fecb1e96eb49b217ff384d876e7fba9a081309148",
+      "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+      "checkpoint": "bsr-cp",
+      "layout": "491e37eb66c34bd1c1cdee90a82ffe9765898bff0a49b8ccc33ecaed7bcb1060",
+      "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+      "status": "exited",
+      "host_cpus": [
+        18
+      ],
+      "checkpoint_sha": "f1c381ca4b7c37bf6055123bd2c2b2fb434c530e14bc79340001816786e16953",
+      "ended": 1797662355.1496572
+    },
+    "checked_outputs": 2097152,
+    "audit": [
+      {
+        "retired": 223232,
+        "retired_translation_requests": 446464,
+        "peak_queue": 14,
+        "max_computing": 4,
+        "native_translation_faults": 0,
+        "functional_data_bytes": 471472320,
+        "cancelled": 1963,
+        "remaining": 0
+      },
+      {
+        "retired": 446464,
+        "retired_translation_requests": 892928,
+        "peak_queue": 14,
+        "max_computing": 4,
+        "native_translation_faults": 0,
+        "functional_data_bytes": 942938304,
+        "cancelled": 3901,
+        "remaining": 0
+      }
+    ],
+    "pre_roi_history": [],
+    "roi_delta": {
+      "accepted": 225170,
+      "completed": 225170,
+      "retired": 223232,
+      "cancelled": 1938,
+      "translated_operations": 223232,
+      "translation_requests": 446464,
+      "retired_translation_requests": 446464,
+      "cancelled_translation_requests": 0,
+      "cancelled_translated": 0,
+      "functional_data_bytes": 471465984,
+      "cancelled_functional_bytes": 0
+    },
+    "hashes": {
+      "board.pc.com_1.device": "1d493152ab69d560a371c3700dda7038fe89ac260ac144471afcfde4bdbbde65",
+      "config.ini": "4cf2bd508a875d1e9aa43d33aac8e991c732f750532ffb7ef49f5142cfcf80e5",
+      "fs-exit.json": "90c73b13d3ab8921e6da30e99d48310e9ea97649aae4bd97d7a891b6d1395f4b",
+      "pim-roi.json": "2c2d8c181eb8cb16723f5ded0b0dc3ba87dfecac6599059205a3510e413f027f",
+      "pim-warmup.json": "924044e426bc71f0778ec6848edb77245b5f3dfe41ef20636aaaaa273d665647",
+      "stats.txt": "440131eab0603a593c44043086e754cb8042744fad2bd2cdeeed04e5e1db4ad9"
+    }
+  },
+  "comparison": {
+    "speedup": 1.206420931086331,
+    "cycle_saving_pct": 17.110191457011414,
+    "throughput_gain_pct": 20.642093108633098,
+    "cycles_saved": 2075329
+  }
+}

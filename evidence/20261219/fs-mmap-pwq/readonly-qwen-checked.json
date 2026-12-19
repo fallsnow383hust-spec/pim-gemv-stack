@@ -1,0 +1,544 @@
+{
+  "trials": {
+    "H8-DP": {
+      "kind": "qwen",
+      "arm": "H8-DP",
+      "cycles": 20089406,
+      "ticks": 5745570116,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 6457548570902
+        },
+        {
+          "name": "o3_started",
+          "tick": 6457548570902
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 6463390039392
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 6469135609508
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 6469237156096
+        }
+      ],
+      "ops": 476160,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 15237120,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 54,
+        "huge_stlb_hits": 2,
+        "pim_stlb_miss_groups": 70690,
+        "all_stlb_misses": 71098,
+        "m_zero_stlb_misses": 39071,
+        "m_gt_zero_stlb_misses": 31505,
+        "pim_stlb_oracle_reads": 0,
+        "pim_stlb_oracle_hits": 0,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 6369,
+        "pte_reads": 283445,
+        "peak_pwq": 4,
+        "dtlb_mshr_full_cycles": 2721297,
+        "stlb_mshr_full_cycles": 876572,
+        "leaf_handoff_successes": 281809,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 1546502,
+        "pwq_full_cycles": 178700,
+        "pf_distance": 244105,
+        "spp_pattern_updates": 0,
+        "spp_started": 263534,
+        "spp_hits": 173234,
+        "spp_fills": 210370,
+        "spp_late_in_flight": 52734,
+        "spp_handoffs": 263514,
+        "spp_blocking_leaf_returns": 0,
+        "spp_demand_pwq_full_cycles": 4733,
+        "spp_pwq_slot_cycles": 1387944,
+        "clean_ro_allowed": 205656,
+        "clean_ro_fills": 205656
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 976230400,
+      "seal": {
+        "elf": "c0cd9c06d00c6d043ffd94d47dc8e59178c6b94f6b958c6ea9372204e37a0865",
+        "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+        "boot": "c95f173b504e82510615b02c47c53068c2e062b0db8c0a1722c2bed8ff8010fb",
+        "cpt": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+        "input": {
+          "tick": 6457548570902,
+          "input_exit_tick": 6457548570902
+        }
+      },
+      "receipt": {
+        "kind": "qwen",
+        "arm": "H8-DP",
+        "started": 1797662599.2769392,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 0,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "dp",
+          "SPP": 0,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 4,
+          "MEASURE_VECTOR_BASE": "0000000000404000"
+        },
+        "elf": "43a80d239a595aec6b8ddbc90c9921845bf85cbdb4784c52c222147264041eac",
+        "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+        "checkpoint": "qwen-cp",
+        "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          16
+        ],
+        "checkpoint_sha": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+        "ended": 1797662806.945001
+      },
+      "checked_outputs": 10240,
+      "audit": [
+        {
+          "retired": 476160,
+          "retired_translation_requests": 15713280,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 1005649920,
+          "cancelled": 1168,
+          "remaining": 0
+        },
+        {
+          "retired": 952320,
+          "retired_translation_requests": 31426560,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 2011299840,
+          "cancelled": 2308,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 477300,
+        "completed": 477300,
+        "retired": 476160,
+        "cancelled": 1140,
+        "translated_operations": 476160,
+        "translation_requests": 15713280,
+        "retired_translation_requests": 15713280,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 1005649920,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "828d0c9f04f6f362d3a4782118ffba55de0ffdf150779eb3b7f8492f21b5091e",
+        "fs-exit.json": "25d55a9ba038dea409cd843b72d90a6d516974691a6d0f897a83a8e6c0557e2f",
+        "stats.txt": "3068b35fb5343f5254e346d3a77361aea5291e5a3b9658991d8d8abd21ed226d",
+        "board.pc.com_1.device": "932ebed30fc4e58ec5e41dcf85816b0545a1fff0b4686838b9a58a7c74965fed",
+        "pim-warmup.json": "528de8e7313a43924858cf8c86f99bef64a812c65d161df7043f89efc8de65eb",
+        "pim-roi.json": "57f608ee5bca762b80e834c05bf3bd9e20642d306922ead787813290a668c3b8"
+      },
+      "vs_base": {
+        "speedup": 1.1112803932580186,
+        "throughput_gain_pct": 11.128039325801865,
+        "cycle_saving_pct": 10.013709765162881,
+        "cycles_saved": 2235557,
+        "fraction_gain_pct": 67.64142648001337,
+        "fraction_cycles_pct": 70.88172011645169
+      },
+      "vs_original": {
+        "cycles_saved": 398944,
+        "speedup": 1.0198584268743436,
+        "throughput_gain_pct": 1.9858426874343582
+      }
+    },
+    "B8-DP-PWQ16": {
+      "kind": "qwen",
+      "arm": "B8-DP-PWQ16",
+      "cycles": 20090161,
+      "ticks": 5745786046,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 6457548570902
+        },
+        {
+          "name": "o3_started",
+          "tick": 6457548570902
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 6463387861216
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 6469133647262
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 6469235261346
+        }
+      ],
+      "ops": 476160,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 15237120,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 54,
+        "huge_stlb_hits": 2,
+        "pim_stlb_miss_groups": 80984,
+        "all_stlb_misses": 81391,
+        "m_zero_stlb_misses": 39929,
+        "m_gt_zero_stlb_misses": 40941,
+        "pim_stlb_oracle_reads": 0,
+        "pim_stlb_oracle_hits": 0,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 0,
+        "pte_reads": 284575,
+        "peak_pwq": 16,
+        "dtlb_mshr_full_cycles": 2737584,
+        "stlb_mshr_full_cycles": 1114188,
+        "leaf_handoff_successes": 0,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 21986706,
+        "pwq_full_cycles": 1114188,
+        "pf_distance": 244105,
+        "spp_pattern_updates": 0,
+        "spp_started": 264415,
+        "spp_hits": 162941,
+        "spp_fills": 200168,
+        "spp_late_in_flight": 63809,
+        "spp_handoffs": 0,
+        "spp_blocking_leaf_returns": 264384,
+        "spp_demand_pwq_full_cycles": 0,
+        "spp_pwq_slot_cycles": 21624942,
+        "clean_ro_allowed": 195345,
+        "clean_ro_fills": 195345
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 976230400,
+      "seal": {
+        "elf": "c0cd9c06d00c6d043ffd94d47dc8e59178c6b94f6b958c6ea9372204e37a0865",
+        "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+        "boot": "c95f173b504e82510615b02c47c53068c2e062b0db8c0a1722c2bed8ff8010fb",
+        "cpt": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+        "input": {
+          "tick": 6457548570902,
+          "input_exit_tick": 6457548570902
+        }
+      },
+      "receipt": {
+        "kind": "qwen",
+        "arm": "B8-DP-PWQ16",
+        "started": 1797662599.290345,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 0,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "dp",
+          "SPP": 0,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 16,
+          "MEASURE_VECTOR_BASE": "0000000000404000"
+        },
+        "elf": "43a80d239a595aec6b8ddbc90c9921845bf85cbdb4784c52c222147264041eac",
+        "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+        "checkpoint": "qwen-cp",
+        "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          18
+        ],
+        "checkpoint_sha": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+        "ended": 1797662811.9588387
+      },
+      "checked_outputs": 10240,
+      "audit": [
+        {
+          "retired": 476160,
+          "retired_translation_requests": 15713280,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 1005649920,
+          "cancelled": 1169,
+          "remaining": 0
+        },
+        {
+          "retired": 952320,
+          "retired_translation_requests": 31426560,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 2011299840,
+          "cancelled": 2309,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 477300,
+        "completed": 477300,
+        "retired": 476160,
+        "cancelled": 1140,
+        "translated_operations": 476160,
+        "translation_requests": 15713280,
+        "retired_translation_requests": 15713280,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 1005649920,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "3412bce8be792a13b02f26cccd754bd7b500e63ca8ef2844f18b8423353f456c",
+        "fs-exit.json": "b232f084a5ac3207dd0116b8b7eb30b421db6b3388c084923748a73899c128c4",
+        "stats.txt": "92791e62c70ed12b6ab43e265a0fd0270becdb43c193be4983e787641315ff88",
+        "board.pc.com_1.device": "932ebed30fc4e58ec5e41dcf85816b0545a1fff0b4686838b9a58a7c74965fed",
+        "pim-warmup.json": "3e6a9cede58cb92b9b9e736caff3440d8dbf4f9086bc893d697592a0d5b2c0b4",
+        "pim-roi.json": "b2d4870caee4057424517a88c1284094994f871b06fbd3ab909ad0521e8d42e2"
+      },
+      "vs_base": {
+        "speedup": 1.1112386306909139,
+        "throughput_gain_pct": 11.123863069091389,
+        "cycle_saving_pct": 10.010327900655424,
+        "cycles_saved": 2234802,
+        "fraction_gain_pct": 67.61604123891449,
+        "fraction_cycles_pct": 70.85778169811213
+      },
+      "vs_original": {
+        "cycles_saved": 390946,
+        "speedup": 1.0194595752617412,
+        "throughput_gain_pct": 1.9459575261741247
+      }
+    },
+    "H8-SPP": {
+      "kind": "qwen",
+      "arm": "H8-SPP",
+      "cycles": 20145825,
+      "ticks": 5761705950,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 6457548570902
+        },
+        {
+          "name": "o3_started",
+          "tick": 6457548570902
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 6463439216520
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 6469200922470
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 6469303147736
+        }
+      ],
+      "ops": 476160,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 15237120,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 54,
+        "huge_stlb_hits": 2,
+        "pim_stlb_miss_groups": 95608,
+        "all_stlb_misses": 96057,
+        "m_zero_stlb_misses": 58972,
+        "m_gt_zero_stlb_misses": 36085,
+        "pim_stlb_oracle_reads": 0,
+        "pim_stlb_oracle_hits": 0,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 7785,
+        "pte_reads": 257390,
+        "peak_pwq": 4,
+        "dtlb_mshr_full_cycles": 2815192,
+        "stlb_mshr_full_cycles": 839680,
+        "leaf_handoff_successes": 255810,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 1168389,
+        "pwq_full_cycles": 114026,
+        "pf_distance": 0,
+        "spp_pattern_updates": 242825,
+        "spp_started": 229938,
+        "spp_hits": 148275,
+        "spp_fills": 159681,
+        "spp_late_in_flight": 70115,
+        "spp_handoffs": 229938,
+        "spp_blocking_leaf_returns": 0,
+        "spp_demand_pwq_full_cycles": 4752,
+        "spp_pwq_slot_cycles": 973403,
+        "clean_ro_allowed": 159430,
+        "clean_ro_fills": 159430
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 976230400,
+      "seal": {
+        "elf": "c0cd9c06d00c6d043ffd94d47dc8e59178c6b94f6b958c6ea9372204e37a0865",
+        "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+        "boot": "c95f173b504e82510615b02c47c53068c2e062b0db8c0a1722c2bed8ff8010fb",
+        "cpt": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+        "input": {
+          "tick": 6457548570902,
+          "input_exit_tick": 6457548570902
+        }
+      },
+      "receipt": {
+        "kind": "qwen",
+        "arm": "H8-SPP",
+        "started": 1797662824.9385474,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 0,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "",
+          "SPP": 1,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 4,
+          "MEASURE_VECTOR_BASE": "0000000000404000"
+        },
+        "elf": "43a80d239a595aec6b8ddbc90c9921845bf85cbdb4784c52c222147264041eac",
+        "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+        "checkpoint": "qwen-cp",
+        "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          16
+        ],
+        "checkpoint_sha": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+        "ended": 1797663030.5993915
+      },
+      "checked_outputs": 10240,
+      "audit": [
+        {
+          "retired": 476160,
+          "retired_translation_requests": 15713280,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 1005649920,
+          "cancelled": 1179,
+          "remaining": 0
+        },
+        {
+          "retired": 952320,
+          "retired_translation_requests": 31426560,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 2011299840,
+          "cancelled": 2323,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 477304,
+        "completed": 477304,
+        "retired": 476160,
+        "cancelled": 1144,
+        "translated_operations": 476160,
+        "translation_requests": 15713280,
+        "retired_translation_requests": 15713280,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 1005649920,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "cec8aeecaa7750c35222d99cd9b31dd7f0d6b3247cacc8eebf1e2d24e202282e",
+        "fs-exit.json": "72807a9d68a88d2d25d132355fb35189dc9fc195b27371a6f46631e396fbf6b7",
+        "stats.txt": "5e7ba2009e126078e2d5a6d8afa83e402ee26a7b5fdff7888125831e9898b30e",
+        "board.pc.com_1.device": "932ebed30fc4e58ec5e41dcf85816b0545a1fff0b4686838b9a58a7c74965fed",
+        "pim-warmup.json": "24bc5f39cc37946cea26f78c7981a428b5e8cafc242383a594c4ec2474e527a4",
+        "pim-roi.json": "527b3cbb41e460aa1a549827964fe9389d952cfeed68cec193ae1ed68ec828e5"
+      },
+      "vs_base": {
+        "speedup": 1.1081682184770294,
+        "throughput_gain_pct": 10.81682184770294,
+        "cycle_saving_pct": 9.76099266099567,
+        "cycles_saved": 2179138,
+        "fraction_gain_pct": 65.74970112321007,
+        "fraction_cycles_pct": 69.0928702829426
+      },
+      "vs_original": {
+        "cycles_saved": 630856,
+        "speedup": 1.031314478310022,
+        "throughput_gain_pct": 3.13144783100221
+      }
+    }
+  },
+  "H8_DP_vs_blocking16_DP": {
+    "speedup": 1.0000375819971978,
+    "cycles_saved": 755,
+    "throughput_gain_pct": 0.003758199719783306
+  },
+  "matched_first_series_sha256": "23e8655f5883be44b4671c36c1d71d3c604a3b2f4d9f731291537e28f28cd8db"
+}

@@ -1,0 +1,69 @@
+{
+  "layout": {
+    "kind": "gate",
+    "init_sha": "f2506e63c03bdc7239a1524234b4400a5a979356fc98758f2b17101b98a5b620",
+    "sources": {
+      "projection.c": "60674486a957628f0a393bf45df51f3ca358d43f6bcf56c6bf5f5504dfce194f",
+      "gemv-fs.S": "1c8d573dada04c830d77cfd217f2793f0338c14029ea1eaa54d543228ea2c5b0"
+    },
+    "vector": "000000000046f000",
+    "guest_bytes": 8589934592,
+    "device_bytes": 17179869184,
+    "matrix_bytes": 283115520,
+    "skew": 1984,
+    "layer": 0,
+    "payload_manifest": "151b6e4714ec5a78bf7db57058521691d0661ae9c9234ecde58428e93461fe98",
+    "shape": [
+      5120,
+      27648
+    ],
+    "disk_allocated": 284901376,
+    "disk_mtime": 1797660481731046649
+  },
+  "proof": {
+    "cpt": "da92b5ab776ada2b2c5bd6688cf02f97e771ddceddc2b3c09cec97b7f6832e7d",
+    "ranges": [
+      3221225472,
+      5368709120
+    ],
+    "store_bytes": {
+      "board.physmem.store0.pmem": 60654420,
+      "board.physmem.store1.pmem": 241034816
+    }
+  },
+  "save": {
+    "kind": "gate",
+    "arm": "save",
+    "started": 1797660481.351214,
+    "params": {
+      "SBFP": 0,
+      "DP": 0,
+      "DP_ON_PREFETCH_HIT": 0,
+      "DP_LATE_ORACLE": 0,
+      "MATRIX_L1_ORACLE": 0,
+      "L1_COMPRESSION": 0,
+      "DTLB_MSHRS": 8,
+      "STLB_MSHRS": 16,
+      "STLB_ORACLE": 0,
+      "EARLY_TRANSLATE": 1,
+      "PREDICTOR": "",
+      "SPP": 0,
+      "PLT": 0,
+      "MAX_PREFETCH_QUOTA": 16,
+      "THP": 1,
+      "PWQ": 4,
+      "MEASURE_VECTOR_BASE": "000000000046f000"
+    },
+    "elf": "a143aa70342abe7e065d2b8fecb1e96eb49b217ff384d876e7fba9a081309148",
+    "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+    "checkpoint": "gate-cp",
+    "layout": "0aca394ea67514f9e589ca361afc2dd3ce628821c28866f0c623e786df2a1398",
+    "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+    "status": "exited",
+    "host_cpus": [
+      18
+    ],
+    "checkpoint_sha": "da92b5ab776ada2b2c5bd6688cf02f97e771ddceddc2b3c09cec97b7f6832e7d",
+    "ended": 1797661767.2621064
+  }
+}

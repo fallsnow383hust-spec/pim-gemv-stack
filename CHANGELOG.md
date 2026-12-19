@@ -4,7 +4,7 @@
 
 ## 2026-12-19 — THP 下 Qwen 文件映射的 PWQ 对照、文件 BSR 和独立投影
 
-已复核原文件映射存档、完成预测器移植与编译，启动 H8 + DP 和阻塞 PWQ16 + DP 配对。其余结果待验收。[设计与测量记录](docs/change-log/2026-12-19-gem5-fs-mmap-pwq.md)
+THP 全程开启。只读文件页预取修正后，Qwen-32B 首层 H8 + DP、H8 + SPP、阻塞 PWQ16 + DP 吞吐提升分别为 11.1280%、10.8168%、11.1239%。文件 BSR 的 Oracle 空间为 20.64%，匿名 BSR 为 0.26%，独立 K、Q、Gate 为 2.63%、2.29%、3.97%。原版和修正版共 15 个新增计时任务均已验收。[设计与测量记录](docs/change-log/2026-12-19-gem5-fs-mmap-pwq.md)
 
 ## 2026-12-18 — 8 GiB FS 统一 STLB Oracle、文件 mmap 和 32×32 BSR
 

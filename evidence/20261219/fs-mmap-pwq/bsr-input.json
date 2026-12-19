@@ -1,0 +1,64 @@
+{
+  "layout": {
+    "kind": "bsr",
+    "init_sha": "faa5ba81608b2808de7dd8206445a1828952e88e0fe2e8ae1edc70c45aa30b5f",
+    "sources": {
+      "bsr_file.c": "259408ebf8f09a9c75e6ff79ebe398277e00d3b38233de04b43de2fb18456bea",
+      "bsr.S": "edfb468d1b632ff2d55bba39dc60a7b1bb173e29933fb0311079f601ef2b6bc8"
+    },
+    "vector": "0000000001403000",
+    "guest_bytes": 8589934592,
+    "device_bytes": 17179869184,
+    "matrix_bytes": 457179136,
+    "blocks": 223232,
+    "skew": 0,
+    "disk_allocated": 458878976,
+    "disk_mtime": 1797660482599036001
+  },
+  "proof": {
+    "cpt": "f1c381ca4b7c37bf6055123bd2c2b2fb434c530e14bc79340001816786e16953",
+    "ranges": [
+      3221225472,
+      5368709120
+    ],
+    "store_bytes": {
+      "board.physmem.store0.pmem": 7879133,
+      "board.physmem.store1.pmem": 19435116
+    }
+  },
+  "save": {
+    "kind": "bsr",
+    "arm": "save",
+    "started": 1797660481.3419645,
+    "params": {
+      "SBFP": 0,
+      "DP": 0,
+      "DP_ON_PREFETCH_HIT": 0,
+      "DP_LATE_ORACLE": 0,
+      "MATRIX_L1_ORACLE": 0,
+      "L1_COMPRESSION": 0,
+      "DTLB_MSHRS": 8,
+      "STLB_MSHRS": 16,
+      "STLB_ORACLE": 0,
+      "EARLY_TRANSLATE": 1,
+      "PREDICTOR": "",
+      "SPP": 0,
+      "PLT": 0,
+      "MAX_PREFETCH_QUOTA": 16,
+      "THP": 1,
+      "PWQ": 4,
+      "MEASURE_VECTOR_BASE": "0000000001403000"
+    },
+    "elf": "a143aa70342abe7e065d2b8fecb1e96eb49b217ff384d876e7fba9a081309148",
+    "boot": "f0423e22403987a90b7d819bef04127dd70a73d501cb3722c9cef504730763aa",
+    "checkpoint": "bsr-cp",
+    "layout": "491e37eb66c34bd1c1cdee90a82ffe9765898bff0a49b8ccc33ecaed7bcb1060",
+    "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+    "status": "exited",
+    "host_cpus": [
+      16
+    ],
+    "checkpoint_sha": "f1c381ca4b7c37bf6055123bd2c2b2fb434c530e14bc79340001816786e16953",
+    "ended": 1797662214.3580995
+  }
+}
