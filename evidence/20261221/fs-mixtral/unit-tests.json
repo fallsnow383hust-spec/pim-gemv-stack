@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checks": [
+    "exclusive dispatch and unknown mode rejection",
+    "integer, reverse and alternating VPN strides through depth 32",
+    "learned non-adjacent successor distances and rolling DP path",
+    "confirmed prefix reuse, discontinuity and address limits",
+    "ATP shadow training continues during suppression",
+    "Berti latency-sensitive offsets, overflow and operand isolation",
+    "Independent PLT with saturated demand bank, full PLT and reuse",
+    "48 shared entries without PLT, backpressure and recycling",
+    "2 MiB filtering and allocation from PWQ slot 15 into shared MSHR bank",
+    "one step per tick and dedup against L1 fronts, STLB, shared MSHRs and queue",
+    "no PLT escape and stale pre-issue candidate removal",
+    "full queue stops the path without covering a hole",
+    "address-space epoch cancels pending and queued work"
+  ],
+  "walker_sha256": "9523c1f9be0732531338ec8ec8c95b7974d4ef18fafded6a46baa743850cbfd6",
+  "header_sha256": "df3c1f19425e10b6d59bea0d5f8133861e56f31a74b5ae04a3f20e89b588bd48",
+  "fixture_sha256": "6b4dbbe1a7f2c95d4320a9e73b20622db18c698cea92a8fbaed88e578b7ec106",
+  "target": "native",
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+}

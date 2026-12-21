@@ -1,0 +1,17 @@
+{
+  "kind": "moe",
+  "init_sha": "86550d090f4914262b6c0959d1290f205f17b93b61cfda3c56277cf8119c046f",
+  "sources": {
+    "decode.c": "080f0175b66e530a5bb32cf8c3a4435eb5973ce0a5a88c363d2572c5633ff1aa",
+    "guest.h": "83961141762e160e9de2813573d76c7a8ee96cad68bfafb3adadc37b85b9d4a4",
+    "gemv-fs.S": "1c8d573dada04c830d77cfd217f2793f0338c14029ea1eaa54d543228ea2c5b0"
+  },
+  "vector": "000000000043f000",
+  "guest_bytes": 8589934592,
+  "device_bytes": 17179869184,
+  "matrix_bytes": 2902540288,
+  "weights_sha": "c9f4656e20a28c91dcd45ca720f04130f939e18378fe7093d279f2266abce9ca",
+  "input_sha": "a346e6260e39af9f6e6871c200ddd58b7b621dfbb2fff562424828537853e612",
+  "disk_allocated": 2906628096,
+  "disk_mtime": 1797845033116993521
+}
