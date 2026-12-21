@@ -1,0 +1,228 @@
+{
+  "kind": "moe",
+  "arm": "B8-DP",
+  "cycles": 18647741,
+  "ticks": 5333253926,
+  "events": [
+    {
+      "name": "input_ready",
+      "tick": 15687861092046
+    },
+    {
+      "name": "o3_started",
+      "tick": 15687861092046
+    },
+    {
+      "name": "warmup_complete",
+      "tick": 15693328803724
+    },
+    {
+      "name": "measurement_complete",
+      "tick": 15698662057650
+    },
+    {
+      "name": "numeric_check_complete",
+      "tick": 15698792854888
+    }
+  ],
+  "ops": 385024,
+  "page4k_pct": 100.0,
+  "page2m_pct": 0.0,
+  "stats": {
+    "matrix_4k": 12320768,
+    "matrix_2m": 0,
+    "matrix_other": 0,
+    "huge_walks": 20,
+    "huge_stlb_hits": 0,
+    "pim_stlb_miss_groups": 192434,
+    "all_stlb_misses": 192661,
+    "m_zero_stlb_misses": 75769,
+    "m_gt_zero_stlb_misses": 116665,
+    "pim_stlb_oracle_reads": 0,
+    "pim_stlb_oracle_hits": 0,
+    "pim_stlb_oracle_2m": 0,
+    "pim_stlb_oracle_1g": 0,
+    "pim_stlb_oracle_fallback": 0,
+    "pwq_alloc_stall_cycles": 3415448,
+    "pte_reads": 196248,
+    "peak_pwq": 4,
+    "dtlb_mshr_full_cycles": 5248682,
+    "stlb_mshr_full_cycles": 0,
+    "leaf_handoff_successes": 0,
+    "pim_l1_compressed_members": 0,
+    "pwq_occupied_cycles": 15133866,
+    "pwq_full_cycles": 3768743,
+    "pf_distance": 192728,
+    "spp_unused_replaced": 1723,
+    "spp_pattern_updates": 0,
+    "spp_started": 2318,
+    "spp_hits": 184,
+    "spp_fills": 1903,
+    "spp_late_in_flight": 0,
+    "spp_handoffs": 0,
+    "spp_blocking_leaf_returns": 2318,
+    "spp_demand_pwq_full_cycles": 8,
+    "spp_pwq_slot_cycles": 37015,
+    "clean_ro_allowed": 157,
+    "clean_ro_fills": 157,
+    "spp_unfilled": 415,
+    "spp_credit_late": 0,
+    "spp_hits_m0": 7,
+    "spp_hits_mgt0": 71,
+    "spp_late_m0": 0,
+    "spp_late_mgt0": 0,
+    "spp_pte_reads": 2324,
+    "spp_leaf_reads": 2318,
+    "pure_pf_peak": 4,
+    "pure_pf_slot_cycles": 37015,
+    "pure_pf_full_cycles": 0,
+    "plt_promotions": 0,
+    "plt_promotion_releases": 0,
+    "plt_promotion_peak": 0,
+    "plt_promotion_stalls": 0,
+    "plt_cancelled": 0,
+    "plt_silent_drops": 0,
+    "plt_demand_completed": 0,
+    "plt_allocations": 0,
+    "plt_releases": 0,
+    "plt_peak": 0,
+    "plt_slot_cycles": 0,
+    "plt_full_cycles": 0,
+    "demand_retries": 0,
+    "demand_retries_with_pf": 0,
+    "matrix_retries": 0,
+    "leaf_reads": 194952,
+    "leaf_wait_cycles_in_pwq": 14606621,
+    "leaf_wait_cycles": 0,
+    "dtlb_full_busy_leaf": 0,
+    "dtlb_full_with_spp_late": 0,
+    "simInsts": 7113079,
+    "pim_nonmatrix_groups": 0
+  },
+  "disk": {
+    "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+    "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+    "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+    "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+  },
+  "preload_dma_bytes": 2905507840,
+  "seal": {
+    "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+    "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+    "layout": "8b8a7d9cf86f5ce5272f8369f75d0f10182e0f556e32d1832a20ca1581f80796",
+    "cpt": "017b408bb91be9096fccbc917fc741b8ef22355f94fa881b0ce426d7cf60cfc3",
+    "input": {
+      "tick": 15687861092046,
+      "input_exit_tick": 15687861092046
+    }
+  },
+  "receipt": {
+    "kind": "moe",
+    "arm": "B8-DP",
+    "started": 1797853797.1408687,
+    "params": {
+      "SBFP": 0,
+      "DP": 0,
+      "DP_ON_PREFETCH_HIT": 0,
+      "DP_LATE_ORACLE": 0,
+      "MATRIX_L1_ORACLE": 0,
+      "L1_COMPRESSION": 0,
+      "DTLB_MSHRS": 8,
+      "STLB_MSHRS": 16,
+      "STLB_ORACLE": 0,
+      "EARLY_TRANSLATE": 1,
+      "PREDICTOR": "dp",
+      "SPP": 0,
+      "PLT": 0,
+      "MAX_PREFETCH_QUOTA": 16,
+      "THP": 1,
+      "PWQ": 4,
+      "MEASURE_VECTOR_BASE": "000000000043f000"
+    },
+    "elf": "52c9aa7d882de4ee74f8ae39aec0fe3665885f4ee628ca3dd96774f5ccd66b10",
+    "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+    "checkpoint": "moe-cp",
+    "layout": "8b8a7d9cf86f5ce5272f8369f75d0f10182e0f556e32d1832a20ca1581f80796",
+    "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+    "status": "exited",
+    "host_cpus": [
+      16
+    ],
+    "checkpoint_sha": "017b408bb91be9096fccbc917fc741b8ef22355f94fa881b0ce426d7cf60cfc3",
+    "ended": 1797853972.7960324
+  },
+  "checked_outputs": 8192,
+  "audit": [
+    {
+      "retired": 385024,
+      "retired_translation_requests": 12705792,
+      "peak_queue": 13,
+      "max_computing": 4,
+      "native_translation_faults": 0,
+      "functional_data_bytes": 813170688,
+      "cancelled": 1207,
+      "remaining": 0
+    },
+    {
+      "retired": 770048,
+      "retired_translation_requests": 25411584,
+      "peak_queue": 13,
+      "max_computing": 4,
+      "native_translation_faults": 0,
+      "functional_data_bytes": 1626341376,
+      "cancelled": 2401,
+      "remaining": 0
+    }
+  ],
+  "pre_roi_history": [],
+  "roi_delta": {
+    "accepted": 386218,
+    "completed": 386218,
+    "retired": 385024,
+    "cancelled": 1194,
+    "translated_operations": 385024,
+    "translation_requests": 12705792,
+    "retired_translation_requests": 12705792,
+    "cancelled_translation_requests": 0,
+    "cancelled_translated": 0,
+    "functional_data_bytes": 813170688,
+    "cancelled_functional_bytes": 0
+  },
+  "hashes": {
+    "config.ini": "5c13bd8bcbaed935c645344bdb9815d68be96331d59ef327b79ee5c5c30453d2",
+    "fs-exit.json": "19ebcb2db9d84608e9e6091f9469cbeb31f44dced93e0b3e2fd0dafbb866bc5a",
+    "stats.txt": "94dd69998b4b68217fb11c41b9ea382880bda28468b5430706b817ff23f7ffba",
+    "board.pc.com_1.device": "fc13219b18b107a76e13512d65ee3a9e0a2a9d8b1fcdeee116cd363e7c098280",
+    "pim-warmup.json": "525b06a9013cb26036b2324796a893e4a3d09cf52fb9103a0d0ec6cfec06c825",
+    "pim-roi.json": "a210a0db5072fd6f571b44b2263600b7c7f619b2e2d73d6863a62a91cc3c72aa"
+  },
+  "events_by_target": {
+    "counts": {
+      "S": {
+        "total": 2318,
+        "other_tensor": 59,
+        "leaves_stripe_or_tensor": 59
+      },
+      "H": {
+        "total": 184,
+        "from_warmup": 1,
+        "other_tensor": 27,
+        "leaves_stripe_or_tensor": 27
+      },
+      "L": {},
+      "U": {
+        "total": 1723,
+        "from_warmup": 7,
+        "other_tensor": 32,
+        "leaves_stripe_or_tensor": 32
+      },
+      "X": {
+        "total": 415
+      }
+    },
+    "log_sha256": "9657cfcf4fc0f0585902c4dc607e42e8e3c9d61e09cb7852276e477fff331d1c"
+  },
+  "pwq_pct": 18.315612598866533,
+  "full_pct": 0.0,
+  "leaf_mean": 74.92419159588002
+}

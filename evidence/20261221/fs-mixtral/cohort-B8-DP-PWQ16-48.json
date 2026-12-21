@@ -1,0 +1,57 @@
+{
+  "arm": "B8-DP-PWQ16-48",
+  "log_sha256": "4daef8f201d5aa503afbd5b926a1eb1a0531c5dac90302d3b6693bfe21689ac5",
+  "warmup_outcomes_in_roi": {
+    "H": 1,
+    "U": 223
+  },
+  "roi": {
+    "total": {
+      "H": 109752,
+      "issued": 183637,
+      "L": 70851,
+      "U": 2196,
+      "X": 616,
+      "outstanding": 222
+    },
+    "nonpool_origin": {
+      "H": 93,
+      "issued": 2813,
+      "U": 2100,
+      "X": 616,
+      "outstanding": 4
+    },
+    "other_tensor": {
+      "H": 671,
+      "issued": 985,
+      "U": 96,
+      "outstanding": 218
+    },
+    "leaves_stripe_or_tensor": {
+      "H": 46108,
+      "issued": 46422,
+      "U": 96,
+      "outstanding": 218
+    },
+    "same_tensor_other_stripe": {
+      "H": 45437,
+      "issued": 45437
+    },
+    "inactive_expert_target": {
+      "U": 64,
+      "issued": 282,
+      "outstanding": 218
+    },
+    "cross_expert_edge": {
+      "U": 64,
+      "issued": 498,
+      "H": 216,
+      "outstanding": 218
+    },
+    "expert_to_other_expert": {
+      "H": 216,
+      "issued": 434,
+      "outstanding": 218
+    }
+  }
+}

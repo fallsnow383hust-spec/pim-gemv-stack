@@ -1,0 +1,31 @@
+{
+  "profile": "B0",
+  "operand_model": "local",
+  "workload": "layer",
+  "full_system": true,
+  "drained": true,
+  "walker": "board.processor.switch.core.mmu.research_walker",
+  "events": [
+    {
+      "name": "input_ready",
+      "tick": 15687861092046
+    },
+    {
+      "name": "o3_started",
+      "tick": 15687861092046
+    },
+    {
+      "name": "warmup_complete",
+      "tick": 15693330564054
+    },
+    {
+      "name": "measurement_complete",
+      "tick": 15698664640516
+    },
+    {
+      "name": "numeric_check_complete",
+      "tick": 15698795973718
+    }
+  ],
+  "exit_code": 0
+}

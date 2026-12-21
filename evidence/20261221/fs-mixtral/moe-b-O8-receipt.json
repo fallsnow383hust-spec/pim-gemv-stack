@@ -1,0 +1,35 @@
+{
+  "kind": "moe",
+  "arm": "O8",
+  "started": 1797853464.1896217,
+  "params": {
+    "SBFP": 0,
+    "DP": 0,
+    "DP_ON_PREFETCH_HIT": 0,
+    "DP_LATE_ORACLE": 0,
+    "MATRIX_L1_ORACLE": 0,
+    "L1_COMPRESSION": 0,
+    "DTLB_MSHRS": 8,
+    "STLB_MSHRS": 16,
+    "STLB_ORACLE": 1,
+    "EARLY_TRANSLATE": 1,
+    "PREDICTOR": "",
+    "SPP": 0,
+    "PLT": 0,
+    "MAX_PREFETCH_QUOTA": 16,
+    "THP": 1,
+    "PWQ": 4,
+    "MEASURE_VECTOR_BASE": "000000000043f000"
+  },
+  "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+  "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+  "checkpoint": "moe-cp",
+  "layout": "8b8a7d9cf86f5ce5272f8369f75d0f10182e0f556e32d1832a20ca1581f80796",
+  "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+  "status": "exited",
+  "host_cpus": [
+    16
+  ],
+  "checkpoint_sha": "017b408bb91be9096fccbc917fc741b8ef22355f94fa881b0ce426d7cf60cfc3",
+  "ended": 1797853624.840977
+}
