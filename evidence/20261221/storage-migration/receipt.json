@@ -1,0 +1,98 @@
+{
+  "log": [
+    {
+      "time": "2026-12-21 20:36:41",
+      "event": "checked",
+      "ext4_free": 34783088640,
+      "objects": 1690,
+      "partial_bytes": 719552512,
+      "target_free": 477023555584
+    },
+    {
+      "time": "2026-12-21 20:36:41",
+      "event": "cleaned",
+      "ext4_free": 40253280256,
+      "objects": 1690,
+      "partial_bytes": 719552512
+    },
+    {
+      "time": "2026-12-21 20:36:41",
+      "event": "copying",
+      "ext4_free": 40253280256,
+      "model": "Qwen2.5-7B-Instruct-bf16.gguf",
+      "size": 15237853696
+    },
+    {
+      "time": "2026-12-21 20:37:02",
+      "event": "verifying",
+      "ext4_free": 40253276160,
+      "model": "Qwen2.5-7B-Instruct-bf16.gguf"
+    },
+    {
+      "time": "2026-12-21 20:37:16",
+      "event": "migrated",
+      "ext4_free": 55491133440,
+      "model": "Qwen2.5-7B-Instruct-bf16.gguf",
+      "size": 15237853696,
+      "sha256": "27cfab57a056fa15b216c487ec4653b9da7d4e195f5d9d907bbc5cee5f1701c1",
+      "link_ok": true
+    },
+    {
+      "time": "2026-12-21 20:37:16",
+      "event": "copying",
+      "ext4_free": 55491133440,
+      "model": "Qwen2.5-14B-Instruct-bf16.gguf",
+      "size": 29547716352
+    },
+    {
+      "time": "2026-12-21 20:37:56",
+      "event": "verifying",
+      "ext4_free": 55491129344,
+      "model": "Qwen2.5-14B-Instruct-bf16.gguf"
+    },
+    {
+      "time": "2026-12-21 20:38:23",
+      "event": "migrated",
+      "ext4_free": 85038850048,
+      "model": "Qwen2.5-14B-Instruct-bf16.gguf",
+      "size": 29547716352,
+      "sha256": "3e6c974a5f1b721e4dcd31c8900accf08518d32c16f7e6654c0190bbcdff97e7",
+      "link_ok": true
+    },
+    {
+      "time": "2026-12-21 20:38:23",
+      "event": "copying",
+      "ext4_free": 85038850048,
+      "model": "Qwen2.5-32B-Instruct-bf16.gguf",
+      "size": 65535969216
+    },
+    {
+      "time": "2026-12-21 20:40:10",
+      "event": "verifying",
+      "ext4_free": 85038624768,
+      "model": "Qwen2.5-32B-Instruct-bf16.gguf"
+    },
+    {
+      "time": "2026-12-21 20:41:10",
+      "event": "migrated",
+      "ext4_free": 150574600192,
+      "model": "Qwen2.5-32B-Instruct-bf16.gguf",
+      "size": 65535969216,
+      "sha256": "15a34099c2929b3d2a4e799ecce5b10d3543ccad78a914a7a55ab69906dd4132",
+      "link_ok": true
+    },
+    {
+      "time": "2026-12-21 20:41:10",
+      "event": "complete",
+      "ext4_free": 150574596096,
+      "target_free": 366702006272
+    }
+  ],
+  "checked": "2026-12-21 20:41:39",
+  "ext4_free": 150574596096,
+  "target_free": 366702006272,
+  "launcher_sha256": "868015ae716a2844f5df21b7c3812d2c0c01d8970f3e9046be1dc2f85197d476",
+  "original_paths_checked": 3,
+  "old_objects_left": 0,
+  "temporary_model_files_left": 0
+}
