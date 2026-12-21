@@ -1,0 +1,46 @@
+{
+  "stride_64": {
+    "generated": 36352,
+    "next_stripe": 35904,
+    "miss": 34783,
+    "late": 34723,
+    "already_hit": 1121,
+    "end_overrun": 448,
+    "exclusive_wait": 407961,
+    "min_interstripe_gap": 23303,
+    "median_interstripe_gap": 23368
+  },
+  "learned_64": {
+    "generated": 35904,
+    "next_stripe": 35456,
+    "already_hit": 1120,
+    "miss": 34336,
+    "late": 34277,
+    "end_overrun": 448,
+    "exclusive_wait": 402867,
+    "min_interstripe_gap": 23303,
+    "median_interstripe_gap": 23368
+  },
+  "stride_96": {
+    "generated": 18176,
+    "next_stripe": 17952,
+    "miss": 17922,
+    "late": 17894,
+    "end_overrun": 224,
+    "already_hit": 30,
+    "exclusive_wait": 190066,
+    "min_interstripe_gap": 23303,
+    "median_interstripe_gap": 23368
+  },
+  "learned_96": {
+    "generated": 17952,
+    "next_stripe": 17728,
+    "miss": 17698,
+    "late": 17670,
+    "end_overrun": 224,
+    "already_hit": 30,
+    "exclusive_wait": 187624,
+    "min_interstripe_gap": 23303,
+    "median_interstripe_gap": 23368
+  }
+}
