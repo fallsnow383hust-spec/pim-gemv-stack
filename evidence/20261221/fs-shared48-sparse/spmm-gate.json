@@ -1,0 +1,464 @@
+{
+  "kind": "spmm",
+  "passed": false,
+  "pages": {
+    "kind": "spmm",
+    "cpt": "6c50054baaefc6468d0194fd3bf8d085d07e789d49767bec967c1d20654fbab5",
+    "units": "4 KiB equivalents",
+    "mappings": {
+      "matrix": {
+        "4k": 16384
+      },
+      "X": {
+        "4k": 16384
+      }
+    }
+  },
+  "pwq_stall_fraction": 0.00413600920087225,
+  "layout": {
+    "kind": "spmm",
+    "init_sha": "b8564a874cc9c65e284a3e18b0c6c88915d159f0319e499f72c3230bc35907cc",
+    "sources": {
+      "spmm.c": "f8a923bc931cbc546414d34efca9a020476e9cffd0bd3b8245befbdd3fd6ef9d",
+      "bsr.S": "edfb468d1b632ff2d55bba39dc60a7b1bb173e29933fb0311079f601ef2b6bc8",
+      "guest.h": "83961141762e160e9de2813573d76c7a8ee96cad68bfafb3adadc37b85b9d4a4"
+    },
+    "vector": "0",
+    "guest_bytes": 8589934592,
+    "device_bytes": 17179869184,
+    "matrix_bytes": 67108864,
+    "x_bytes": 67108864,
+    "blocks": 32768,
+    "nrhs": 32,
+    "disk_allocated": 139739136,
+    "disk_mtime": 1797820080216950941
+  },
+  "trials": {
+    "B8": {
+      "kind": "spmm",
+      "arm": "B8",
+      "cycles": 41156098,
+      "ticks": 11770644028,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 2454324878434
+        },
+        {
+          "name": "o3_started",
+          "tick": 2454324878434
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 2466018399130
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 2477789043158
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 2479467077802
+        }
+      ],
+      "ops": 1048576,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 1048576,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 49,
+        "huge_stlb_hits": 8158,
+        "pim_stlb_miss_groups": 278528,
+        "all_stlb_misses": 278721,
+        "m_zero_stlb_misses": 16384,
+        "m_gt_zero_stlb_misses": 0,
+        "pim_stlb_oracle_reads": 0,
+        "pim_stlb_oracle_hits": 0,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 170222,
+        "pte_reads": 288026,
+        "peak_pwq": 4,
+        "dtlb_mshr_full_cycles": 143164,
+        "stlb_mshr_full_cycles": 0,
+        "leaf_handoff_successes": 0,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 5726724,
+        "pwq_full_cycles": 273606,
+        "pf_distance": 0,
+        "spp_pattern_updates": 0,
+        "spp_started": 0,
+        "spp_hits": 0,
+        "spp_fills": 0,
+        "spp_late_in_flight": 0,
+        "spp_handoffs": 0,
+        "spp_blocking_leaf_returns": 0,
+        "spp_demand_pwq_full_cycles": 0,
+        "spp_pwq_slot_cycles": 0,
+        "clean_ro_allowed": 0,
+        "clean_ro_fills": 0,
+        "spp_unfilled": 0,
+        "spp_credit_late": 0,
+        "spp_hits_m0": 0,
+        "spp_hits_mgt0": 0,
+        "spp_late_m0": 0,
+        "spp_late_mgt0": 0,
+        "spp_pte_reads": 0,
+        "spp_leaf_reads": 0,
+        "pure_pf_peak": 0,
+        "pure_pf_slot_cycles": 0,
+        "pure_pf_full_cycles": 0,
+        "plt_promotions": 0,
+        "plt_promotion_releases": 0,
+        "plt_promotion_peak": 0,
+        "plt_promotion_stalls": 0,
+        "plt_cancelled": 0,
+        "plt_silent_drops": 0,
+        "plt_demand_completed": 0,
+        "plt_allocations": 0,
+        "plt_releases": 0,
+        "plt_peak": 0,
+        "plt_slot_cycles": 0,
+        "plt_full_cycles": 0,
+        "demand_retries": 0,
+        "demand_retries_with_pf": 0,
+        "matrix_retries": 0,
+        "leaf_reads": 278665,
+        "leaf_wait_cycles_in_pwq": 5016292,
+        "leaf_wait_cycles": 0,
+        "dtlb_full_busy_leaf": 0,
+        "dtlb_full_with_spp_late": 0,
+        "simInsts": 13477100,
+        "pim_nonmatrix_groups": 262144
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 138618880,
+      "seal": {
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "layout": "25eca7f8838a15f1ffc30eda667ed7d387dee0005390aebe359f4a571262350d",
+        "cpt": "6c50054baaefc6468d0194fd3bf8d085d07e789d49767bec967c1d20654fbab5",
+        "input": {
+          "tick": 2454324878434,
+          "input_exit_tick": 2454324878434
+        }
+      },
+      "receipt": {
+        "kind": "spmm",
+        "arm": "B8",
+        "started": 1797821090.3430715,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 0,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "",
+          "SPP": 0,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 4,
+          "MEASURE_VECTOR_BASE": "0"
+        },
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "checkpoint": "spmm-cp",
+        "layout": "25eca7f8838a15f1ffc30eda667ed7d387dee0005390aebe359f4a571262350d",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          18
+        ],
+        "checkpoint_sha": "6c50054baaefc6468d0194fd3bf8d085d07e789d49767bec967c1d20654fbab5",
+        "ended": 1797821395.619211
+      },
+      "checked_outputs": 2097152,
+      "audit": [
+        {
+          "retired": 1048576,
+          "retired_translation_requests": 2097152,
+          "peak_queue": 14,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 2214592512,
+          "cancelled": 16022,
+          "remaining": 8
+        },
+        {
+          "retired": 2097152,
+          "retired_translation_requests": 4194304,
+          "peak_queue": 14,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 4429185024,
+          "cancelled": 32010,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 1064556,
+        "completed": 1064564,
+        "retired": 1048576,
+        "cancelled": 15988,
+        "translated_operations": 1048576,
+        "translation_requests": 2097152,
+        "retired_translation_requests": 2097152,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 2214592512,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "6b60bbe2a7dc4ecf70cd3e098d7f5159681cea38a4b27cebc54c5015075e40d6",
+        "fs-exit.json": "e61a1387495d1ec0c43be01bf1e74a845a1b0d7339e05bfcb7b956835974ef83",
+        "stats.txt": "789d0f6462e039746038b51ed8b9765ddf54d84d6f4239e860fe01ebec9389c8",
+        "board.pc.com_1.device": "246bdfc5e28c7cb90e60c0aa585907c969f875bd0aecb79bb06b5ac237222eb8",
+        "pim-warmup.json": "55ffa89db48a885936871761f6ad7e25d87ce1725d3f44ff03f0d75f5eebf066",
+        "pim-roi.json": "1de6f67c7d4ee428741107a38d48d94936a8fdcd3972e1cdd7ad048a794bdbf1"
+      }
+    },
+    "O8": {
+      "kind": "spmm",
+      "arm": "O8",
+      "cycles": 40891945,
+      "ticks": 11695096270,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 2454324878434
+        },
+        {
+          "name": "o3_started",
+          "tick": 2454324878434
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 2465947439098
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 2477642535368
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 2479337592160
+        }
+      ],
+      "ops": 1048576,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 1048576,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 56,
+        "huge_stlb_hits": 8154,
+        "pim_stlb_miss_groups": 278528,
+        "all_stlb_misses": 278720,
+        "m_zero_stlb_misses": 16384,
+        "m_gt_zero_stlb_misses": 0,
+        "pim_stlb_oracle_reads": 1114112,
+        "pim_stlb_oracle_hits": 278528,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 0,
+        "pte_reads": 189,
+        "peak_pwq": 2,
+        "dtlb_mshr_full_cycles": 0,
+        "stlb_mshr_full_cycles": 0,
+        "leaf_handoff_successes": 0,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 10432,
+        "pwq_full_cycles": 0,
+        "pf_distance": 0,
+        "spp_pattern_updates": 0,
+        "spp_started": 0,
+        "spp_hits": 0,
+        "spp_fills": 0,
+        "spp_late_in_flight": 0,
+        "spp_handoffs": 0,
+        "spp_blocking_leaf_returns": 0,
+        "spp_demand_pwq_full_cycles": 0,
+        "spp_pwq_slot_cycles": 0,
+        "clean_ro_allowed": 0,
+        "clean_ro_fills": 0,
+        "spp_unfilled": 0,
+        "spp_credit_late": 0,
+        "spp_hits_m0": 0,
+        "spp_hits_mgt0": 0,
+        "spp_late_m0": 0,
+        "spp_late_mgt0": 0,
+        "spp_pte_reads": 0,
+        "spp_leaf_reads": 0,
+        "pure_pf_peak": 0,
+        "pure_pf_slot_cycles": 0,
+        "pure_pf_full_cycles": 0,
+        "plt_promotions": 0,
+        "plt_promotion_releases": 0,
+        "plt_promotion_peak": 0,
+        "plt_promotion_stalls": 0,
+        "plt_cancelled": 0,
+        "plt_silent_drops": 0,
+        "plt_demand_completed": 0,
+        "plt_allocations": 0,
+        "plt_releases": 0,
+        "plt_peak": 0,
+        "plt_slot_cycles": 0,
+        "plt_full_cycles": 0,
+        "demand_retries": 0,
+        "demand_retries_with_pf": 0,
+        "matrix_retries": 0,
+        "leaf_reads": 133,
+        "leaf_wait_cycles_in_pwq": 7705,
+        "leaf_wait_cycles": 0,
+        "dtlb_full_busy_leaf": 0,
+        "dtlb_full_with_spp_late": 0,
+        "simInsts": 13477100,
+        "pim_nonmatrix_groups": 262144
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 138618880,
+      "seal": {
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "layout": "25eca7f8838a15f1ffc30eda667ed7d387dee0005390aebe359f4a571262350d",
+        "cpt": "6c50054baaefc6468d0194fd3bf8d085d07e789d49767bec967c1d20654fbab5",
+        "input": {
+          "tick": 2454324878434,
+          "input_exit_tick": 2454324878434
+        }
+      },
+      "receipt": {
+        "kind": "spmm",
+        "arm": "O8",
+        "started": 1797821559.1166246,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 1,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "",
+          "SPP": 0,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 4,
+          "MEASURE_VECTOR_BASE": "0"
+        },
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "checkpoint": "spmm-cp",
+        "layout": "25eca7f8838a15f1ffc30eda667ed7d387dee0005390aebe359f4a571262350d",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          18
+        ],
+        "checkpoint_sha": "6c50054baaefc6468d0194fd3bf8d085d07e789d49767bec967c1d20654fbab5",
+        "ended": 1797821867.3860695
+      },
+      "checked_outputs": 2097152,
+      "audit": [
+        {
+          "retired": 1048576,
+          "retired_translation_requests": 2097152,
+          "peak_queue": 14,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 2214592512,
+          "cancelled": 16294,
+          "remaining": 8
+        },
+        {
+          "retired": 2097152,
+          "retired_translation_requests": 4194304,
+          "peak_queue": 14,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 4429185024,
+          "cancelled": 32434,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 1064708,
+        "completed": 1064716,
+        "retired": 1048576,
+        "cancelled": 16140,
+        "translated_operations": 1048576,
+        "translation_requests": 2097152,
+        "retired_translation_requests": 2097152,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 2214592512,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "234d7f108ae304effe8702923a0932a9d8dce9d1ac4515724ee16b5b35b0d14b",
+        "fs-exit.json": "f34b015565186f7a22d248461b651737664364f48d7500f58f66562e931fe051",
+        "stats.txt": "bcdade5ad794a8d49232cfb1d50b9e2ae29a99ced31846033fa039e29af5ee77",
+        "board.pc.com_1.device": "246bdfc5e28c7cb90e60c0aa585907c969f875bd0aecb79bb06b5ac237222eb8",
+        "pim-warmup.json": "b0707b585821adc205f400d2b31096c2e3a6ade908e05d94a1f02a51d5355cb4",
+        "pim-roi.json": "bb561439c394a6a14434ec49fec4eb77451cd59e2bc4a248e0c21662b78fa3e9"
+      }
+    }
+  },
+  "rows": {
+    "B8": {
+      "cycles": 41156098,
+      "gain": 0.0,
+      "pwq_stall": 170222,
+      "pwq_full": 273606,
+      "stlb_full": 0,
+      "dtlb_full": 143164,
+      "matrix_miss": 16384,
+      "pim_miss": 278528,
+      "starts": 0,
+      "pure_peak": 0,
+      "pte_reads": 288026,
+      "late": 0
+    },
+    "O8": {
+      "cycles": 40891945,
+      "gain": 0.6459780771005175,
+      "pwq_stall": 0,
+      "pwq_full": 0,
+      "stlb_full": 0,
+      "dtlb_full": 0,
+      "matrix_miss": 16384,
+      "pim_miss": 278528,
+      "starts": 0,
+      "pure_peak": 0,
+      "pte_reads": 189,
+      "late": 0
+    }
+  }
+}

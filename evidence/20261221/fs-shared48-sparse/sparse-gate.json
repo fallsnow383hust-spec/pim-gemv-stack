@@ -1,0 +1,511 @@
+{
+  "kind": "sparse",
+  "passed": true,
+  "pages": {
+    "kind": "sparse",
+    "cpt": "343dc84c4db5dd72997d180ccc89ed763403fca219de1f56596b1340fdd19f2f",
+    "units": "4 KiB equivalents",
+    "mappings": {
+      "matrix": {
+        "4k": 655360
+      }
+    }
+  },
+  "pwq_stall_fraction": 0.13182340934928563,
+  "layout": {
+    "kind": "sparse",
+    "init_sha": "db1ea7770faae79021eece1f8b0106fa634df8af8f6cad784b51797f0e1890ff",
+    "sources": {
+      "sparse.c": "7faf624534688d9faa79682e5ad4e6bcd50d195869474405cad0601fe4ec5ac7",
+      "gemv-fs.S": "1c8d573dada04c830d77cfd217f2793f0338c14029ea1eaa54d543228ea2c5b0",
+      "guest.h": "83961141762e160e9de2813573d76c7a8ee96cad68bfafb3adadc37b85b9d4a4"
+    },
+    "vector": "0000000000427000",
+    "guest_bytes": 8589934592,
+    "device_bytes": 17179869184,
+    "matrix_bytes": 2684354560,
+    "score_count": 2048,
+    "k": 128,
+    "cols": 128,
+    "rows": 5120,
+    "route_overlap": 19,
+    "jumps": [
+      {
+        "distinct": 124,
+        "backward": 66,
+        "nonadjacent": 127,
+        "span_blocks": 2031
+      },
+      {
+        "distinct": 123,
+        "backward": 59,
+        "nonadjacent": 126,
+        "span_blocks": 2039
+      }
+    ],
+    "sample_bytes": 168960,
+    "disk_allocated": 2688344064,
+    "disk_mtime": 1797835050632202467,
+    "reference_fix": "e12e4825fc4c113ce3f28c3a8393868d8d2966633b0883cfd9e867d1b5607ee6",
+    "diagnosis": "reference MISMATCHES 32708 of 32768"
+  },
+  "trials": {
+    "B8": {
+      "kind": "sparse",
+      "arm": "B8",
+      "cycles": 3636342,
+      "ticks": 1039993812,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 14637368113940
+        },
+        {
+          "name": "o3_started",
+          "tick": 14637368113940
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 14638449916090
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 14639489909902
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 14639618973122
+        }
+      ],
+      "ops": 81920,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 2621440,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 4,
+        "huge_stlb_hits": 0,
+        "pim_stlb_miss_groups": 40960,
+        "all_stlb_misses": 41008,
+        "m_zero_stlb_misses": 16384,
+        "m_gt_zero_stlb_misses": 24576,
+        "pim_stlb_oracle_reads": 0,
+        "pim_stlb_oracle_hits": 0,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 479355,
+        "pte_reads": 41706,
+        "peak_pwq": 4,
+        "dtlb_mshr_full_cycles": 886239,
+        "stlb_mshr_full_cycles": 0,
+        "leaf_handoff_successes": 0,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 2336946,
+        "pwq_full_cycles": 551971,
+        "pf_distance": 0,
+        "spp_pattern_updates": 0,
+        "spp_started": 0,
+        "spp_hits": 0,
+        "spp_fills": 0,
+        "spp_late_in_flight": 0,
+        "spp_handoffs": 0,
+        "spp_blocking_leaf_returns": 0,
+        "spp_demand_pwq_full_cycles": 0,
+        "spp_pwq_slot_cycles": 0,
+        "clean_ro_allowed": 0,
+        "clean_ro_fills": 0,
+        "spp_unfilled": 0,
+        "spp_credit_late": 0,
+        "spp_hits_m0": 0,
+        "spp_hits_mgt0": 0,
+        "spp_late_m0": 0,
+        "spp_late_mgt0": 0,
+        "spp_pte_reads": 0,
+        "spp_leaf_reads": 0,
+        "pure_pf_peak": 0,
+        "pure_pf_slot_cycles": 0,
+        "pure_pf_full_cycles": 0,
+        "plt_promotions": 0,
+        "plt_promotion_releases": 0,
+        "plt_promotion_peak": 0,
+        "plt_promotion_stalls": 0,
+        "plt_cancelled": 0,
+        "plt_silent_drops": 0,
+        "plt_demand_completed": 0,
+        "plt_allocations": 0,
+        "plt_releases": 0,
+        "plt_peak": 0,
+        "plt_slot_cycles": 0,
+        "plt_full_cycles": 0,
+        "demand_retries": 0,
+        "demand_retries_with_pf": 0,
+        "matrix_retries": 0,
+        "leaf_reads": 41001,
+        "leaf_wait_cycles_in_pwq": 2190457,
+        "leaf_wait_cycles": 0,
+        "dtlb_full_busy_leaf": 0,
+        "dtlb_full_with_spp_late": 0,
+        "simInsts": 1225723,
+        "pim_nonmatrix_groups": 0
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 2687223808,
+      "seal": {
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "layout": "641a017ca06ff1b71a1fc3713c4754a13d5faccca52217f9c0cc8a93934339f5",
+        "cpt": "343dc84c4db5dd72997d180ccc89ed763403fca219de1f56596b1340fdd19f2f",
+        "input": {
+          "tick": 14637368113940,
+          "input_exit_tick": 14637368113940
+        },
+        "stores": {
+          "board.physmem.store0.pmem": "e764f3cec9f2dd6c9047ab3d1884f498ee682d81475ee6da7eabf8e04c591a35",
+          "board.physmem.store1.pmem": "30f12c20a02b099923b5ccef728c4eba022cf3cb9c5984d124435f4036e793e3"
+        }
+      },
+      "receipt": {
+        "kind": "sparse",
+        "arm": "B8",
+        "started": 1797835093.209881,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 0,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "",
+          "SPP": 0,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 4,
+          "MEASURE_VECTOR_BASE": "0000000000427000"
+        },
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "checkpoint": "sparse-cp",
+        "layout": "641a017ca06ff1b71a1fc3713c4754a13d5faccca52217f9c0cc8a93934339f5",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          16
+        ],
+        "checkpoint_sha": "343dc84c4db5dd72997d180ccc89ed763403fca219de1f56596b1340fdd19f2f",
+        "ended": 1797835132.3984537
+      },
+      "checked_outputs": 32768,
+      "audit": [
+        {
+          "retired": 81920,
+          "retired_translation_requests": 2703360,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 173015040,
+          "cancelled": 258,
+          "remaining": 0
+        },
+        {
+          "retired": 163840,
+          "retired_translation_requests": 5406720,
+          "peak_queue": 13,
+          "max_computing": 4,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 346030080,
+          "cancelled": 516,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 82178,
+        "completed": 82178,
+        "retired": 81920,
+        "cancelled": 258,
+        "translated_operations": 81920,
+        "translation_requests": 2703360,
+        "retired_translation_requests": 2703360,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 173015040,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "d005a04e40106de32812da10765ea1a63a2dff658521ab4664ab23a85ec99aa2",
+        "fs-exit.json": "10580d6279c23b1141e560e639dcbd155f2d4010367e7a2c35919e43c430ae8b",
+        "stats.txt": "9d2702feb12b3411b4b36edb5a5b259e067ad0fa7d5876034ced7d1a98f8eef1",
+        "board.pc.com_1.device": "f5a380de7aebd00ec9651e9eb39aad6c985239d4e63b04ac32825b4237cd2d27",
+        "pim-warmup.json": "637c22e097365d1612625ca0db0b1b307a289a1b59aff9bae2d833a77963e6f1",
+        "pim-roi.json": "4168759882bd7a7b9c0777fec5a5796635c8a16654c57db25d6b20366f841860"
+      }
+    },
+    "O8": {
+      "kind": "sparse",
+      "arm": "O8",
+      "cycles": 3118800,
+      "ticks": 891976800,
+      "events": [
+        {
+          "name": "input_ready",
+          "tick": 14637368113940
+        },
+        {
+          "name": "o3_started",
+          "tick": 14637368113940
+        },
+        {
+          "name": "warmup_complete",
+          "tick": 14638277472390
+        },
+        {
+          "name": "measurement_complete",
+          "tick": 14639169449190
+        },
+        {
+          "name": "numeric_check_complete",
+          "tick": 14639297999040
+        }
+      ],
+      "ops": 81920,
+      "page4k_pct": 100.0,
+      "page2m_pct": 0.0,
+      "stats": {
+        "matrix_4k": 2621440,
+        "matrix_2m": 0,
+        "matrix_other": 0,
+        "huge_walks": 4,
+        "huge_stlb_hits": 0,
+        "pim_stlb_miss_groups": 40960,
+        "all_stlb_misses": 41007,
+        "m_zero_stlb_misses": 16384,
+        "m_gt_zero_stlb_misses": 24576,
+        "pim_stlb_oracle_reads": 163840,
+        "pim_stlb_oracle_hits": 40960,
+        "pim_stlb_oracle_2m": 0,
+        "pim_stlb_oracle_1g": 0,
+        "pim_stlb_oracle_fallback": 0,
+        "pwq_alloc_stall_cycles": 0,
+        "pte_reads": 47,
+        "peak_pwq": 2,
+        "dtlb_mshr_full_cycles": 330883,
+        "stlb_mshr_full_cycles": 0,
+        "leaf_handoff_successes": 0,
+        "pim_l1_compressed_members": 0,
+        "pwq_occupied_cycles": 1106,
+        "pwq_full_cycles": 0,
+        "pf_distance": 0,
+        "spp_pattern_updates": 0,
+        "spp_started": 0,
+        "spp_hits": 0,
+        "spp_fills": 0,
+        "spp_late_in_flight": 0,
+        "spp_handoffs": 0,
+        "spp_blocking_leaf_returns": 0,
+        "spp_demand_pwq_full_cycles": 0,
+        "spp_pwq_slot_cycles": 0,
+        "clean_ro_allowed": 0,
+        "clean_ro_fills": 0,
+        "spp_unfilled": 0,
+        "spp_credit_late": 0,
+        "spp_hits_m0": 0,
+        "spp_hits_mgt0": 0,
+        "spp_late_m0": 0,
+        "spp_late_mgt0": 0,
+        "spp_pte_reads": 0,
+        "spp_leaf_reads": 0,
+        "pure_pf_peak": 0,
+        "pure_pf_slot_cycles": 0,
+        "pure_pf_full_cycles": 0,
+        "plt_promotions": 0,
+        "plt_promotion_releases": 0,
+        "plt_promotion_peak": 0,
+        "plt_promotion_stalls": 0,
+        "plt_cancelled": 0,
+        "plt_silent_drops": 0,
+        "plt_demand_completed": 0,
+        "plt_allocations": 0,
+        "plt_releases": 0,
+        "plt_peak": 0,
+        "plt_slot_cycles": 0,
+        "plt_full_cycles": 0,
+        "demand_retries": 0,
+        "demand_retries_with_pf": 0,
+        "matrix_retries": 0,
+        "leaf_reads": 42,
+        "leaf_wait_cycles_in_pwq": 944,
+        "leaf_wait_cycles": 0,
+        "dtlb_full_busy_leaf": 0,
+        "dtlb_full_with_spp_late": 0,
+        "simInsts": 1225723,
+        "pim_nonmatrix_groups": 0
+      },
+      "disk": {
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteBytes": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaReadTxs": 0,
+        "board.pc.south_bridge.ide.disks.IdeDisk.dmaWriteTxs": 0
+      },
+      "preload_dma_bytes": 2687223808,
+      "seal": {
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "layout": "641a017ca06ff1b71a1fc3713c4754a13d5faccca52217f9c0cc8a93934339f5",
+        "cpt": "343dc84c4db5dd72997d180ccc89ed763403fca219de1f56596b1340fdd19f2f",
+        "input": {
+          "tick": 14637368113940,
+          "input_exit_tick": 14637368113940
+        },
+        "stores": {
+          "board.physmem.store0.pmem": "e764f3cec9f2dd6c9047ab3d1884f498ee682d81475ee6da7eabf8e04c591a35",
+          "board.physmem.store1.pmem": "30f12c20a02b099923b5ccef728c4eba022cf3cb9c5984d124435f4036e793e3"
+        }
+      },
+      "receipt": {
+        "kind": "sparse",
+        "arm": "O8",
+        "started": 1797835093.2086983,
+        "params": {
+          "SBFP": 0,
+          "DP": 0,
+          "DP_ON_PREFETCH_HIT": 0,
+          "DP_LATE_ORACLE": 0,
+          "MATRIX_L1_ORACLE": 0,
+          "L1_COMPRESSION": 0,
+          "DTLB_MSHRS": 8,
+          "STLB_MSHRS": 16,
+          "STLB_ORACLE": 1,
+          "EARLY_TRANSLATE": 1,
+          "PREDICTOR": "",
+          "SPP": 0,
+          "PLT": 0,
+          "MAX_PREFETCH_QUOTA": 16,
+          "THP": 1,
+          "PWQ": 4,
+          "MEASURE_VECTOR_BASE": "0000000000427000"
+        },
+        "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+        "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+        "checkpoint": "sparse-cp",
+        "layout": "641a017ca06ff1b71a1fc3713c4754a13d5faccca52217f9c0cc8a93934339f5",
+        "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+        "status": "exited",
+        "host_cpus": [
+          18
+        ],
+        "checkpoint_sha": "343dc84c4db5dd72997d180ccc89ed763403fca219de1f56596b1340fdd19f2f",
+        "ended": 1797835131.397459
+      },
+      "checked_outputs": 32768,
+      "audit": [
+        {
+          "retired": 81920,
+          "retired_translation_requests": 2703360,
+          "peak_queue": 13,
+          "max_computing": 3,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 173015040,
+          "cancelled": 261,
+          "remaining": 0
+        },
+        {
+          "retired": 163840,
+          "retired_translation_requests": 5406720,
+          "peak_queue": 13,
+          "max_computing": 3,
+          "native_translation_faults": 0,
+          "functional_data_bytes": 346030080,
+          "cancelled": 519,
+          "remaining": 0
+        }
+      ],
+      "pre_roi_history": [],
+      "roi_delta": {
+        "accepted": 82178,
+        "completed": 82178,
+        "retired": 81920,
+        "cancelled": 258,
+        "translated_operations": 81920,
+        "translation_requests": 2703360,
+        "retired_translation_requests": 2703360,
+        "cancelled_translation_requests": 0,
+        "cancelled_translated": 0,
+        "functional_data_bytes": 173015040,
+        "cancelled_functional_bytes": 0
+      },
+      "hashes": {
+        "config.ini": "fb47e350365c7cf5426da3494ec4a5e4c6aac56bdc5502447d1d6beebf38118d",
+        "fs-exit.json": "86b2d9df29b11bf3ae81f8301141e745a0b697c003f8d63b9aa426dba2da80b2",
+        "stats.txt": "281714b6e43ee5dc6581692a317bd50c6acc8b20dd602ea4a6f74ef0cd228f7f",
+        "board.pc.com_1.device": "f5a380de7aebd00ec9651e9eb39aad6c985239d4e63b04ac32825b4237cd2d27",
+        "pim-warmup.json": "9846c2d49d9b0b215b5cdd7ac30f6c0abeed3d1123987594d2ecec739b6d6295",
+        "pim-roi.json": "320911441e883645be9cb56205ac5f068c4d6330e2af36a6a7ceb7f768b5397f"
+      }
+    }
+  },
+  "rows": {
+    "B8": {
+      "cycles": 3636342,
+      "gain": 0.0,
+      "pwq_stall": 479355,
+      "pwq_full": 551971,
+      "stlb_full": 0,
+      "dtlb_full": 886239,
+      "matrix_miss": 40960,
+      "pim_miss": 40960,
+      "starts": 0,
+      "pure_peak": 0,
+      "pte_reads": 41706,
+      "late": 0
+    },
+    "O8": {
+      "cycles": 3118800,
+      "gain": 16.594267025779153,
+      "pwq_stall": 0,
+      "pwq_full": 0,
+      "stlb_full": 0,
+      "dtlb_full": 330883,
+      "matrix_miss": 40960,
+      "pim_miss": 40960,
+      "starts": 0,
+      "pure_peak": 0,
+      "pte_reads": 47,
+      "late": 0
+    }
+  },
+  "prior_failed_b8": {
+    "status": "failed",
+    "events": [
+      {
+        "name": "input_ready",
+        "tick": 14637368113940
+      },
+      {
+        "name": "o3_started",
+        "tick": 14637368113940
+      },
+      {
+        "name": "warmup_complete",
+        "tick": 14638449916090
+      },
+      {
+        "name": "measurement_complete",
+        "tick": 14639489909902
+      }
+    ],
+    "prior_stats": "2b7a94c0235e2f602ec5293c5db2f4feb2e44de1e6dece3df9698db4d1169aaa",
+    "pim_snapshots_identical": true
+  }
+}

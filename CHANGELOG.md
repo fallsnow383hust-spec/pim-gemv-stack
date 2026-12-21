@@ -4,7 +4,7 @@
 
 ## 2026-12-21 — 共享 48 项公平性对照、动态块稀疏 GEMV 与多右端项 BSR
 
-Qwen 共享 48 项的 H8 + DP 为 19,881,033 周期，较 16+32 项 PLT 少 6,943 周期。阻塞 PWQ16 + 共享 48 项为 20,067,472 周期。两个新负载按 B8/O8 独立门控。[设计与测量记录](docs/change-log/2026-12-21-gem5-fs-shared48-sparse.md)
+Qwen 共享 48 项 H8 + DP 与 PLT32 相差 0.035%。动态块稀疏 GEMV 上 H8 + DP 比四槽阻塞 DP 快 8.05%，SPP 比 H8 + DP 快 0.44%。BSR SpMM 的 O8 只提升 0.646%，按门槛停止。[设计与测量记录](docs/change-log/2026-12-21-gem5-fs-shared48-sparse.md)
 
 ## 2026-12-21 — Qwen 首行翻译缺失、四槽阻塞 DP 与文件 BSR 的 PLT32
 
