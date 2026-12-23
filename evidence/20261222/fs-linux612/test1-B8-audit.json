@@ -1,0 +1,32 @@
+{
+  "kind": "smoke",
+  "ticks": 11371360,
+  "operations": {
+    "retired": 1024,
+    "retired_translation_requests": 33792,
+    "native_translation_faults": 0,
+    "compute_before_accumulator_ready": 0
+  },
+  "disk": {
+    "dmaReadBytes": 0,
+    "dmaWriteBytes": 0,
+    "dmaReadTxs": 0,
+    "dmaWriteTxs": 0
+  },
+  "translation": {
+    "matrix_4k": 32768,
+    "matrix_2m": 0,
+    "matrix_other": 0,
+    "pim_stlb_oracle_hits": 0,
+    "pim_stlb_oracle_fallback": 0,
+    "pim_stlb_miss_groups": 0
+  },
+  "sha256": {
+    "stats.txt": "20dc7a1930602f1e21cc60ba7c7c31d6b683a89cc16570140f22c73b13921e25",
+    "fs-exit.json": "7f18f6d93e64e7600770d85a6d0ad462bde732142de355975ff574c800f47663",
+    "config.ini": "3193022a0adc1a1f53cb9909fceefab43b6d481f7d3526c14399e1fdc56ecb31",
+    "pim-roi.json": "0d7e54c90277699b1f46756b38c9706e31b9e2dac6554c88e3e3a2d6bdd95aa1",
+    "pim-warmup.json": "b15c5b183cbde8ab9d2df368e4f3a1d52a80a6b077f72278a704c5b61af9c89f"
+  },
+  "serial": "ZERO_MAJOR_FAULTS\nLINUX612_PIM_PASS outputs=256 passes=2"
+}

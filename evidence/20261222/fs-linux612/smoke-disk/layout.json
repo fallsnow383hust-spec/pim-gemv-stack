@@ -1,0 +1,16 @@
+{
+  "kind": "smoke",
+  "bytes": 2097152,
+  "offset": 81920,
+  "weights_sha": "7895af10a8832a21a63e901787f8bb46136a0f71ba0951a285384eca49077fd4",
+  "init_sha": "e06bebf4e5130da5d076b6530ceca1934a5b73666bf0e7af9759bb31649e3ec1",
+  "vector": "0000000000406000",
+  "sources": {
+    "smoke.c": "332d12096601151101ef39a2751a435ef25f0ed59afa08b49aa765ea197e02f5",
+    "guest.h": "d07ff54b13883eff25c05bc1704f481bc733a1e70a0d9ddc909afb66d3167193",
+    "gemv-fs.S": "1c8d573dada04c830d77cfd217f2793f0338c14029ea1eaa54d543228ea2c5b0"
+  },
+  "format": "ext4",
+  "disk_mtime": 1797927596300952597,
+  "disk_bytes": 17179869184
+}
