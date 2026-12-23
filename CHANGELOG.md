@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-12-23 — gem5 FS B8 Walker / PWQ / MSHR
+
+Mixtral 与 Qwen-32B 的末级等待分别占 96.75% 和 95.70% 的已占用槽周期。两组需求受阻时约 94.6% 的周期没有可观测推进。[配置与验证](docs/change-log/2026-12-23-gem5-fs-walker-obs.md)
+
 ## 2026-12-22 — gem5 FS Guest 升级到 Linux 6.12.123 LTS
 
 Linux 6.12.123-pim 已完成小样本启动、存档及恢复。2 MiB 文件仍为 512 个小页，完整 Mixtral 镜像未做性能测试。[配置与验证](docs/change-log/2026-12-22-gem5-fs-linux612.md)

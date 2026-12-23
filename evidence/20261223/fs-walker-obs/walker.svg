@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="530" viewBox="0 0 1060 530" role="img" aria-labelledby="title">
+<title id="title">Blocking B8 page walks on two single-layer workloads</title>
+<rect width="1060" height="530" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#152a40">
+<text x="30" y="38" font-size="26" font-weight="700" fill="#152a40">Where the four walk slots spend their time</text>
+<text x="30" y="66" font-size="16" font-weight="400" fill="#455c71">gem5 FS   /   B8   /   3.5 GHz   /   one measured decode token   /   local PIM operands</text>
+<text x="30" y="111" font-size="18" font-weight="700" fill="#152a40">A    Waiting on a leaf read</text>
+<text x="30" y="135" font-size="15" font-weight="400" fill="#152a40">Share of occupied slot-cycles</text>
+<text x="30" y="161" font-size="16" font-weight="600" fill="#152a40">Mixtral</text>
+<rect x="146" y="146" width="766.000" height="19" fill="#e9eef3"/>
+<rect x="146" y="146" width="741.083" height="19" fill="#10655f"/>
+<text x="930" y="162" font-size="18" font-weight="700" fill="#10655f">96.75%</text>
+<text x="30" y="192" font-size="16" font-weight="600" fill="#152a40">Qwen-32B</text>
+<rect x="146" y="177" width="766.000" height="19" fill="#e9eef3"/>
+<rect x="146" y="177" width="733.041" height="19" fill="#10655f"/>
+<text x="930" y="193" font-size="18" font-weight="700" fill="#10655f">95.70%</text>
+<text x="30" y="240" font-size="18" font-weight="700" fill="#152a40">B    Four leaf waits, no work</text>
+<text x="30" y="264" font-size="15" font-weight="400" fill="#152a40">Share of cycles with all slots full</text>
+<text x="30" y="290" font-size="16" font-weight="600" fill="#152a40">Mixtral</text>
+<rect x="146" y="275" width="766.000" height="19" fill="#e9eef3"/>
+<rect x="146" y="275" width="675.134" height="19" fill="#245296"/>
+<text x="930" y="291" font-size="18" font-weight="700" fill="#245296">88.14%</text>
+<text x="30" y="321" font-size="16" font-weight="600" fill="#152a40">Qwen-32B</text>
+<rect x="146" y="306" width="766.000" height="19" fill="#e9eef3"/>
+<rect x="146" y="306" width="629.518" height="19" fill="#245296"/>
+<text x="930" y="322" font-size="18" font-weight="700" fill="#245296">82.18%</text>
+<text x="30" y="369" font-size="18" font-weight="700" fill="#152a40">C    Demand stalled, L2 free > 4</text>
+<text x="30" y="393" font-size="15" font-weight="400" fill="#152a40">Share of all measured cycles</text>
+<text x="30" y="419" font-size="16" font-weight="600" fill="#152a40">Mixtral</text>
+<rect x="146" y="404" width="766.000" height="19" fill="#e9eef3"/>
+<rect x="146" y="404" width="140.093" height="19" fill="#a5481d"/>
+<text x="930" y="420" font-size="18" font-weight="700" fill="#a5481d">18.29%</text>
+<text x="30" y="450" font-size="16" font-weight="600" fill="#152a40">Qwen-32B</text>
+<rect x="146" y="435" width="766.000" height="19" fill="#e9eef3"/>
+<rect x="146" y="435" width="95.143" height="19" fill="#a5481d"/>
+<text x="930" y="451" font-size="18" font-weight="700" fill="#a5481d">12.42%</text>
+<rect x="30" y="462" width="1000.000" height="1" fill="#c9d4df"/>
+<text x="30" y="487" font-size="15" font-weight="400" fill="#152a40">Work includes PWC lookup, walk start, issue attempt or response decode. Panel C tests free L2 MSHRs.</text>
+<text x="30" y="511" font-size="15" font-weight="400" fill="#152a40">All bars span 0 to 100%. Denominators differ across panels. A free entry does not guarantee issue bandwidth.</text>
+</g></svg>

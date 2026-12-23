@@ -1,0 +1,26 @@
+{
+  "variant": "obs",
+  "parent_elf_sha256": "9860edba2e641b8b4230e6d7b424ad740766e5692b8f8cdc0e75f6b37e70a0a5",
+  "started": 1798020618.3622134,
+  "status": "failed",
+  "source_sha256": {
+    "arch/x86/pagetable_walker.cc": "c0e1440b7ae1365d8ee8d68d3616e126a6097d22c0b5ef4f0fcb8cefa4b7100b",
+    "arch/x86/pagetable_walker.hh": "025aa5c786b9e86e4d07825b077265b2d902f008272991530ee90d4614306060",
+    "arch/x86/tlb.cc": "822403c6fe2601d16867403588a8a0b81d47d32d37d4f3dedb0a248557a0163d",
+    "cpu/o3/iew.cc": "cb9da9d12be8732d01cdb239388cdcb50daf36aee699ff82e816a4953f9c4eb4",
+    "mem/cache/cache.cc": "aebc61053567fa1bbf7cd9788606a96b94252f4a1c0e77d819a6adb233bd5d61",
+    "mem/fs_pte_line.hh": "428bf85608569846d8d55d362102c4005588137ae029c35f2e4e662a6b1ca712",
+    "mem/mem_ctrl.cc": "352c4440c93b56300de07368134ad7f589617fd6018ddb3c47ad05177b97c125",
+    "obs.hh": "fb668bd024730b180c12cff5ded566d9f0dff6c41d5799dbb0d5dc2a7f4c3df3",
+    "pim/fs_prefetch_measurement.hh": "0d2d7be164ce766e542b1c39c4cbddd9ed50483e9d5350eafac2d7a4fbbbed04",
+    "pim/pim_engine.cc": "8e3a28d8a6ba157e08f1373ece7c8623f520420482afa2604bb6be2229abbcb8",
+    "pim/pim_engine.hh": "1c2b2fa34c6293c7251cdd41a9d6fb082efdde7a52dce186a7c4f3bbe6e8d0c3",
+    "pim/pim_inst.cc": "d771c653f76044c5c7b6dfd41dcbb4f8a69106840eec7250a941deaf8982300d",
+    "pim/pim_inst.hh": "cff70b1bd37c4eb5ef342d86375ba64abacbbdac419f25a72e63869eff74c1b8",
+    "pim/pim_o3.cc": "9c6cc094922e26464bff06028d36f4117fc21be220bc24049c79d42b67d43c3b",
+    "pim/pim_o3.hh": "88314d49fd126811fe4c2a7181bc1decd3ec573b8e8328ce7ba709c1f9703bc1",
+    "pim/tlb_pim_predictors.hh": "df3c1f19425e10b6d59bea0d5f8133861e56f31a74b5ae04a3f20e89b588bd48"
+  },
+  "error": "ValueError('not enough values to unpack (expected 1, got 0)')",
+  "ended": 1798020628.3820093
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "qwen",
+  "arm": "B8",
+  "cpu": 18,
+  "params": {
+    "SBFP": 0,
+    "DP": 0,
+    "DP_ON_PREFETCH_HIT": 0,
+    "DP_LATE_ORACLE": 0,
+    "MATRIX_L1_ORACLE": 0,
+    "L1_COMPRESSION": 0,
+    "DTLB_MSHRS": 8,
+    "STLB_MSHRS": 16,
+    "STLB_ORACLE": 0,
+    "EARLY_TRANSLATE": 1,
+    "SPP": 0,
+    "PLT": 0,
+    "MAX_PREFETCH_QUOTA": 16,
+    "THP": 1,
+    "PWQ": 4,
+    "MEASURE_VECTOR_BASE": "0000000000404000"
+  },
+  "checkpoint": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+  "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+  "boot": "15e0e0df96b6bccf45d5a1db3520f9f318f706fb407898b86139782d56d4a158",
+  "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+  "elf": "715ab5b4b82ec14abc4f02cf15789ae700211850e8d7f9e7789a0e877505de21",
+  "reference_elf": "c0cd9c06d00c6d043ffd94d47dc8e59178c6b94f6b958c6ea9372204e37a0865",
+  "started": 1798021058.538009,
+  "status": "verified",
+  "ended": 1798021273.610818
+}

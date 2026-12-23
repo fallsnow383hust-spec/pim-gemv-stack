@@ -1,0 +1,46 @@
+{
+  "receipt": {
+    "kind": "moe",
+    "arm": "B8",
+    "started": 1797853268.1622772,
+    "params": {
+      "SBFP": 0,
+      "DP": 0,
+      "DP_ON_PREFETCH_HIT": 0,
+      "DP_LATE_ORACLE": 0,
+      "MATRIX_L1_ORACLE": 0,
+      "L1_COMPRESSION": 0,
+      "DTLB_MSHRS": 8,
+      "STLB_MSHRS": 16,
+      "STLB_ORACLE": 0,
+      "EARLY_TRANSLATE": 1,
+      "PREDICTOR": "",
+      "SPP": 0,
+      "PLT": 0,
+      "MAX_PREFETCH_QUOTA": 16,
+      "THP": 1,
+      "PWQ": 4,
+      "MEASURE_VECTOR_BASE": "000000000043f000"
+    },
+    "elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+    "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+    "checkpoint": "moe-cp",
+    "layout": "8b8a7d9cf86f5ce5272f8369f75d0f10182e0f556e32d1832a20ca1581f80796",
+    "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+    "status": "exited",
+    "host_cpus": [
+      16
+    ],
+    "checkpoint_sha": "017b408bb91be9096fccbc917fc741b8ef22355f94fa881b0ce426d7cf60cfc3",
+    "ended": 1797853439.8169901
+  },
+  "reference_sha": {
+    "board.pc.com_1.device": "fc13219b18b107a76e13512d65ee3a9e0a2a9d8b1fcdeee116cd363e7c098280",
+    "config.ini": "72997c4f51ca07e68be123d9fc5e6d905c20076b40d5d07a75e9439bd5dc327b",
+    "fs-events.json": "8205a3edec37625e04066c39d37f97a0d3958f8cb18ac9537d9fbcf94f02c0ce",
+    "pim-roi.json": "40a93aeb93b087732d75a6ec49360086fb5e17d21362eb550972e766cc8042a3",
+    "pim-warmup.json": "67b7e6feb5badb30ea708abdfd441297b72184a67dabc6aba133a5a39795e451",
+    "stats.txt": "25ad3367bc6305a50f09e83b335366cfd01267a7c1e6f6f7f9cc69399cf8d0b9"
+  },
+  "observed_config": "5ef851b7b22a9b0c8b6690ac9ff260392166bab23042e8fb9e62359ea3ec34ef"
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "smoke",
+  "arm": "B8",
+  "cpu": 16,
+  "params": {
+    "SBFP": 0,
+    "DP": 0,
+    "DP_ON_PREFETCH_HIT": 0,
+    "DP_LATE_ORACLE": 0,
+    "MATRIX_L1_ORACLE": 0,
+    "L1_COMPRESSION": 0,
+    "DTLB_MSHRS": 8,
+    "STLB_MSHRS": 16,
+    "STLB_ORACLE": 0,
+    "EARLY_TRANSLATE": 1,
+    "PREDICTOR": "",
+    "SPP": 0,
+    "PLT": 0,
+    "MAX_PREFETCH_QUOTA": 16,
+    "THP": 1,
+    "PWQ": 4,
+    "MEASURE_VECTOR_BASE": "0000000000406000"
+  },
+  "checkpoint": "bc6948fac4d0b0c510be348cdb4654a0367f84694cf281750ff4b586c98fa56a",
+  "kernel": "8e5b8e217f1c2fec380de64e1586adf802aa3f937c43407584b11086f7336d57",
+  "boot": "56b82f94f0740ebba704c9419467cc5fe6d757bf6cd0b51f2acd1bc9d9fa8d7c",
+  "layout": "ba25ab23cda53a6f40b16062cece3304ef3e0f7e556ddae7714c16527baff93e",
+  "elf": "715ab5b4b82ec14abc4f02cf15789ae700211850e8d7f9e7789a0e877505de21",
+  "reference_elf": "077b498bc2166e932c9267baf1d82273f458cd4c98f1c777b0e85dfd14811b18",
+  "started": 1798020788.2466598,
+  "status": "verified",
+  "ended": 1798020797.2728398
+}
