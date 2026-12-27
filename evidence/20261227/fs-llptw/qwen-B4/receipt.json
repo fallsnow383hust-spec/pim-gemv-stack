@@ -1,0 +1,35 @@
+{
+  "kind": "qwen",
+  "arm": "B4",
+  "params": {
+    "SBFP": 0,
+    "DP": 0,
+    "DP_ON_PREFETCH_HIT": 0,
+    "DP_LATE_ORACLE": 0,
+    "MATRIX_L1_ORACLE": 0,
+    "L1_COMPRESSION": 0,
+    "DTLB_MSHRS": 8,
+    "STLB_MSHRS": 16,
+    "STLB_ORACLE": 0,
+    "EARLY_TRANSLATE": 1,
+    "SPP": 0,
+    "PLT": 0,
+    "MAX_PREFETCH_QUOTA": 16,
+    "THP": 1,
+    "PWQ": 4,
+    "MEASURE_VECTOR_BASE": "0000000000404000",
+    "PREDICTOR": "dp",
+    "LLPTW": 16
+  },
+  "checkpoint_sha": "726b76057d4f13e2a03c1b3367a91b24f5625ebb3091df414c92468e1d063f3c",
+  "kernel": "da3d5e7dbf696b977f635d1123e06b324af873183d90111101ced005dc64e174",
+  "boot": "474e1d192e79478db4bb7ef5715355b75830da345d51fc5426a911e4a0757991",
+  "layout": "626b449e1396f303a0448453011f8da705d39ac263448485a1eeb8bd2403d91d",
+  "elf": "e8f60c3cf3da069b4e8a28a812738d107e75117a00cd0da652539127087b59c5",
+  "started": 1798347665.009606,
+  "status": "verified",
+  "host_cpus": [
+    16
+  ],
+  "ended": 1798347874.0764778
+}
