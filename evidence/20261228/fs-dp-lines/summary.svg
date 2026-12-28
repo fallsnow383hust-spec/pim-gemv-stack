@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" width="1040" height="490" role="img" aria-label="Qwen DP miss attribution and leaf line distribution"><rect width="1040" height="490" fill="#f8fafb"/><g font-family="Arial, sans-serif" fill="#142a3e">
+<text x="32" y="39" font-size="23" text-anchor="start" font-weight="700" fill="#142a3e">Qwen-32B   /   H8 + DP</text>
+<text x="1007" y="39" font-size="15" text-anchor="end" font-weight="400" fill="#496275">3.5 GHz     •     8 / 16 / 4     •     Full first layer</text>
+<rect x="32" y="58" width="976.00" height="1.00" fill="#b6c8d2" rx="2"/>
+<text x="32" y="97" font-size="20" text-anchor="start" font-weight="700" fill="#142a3e">16,916 unmerged misses at m &gt; 0</text>
+<text x="548" y="97" font-size="19" text-anchor="start" font-weight="700" fill="#142a3e">Distinct physical PTE lines at full occupancy</text>
+<text x="32" y="125" font-size="15" text-anchor="start" font-weight="400" fill="#496275">Mutually exclusive event histories</text>
+<text x="548" y="125" font-size="15" text-anchor="start" font-weight="400" fill="#496275">873,974 cycles   /   16 active slots</text>
+<text x="32" y="163" font-size="16" text-anchor="start" font-weight="400" fill="#142a3e">Queued or blocked before launch</text>
+<text x="481" y="163" font-size="16" text-anchor="end" font-weight="700" fill="#086b68">10,433   61.68%</text>
+<rect x="32" y="173" width="449.00" height="13.00" fill="#e0e9ed" rx="2"/>
+<rect x="32" y="173" width="276.92" height="13.00" fill="#086b68" rx="2"/>
+<text x="32" y="230" font-size="16" text-anchor="start" font-weight="400" fill="#142a3e">Unused prefetch evicted</text>
+<text x="481" y="230" font-size="16" text-anchor="end" font-weight="700" fill="#245996">4,568   27.00%</text>
+<rect x="32" y="240" width="449.00" height="13.00" fill="#e0e9ed" rx="2"/>
+<rect x="32" y="240" width="121.25" height="13.00" fill="#245996" rx="2"/>
+<text x="32" y="297" font-size="16" text-anchor="start" font-weight="400" fill="#142a3e">Demand already visible</text>
+<text x="481" y="297" font-size="16" text-anchor="end" font-weight="700" fill="#ad5923">1,595   9.43%</text>
+<rect x="32" y="307" width="449.00" height="13.00" fill="#e0e9ed" rx="2"/>
+<rect x="32" y="307" width="42.34" height="13.00" fill="#ad5923" rx="2"/>
+<text x="32" y="364" font-size="16" text-anchor="start" font-weight="400" fill="#142a3e">Other histories</text>
+<text x="481" y="364" font-size="16" text-anchor="end" font-weight="700" fill="#617584">320   1.89%</text>
+<rect x="32" y="374" width="449.00" height="13.00" fill="#e0e9ed" rx="2"/>
+<rect x="32" y="374" width="8.49" height="13.00" fill="#617584" rx="2"/>
+<rect x="581" y="381.0" width="426.00" height="1.00" fill="#ccd8e0" rx="2"/>
+<text x="575" y="386.0" font-size="12" text-anchor="end" font-weight="400" fill="#496275">0%</text>
+<rect x="581" y="309.0" width="426.00" height="1.00" fill="#ccd8e0" rx="2"/>
+<text x="575" y="314.0" font-size="12" text-anchor="end" font-weight="400" fill="#496275">20%</text>
+<rect x="581" y="237.0" width="426.00" height="1.00" fill="#ccd8e0" rx="2"/>
+<text x="575" y="242.0" font-size="12" text-anchor="end" font-weight="400" fill="#496275">40%</text>
+<rect x="581" y="165.0" width="426.00" height="1.00" fill="#ccd8e0" rx="2"/>
+<text x="575" y="170.0" font-size="12" text-anchor="end" font-weight="400" fill="#496275">60%</text>
+<text x="594.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">1</text>
+<rect x="610.5" y="380.99917617686566" width="19.00" height="0.00" fill="#245996" rx="2"/>
+<text x="620.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">2</text>
+<rect x="637.0" y="380.9917617686567" width="19.00" height="0.01" fill="#245996" rx="2"/>
+<text x="647.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">3</text>
+<rect x="663.5" y="376.5703030067256" width="19.00" height="4.43" fill="#245996" rx="2"/>
+<text x="673.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">4</text>
+<rect x="690.0" y="163.78749711089802" width="19.00" height="217.21" fill="#086b68" rx="2"/>
+<text x="700.0" y="154.78749711089802" font-size="13" text-anchor="middle" font-weight="700" fill="#086b68">60.3%</text>
+<text x="700.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">5</text>
+<rect x="716.5" y="357.12272218624355" width="19.00" height="23.88" fill="#245996" rx="2"/>
+<text x="726.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">6</text>
+<rect x="743.0" y="367.37437726980437" width="19.00" height="13.63" fill="#245996" rx="2"/>
+<text x="753.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">7</text>
+<rect x="769.5" y="372.6283093089726" width="19.00" height="8.37" fill="#245996" rx="2"/>
+<text x="779.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">8</text>
+<rect x="796.0" y="375.08165460299733" width="19.00" height="5.92" fill="#245996" rx="2"/>
+<text x="806.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">9</text>
+<rect x="822.5" y="341.47255410344013" width="19.00" height="39.53" fill="#245996" rx="2"/>
+<text x="832.5" y="332.47255410344013" font-size="13" text-anchor="middle" font-weight="700" fill="#245996">11.0%</text>
+<text x="832.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">10</text>
+<rect x="849.0" y="378.551185733214" width="19.00" height="2.45" fill="#245996" rx="2"/>
+<text x="859.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">11</text>
+<rect x="875.5" y="380.9851711835821" width="19.00" height="0.01" fill="#245996" rx="2"/>
+<text x="885.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">12</text>
+<rect x="902.0" y="380.50611803097115" width="19.00" height="0.49" fill="#245996" rx="2"/>
+<text x="912.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">13</text>
+<rect x="928.5" y="380.6449322291052" width="19.00" height="0.36" fill="#245996" rx="2"/>
+<text x="938.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">14</text>
+<rect x="955.0" y="380.73678850858266" width="19.00" height="0.26" fill="#245996" rx="2"/>
+<text x="965.0" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">15</text>
+<rect x="981.5" y="337.54744877994085" width="19.00" height="43.45" fill="#617584" rx="2"/>
+<text x="991.5" y="328.54744877994085" font-size="13" text-anchor="middle" font-weight="700" fill="#617584">12.1%</text>
+<text x="991.5" y="402" font-size="13" text-anchor="middle" font-weight="400" fill="#142a3e">16</text>
+<text x="548" y="448" font-size="17" text-anchor="start" font-weight="700" fill="#086b68">Mean 7.21 lines     /     54.94% redundant slots</text>
+<text x="32" y="448" font-size="15" text-anchor="start" font-weight="400" fill="#496275">205 misses had no prior ROI proposal for the VPN.</text>
+</g></svg>
