@@ -1,0 +1,484 @@
+--- a/src/arch/x86/pagetable_walker.cc
++++ b/src/arch/x86/pagetable_walker.cc
+@@ -56,6 +56,7 @@
+ #include <deque>
+ #include <memory>
+ #include <optional>
++#include <set>
+ #include <tuple>
+ 
+ #include "arch/x86/faults.hh"
+@@ -84,6 +85,11 @@
+ namespace
+ {
+ 
++
++Walker *softEndpoint = nullptr;
++bool softBusy = false;
++unsigned softPending = 0;
++
+ // Only the first demand lookup of a group can train DP. Classify before
+ // consuming the prefetch marker. A retry can find a newly filled line.
+ constexpr bool
+@@ -318,6 +324,121 @@
+     };
+ 
+     enum class Target { Pwq, StlbMshr, Plt };
++
++    struct PtBase {
++        Key region;
++        Addr base;
++    };
++    std::list<PtBase> ptBases;
++    std::deque<Addr> recentLines;
++    std::optional<Addr> pendingSoft;
++    unsigned ptCapacity = 0, water = 16, filterSize = 4;
++    unsigned ideal = 0;
++    // Oracle bookkeeping ONLY. A qualifying proposal grants one future
++    // leaf read of this exact VPN, never a different sibling on its line.
++    using Identity = std::tuple<uint64_t,ContextID,Addr,bool,Addr>;
++    std::set<Identity> predicted;
++    Identity identity(const Key &k) const {
++        return {k.epoch,k.context,k.cr3,k.nx,k.vpn};
++    }
++    bool idealTarget(const Key &k) const {
++        return ideal == 3 || (ideal && predicted.count(identity(k)));
++    }
++
++    void learnBase(const Key &k, Addr base)
++    {
++        if (!ptCapacity || k.epoch != epoch)
++            return;
++        const auto region = hugeKey(k);
++        ptBases.remove_if([&](const PtBase &x){return x.region == region;});
++        if (ptBases.size() == ptCapacity)
++            ptBases.pop_back();
++        ptBases.push_front({region, base});
++    }
++
++    // Called only in stepAlternative after the existing duplicate checks.
++    // Occupancy includes demand and speculative slots. A blocked full queue
++    // is also eligible. No FIFO filter lookup on normal full translations.
++    bool bypass(const Key &k)
++    {
++        if (ideal == 2 || ideal == 3) {
++            if (ideal == 2) {
++                ++stats.bp_oracle_candidates;
++                predicted.insert(identity(k));
++            }
++            return false;
++        }
++        if (!ptCapacity)
++            return false;
++        const unsigned occupied = std::count_if(misses.begin(), misses.end(),
++            [](const auto &m){ return m.phase != Phase::Empty; });
++        if (!ideal && occupied < water && predictedWalks.size() < SppQueueSize)
++            return false;
++        ++stats.bp_probes;
++        if (!ideal && occupied < water)
++            ++stats.bp_queue_trigger;
++        const auto region = hugeKey(k);
++        auto it = std::find_if(ptBases.begin(), ptBases.end(),
++            [&](const PtBase &x){return x.region == region;});
++        if (it == ptBases.end()) {
++            ++stats.bp_miss;
++            return false;
++        }
++        const Addr pa = (it->base | ((k.vpn & 511) << 3)) & ~Addr(63);
++        ptBases.splice(ptBases.begin(), ptBases, it);
++        if (!walker.sys->isMemAddr(pa) || !walker.sys->isMemAddr(pa+63)) {
++            ++stats.bp_badaddr;
++            return false;
++        }
++        if (ideal == 1) {
++            ++stats.bp_oracle_candidates;
++            predicted.insert(identity(k));
++            return false;
++        }
++        ++stats.bp_consumed;
++        if (std::find(recentLines.begin(), recentLines.end(), pa)
++                != recentLines.end()) {
++            ++stats.bp_filtered;
++            return true;
++        }
++        panic_if(pendingSoft, "More than one DP candidate per edge");
++        pendingSoft = pa;
++        return true;
++    }
++
++    // Same-edge staging to give the ordinary walker first use of the xbar.
++    // Never retain a refused packet. A gem5 retry notification only opens
++    // the auxiliary port for a different future candidate.
++    void sendSoft()
++    {
++        if (!pendingSoft)
++            return;
++        const auto pa = *pendingSoft;
++        pendingSoft.reset();
++        panic_if(!softEndpoint, "Missing isolated L2 prefetch endpoint");
++        if (softBusy || requestBlocked) {
++            ++stats.bp_busy;
++            return;
++        }
++        auto req = std::make_shared<Request>(pa, 64, Request::PHYSICAL,
++                                            softEndpoint->requestorId);
++        auto pkt = std::make_unique<Packet>(req, MemCmd::SoftPFReq);
++        pkt->allocate();
++        if (!softEndpoint->port.sendTimingReq(pkt.get())) {
++            softBusy = true;
++            ++stats.bp_rejected;
++            return;
++        }
++        pkt.release();
++        ++softPending;
++        ++stats.bp_sent;
++        if (filterSize) {
++            if (recentLines.size() == filterSize)
++                recentLines.pop_front();
++            recentLines.push_back(pa);
++        }
++    }
++
+     struct ReturnTag : public FsPteLine
+     {
+         Target target;
+@@ -337,6 +458,21 @@
+ 
+     struct Stats : public statistics::Group
+     {
++        statistics::Scalar bp_probes;
++        statistics::Scalar bp_miss;
++        statistics::Scalar bp_queue_trigger;
++        statistics::Scalar bp_badaddr;
++        statistics::Scalar bp_consumed;
++        statistics::Scalar bp_filtered;
++        statistics::Scalar bp_busy;
++        statistics::Scalar bp_rejected;
++        statistics::Scalar bp_sent;
++        statistics::Scalar bp_ideal;
++        statistics::Scalar bp_ideal_return;
++        statistics::Scalar bp_ideal_snoop;
++        statistics::Scalar bp_oracle_candidates;
++        statistics::Scalar bp_ideal_spec;
++        statistics::Scalar bp_ideal_demand;
+         statistics::Scalar sampled_cycles;
+         statistics::Scalar m_gt_zero_stlb_lookups;
+         statistics::Scalar m_gt_zero_stlb_misses;
+@@ -516,6 +652,21 @@
+ 
+         Stats(statistics::Group *parent)
+             : statistics::Group(parent),
++              ADD_STAT(bp_probes, statistics::units::Count::get(), "bp_probes"),
++              ADD_STAT(bp_miss, statistics::units::Count::get(), "bp_miss"),
++              ADD_STAT(bp_queue_trigger, statistics::units::Count::get(), "bp_queue_trigger"),
++              ADD_STAT(bp_badaddr, statistics::units::Count::get(), "bp_badaddr"),
++              ADD_STAT(bp_consumed, statistics::units::Count::get(), "bp_consumed"),
++              ADD_STAT(bp_filtered, statistics::units::Count::get(), "bp_filtered"),
++              ADD_STAT(bp_busy, statistics::units::Count::get(), "bp_busy"),
++              ADD_STAT(bp_rejected, statistics::units::Count::get(), "bp_rejected"),
++              ADD_STAT(bp_sent, statistics::units::Count::get(), "bp_sent"),
++              ADD_STAT(bp_ideal, statistics::units::Count::get(), "bp_ideal"),
++              ADD_STAT(bp_ideal_return, statistics::units::Count::get(), "bp_ideal_return"),
++              ADD_STAT(bp_ideal_snoop, statistics::units::Count::get(), "bp_ideal_snoop"),
++              ADD_STAT(bp_oracle_candidates, statistics::units::Count::get(), "bp_oracle_candidates"),
++              ADD_STAT(bp_ideal_spec, statistics::units::Count::get(), "bp_ideal_spec"),
++              ADD_STAT(bp_ideal_demand, statistics::units::Count::get(), "bp_ideal_demand"),
+               ADD_STAT(sampled_cycles, statistics::units::Count::get(),
+                        "Cycles with work in the shared translation pipeline"),
+               ADD_STAT(m_gt_zero_stlb_lookups, statistics::units::Count::get(),
+@@ -1117,6 +1268,9 @@
+                     return q.key == target;
+                 })) {
+             ++stats.spp_redundant;
++        } else if (bypass(target)) {
++            // Consume once, including FIFO duplicate and busy drops.
++            return;
+         } else if (predictedWalks.size() == SppQueueSize) {
+             ++stats.spp_queue_full;
+             predictor.reject();
+@@ -2015,6 +2169,7 @@
+     void complete(unsigned miss, const TlbEntry *entry, bool cleanRo = false)
+     {
+         auto &m = misses[miss];
++        if (ideal) predicted.erase(identity(m.key));
+         const bool valid = current(miss);
+         const bool prefetched = m.prefetchContext;
+         const auto early = m.earlyPage;
+@@ -2198,6 +2353,8 @@
+             set.splice(set.begin(), set, hit);
+             break;
+         }
++        if (w.level == 3 && !w.uncacheable && w.upper.user)
++            learnBase(m.key, base);
+         w.next = base + 8 * index(m.key, w.level);
+         m.phase = Phase::Walking;
+         ++stats.walk_starts;
+@@ -2334,6 +2491,8 @@
+         auto *tag = transfer ?
+             new ReturnTag(target, w.miss, m.generation) :
+             new ReturnTag(Target::Pwq, slot, w.generation);
++        tag->idealLeaf = leaf && idealTarget(m.key) && !w.uncacheable &&
++            walker.sys->isMemAddr(w.next);
+         tag->capture = leaf && !w.uncacheable && sbfp && m.userData;
+         pkt->pushSenderState(tag);
+         if (!walker.port.sendTimingReq(pkt)) {
+@@ -2344,6 +2503,15 @@
+                 ++stats.leaf_handoff_retries;
+             return false;
+         }
++        if (tag->idealLeaf) {
++            ++stats.bp_ideal;
++            if (m.prefetchContext && !hasWaiter(w.miss))
++                ++stats.bp_ideal_spec;
++            else
++                ++stats.bp_ideal_demand;
++        }
++        if (leaf && ideal)
++            predicted.erase(identity(m.key));
+         w.packet.release();
+         if (read)
+             ++stats.pte_reads;
+@@ -2632,6 +2800,8 @@
+             return;
+         }
+         const Addr base = mbits(pte, 51, 12);
++        if (w.level == 2 && !pte.ps && !w.uncacheable && w.upper.user)
++            learnBase(k, base);
+         if (pte.a) {
+             remember(w, k, w.level, base);
+         } else {
+@@ -2806,6 +2976,7 @@
+         queryStlb();
+         allocate();
+         issue();
++        sendSoft();
+         sample();
+         if (!idle()) {
+             wake();
+@@ -2851,6 +3022,22 @@
+           stats(&walker),
+           tickEvent([this] { tick(); }, walker.name())
+     {
++
++        auto option = [](const char *key) {
++            const char *v = std::getenv(key);
++            return v ? std::atoi(v) : 0;
++        };
++        ptCapacity = option("PIM_FS_BP_SIZE");
++        water = option("PIM_FS_BP_W");
++        filterSize = option("PIM_FS_BP_FIFO");
++        ideal = option("PIM_FS_BP_IDEAL");
++        fatal_if(!handoff || plt || stlbSlots != 16 || walks.size()!=4 ||
++                 predictor.kind()!=Alternative::Distance || sbfp ||
++                 ideal > 3 || (ideal == 1 && ptCapacity != 8) ||
++                 (ideal > 1 && ptCapacity) ||
++                 (ptCapacity && ptCapacity!=2 && ptCapacity!=8) ||
++                 (water!=12 && water!=16 && !(water==1 && std::getenv("PIM_FS_BP_CHECK"))) || (filterSize && filterSize!=4),
++                 "Expected H8 DP bypass test");
+         const bool shared48 = stlbSlots == 48 && !plt && hugeEnabled &&
+             predictor.kind() == Alternative::Distance && maxPrefetchQuota == 48 &&
+             ((handoff && walks.size() == 4) || (!handoff && walks.size() == 16));
+@@ -2914,9 +3101,21 @@
+         wake();
+     }
+ 
+-    void invalidate()
++    void invalidate(std::optional<Addr> page = std::nullopt)
+     {
+         ++epoch;
++        if (page) {
++            ptBases.remove_if([&](const auto &b) {
++                return (b.region.vpn >> 9) == (*page >> 21);
++            });
++            for (auto &b : ptBases)
++                b.region.epoch = epoch;
++        } else {
++            ptBases.clear();
++        }
++        predicted.clear();
++        recentLines.clear();
++        pendingSoft.reset();
+         if (plt)
+             cancelStalePlt();
+         for (auto &line : stlb)
+@@ -2951,6 +3150,14 @@
+             return false;
+         }
+         const auto *tag = dynamic_cast<ReturnTag *>(pkt->senderState);
++        if (tag && tag->idealLeaf) {
++            panic_if(pkt->isError(), "Invalid ideal leaf read");
++            if (!tag->idealServed) {
++                panic_if(!pkt->cacheResponding(), "No L2 or coherent supplier: %s", pkt->print());
++                ++stats.bp_ideal_snoop;
++            }
++            ++stats.bp_ideal_return;
++        }
+         panic_if(!tag, "Missing research PTE response tag");
+         if (tag->target != Target::Pwq) {
+             panic_if((tag->target == Target::Plt) != isPlt(tag->id),
+@@ -2988,6 +3195,10 @@
+       numSquashable(params.num_squash_per_cycle),
+       startWalkWrapperEvent([this] { startWalkWrapper(); }, name())
+ {
++    if (name().find(".pt_base_pf") != std::string::npos) {
++        fatal_if(softEndpoint || params.pwq_entries, "Bad auxiliary port");
++        softEndpoint = this;
++    }
+     if (params.pwq_entries)
+         research = std::make_unique<Research>(*this, params);
+     fatal_if(params.enable_leaf_handoff && !research,
+@@ -3018,9 +3229,18 @@
+         research->invalidate();
+ }
+ 
++void
++Walker::invalidateResearchPage(Addr va)
++{
++    if (research)
++        research->invalidate(va);
++}
++
+ DrainState
+ Walker::drain()
+ {
++    if (this == softEndpoint && (softBusy || softPending))
++        return DrainState::Draining;
+     return research && !research->idle() ? DrainState::Draining :
+         DrainState::Drained;
+ }
+@@ -3067,6 +3287,15 @@
+ bool
+ Walker::recvTimingResp(PacketPtr pkt)
+ {
++    if (this == softEndpoint) {
++        panic_if(!softPending || pkt->isError() ||
++                 pkt->cmd != MemCmd::SoftPFResp, "Invalid SoftPF response");
++        --softPending;
++        delete pkt;
++        if (!softBusy && !softPending && drainState()==DrainState::Draining)
++            signalDrainDone();
++        return true;
++    }
+     if (research)
+         return research->receive(pkt);
+     WalkerSenderState * senderState =
+@@ -3103,6 +3332,13 @@
+ void
+ Walker::recvReqRetry()
+ {
++    if (this == softEndpoint) {
++        panic_if(!softBusy, "Unexpected prefetch retry notification");
++        softBusy = false;
++        if (!softPending && drainState()==DrainState::Draining)
++            signalDrainDone();
++        return;
++    }
+     if (research) {
+         research->retry();
+         return;
+--- a/src/arch/x86/tlb.cc
++++ b/src/arch/x86/tlb.cc
+@@ -217,7 +217,7 @@
+ TLB::demapPage(Addr va, uint64_t asn)
+ {
+     if (researchWalker)
+-        researchWalker->invalidateResearch();
++        researchWalker->invalidateResearchPage(va);
+     TlbEntry *entry = trie.lookup(va);
+     if (entry) {
+         trie.remove(entry->trieHandle);
+--- a/src/arch/x86/pagetable_walker.hh
++++ b/src/arch/x86/pagetable_walker.hh
+@@ -175,6 +175,7 @@
+         void countMatrixPage(BaseMMU::Translation *translation,
+                              unsigned logBytes);
+         void invalidateResearch();
++        void invalidateResearchPage(Addr va);
+         DrainState drain() override;
+         Port &getPort(const std::string &if_name,
+                       PortID idx=InvalidPortID) override;
+--- a/src/mem/fs_pte_line.hh
++++ b/src/mem/fs_pte_line.hh
+@@ -14,6 +14,7 @@
+ // cache, without creating another timed request or widening the demand reply.
+ struct FsPteLine : public Packet::SenderState
+ {
++    bool idealLeaf = false, idealServed = false;
+     bool capture = false;
+     bool captured = false;
+     std::array<uint8_t, 64> bytes{};
+--- a/src/mem/cache/cache.cc
++++ b/src/mem/cache/cache.cc
+@@ -192,6 +192,28 @@
+         return false;
+     }
+ 
++
++    // Ideal leaf hits traverse the real timing crossbar and response port.
++    // A functional read supplies coherent bytes only. No physical L2
++    // allocation or downstream timing miss for this counterfactual.
++    if (pkt->cmd == MemCmd::ReadReq && pkt->getSize() == 8) {
++        auto *tag = pkt->findNextSenderState<FsPteLine>();
++        if (tag && tag->idealLeaf) {
++            panic_if(name() != "board.cache_hierarchy.l2" ||
++                     tag->idealServed, "Unexpected ideal leaf route");
++            Packet probe(pkt->req, MemCmd::ReadReq);
++            probe.allocate();
++            functionalAccess(&probe, true);
++            panic_if(!probe.isResponse() || probe.isError(), "Ideal PTE read failed");
++            pkt->setData(probe.getConstPtr<uint8_t>());
++            tag->idealServed = true;
++            blk = nullptr;
++            lat = ticksToCycles(pkt->headerDelay) + (sequentialAccess ?
++                lookupLatency + dataLatency : std::max(lookupLatency, dataLatency));
++            incHitCount(pkt);
++            return true;
++        }
++    }
+     return BaseCache::access(pkt, blk, lat, writebacks);
+ }
+ 
+--- a/src/pim/pim_engine.cc
++++ b/src/pim/pim_engine.cc
+@@ -5,6 +5,7 @@
+ #include <cstring>
+ #include <cstdlib>
+ #include <fstream>
++#include <map>
+ #include <set>
+ #include "base/logging.hh"
+ #include "mem/packet_access.hh"
+@@ -18,6 +19,10 @@
+ #include "arch/x86/regs/segment.hh"
+ 
+ namespace gem5::pim {
++namespace {
++const char *const checkPath = std::getenv("PIM_FS_BP_CHECK");
++std::map<uint64_t, std::array<uint64_t, 16>> bpCheck;
++}
+ PimEngine::PimEngine(const PimEngineParams &p)
+     : ClockedObject(p), dataPort(name() + ".data_port", *this), mmu(p.mmu), process(p.process), system(*p.system),
+       requestorId(p.system->getRequestorId(this)), rootAddress(p.page_table_root),
+@@ -584,6 +589,8 @@
+                 fault = op->nativeFault != NoFault ? op->nativeFault :
+                     (nativeFs ? Fault(std::make_shared<X86ISA::GeneralProtection>(0)) :
+                      Fault(std::make_shared<GenericPageTableFault>(op->command.matrix)));
++            if (checkPath && !cancelled && !op->fault)
++                bpCheck[op->command.sequence] = output;
+             op->done(output, fault, cancelled);
+             ++completed;
+             if (cancelled) ++cancelledCount;
+@@ -621,6 +628,13 @@
+         beforeAccumulator += it->beforeAccumulator;
+         finishedBeforeAccumulator += it->finishedBeforeAccumulator;
+         retiredRequests += it->requests;
++    }
++    if (checkPath) {
++        const auto &data = bpCheck.at(sequence);
++        std::ofstream check(checkPath, std::ios::binary | std::ios::app);
++        check.write(reinterpret_cast<const char*>(data.data()), sizeof(data));
++        fatal_if(!check, "Could not save retired PIM result");
++        bpCheck.erase(sequence);
+     }
+     it->retired = true; ++retired;
+     if (retired < 32 || !(retired % 100000)) dump();
