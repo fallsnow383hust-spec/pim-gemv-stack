@@ -2,6 +2,10 @@
 
 从 2026-10-18 起，本地与 GitHub 同步记录；更早条目是依据已保存证据补建的历史索引，不代表当时已提交 Git。
 
+## 2026-12-28 — gem5 FS LLPTW48, ATP + SBFP
+
+8 组完整首层与独立小样本完成。补充统一历史 H8+DP 只读归因、BSR Oracle 周期对账，未追加聚合仿真。[配置与验证](docs/change-log/2026-12-28-gem5-fs-atp.md)
+
 ## 2026-12-27 — gem5 FS LLPTW6 / LLPTW16
 
 Qwen / Mixtral LLPTW6,16 +/- DP (8/8 PASS).[配置与验证](docs/change-log/2026-12-27-gem5-fs-llptw.md)
