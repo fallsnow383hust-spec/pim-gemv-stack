@@ -1,0 +1,672 @@
+{
+  "qwen-h8": {
+    "distinct_leaf_lines": 29862,
+    "correct_first": 29353,
+    "first_pred_late": 14
+  },
+  "qwen-w16": {
+    "distinct_leaf_lines": 29862,
+    "correct_first": 29356,
+    "first_pred_late": 17,
+    "sent": 10868,
+    "new": 8186,
+    "matched": 8186,
+    "led": 8186,
+    "states": {
+      "queue_sensitive": 913,
+      "timely": 5175,
+      "short_or_service": 2036,
+      "J": 487,
+      "H": 2195,
+      "schedule": 60,
+      "tie": 2
+    },
+    "all_first": 2594,
+    "sent_prior_no_leaf": 0,
+    "drams": 8173,
+    "all_sends_counts": {
+      "n": 10868,
+      "early": 5175,
+      "timely": 5175,
+      "lost": 0,
+      "in_flight": 3009,
+      "tie": 2,
+      "promoted": 8,
+      "states": {
+        "queue_sensitive": 913,
+        "timely": 5175,
+        "short_or_service": 2036,
+        "J": 487,
+        "H": 2195,
+        "schedule": 60,
+        "tie": 2
+      }
+    },
+    "new_counts": {
+      "n": 8186,
+      "early": 5175,
+      "timely": 5175,
+      "lost": 0,
+      "in_flight": 3009,
+      "tie": 2,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 913,
+        "timely": 5175,
+        "short_or_service": 2036,
+        "schedule": 60,
+        "tie": 2
+      }
+    },
+    "matched_counts": {
+      "n": 8186,
+      "early": 5175,
+      "timely": 5175,
+      "lost": 0,
+      "in_flight": 3009,
+      "tie": 2,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 913,
+        "timely": 5175,
+        "short_or_service": 2036,
+        "schedule": 60,
+        "tie": 2
+      }
+    },
+    "led_counts": {
+      "n": 8186,
+      "early": 5175,
+      "timely": 5175,
+      "lost": 0,
+      "in_flight": 3009,
+      "tie": 2,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 913,
+        "timely": 5175,
+        "short_or_service": 2036,
+        "schedule": 60,
+        "tie": 2
+      }
+    },
+    "correct_counts": {
+      "n": 8113,
+      "early": 5111,
+      "timely": 5111,
+      "lost": 0,
+      "in_flight": 3000,
+      "tie": 2,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 910,
+        "timely": 5111,
+        "short_or_service": 2030,
+        "schedule": 60,
+        "tie": 2
+      }
+    },
+    "same_counts": {
+      "n": 2493,
+      "early": 2251,
+      "timely": 2251,
+      "lost": 0,
+      "in_flight": 241,
+      "tie": 1,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 201,
+        "timely": 2251,
+        "short_or_service": 13,
+        "tie": 1,
+        "schedule": 27
+      }
+    },
+    "sibling_counts": {
+      "n": 5693,
+      "early": 2924,
+      "timely": 2924,
+      "lost": 0,
+      "in_flight": 2768,
+      "tie": 1,
+      "promoted": 0,
+      "states": {
+        "short_or_service": 2023,
+        "queue_sensitive": 712,
+        "timely": 2924,
+        "schedule": 33,
+        "tie": 1
+      }
+    },
+    "demand_counts": {
+      "n": 2957,
+      "early": 2681,
+      "timely": 2681,
+      "lost": 0,
+      "in_flight": 275,
+      "tie": 1,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 226,
+        "timely": 2681,
+        "short_or_service": 22,
+        "tie": 1,
+        "schedule": 27
+      }
+    },
+    "spec_counts": {
+      "n": 5229,
+      "early": 2494,
+      "timely": 2494,
+      "lost": 0,
+      "in_flight": 2734,
+      "tie": 1,
+      "promoted": 0,
+      "states": {
+        "short_or_service": 2014,
+        "timely": 2494,
+        "queue_sensitive": 687,
+        "schedule": 33,
+        "tie": 1
+      }
+    }
+  },
+  "qwen-lossless": {
+    "distinct_leaf_lines": 29862,
+    "correct_first": 29356,
+    "first_pred_late": 17,
+    "sent": 28250,
+    "new": 13656,
+    "matched": 13656,
+    "led": 13656,
+    "states": {
+      "J": 3223,
+      "schedule": 941,
+      "queue_sensitive": 5147,
+      "short_or_service": 3426,
+      "timely": 4120,
+      "H": 11371,
+      "tie": 22
+    },
+    "all_first": 14404,
+    "sent_prior_no_leaf": 0,
+    "drams": 13628,
+    "all_sends_counts": {
+      "n": 28250,
+      "early": 4120,
+      "timely": 4120,
+      "lost": 0,
+      "in_flight": 9514,
+      "tie": 22,
+      "promoted": 48,
+      "states": {
+        "J": 3223,
+        "schedule": 941,
+        "queue_sensitive": 5147,
+        "short_or_service": 3426,
+        "timely": 4120,
+        "H": 11371,
+        "tie": 22
+      }
+    },
+    "new_counts": {
+      "n": 13656,
+      "early": 4120,
+      "timely": 4120,
+      "lost": 0,
+      "in_flight": 9514,
+      "tie": 22,
+      "promoted": 0,
+      "states": {
+        "schedule": 941,
+        "queue_sensitive": 5147,
+        "short_or_service": 3426,
+        "timely": 4120,
+        "tie": 22
+      }
+    },
+    "matched_counts": {
+      "n": 13656,
+      "early": 4120,
+      "timely": 4120,
+      "lost": 0,
+      "in_flight": 9514,
+      "tie": 22,
+      "promoted": 0,
+      "states": {
+        "schedule": 941,
+        "queue_sensitive": 5147,
+        "short_or_service": 3426,
+        "timely": 4120,
+        "tie": 22
+      }
+    },
+    "led_counts": {
+      "n": 13656,
+      "early": 4120,
+      "timely": 4120,
+      "lost": 0,
+      "in_flight": 9514,
+      "tie": 22,
+      "promoted": 0,
+      "states": {
+        "schedule": 941,
+        "queue_sensitive": 5147,
+        "short_or_service": 3426,
+        "timely": 4120,
+        "tie": 22
+      }
+    },
+    "correct_counts": {
+      "n": 13512,
+      "early": 4014,
+      "timely": 4014,
+      "lost": 0,
+      "in_flight": 9476,
+      "tie": 22,
+      "promoted": 0,
+      "states": {
+        "schedule": 921,
+        "queue_sensitive": 5143,
+        "short_or_service": 3412,
+        "timely": 4014,
+        "tie": 22
+      }
+    },
+    "same_counts": {
+      "n": 2991,
+      "early": 815,
+      "timely": 815,
+      "lost": 0,
+      "in_flight": 2169,
+      "tie": 7,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 1407,
+        "short_or_service": 42,
+        "timely": 815,
+        "tie": 7,
+        "schedule": 720
+      }
+    },
+    "sibling_counts": {
+      "n": 10665,
+      "early": 3305,
+      "timely": 3305,
+      "lost": 0,
+      "in_flight": 7345,
+      "tie": 15,
+      "promoted": 0,
+      "states": {
+        "schedule": 221,
+        "short_or_service": 3384,
+        "queue_sensitive": 3740,
+        "timely": 3305,
+        "tie": 15
+      }
+    },
+    "demand_counts": {
+      "n": 3543,
+      "early": 951,
+      "timely": 951,
+      "lost": 0,
+      "in_flight": 2580,
+      "tie": 12,
+      "promoted": 0,
+      "states": {
+        "queue_sensitive": 1817,
+        "short_or_service": 42,
+        "timely": 951,
+        "tie": 12,
+        "schedule": 721
+      }
+    },
+    "spec_counts": {
+      "n": 10113,
+      "early": 3169,
+      "timely": 3169,
+      "lost": 0,
+      "in_flight": 6934,
+      "tie": 10,
+      "promoted": 0,
+      "states": {
+        "schedule": 220,
+        "short_or_service": 3384,
+        "timely": 3169,
+        "queue_sensitive": 3330,
+        "tie": 10
+      }
+    }
+  },
+  "moe-h8": {
+    "distinct_leaf_lines": 24132,
+    "correct_first": 24076,
+    "first_pred_late": 3
+  },
+  "moe-w16": {
+    "distinct_leaf_lines": 24131,
+    "correct_first": 24076,
+    "first_pred_late": 3,
+    "sent": 7796,
+    "new": 7407,
+    "matched": 7406,
+    "led": 7406,
+    "states": {
+      "timely": 3919,
+      "short_or_service": 2018,
+      "J": 383,
+      "queue_sensitive": 1024,
+      "schedule": 439,
+      "tie": 6,
+      "H": 6,
+      "censored": 1
+    },
+    "all_first": 385,
+    "sent_prior_no_leaf": 1,
+    "drams": 7333,
+    "all_sends_counts": {
+      "n": 7796,
+      "early": 3919,
+      "timely": 3919,
+      "lost": 0,
+      "in_flight": 3481,
+      "tie": 6,
+      "promoted": 0,
+      "states": {
+        "timely": 3919,
+        "short_or_service": 2018,
+        "J": 383,
+        "queue_sensitive": 1024,
+        "schedule": 439,
+        "tie": 6,
+        "H": 6,
+        "censored": 1
+      }
+    },
+    "new_counts": {
+      "n": 7407,
+      "early": 3919,
+      "timely": 3919,
+      "lost": 0,
+      "in_flight": 3481,
+      "tie": 6,
+      "promoted": 0,
+      "states": {
+        "timely": 3919,
+        "short_or_service": 2018,
+        "queue_sensitive": 1024,
+        "schedule": 439,
+        "tie": 6,
+        "censored": 1
+      }
+    },
+    "matched_counts": {
+      "n": 7406,
+      "early": 3919,
+      "timely": 3919,
+      "lost": 0,
+      "in_flight": 3481,
+      "tie": 6,
+      "promoted": 0,
+      "states": {
+        "timely": 3919,
+        "short_or_service": 2018,
+        "queue_sensitive": 1024,
+        "schedule": 439,
+        "tie": 6
+      }
+    },
+    "led_counts": {
+      "n": 7406,
+      "early": 3919,
+      "timely": 3919,
+      "lost": 0,
+      "in_flight": 3481,
+      "tie": 6,
+      "promoted": 0,
+      "states": {
+        "timely": 3919,
+        "short_or_service": 2018,
+        "queue_sensitive": 1024,
+        "schedule": 439,
+        "tie": 6
+      }
+    },
+    "correct_counts": {
+      "n": 7395,
+      "early": 3909,
+      "timely": 3909,
+      "lost": 0,
+      "in_flight": 3480,
+      "tie": 6,
+      "promoted": 0,
+      "states": {
+        "timely": 3909,
+        "short_or_service": 2017,
+        "queue_sensitive": 1024,
+        "schedule": 439,
+        "tie": 6
+      }
+    },
+    "same_counts": {
+      "n": 1732,
+      "early": 1243,
+      "timely": 1243,
+      "lost": 0,
+      "in_flight": 485,
+      "tie": 4,
+      "promoted": 0,
+      "states": {
+        "timely": 1243,
+        "tie": 4,
+        "queue_sensitive": 444,
+        "short_or_service": 37,
+        "schedule": 4
+      }
+    },
+    "sibling_counts": {
+      "n": 5674,
+      "early": 2676,
+      "timely": 2676,
+      "lost": 0,
+      "in_flight": 2996,
+      "tie": 2,
+      "promoted": 0,
+      "states": {
+        "timely": 2676,
+        "short_or_service": 1981,
+        "queue_sensitive": 580,
+        "schedule": 435,
+        "tie": 2
+      }
+    },
+    "demand_counts": {
+      "n": 3396,
+      "early": 2614,
+      "timely": 2614,
+      "lost": 0,
+      "in_flight": 776,
+      "tie": 6,
+      "promoted": 0,
+      "states": {
+        "timely": 2614,
+        "tie": 6,
+        "queue_sensitive": 721,
+        "short_or_service": 51,
+        "schedule": 4
+      }
+    },
+    "spec_counts": {
+      "n": 4010,
+      "early": 1305,
+      "timely": 1305,
+      "lost": 0,
+      "in_flight": 2705,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "timely": 1305,
+        "short_or_service": 1967,
+        "queue_sensitive": 303,
+        "schedule": 435
+      }
+    }
+  },
+  "moe-lossless": {
+    "distinct_leaf_lines": 24132,
+    "correct_first": 24076,
+    "first_pred_late": 3,
+    "sent": 29496,
+    "new": 11906,
+    "matched": 11906,
+    "led": 11906,
+    "states": {
+      "J": 3387,
+      "H": 14203,
+      "schedule": 2083,
+      "timely": 3262,
+      "short_or_service": 3828,
+      "queue_sensitive": 2733
+    },
+    "all_first": 17366,
+    "sent_prior_no_leaf": 0,
+    "drams": 11697,
+    "all_sends_counts": {
+      "n": 29496,
+      "early": 3262,
+      "timely": 3262,
+      "lost": 0,
+      "in_flight": 8644,
+      "tie": 0,
+      "promoted": 17,
+      "states": {
+        "J": 3387,
+        "H": 14203,
+        "schedule": 2083,
+        "timely": 3262,
+        "short_or_service": 3828,
+        "queue_sensitive": 2733
+      }
+    },
+    "new_counts": {
+      "n": 11906,
+      "early": 3262,
+      "timely": 3262,
+      "lost": 0,
+      "in_flight": 8644,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 2083,
+        "timely": 3262,
+        "short_or_service": 3828,
+        "queue_sensitive": 2733
+      }
+    },
+    "matched_counts": {
+      "n": 11906,
+      "early": 3262,
+      "timely": 3262,
+      "lost": 0,
+      "in_flight": 8644,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 2083,
+        "timely": 3262,
+        "short_or_service": 3828,
+        "queue_sensitive": 2733
+      }
+    },
+    "led_counts": {
+      "n": 11906,
+      "early": 3262,
+      "timely": 3262,
+      "lost": 0,
+      "in_flight": 8644,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 2083,
+        "timely": 3262,
+        "short_or_service": 3828,
+        "queue_sensitive": 2733
+      }
+    },
+    "correct_counts": {
+      "n": 11884,
+      "early": 3241,
+      "timely": 3241,
+      "lost": 0,
+      "in_flight": 8643,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 2083,
+        "timely": 3241,
+        "short_or_service": 3827,
+        "queue_sensitive": 2733
+      }
+    },
+    "same_counts": {
+      "n": 4747,
+      "early": 1174,
+      "timely": 1174,
+      "lost": 0,
+      "in_flight": 3573,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 1975,
+        "timely": 1174,
+        "queue_sensitive": 1060,
+        "short_or_service": 538
+      }
+    },
+    "sibling_counts": {
+      "n": 7159,
+      "early": 2088,
+      "timely": 2088,
+      "lost": 0,
+      "in_flight": 5071,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 108,
+        "timely": 2088,
+        "short_or_service": 3290,
+        "queue_sensitive": 1673
+      }
+    },
+    "demand_counts": {
+      "n": 5338,
+      "early": 1521,
+      "timely": 1521,
+      "lost": 0,
+      "in_flight": 3817,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "schedule": 2055,
+        "timely": 1521,
+        "queue_sensitive": 1183,
+        "short_or_service": 579
+      }
+    },
+    "spec_counts": {
+      "n": 6568,
+      "early": 1741,
+      "timely": 1741,
+      "lost": 0,
+      "in_flight": 4827,
+      "tie": 0,
+      "promoted": 0,
+      "states": {
+        "timely": 1741,
+        "short_or_service": 3249,
+        "queue_sensitive": 1550,
+        "schedule": 28
+      }
+    }
+  }
+}

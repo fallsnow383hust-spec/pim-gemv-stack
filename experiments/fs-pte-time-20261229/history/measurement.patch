@@ -1,0 +1,196 @@
+--- a/src/pim/pim_engine.cc
++++ b/src/pim/pim_engine.cc
+@@ -17,6 +17,7 @@
+ #include "arch/x86/ldstflags.hh"
+ #include "arch/x86/regs/segment.hh"
+ 
++#include "line_time.hh"
+ namespace gem5::pim {
+ PimEngine::PimEngine(const PimEngineParams &p)
+     : ClockedObject(p), dataPort(name() + ".data_port", *this), mmu(p.mmu), process(p.process), system(*p.system),
+@@ -164,6 +165,8 @@
+             span(start, command.rows * 2);
+         }
+         span(command.vector, command.columns * 2);
++        if (curTick() >= pttime::start())
++            pttime::logEvent('A',command.sequence,command.matrix,command.stride,command.vector);
+         op->pages.assign(pages.begin(), pages.end());
+     }
+ }
+@@ -263,6 +266,14 @@
+         op->nativeFault = std::make_shared<X86ISA::GeneralProtection>(0);
+     } else {
+         op->physical[page] = req->getPaddr() & ~Addr(4095);
++    }
++    if (curTick() >= pttime::start()) {
++        auto &s = pttime::live[op->command.sequence];
++        if (s.latest != curTick()) {
++            s.latest = curTick();
++            s.tail.clear();
++        }
++        s.tail.push_back(page >> 12);
+     }
+     owner.wake();
+     delete this;
+@@ -500,6 +511,13 @@
+         }
+         const bool translationsDone = op->returned == op->next &&
+             (op->fault || op->next == op->pages.size());
++        // Observe actual arbitration in this tick after older operations.
++        // A free engine alone is insufficient: ordering, IQ issue and
++        // submission of all page requests must have happened too.
++        if (curTick() >= pttime::start() && !translationsDone && op->issued &&
++            !op->fault && op->next == op->pages.size() && !splitBackend &&
++            !dataMshrs && *std::min_element(nextEngine.begin(),nextEngine.end()) <= curTick())
++            pttime::live[op->command.sequence].open = curTick();
+         if (translationsDone && !op->translationDone) {
+             op->translationDone = curTick();
+             if (earlyTranslate && !op->fault && !op->issued)
+@@ -584,6 +602,16 @@
+                 fault = op->nativeFault != NoFault ? op->nativeFault :
+                     (nativeFs ? Fault(std::make_shared<X86ISA::GeneralProtection>(0)) :
+                      Fault(std::make_shared<GenericPageTableFault>(op->command.matrix)));
++            if (curTick() >= pttime::start()) {
++                const auto id = op->command.sequence;
++                auto &s = pttime::live[id];
++                if (!cancelled && !op->fault) {
++                    pttime::logEvent('T',id,op->translationDone,op->launch,op->issuedAt);
++                    for (const auto vpn : s.tail)
++                        pttime::logEvent('F',id,vpn,s.latest,s.open);
++                }
++                pttime::live.erase(id);
++            }
+             op->done(output, fault, cancelled);
+             ++completed;
+             if (cancelled) ++cancelledCount;
+@@ -622,6 +650,8 @@
+         finishedBeforeAccumulator += it->finishedBeforeAccumulator;
+         retiredRequests += it->requests;
+     }
++    if (curTick() >= pttime::start())
++        pttime::logEvent('C',sequence);
+     it->retired = true; ++retired;
+     if (retired < 32 || !(retired % 100000)) dump();
+ }
+--- a/src/arch/x86/pagetable_walker.cc
++++ b/src/arch/x86/pagetable_walker.cc
+@@ -76,6 +76,7 @@
+ #include "mem/fs_pte_line.hh"
+ #include "mem/request.hh"
+ 
++#include "line_time.hh"
+ namespace gem5
+ {
+ 
+@@ -1111,16 +1112,21 @@
+             return;
+         ++stats.spp_edges;
+         auto target = *previousEvent;
++        // Observe raw DP outputs before either duplicate or capacity filters.
+         target.vpn = next->page;
++        if (curTick() >= pttime::start())
++            pttime::logEvent('P',target.vpn,target.epoch,target.cr3,target.context);
+         if (tracked(target) || std::any_of(predictedWalks.begin(),
+                 predictedWalks.end(), [&target](const PredictedWalk &q) {
+                     return q.key == target;
+                 })) {
+             ++stats.spp_redundant;
+         } else if (predictedWalks.size() == SppQueueSize) {
++            if (curTick() >= pttime::start()) pttime::logEvent('N',target.vpn);
+             ++stats.spp_queue_full;
+             predictor.reject();
+         } else {
++            if (curTick() >= pttime::start()) pttime::logEvent('N',target.vpn);
+             predictedWalks.push_back({target, predictorTc, next->depth});
+             ++stats.spp_candidates;
+         }
+@@ -1752,6 +1758,13 @@
+         if (later)
+             ++stats.m_gt_zero_stlb_lookups;
+         auto *line = lookupStlb(k);
++        if (first && curTick() >= pttime::start()) {
++            const auto *meta = dynamic_cast<const pim::FsStrideTranslation *>(demand.translation);
++            const auto info = meta ? meta->matrixMember() : std::nullopt;
++            if (!line || pttime::seen.insert(k.vpn).second)
++                pttime::logEvent('Q',k.vpn,info ? info->instruction : 0,
++                                 line ? 1 : 0,measurement ? 1 : 0);
++        }
+         if (first && measurement && !later) {
+             traceRowZero(*i, !line ? 'M' : (line->sppMarked ? 'P' : 'H'));
+         }
+@@ -2198,6 +2211,8 @@
+             set.splice(set.begin(), set, hit);
+             break;
+         }
++        if (w.level == 3 && !w.uncacheable && w.upper.user)
++            pttime::logEvent('B',m.key.vpn >> 9,base >> 12,m.key.epoch,m.key.cr3);
+         w.next = base + 8 * index(m.key, w.level);
+         m.phase = Phase::Walking;
+         ++stats.walk_starts;
+@@ -2344,6 +2359,8 @@
+                 ++stats.leaf_handoff_retries;
+             return false;
+         }
++        if (leaf && curTick() >= pttime::start())
++            pttime::logEvent('L',m.key.vpn,w.next >> 6,walker.requestorId,m.key.cr3);
+         w.packet.release();
+         if (read)
+             ++stats.pte_reads;
+@@ -2632,6 +2649,8 @@
+             return;
+         }
+         const Addr base = mbits(pte, 51, 12);
++        if (w.level == 2 && !pte.ps && !w.uncacheable && w.upper.user)
++            pttime::logEvent('B',k.vpn >> 9,base >> 12,k.epoch,k.cr3);
+         if (pte.a) {
+             remember(w, k, w.level, base);
+         } else {
+@@ -2916,6 +2935,8 @@
+ 
+     void invalidate()
+     {
++        pttime::logEvent('I');
++        pttime::seen.clear();
+         ++epoch;
+         if (plt)
+             cancelStalePlt();
+@@ -2959,6 +2980,8 @@
+             panic_if(m.generation != tag->generation ||
+                      (m.phase != Phase::LeafWait &&
+                       m.phase != Phase::Cancelled), "Stale leaf response");
++            if (curTick() >= pttime::start())
++                pttime::logEvent('R',m.key.vpn,pkt->getAddr() >> 6,m.leafIssued);
+             stats.leaf_wait_cycles += cycles(m.leafIssued);
+             if (m.phase == Phase::LeafWait)
+                 m.phase = Phase::LeafCompleting;
+@@ -2968,6 +2991,8 @@
+         } else {
+             auto &w = walks.at(tag->id);
+             if (w.level == 3 && pkt->isRead()) {
++                if (curTick() >= pttime::start())
++                    pttime::logEvent('R',misses[w.miss].key.vpn,pkt->getAddr() >> 6,w.leafIssued);
+                 stats.leaf_wait_cycles_in_pwq += cycles(w.leafIssued);
+                 if (spp && misses[w.miss].prefetchContext)
+                     ++stats.spp_blocking_leaf_returns;
+--- a/src/mem/cache/cache.cc
++++ b/src/mem/cache/cache.cc
+@@ -65,6 +65,7 @@
+ #include "mem/request.hh"
+ #include "params/Cache.hh"
+ 
++#include "line_time.hh"
+ namespace gem5
+ {
+ 
+@@ -192,7 +193,10 @@
+         return false;
+     }
+ 
+-    return BaseCache::access(pkt, blk, lat, writebacks);
++    const bool ok = BaseCache::access(pkt, blk, lat, writebacks);
++    if (!ok && curTick() >= pttime::start() && name() == "board.cache_hierarchy.llc")
++        pttime::logEvent('M',pkt->getAddr() >> 6,pkt->req->requestorId(),pkt->isRead());
++    return ok;
+ }
+ 
+ void
