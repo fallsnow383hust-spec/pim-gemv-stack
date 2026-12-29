@@ -1,0 +1,234 @@
+--- a/src/arch/x86/pagetable_walker.cc
++++ b/src/arch/x86/pagetable_walker.cc
+@@ -56,6 +56,7 @@
+ #include <deque>
+ #include <memory>
+ #include <optional>
++#include <map>
+ #include <set>
+ #include <tuple>
+ 
+@@ -333,6 +334,18 @@
+     std::deque<Addr> recentLines;
+     std::optional<Addr> pendingSoft;
+     unsigned ptCapacity = 0, water = 16, filterSize = 4;
++    // Diagnostic-only unbounded line queue. No occupancy limit, one
++    // attempt per edge AFTER the normal Walker. Addresses are already
++    // physical. The auxiliary port's retry callback reopens its gate.
++    bool lossless = false;
++    struct PendingLine {
++        Tick since;
++        bool passed = false;
++        bool passedDemand = false;
++        unsigned retries = 0;
++    };
++    std::deque<Addr> softOrder;
++    std::map<Addr, PendingLine> softLines;
+     unsigned ideal = 0;
+     // Oracle bookkeeping ONLY. A qualifying proposal grants one future
+     // leaf read of this exact VPN, never a different sibling on its line.
+@@ -372,10 +385,10 @@
+             return false;
+         const unsigned occupied = std::count_if(misses.begin(), misses.end(),
+             [](const auto &m){ return m.phase != Phase::Empty; });
+-        if (!ideal && occupied < water && predictedWalks.size() < SppQueueSize)
++        if ((!ideal || ideal == 4) && occupied < water && predictedWalks.size() < SppQueueSize)
+             return false;
+         ++stats.bp_probes;
+-        if (!ideal && occupied < water)
++        if ((!ideal || ideal == 4) && occupied < water)
+             ++stats.bp_queue_trigger;
+         const auto region = hugeKey(k);
+         auto it = std::find_if(ptBases.begin(), ptBases.end(),
+@@ -396,28 +409,51 @@
+             return false;
+         }
+         ++stats.bp_consumed;
++        if (ideal == 4) {
++            // W16 consume, exact VPN only. No data traffic or completed
++            // translation produced here. Normal send() spends the grant.
++            if (predicted.insert(identity(k)).second)
++                ++stats.bp_granted;
++            else
++                ++stats.bp_duplicate_grant;
++            return true;
++        }
+         if (std::find(recentLines.begin(), recentLines.end(), pa)
+                 != recentLines.end()) {
+             ++stats.bp_filtered;
+             return true;
+         }
++        if (lossless) {
++            if (!softLines.emplace(pa, PendingLine{curTick()}).second) {
++                ++stats.bp_queued_duplicate;
++                return true;
++            }
++            softOrder.push_back(pa);
++            ++stats.bp_enqueued;
++            if (softOrder.size() > stats.bp_peak.value())
++                stats.bp_peak = softOrder.size();
++            return true;
++        }
+         panic_if(pendingSoft, "More than one DP candidate per edge");
+         pendingSoft = pa;
+         return true;
+     }
+ 
+-    // Same-edge staging to give the ordinary walker first use of the xbar.
+-    // Never retain a refused packet. A gem5 retry notification only opens
+-    // the auxiliary port for a different future candidate.
++    // On refusal retain the same physical FIFO head, not the rejected
++    // packet object. The next attempt reconstructs the same SoftPFReq
++    // after recvReqRetry, with Walker priority as on initial issue.
+     void sendSoft()
+     {
+-        if (!pendingSoft)
+-            return;
+-        const auto pa = *pendingSoft;
++        if (lossless ? softOrder.empty() : !pendingSoft)
++            return;
++        const auto pa = lossless ? softOrder.front() : *pendingSoft;
+         pendingSoft.reset();
+         panic_if(!softEndpoint, "Missing isolated L2 prefetch endpoint");
+         if (softBusy || requestBlocked) {
+-            ++stats.bp_busy;
++            if (lossless)
++                ++stats.bp_wait_busy;
++            else
++                ++stats.bp_busy;
+             return;
+         }
+         auto req = std::make_shared<Request>(pa, 64, Request::PHYSICAL,
+@@ -426,11 +462,33 @@
+         pkt->allocate();
+         if (!softEndpoint->port.sendTimingReq(pkt.get())) {
+             softBusy = true;
+-            ++stats.bp_rejected;
++            if (lossless) {
++                ++stats.bp_retry_attempts;
++                ++softLines.at(pa).retries;
++            } else {
++                ++stats.bp_rejected;
++            }
+             return;
+         }
+         pkt.release();
+         ++softPending;
++        if (lossless) {
++            const auto &x = softLines.at(pa);
++            const uint64_t delay = (curTick()-x.since)/walker.clockPeriod();
++            stats.bp_wait_sum += delay;
++            if (delay > stats.bp_wait_max.value())
++                stats.bp_wait_max = delay;
++            if (delay >= 100)
++                ++stats.bp_wait_ge100;
++            if (x.retries)
++                ++stats.bp_sent_retry;
++            if (x.passed)
++                ++stats.bp_sent_after_leaf;
++            if (x.passedDemand)
++                ++stats.bp_sent_after_demand;
++            softLines.erase(pa);
++            softOrder.pop_front();
++        }
+         ++stats.bp_sent;
+         if (filterSize) {
+             if (recentLines.size() == filterSize)
+@@ -458,6 +516,20 @@
+ 
+     struct Stats : public statistics::Group
+     {
++        statistics::Scalar bp_granted;
++        statistics::Scalar bp_duplicate_grant;
++        statistics::Scalar bp_enqueued;
++        statistics::Scalar bp_queued_duplicate;
++        statistics::Scalar bp_peak;
++        statistics::Scalar bp_wait_busy;
++        statistics::Scalar bp_retry_attempts;
++        statistics::Scalar bp_sent_retry;
++        statistics::Scalar bp_wait_sum;
++        statistics::Scalar bp_wait_max;
++        statistics::Scalar bp_wait_ge100;
++        statistics::Scalar bp_sent_after_leaf;
++        statistics::Scalar bp_sent_after_demand;
++        statistics::Scalar bp_cancelled;
+         statistics::Scalar bp_probes;
+         statistics::Scalar bp_miss;
+         statistics::Scalar bp_queue_trigger;
+@@ -652,6 +724,20 @@
+ 
+         Stats(statistics::Group *parent)
+             : statistics::Group(parent),
++              ADD_STAT(bp_granted, statistics::units::Count::get(), "Unique W16 VPN grants installed"),
++              ADD_STAT(bp_duplicate_grant, statistics::units::Count::get(), "Repeated grant while still outstanding"),
++              ADD_STAT(bp_enqueued, statistics::units::Count::get(), "Distinct physical lines queued"),
++              ADD_STAT(bp_queued_duplicate, statistics::units::Count::get(), "FIFO coalesces to unsent physical lines"),
++              ADD_STAT(bp_peak, statistics::units::Count::get(), "Maximum queued lines"),
++              ADD_STAT(bp_wait_busy, statistics::units::Count::get(), "Occupied auxiliary or blocked normal port cycles"),
++              ADD_STAT(bp_retry_attempts, statistics::units::Count::get(), "Refused sends retained for retry"),
++              ADD_STAT(bp_sent_retry, statistics::units::Count::get(), "Accepted after at least one refusal"),
++              ADD_STAT(bp_wait_sum, statistics::units::Count::get(), "Total queue delay cycles for accepted hints"),
++              ADD_STAT(bp_wait_max, statistics::units::Count::get(), "Maximum queue delay of accepted hints"),
++              ADD_STAT(bp_wait_ge100, statistics::units::Count::get(), "Accepted after at least 100 cycles"),
++              ADD_STAT(bp_sent_after_leaf, statistics::units::Count::get(), "Sent after a matching normal leaf issue during queue residence"),
++              ADD_STAT(bp_sent_after_demand, statistics::units::Count::get(), "Sent after a matching demand-tagged leaf issue during queue residence"),
++              ADD_STAT(bp_cancelled, statistics::units::Count::get(), "Pending hints cancelled on invalidation"),
+               ADD_STAT(bp_probes, statistics::units::Count::get(), "bp_probes"),
+               ADD_STAT(bp_miss, statistics::units::Count::get(), "bp_miss"),
+               ADD_STAT(bp_queue_trigger, statistics::units::Count::get(), "bp_queue_trigger"),
+@@ -2503,6 +2589,16 @@
+                 ++stats.leaf_handoff_retries;
+             return false;
+         }
++        if (leaf && lossless) {
++            auto q = softLines.find(w.next & ~Addr(63));
++            if (q != softLines.end()) {
++                // The normal read has already been accepted. An older
++                // queued hint to this physical line cannot lead that read.
++                q->second.passed = true;
++                if (!m.prefetchContext || hasWaiter(w.miss))
++                    q->second.passedDemand = true;
++            }
++        }
+         if (tag->idealLeaf) {
+             ++stats.bp_ideal;
+             if (m.prefetchContext && !hasWaiter(w.miss))
+@@ -3030,13 +3126,13 @@
+         ptCapacity = option("PIM_FS_BP_SIZE");
+         water = option("PIM_FS_BP_W");
+         filterSize = option("PIM_FS_BP_FIFO");
++        lossless = option("PIM_FS_BP_LOSSLESS");
+         ideal = option("PIM_FS_BP_IDEAL");
+         fatal_if(!handoff || plt || stlbSlots != 16 || walks.size()!=4 ||
+                  predictor.kind()!=Alternative::Distance || sbfp ||
+-                 ideal > 3 || (ideal == 1 && ptCapacity != 8) ||
+-                 (ideal > 1 && ptCapacity) ||
+-                 (ptCapacity && ptCapacity!=2 && ptCapacity!=8) ||
+-                 (water!=12 && water!=16 && !(water==1 && std::getenv("PIM_FS_BP_CHECK"))) || (filterSize && filterSize!=4),
++                 (ideal && ideal != 4) || (ideal && lossless) ||
++                 ptCapacity != 8 || water != 16 || filterSize != 4 ||
++                 (ideal != 4 && !lossless && !std::getenv("PIM_FS_BP_CHECK")),
+                  "Expected H8 DP bypass test");
+         const bool shared48 = stlbSlots == 48 && !plt && hugeEnabled &&
+             predictor.kind() == Alternative::Distance && maxPrefetchQuota == 48 &&
+@@ -3074,7 +3170,7 @@
+ 
+     bool idle() const
+     {
+-        return ingress.empty() && front.empty() && l1Groups.empty() &&
++        return softOrder.empty() && ingress.empty() && front.empty() && l1Groups.empty() &&
+             responses.empty() && predictedWalks.empty() &&
+             !activePath && !pendingPath && !predictor.busy() &&
+             std::none_of(misses.begin(), misses.end(),
+@@ -3113,6 +3209,11 @@
+         } else {
+             ptBases.clear();
+         }
++        // Cancel address-derived work on MMU invalidation. An outstanding
++        // retry notification can reopen the port, never resurrect this work.
++        stats.bp_cancelled += softOrder.size();
++        softOrder.clear();
++        softLines.clear();
+         predicted.clear();
+         recentLines.clear();
+         pendingSoft.reset();

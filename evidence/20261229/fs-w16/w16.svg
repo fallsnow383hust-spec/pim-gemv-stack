@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 458" width="900" height="458" role="img" aria-label="W16 throughput relative to matched H8 plus DP">
+<rect width="900" height="458" fill="#ffffff"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#182c45">
+<text x="24.0" y="36" font-size="24" font-weight="700" text-anchor="start">W16 throughput gain over H8 + DP</text>
+<text x="24.0" y="62" font-size="15" font-weight="400" text-anchor="start">Full decoder layer   /   File-backed weights   /   8 PT bases   /   16 STLB MSHRs</text>
+<path d="M222.0 105V428" stroke="#7891a2" />
+<text x="222.0" y="95" font-size="14" font-weight="400" text-anchor="middle">0.0%</text>
+<path d="M404.7 105V428" stroke="#dbe3ec" />
+<text x="404.7" y="95" font-size="14" font-weight="400" text-anchor="middle">0.5%</text>
+<path d="M587.3 105V428" stroke="#dbe3ec" />
+<text x="587.3" y="95" font-size="14" font-weight="400" text-anchor="middle">1.0%</text>
+<path d="M770.0 105V428" stroke="#dbe3ec" />
+<text x="770.0" y="95" font-size="14" font-weight="400" text-anchor="middle">1.5%</text>
+<text x="24.0" y="124" font-size="19" font-weight="700" text-anchor="start">Qwen-32B</text>
+<text x="24.0" y="157" font-size="16" font-weight="400" text-anchor="start">W16 real</text>
+<rect x="222.0" y="140" width="289.7" height="23" rx="3" fill="#365888"/>
+<text x="520.7" y="157" font-size="16" font-weight="600" text-anchor="start">+0.793%</text>
+<text x="24.0" y="196" font-size="16" font-weight="400" text-anchor="start">W16 ideal (VPN)</text>
+<rect x="222.0" y="179" width="232.4" height="23" rx="3" fill="#a45324"/>
+<text x="463.4" y="196" font-size="16" font-weight="600" text-anchor="start">+0.636%</text>
+<text x="24.0" y="235" font-size="16" font-weight="400" text-anchor="start">Lossless issue</text>
+<rect x="222.0" y="218" width="362.0" height="23" rx="3" fill="#087968"/>
+<text x="593.0" y="235" font-size="16" font-weight="600" text-anchor="start">+0.991%</text>
+<text x="24.0" y="290" font-size="19" font-weight="700" text-anchor="start">Mixtral</text>
+<text x="24.0" y="323" font-size="16" font-weight="400" text-anchor="start">W16 real</text>
+<rect x="222.0" y="306" width="443.4" height="23" rx="3" fill="#365888"/>
+<text x="674.4" y="323" font-size="16" font-weight="600" text-anchor="start">+1.214%</text>
+<text x="24.0" y="362" font-size="16" font-weight="400" text-anchor="start">W16 ideal (VPN)</text>
+<rect x="222.0" y="345" width="337.3" height="23" rx="3" fill="#a45324"/>
+<text x="568.3" y="362" font-size="16" font-weight="600" text-anchor="start">+0.923%</text>
+<text x="24.0" y="401" font-size="16" font-weight="400" text-anchor="start">Lossless issue</text>
+<rect x="222.0" y="384" width="512.8" height="23" rx="3" fill="#087968"/>
+<text x="743.8" y="401" font-size="16" font-weight="600" text-anchor="start">+1.404%</text>
+</g>
+</svg>
