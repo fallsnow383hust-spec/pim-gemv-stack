@@ -1,0 +1,30 @@
+# Stripe-boundary diagnosis on the native gem5 FS model
+
+## Check the preserved evidence
+
+Run from the repository root with Python 3.11 or later.
+
+```sh
+python3 -B experiments/fs-stripes-20261230/verify.py evidence/20261230/fs-stripes
+```
+
+This is a read-only check. It uses the two historical archives at `evidence/20261229/fs-pte-time/stats.zip` and `evidence/20261230/fs-dual/stats.zip`. It extracts the ROI again, checks kernel, disk layout, checkpoint, capacities, command count, clock ticks, matrix page size, control output, three key gates, six complete layers and script hashes, then regenerates the five CSVs in memory. The public archive includes raw gem5 statistics and sanitized service logs. Individual event reconciliation requires the host-only event streams. No model, checkpoint, absolute VPN or PTE trace is published.
+
+## Hardware and controls
+
+The patch is relative to the pinned W16 source tree and supplementary files named in sources.json. build.py checks per-file inputs and outputs and the parent binary, applies the patch without fuzz, and relinks the native gem5 executable. The measured controls are H8+DP from fs-pte-time-20261229-v1 and E3/E4 from fs-dual-20261230-v2. Only OA, OB and OC were simulated here, each from the saved INPUT_READY checkpoint. They use the existing D32 DP history, four Walker slots, Leaf Handoff and an eight-entry PT-base table. BP_W is inherited and does not gate the dual track.
+
+- Geometry2 derives unordered half-open 128-column address intervals from retired 32-column quartets. It checks all strides and row increments in the earlier E4 logs. Warmup and ROI can use distinct buffers. No demand sequence or access time is exported. geometry.py is the initial failed attempt. Use geometry2.py for construction.
+- The diagnostic attaches the active interval to the current matrix prediction root. Page overlap includes partial pages at either edge. Nonmatrix roots stay unrestricted. Query timing, confidence, path updates and the ordered demand path are unchanged. Queue pressure can change subsequent paths. A dropped out-of-stripe candidate does not call reject. Tracked pages and queued duplicates keep the old filter.
+- OA suppresses out-of-stripe full translation candidates, with no soft sends. OB retains that restriction and permits both near and independent far D64 warming. OC also restricts warming. Real warm requests compete at L2 and below. Existing 64-bit per-base bitmaps and arbitration remain active. V counts suppressed nonduplicate full candidates. W counts far suppressions. bp_consumed stores V. U records post-issue full cycles. T denotes failed demand allocations.
+- dispatch.py gate precedes batch. Per-job limits are one host CPU, 10 GiB, no swap and 7100 seconds. Host RAM and disk reserves are 32 GiB each. Never replay a finished receipt. The build and simulation tools depend on the project's private native build plan and checkpoint tree.
+
+## Reconstruct the event joins
+
+Use the preserved host-side experiments directory with NumPy and Python 3.11+. guard.py runs the offline analysis under the existing reserve monitor. The host-only detail files use ROI-relative cycles and a -1 sentinel for missing events. Source and target stripes and columns start at zero. Source PIM in the aggregate files starts at one, with zero reserved for unassigned roots. A prediction row records the first emission for the VPN since invalidation, this emission, enqueue, effective emission if actually allocated or sent, MSHR allocation, accepted Leaf, completion, confirmed STLB fill, next observed demand, first consumption, late merge and accepted soft request. X alone cannot prove installation. H8 uses explicit F/E events. The dual and boundary traces can confirm STLB installation at X retrospectively from a marked hit. Missing fill timestamps stay unknown. L2 eviction uses a different event stream.
+
+Every physical matrix reference is reconstructed from a retired tile, its stride and a 64-byte row offset. Each page is represented by one or more arithmetic progressions with period 128 logical columns. next_ref picks the earliest position strictly after the prediction source. This preserves reuse inside a page, including normal hits absent from Q. It measures logical order, not a timestamp for every memory access. nextQ_cross is an independent measure limited to first STLB misses and marked hits. The Q stream includes nonmatrix events. Unknown sources are retained in total counts. exact_prefix requires all emitted depths through the given position to agree with the next Q events in order within the same epoch. matrix_position_correct separately compares one position in the logical dense column stream.
+
+A pure prefetch occupies [A, min(Y, X)). Total slots include demand and promoted requests. For controls missing demand allocation timestamps, Q minus merges plus A minus X gives outstanding work including retry backlog. Real fullness requires at least 16 tokens. A failed allocation needs at least 17 and cannot coincide with a merge or marked hit. Given the actual counts, selecting the lowest and highest possible cross occupancies bounds the overlap. For demand allocations with uncertain start, the first Leaf or X gives a lower bound on occupied slots and clipping work to 16 gives an upper bound. Explicit U/T or H8 mask snapshots take precedence. STLB eviction bounds charge all unpaired replacements to either group to the extent allowed by fill, late and hit counts. L2 eviction counts use only resolved new soft misses, from their own fill until the next Walker read to the same physical line.
+
+The 23,000-cycle audit uses Qwen H8+DP only. slots.py samples run-length encoded slot masks and searches the next same-key D/H event in the epoch. The test is applied at each occupied cycle, not just once at allocation. No future sample is kept separate. The direct-hit subset is independently tied to the actual marked fill and later consumption. An eviction followed by a fresh prediction receives no credit for that later hit.

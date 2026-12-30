@@ -1,0 +1,753 @@
+--- a/src/arch/x86/pagetable_walker.cc
++++ b/src/arch/x86/pagetable_walker.cc
+@@ -78,6 +78,8 @@
+ #include "mem/fs_pte_line.hh"
+ #include "mem/request.hh"
+ 
++#include <fstream>
++#include "ptime.hh"
+ namespace gem5
+ {
+ 
+@@ -172,6 +174,7 @@
+         uint64_t pending = 0;
+     };
+ 
++    // Source membership is used only in the boundary diagnostic.
+     using Alternative = pim::TranslationPredictor;
+ 
+     struct Front
+@@ -329,6 +332,7 @@
+     struct PtBase {
+         Key region;
+         Addr base;
++        uint64_t bitmap = 0;
+     };
+     std::list<PtBase> ptBases;
+     std::deque<Addr> recentLines;
+@@ -346,6 +350,7 @@
+     };
+     std::deque<Addr> softOrder;
+     std::map<Addr, PendingLine> softLines;
++    unsigned lineDelay = 0;
+     unsigned ideal = 0;
+     // Oracle bookkeeping ONLY. A qualifying proposal grants one future
+     // leaf read of this exact VPN, never a different sibling on its line.
+@@ -363,138 +368,129 @@
+         if (!ptCapacity || k.epoch != epoch)
+             return;
+         const auto region = hugeKey(k);
+-        ptBases.remove_if([&](const PtBase &x){return x.region == region;});
++        for (auto i = ptBases.begin(); i != ptBases.end(); ++i) {
++            if (!(i->region == region)) continue;
++            if (i->base != base) {
++                i->base = base;
++                i->bitmap = 0;
++            }
++            ptBases.splice(ptBases.begin(),ptBases,i);
++            return;
++        }
+         if (ptBases.size() == ptCapacity)
+             ptBases.pop_back();
+         ptBases.push_front({region, base});
+     }
+ 
+-    // Called only in stepAlternative after the existing duplicate checks.
+-    // Occupancy includes demand and speculative slots. A blocked full queue
+-    // is also eligible. No FIFO filter lookup on normal full translations.
+-    bool bypass(const Key &k)
+-    {
+-        if (ideal == 2 || ideal == 3) {
+-            if (ideal == 2) {
+-                ++stats.bp_oracle_candidates;
+-                predicted.insert(identity(k));
+-            }
+-            return false;
+-        }
+-        if (!ptCapacity)
+-            return false;
+-        const unsigned occupied = std::count_if(misses.begin(), misses.end(),
+-            [](const auto &m){ return m.phase != Phase::Empty; });
+-        if ((!ideal || ideal == 4) && occupied < water && predictedWalks.size() < SppQueueSize)
+-            return false;
++    // Same observations, distinct path state. The near predictor's clock,
++    // admission, history and rejection rules never depend on the far path.
++    // Diagnostic only. Each row has only a byte interval; no future demands,
++    // candidate labels, issue times, expert ordering or prediction outcomes.
++    unsigned stripeMode = 0;
++    std::map<Addr,Addr> stripeBounds;
++    Addr firstVpn = 0, lastVpn = 0;
++    bool bounded = false;
++    bool allowed(const Key &k) const {
++        return !bounded || (k.vpn >= firstVpn && k.vpn <= lastVpn);
++    }
++    void setBounds(const pim::FsStrideTranslation *meta) {
++        bounded = false;
++        if (!meta || !meta->matrixMember()) return;
++        const auto member=*meta->matrixMember();
++        auto it=stripeBounds.upper_bound(member.base);
++        panic_if(it==stripeBounds.begin(), "Unmapped matrix source");
++        --it;
++        panic_if(member.base>=it->second ||
++                 it->second-it->first!=member.stride*128,"Bad stripe shape");
++        firstVpn=it->first>>12;
++        lastVpn=(it->second-1)>>12;
++        bounded=true;
++    }
++
++    Alternative farDP{Alternative::Distance};
++    bool extended = false;
++    std::optional<Key> pendingKey;
++
++    void mark(const Key &k, Addr pa)
++    {
++        for (auto &b: ptBases)
++            if (b.region == hugeKey(k) && b.base == (pa & ~Addr(4095)))
++                b.bitmap |= uint64_t(1) << ((k.vpn >> 3) & 63);
++    }
++
++    void warm(const Key &k, unsigned depth)
++    {
+         ++stats.bp_probes;
+-        if ((!ideal || ideal == 4) && occupied < water)
+-            ++stats.bp_queue_trigger;
+-        const auto region = hugeKey(k);
+         auto it = std::find_if(ptBases.begin(), ptBases.end(),
+-            [&](const PtBase &x){return x.region == region;});
++            [&](const PtBase &b){return b.region == hugeKey(k);});
+         if (it == ptBases.end()) {
+             ++stats.bp_miss;
+-            return false;
+-        }
+-        const Addr pa = (it->base | ((k.vpn & 511) << 3)) & ~Addr(63);
+-        ptBases.splice(ptBases.begin(), ptBases, it);
++            return;
++        }
++        const Addr pa = it->base | ((k.vpn & 504) << 3);
++        ptBases.splice(ptBases.begin(),ptBases,it);
+         if (!walker.sys->isMemAddr(pa) || !walker.sys->isMemAddr(pa+63)) {
+             ++stats.bp_badaddr;
+-            return false;
+-        }
+-        if (ideal == 1) {
+-            ++stats.bp_oracle_candidates;
+-            predicted.insert(identity(k));
+-            return false;
+-        }
+-        ++stats.bp_consumed;
+-        if (ideal == 4) {
+-            // W16 consume, exact VPN only. No data traffic or completed
+-            // translation produced here. Normal send() spends the grant.
+-            if (predicted.insert(identity(k)).second)
++            return;
++        }
++        ptime::log('B',k.vpn,pa >> 6,depth);
++        if (ideal == 5) {
++            const Tick due = curTick() + lineDelay * walker.clockPeriod();
++            if (ptime::ready.emplace(pa >> 6,due).second) {
+                 ++stats.bp_granted;
+-            else
+-                ++stats.bp_duplicate_grant;
+-            return true;
+-        }
+-        if (std::find(recentLines.begin(), recentLines.end(), pa)
+-                != recentLines.end()) {
++                ptime::log('G',pa >> 6,k.vpn,depth,due);
++                ptime::arm(pa >> 6,due);
++            } else ++stats.bp_duplicate_grant;
++            return;
++        }
++        if ((it->bitmap >> ((k.vpn >> 3)&63)) & 1) {
+             ++stats.bp_filtered;
+-            return true;
+-        }
+-        if (lossless) {
+-            if (!softLines.emplace(pa, PendingLine{curTick()}).second) {
+-                ++stats.bp_queued_duplicate;
+-                return true;
+-            }
+-            softOrder.push_back(pa);
+-            ++stats.bp_enqueued;
+-            if (softOrder.size() > stats.bp_peak.value())
+-                stats.bp_peak = softOrder.size();
+-            return true;
+-        }
+-        panic_if(pendingSoft, "More than one DP candidate per edge");
++            return;
++        }
++        if (pendingSoft) {
++            if (*pendingSoft == pa) ++stats.bp_filtered;
++            else ++stats.bp_busy;
++            return;
++        }
++        pendingKey = k;
+         pendingSoft = pa;
+-        return true;
+-    }
+-
+-    // On refusal retain the same physical FIFO head, not the rejected
+-    // packet object. The next attempt reconstructs the same SoftPFReq
+-    // after recvReqRetry, with Walker priority as on initial issue.
++    }
++
++    // Real arms have one transient register and no retry queue.
+     void sendSoft()
+     {
+-        if (lossless ? softOrder.empty() : !pendingSoft)
+-            return;
+-        const auto pa = lossless ? softOrder.front() : *pendingSoft;
++        if (!pendingSoft) return;
++        const auto pa = *pendingSoft;
++        const auto k = *pendingKey;
+         pendingSoft.reset();
++        pendingKey.reset();
+         panic_if(!softEndpoint, "Missing isolated L2 prefetch endpoint");
++        for (auto &b: ptBases) {
++            if (b.region == hugeKey(k) && b.base == (pa & ~Addr(4095)) &&
++                ((b.bitmap >> ((k.vpn >> 3)&63)) & 1)) {
++                ++stats.bp_filtered;
++                return;
++            }
++        }
+         if (softBusy || requestBlocked) {
+-            if (lossless)
+-                ++stats.bp_wait_busy;
+-            else
+-                ++stats.bp_busy;
+-            return;
+-        }
+-        auto req = std::make_shared<Request>(pa, 64, Request::PHYSICAL,
++            ++stats.bp_busy;
++            return;
++        }
++        auto req = std::make_shared<Request>(pa,64,Request::PHYSICAL,
+                                             softEndpoint->requestorId);
+-        auto pkt = std::make_unique<Packet>(req, MemCmd::SoftPFReq);
++        auto pkt = std::make_unique<Packet>(req,MemCmd::SoftPFReq);
+         pkt->allocate();
++        ptime::soft = softEndpoint->requestorId;
+         if (!softEndpoint->port.sendTimingReq(pkt.get())) {
+             softBusy = true;
+-            if (lossless) {
+-                ++stats.bp_retry_attempts;
+-                ++softLines.at(pa).retries;
+-            } else {
+-                ++stats.bp_rejected;
+-            }
++            ++stats.bp_rejected;
+             return;
+         }
+         pkt.release();
+         ++softPending;
+-        if (lossless) {
+-            const auto &x = softLines.at(pa);
+-            const uint64_t delay = (curTick()-x.since)/walker.clockPeriod();
+-            stats.bp_wait_sum += delay;
+-            if (delay > stats.bp_wait_max.value())
+-                stats.bp_wait_max = delay;
+-            if (delay >= 100)
+-                ++stats.bp_wait_ge100;
+-            if (x.retries)
+-                ++stats.bp_sent_retry;
+-            if (x.passed)
+-                ++stats.bp_sent_after_leaf;
+-            if (x.passedDemand)
+-                ++stats.bp_sent_after_demand;
+-            softLines.erase(pa);
+-            softOrder.pop_front();
+-        }
+         ++stats.bp_sent;
+-        if (filterSize) {
+-            if (recentLines.size() == filterSize)
+-                recentLines.pop_front();
+-            recentLines.push_back(pa);
+-        }
++        mark(k,pa);
++        ptime::log('S',pa >> 6,k.vpn,curTick(),ptime::soft);
+     }
+ 
+     struct ReturnTag : public FsPteLine
+@@ -1280,7 +1276,7 @@
+     {
+         if (!previousEvent || predictorTc != request.tc ||
+             !(key(request.tc, previousEvent->vpn) == *previousEvent))
+-            predictor.clear();
++            { predictor.clear(); farDP.clear(); }
+         previousEvent = f.key;
+         predictorTc = request.tc;
+         const auto *meta = dynamic_cast<const pim::FsStrideTranslation *>(
+@@ -1289,6 +1285,7 @@
+         // DP uses one context-local user-data stream. Keep the old matrix
+         // tag constant to preserve indexing on matrix-only sequences.
+         // Role classification below is strictly for reporting in this mode.
++        setBounds(meta);
+         const bool unified = predictor.kind() == Alternative::Distance;
+         const uint64_t pc = !unified && request.req->hasPC() ?
+             request.req->getPC() : 0;
+@@ -1303,7 +1300,10 @@
+             ++stats.pf_vector;
+         else
+             ++stats.pf_cpu;
++        ptime::log('O',f.key.vpn,matrix ? meta->matrixMember()->instruction : 0,
++            matrix ? meta->matrixMember()->index : 99,line ? 1 : 0);
+         predictor.observe(event, ip, line ? line->pfLatency : 0);
++        if (extended) farDP.observe(event, ip, line ? line->pfLatency : 0);
+         switch (predictor.kind()) {
+           case Alternative::Stride:
+             ++stats.pf_stride;
+@@ -1339,7 +1339,7 @@
+             return;
+         if (!previousEvent || !predictorTc ||
+             !(key(predictorTc, previousEvent->vpn) == *previousEvent)) {
+-            predictor.clear();
++            predictor.clear(); farDP.clear();
+             return;
+         }
+         ++stats.spp_pt_reads;
+@@ -1349,20 +1349,53 @@
+         ++stats.spp_edges;
+         auto target = *previousEvent;
+         target.vpn = next->page;
++        ptime::log('P',target.vpn,next->depth,bounded ? firstVpn : 0,bounded ? lastVpn : 0);
+         if (tracked(target) || std::any_of(predictedWalks.begin(),
+                 predictedWalks.end(), [&target](const PredictedWalk &q) {
+                     return q.key == target;
+                 })) {
+             ++stats.spp_redundant;
+-        } else if (bypass(target)) {
+-            // Consume once, including FIFO duplicate and busy drops.
+-            return;
+-        } else if (predictedWalks.size() == SppQueueSize) {
++            return;
++        }
++        const bool permit=allowed(target);
++        if (stripeMode==2 || (stripeMode==3 && permit))
++            warm(target,next->depth);
++        if (!permit) {
++            // A boundary suppresses allocation only. Never reset DP or consume
++            // a queue slot here. The original trained path continues.
++            ++stats.bp_consumed;
++            ptime::log('V',target.vpn,next->depth,firstVpn,lastVpn);
++            return;
++        }
++        if (predictedWalks.size() == SppQueueSize) {
+             ++stats.spp_queue_full;
+             predictor.reject();
+         } else {
+             predictedWalks.push_back({target, predictorTc, next->depth});
++            ptime::log('N',target.vpn,next->depth);
+             ++stats.spp_candidates;
++        }
++    }
++
++    void stepFar()
++    {
++        if (!extended || !farDP.busy()) return;
++        if (!previousEvent || !predictorTc ||
++            !(key(predictorTc, previousEvent->vpn) == *previousEvent)) {
++            farDP.clear();
++            return;
++        }
++        auto next = farDP.step(64);
++        if (!next || next->depth <= 32) return;
++        auto k = *previousEvent;
++        k.vpn = next->page;
++        ptime::log('Z',k.vpn,next->depth,bounded ? firstVpn : 0,bounded ? lastVpn : 0);
++        if (!tracked(k) && std::none_of(predictedWalks.begin(), predictedWalks.end(),
++               [&k](const PredictedWalk &q){return q.key == k;}))
++        {
++            if (stripeMode==2 || allowed(k))
++                warm(k,next->depth);
++            else ptime::log('W',k.vpn,next->depth,firstVpn,lastVpn);
+         }
+     }
+ 
+@@ -1992,6 +2025,12 @@
+         if (later)
+             ++stats.m_gt_zero_stlb_lookups;
+         auto *line = lookupStlb(k);
++        if (first && (!line || line->sppMarked)) {
++            auto *meta = dynamic_cast<const pim::FsStrideTranslation *>(demand.translation);
++            auto info = meta ? meta->matrixMember() : std::nullopt;
++            ptime::log('Q',k.vpn,info ? info->instruction : 0,
++                       info ? info->index : 99,line ? 1 : 0);
++        }
+         if (first && measurement && !later) {
+             traceRowZero(*i, !line ? 'M' : (line->sppMarked ? 'P' : 'H'));
+         }
+@@ -2114,6 +2153,7 @@
+                 if (spp && m->prefetchContext) {
+                     if (rowZero)
+                         traceRowZero(*i, 'L', m->pfStart);
++                    ptime::log('Y',k.vpn,id,m->generation);
+                     ++stats.spp_late_in_flight;
+                     if (rowZero)
+                         ++stats.spp_late_m0;
+@@ -2165,6 +2205,7 @@
+         }
+         if (empty != misses.end()) {
+             empty->key = k;
++            ptime::log('d',k.vpn,empty-misses.begin(),empty->generation);
+             empty->phase = Phase::NeedWalk;
+             empty->noHandoff = false;
+             empty->userData = userData(demand);
+@@ -2173,6 +2214,7 @@
+         } else {
+             // queryStlb can execute once per tick. Count a real failed
+             // allocation, excluding merges even if the bank is full.
++            ptime::log('T',k.vpn);
+             ++stats.demand_retries;
+             if (pureCount())
+                 ++stats.demand_retries_with_pf;
+@@ -2255,6 +2297,7 @@
+     void complete(unsigned miss, const TlbEntry *entry, bool cleanRo = false)
+     {
+         auto &m = misses[miss];
++        ptime::log('X',m.key.vpn,miss,m.generation);
+         if (ideal) predicted.erase(identity(m.key));
+         const bool valid = current(miss);
+         const bool prefetched = m.prefetchContext;
+@@ -2538,6 +2581,7 @@
+             empty->noHandoff = false;
+             ++empty->generation;
+             if (spp) {
++                ptime::log('A',k.vpn,empty-misses.begin(),empty->generation,request.depth);
+                 ++stats.spp_started;
+                 issueSpp();
+                 if (request.depth == 16)
+@@ -2577,7 +2621,9 @@
+         auto *tag = transfer ?
+             new ReturnTag(target, w.miss, m.generation) :
+             new ReturnTag(Target::Pwq, slot, w.generation);
+-        tag->idealLeaf = leaf && idealTarget(m.key) && !w.uncacheable &&
++        tag->dualLeaf = leaf && ideal == 5 && !w.uncacheable;
++        tag->idealLeaf = leaf && ideal == 5 &&
++            ptime::readyAt(w.next >> 6) <= curTick() && !w.uncacheable &&
+             walker.sys->isMemAddr(w.next);
+         tag->capture = leaf && !w.uncacheable && sbfp && m.userData;
+         pkt->pushSenderState(tag);
+@@ -2588,6 +2634,11 @@
+             if (transfer)
+                 ++stats.leaf_handoff_retries;
+             return false;
++        }
++        if (leaf) {
++            const unsigned role = !m.prefetchContext ? 0 : (hasWaiter(w.miss) ? 2 : 1);
++            if (!ideal) mark(m.key,w.next);
++            ptime::log('L',m.key.vpn,w.next >> 6,role,m.key.cr3);
+         }
+         if (leaf && lossless) {
+             auto q = softLines.find(w.next & ~Addr(63));
+@@ -2975,6 +3026,14 @@
+ 
+     void sample()
+     {
++        unsigned used=0, spec=0;
++        for (unsigned j=0;j<stlbSlots;++j) {
++            const auto &m=misses[j];
++            if (m.phase==Phase::Empty) continue;
++            used |= 1U<<j;
++            if (m.prefetchContext && !hasWaiter(j)) spec |= 1U<<j;
++        }
++        if (used==65535) ptime::log('U',used,spec);
+         ++stats.sampled_cycles;
+         const unsigned active = std::count_if(walks.begin(), walks.end(),
+             [](const Walk &w) { return w.miss >= 0; });
+@@ -3069,6 +3128,7 @@
+             stepAlternative();
+         else if (spp)
+             stepSpp();
++        stepFar();
+         queryStlb();
+         allocate();
+         issue();
+@@ -3127,12 +3187,24 @@
+         water = option("PIM_FS_BP_W");
+         filterSize = option("PIM_FS_BP_FIFO");
+         lossless = option("PIM_FS_BP_LOSSLESS");
++        stripeMode = option("PIM_FS_STRIPE_MODE");
++        const auto *bounds = std::getenv("PIM_STRIPE_BOUNDS");
++        fatal_if(!bounds || stripeMode<1 || stripeMode>3,"Missing diagnostic mode");
++        std::ifstream stripes(bounds);
++        Addr s,e;
++        while (stripes >> s >> e) {
++            fatal_if(s>=e || !stripeBounds.emplace(s,e).second,"Invalid stripe bounds");
++        }
++        fatal_if(stripeBounds.empty(),"No stripe bounds");
++
++        extended = option("PIM_FS_WARM_DEPTH") == 64;
+         ideal = option("PIM_FS_BP_IDEAL");
++        lineDelay = option("PIM_FS_LINE_DELAY");
+         fatal_if(!handoff || plt || stlbSlots != 16 || walks.size()!=4 ||
+                  predictor.kind()!=Alternative::Distance || sbfp ||
+-                 (ideal && ideal != 4) || (ideal && lossless) ||
+-                 ptCapacity != 8 || water != 16 || filterSize != 4 ||
+-                 (ideal != 4 && !lossless && !std::getenv("PIM_FS_BP_CHECK")),
++                 (ideal && ideal != 5) || (ideal && lossless) ||
++                 ptCapacity != 8 || water != 16 || filterSize != 0 || lossless ||
++                 (!ptime::monitor() || lineDelay != 200),
+                  "Expected H8 DP bypass test");
+         const bool shared48 = stlbSlots == 48 && !plt && hugeEnabled &&
+             predictor.kind() == Alternative::Distance && maxPrefetchQuota == 48 &&
+@@ -3172,7 +3244,7 @@
+     {
+         return softOrder.empty() && ingress.empty() && front.empty() && l1Groups.empty() &&
+             responses.empty() && predictedWalks.empty() &&
+-            !activePath && !pendingPath && !predictor.busy() &&
++            !activePath && !pendingPath && !predictor.busy() && !farDP.busy() &&
+             std::none_of(misses.begin(), misses.end(),
+                 [](const Miss &m) { return m.phase != Phase::Empty; });
+     }
+@@ -3199,6 +3271,12 @@
+ 
+     void invalidate(std::optional<Addr> page = std::nullopt)
+     {
++        ptime::log('I');
++        pendingKey.reset();
++        ptime::watch.clear();
++        ++ptime::version;
++        ptime::ready.clear();
++        ptime::targets.clear();
+         ++epoch;
+         if (page) {
+             ptBases.remove_if([&](const auto &b) {
+@@ -3232,6 +3310,7 @@
+         predictorTc = nullptr;
+         if (predictor.kind() != Alternative::None)
+             predictor.clear();
++        farDP.clear();
+         if (!idle())
+             wake();
+     }
+@@ -3267,6 +3346,7 @@
+             panic_if(m.generation != tag->generation ||
+                      (m.phase != Phase::LeafWait &&
+                       m.phase != Phase::Cancelled), "Stale leaf response");
++            ptime::log('R',m.key.vpn,pkt->getAddr() >> 6,m.leafIssued);
+             stats.leaf_wait_cycles += cycles(m.leafIssued);
+             if (m.phase == Phase::LeafWait)
+                 m.phase = Phase::LeafCompleting;
+@@ -3276,6 +3356,7 @@
+         } else {
+             auto &w = walks.at(tag->id);
+             if (w.level == 3 && pkt->isRead()) {
++                ptime::log('R',misses[w.miss].key.vpn,pkt->getAddr() >> 6,w.leafIssued);
+                 stats.leaf_wait_cycles_in_pwq += cycles(w.leafIssued);
+                 if (spp && misses[w.miss].prefetchContext)
+                     ++stats.spp_blocking_leaf_returns;
+--- a/src/mem/cache/cache.cc
++++ b/src/mem/cache/cache.cc
+@@ -65,6 +65,7 @@
+ #include "mem/request.hh"
+ #include "params/Cache.hh"
+ 
++#include "ptime.hh"
+ namespace gem5
+ {
+ 
+@@ -214,7 +215,56 @@
+             return true;
+         }
+     }
+-    return BaseCache::access(pkt, blk, lat, writebacks);
++    // A pending line can win only over a regular L2 timing miss.
++    // Normal hits keep their exact baseline latency. The ordinary miss
++    // remains allocated downstream until the real response, even on loss.
++    if (pkt->cmd == MemCmd::ReadReq &&
++        pkt->getSize()==8 && name()=="board.cache_hierarchy.l2" &&
++        pkt->findNextSenderState<FsPteLine>() &&
++        pkt->findNextSenderState<FsPteLine>()->dualLeaf) {
++        const Tick due = ptime::readyAt(pkt->getAddr() >> 6);
++        if (due > curTick()) {
++            if (BaseCache::access(pkt,blk,lat,writebacks)) {
++                ++ptime::naturalHit;
++                return true;
++            }
++            const Tick floorTick = std::max(curTick(),
++                clockEdge(ticksToCycles(pkt->headerDelay) + (sequentialAccess ?
++                lookupLatency + dataLatency : std::max(lookupLatency,dataLatency))));
++            const auto ticket = ++ptime::serial;
++            auto startRace = [this,ticket,pkt,floorTick](Tick target) {
++            const Tick deadline=std::max(target + cyclesToTicks(responseLatency),floorTick);
++            ++ptime::eligible;
++            const auto ok = ptime::races.emplace(pkt,
++                ptime::Race{ticket,deadline,ptime::version,false}).second;
++            panic_if(!ok,"Repeated ideal PTE race");
++            schedule(new EventFunctionWrapper([this,pkt,ticket]{
++                auto it=ptime::races.find(pkt);
++                if (it==ptime::races.end() || it->second.id!=ticket ||
++                    it->second.generation!=ptime::version) return;
++                // Preserve the physical read and route exactly one copy up.
++                auto *reply = new Packet(pkt->req,MemCmd::ReadReq);
++                reply->allocate();
++                functionalAccess(reply,true);
++                panic_if(!reply->isResponse() || reply->isError(),"PTE line race failed");
++                reply->senderState=pkt->senderState;
++                pkt->senderState=nullptr;
++                it->second.early=true;
++                ++ptime::won;
++                cpuSidePort.schedTimingResp(reply,curTick());
++            },name()+".ideal_line_race",true),deadline);
++            };
++            if (due == MaxTick)
++                ptime::watch.emplace(pkt,ptime::Watch{pkt->getAddr() >> 6,startRace});
++            else
++                startRace(due);
++            return false;
++        }
++    }
++    const bool ok = BaseCache::access(pkt, blk, lat, writebacks);
++    if (!ok && name()=="board.cache_hierarchy.llc")
++        ptime::log('M',pkt->getAddr() >> 6,pkt->req->requestorId(),pkt->isRead());
++    return ok;
+ }
+ 
+ void
+@@ -348,6 +398,8 @@
+     // lookup
+     assert(!pkt->req->isUncacheable());
+ 
++    if (pkt->req->requestorId()==ptime::soft && name()=="board.cache_hierarchy.l2")
++        ptime::log('H',pkt->getAddr() >> 6,blk ? blk->getWhenReady() : 0);
+     BaseCache::handleTimingReqHit(pkt, blk, request_time);
+ }
+ 
+@@ -399,6 +451,8 @@
+ 
+     MSHR *mshr = mshrQueue.findMatch(blk_addr, pkt->isSecure());
+ 
++    if (pkt->req->requestorId()==ptime::soft && name()=="board.cache_hierarchy.l2")
++        ptime::log(mshr ? 'J' : 'K',pkt->getAddr() >> 6);
+     // Software prefetch handling:
+     // To keep the core from waiting on data it won't look at
+     // anyway, send back a response with dummy data. Miss handling
+@@ -934,6 +988,25 @@
+             }
+             // Reset the bus additional time as it is now accounted for
+             tgt_pkt->headerDelay = tgt_pkt->payloadDelay = 0;
++            if (!ptime::watch.empty()) ptime::watch.erase(tgt_pkt);
++            if (!ptime::races.empty()) {
++                auto it=ptime::races.find(tgt_pkt);
++                if (it!=ptime::races.end()) {
++                    const auto race=it->second;
++                    ptime::races.erase(it);
++                    if (race.early) {
++                        delete tgt_pkt;
++                        break;
++                    }
++                    if (race.generation==ptime::version &&
++                        race.deadline<completion_time) {
++                        completion_time=race.deadline;
++                        ++ptime::won;
++                    } else {
++                        ++ptime::normal;
++                    }
++                }
++            }
+             cpuSidePort.schedTimingResp(tgt_pkt, completion_time);
+             break;
+ 
+--- a/src/mem/cache/base.cc
++++ b/src/mem/cache/base.cc
+@@ -65,6 +65,7 @@
+ #include "params/WriteAllocator.hh"
+ #include "sim/cur_tick.hh"
+ 
++#include "ptime.hh"
+ namespace gem5
+ {
+ 
+@@ -1660,6 +1661,9 @@
+     blk->setWhenReady(clockEdge(fillLatency) + pkt->headerDelay +
+                       pkt->payloadDelay);
+ 
++    if (ptime::monitor() && name()=="board.cache_hierarchy.l2")
++        ptime::log('F',pkt->getAddr() >> 6,blk->getWhenReady(),
++                   pkt->req->requestorId(),blk==tempBlock);
+     return blk;
+ }
+ 
+@@ -1726,6 +1730,8 @@
+ void
+ BaseCache::invalidateBlock(CacheBlk *blk)
+ {
++    if (ptime::monitor() && name()=="board.cache_hierarchy.l2" && blk->isValid())
++        ptime::log('E',regenerateBlkAddr(blk) >> 6);
+     // If block is still marked as prefetched, then it hasn't been used
+     if (blk->wasPrefetched()) {
+         prefetcher->prefetchUnused();
+--- a/src/mem/dram_interface.cc
++++ b/src/mem/dram_interface.cc
+@@ -49,6 +49,7 @@
+ #include "mem/mem_ctrl.hh"
+ #include "sim/system.hh"
+ 
++#include "ptime.hh"
+ namespace gem5
+ {
+ 
+@@ -585,6 +586,8 @@
+ 
+         // Update latency stats
+         stats.totMemAccLat += mem_pkt->readyTime - mem_pkt->entryTime;
++        if (ptime::monitor() && mem_pkt->requestorId()==ptime::soft)
++            ptime::log('D',mem_pkt->getAddr() >> 6,mem_pkt->entryTime,cmd_at,mem_pkt->readyTime);
+         stats.totQLat += cmd_at - mem_pkt->entryTime;
+         stats.totBusLat += tBURST;
+     } else {
+--- a/src/pim/tlb_pim_predictors.hh
++++ b/src/pim/tlb_pim_predictors.hh
+@@ -273,7 +273,7 @@
+             }
+         }
+     }
+-    std::optional<Candidate> step()
++    std::optional<Candidate> step(unsigned limit = Depth)
+     {
+         if (!direct.empty()) {
+             auto c = direct.front();
+@@ -296,7 +296,7 @@
+             return {};
+         }
+         path.covered.push_back(p + d);
+-        path.running = n + 1 < Depth;
++        path.running = n + 1 < limit;
+         return Candidate{p + d, n + 1};
+     }
+ };
+--- a/src/pim/pim_engine.cc
++++ b/src/pim/pim_engine.cc
+@@ -18,6 +18,7 @@
+ #include "arch/x86/ldstflags.hh"
+ #include "arch/x86/regs/segment.hh"
+ 
++#include "ptime.hh"
+ namespace gem5::pim {
+ namespace {
+ const char *const checkPath = std::getenv("PIM_FS_BP_CHECK");
+@@ -169,6 +170,7 @@
+             span(start, command.rows * 2);
+         }
+         span(command.vector, command.columns * 2);
++        ptime::log('a',command.sequence,command.matrix,command.stride,command.vector);
+         op->pages.assign(pages.begin(), pages.end());
+     }
+ }
+@@ -636,6 +638,7 @@
+         fatal_if(!check, "Could not save retired PIM result");
+         bpCheck.erase(sequence);
+     }
++    ptime::log('c',sequence);
+     it->retired = true; ++retired;
+     if (retired < 32 || !(retired % 100000)) dump();
+ }
+--- a/src/mem/fs_pte_line.hh
++++ b/src/mem/fs_pte_line.hh
+@@ -15,6 +15,7 @@
+ struct FsPteLine : public Packet::SenderState
+ {
+     bool idealLeaf = false, idealServed = false;
++    bool dualLeaf = false;
+     bool capture = false;
+     bool captured = false;
+     std::array<uint8_t, 64> bytes{};
