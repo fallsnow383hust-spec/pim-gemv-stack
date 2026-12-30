@@ -1,0 +1,22 @@
+# Native Mixtral page boundary diagnostic
+
+From the repository root, run this read-only check with Python 3.11 or newer.
+
+```sh
+python3 -B experiments/fs-sw-20261230/verify.py evidence/20261230/fs-sw
+```
+
+The verifier compares guest markers, kernel, disk layout and checkpoint hashes, reads the ROI dump, checks the four DP/Oracle settings, validates the small sample receipts and regenerates both CSVs in memory. The archive contains original statistics, event counters, per-row matching summaries and build manifests. The per-access binary traces and model weights stay on the server.
+
+## Which mechanism was tested
+
+- Both new full layers reuse the Mixtral INPUT_READY checkpoint, 16 shared STLB MSHRs, four walk contexts, one new walk per cycle, the normal leaf handoff and existing 16-entry candidate queue. They use real page-table reads. Ideal grant counters and soft sends must stay zero. The inherited LINE_DELAY environment field belongs to a disabled diagnostic and does not change any load latency.
+- npp/measurement.patch implements the simple additional source. It observes the actual virtual address on a native PIM matrix translation, including L1 hits. This is a matrix-only arm for the proposed access pattern. The threshold is 3584 bytes. No matrix size, subsequent address, m index, projection or page table base is supplied to the predictor. The check uses no modeled extra software instructions. The simulation hook for the single O3 core does not model multicore hardware wiring.
+- The engine can present two addresses in a tick. At most one untracked proposal is latched for the next Walker step, with priority over advancing DP for that step. A simultaneous losing proposal can reappear on later accesses. The normal DP table, recurrence, demand and first-hit training are intact. Both sources share the queue and launch width. A full queue drops an NPP proposal. Issue checks still validate context and duplicate state. Invalidation clears pending work. This implementation includes the cost of contention for existing resources but no timing or area estimate for a real comparator or arbitration circuit.
+- sw/measurement.patch and sw/descriptors.py are the separate software-address diagnostic. Only SW-A was used on the full Mixtral layer. Each matrix uses its own unordered descriptor. A cursor proposes actual later page transitions eight iterations ahead, with startup lookahead clipped at the first matrix iteration. SW-A keeps demand training, suppresses DP admissions on later-page targets and retains DP on first pages. It can wait on a full candidate queue. Its scheduling differs from the simple NPP. Both mechanisms have one shared candidate production opportunity per Walker tick. Neither implements a new instruction.
+- The other descriptor modes have only small-sample checks. The original SW-C gate failure stays archived. run_sw.py, analyze_sw.py and review.py use the same output with a supplemental in-flight check. Four pure prefetches outstanding at the ROI boundary return later. The ROI is unchanged. The pre-existing key sample lacks the full-layer vector anchor. Use its output for correctness and candidate plumbing only, not per-row classification.
+- Each build uses measurement.patch relative to the W16 tree plus the supplementary sources listed in sources.json. The software build was produced first. The NPP build reuses checked unchanged objects, rebuilding the Walker and PIM engine. Rebuilding requires the existing native build plan. Formal and small-sample runs use a single CPU each, 10 GiB, no swap, a 7100-second limit, and at least 32 GiB host RAM and disk reserves. No verification command launches gem5.
+
+## Evidence semantics
+
+npp/rows.py checks complete retired matrix address, stride and input vector sequences before matching each matrix STLB miss by retired instruction ordinal and column. No addresses are exported. The armed NPP checker also reports candidate source, observed terminal-page opportunities, and timing of the candidate that actually provided a marked hit. The old H8+DP trace can only measure demand-to-leaf-return intervals when the leaf read was already in flight at demand. Their union is descriptive and does not measure a critical path. O8 is the historical PIM STLB Oracle with real non-PIM activity and the same memory layout. Blank Oracle miss columns avoid confusing pre-Oracle probes with actual walks.

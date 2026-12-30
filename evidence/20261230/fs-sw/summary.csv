@@ -1,0 +1,5 @@
+arm,cycles,throughput_pct,m_gt_zero_stlb_misses,m_zero_stlb_misses,spp_late_mgt0,spp_late_m0,spp_hits_mgt0,spp_hits_m0,spp_started,spp_hits,spp_late_in_flight,spp_late_slot_cycles,stlb_mshr_full_cycles,demand_retries,leaf_reads,pte_reads,pwq_alloc_stall_cycles,spp_unfilled
+h8,15979915,0.0,90927,57891,83639,53030,25809,17885,181202,43789,136669,5434801,898593,0,193562,194895,4174,234
+npp,15869483,0.695876,0,57717,0,52850,116736,18059,188512,134890,52850,5148572,876134,0,193590,194924,3164,234
+swa,15913237,0.41901,0,58215,0,53355,116736,17561,188487,134392,53355,5026227,936919,0,193558,194870,2896,234
+o8,15112614,5.738921,,,,,,,,,,,,,,,,
