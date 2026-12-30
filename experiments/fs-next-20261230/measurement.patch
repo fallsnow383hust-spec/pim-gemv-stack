@@ -1,0 +1,90 @@
+--- a/src/arch/x86/pagetable_walker.cc
++++ b/src/arch/x86/pagetable_walker.cc
+@@ -387,6 +387,7 @@
+     // admission, history and rejection rules never depend on the far path.
+     // The first untracked proposal may use the next shared source slot.
+     // Suppression here does not bypass the normal queue or allocation checks.
++    unsigned nppOffset=0;
+     std::optional<PredictedWalk> npp;
+     bool repeated(const Key &target) const
+     {
+@@ -395,7 +396,7 @@
+     }
+     void boundary(ThreadContext *tc,Addr va,Addr seq)
+     {
+-        if ((va&4095)<3584) return;
++        if ((va&4095)<nppOffset) return;
+         const auto k=key(tc,(va>>12)+1);
+         const HandyM5Reg cpl=tc->readMiscRegNoEffect(misc_reg::M5Reg);
+         if (cpl.cpl!=3 || (va>>47)!=0 || k.vpn>=(1ULL<<35)) return;
+@@ -425,7 +426,7 @@
+         }
+     }
+ 
+-    Alternative farDP{Alternative::Distance};
++    Alternative farDP{Alternative::None};
+     bool extended = false;
+     std::optional<Key> pendingKey;
+ 
+@@ -2055,10 +2056,7 @@
+             } else {
+                 ++stats.spp_events_miss;
+             }
+-            if (predictor.kind() == Alternative::None)
+-                observeSpp(k, demand.tc);
+-            else
+-                observeAlternative(*i, demand, line);
++            // Consume the shared prefetch bit without training any predictor.
+         }
+         if (!line && first && sbfp && userData(demand))
+             sampleMiss(k);
+@@ -3121,11 +3119,6 @@
+         admitFront();
+         if (npp.has_value())
+             stepNpp();
+-        else if (predictor.kind() != Alternative::None)
+-            stepAlternative();
+-        else if (spp)
+-            stepSpp();
+-        stepFar();
+         queryStlb();
+         allocate();
+         issue();
+@@ -3160,10 +3153,8 @@
+               const auto *setting = std::getenv("PIM_FS_STLB_ORACLE");
+               return setting && setting[0] == '1';
+           }()), predictor(Alternative::parse(std::getenv("PIM_FS_PREDICTOR"))),
+-          spp(predictor.kind() != Alternative::None || [] {
+-              const auto *setting = std::getenv("PIM_FS_SPP");
+-              return setting && setting[0] == '1';
+-          }()), plt([] {
++          // Only the marked-fill and queue service is enabled.
++          spp(true), plt([] {
+               const auto *setting = std::getenv("PIM_FS_PLT");
+               return setting && setting[0] == '1';
+           }()), stlbSlots(p.stlb_mshrs), ways(p.stlb_ways),
+@@ -3184,17 +3175,20 @@
+         water = option("PIM_FS_BP_W");
+         filterSize = option("PIM_FS_BP_FIFO");
+         lossless = option("PIM_FS_BP_LOSSLESS");
+-        fatal_if(option("PIM_FS_BP_IDEAL") || option("PIM_FS_WARM_DEPTH") ||
+-                 option("PIM_FS_NPP_OFFSET")!=3584, "NPP uses real memory and offset 3584");
++        nppOffset = option("PIM_FS_NPP_OFFSET");
++        fatal_if(!std::getenv("PIM_FS_NPP_OFFSET") ||
++                 option("PIM_FS_BP_IDEAL") || option("PIM_FS_WARM_DEPTH") ||
++                 option("PIM_FS_SPP") || option("PIM_FS_DP") ||
++                 (nppOffset!=0 && nppOffset!=3584), "Expected standalone Next Page");
+         extended = option("PIM_FS_WARM_DEPTH") == 64;
+         ideal = option("PIM_FS_BP_IDEAL");
+         lineDelay = option("PIM_FS_LINE_DELAY");
+         fatal_if(!handoff || plt || stlbSlots != 16 || walks.size()!=4 ||
+-                 predictor.kind()!=Alternative::Distance || sbfp ||
++                 predictor.kind()!=Alternative::None || sbfp ||
+                  (ideal && ideal != 5) || (ideal && lossless) ||
+                  ptCapacity != 8 || water != 16 || filterSize != 0 || lossless ||
+                  (!ptime::monitor() || lineDelay != 200),
+-                 "Expected H8 DP bypass test");
++                 "Expected H8 with only Next Page");
+         const bool shared48 = stlbSlots == 48 && !plt && hugeEnabled &&
+             predictor.kind() == Alternative::Distance && maxPrefetchQuota == 48 &&
+             ((handoff && walks.size() == 4) || (!handoff && walks.size() == 16));

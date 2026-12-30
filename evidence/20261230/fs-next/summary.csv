@@ -1,0 +1,4 @@
+arm,cycles,saved_cycles,throughput_pct,m_zero_stlb_misses,m_gt_zero_stlb_misses,spp_started,spp_hits,spp_late_in_flight,stlb_mshr_full_cycles,pwq_alloc_stall_cycles,demand_retries,pte_reads,leaf_reads,demand_retries_with_pf,matrix_retries,spp_queue_full,spp_queue_dropped
+H8,17040728,0,0.0,75776,116736,0,0,0,0,6121,0,194162,192826,0,0,0,0
+next,16113743,926985,5.75276,75186,0,117328,117326,0,960000,9810,704430,194192,192828,704430,704430,5966,0
+tail,16818505,222223,1.321301,75186,0,117328,117326,0,0,8831,0,194134,192810,0,0,0,0
