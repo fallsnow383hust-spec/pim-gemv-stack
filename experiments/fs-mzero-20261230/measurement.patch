@@ -1,0 +1,105 @@
+--- a/src/arch/x86/pagetable_walker.cc
++++ b/src/arch/x86/pagetable_walker.cc
+@@ -387,6 +387,14 @@
+     // admission, history and rejection rules never depend on the far path.
+     // The first untracked proposal may use the next shared source slot.
+     // Suppression here does not bypass the normal queue or allocation checks.
++    // Diagnostic eligibility only. Never consulted for prediction or TLB lookup.
++    Tick m0Start = MaxTick;
++    Addr m0Root = 0;
++    std::map<Addr,bool> m0Targets;
++    std::map<Addr,Addr> limits;
++    unsigned m0Arm=0;
++    Addr boundLow=0, boundHigh=0;
++    unsigned sourceBlock=0;
+     std::optional<PredictedWalk> npp;
+     bool repeated(const Key &target) const
+     {
+@@ -1303,6 +1311,19 @@
+         // DP uses one context-local user-data stream. Keep the old matrix
+         // tag constant to preserve indexing on matrix-only sequences.
+         // Role classification below is strictly for reporting in this mode.
++        boundLow=boundHigh=0;
++        sourceBlock=0;
++        if (matrix && curTick()>=m0Start) {
++            const auto src=*meta->matrixMember();
++            auto pos=limits.upper_bound(src.base);
++            panic_if(pos==limits.begin(),"No containing stripe");
++            --pos;
++            panic_if(src.base>=pos->second || pos->second-pos->first!=128*src.stride,
++                     "Matrix source outside stripe");
++            boundLow=pos->first>>12;
++            boundHigh=(pos->second-1)>>12;
++            sourceBlock=1+(src.base-pos->first)/(32*src.stride);
++        }
+         const bool unified = predictor.kind() == Alternative::Distance;
+         const uint64_t pc = !unified && request.req->hasPC() ?
+             request.req->getPC() : 0;
+@@ -1366,7 +1387,7 @@
+         ++stats.spp_edges;
+         auto target = *previousEvent;
+         target.vpn = next->page;
+-        ptime::log('P',target.vpn,next->depth);
++        ptime::log('P',target.vpn,next->depth,boundLow,boundHigh);
+         if (tracked(target) || std::any_of(predictedWalks.begin(),
+                 predictedWalks.end(), [&target](const PredictedWalk &q) {
+                     return q.key == target;
+@@ -1374,7 +1395,13 @@
+             ++stats.spp_redundant;
+             return;
+         }
+-        // Unchanged DP admission. No SoftPFReq.
++        // Suppress only actionable out-of-stripe DP outputs. NPP is independent.
++        if ((m0Arm & 2) && sourceBlock &&
++            (target.vpn<boundLow || target.vpn>boundHigh)) {
++            ++stats.bp_consumed;
++            ptime::log('V',target.vpn,next->depth,sourceBlock);
++            return;
++        }
+         if (predictedWalks.size() == SppQueueSize) {
+             ++stats.spp_queue_full;
+             predictor.reject();
+@@ -2625,8 +2652,8 @@
+             new ReturnTag(target, w.miss, m.generation) :
+             new ReturnTag(Target::Pwq, slot, w.generation);
+         tag->dualLeaf = leaf && ideal == 5 && !w.uncacheable;
+-        tag->idealLeaf = leaf && ideal == 5 &&
+-            ptime::readyAt(w.next >> 6) <= curTick() && !w.uncacheable &&
++        tag->idealLeaf = leaf && (m0Arm & 1) && curTick() >= m0Start && m.userData &&
++            m.key.cr3 == m0Root && m0Targets.count(m.key.vpn) && !w.uncacheable &&
+             walker.sys->isMemAddr(w.next);
+         tag->capture = leaf && !w.uncacheable && sbfp && m.userData;
+         pkt->pushSenderState(tag);
+@@ -2654,6 +2681,7 @@
+             }
+         }
+         if (tag->idealLeaf) {
++            ptime::log('g',m.key.vpn,w.next >> 6,m.key.cr3);
+             ++stats.bp_ideal;
+             if (m.prefetchContext && !hasWaiter(w.miss))
+                 ++stats.bp_ideal_spec;
+@@ -3186,6 +3214,24 @@
+         lossless = option("PIM_FS_BP_LOSSLESS");
+         fatal_if(option("PIM_FS_BP_IDEAL") || option("PIM_FS_WARM_DEPTH") ||
+                  option("PIM_FS_NPP_OFFSET")!=3584, "NPP uses real memory and offset 3584");
++        const auto *m0File=std::getenv("PIM_M0_TARGETS");
++        fatal_if(!m0File, "Missing m=0 VPN file");
++        std::ifstream m0(m0File);
++        fatal_if(!(m0 >> m0Start >> m0Root), "Bad m=0 root");
++        Addr m0VPN;
++        while (m0 >> m0VPN) {
++            fatal_if(!m0Targets.emplace(m0VPN,true).second,"Duplicate m=0 VPN");
++        }
++        m0Arm=option("PIM_FS_MZERO_ARM");
++        const char *ranges=std::getenv("PIM_M0_RANGES");
++        fatal_if(!ranges || m0Arm<1 || m0Arm>3, "Invalid m0 arm");
++        std::ifstream regionFile(ranges);
++        Addr start,end;
++        while (regionFile>>start>>end) {
++            fatal_if(start>=end || !limits.emplace(start,end).second, "Invalid bounds");
++        }
++        fatal_if(limits.empty(), "Missing bounds");
++        fatal_if(m0Targets.empty(),"Missing m=0 VPNs");
+         extended = option("PIM_FS_WARM_DEPTH") == 64;
+         ideal = option("PIM_FS_BP_IDEAL");
+         lineDelay = option("PIM_FS_LINE_DELAY");
